@@ -142,6 +142,20 @@
   };
   const row = (classes, children) => el('div', classes, children, { style: 'display: flex; flex-direction: row; justify-content: space-evenly; align-items: center;' });
   const col = (classes, children, gap) => el('section', [K.flexCol, ...classes], children, gap === undefined ? {} : { style: `gap: ${gap}px;` });
+  // Add Account's plus: Steam draws an svg there (client/startup/sign-in.css sizes it)
+  const plus = () => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 36 36');
+    svg.setAttribute('fill', 'none');
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', 'M18 6v24M6 18h24');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '3');
+    path.setAttribute('stroke-linecap', 'round');
+    svg.append(path);
+    return svg;
+  };
   const link = (text, href) => (href
     ? el('a', [K.textLink, K.textCenter], [text], { href })
     : el('div', [K.textLink, K.textCenter], [text]));
@@ -292,7 +306,7 @@
             user('Second Player', 'secondaccount'),
             ...Array.from({ length: more }, (_, i) => user(`Player ${i + 3}`, `account${i + 3}`)),
             el('div', [K.user, K.userNew], [
-              el('div', [K.userIcon], [el('div')]),
+              el('div', [K.userIcon], [plus()]),
               el('div', [K.userName, K.userPersona], ['Add Account']),
             ], { role: 'link', tabindex: '0' }),
           ]),

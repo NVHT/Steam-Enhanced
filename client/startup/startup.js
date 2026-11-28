@@ -125,6 +125,14 @@
     return { net, server };
   };
 
+  // The lockup's title and line for a phase; none for a login screen
+  const setHeading = (phase) => {
+    const [title, sub] = HEADINGS[phase] || ['', ''];
+    const heading = lockup.querySelector('.se-startup-heading');
+    if (heading.firstChild.textContent !== title) heading.firstChild.textContent = title;
+    if (heading.lastChild.textContent !== sub) heading.lastChild.textContent = sub;
+  };
+
   const updateSteps = (phase, account) => {
     for (const [id, step] of Object.entries(stepStates(phase, account))) {
       for (const el of steps.querySelectorAll(`[data-step="${id}"]`)) SE.mark(el, 'data-state', step.state);
@@ -133,10 +141,7 @@
       const text = steps.querySelector(`.se-startup-labels [data-step="${id}"] > span`);
       if (text.textContent !== step.text) text.textContent = step.text;
     }
-    const [title, sub] = HEADINGS[phase] || ['', ''];
-    const heading = lockup.querySelector('.se-startup-heading');
-    if (heading.firstChild.textContent !== title) heading.firstChild.textContent = title;
-    if (heading.lastChild.textContent !== sub) heading.lastChild.textContent = sub;
+    setHeading(phase);
     const avatar = steps.querySelector('.se-startup-avatar');
     const src = phase === 'net' || phase === 'server' || phase === 'lib' ? account?.avatar || '' : '';
     if (src && avatar.getAttribute('src') !== src) avatar.src = src;
@@ -416,6 +421,8 @@
       const failure = SE.fromProps(screen.el, 12, (p) => (typeof p.failure === 'number' ? p.failure : undefined));
       updateSteps(failure === FAILURE_NETWORK ? 'net-failed' : 'failed', null);
     } else if (withSteps) updateSteps('', null);
+    // The lockup carries over from a status screen in the same host: its title goes
+    else setHeading('');
     mountBackgroundLayer(bgKind);
   };
 
