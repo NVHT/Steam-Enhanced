@@ -185,6 +185,12 @@ html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._1VGPO4xU5sgRK6DFt4t74O > div[
   color: var(--se-text-muted);
 }
 
+/* A download (client/shared/hover-cards.css): its line under the title, across the caption */
+html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._1KHOCigl8AaK2eHxQqPMlc:not(#se-none) {
+  flex: 0 0 100%;
+  margin: 0;
+}
+
 /* Friends playing: its dot and count in the same line, no panel or faces */
 html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._3_0Qbu8IAsqsv_6W5AxRhe:not(#se-none) {
   flex: none;
