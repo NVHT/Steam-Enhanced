@@ -163,4 +163,6 @@
   };
 
   parts.toggle = toggle;
+  // The probe redraws the panel as it goes
+  parts.render = render;
 })();

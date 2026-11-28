@@ -632,6 +632,9 @@
   };
   const fmt = (m) => `style ${m.style.toFixed(1)} ms, layout ${m.layout.toFixed(1)} ms`;
 
+  // The panel's redraw (dev/perf-panel.js adds it on its first open)
+  const render = () => parts.render?.();
+
   const runProbe = async () => {
     if (probe?.running) return;
     const theme = document.getElementById('se-sheets');
