@@ -36,6 +36,7 @@
   let downloadSource;
   let homeReference;
   let homeResizeObserver;
+  let homeRead = null; // SE.rectsOf's handle while the Home button's size is on its way
   let stripObserver;
   let stripKey = '';
   /*
@@ -390,11 +391,16 @@
       }
     }
     if (!home || !menu || !geometryDirty) return;
-    const rect = home.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
-    for (const [key, number] of Object.entries({ width: rect.width, height: rect.height })) {
-      setChromeVar(`--se-steam-home-${key}`, `${number}px`);
-    }
+    // From the next rendering: read in the pass, after its writes, it forced a layout of them.
+    // A newer change replaces a read still on its way.
+    homeRead?.cancel();
+    homeRead = SE.rectsOf([home], ([rect]) => {
+      homeRead = null;
+      if (!rect || rect.width <= 0 || rect.height <= 0) return;
+      for (const [key, number] of Object.entries({ width: rect.width, height: rect.height })) {
+        setChromeVar(`--se-steam-home-${key}`, `${number}px`);
+      }
+    });
   }
 
   function createFallbackIcon(isDownloads) {
@@ -887,6 +893,8 @@
     observer?.disconnect();
     menuObserver?.disconnect();
     homeResizeObserver?.disconnect();
+    homeRead?.cancel();
+    homeRead = null;
     stripObserver?.disconnect();
     stripLists.clear();
     referenceObserver?.disconnect();
