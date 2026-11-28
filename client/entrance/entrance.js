@@ -108,7 +108,9 @@
   const layer = el.querySelector('.se-hs-layer');
   const status = el.querySelector('.se-ent-step');
   const libBar = el.querySelector('.se-ent-bar > span');
-  const creep = libBar.animate([{ transform: 'scaleX(.04)' }, { transform: 'scaleX(.9)' }], {
+  const CREEP_FROM = 0.04;
+  const CREEP_TO = 0.9;
+  const creep = libBar.animate([{ transform: `scaleX(${CREEP_FROM})` }, { transform: `scaleX(${CREEP_TO})` }], {
     duration: CREEP_MS,
     easing: 'cubic-bezier(.2, .6, .3, 1)',
     fill: 'forwards',
@@ -398,9 +400,12 @@
   const finish = () => {
     if (finished) return;
     finished = true;
-    const from = getComputedStyle(libBar).transform; // wherever the creep had got to
+    // Wherever the creep had got to, from its own eased progress: getComputedStyle here forced
+    // the style pass of the Library Steam had just built (~50 ms in the reveal)
+    const progress = creep.effect?.getComputedTiming().progress ?? 0;
+    const from = CREEP_FROM + (CREEP_TO - CREEP_FROM) * progress;
     creep.cancel();
-    libBar.animate([{ transform: from === 'none' ? 'scaleX(.04)' : from }, { transform: 'none' }], {
+    libBar.animate([{ transform: `scaleX(${from})` }, { transform: 'none' }], {
       duration: FILL_MS,
       easing: EASE,
       fill: 'forwards',
