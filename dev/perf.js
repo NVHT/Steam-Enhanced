@@ -578,7 +578,7 @@
   /*
    * ---------- CSS probe ----------
    * What one full style pass and one full layout of this window cost: with the theme's sheets
-   * (client/loader.js imports them through one <style id="se-sheets">), with none, and without
+   * (themeSheets: a client window's import sheet, a web page's too), with none, and without
    * each folder in turn (what it adds), then the DRILL costliest folders file by file, then the
    * costliest file halved down to its costliest rule. Style: every element re-matched (an
    * attribute on <html> a do-nothing `html[...] *` rule depends on; a changed root variable
@@ -592,7 +592,8 @@
   const PAIRS = 7;
   const DRILL = 2; // folders then measured file by file
   const BISECT_MIN = 2; // ms a file or half must add to be halved further
-  const groupOf = (file) => file.split('/').slice(0, file.startsWith('client/') || file.startsWith('compat/') ? 2 : 1).join('/');
+  const groupOf = (file) =>
+    file.split('/').slice(0, file.startsWith('web/') ? 3 : file.startsWith('client/') || file.startsWith('compat/') ? 2 : 1).join('/');
   const median = (list) => [...list].sort((a, b) => a - b)[list.length >> 1];
   let probe = null;
   const flush = () => void document.body.offsetHeight;
@@ -635,11 +636,38 @@
   // The panel's redraw (dev/perf-panel.js adds it on its first open)
   const render = () => parts.render?.();
 
+  /*
+   * The theme's import sheets and their files: a client window's one <style id="se-sheets">
+   * (client/loader.js, its list in __seClient.sheets); on a web page also one <style
+   * data-se-sheets> per loader pass (web/shared/site-loader.js), its files read from its imports
+   */
+  const themeSheets = () => {
+    const els = [];
+    const files = [];
+    const client = document.getElementById('se-sheets');
+    if (client?.sheet && window.__seClient?.sheets?.length) {
+      els.push(client);
+      files.push(...window.__seClient.sheets);
+    }
+    for (const el of document.querySelectorAll('style[data-se-sheets]')) {
+      if (!el.sheet) continue;
+      els.push(el);
+      for (const rule of el.sheet.cssRules) {
+        if (!(rule instanceof CSSImportRule)) continue;
+        const path = rule.href.replace(/[?#].*$/, '');
+        files.push([BASE && path.startsWith(BASE) ? path.slice(BASE.length) : path, rule.href]);
+      }
+    }
+    return { els, files };
+  };
+
   const runProbe = async () => {
     if (probe?.running) return;
-    const theme = document.getElementById('se-sheets');
-    const files = [...(window.__seClient?.sheets || [])];
-    if (!theme?.sheet || !files.length) return;
+    const { els, files } = themeSheets();
+    if (!els.length || !files.length) return;
+    const setTheme = (off) => {
+      for (const el of els) el.sheet.disabled = off;
+    };
     const groups = new Map();
     for (const [file, href] of files) {
       const name = groupOf(file);
@@ -673,9 +701,9 @@
     document.head.appendChild(restyle);
     await pause();
     result.base = sample();
-    theme.sheet.disabled = true;
+    setTheme(true);
     result.other.push(['none', sample()]);
-    theme.sheet.disabled = false;
+    setTheme(false);
     flush();
     render();
     await pause();
@@ -687,7 +715,7 @@
       await loaded(without);
       if (keep) document.adoptedStyleSheets = [...document.adoptedStyleSheets, keep];
       const setOff = (off) => {
-        theme.sheet.disabled = off;
+        setTheme(off);
         without.sheet.disabled = !off;
         if (keep) keep.disabled = !off;
         flush();
@@ -704,7 +732,7 @@
         style.push(on.style - off.style);
         layout.push(on.layout - off.layout);
       }
-      theme.sheet.disabled = false;
+      setTheme(false);
       without.remove();
       if (keep) document.adoptedStyleSheets = document.adoptedStyleSheets.filter((sheet) => sheet !== keep);
       flush();
