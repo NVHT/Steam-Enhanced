@@ -1119,3 +1119,47 @@
   background-position: 54px 25px, center, center;
   background-size: 9px 10px, 24px 24px, 100% 100%;
 }
+
+/*
+ * A collection's header art (a tile is 112 × 60), from three games' art (--se-ts-g1..3). Reel: one
+ * game, its logo on the right; Band: the games side by side, running off both edges; Duotone:
+ * panels in the accent, one in colour; Spotlight: a collage in the dark, a light on it.
+ */
+.se-ts-pick-art[data-setting="collection-art"] {
+  --se-ts-g1: linear-gradient(160deg, color-mix(in srgb, var(--se-kind-teal) 45%, var(--se-bg-ink)), var(--se-bg-ink));
+  --se-ts-g2: linear-gradient(160deg, color-mix(in srgb, var(--se-kind-violet) 45%, var(--se-bg-ink)), var(--se-bg-ink));
+  --se-ts-g3: linear-gradient(160deg, color-mix(in srgb, var(--se-gold) 45%, var(--se-bg-ink)), var(--se-bg-ink));
+  --se-ts-duo: linear-gradient(160deg, color-mix(in srgb, var(--se-accent) 40%, var(--se-bg-ink)), var(--se-bg-ink));
+  --se-ts-shade: linear-gradient(90deg, color-mix(in srgb, var(--se-bg-ink) 85%, transparent), transparent 60%);
+  background-color: var(--se-bg-ink);
+}
+
+.se-ts-pick-art[data-setting="collection-art"][data-value="reel"] {
+  background-image:
+    linear-gradient(var(--se-white-32), var(--se-white-32)),
+    linear-gradient(var(--se-white-32), var(--se-white-32)),
+    var(--se-ts-shade),
+    var(--se-ts-g3);
+  background-position: right 12px top 22px, right 18px top 33px, center, center;
+  background-size: 34px 7px, 22px 3px, 100% 100%, 100% 100%;
+}
+
+.se-ts-pick-art[data-setting="collection-art"][data-value="band"] {
+  background-image: var(--se-ts-shade), var(--se-ts-g1), var(--se-ts-g2), var(--se-ts-g3), var(--se-ts-g1), var(--se-ts-g2);
+  background-position: center, -14px 0, 18px 0, 50px 0, 82px 0, 114px 0;
+  background-size: 100% 100%, 30px 100%, 30px 100%, 30px 100%, 30px 100%, 30px 100%;
+}
+
+.se-ts-pick-art[data-setting="collection-art"][data-value="duotone"] {
+  background-image: var(--se-ts-duo), var(--se-ts-duo), var(--se-ts-g3), var(--se-ts-duo), var(--se-ts-duo);
+  background-position: 0 0, 23px 0, 46px 0, 69px 0, 92px 0;
+  background-size: 21px 100%, 21px 100%, 21px 100%, 21px 100%, 21px 100%;
+}
+
+.se-ts-pick-art[data-setting="collection-art"][data-value="spotlight"] {
+  background-image:
+    radial-gradient(circle at 68% 45%, transparent 0 9px, color-mix(in srgb, var(--se-bg-ink) 85%, transparent) 24px),
+    var(--se-ts-g1), var(--se-ts-g2), var(--se-ts-g3), var(--se-ts-g2), var(--se-ts-g3), var(--se-ts-g1);
+  background-position: center, 0 0, 38px 0, 76px 0, 0 31px, 38px 31px, 76px 31px;
+  background-size: 100% 100%, 36px 29px, 36px 29px, 36px 29px, 36px 29px, 36px 29px, 36px 29px;
+}

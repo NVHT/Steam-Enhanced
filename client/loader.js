@@ -122,7 +122,9 @@
       'game-drag.css', 'game-drag.js', 'sort-labels.js',
     ]],
     ['main', 'client/library/collections/', [
-      'collections.css', 'collections.js', 'collections-grid.js', 'collections-list.js', 'collections-all.js',
+      'collections.css', 'collections.js', 'collections-grid.js', 'collections-preview.css',
+      'collections-preview.js', 'collections-art.css', 'collections-art.js', 'collections-list.js',
+      'collections-all.js',
     ]],
     ['main', 'client/library/', ['cover-state.css', 'cover-state.js']],
     // Started on a Store or Community page: the Library rendered once, so its list is beside it

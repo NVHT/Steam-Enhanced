@@ -27,6 +27,7 @@
     Startup: ['--se-icon-power', 'What shows while Steam and its windows load.'],
     Home: ['--se-icon-home', "The Library's Home: its stage and the games it features."],
     Library: ['--se-icon-library', 'Game pages, the game list and covers.'],
+    Collections: ['--se-icon-folder', "A collection's page: its header and covers."],
     Friends: ['--se-icon-friends', 'The Friends dock, chats and friend cards.'],
     Toasts: ['--se-icon-bell', "Steam's notification toasts."],
     Overlay: ['--se-icon-tv', 'The in-game Steam Overlay.'],
@@ -54,6 +55,7 @@
     'overlay-views': 'rail', 'overlay-clock': 'clock', 'overlay-playtime': 'activity',
     'web-sites': 'globe', 'page-width': 'view-expanded',
     'game-sections': 'grid', 'game-list-icons': 'list-icons', 'dim-uninstalled': 'drive-download', 'cover-chips': 'check-circle', 'cover-chips-show': 'eye', 'cover-friends': 'friends', 'deck-badge-show': 'deck', 'release-chips': 'sparkle', 'rarity-tiers': 'badge', 'logo-place': 'move',
+    'collection-header': 'fold', 'collection-art': 'motion',
     'splash-when': 'calendar', 'startup-wait': 'pause', 'splash-art': 'photo', 'background-motion': 'art-parallax',
   };
 

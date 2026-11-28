@@ -314,6 +314,22 @@
       def: 'off',
       values: [opt('on', 'On', 'options/library/dim-uninstalled.css'), opt('off', 'Off')],
     },
+    {
+      key: 'collection-header', section: 'Header', tab: 'Collections', label: 'Collection header',
+      hint: "As a collection's page scrolls: its header scrolls away, folds to a slim band that stays, or stays whole. Pointing at a cover shows that game in it while it's on screen.",
+      def: 'collapse',
+      values: [
+        opt('scroll', 'Scrolls away'),
+        opt('collapse', 'Folds', 'options/library/collection-header-collapse.css'),
+        opt('full', 'Stays', 'options/library/collection-header-full.css'),
+      ],
+    },
+    {
+      key: 'collection-art', section: 'Header', visual: true, tab: 'Collections', label: 'Header art',
+      hint: "Art from the games inside: one at a time with its logo, a gliding band, panels in the accent, or a light roaming a collage. Still when motion is reduced.",
+      def: 'reel',
+      values: [opt('reel', 'Reel'), opt('band', 'Band'), opt('duotone', 'Duotone'), opt('spotlight', 'Spotlight')],
+    },
     /*
      * Home: which Home shows, and the Home stage's own settings (client/home/stage/stage-settings.js,
      * whose menu, a right click on the title bar's Home switch, edits the same values).

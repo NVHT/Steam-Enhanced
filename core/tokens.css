@@ -381,6 +381,7 @@
   --se-dur-cycle: 7s;     /* a drawing stepping through its states (a toast's wireframe selection) */
   --se-dur-drift: 6s;     /* art zooming in slowly while it shows (the DLC spotlight) */
   --se-dur-drift-long: 8s; /* the same over a larger picture (the front page hero) */
+  --se-dur-wander: 40s;   /* a light roaming art slowly one way and back (a collection's header) */
   /* Hover intent: how long the pointer rests before a card opens; tips wait as Steam's do */
   --se-stagger: .08s; /* the step between items entering one after another (a toast's lines) */
   --se-hover-delay: .15s;

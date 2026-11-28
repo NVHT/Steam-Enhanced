@@ -2,6 +2,8 @@
  * Individual Collection and All Collections views: the base, with its parts listed right after
  * it (client/loader.js), sharing window.__seCollectionsParts:
  *   collections-grid.js   a collection's covers: names under them, chips, rows, sections
+ *   collections-preview.js  the hero header previewing the cover under the pointer
+ *   collections-art.js    the hero header's artwork from the collection's games
  *   collections-list.js   List view's table (a collection's games, Your collections' rows)
  *   collections-all.js    Your collections: header, tiles' totals, filter, sort, New collection
  * This file: the shared helpers, a collection's hero header (the installed game played last,
@@ -532,9 +534,13 @@
     });
     viewSwitch(ctrl, 'collection');
     observeCtrlWidth(ctrl);
+    P.art?.start(page, games);
 
     /* The cards are hidden in List view */
-    if (view !== 'list') P.grid?.decorate(page, games, sort);
+    if (view !== 'list') {
+      P.grid?.decorate(page, games, sort);
+      P.preview?.start(page, games);
+    }
 
     const keep = P.filter.keep;
     const shown = keep ? games.filter((g) => keep.has(g.app.appid)) : games;
@@ -595,7 +601,7 @@
       if (frame) cancelAnimationFrame(frame);
       ctrlWidths.disconnect();
       // The parts stay registered: a re-run of this file alone keeps them (each resets)
-      for (const part of [P.grid, P.list, P.all]) part?.reset();
+      for (const part of [P.grid, P.preview, P.art, P.list, P.all]) part?.reset();
       P.filter = { key: 'all', keep: null, version: 0 };
       observedCtrls.clear();
       forcedView.clear();

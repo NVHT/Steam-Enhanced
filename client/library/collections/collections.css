@@ -8,7 +8,7 @@
 /* The headers (both pages) */
 [data-se-cpage] {
   /* The hero's art; its text, chips and the sort and view controls sit over its foot */
-  --se-cb-h: 280px;
+  --se-cb-h: 320px;
   --se-cb-pad: var(--se-space-6);
   --se-cb-foot: var(--se-space-5);
   /* The controls' row (34 px, Steam's sort bar too), centred on the chips' */
@@ -55,7 +55,9 @@
   order: 1;
 }
 
-.se-cb-art {
+.se-cb-art,
+.se-cart,
+.se-cpv-art {
   position: absolute;
   inset: 0 0 auto;
   height: var(--se-cb-h);
@@ -84,7 +86,9 @@
 }
 
 /* Dark on the left for the name, fading into the page at the foot */
-.se-cb-art::after {
+.se-cb-art::after,
+.se-cart::after,
+.se-cpv-art::after {
   content: '';
   position: absolute;
   inset: 0;
