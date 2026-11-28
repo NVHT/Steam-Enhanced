@@ -320,16 +320,20 @@ html.se-store:not(#se-none) .IX0d42JL3W4- .Qk1XPTmq4Pw- {
    wrappers); nothing in the details lights up here except the tag chips' own hover. */
 /* !important: another rule in this file sets background-color, background-image, box-shadow with
    !important */
-html.se-store:not(#se-none) .IX0d42JL3W4- :is(.eusVyRUbhSg-, .eusVyRUbhSg- :not(._5F2vJItlDB0-)),
-html.se-store:not(#se-none) .IX0d42JL3W4- :is(.eusVyRUbhSg-, .eusVyRUbhSg- :not(._5F2vJItlDB0-)):hover {
+:where(html.se-store:not(#se-none) .IX0d42JL3W4-) .eusVyRUbhSg-:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none),
+html.se-store:not(#se-none) .IX0d42JL3W4- :is(.eusVyRUbhSg- :not(._5F2vJItlDB0-)),
+:where(html.se-store:not(#se-none) .IX0d42JL3W4-) .eusVyRUbhSg-:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none):hover,
+html.se-store:not(#se-none) .IX0d42JL3W4- :is(.eusVyRUbhSg- :not(._5F2vJItlDB0-)):hover {
   background-color: transparent !important;
   background-image: none !important;
   box-shadow: none !important;
 }
 
 /* The same for the pseudo-elements Steam lights: every descendant's, the tag chips' and the rest. */
-html.se-store:not(#se-none) .IX0d42JL3W4- .eusVyRUbhSg- :is(._5F2vJItlDB0-, :not(._5F2vJItlDB0-))::before,
-html.se-store:not(#se-none) .IX0d42JL3W4- .eusVyRUbhSg- :is(._5F2vJItlDB0-, :not(._5F2vJItlDB0-))::after {
+:where(html.se-store:not(#se-none) .IX0d42JL3W4- .eusVyRUbhSg-) ._5F2vJItlDB0-:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none)::before,
+html.se-store:not(#se-none) .IX0d42JL3W4- .eusVyRUbhSg- :not(._5F2vJItlDB0-)::before,
+:where(html.se-store:not(#se-none) .IX0d42JL3W4- .eusVyRUbhSg-) ._5F2vJItlDB0-:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none)::after,
+html.se-store:not(#se-none) .IX0d42JL3W4- .eusVyRUbhSg- :not(._5F2vJItlDB0-)::after {
   background: none;
   box-shadow: none;
 }
@@ -382,20 +386,21 @@ html.se-store:not(#se-none) .IX0d42JL3W4- .AuwabCf8Jt8- > * {
   margin: 0 !important;
 }
 
-html.se-store:not(#se-none) .IX0d42JL3W4- .AuwabCf8Jt8- > :is([data-se-price], :has([data-se-price], .StoreSalePriceWidgetContainer)) {
+html.se-store:not(#se-none) .IX0d42JL3W4- .AuwabCf8Jt8- > [data-se-sale-act="price"] {
   order: -1;
 }
 
-html.se-store:not(#se-none) .IX0d42JL3W4- .AuwabCf8Jt8- > :is(.KoUJweWUwjY-, :has(.KoUJweWUwjY-)) {
+html.se-store:not(#se-none) .IX0d42JL3W4- .AuwabCf8Jt8- > [data-se-sale-act="wish"] {
   order: 1;
 }
 
 /* The main action (a plain div: Install Demo, Play...): the card's one accent pill, at the
-   chip's height. Anything in the row that isn't the price or the wishlist button. */
+   chip's height. Anything in the row that isn't the price or the wishlist button (sale.js marks
+   each item [data-se-sale-act]). */
 /* !important: the theme's shared rules (web/store/explore/page.css, web/store/front/tabs.css,
    web/store/shared/nav.css) set border, border-radius, box-shadow, color, display, font, height,
    margin, min-width, padding, text-decoration, text-shadow, width with !important */
-html.se-store:not(#se-none) .IX0d42JL3W4- .AuwabCf8Jt8- > :not([data-se-price], :has([data-se-price], .StoreSalePriceWidgetContainer), .KoUJweWUwjY-, :has(.KoUJweWUwjY-)) {
+html.se-store:not(#se-none) .IX0d42JL3W4- .AuwabCf8Jt8- > [data-se-sale-act="main"] {
   box-sizing: border-box;
   display: inline-flex !important;
   align-items: center;
@@ -418,11 +423,11 @@ html.se-store:not(#se-none) .IX0d42JL3W4- .AuwabCf8Jt8- > :not([data-se-price], 
 }
 
 /* !important: the base rule above sets background with !important */
-html.se-store:not(#se-none) .IX0d42JL3W4- .AuwabCf8Jt8- > :not([data-se-price], :has([data-se-price], .StoreSalePriceWidgetContainer), .KoUJweWUwjY-, :has(.KoUJweWUwjY-)):is(:hover, :focus-visible) {
+html.se-store:not(#se-none) .IX0d42JL3W4- .AuwabCf8Jt8- > [data-se-sale-act="main"]:is(:hover, :focus-visible) {
   background: var(--se-btn-primary-bg-hover) !important;
 }
 
-html.se-store:not(#se-none) .IX0d42JL3W4- .AuwabCf8Jt8- > :not([data-se-price], :has([data-se-price], .StoreSalePriceWidgetContainer), .KoUJweWUwjY-, :has(.KoUJweWUwjY-)):active {
+html.se-store:not(#se-none) .IX0d42JL3W4- .AuwabCf8Jt8- > [data-se-sale-act="main"]:active {
   transform: scale(var(--se-press-scale));
 }
 

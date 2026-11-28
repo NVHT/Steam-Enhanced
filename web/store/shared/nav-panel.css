@@ -315,13 +315,15 @@ html.se-store [data-se-p="mosaic"]:is(:hover, :focus-visible) {
 /* One hover per link or tile: Steam paints its own wash/gradient (and a bottom edge) on the
    inner boxes (a link's label box, a tile's layers) and their pseudo-elements, which showed as
    a second, inset hover. The link or tile alone carries the surface; the theme's own parts
-   inside it (price chips, badges: anything tagged inside the tagged link or tile) keep theirs. */
+   inside it (price chips, badges: anything tagged inside the tagged link or tile) keep theirs.
+   The inner boxes are marked [data-se-p-in] (nav.js markInner): keyed by a :not() alone, the
+   rule was tried on every element of the page. */
 /* !important: Steam's own rules (B95xLloG.css, event.css) set background at equal or higher
    weight; the theme's shared rules (web/store/shared/sale/sale.css, web/store/shared/ui.css) set background,
    border-color, box-shadow with !important */
-html.se-store :is([data-se-p="link"], [data-se-p="button"], [data-se-p="mosaic"]) :not(img, svg, svg *, [data-se-p], [data-se-p] [data-se-p] *, [data-se-price], [data-se-price] *, :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-), :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-) *),
-html.se-store :is([data-se-p="link"], [data-se-p="button"], [data-se-p="mosaic"]) :not(img, svg, svg *, [data-se-p], [data-se-p] [data-se-p] *, [data-se-price], [data-se-price] *, :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-), :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-) *)::before,
-html.se-store :is([data-se-p="link"], [data-se-p="button"], [data-se-p="mosaic"]) :not(img, svg, svg *, [data-se-p], [data-se-p] [data-se-p] *, [data-se-price], [data-se-price] *, :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-), :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-) *)::after,
+html.se-store [data-se-p-in]:not(img, svg, svg *, [data-se-p], [data-se-p] [data-se-p] *, [data-se-price], [data-se-price] *, :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-), :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-) *),
+html.se-store [data-se-p-in]:not(img, svg, svg *, [data-se-p], [data-se-p] [data-se-p] *, [data-se-price], [data-se-price] *, :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-), :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-) *)::before,
+html.se-store [data-se-p-in]:not(img, svg, svg *, [data-se-p], [data-se-p] [data-se-p] *, [data-se-price], [data-se-price] *, :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-), :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-) *)::after,
 html.se-store [data-se-p="link"]::before,
 html.se-store [data-se-p="button"]::before,
 html.se-store [data-se-p="mosaic"]::before,
