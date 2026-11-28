@@ -66,7 +66,7 @@
  * Friends playing on a cover (FriendsBar.SummaryView)
  * Steam's 6 px lime dot and thin "3" become the theme's pill: a frosted chip with the
  * running-green dot (as in the game list and the play bar) and the count in bold.
- * The same pill marks friends on a collection's cards (.se-friends-pill, client/library/collections.js).
+ * The same pill marks friends on a collection's cards (.se-friends-pill, client/library/collections/collections-grid.js).
  * FriendsBar _3dncOt2dhpnFYQn-WYQ3Mb, SummaryView _1To_QGbZaU8E2oNA55J2Ye,
  * SummaryLeader _2SZ70N1VfFNqP4yDeNTajH, SummaryCount _1CA44fHFH68DkHIPoniGpz.
  */

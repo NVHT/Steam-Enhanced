@@ -180,7 +180,7 @@
   /*
    * The chip's own action, before Steam's cover sees the click (capture on the document, ahead of
    * React's root): Play runs the game, Install opens Steam's install dialog (as the collections
-   * list's buttons, client/library/collections.js). Updating chips take no pointer (cover-state.css).
+   * list's buttons, client/library/collections/collections-list.js). Updating chips take no pointer (cover-state.css).
    */
   const onClick = (event) => {
     const chip = event.target.closest?.(`.${CHIP}`);

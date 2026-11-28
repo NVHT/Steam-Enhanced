@@ -66,6 +66,7 @@
     AppDetailsOverviewPanel_Header: '_2gZXhRmKUk68pA28-5ZmGQ',
     AppDetailsSection: '_2r4TK4BAuU-J4FuF_O7v_5',
     AppGameInfoContainer: '_25oBZpa3dUcMw8QAsa2u67',
+    AppGridSectionHeader: '_3bWISeqP3H2j6YJnFwVEwu',
     AppHeader: '_3_uaa39SNrhTAYH7hF9tbE',
     AppIconDownloading_Container: '_2-O4ZG0KrnSrzISHBKctFQ',
     AppIconDownloading_Running: '_10GdoB3tQXXGFToQ3yY_SK',
@@ -139,6 +140,7 @@
     className_className3: 'DialogInput_Wrapper',
     className_className4: 'DialogToggle_Label',
     className_className5: 'Dialog_ChangePersonaName',
+    Close: '_1t_GA8AUflPZnjl2YQVzBF',
     CloseButton: '_1JXI4j2_xSpVK1YjyEuebr',
     CodeInput: '_2JbjuHCSB0QxUPIMEQbqAi',
     Collapser: '_3sz4Ldugm_cV_JaHOErVR8',
@@ -148,6 +150,7 @@
     CollectionDeleteContainer_RightSide: '_3rTCYsnxbJIEJYKH-cf7DE',
     CollectionDropDown: '_1YdRdM9TZ_3Xolwv9aVEv-',
     CollectionLabel: '_1J1LQ0vGtpM3n0xw7XwQM6',
+    CollectionName: '_2oJt3qYLAqr6xMjnpmBFLN',
     ColumnContainer: 'OhSdLYuggDtBcWjYP0j_9',
     ColumnContainer_Container: '_27RcNu8aXKBpYkHcNNrt-X',
     ComingSoonIcon: '_1pvlnhvtB1Th8xS9GzDjvt',
@@ -205,6 +208,7 @@
     DriveDropdownControl: '_18pPl6a2EhE7NRoba3yw7L',
     DriveUsage: '_1LvKJs5FKB30xbur_XL2DL',
     DropDown: 'EDl_mzaY3WxkgmYVD8W4d',
+    EditButton: '_12pDikfkuNH_o3MHKU1skz',
     Embedded: '_3-xcRK-V8CusIG_CXsn33I',
     EmbeddedRoot: 'TvElg4VsyN1GxOEpTVQc1',
     EmbeddedRootFooter: '_1xB7QcGIOGoU6PMrLiHHXk',
@@ -521,6 +525,7 @@
     WorkshopTopRow: '_3Oi_Xmyy8um3Ta4VoOH35b',
     WriteReviewContainer_Playtime: 'qX4kNo6O0M-mYntdErKSJ',
     WriteReviewContainer_RatingContainer: '_2SAb6geDpe6toA1GaP0GjH',
+    YourCollection: '_11p6Fm47YPaY-YjtuLYMMJ',
   };
   /* @classmap:end */
 

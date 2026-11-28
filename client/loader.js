@@ -119,9 +119,12 @@
     ]],
     ['main', 'client/library/', [
       'library.css', 'library-home.css', 'library-covers.css', 'game-list.css', 'game-list.js',
-      'game-drag.css', 'game-drag.js', 'collections.css', 'collections.js',
-      'cover-state.css', 'cover-state.js',
+      'game-drag.css', 'game-drag.js', 'sort-labels.js',
     ]],
+    ['main', 'client/library/collections/', [
+      'collections.css', 'collections.js', 'collections-grid.js', 'collections-list.js', 'collections-all.js',
+    ]],
+    ['main', 'client/library/', ['cover-state.css', 'cover-state.js']],
     // Started on a Store or Community page: the Library rendered once, so its list is beside it
     ['main', 'client/library/', ['start-on-page.js']],
     // The library's right-click menus (games, collections, Home's updates and shelves): part of the Steam menu's patching
