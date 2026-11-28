@@ -9,7 +9,9 @@
  * its own target a few px off the cover. The cover entered holds still at once (its hover lift
  * off, data-se-still), so one read of it, as the pointer enters, gives where the card goes; its
  * side (data-se-shelf-hot) follows Steam's rule (right while the window has room), moved left
- * when it would run past the shelf, over the Friends column.
+ * when it would run past the shelf, over the Friends column. The place goes to the card once it
+ * shows the entered cover's game: Steam keeps the last cover's card up a moment after the pointer
+ * moves on, and placed at once it lay over the new cover with the wrong game.
  */
 ((SE) => {
   window.__seShelfHover?.destroy();
@@ -41,6 +43,8 @@
   const root = document.documentElement;
 
   let hot = null; // the cover under the pointer
+  let hotPlace = null; // where hot's card goes, read as the pointer entered: { x, y, h, side, game }
+  let open = null; // the cover the card is placed on
   let peek = null; // { shelf, box, slid }: the shelf opened while the card shows
   let cardWidth = 0; // --se-hc-width, read once
   // The hot cover's row, read as the pointer enters (setHot): { item, contents, options }. The
@@ -119,15 +123,28 @@
   const releaseHot = () => {
     hot?.removeAttribute(STILL);
     hot = null;
+    hotPlace = null;
     hotRow = null;
   };
 
   const clearHot = () => {
     releaseHot();
+    open = null;
     root.removeAttribute(HOT);
     setPlace(null);
     clearPeek();
   };
+
+  // The card goes to hot's place
+  const openHot = () => {
+    if (open === hot) return;
+    open = hot;
+    setPlace(hotPlace.x, hotPlace.y, hotPlace.h);
+    root.setAttribute(HOT, hotPlace.side);
+  };
+
+  // The game a card or cover is drawn for (live: Steam may redraw the same card for the next game)
+  const gameOf = (el) => SE.appOf(el, { live: true })?.appid;
 
   // The card's place, from the cover entered, held still first so it's read where it stays
   const setHot = (cover) => {
@@ -145,8 +162,15 @@
       contents: getComputedStyle(item).display === 'contents',
       options: { ...timing(), fill: 'forwards' },
     };
-    setPlace(right ? box.right : box.left - cardWidth, box.top, box.height);
-    root.setAttribute(HOT, right ? 'right' : 'left');
+    hotPlace = {
+      x: right ? box.right : box.left - cardWidth,
+      y: box.top,
+      h: box.height,
+      side: right ? 'right' : 'left',
+      game: gameOf(cover),
+    };
+    // No card up: placed now, before Steam draws one; else once the card shows this game (sync)
+    if (!shownCard()) openHot();
   };
 
   // The cover the pointer last came onto during a scroll (Steam's page moving under it fires the
@@ -191,15 +215,22 @@
     banner.append(img);
   };
 
-  // The shelf opens while the card is up; the card keeps its place as it fades
+  const shownCard = () => [...document.querySelectorAll(HOVER)].map((el) => el.querySelector(CARD)).find(Boolean);
+
+  /*
+   * The shelf opens while the card is up for the cover under the pointer; the card keeps its place
+   * as it fades, and while it still shows the last cover's game (a game unknown on either side
+   * counts as the same, as before)
+   */
   const sync = () => {
-    const card = [...document.querySelectorAll(HOVER)].map((el) => el.querySelector(CARD)).find(Boolean);
-    const shown = !!card;
-    if (shown && hot?.isConnected && !scrollTimer) {
+    const card = shownCard();
+    const game = card && hotPlace?.game != null ? gameOf(card) : null;
+    if (card && hot?.isConnected && !scrollTimer && (game == null || game === hotPlace.game)) {
+      openHot();
       setPeek(hot);
       giveHero(card, hot);
     } else clearPeek();
-    if (!shown && !hot && root.hasAttribute(HOT)) clearHot();
+    if (!card && !hot && root.hasAttribute(HOT)) clearHot();
   };
 
   const watcher = SE.watch(sync);

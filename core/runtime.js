@@ -74,9 +74,10 @@
     return undefined;
   };
 
-  // The app (overview) a Library element was drawn for: a game row, a cover, a hover card.
+  // The app (overview) a Library element was drawn for: a game row, a cover, a hover card;
+  // { live }: from its live props (an element Steam redraws for another game)
   const isApp = (v) => v && typeof v === 'object' && typeof v.appid === 'number' && 'display_name' in v;
-  const appOf = (el) =>
+  const appOf = (el, { live = false } = {}) =>
     fromProps(el, 16, (q) => {
       for (const k of ['app', 'overview', 'appOverview']) {
         if (isApp(q[k])) return q[k];
@@ -85,7 +86,7 @@
         if (isApp(v)) return v;
       }
       return null;
-    });
+    }, { live });
 
   const findDown = (el, predicate, limit = 600) => {
     const start = fiber(el);
