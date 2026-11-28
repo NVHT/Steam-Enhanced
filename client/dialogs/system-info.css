@@ -309,9 +309,9 @@ button.se-sysinfo:focus-visible {
   mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
 }
 
-.se-sysinfo-chips::-webkit-scrollbar,
-.se-sysreport-chips::-webkit-scrollbar {
-  display: none;
+.se-sysinfo-chips,
+.se-sysreport-chips {
+  --se-bar: none;
 }
 
 .se-sysinfo-chip,

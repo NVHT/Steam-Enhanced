@@ -380,7 +380,7 @@
   content: "";
   position: absolute;
   left: 1px;
-  right: 12px; /* clear of the scrollbar */
+  right: 1px;
   height: var(--eula-fade);
   opacity: 0;
   transition: opacity var(--se-dur) var(--se-ease);

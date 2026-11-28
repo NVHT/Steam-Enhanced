@@ -119,8 +119,8 @@
   box-sizing: border-box;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._373v1eWNyaPKhgnea9FZSt > ._3Mbhnlk1Go2j8yCdjthzc7::-webkit-scrollbar {
-  display: none;
+._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._373v1eWNyaPKhgnea9FZSt > ._3Mbhnlk1Go2j8yCdjthzc7 {
+  --se-bar: none;
 }
 
 ._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._373v1eWNyaPKhgnea9FZSt ._3Mbhnlk1Go2j8yCdjthzc7._2KB3yVOsiRCK9qK6mwKl9c {

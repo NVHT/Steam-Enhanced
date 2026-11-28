@@ -143,7 +143,7 @@
   --se-space-7: 48px;
 
   /* Radii, sizing, and elevation */
-  --se-scrollbar: 10px; /* a scroll box's bar (core/scrollbars.css), the room a stable gutter keeps */
+  --se-scrollbar: 10px; /* an overlay scrollbar's thumb, its 3 px clear edge included (core/scrollbars.css) */
   --se-radius-xs: 4px;
   --se-radius-sm: 8px;
   --se-radius-md: 10px;

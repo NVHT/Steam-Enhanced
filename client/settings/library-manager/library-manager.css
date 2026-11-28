@@ -681,8 +681,8 @@
 }
 
 /* The tabs scroll sideways without a bar */
-.se-lmx-tabs::-webkit-scrollbar {
-  display: none;
+.se-lmx-tabs {
+  --se-bar: none;
 }
 
 .MillenniumDesktopSidebar[data-se-lmx-tabs] > .se-lmx-tabs:not([hidden]) {

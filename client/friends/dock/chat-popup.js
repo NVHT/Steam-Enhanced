@@ -320,7 +320,11 @@
     layer.copyStyles(doc, (file) => Boolean(file) && (CHAT_SHEETS.has(file) || CHAT_FOLDERS.test(file)));
 
     window.__seChat?.attachDocument(doc);
-    entry.detachChatEnhancements = () => window.__seChat?.detachDocument(doc);
+    const detachScrollbars = window.__seScrollbars?.attach(doc);
+    entry.detachChatEnhancements = () => {
+      window.__seChat?.detachDocument(doc);
+      detachScrollbars?.();
+    };
 
     node.className = 'se-fdock se-fd-popup-host';
     node.dataset.mode = 'rail';

@@ -214,10 +214,6 @@
   margin: calc(-1 * var(--se-space-half));
 }
 
-.se-shot-strip::-webkit-scrollbar {
-  display: none;
-}
-
 .se-shot {
   position: relative;
   aspect-ratio: 16 / 9;

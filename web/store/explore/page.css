@@ -522,12 +522,6 @@ html.se-store-explore:not(#se-none) .bucket .bucket_contents {
   white-space: normal !important;
 }
 
-html.se-store-explore:not(#se-none) .bucket .bucket_contents::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
-}
-
 html.se-store-explore:not(#se-none) .bucket .bucket_contents > .store_capsule {
   flex: 0 0 calc((100% - (var(--se-explore-row-cols) - 1) * var(--se-explore-gap)) / var(--se-explore-row-cols));
   width: auto !important;

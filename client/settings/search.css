@@ -24,8 +24,8 @@
   display: none;
 }
 
-.se-settings-results::-webkit-scrollbar {
-  display: none;
+.se-settings-results {
+  --se-bar: none;
 }
 
 .se-settings-results-head {

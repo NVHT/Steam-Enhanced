@@ -48,11 +48,9 @@ html body.se-header-actions-ready[data-se-fdock="rail"] ._1rDh5rXSFZJOqCa4UpnI4z
   overflow-y: auto;
 }
 
-/* No bar; the wheel still scrolls. !important: core/scrollbars.css's width on every bar */
-.se-fdock[data-mode="rail"]::-webkit-scrollbar {
-  width: 0 !important;
-  height: 0 !important;
-  display: none;
+/* No bar; the wheel still scrolls */
+.se-fdock[data-mode="rail"] {
+  --se-bar: none;
 }
 
 .se-fdock button {
@@ -335,13 +333,7 @@ html .se-fd-me::before {
   min-height: 0;
   overflow-y: auto;
   padding: var(--se-space-2) var(--se-space-2) var(--se-space-4);
-}
-
-/* !important: core/scrollbars.css's width on every bar */
-.se-fd-scroll::-webkit-scrollbar {
-  width: 0 !important;
-  height: 0 !important;
-  display: none !important;
+  --se-bar: none;
 }
 
 .se-fd-label {

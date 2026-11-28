@@ -132,12 +132,6 @@
   scrollbar-width: none !important;
 }
 
-.friendlist:not(.GamepadMode) ::-webkit-scrollbar {
-  width: 0 !important;
-  height: 0 !important;
-  display: none !important;
-}
-
 /*
  * Banners over the list, marked [data-se-banner] by client/friends/list/friends-list.js:
  * - connection ("Disconnected", "Reconnecting…"): Steam's blue gradient strip becomes a slim

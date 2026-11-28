@@ -438,18 +438,12 @@ body.ContextMenuPopupBody div:has(._2yAm5LY_eu-Vg_52l0HFlM) {
   scrollbar-width: none !important;
 }
 
-._2Sj4-UDM-dHSxtxwQ_Pwwz::-webkit-scrollbar,
-._1ZpBQtDqcKBbfIIv01Vs1R::-webkit-scrollbar,
-._30wJO3MC4x-I1OWpy1TAeE::-webkit-scrollbar,
-.PP7LM0Ow1K5qkR8WElLpt::-webkit-scrollbar,
-._2Sj4-UDM-dHSxtxwQ_Pwwz *::-webkit-scrollbar,
-._1ZpBQtDqcKBbfIIv01Vs1R *::-webkit-scrollbar,
-._30wJO3MC4x-I1OWpy1TAeE *::-webkit-scrollbar,
-.PP7LM0Ow1K5qkR8WElLpt *::-webkit-scrollbar,
-._2Sj4-UDM-dHSxtxwQ_Pwwz._2Sj4-UDM-dHSxtxwQ_Pwwz ._DialogInputContainer::-webkit-scrollbar {
-  width: 0 !important;
-  height: 0 !important;
-  display: none !important;
+/* No drawn bar either (core/scrollbars.js), in their inner scrollers too */
+._2Sj4-UDM-dHSxtxwQ_Pwwz,
+._1ZpBQtDqcKBbfIIv01Vs1R,
+._30wJO3MC4x-I1OWpy1TAeE,
+.PP7LM0Ow1K5qkR8WElLpt {
+  --se-bar: none;
 }
 
 /*

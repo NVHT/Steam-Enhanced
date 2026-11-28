@@ -227,10 +227,6 @@
   scrollbar-width: none;
 }
 
-.se-fdock[data-chat="1"] .multiChatDialog .ChatTabs .chatTabList::-webkit-scrollbar {
-  display: none;
-}
-
 .se-fdock[data-chat="1"] .multiChatDialog .ChatTabs .chatTab,
 .se-fdock[data-chat="1"] .multiChatDialog .ChatTabs ._2XZq-_f6npaQdAgeRzKIkz {
   display: flex !important;

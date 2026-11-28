@@ -231,11 +231,10 @@
 
 /*
  * A strip long enough to scroll: no bar, as the rail's (friends-dock.css), or its 10 px took the
- * faces' room and pushed them off centre; the wheel still scrolls it. !important: core/scrollbars.css's
- * width on every bar.
+ * faces' room and pushed them off centre; the wheel still scrolls it.
  */
-.se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group][data-se-group-panel="members"] .MemberListColumn.MemberListViewCompact > .Panel *::-webkit-scrollbar {
-  width: 0 !important;
+.se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group][data-se-group-panel="members"] .MemberListColumn.MemberListViewCompact > .Panel {
+  --se-bar: none;
 }
 
 .se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group][data-se-group-panel="members"] .MemberListColumn.MemberListViewCompact .friend {

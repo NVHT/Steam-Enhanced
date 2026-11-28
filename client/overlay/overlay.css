@@ -247,8 +247,8 @@ html[data-se-ov] .se-ov-overview {
 }
 
 /* It scrolls without a bar: the fade says there is more */
-html[data-se-ov] .se-ov-overview::-webkit-scrollbar {
-  display: none;
+html[data-se-ov] .se-ov-overview {
+  --se-bar: none;
 }
 
 /* Bright game art can sit behind the column: a soft shadow keeps small
@@ -256,10 +256,6 @@ html[data-se-ov] .se-ov-overview::-webkit-scrollbar {
 html[data-se-ov] .se-ov-overview,
 html[data-se-ov] .se-ov-card {
   text-shadow: 0 1px 2px color-mix(in srgb, var(--se-bg-ink) 85%, transparent), 0 0 12px color-mix(in srgb, var(--se-bg-ink) 60%, transparent);
-}
-
-html[data-se-ov] .se-ov-overview::-webkit-scrollbar {
-  display: none;
 }
 
 html[data-se-ov] .se-ov-overview[data-se-ov-scroll] {

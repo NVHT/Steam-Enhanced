@@ -337,14 +337,6 @@
   animation-delay: var(--se-dur-fast);
 }
 
-/*
- * Home's scroll box (InnerContainer) keeps its scrollbar's room while nothing scrolls (Arrange
- * shelves, a short Home), so What's New and the shelves never shift as the bar comes and goes
- */
-._2AUVZlzQq67qe3yhLZsPPB {
-  scrollbar-gutter: stable;
-}
-
 ._1-skwOMFU54o8vsHS7-ZDu {
   /* NewUpdates (the scrolling row) */
   margin-inline: 0 !important;
@@ -670,7 +662,7 @@
 ._2AUVZlzQq67qe3yhLZsPPB:has(._17uEBe5Ri8TMsnfELvs8-N ._1eFe5VbyACJE4RVGpOWKMC) ._3SkuN_ykQuWGF94fclHdhJ:not(#se-none) {
   position: absolute;
   top: var(--se-space-4);
-  inset-inline-end: calc(var(--se-space-5) - var(--se-scrollbar) + 3 * 32px + 3 * var(--se-space-2));
+  inset-inline-end: calc(var(--se-space-5) + 3 * 32px + 3 * var(--se-space-2));
   z-index: var(--se-z-raised);
   height: 48px;
   margin: 0 !important;

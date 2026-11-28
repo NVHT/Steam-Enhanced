@@ -244,17 +244,15 @@
 
 /*
  * No sideways scrolling anywhere in a page: inner scrollers client/settings/dialog/ finds overflowing
- * sideways lose that axis, and no horizontal scrollbar is drawn.
+ * sideways lose that axis, and no horizontal scrollbar is drawn (core/scrollbars.js).
  */
 .CFTLX2wIKOK3hNV-fS7_V [data-se-noxs] {
   overflow-x: hidden !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V::-webkit-scrollbar:horizontal,
-.CFTLX2wIKOK3hNV-fS7_V [data-se-noxs]::-webkit-scrollbar:horizontal,
-.OX7USkJ5dDP_icD00Gal6::-webkit-scrollbar:horizontal {
-  height: 0 !important;
-  display: none !important;
+.CFTLX2wIKOK3hNV-fS7_V,
+.OX7USkJ5dDP_icD00Gal6 {
+  --se-bar: y;
 }
 
 .CFTLX2wIKOK3hNV-fS7_V .DialogHeader:not(#se-none) {

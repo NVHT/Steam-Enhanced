@@ -2,7 +2,7 @@
  * Community UI: what every redesigned Community page shares (html.se-community-ui, set by
  * web/community/loader.js on the inventory, profile, activity, discussions and hub pages).
  *
- *   - Page frame: the theme's page colour on the root (behind the page scrollbar) and behind
+ *   - Page frame: the theme's page colour on the root and behind
  *     Steam's frames, and one page width.
  *   - Buttons: Steam's classic button classes (.btn_*, .btnv6_*, .btn_profile_action) as
  *     the web's one button (core/tokens.css --se-btn-*); the green "do it" buttons as the accent.
@@ -40,8 +40,8 @@ html.se-community-ui {
 
 /* ---------- Page frame ---------- */
 
-/* The root too: scrollbar tracks are transparent (core/scrollbars.css), and the page's own
-   scrollbar gutter shows the root's background, which is otherwise the window's black */
+/* The root too: wherever the body doesn't reach, the root's background shows, otherwise the
+   window's black */
 html.se-community-ui {
   background-color: var(--se-bg);
 }

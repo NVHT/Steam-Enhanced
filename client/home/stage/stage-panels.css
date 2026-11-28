@@ -21,8 +21,8 @@
   mask-image: linear-gradient(180deg, #000 calc(100% - 24px), transparent);
 }
 
-.se-hs-list::-webkit-scrollbar {
-  width: 0;
+.se-hs-list {
+  --se-bar: none;
 }
 
 .se-hs-list > * {

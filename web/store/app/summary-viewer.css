@@ -142,8 +142,8 @@ html.se-viewer-open {
 
 /*
  * Rail: every shot, the current one ringed in the accent. Its scrollbar is the theme's overlay
- * thumb (core/scrollbars.css: clear track, no arrows, shown while scrolling); setting the
- * standard scrollbar-width here would switch that off for the system bar.
+ * thumb (core/scrollbars.js, shown while scrolling); a scrollbar-width other than auto here
+ * would bring back Chromium's bar (thin) or drop the thumb (none).
  */
 .se-viewer__rail {
   display: flex;

@@ -243,8 +243,8 @@ html.se-community-market .se-mkt-tabs {
 }
 
 /* The bar scrolls sideways in a narrow window without showing a scrollbar */
-html.se-community-market .se-mkt-tabs::-webkit-scrollbar {
-  display: none;
+html.se-community-market .se-mkt-tabs {
+  --se-bar: none;
 }
 
 html.se-community-market .se-mkt-tabs-pill {

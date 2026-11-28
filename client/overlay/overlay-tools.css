@@ -366,35 +366,6 @@ html[data-se-ov] .se-ov-achl-tab:focus-visible {
   mask-image: linear-gradient(to bottom, transparent, #000 8px, #000 calc(100% - 28px), transparent);
 }
 
-/* The theme's thin scrollbar (core/scrollbars.css isn't loaded in the
-   overlay): no `scrollbar-width` here, which would switch Chromium back to
-   its native bar and ignore these. */
-.se-ov-achl-list::-webkit-scrollbar {
-  width: 8px;
-  background: transparent;
-}
-
-.se-ov-achl-list::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
-.se-ov-achl-list::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.se-ov-achl-list::-webkit-scrollbar-thumb {
-  min-height: 40px;
-  border: 2px solid transparent;
-  border-radius: var(--se-radius-pill);
-  background: var(--se-white-18) padding-box;
-}
-
-.se-ov-achl-list::-webkit-scrollbar-thumb:hover {
-  background: var(--se-white-32) padding-box;
-}
-
 .se-ov-achl-row {
   display: flex;
   align-items: flex-start;
