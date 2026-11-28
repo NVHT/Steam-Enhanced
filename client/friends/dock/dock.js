@@ -142,7 +142,11 @@
      */
     if (state.mode === 'rail') {
       const quick = quickSig(app());
-      if (quick && quick === state.quick && state.sig && state.data && performance.now() - state.fullAt < FULL_READ_MS) return;
+      if (quick && quick === state.quick && state.sig && state.data && performance.now() - state.fullAt < FULL_READ_MS) {
+        // Checked: a lazy render (every place()) waits a second before fingerprinting again
+        state.readAt = performance.now();
+        return;
+      }
       state.quick = quick;
     } else state.quick = null;
     state.readAt = performance.now();

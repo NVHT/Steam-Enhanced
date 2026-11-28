@@ -90,47 +90,83 @@
     };
   }
 
+  /*
+   * Each friend's values from Steam's getters (name with nickname, avatar address, last online,
+   * game name and icon), kept by the raw fields they follow. Read outside a MobX reaction those
+   * getters compute on every call: the full read was ~28 ms with a few hundred friends. Dropped
+   * every FRIEND_CACHE_MS, so a nickname change (no raw field here) still shows.
+   */
+  const FRIEND_CACHE_MS = 5 * 60 * 1000;
+  let friendCache = new Map();
+  let friendCacheAt = 0;
+
+  function friendBase(f, p, id, cache, fresh) {
+    const appid = p.m_unGamePlayedAppID || 0;
+    const ingame = Boolean(run(() => p.is_ingame));
+    // A game with no app id (a non-Steam game) is known only by its name: read for those few
+    const otherGame = ingame && !appid ? run(() => p.GetCurrentGameName()) || '' : '';
+    const key = `${p.m_ePersonaState}|${appid}|${ingame}|${otherGame}|${p.m_strAvatarHash}|${p.m_strPlayerName}`;
+    let base = cache.get(id);
+    if (!base || base.key !== key) {
+      base = {
+        key,
+        appid,
+        ingame,
+        online: Boolean(run(() => p.is_online)),
+        name: run(() => f.display_name) || p.m_strPlayerName || '',
+        avatar: run(() => p.avatar_url_medium) || '',
+        last: run(() => p.last_seen_online) || 0,
+        gameName: ingame ? run(() => p.GetCurrentGameName()) || '' : '',
+        gameIcon: ingame ? run(() => p.GetCurrentGameIconURL()) || '' : '',
+      };
+    }
+    fresh.set(id, base);
+    return base;
+  }
+
   // Every friend as a list item, sorted into the game they play, online or offline
   function readFriends(a) {
     const games = new Map();
     const online = [];
     const offline = [];
     const byId = new Map();
+    const now = performance.now();
+    const cache = now - friendCacheAt < FRIEND_CACHE_MS ? friendCache : new Map();
+    if (cache !== friendCache) friendCacheAt = now;
+    const fresh = new Map(); // this read's friends only: one who left the list leaves the cache
 
     for (const f of friendsOf(a)) {
       const p = f?.persona;
       if (!p) continue;
+      const id = run(() => f.accountid) ?? run(() => p.GetAccountID());
+      const base = friendBase(f, p, id, cache, fresh);
       const item = {
-        id: run(() => f.accountid) ?? run(() => p.GetAccountID()),
-        name: run(() => f.display_name) || p.m_strPlayerName || '',
-        avatar: run(() => p.avatar_url_medium) || '',
+        id,
+        name: base.name,
+        avatar: base.avatar,
         state: STATE[p.m_ePersonaState] || 'offline',
-        last: run(() => p.last_seen_online) || 0,
+        last: base.last,
       };
       byId.set(item.id, item);
-      if (run(() => p.is_ingame)) {
-        const appid = p.m_unGamePlayedAppID || 0;
-        const key = appid ? `a${appid}` : `n${run(() => p.GetCurrentGameName()) || ''}`;
+      if (base.ingame) {
+        const { appid } = base;
+        const key = appid ? `a${appid}` : `n${base.gameName}`;
+        // Rich presence changes with no raw field to follow: read for the few in game
         item.rp = run(() => p.GetCurrentGameRichPresence()) || COPY.inGame;
         let g = games.get(key);
         if (!g) {
-          g = {
-            key,
-            appid,
-            name: run(() => p.GetCurrentGameName()) || '',
-            icon: run(() => p.GetCurrentGameIconURL()) || '',
-            friends: [],
-          };
+          g = { key, appid, name: base.gameName, icon: base.gameIcon, friends: [] };
           games.set(key, g);
         }
         item.game = { key, appid, name: g.name, icon: g.icon };
         g.friends.push(item);
-      } else if (run(() => p.is_online)) {
+      } else if (base.online) {
         online.push(item);
       } else {
         offline.push(item);
       }
     }
+    friendCache = fresh;
     return { games, online, offline, byId };
   }
 
