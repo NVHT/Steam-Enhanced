@@ -653,6 +653,13 @@
   };
 
   /*
+   * One step of a feature's pass, run at once: `SE.perfStep('measure', () => measure())`. The
+   * profiler (dev/perf.js) times each name as a row of its own ("step measure"), so a slow pass
+   * shows which step costs; without it this is only the call.
+   */
+  const perfStep = (name, fn) => fn();
+
+  /*
    * Custom properties for a few boxes, in one rule of a <style> of their own (`id`) aimed at
    * those boxes (`scopes`, selectors) at no weight (:where()), so any rule of the theme on the same
    * box still wins, as it won over the inherited value. On <body> an inherited value restyled
@@ -1023,6 +1030,7 @@
     rectsOf,
     scopedVars,
     chromeVars,
+    perfStep,
     poll,
     inside,
     attempt,

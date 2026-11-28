@@ -465,15 +465,17 @@
   const update = () => {
     frame = 0;
     try {
-      measureShelfShifts();
-      const plan = measureCoverButtons();
-      deduplicateEventDates();
-      shortenEventKinds();
-      syncSubtitles();
-      syncCarouselCounts();
-      portraitLeads();
-      leadDates();
-      placeCoverButtons(plan);
+      // Each a row of its own in the profiler (SE.perfStep)
+      const step = SE.perfStep;
+      step('shelf shifts', measureShelfShifts);
+      const plan = step('cover buttons', measureCoverButtons);
+      step('event dates', deduplicateEventDates);
+      step('event kinds', shortenEventKinds);
+      step('subtitles', syncSubtitles);
+      step('carousel counts', syncCarouselCounts);
+      step('portrait leads', portraitLeads);
+      step('lead dates', leadDates);
+      step('place buttons', () => placeCoverButtons(plan));
     } catch { /* one step failing (Steam's markup changed) leaves the others running */ }
   };
 
