@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.6.3**](#v1-6-3) | Nov 28, 2026 | Collection pages with Wide and List views, a lighter Home and Store |
 | [**1.6.2**](#v1-6-2) | Nov 27, 2026 | Fixes from your reports, a tidier Library Home, an overlay that clicks |
 | [**1.6.1**](#v1-6-1) | Nov 27, 2026 | Taskbar Preferences, readable hover rows, the dock's full friend menu |
 | [**1.6.0**](#v1-6-0) | Nov 26, 2026 | A faster client and Store, the stage's collection in Theme settings |
@@ -36,11 +37,45 @@
 
 <br>
 
+<a name="v1-6-3"></a>
+
+## 1.6.3 · Nov 28, 2026
+
+> Collection pages grow into a place of their own: a header that previews the game you point at, and Wide and List views beside the grid. Home scrolls and hovers lighter, the Store's pages restyle faster, and every window gets overlay scrollbars.
+
+**Collection pages**
+- **Header**: pointing at a cover shows that game in the header (its art, last played, achievements, friends); a new Collections tab in Theme settings sets whether the header scrolls away, folds to a band or stays, and its art.
+- **Wide view**: each game's wide header art, sharp at high DPI.
+- **List view**: a table with a column for every sort order; click a heading to sort, right-click a row for the game's menu, Play and Install in the theme's look. Big collections build and scroll smoothly.
+- **Dynamic collections**: the filter editor looks like Library Filters, across the page; the sort picker stays in the header while it's open.
+- **Ready to play**: when the Library shows only ready-to-play games, a button beside the sort picker (on Home shelves too) turns it off.
+
+**Library**
+- **Hover cards**: a card stays on its own game's cover when you move quickly; a download shows as a line under the name.
+- **Cover chips**: one progress mark for the game downloading, queued games only on hover; the release chip lines up with the sort tag.
+- **Covers**: the next rows load ahead of Steam's grids, so scrolled-to covers show at once.
+
+**Performance**
+- **Home**: no window-wide restyles while hovering covers, and no layout reads while scrolling (forced layouts ~25 to ~2 ms/s).
+- **Store**: the front page's style passes cost about a third of before.
+- **Main window**: cheaper style passes and menu checks on a big Home.
+
+**Everywhere**
+- **Scrollbars**: overlay thumbs in every window, shown while a box scrolls; no more gutters.
+
+**Fixes**
+- **Startup**: "Connecting…" no longer stays over the account chooser; four or more accounts fit on one row.
+
+**Under the hood**
+- Theme settings' picture drawings and the collection pages' parts in files of their own; the profiler's CSS probe finishes again and covers web pages.
+
+<br>
+
 <a name="v1-6-2"></a>
 
-## 1.6.2 · Nov 27, 2026
-
-> Fixes for the five bugs you reported this week, an in-game overlay whose buttons all answer the mouse, and a calmer Library Home: even spacing, sort labels written from the game, and counts that read the same everywhere.
+<details>
+<summary><b>1.6.2</b> · Nov 27, 2026 · Fixes for the five bugs you reported this week, an in-game overlay whose buttons all answer the mouse, and a calmer Library Home: even spacing, sort labels written from the game, and counts that read the same everywhere.</summary>
+<br>
 
 **Overlay**
 - **Clicks**: Back to game, Exit game and the foot of the column answer the mouse again; Steam's empty toolbar area no longer lies over them.
@@ -65,7 +100,7 @@
 - **Downloads**: the button reads "Downloading 1 of 2 · 21%", not "1 of 221%" (#18).
 - **Friend Activity**: a daily summary's picture no longer covers the friend's name, and its chip sits at the line's end (#19).
 
-<br>
+</details>
 
 <a name="v1-6-1"></a>
 
