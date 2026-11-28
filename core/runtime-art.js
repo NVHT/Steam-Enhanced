@@ -199,7 +199,13 @@
     fx.appendChild(document.createElement('b')).textContent = tier.name[0];
     return fx;
   };
-  const rarity = Object.freeze({ TIERS, tierOf, fmtPct, fx: tierFx, setTiers });
+  // A game's achievement progress as a colour: the theme's accent, easing into gold as it nears
+  // 100% (gold at 100%); done 0 to 1
+  const progressTone = (done) => {
+    const k = Math.min(1, Math.max(0, done)) ** 3;
+    return `color-mix(in srgb, var(--se-accent), var(--se-gold) ${Math.round(k * 100)}%)`;
+  };
+  const rarity = Object.freeze({ TIERS, tierOf, fmtPct, fx: tierFx, setTiers, progressTone });
 
   Object.assign(SE, {
     appStore: resolveAppStore,

@@ -391,11 +391,6 @@
 
   // Replaces Steam's ring + bar with one banner: "In progress" while unlocking, "Mastered" at 100%.
   const CUP = 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4';
-  // Theme accent while in progress, easing into gold as the game nears 100%.
-  const bannerAccent = (t) => {
-    const k = Math.min(1, Math.max(0, t)) ** 3;
-    return `color-mix(in srgb, var(--se-accent), var(--se-gold) ${Math.round(k * 100)}%)`;
-  };
 
   function listOf(parts) {
     try {
@@ -505,7 +500,7 @@
         el.__seSum = s;
         el.toggleAttribute('data-done', done);
         el.setAttribute('aria-label', `Achievements: ${s.got} of ${s.total} unlocked`);
-        el.style.setProperty('--se-banner', done ? 'var(--se-gold)' : bannerAccent(s.got / s.total));
+        el.style.setProperty('--se-banner', done ? 'var(--se-gold)' : SE.rarity.progressTone(s.got / s.total));
         el.style.setProperty('--se-pct', ((100 * s.got) / s.total).toFixed(1));
         el.innerHTML = bannerHtml(s, done);
       }
