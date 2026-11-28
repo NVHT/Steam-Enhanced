@@ -38,6 +38,7 @@
    *   content       every window but menus and notification toasts
    *   desktop       content windows minus the overlay, Big Picture, Quick Access, Main Menu,
    *                 the Games List and browser find bars
+   *   apart         desktop windows but the main one (Steam's Settings, dialogs, the theme's settings)
    *   overlay       the in-game overlay
    *   toasts        notification toasts
    *   notify        windows a friend notification can be clicked in (main, toasts, overlay, menus)
@@ -56,6 +57,7 @@
     tray: /^Menu$/,
   };
   GROUPS.tiers = { test: (title) => GROUPS.desktop.test(title) || GROUPS.overlay.test(title) };
+  GROUPS.apart = { test: (title) => GROUPS.desktop.test(title) && !GROUPS.main.test(title) };
 
   /*
    * [group, folder, files]: a feature's files, in list order. The list order is the cascade
@@ -230,8 +232,9 @@
       'search.css', 'game-properties.css',
       'game-properties-install.css', 'game-properties-extras.css', 'spacing.css',
     ]],
-    // A toast as the theme draws it, for the sample on Settings › Notifications
-    ['desktop', 'client/toasts/', ['card.css', 'card.js']],
+    // A toast as the theme draws it, for the samples on Settings › Notifications and In Game;
+    // not in the main window, where its rules cost every style pass (~2 ms on a big Home)
+    ['apart', 'client/toasts/', ['card.css', 'card.js']],
     ['desktop', 'client/settings/dialog/', [
       'shared.js', 'options.js', 'search.js', 'window.js', 'sidebar.js', 'layout.js', 'props-pages.js',
       'props-header.js', 'props.js', 'account.js', 'friends.js', 'family.js', 'security.js',

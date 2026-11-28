@@ -755,7 +755,10 @@
           await pause();
           if (Math.max(a, b) < BISECT_MIN) break;
         }
-        result.bisect.rule = rules[set[0]].slice(0, 160);
+        // Stopped under BISECT_MIN with several rules left: no one rule is to blame
+        result.bisect.rule = set.length === 1
+          ? rules[set[0]].slice(0, 160)
+          : `none alone: the cost is spread (${set.length} rules left, from: ${rules[set[0]].slice(0, 100)})`;
       } catch (error) {
         result.bisect = { file: worst.file, steps: [], rule: `failed: ${error?.message || error}` };
       }

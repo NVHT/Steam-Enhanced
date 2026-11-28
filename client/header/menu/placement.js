@@ -7,14 +7,39 @@
   const { C } = SE;
   const { patched } = ns;
 
+  const SIDEBAR_BUTTONS = `.se-menu-icon:is([data-se-icon="store"], [data-se-icon="library"], [data-se-icon="community"], [data-se-icon="profile"]), [data-se-action="add"], .${C.FocusNavigationRoot_TitleBarControls} .${C.NotificationsButton}, .${C.FocusNavigationRoot_TitleBarControls} .${C.AccountMenu}`;
+
+  /*
+   * The buttons a sidebar menu opens from, queried once per task (an update asks for every menu
+   * Steam keeps, the library's right-click menus too), and a generation that moves only when
+   * they change
+   */
+  let buttons = null;
+  let lastButtons = [];
+  let generation = 0;
+  const sidebarButtons = () => {
+    if (buttons) return buttons;
+    buttons = [...document.querySelectorAll(SIDEBAR_BUTTONS)];
+    if (buttons.length !== lastButtons.length || buttons.some((node, i) => node !== lastButtons[i])) generation++;
+    lastButtons = buttons;
+    queueMicrotask(() => { buttons = null; });
+    return buttons;
+  };
+
+  // Menus with no sidebar button, by the anchor and generation they were checked with: asked
+  // again on every watch pass, they cost a query each
+  const turnedDown = new WeakMap();
+
   function sidebarAnchor(instance) {
     const anchor = instance.position?.element;
     if (!anchor) return undefined;
-    for (const node of document.querySelectorAll(
-      `.se-menu-icon:is([data-se-icon="store"], [data-se-icon="library"], [data-se-icon="community"], [data-se-icon="profile"]), [data-se-action="add"], .${C.FocusNavigationRoot_TitleBarControls} .${C.NotificationsButton}, .${C.FocusNavigationRoot_TitleBarControls} .${C.AccountMenu}`
-    )) {
+    const list = sidebarButtons();
+    const seen = turnedDown.get(instance);
+    if (seen?.anchor === anchor && seen.generation === generation) return undefined;
+    for (const node of list) {
       if (anchor === node || anchor.contains(node) || node.contains(anchor)) return node;
     }
+    turnedDown.set(instance, { anchor, generation });
     return undefined;
   }
 
