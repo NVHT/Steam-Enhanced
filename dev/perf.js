@@ -645,9 +645,12 @@
     const els = [];
     const files = [];
     const client = document.getElementById('se-sheets');
-    if (client?.sheet && window.__seClient?.sheets?.length) {
+    // file → URL (client/loader.js keeps them in a Map, in list order)
+    const own = window.__seClient?.sheets;
+    const entries = own instanceof Map ? [...own.entries()] : Array.isArray(own) ? own : [];
+    if (client?.sheet && entries.length) {
       els.push(client);
-      files.push(...window.__seClient.sheets);
+      files.push(...entries);
     }
     for (const el of document.querySelectorAll('style[data-se-sheets]')) {
       if (!el.sheet) continue;
