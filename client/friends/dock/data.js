@@ -195,6 +195,40 @@
     };
   }
 
+  /*
+   * What the rail draws, as a cheap fingerprint: raw fields in one pass (ids, status, game,
+   * avatar hash, name; groups' and chats' unread, favorites, compact settings), none of Steam's
+   * getters or the per-friend items read() builds (~6 ms with a few hundred friends). null when
+   * Steam's stores don't answer as expected: the caller reads in full then.
+   */
+  function quickSig(a) {
+    const parts = [];
+    try {
+      const self = a.FriendStore.self?.persona;
+      parts.push(self?.m_ePersonaState, self?.m_strAvatarHash);
+      for (const f of a.FriendStore.all_friends || []) {
+        const p = f?.persona;
+        if (!p) continue;
+        const appid = p.m_unGamePlayedAppID || 0;
+        // A game without an app id (a non-Steam game) is told apart by its name
+        const game = appid || (p.is_ingame ? `n${run(() => p.GetCurrentGameName()) || ''}` : '');
+        parts.push(f.accountid, p.m_ePersonaState, game, p.m_strAvatarHash, p.m_strPlayerName);
+      }
+      for (const g of groupsOf(a)) parts.push(g.m_ulGroupID, groupUnread(g));
+      for (const fav of a.FriendStore.FavoritesStore.favorites || []) {
+        parts.push(fav?.friend?.accountid ?? `c${run(() => fav?.chat?.GetGroupID()) ?? ''}`);
+      }
+      for (const c of a.ChatStore.FriendChatStore.m_rgFriendChats || []) {
+        if (c.unread_message_count) parts.push(c.m_unAccountIDFriend, c.unread_message_count);
+      }
+      const settings = a.SettingsStore.FriendsSettings;
+      parts.push(settings?.bCompactQuickAccess, settings?.bCompactFriendsList);
+    } catch {
+      return null; /* a store not shaped as expected: read() in full instead */
+    }
+    return parts.join(',');
+  }
+
   function read() {
     const a = app();
     if (!a) return null;
@@ -258,6 +292,9 @@
     flyQuery: '',
     flyTimer: 0,
     readAt: 0,
+    // The rail's last fingerprint (quickSig) and when read() last ran in full (dock.js render)
+    quick: null,
+    fullAt: 0,
     steamMounted: false,
     steamRoot: null,
     chatContext: null,
@@ -278,6 +315,6 @@
 
   Object.assign(ns, {
     COPY, STATE, ago: SE.ago, app, closedSections, ctx, flyoutOwnedTabs, friendsOf, groupsOf, importOf,
-    managerTimers, openGames, read, state, store,
+    managerTimers, openGames, quickSig, read, state, store,
   });
 })(window.__se);

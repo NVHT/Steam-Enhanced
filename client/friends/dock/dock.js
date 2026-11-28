@@ -7,8 +7,11 @@
   if (!ns) return;
   const {
     app, chatError, closedSections, DEAD_AVATAR_LIMIT, deadAvatars, groupInitials, hideFly,
-    openGames, panelHTML, railHTML, read, showFly, showSteam, state,
+    openGames, panelHTML, quickSig, railHTML, read, showFly, showSteam, state,
   } = ns;
+
+  // A full read at least this often in the rail, for what the fingerprint leaves out (nicknames)
+  const FULL_READ_MS = 30000;
   const { live } = ns;
 
   const { C } = SE;
@@ -132,7 +135,18 @@
     if (state.destroyed) return;
     if (state.mode !== 'rail' && state.view === 'steam') return renderSteam();
     if (lazy && state.sig && state.data && performance.now() - state.readAt < 1000) return;
+    /*
+     * The rail: what it draws is fingerprinted first (quickSig). The full read builds every
+     * friend (~6 ms, every 2 s) and its signature changed with what the rail never shows (rich
+     * presence), so the rail was redrawn on most passes. A forced redraw clears state.sig.
+     */
+    if (state.mode === 'rail') {
+      const quick = quickSig(app());
+      if (quick && quick === state.quick && state.sig && state.data && performance.now() - state.fullAt < FULL_READ_MS) return;
+      state.quick = quick;
+    } else state.quick = null;
     state.readAt = performance.now();
+    state.fullAt = state.readAt;
     state.data = read();
     if (!state.data) {
       dock.hidden = true;
