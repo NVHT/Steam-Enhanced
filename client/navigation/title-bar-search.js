@@ -232,7 +232,7 @@
   /*
    * The view toggles (Recent, Ready to play, then Steam's Linux toggle and plugin toggles) sit
    * fixed inside the title-bar search, just before Filters. The field reserves the group's
-   * width in its views slot (--se-title-views-w on <body>), and the group's place follows from
+   * width in its views slot (--se-title-views-w, SE.chromeVars), and the group's place follows from
    * the field's own (title-bar.css, from --se-title-search-x and -w). Nothing is read: the
    * width comes with the group's ResizeObserver entries, written there before the frame paints;
    * measured in the title bar's pass, it and the slot's place each paid the style pass of the
@@ -242,7 +242,7 @@
     if (width === viewsWidth) return;
     viewsWidth = width;
     searchBar?.classList.toggle('se-has-views', width > 0);
-    SE.cssVar(document.body, '--se-title-views-w', width > 0 ? `${width}px` : null);
+    SE.chromeVars.set('--se-title-views-w', width > 0 ? `${width}px` : null);
     SE.attr(document.body, 'data-se-title-views', width > 0 && searchBar?.isConnected ? '' : null);
   }
 

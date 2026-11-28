@@ -19,7 +19,7 @@
   const decorated = new Map();
   const nativeClasses = [C.Button, C.AnnouncementsButton];
   const styled = new Map();
-  const savedVariables = new Map();
+  const setVariables = new Set(); // the SE.chromeVars this file wrote, cleared by destroy()
   const coloredDividers = new Set();
 
   let settingsButton;
@@ -50,13 +50,10 @@
   };
   const stripLists = new Set();
 
-  function setBodyProperty(property, value) {
-    if (!savedVariables.has(property)) {
-      savedVariables.set(property, document.body.style.getPropertyValue(property));
-    }
-    if (document.body.style.getPropertyValue(property) !== value) {
-      document.body.style.setProperty(property, value);
-    }
+  // Scoped to the boxes that read them (SE.chromeVars): on <body> each change restyled the window
+  function setChromeVar(property, value) {
+    setVariables.add(property);
+    SE.chromeVars.set(property, value);
   }
 
   function makeActionButton(key, label, onActivate) {
@@ -320,8 +317,8 @@
         }
       }
 
-      setBodyProperty('--se-announcement-header-surface', headerSurface);
-      setBodyProperty('--se-announcement-color', getComputedStyle(announcement).color);
+      setChromeVar('--se-announcement-header-surface', headerSurface);
+      setChromeVar('--se-announcement-color', getComputedStyle(announcement).color);
     };
 
     measure();
@@ -396,7 +393,7 @@
     const rect = home.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
     for (const [key, number] of Object.entries({ width: rect.width, height: rect.height })) {
-      setBodyProperty(`--se-steam-home-${key}`, `${number}px`);
+      setChromeVar(`--se-steam-home-${key}`, `${number}px`);
     }
   }
 
@@ -919,10 +916,8 @@
     for (const [element, classes] of styled) {
       element.classList.remove('se-native-header-button', ...classes);
     }
-    for (const [property, value] of savedVariables) {
-      if (value) document.body.style.setProperty(property, value);
-      else document.body.style.removeProperty(property);
-    }
+    for (const property of setVariables) SE.chromeVars.set(property, null);
+    setVariables.clear();
     delete window.__seHeaderActions;
   };
 

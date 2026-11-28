@@ -248,7 +248,7 @@ html body.se-header-actions-ready {
      options/appearance/rail-labels.css); the title bar's buttons keep the plain gap */
   --se-rail-label-room: 0px;
   /* The title-bar search field, and the Filters panel under it: centred until title-bar.js
-     measures its place into <body> */
+     measures its place (SE.chromeVars, on the boxes that read it) */
   --se-title-search-w: min(600px, calc(100vw - 520px));
   --se-title-search-x: calc(50vw - var(--se-title-search-w) / 2);
   /* The tools inside it: the game-type scope chip at its start, Filters at its end */

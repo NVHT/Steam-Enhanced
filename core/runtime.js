@@ -653,6 +653,53 @@
   };
 
   /*
+   * Custom properties for a few boxes, in one rule of a <style> of their own (`id`) aimed at
+   * those boxes (`scopes`, selectors) at no weight (:where()), so any rule of the theme on the same
+   * box still wins, as it won over the inherited value. On <body> an inherited value restyled
+   * the whole window per change; here only the scoped boxes and what they hold. `set(name,
+   * value)` (null or '' removes), `get(name)`, `clear()`.
+   */
+  const scopedVars = (id, scopes) => {
+    const values = new Map();
+    let sheet = null;
+    const selector = scopes.map((scope) => `:where(${scope})`).join(',');
+    const write = () => {
+      const text = values.size ? `${selector}{${[...values].map(([k, v]) => `${k}:${v}`).join(';')}}` : '';
+      if (!sheet) {
+        if (!text) return;
+        sheet = document.createElement('style');
+        sheet.id = id;
+      }
+      if (!sheet.isConnected) document.head.append(sheet);
+      if (sheet.textContent !== text) sheet.textContent = text;
+    };
+    return {
+      set(name, value) {
+        if (value == null || value === '') {
+          if (!values.delete(name)) return;
+        } else {
+          if (values.get(name) === String(value)) return;
+          values.set(name, String(value));
+        }
+        write();
+      },
+      get: (name) => values.get(name) ?? null,
+      clear() {
+        values.clear();
+        write();
+      },
+    };
+  };
+
+  /*
+   * The title bar's measured sizes (the search box's place, the views' and brand's widths, the
+   * Steam button's, the announcement colours: title-bar.js, title-bar-search.js,
+   * header-actions.js), read in the title bar, the Library sidebar's header (its search box and
+   * Filters panel) and Friends Panel's root
+   */
+  const chromeVars = scopedVars('se-chrome-vars', [`.${C.TopBar}`, '.se-sidebar-icons', '#sfp-root']);
+
+  /*
    * Elements' rects without a layout of their own: an IntersectionObserver's first entries,
    * taken at the window's next rendering. Read at once, or even right after layout, they paid the
    * layout Steam leaves pending while it builds a page or as a scroll ends (~30-50 ms on Home).
@@ -974,6 +1021,8 @@
     settled,
     scrolling,
     rectsOf,
+    scopedVars,
+    chromeVars,
     poll,
     inside,
     attempt,

@@ -176,7 +176,7 @@
   function writeListBrandWidth(width) {
     if (!width || width === listBrandWidth) return;
     listBrandWidth = width;
-    SE.cssVar(document.body, '--se-list-brand-w', `${width}px`);
+    SE.chromeVars.set('--se-list-brand-w', `${width}px`);
   }
 
   function totalLibraryGameCount() {
@@ -351,8 +351,9 @@
   /*
    * The search's place, measured: the middle of the title bar between what the list header
    * holds (the game list's column, or the Steam button) and the status
-   * buttons, centred when there is room. Written only when it changes, on <body>: the
-   * game-type chip and Steam's Filters panel, inside the list, line up with it.
+   * buttons, centred when there is room. Written only when it changes, for the title bar and
+   * the list's header (SE.chromeVars): the game-type chip and Steam's Filters panel, inside the
+   * list, line up with it.
    */
   const TITLE_GAP = 12;
   const SEARCH_MIN = 240;
@@ -379,8 +380,8 @@
     if (!metrics) {
       if (titleKey) {
         titleKey = '';
-        SE.cssVar(document.body, '--se-title-search-x', null);
-        SE.cssVar(document.body, '--se-title-search-w', null);
+        SE.chromeVars.set('--se-title-search-x', null);
+        SE.chromeVars.set('--se-title-search-w', null);
       }
       return;
     }
@@ -395,8 +396,8 @@
     const key = `${x}|${width}`;
     if (key === titleKey) return;
     titleKey = key;
-    SE.cssVar(document.body, '--se-title-search-x', `${x}px`);
-    SE.cssVar(document.body, '--se-title-search-w', `${width}px`);
+    SE.chromeVars.set('--se-title-search-x', `${x}px`);
+    SE.chromeVars.set('--se-title-search-w', `${width}px`);
   }
 
   /* The game-type menu's total, from its rows (client/navigation/title-bar-tips.js) */
@@ -414,7 +415,7 @@
     syncTitleBar(null, false);
     placeListBrand(null);
     listBrandWidth = -1;
-    SE.cssVar(document.body, '--se-list-brand-w', null);
+    SE.chromeVars.set('--se-list-brand-w', null);
     listToggleBtn?.remove();
     topBtn?.remove();
     listResize?.handle.remove();
