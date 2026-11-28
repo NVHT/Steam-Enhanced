@@ -272,8 +272,8 @@
     ]);
   };
 
-  // The account chooser: two saved accounts and Add Account
-  const chooserScreen = () => {
+  // The account chooser: saved accounts (two, or `more` past those) and Add Account
+  const chooserScreen = ({ more = 0 } = {}) => {
     const user = (persona, accountName) => el('div', [K.user, K.userExisting], [
       el('div', [K.userIcon], [
         el('img', [], [], { src: AVATAR, alt: '' }),
@@ -290,6 +290,7 @@
           el('div', [K.userList], [
             user(PERSONA, ACCOUNT),
             user('Second Player', 'secondaccount'),
+            ...Array.from({ length: more }, (_, i) => user(`Player ${i + 3}`, `account${i + 3}`)),
             el('div', [K.user, K.userNew], [
               el('div', [K.userIcon], [el('div')]),
               el('div', [K.userName, K.userPersona], ['Add Account']),
@@ -356,7 +357,8 @@
     ['Signing in', () => statusScreen(LOGIN_STATE.server), LOGIN_STATE.server],
     ['Library', () => statusScreen(LOGIN_STATE.library), LOGIN_STATE.library],
     ['Shutting down', () => statusScreen(LOGIN_STATE.shutdown), LOGIN_STATE.shutdown],
-    ['Accounts', chooserScreen],
+    ['Accounts', () => chooserScreen()],
+    ['Many accounts', () => chooserScreen({ more: 3 })],
     ['Sign in', () => signInScreen()],
     ['Wrong password', () => signInScreen({ wrong: true })],
     ['Connection problem', () => failureScreen(FAILURE.network)],
