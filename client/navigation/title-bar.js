@@ -13,7 +13,9 @@
    * Geometry (the list's edges, the title bar's lockup and status buttons, the view toggles) is
    * read only after something that can move it: a watched box resizing, the window resizing, or
    * a different list, title bar or list state. The rail's pass runs on every class change in
-   * the window; the other passes reuse the last reads, so they force no layout.
+   * the window; the other passes reuse the last reads, so they force no layout. The reads come
+   * from the next rendering (SE.rectsOf, requestGeometry) and run the pass again: made in the
+   * pass, after its own writes, they forced a layout of them (~40-50 ms each at startup).
    */
   let geometryDirty = true;
   let geometryKey = [];
@@ -36,6 +38,7 @@
   };
   let listRect = null;
   let titleMetrics = null;
+  let geometryRead = null; // SE.rectsOf's handle while the rects are on their way
 
   // Game list header metrics and collapse toggle
   const LIST_SELECTOR = `.${C.GameListHomeAndSearch_Container}`;
@@ -140,7 +143,7 @@
    * list shows), drawn over
    * Steam's own button, which title-bar.css stretches to the lockup's width so clicks,
    * hover and the Steam menu stay Steam's. Its width (it follows the font) is measured with the
-   * title bar (measureTitleBar) and written only when it changes.
+   * title bar (requestGeometry) and written only when it changes.
    */
   function placeListBrand(topBar, stat = '') {
     if (!topBar) {
@@ -228,15 +231,43 @@
     if (key.some((part, i) => part !== geometryKey[i])) {
       geometryKey = key;
       geometryDirty = true;
+      // The list hidden or gone: nothing to wait for
+      if (!list || hidden) listRect = null;
     }
-    const measure = geometryDirty;
-    if (measure) listRect = list && !hidden ? list.getBoundingClientRect() : null;
     const rect = listRect;
     const isVisible = !!rect && rect.width > 0 && rect.height > 0;
     if (isVisible) {
       listRight = Math.round(rect.right);
     }
-    return { measure, isVisible };
+    return { isVisible };
+  }
+
+  /*
+   * The list's rect and the title bar's (its lockup, Steam's button, the status buttons), from
+   * the next rendering, then the pass again with them. One read in flight; a change meanwhile
+   * asks again once it lands.
+   */
+  function requestGeometry(list, hidden, topBar) {
+    if (geometryRead) return;
+    geometryDirty = false;
+    const brand = listBrand?.isConnected ? listBrand : null;
+    const steam = topBar?.querySelector(`.${C.RootMenuBar}`) || null;
+    const controls = topBar?.querySelector(`.${C.FocusNavigationRoot_TitleBarControls}`) || null;
+    const parts = [list && !hidden ? list : null, brand, steam, controls];
+    const els = parts.filter(Boolean);
+    if (!els.length) {
+      listRect = null;
+      titleMetrics = null;
+      return;
+    }
+    geometryRead = SE.rectsOf(els, (rects) => {
+      geometryRead = null;
+      const rectOf = (el) => (el ? rects[els.indexOf(el)] || null : null);
+      const [listBox, brandBox, steamBox, controlsBox] = parts.map(rectOf);
+      listRect = listBox;
+      titleMetrics = topBar ? titleMetricsOf(brandBox, steamBox, controlsBox) : null;
+      ns.schedule();
+    });
   }
 
   // The view's game count on the list header's picker; returns the lockup's stat text
@@ -318,7 +349,7 @@
     const downloadsList = window.__seDownloads?.library;
     const list = downloadsList || document.querySelector(LIST_SELECTOR);
     const topBar = document.querySelector(`.${C.TopBar}`);
-    const { measure, isVisible } = readListGeometry(hidden, downloadsList, list, topBar);
+    const { isVisible } = readListGeometry(hidden, downloadsList, list, topBar);
 
     syncListHandle(list, isVisible);
     if (isVisible !== document.body.hasAttribute('data-se-list')) {
@@ -337,15 +368,16 @@
     // A new total changes the lockup's width
     const restated = placeListBrand(topBar, statText);
     watchSize(listBrand?.isConnected ? listBrand : null);
-    // One read for the title bar, after every write above; what it decides is written after
-    if (measure || restated) titleMetrics = topBar ? measureTitleBar(topBar) : null;
+    // The geometry to read again (a new total changes the lockup's width): from the next
+    // rendering, after every write above; this pass goes on with the last reads
+    if (restated) geometryDirty = true;
+    if (geometryDirty) requestGeometry(list, hidden, topBar);
     const metrics = titleMetrics;
     writeListBrandWidth(metrics?.brandWidth);
     syncTitleBar(metrics, isVisible);
     // The toggles go in the search's views slot (title-bar.css places it)
     const views = list?.querySelector(`.${C.CheckboxWithImage}`)?.parentElement?.parentElement;
     ns.search.syncViews(isVisible && !downloadsList ? views : null);
-    geometryDirty = false;
   }
 
   /*
@@ -361,14 +393,12 @@
   let titleKey = '';
 
   /*
-   * The title bar's reads, together: the lockup, and the status buttons. Steam's button sits
-   * under the lockup at its width (title-bar.css), so it's measured only when the lockup isn't
-   * (its width would be the one about to change).
+   * The title bar's measures, from the lockup's, Steam's button's and the status buttons' rects
+   * (requestGeometry). Steam's button sits under the lockup at its width (title-bar.css), so it
+   * counts only when the lockup doesn't.
    */
-  function measureTitleBar(topBar) {
-    const brand = listBrand?.isConnected ? listBrand.getBoundingClientRect() : null;
-    const steam = brand?.width ? null : topBar.querySelector(`.${C.RootMenuBar}`)?.getBoundingClientRect();
-    const controls = topBar.querySelector(`.${C.FocusNavigationRoot_TitleBarControls}`)?.getBoundingClientRect();
+  function titleMetricsOf(brand, steamBox, controls) {
+    const steam = brand?.width ? null : steamBox;
     return {
       brandWidth: brand?.width ? Math.ceil(brand.width) : 0,
       left: brand?.width ? brand.right : steam?.width ? steam.right : 0,
@@ -412,6 +442,8 @@
 
   function cleanup() {
     geometryDirty = true;
+    geometryRead?.cancel();
+    geometryRead = null;
     syncTitleBar(null, false);
     placeListBrand(null);
     listBrandWidth = -1;
