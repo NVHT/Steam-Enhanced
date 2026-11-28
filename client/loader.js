@@ -128,7 +128,7 @@
       'collections-preview.js', 'collections-art.css', 'collections-art.js', 'collections-list.js',
       'collections-all.js',
     ]],
-    ['main', 'client/library/', ['cover-state.css', 'cover-state.js']],
+    ['main', 'client/library/', ['cover-state.css', 'cover-state.js', 'cover-prefetch.js']],
     // Started on a Store or Community page: the Library rendered once, so its list is beside it
     ['main', 'client/library/', ['start-on-page.js']],
     // The library's right-click menus (games, collections, Home's updates and shelves): part of the Steam menu's patching

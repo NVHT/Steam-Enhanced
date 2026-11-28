@@ -26,7 +26,9 @@
     app.visible_in_game_list !== false &&
     !(collections && run(() => collections.BIsHidden(app.appid)));
 
-  const coverURLs = (app, store) => {
+  // { steam: true }: only Steam's own sources, as its cover asks for them (its custom art, the
+  // cached copy, the CDN), so a copy loaded ahead is the one Steam's image finds in the cache
+  const coverURLs = (app, store, { steam = false } = {}) => {
     const appStore = store || resolveAppStore();
     const urls = [];
     const push = (val) => {
@@ -38,6 +40,7 @@
       push(run(() => appStore.GetCachedVerticalCapsuleURL(app)));
       push(run(() => appStore.GetVerticalCapsuleURLForApp(app)));
     }
+    if (steam) return [...new Set(urls)];
     if (app?.appid) {
       urls.push(
         `/assets/${app.appid}/library_600x900.jpg`,
