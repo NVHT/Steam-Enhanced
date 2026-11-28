@@ -132,14 +132,15 @@
  * !important: beats library-covers.css's banner placement (display: flex on
  * AppPortraitBannerContainer).
  */
+/* The cover's top chips' look and line (Home's sort tag, a collection's state chip): 24 px, 10 px down */
 .se-cover-release {
   position: absolute;
   inset-inline-start: 6px;
-  top: 6px;
+  top: 10px;
   z-index: var(--se-z-raised-3);
   box-sizing: border-box;
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
   border-radius: var(--se-radius-sm);
   background: color-mix(in srgb, var(--se-bg-ink) 80%, transparent);
   box-shadow: inset 0 0 0 1px var(--se-white-12);
@@ -151,8 +152,8 @@
   position: absolute;
   inset: 0;
   background: currentColor;
-  -webkit-mask: var(--se-icon-sparkle) center / 18px no-repeat;
-  mask: var(--se-icon-sparkle) center / 18px no-repeat;
+  -webkit-mask: var(--se-icon-sparkle) center / 14px no-repeat;
+  mask: var(--se-icon-sparkle) center / 14px no-repeat;
 }
 
 .se-cover-release[data-kind="soon"] {

@@ -149,7 +149,8 @@
   box-sizing: border-box;
   width: auto !important;
   min-width: 0;
-  max-width: calc(100% - 50px);
+  /* Short of the release chip: its 6 px inset, 24 px and a 6 px gap, and the right inset */
+  max-width: calc(100% - 42px);
   height: 24px;
   margin: 0 !important;
   padding: 0 var(--se-space-2) !important;
