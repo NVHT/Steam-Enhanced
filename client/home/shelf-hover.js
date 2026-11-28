@@ -87,20 +87,6 @@
     return { duration: still ? 0 : tokens.duration, easing: tokens.easing };
   };
 
-  /*
-   * Elements' rects without a layout of their own: an IntersectionObserver's first entries, taken
-   * at the window's next rendering. Read at once, or even right after layout, they paid the style
-   * pass Steam's shelves leave as a scroll ends (~50 ms each). fn gets them in els' order.
-   */
-  const rectsOf = (els, fn) => {
-    const io = new IntersectionObserver((entries) => {
-      io.disconnect();
-      const rects = new Map(entries.map((entry) => [entry.target, entry.boundingClientRect]));
-      fn(els.map((el) => rects.get(el)));
-    });
-    for (const el of els) io.observe(el);
-    return { cancel: () => io.disconnect() };
-  };
 
   const slide = (items, dx, { contents, options }) =>
     items.flatMap((item) => movers(item, contents)).map((el) =>
@@ -142,7 +128,7 @@
     peek = { shelf, box, slid };
   };
 
-  let placing = null; // rectsOf's handle while hot's place waits for the next rendering
+  let placing = null; // SE.rectsOf's handle while hot's place waits for the next rendering
 
   const releaseHot = () => {
     placing?.cancel();
@@ -176,7 +162,7 @@
 
   /*
    * The card's place, from the cover entered, held still first so it's read where it stays. Read
-   * from the next rendering (rectsOf): read at once, the still mark's style pass and a layout of
+   * from the next rendering (SE.rectsOf): read at once, the still mark's style pass and a layout of
    * all of Home were paid then, per cover entered and after each scroll
    */
   const setHot = (cover) => {
@@ -185,7 +171,7 @@
     cover.setAttribute(STILL, '');
     const shelf = cover.closest(`.${C.Showcase}`);
     if (!shelf) return;
-    placing = rectsOf([cover, shelf], ([box, shelfBox]) => {
+    placing = SE.rectsOf([cover, shelf], ([box, shelfBox]) => {
       placing = null;
       if (hot !== cover || !cover.isConnected || !box || !shelfBox) return;
       placeHot(cover, box, shelfBox);

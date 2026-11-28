@@ -3,9 +3,9 @@
  * (Steam's ShowcaseGrid, justify-content: space-between), so its gap follows the window; Recent
  * Games and Play Next keep a fixed 16 px between items (their margins). The grid's gap is read
  * from its first two covers and given to them as --se-shelf-gap on Home's own root (.LibraryHome,
- * so only Home restyles; client/home/home-shelves.css). Read in the ResizeObserver's callback,
- * once layout is done (no forced layout while Home is still building), and only when the grid
- * changes width.
+ * so only Home restyles; client/home/home-shelves.css). Read when the grid changes width, from
+ * the next rendering (SE.rectsOf): read in the ResizeObserver's callback, the rects paid the
+ * layout Steam leaves pending while it builds Home (~30 ms per return to Home).
  */
 ((SE) => {
   window.__seShelfSpacing?.destroy();
@@ -17,15 +17,22 @@
   let host = null; // the element holding --se-shelf-gap
 
   // The gap between the grid's first two covers, while no cover is open (a hover card moves them)
+  let reading = null; // SE.rectsOf's handle while the covers' rects are on their way
   const measure = () => {
     if (!observed?.isConnected || document.querySelector('[data-se-peek]')) return;
     const [a, b] = observed.querySelectorAll(BOX);
     if (!a || !b) return;
-    const first = a.getBoundingClientRect();
-    const second = b.getBoundingClientRect();
+    reading?.cancel();
+    reading = SE.rectsOf([a, b], ([first, second]) => {
+      reading = null;
+      if (first && second) apply(first, second);
+    });
+  };
+
+  const apply = (first, second) => {
     // Not drawn (Steam's Home hidden under the theme's Home stage): every cover 0 wide, a gap of
     // 0 that stayed once Steam's Home came back. Measured again when the grid gets its width.
-    if (!first.width || Math.abs(first.top - second.top) > 1) return;
+    if (!observed?.isConnected || !first.width || Math.abs(first.top - second.top) > 1) return;
     const next = observed.closest('.LibraryHome') || document.documentElement;
     if (host && host !== next) host.style.removeProperty('--se-shelf-gap');
     host = next;
@@ -50,6 +57,7 @@
     destroy() {
       watcher.disconnect();
       resize.disconnect();
+      reading?.cancel();
       host?.style.removeProperty('--se-shelf-gap');
       delete window.__seShelfSpacing;
     },

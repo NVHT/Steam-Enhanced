@@ -653,6 +653,22 @@
   };
 
   /*
+   * Elements' rects without a layout of their own: an IntersectionObserver's first entries,
+   * taken at the window's next rendering. Read at once, or even right after layout, they paid the
+   * layout Steam leaves pending while it builds a page or as a scroll ends (~30-50 ms on Home).
+   * fn gets them in els' order. Returns `{ cancel() }`.
+   */
+  const rectsOf = (els, fn) => {
+    const io = new IntersectionObserver((entries) => {
+      io.disconnect();
+      const rects = new Map(entries.map((entry) => [entry.target, entry.boundingClientRect]));
+      run(() => fn(els.map((el) => rects.get(el))));
+    });
+    for (const el of els) io.observe(el);
+    return { cancel: () => io.disconnect() };
+  };
+
+  /*
    * fn runs right after this window's next layout (afterLayout on <html>, which always has a
    * box), for timer-driven visibility and geometry reads: a timer lands mid-build as often as
    * not, and its read paid the pending style pass. While the window scrolls it waits for the
@@ -957,6 +973,7 @@
     afterLayout,
     settled,
     scrolling,
+    rectsOf,
     poll,
     inside,
     attempt,
