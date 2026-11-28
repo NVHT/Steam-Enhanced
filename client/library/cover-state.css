@@ -62,6 +62,12 @@
   color: var(--se-accent);
 }
 
+/* The ring is the cover's download progress: Steam's own bar under the cover (UninstalledBar,
+   shown while downloading: sp.css .BarDownloading) goes where the chip is drawn */
+.WYgDg9NyCcMIVuMyZ_NBC:has(> .se-cover-chip) .kX-tIJx4a9vKVuUkKJARv {
+  display: none;
+}
+
 /* The update ring: how far the active download got, whole and faint for a queued one */
 .se-cover-chip[data-state="update"]::before {
   content: "";
@@ -98,11 +104,16 @@
 
 /*
  * Steam's cover buttons (Play, Install: growing across the cover on hover, client/home/
- * home-shelves.css; the install mark of Recent Games and Play Next) sit under the chip, sized
- * and placed as it and drawn as nothing, so they never show; the chip takes the click first. !important and the second
- * :not(#…): beat home-shelves.css's hover rules (their own !important, :not(#se-none)).
+ * home-shelves.css, client/library/library-covers.css; the install mark of Recent Games and Play
+ * Next) sit under the chip, sized and placed as it and drawn as nothing, so they never show; the
+ * chip takes the click first. Matched by their own classes as well as Home's mark
+ * ([data-se-cover-btn], home-shelves.js): a collection page's or the grid's buttons aren't
+ * marked, and showed at rest beside a chip shown on hover. !important and the second :not(#…):
+ * beat those files' rules (their own !important, :not(#se-none)).
  */
-.WYgDg9NyCcMIVuMyZ_NBC:has(> .se-cover-chip) [data-se-cover-btn]:not(#se-none):not(#se-chip) {
+.WYgDg9NyCcMIVuMyZ_NBC:has(> .se-cover-chip) [data-se-cover-btn]:not(#se-none):not(#se-chip),
+.WYgDg9NyCcMIVuMyZ_NBC:has(> .se-cover-chip) ._3AjoLnMNKxYmNTGTJCLfgs:not(#se-none):not(#se-chip),
+.WYgDg9NyCcMIVuMyZ_NBC:has(> .se-cover-chip) ._8YrRmy_c6O0FCxFT8gjqo:not(#se-none):not(#se-chip) {
   inset-inline-start: calc(var(--se-cl, 0px) + 6px) !important;
   bottom: calc(var(--se-cb, 0px) + 6px) !important;
   width: 32px !important;

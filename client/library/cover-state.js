@@ -156,7 +156,10 @@
         const state = stateOf(cover.app, queue);
         SE.attr(cover.chip, 'data-state', state);
         SE.attr(cover.chip, 'data-se-tip', TIPS[state] || null);
-        const progress = cover.app.appid === queue.active && queue.percent != null ? `${queue.percent}%` : null;
+        // The game downloading now (data-active): with chips on hover, its chip alone stays at rest
+        const active = cover.app.appid === queue.active;
+        SE.attr(cover.chip, 'data-active', active ? '' : null);
+        const progress = active && queue.percent != null ? `${queue.percent}%` : null;
         if (progress) cover.chip.style.setProperty('--se-chip-progress', progress);
         else cover.chip.style.removeProperty('--se-chip-progress');
       } else if (cover.chip) {
