@@ -449,6 +449,7 @@
     ShowcaseHeader: '_23SnllqT_AqZ1C_QHcNQ4Z',
     ShowcaseOuter: '_2tC_c87MH67xQM7Y0pVyXm',
     ShowGameLogo: '_3KwfoP3QLtY80hx0gtZBZ4',
+    ShowingReadyToPlay: '_38IOu1p2yIVM7uP-dMWew6',
     SideBySide: '_26GwL4e6kWGCQPYX9_ZAC8',
     SignInButtonContainer: '_4f0Ay_i8qJK_OGchfnznu',
     SingleStat: '_26UBk-6weCeV-VClfXNWJZ',

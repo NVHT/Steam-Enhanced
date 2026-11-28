@@ -516,3 +516,55 @@
 }
 
 /* Downloads page: client/downloads/downloads.css */
+
+/*
+ * Ready to play only (client/library/ready-filter.js): Steam's sign that the Library's filter is
+ * on, a shelf's play icon and a collection page's "Showing ready to play only" line, drawn as
+ * one icon button that turns it off. The theme's icon in the accent (the filter is on); Steam's
+ * icon and words hidden (the words stay its label). :not(#se-none): over Steam's
+ * ShowingReadyToPlay line (uppercase, accent; steamui sp.css)
+ */
+[data-se-ready-off]:not(#se-none) {
+  box-sizing: border-box;
+  flex: none;
+  width: var(--se-hit);
+  height: var(--se-hit);
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--se-radius-sm);
+  background: var(--se-surface-2);
+  font-size: 0;
+  letter-spacing: 0; /* Steam's 1px would keep its hidden words 26 px wide, squeezing the icon */
+  white-space: nowrap;
+  color: var(--se-accent);
+  cursor: pointer;
+  transition: background var(--se-dur) var(--se-ease);
+}
+
+[data-se-ready-off] > svg {
+  display: none;
+}
+
+[data-se-ready-off]::before {
+  content: '';
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--se-icon-ready) center / contain no-repeat;
+}
+
+[data-se-ready-off]:hover {
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+}
+
+[data-se-ready-off]:focus-visible {
+  outline: var(--se-focus-outline);
+  outline-offset: var(--se-focus-offset);
+}

@@ -971,3 +971,13 @@ img._2IYf7aM4eYQ2Oh-ntmzHbm._3VOR2AeYATx3qSE0I-Pm-5 {
   object-position: center !important;
 }
 
+/*
+ * A shelf's ready to play button (client/library/library.css) right after the sort picker, as
+ * on a collection page: order 3 with the page buttons, ahead of them in Steam's markup
+ * (client/library/sort-segments.css orders the header); the toolbar's 8 px from the picker, as
+ * the Collapser (the header's gap is 16)
+ */
+._23SnllqT_AqZ1C_QHcNQ4Z > [data-se-ready-off]:not(#se-none) {
+  order: 3;
+  margin-inline-start: calc(var(--se-space-2) - var(--se-space-4));
+}
