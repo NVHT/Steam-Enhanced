@@ -92,21 +92,16 @@
     }
   };
 
-  const offsetLeftFromRoot = (el) => {
-    let x = 0;
-    for (let cur = el; cur; cur = cur.offsetParent) {
-      x += cur.offsetLeft + (cur.clientLeft || 0);
-    }
-    return x;
-  };
-
   /*
-   * Reads only; the writes are applied by applyShelfShifts() after every read of the frame.
    * A shelf is measured once (by its cover box), and again after a window resize or its first
-   * cover's image loading:
-   * the pass also runs on every change while a big shelf scrolls (Home's Uncategorized, its covers
-   * drawn and dropped), and measuring each time forced a layout in every pass.
+   * cover's image loading: the pass also runs on every change while a big shelf scrolls (Home's
+   * Uncategorized, its covers drawn and dropped), and measuring each time forced a layout in
+   * every pass. The rects come from the next rendering (SE.rectsOf) and the shifts are applied
+   * there: read in the pass, they paid the layout Steam leaves pending while it builds Home (up
+   * to ~85 ms, the pass's one long task). A shelf seen before takes its known shift at once
+   * (applyKnownShifts).
    */
+  const shiftReads = new Set(); // SE.rectsOf handles still on their way, cancelled by destroy()
   const measuredShift = new WeakSet(); // shelves' cover boxes measured
   let shiftsStale = false;
   /*
@@ -128,11 +123,11 @@
   const measureShelfShifts = () => {
     if (SE.scrolling?.()) {
       deferMeasure();
-      return [];
+      return;
     }
     const stale = shiftsStale;
     shiftsStale = false;
-    const measurements = [];
+    const found = [];
     for (const shelf of document.querySelectorAll(SHELF_SELECTOR)) {
       // Under the Home stage Steam's Home isn't drawn, and in reorder mode a shelf shows only
       // its card (client/home/shelf-arrange.js): nothing to align.
@@ -147,19 +142,25 @@
       if (!coversContainer) continue;
       if (!stale && measuredShift.has(coversContainer)) continue;
       measuredShift.add(coversContainer);
-
-      const appliedShift = parseFloat(coversContainer.style.getPropertyValue('--se-cover-shift')) || 0;
-      const shelfPaddingLeft = parseFloat(getComputedStyle(shelf).paddingLeft) || 0;
-      const strayGap = offsetLeftFromRoot(firstCover) - offsetLeftFromRoot(shelf) - shelfPaddingLeft;
-      const targetShift = Math.round(appliedShift + strayGap);
-      measurements.push([
-        shelf,
-        coversContainer,
-        appliedShift,
-        targetShift > 0 && targetShift <= 24 ? targetShift : 0,
-      ]);
+      found.push([shelf, coversContainer, firstCover]);
     }
-    return measurements;
+    if (found.length) {
+      const read = SE.rectsOf(found.flatMap(([shelf, , firstCover]) => [shelf, firstCover]), (rects) => {
+        shiftReads.delete(read);
+        const measurements = [];
+        found.forEach(([shelf, coversContainer], i) => {
+          const [shelfRect, coverRect] = [rects[2 * i], rects[2 * i + 1]];
+          if (!shelfRect || !coverRect || !shelf.isConnected) return;
+          const appliedShift = parseFloat(coversContainer.style.getPropertyValue('--se-cover-shift')) || 0;
+          const shelfPaddingLeft = parseFloat(getComputedStyle(shelf).paddingLeft) || 0;
+          const strayGap = coverRect.left - shelfRect.left - shelfPaddingLeft;
+          const targetShift = Math.round(appliedShift + strayGap);
+          measurements.push([shelf, coversContainer, appliedShift, targetShift > 0 && targetShift <= 24 ? targetShift : 0]);
+        });
+        applyShelfShifts(measurements);
+      });
+      shiftReads.add(read);
+    }
   };
 
   /*
@@ -464,7 +465,7 @@
   const update = () => {
     frame = 0;
     try {
-      const shifts = measureShelfShifts();
+      measureShelfShifts();
       const plan = measureCoverButtons();
       deduplicateEventDates();
       shortenEventKinds();
@@ -472,7 +473,6 @@
       syncCarouselCounts();
       portraitLeads();
       leadDates();
-      applyShelfShifts(shifts);
       placeCoverButtons(plan);
     } catch { /* one step failing (Steam's markup changed) leaves the others running */ }
   };
@@ -515,6 +515,8 @@
   window.__seHomePolish = {
     destroy() {
       stopped = true;
+      for (const read of shiftReads) read.cancel();
+      shiftReads.clear();
       observer?.disconnect();
       earlyObserver?.disconnect();
       io?.disconnect();
