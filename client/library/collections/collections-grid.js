@@ -1,7 +1,8 @@
 /*
- * Continues client/library/collections/collections.js: a collection's covers in Grid view. Each
- * cover gets its name and a line under it (Steam's rows grown to make room), its state chip and
- * friends playing in its top corners; Steam's sections sit side by side, each with its count.
+ * Continues client/library/collections/collections.js: a collection's covers in Grid and Wide
+ * view. Each cover gets its name and a line under it (Steam's rows grown to make room), its state
+ * chip and friends playing in its top corners; Steam's sections sit side by side, each with its
+ * count. Wide: each cover the game's header art, two covers and the gap between them across.
  */
 ((SE) => {
   const P = window.__seCollectionsParts;
@@ -41,23 +42,65 @@
   const realProps = new WeakMap(); // grid → () => Steam's props
   const appidOfChild = (child) => Number(String(child?.key || '').replace('app_list_', ''));
 
+  /*
+   * Wide view: the same accessor hands back a header capsule's size (460 × 215) two covers and the
+   * gap wide, and its own count across. Steam counts the columns from the cover's width a level up
+   * (CSSGrid, out of reach), so the count comes from Steam's own measure (CSSGrid_Measure, the
+   * grid's sibling) through a ResizeObserver; half Steam's count until it has reported. Steam
+   * spreads a row's spare room into the gaps (space-between, sp.css), up to a wide cover's width:
+   * a full row's covers grow to fill it instead. A section with room to spare is sized to its
+   * covers (sizeSection), so its covers keep their width (grown, they'd widen it on every pass).
+   */
+  const HEADER_RATIO = 215 / 460;
+  let wide = false;
+  const measured = new WeakMap(); // grid → its measure's width
+  const measureGrid = new WeakMap(); // measure element → grid
+  const gridMeasure = new WeakMap(); // grid → its measure element (let go with the grid)
+  const measures = new ResizeObserver((entries) => {
+    for (const { target, contentRect } of entries) {
+      const grid = measureGrid.get(target);
+      if (!grid || measured.get(grid) === contentRect.width) continue;
+      measured.set(grid, contentRect.width);
+      const g = wide && run(() => grid.m_elGrid.current);
+      if (g) relayout(grid, g);
+    }
+  });
+
+  function wideProps(grid, p) {
+    const gap = p.gridColumnGap || 0;
+    const scale = p.scaleGridItems || 1;
+    const min = 2 * p.childWidth * scale + gap;
+    const n = Math.max(1, p.childElements?.length || 0);
+    const measure = measured.get(grid);
+    const room = measure == null ? null : measure - (p.paddingLeft || 0) - (p.paddingRight || 0);
+    const fits = Math.max(1, (room == null ? Math.floor(p.iItemsPerRow / 2) : Math.floor((room + gap) / (min + gap))) || 1);
+    const across = Math.min(n, fits);
+    const w = room != null && fits < n ? Math.max(min, Math.floor((room - (across - 1) * gap) / across)) : min;
+    return {
+      ...p,
+      childWidth: w / scale,
+      childHeight: (w * HEADER_RATIO) / scale,
+      iItemsPerRow: across,
+    };
+  }
+
   function filterProps(grid) {
     let real = grid.props;
     let view = null;
-    let viewOf = null;
-    let viewVersion = -1;
+    let viewKey = '';
     realProps.set(grid, () => real);
     Object.defineProperty(grid, 'props', {
       configurable: true,
       get() {
         const keep = P.filter?.keep;
-        if (!keep || !Array.isArray(real?.childElements)) return real;
-        if (viewOf !== real || viewVersion !== P.filter.version) {
-          viewOf = real;
-          viewVersion = P.filter.version;
-          view = { ...real, childElements: real.childElements.filter((child) => keep.has(appidOfChild(child))) };
+        if ((!keep && !wide) || !Array.isArray(real?.childElements)) return real;
+        const key = `${P.filter?.version}|${wide}|${wide ? measured.get(grid) : ''}`;
+        if (view?.real !== real || viewKey !== key) {
+          viewKey = key;
+          const kept = keep ? { ...real, childElements: real.childElements.filter((c) => keep.has(appidOfChild(c))) } : real;
+          view = { real, props: wide ? wideProps(grid, kept) : kept };
         }
-        return view;
+        return view.props;
       },
       set(next) {
         real = next;
@@ -89,6 +132,12 @@
     const grid = gridOf(el);
     if (!grid) return;
     if (!grownGrids.has(grid)) {
+      const measure = run(() => grid.m_elGrid.current.previousElementSibling);
+      if (measure?.classList.contains('CSSGrid_Measure')) {
+        measureGrid.set(measure, grid);
+        gridMeasure.set(grid, measure);
+        measures.observe(measure);
+      }
       const base = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(grid), 'fScaledChildHeight')?.get;
       if (!base) return;
       Object.defineProperty(grid, 'fScaledChildHeight', {
@@ -137,7 +186,10 @@
   // Every section grid of the page grown; grids Steam has dropped are forgotten
   function growRows(page) {
     for (const grid of grownGrids) {
-      if (!run(() => grid.m_elGrid.current?.isConnected)) grownGrids.delete(grid);
+      if (run(() => grid.m_elGrid.current?.isConnected)) continue;
+      grownGrids.delete(grid);
+      const measure = gridMeasure.get(grid);
+      if (measure) measures.unobserve(measure);
     }
     // A class map without the key (a JS-only dev reload keeps the old one) finds nothing
     if (!SECTION_GRID) return;
@@ -187,7 +239,39 @@
     SE.attr(meta, 'data-mc', mc || null);
   }
 
-  function decorate(page, games, sort) {
+  /*
+   * A wide cover's art: the game's header capsule over Steam's vertical one (hidden under it,
+   * data-se-wide, collections.css); a game without one keeps its vertical cover
+   */
+  function wideArt(box, app) {
+    let img = box.querySelector(':scope > .se-cc-wide');
+    if (img && img.dataset.app !== String(app.appid)) {
+      img.remove();
+      img = null;
+    }
+    if (img) return;
+    // A wide cover is wider than the 1x header (460 px) on a scaled screen: the 2x one there
+    const urls = SE.headerURLs(app.appid, null, { prefer2x: window.devicePixelRatio > 1 });
+    img = SE.art.img(urls, 'se-cc-wide', () => {
+      img.remove();
+      box.removeAttribute('data-se-wide');
+    }, { lazy: true });
+    img.dataset.app = String(app.appid);
+    box.prepend(img);
+    SE.mark(box, 'data-se-wide');
+  }
+
+  function dropWideArt(root) {
+    root.querySelectorAll('.se-cc-wide').forEach((e) => e.remove());
+    root.querySelectorAll('[data-se-wide]').forEach((e) => e.removeAttribute('data-se-wide'));
+  }
+
+  function decorate(page, games, sort, wideView) {
+    if (wide !== !!wideView) {
+      wide = !!wideView;
+      if (!wide) dropWideArt(page);
+      refilter();
+    }
     const drives = sort === SE.sortLabel?.SORT.size ? SE.sortLabel.drives(games.map((g) => g.app)) : 0;
     const friendsOf = new Map(games.map((g) => [g.app.appid, g.friends]));
     // The minority gets the chip: "Installed" when fewer than half are, else "Not installed"
@@ -198,7 +282,10 @@
     for (const box of page.querySelectorAll(`.${BOX}.${INCOLL}`)) {
       const app = appOf(box);
       if (!app) continue;
-      if (box.closest('[data-se-grown]')) coverLabel(box, app, sort, drives);
+      if (box.closest('[data-se-grown]')) {
+        coverLabel(box, app, sort, drives);
+        if (wide) wideArt(box, app);
+      }
 
       const inst = isInstalled(app);
       const fr = friendsOf.get(app.appid) || 0;
@@ -245,6 +332,9 @@
         if (g) relayout(grid, g);
       }
       grownGrids.clear();
+      wide = false;
+      measures.disconnect();
+      dropWideArt(document);
       for (const section of document.querySelectorAll('[data-se-section]')) SE.cssVar(section, '--se-section-w', null);
       document.querySelectorAll('.se-cc-label, .se-cc-badges, .se-cc-friends').forEach((e) => e.remove());
       for (const a of ['data-se-grown', 'data-se-sections', 'data-se-section', 'data-se-count', 'data-se-empty']) {

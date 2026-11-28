@@ -1,7 +1,7 @@
 /*
  * A sorted cover's line in the theme's words, where Steam's says too much, too little or nothing
- * (Home's shelf chips, client/home/sort-tags.js; a collection page's cover labels,
- * client/library/collections/collections-grid.js):
+ * (Home's shelf chips, client/home/sort-tags.js; a collection page's cover labels and List view,
+ * client/library/collections/collections-grid.js and collections-list.js):
  *   Hours Played     "493 h", "23 min"; never played: "Not played"
  *   Achievements     "22%" (and a fill of as much); none yet or none to get: muted ("0%", "—")
  *   Size on Disk     "108 GB", "562 MB"; the drive ("C:") only when the games sit on more than one
@@ -18,11 +18,19 @@
     return { text: m < 60 ? `${m} min` : `${Math.round(m / 60).toLocaleString()} h` };
   };
 
-  // Steam's own label holds the progress ("22%", or "No Achievements": no digit)
-  const achievements = (steamTag) => {
-    const match = steamTag?.textContent.match(/\d+/);
-    if (!match) return steamTag ? { text: '—', tone: 'muted' } : null;
-    const pct = Math.min(100, Number(match[0]));
+  // Steam's own label holds the progress ("22%", or "No Achievements": no digit); without one, the
+  // game's percentage as Steam's grid item gives it (negative: none to get)
+  const achievements = (steamTag, ach) => {
+    let pct;
+    if (steamTag) {
+      const match = steamTag.textContent.match(/\d+/);
+      if (!match) return { text: '—', tone: 'muted' };
+      pct = Number(match[0]);
+    } else if (typeof ach === 'number') {
+      if (ach < 0) return { text: '—', tone: 'muted' };
+      pct = Math.round(ach);
+    } else return null;
+    pct = Math.min(100, pct);
     return { text: `${pct}%`, tone: pct ? null : 'muted', fill: `${pct}%` };
   };
 
@@ -43,11 +51,12 @@
   // How many drives the games sit on (Size on Disk names the drive only past one)
   const drives = (apps) => new Set(apps.map((app) => app?.library_id).filter((id) => id != null)).size;
 
-  // { text, tone?, fill? } for an order the theme writes, else null
-  const of = (sort, app, steamTag, { drives: count = 1 } = {}) => {
+  // { text, tone?, fill? } for an order the theme writes, else null; `ach`: the achievement
+  // percentage where no Steam label is drawn (List view)
+  const of = (sort, app, steamTag, { drives: count = 1, ach } = {}) => {
     if (!app) return null;
     if (sort === SORT.hours) return hours(app);
-    if (sort === SORT.achievements) return achievements(steamTag);
+    if (sort === SORT.achievements) return achievements(steamTag, ach);
     if (sort === SORT.size) return size(app, count);
     if (sort === SORT.review) return review(app);
     return null;

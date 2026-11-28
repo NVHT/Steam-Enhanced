@@ -7,8 +7,8 @@
  *   collections-list.js   List view's table (a collection's games, Your collections' rows)
  *   collections-all.js    Your collections: header, tiles' totals, filter, sort, New collection
  * This file: the shared helpers, a collection's hero header (the installed game played last,
- * else the most played; its hero art; the totals as chips; rename on the name), the Grid / List
- * switch, and the update loop that calls the parts. Parts read the base's stateful helpers
+ * else the most played; its hero art; the totals as chips; rename on the name), the view switch
+ * (Grid, Wide for a collection's covers, List), and the update loop that calls the parts. Parts read the base's stateful helpers
  * (schedule, getView, forcedView, viewSwitch) off the shared object when they run.
  */
 ((SE) => {
@@ -61,6 +61,7 @@
     bySize: 'Size',
     recent: 'Recent',
     grid: 'Grid',
+    wide: 'Wide',
     list: 'List',
     none: 'Nothing here yet',
     min: 'min',
@@ -69,25 +70,37 @@
     sAdded: 'Added',
     sMeta: 'Metacritic',
     sFriends: 'Friends',
+    sReview: 'Review',
   };
 
   const collectionStore = () => SE.global('collectionStore');
 
   /*
-   * The grid's games, read from its props. The fiber search is cheap next to reading every
-   * game, so the games are cached per childSections array (Steam replaces it on change) and
-   * refreshed after GAMES_TTL for the live values (friends playing, achievements).
+   * The grid's games, read from its props. Reading every game (its friends playing, its
+   * achievements: Steam's calls) is the cost, so the games are cached per page by the grid's
+   * shape (order, games and sections; Steam hands the grid a new childSections array on every
+   * redraw, a big list's scroll included) and refreshed after GAMES_TTL for the live values.
    */
-  const gamesCache = new WeakMap();
+  const gamesCache = new WeakMap(); // page → its grid's games
+  const gridShape = (p) => {
+    const parts = [p.eSortBy];
+    for (const sec of p.childSections) {
+      parts.push(sec.subSectionName || '');
+      for (const c of sec.children || []) if (c?.m_overview) parts.push(c.m_overview.appid);
+    }
+    return parts.join(',');
+  };
 
   function gridGames(page) {
     const ctl = page.querySelector(`.${GRIDCTL}`);
     if (!ctl) return null;
     const p = findDown(ctl, (q) => Array.isArray(q.childSections), 4000);
     if (p) {
-      const cached = gamesCache.get(p.childSections);
-      if (cached && cached.sort === p.eSortBy && performance.now() - cached.at < GAMES_TTL) return cached;
+      const shape = gridShape(p);
+      const cached = gamesCache.get(page);
+      if (cached?.shape === shape && performance.now() - cached.at < GAMES_TTL) return cached;
       const grid = {
+        shape,
         at: performance.now(),
         sort: p.eSortBy,
         games: p.childSections.flatMap((sec) =>
@@ -102,7 +115,7 @@
         ),
       };
       grid.sig = signature(grid.sort, grid.games);
-      gamesCache.set(p.childSections, grid);
+      gamesCache.set(page, grid);
       return grid;
     }
     const up = SE.fromProps(ctl, 12, (q) => (Array.isArray(q.appOverviews) ? q.appOverviews : null));
@@ -149,12 +162,6 @@
     return SE.day(t) || '—';
   }
 
-  function sizeText(app) {
-    const b = Number(app.size_on_disk || 0);
-    if (!b) return '—';
-    return SE.bytes(b, { short: true });
-  }
-
   function el(tag, cls, text) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -177,13 +184,16 @@
   }
 
   const viewKey = (kind) => `se-view-${kind}`;
+  /* A view switch's choices, by kind: Wide (header art, collections-grid.js) only on a collection */
+  const VIEWS = { collection: ['grid', 'wide', 'list'], collections: ['grid', 'list'] };
   /* View forced for a moment (New collection needs the grid's tile), by kind */
   const forcedView = new Map();
 
   function getView(kind) {
     if (forcedView.has(kind)) return forcedView.get(kind);
     try {
-      return localStorage.getItem(viewKey(kind)) === 'list' ? 'list' : 'grid';
+      const v = localStorage.getItem(viewKey(kind));
+      return VIEWS[kind].includes(v) ? v : 'grid';
     } catch {
       return 'grid';
     }
@@ -199,6 +209,7 @@
   const ICONS = {
     heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor" fill-opacity=".32"/><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
     grid: '<g fill="currentColor" fill-opacity=".32" stroke="none"><rect x="4" y="4" width="7" height="7" rx="1.5"/></g><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    wide: '<g fill="currentColor" fill-opacity=".32" stroke="none"><rect x="4" y="5" width="16" height="6" rx="1.5"/></g><rect x="4" y="5" width="16" height="6" rx="1.5"/><rect x="4" y="13" width="16" height="6" rx="1.5"/>',
     list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
     play: '<path d="M8 5l11 7-11 7z" fill="currentColor"/>',
     dl: '<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".32" stroke="none"/><circle cx="12" cy="12" r="9"/><path d="M12 7v7M8.5 11l3.5 3.5 3.5-3.5"/>',
@@ -469,7 +480,7 @@
     const seg = own(ctrl, 'se-cb-view', () => {
       const s = el('div', 'se-seg se-cb-view');
       s.setAttribute('role', 'radiogroup');
-      for (const v of ['grid', 'list']) {
+      for (const v of VIEWS[kind]) {
         const b = el('button');
         b.type = 'button';
         b.dataset.view = v;
@@ -493,11 +504,60 @@
     return seg;
   }
 
+  /*
+   * The boxes Steam puts between the header and the grid (a dynamic collection's filter row and
+   * editor): the sticky header options lift the sort bar past their height
+   * (options/library/collection-header-*.css). Not the page's height: a big List view's rows
+   * resize it all through a scroll.
+   */
+  const boxesBelow = (page) => {
+    const boxes = [];
+    for (let el = page.querySelector(`:scope > .${HEADER}`)?.nextElementSibling; el && !el.classList.contains(GRIDCTL); el = el.nextElementSibling) {
+      boxes.push(el);
+    }
+    return boxes;
+  };
+  const belowBoxes = new WeakSet();
+  const belowKeys = new WeakMap(); // page → its boxes when last looked at
+  const belowWaits = new Set(); // SE.afterLayout handles, cancelled by destroy()
+
+  // Reads all, then one write; only after layout (a ResizeObserver's callback, SE.afterLayout)
+  function measureBelow(page) {
+    let below = 0;
+    for (const el of boxesBelow(page)) {
+      const { marginTop, marginBottom } = getComputedStyle(el);
+      below += el.offsetHeight + (parseFloat(marginTop) || 0) + (parseFloat(marginBottom) || 0);
+    }
+    SE.cssVar(page, '--se-cb-below', below ? `${below}px` : null);
+  }
+
+  // A box added or gone resizes nothing it observes: measured once after the next layout then
+  function watchBelow(page) {
+    const boxes = boxesBelow(page);
+    for (const box of boxes) {
+      belowBoxes.add(box);
+      observeCtrlWidth(box);
+    }
+    const key = boxes.length ? boxes : null;
+    const last = belowKeys.get(page);
+    if (last?.length === key?.length && (!key || key.every((b, i) => b === last[i]))) return;
+    belowKeys.set(page, key);
+    const wait = SE.afterLayout(page, () => {
+      belowWaits.delete(wait);
+      measureBelow(page);
+    });
+    belowWaits.add(wait);
+  }
+
   /* The theme's controls width, for Steam's sort bar beside it; measured after layout, never in update() */
   const ctrlWidths = new ResizeObserver((entries) => {
+    const pages = new Set();
     for (const { target, contentRect } of entries) {
-      SE.cssVar(target.closest(`.${PAGE}`), '--se-cb-ctrl-w', `${Math.round(contentRect.width)}px`);
+      const page = target.closest(`.${PAGE}`);
+      if (belowBoxes.has(target)) pages.add(page);
+      else SE.cssVar(page, '--se-cb-ctrl-w', `${Math.round(contentRect.width)}px`);
     }
+    for (const page of pages) if (page) measureBelow(page);
   });
   const observedCtrls = new Set();
 
@@ -520,6 +580,7 @@
     const grid = gridGames(page);
     const games = grid?.games || (coll?.visibleApps || []).map((app) => ({ app, friends: 0, section: '' }));
     const sort = grid?.sort || 0;
+    awaitSort(sort);
     const apps = games.map((g) => g.app);
     const view = getView('collection');
 
@@ -534,11 +595,12 @@
     });
     viewSwitch(ctrl, 'collection');
     observeCtrlWidth(ctrl);
+    watchBelow(page);
     P.art?.start(page, games);
 
     /* The cards are hidden in List view */
     if (view !== 'list') {
-      P.grid?.decorate(page, games, sort);
+      P.grid?.decorate(page, games, sort, view === 'wide');
       P.preview?.start(page, games);
     }
 
@@ -567,21 +629,52 @@
     if (!frame) frame = requestAnimationFrame(update);
   }
 
+  /*
+   * A new order (the sort picker, List view's headings; client/library/sort-segments.js): List
+   * view hides the grid Steam redraws, so nothing in the page changes. Read again now and after
+   * Steam's next layout; an order Steam takes a while to apply (Release Date, seconds) is looked
+   * for every SORT_RETRY_MS until the grid holds it, for SORT_WAIT_MS at most (Steam sends no
+   * event when it lands).
+   */
+  const SORT_RETRY_MS = 100;
+  const SORT_WAIT_MS = 3000;
+  let sortLayout = null;
+  let sortRetry = 0;
+  let wantedSort = null; // { sort, until }: the order asked for, until the grid holds it
+  function onSortChange(e) {
+    const sort = e.detail?.sort;
+    wantedSort = sort ? { sort, until: performance.now() + SORT_WAIT_MS } : null;
+    schedule();
+    sortLayout?.cancel();
+    sortLayout = SE.afterLayout(document.documentElement, schedule);
+  }
+
+  function awaitSort(sort) {
+    if (!wantedSort) return;
+    clearTimeout(sortRetry);
+    if (sort === wantedSort.sort || performance.now() > wantedSort.until) wantedSort = null;
+    else sortRetry = setTimeout(schedule, SORT_RETRY_MS);
+  }
+
   /* Core batches to a frame; throttled, as a collection grid re-renders often */
   document.addEventListener('click', onNameClick);
   document.addEventListener('keydown', onNameKey);
   document.addEventListener('keydown', onRenameKey, true);
   document.addEventListener('focusout', onRenameBlur, true);
   document.addEventListener('input', onRenameInput, true);
-  watcher = SE.watch(update, { ignore: SE.inSide, throttle: 250 });
+  document.addEventListener('se-sort-change', onSortChange);
+  // The List view's own rows (built in chunks, collections-list.js) are no news to it
+  const ownList = (n) => !!(n.nodeType === 1 ? n : n.parentElement)?.closest('.se-clist');
+  watcher = SE.watch(update, { ignore: (n) => SE.inSide(n) || ownList(n), throttle: 250 });
   // Collection contents change in Steam's store without always re-rendering the list; 4 s
-  // backstop, only while the list view is visible.
-  const timer = SE.poll(schedule, 4000, { active: () => SE.visible('[data-se-view="list"]') });
+  // backstop, only while a collection page is in List view (its mark: SE.visible styled the whole
+  // page, a thousand rows, every tick)
+  const timer = SE.poll(schedule, 4000, { active: () => !!document.querySelector('[data-se-view="list"]') });
   schedule();
 
   // The shared helpers the parts use (stateful ones read off P when they run)
   Object.assign(P, {
-    COPY, el, own, setText, num, icon, coverImg, mostPlayed, hoursText, dateText, sizeText, lastLine,
+    COPY, el, own, setText, num, icon, coverImg, mostPlayed, dateText, lastLine,
     collectionStore, getView, forcedView, schedule, viewSwitch,
   });
 
@@ -593,6 +686,9 @@
       document.removeEventListener('keydown', onRenameKey, true);
       document.removeEventListener('focusout', onRenameBlur, true);
       document.removeEventListener('input', onRenameInput, true);
+      document.removeEventListener('se-sort-change', onSortChange);
+      sortLayout?.cancel();
+      clearTimeout(sortRetry);
       cancelAnimationFrame(fieldFrame);
       for (const name of document.querySelectorAll(`[data-se-cbanner] .${NAME}[tabindex]`)) {
         for (const at of ['tabindex', 'role', 'aria-label']) name.removeAttribute(at);
@@ -600,12 +696,17 @@
       timer?.disconnect();
       if (frame) cancelAnimationFrame(frame);
       ctrlWidths.disconnect();
+      for (const wait of belowWaits) wait.cancel();
+      belowWaits.clear();
       // The parts stay registered: a re-run of this file alone keeps them (each resets)
       for (const part of [P.grid, P.preview, P.art, P.list, P.all]) part?.reset();
       P.filter = { key: 'all', keep: null, version: 0 };
       observedCtrls.clear();
       forcedView.clear();
-      for (const page of document.querySelectorAll(`.${PAGE}`)) SE.cssVar(page, '--se-cb-ctrl-w', null);
+      for (const page of document.querySelectorAll(`.${PAGE}`)) {
+        SE.cssVar(page, '--se-cb-ctrl-w', null);
+        SE.cssVar(page, '--se-cb-below', null);
+      }
       document
         .querySelectorAll(
           '.se-cb-art, .se-cb-eyebrow, .se-cb-chips, .se-cb-summary, .se-cb-count, .se-cb-ctrl, .se-cb-rename-hint'

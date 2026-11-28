@@ -70,6 +70,11 @@
     return `${Math.round(day / 365)} yr ago`;
   };
 
+  // One formatter each: toLocaleDateString with options builds a new one per call (a list's
+  // thousand dates)
+  const DAY = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
+  const DAY_YEAR = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+
   // A Unix time's day: "Today", "Yesterday", then the date (with its year when not this one's);
   // `recent` says "3 days ago" within the week
   const dayLabel = (t, { recent = false } = {}) => {
@@ -81,8 +86,7 @@
     if (days <= 0) return 'Today';
     if (days === 1) return 'Yesterday';
     if (recent && days < 7) return `${days} days ago`;
-    const year = d.getFullYear() === now.getFullYear() ? undefined : 'numeric';
-    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year });
+    return (d.getFullYear() === now.getFullYear() ? DAY : DAY_YEAR).format(d);
   };
 
   // A size in binary units. Steam's dialogs: a decimal from KB, two from GB (localised); `short`:

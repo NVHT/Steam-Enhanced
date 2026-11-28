@@ -29,6 +29,17 @@
 
   const currentIndex = (state) => state.options.findIndex((option) => option.data === state.own.initialValue);
 
+  /*
+   * A new order through Steam's own change, then se-sort-change on the bar: Steam redraws the page's
+   * grid, but a view that hides it (a collection's List view) sees no change in the page
+   */
+  const change = (host, sort) => {
+    const state = readSortState(host);
+    if (!state || !state.options.some((option) => option.data === sort) || sort === state.own.initialValue) return;
+    SE.run(() => state.own.onSortChangeCallback(sort));
+    host.dispatchEvent(new CustomEvent('se-sort-change', { bubbles: true, detail: { sort } }));
+  };
+
   const mounted = new Map(); // host → its button
 
   const mount = (host) => {
@@ -49,9 +60,8 @@
         current: () => String(currentIndex(readSortState(host) || now)),
         items: () => [{ label: '', rows: now.options.map((option, i) => ({ id: String(i), name: option.label, icon: ICONS[option.data] })) }],
         onChoose: (id) => {
-          const latest = readSortState(host);
-          const option = latest?.options[Number(id)];
-          if (option && option.data !== latest.own.initialValue) SE.run(() => latest.own.onSortChangeCallback(option.data));
+          const option = readSortState(host)?.options[Number(id)];
+          if (option) change(host, option.data);
         },
       });
     });
@@ -75,6 +85,14 @@
     const label = `Sort by ${name}`;
     if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
   };
+
+  // SE.sortOrder.set(root, sort): the order of the sort bar inside root (Steam's ESortOption)
+  SE.sortOrder = Object.freeze({
+    set(root, sort) {
+      const host = root?.querySelector(SORT_HOST_SELECTOR);
+      if (host) change(host, sort);
+    },
+  });
 
   let observer;
 
@@ -103,6 +121,7 @@
         delete host.dataset.seSortseg;
       }
       mounted.clear();
+      delete SE.sortOrder;
       removeEventListener('DOMContentLoaded', start);
       delete window.__seSortSegments;
     },

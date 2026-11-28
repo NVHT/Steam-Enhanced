@@ -121,12 +121,12 @@
     ]],
     ['main', 'client/library/', [
       'library.css', 'library-home.css', 'library-covers.css', 'game-list.css', 'game-list.js',
-      'game-drag.css', 'game-drag.js', 'sort-labels.js',
+      'game-drag.css', 'game-drag.js', 'sort-labels.js', 'open-game-menu.js', 'ready-filter.js',
     ]],
     ['main', 'client/library/collections/', [
-      'collections.css', 'collections.js', 'collections-grid.js', 'collections-preview.css',
-      'collections-preview.js', 'collections-art.css', 'collections-art.js', 'collections-list.js',
-      'collections-all.js',
+      'collections.css', 'collections-list.css', 'collections.js', 'collections-grid.js',
+      'collections-preview.css', 'collections-preview.js', 'collections-art.css', 'collections-art.js',
+      'collections-list.js', 'collections-all.js',
     ]],
     ['main', 'client/library/', ['cover-state.css', 'cover-state.js', 'cover-prefetch.js']],
     // Started on a Store or Community page: the Library rendered once, so its list is beside it

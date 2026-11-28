@@ -96,15 +96,27 @@
     return [...new Set(urls)];
   };
 
-  // Wide cover (header) art for an app, in the same order as heroURLs.
-  const headerURLs = (appid, store) => {
+  // Wide cover (header) art for an app, in the same order as heroURLs. `prefer2x`: the game's
+  // 2x header first, when Steam has its details (Steam's own wide card asks so)
+  const headerURLs = (appid, store, { prefer2x = false } = {}) => {
     if (!appid) return [];
     const appStore = store || resolveAppStore();
     const app = appStore && run(() => appStore.GetAppOverviewByAppID(Number(appid)));
-    const urls = app ? urlList(run(() => libraryArt({ scan: false })?.GetHeaderImages(app)?.rgHeaderImages)) : [];
+    // A plain list (GetHeroImages and GetLogoImages hand back objects)
+    const urls = app ? urlList(run(() => libraryArt({ scan: false })?.GetHeaderImages(app, prefer2x))) : [];
     // Steam's own spelling (Landcape)
     if (app?.rt_custom_image_mtime) urls.push(...urlList(run(() => appStore.GetCustomLandcapeImageURLs(app))));
     urls.push(`/assets/${appid}/header.jpg`, `${STORE_ART}/${appid}/header.jpg`);
+    return [...new Set(urls)];
+  };
+
+  // A game's icon (the game list's small square): Steam's cached copies, then its own address
+  const iconURLs = (app, store) => {
+    const appStore = store || resolveAppStore();
+    if (!appStore || !app) return [];
+    const urls = urlList(run(() => appStore.GetCachedIconURLsForApp(app)));
+    const url = run(() => appStore.GetIconURLForApp(app));
+    if (typeof url === 'string' && url) urls.push(url);
     return [...new Set(urls)];
   };
 
@@ -217,6 +229,7 @@
     coverURLs,
     headerURLs,
     heroURLs,
+    iconURLs,
     logoURLs,
     libraryArt,
     art,
