@@ -6,7 +6,8 @@
  * page watchers don't): restart Steam for the full picture.
  *
  * What it times, per registration site (file:line of the theme code that registered it):
- *   watch / mount / onChange / poll   the runtime's subscribers (window.__se, wrapped on publish)
+ *   watch / mount / onChange / poll   the runtime's subscribers (window.__se, wrapped on publish),
+ *   afterLayout / settled / rectsOf   and the callbacks it runs after a layout
  *   observe / perFrame / afterLayout  a web page's (window.__seWeb.dom); on a web page it arms
  *                                     its site, and loads first from the next page load
  *                                     (core/core.js)
@@ -329,7 +330,7 @@
 
   const wrapRuntime = (SE) => {
     if (!SE || SE.__perf) return SE;
-    const { watch, poll, mount, onChange } = SE;
+    const { watch, poll, mount, onChange, afterLayout, settled, rectsOf } = SE;
     if (watch) SE.watch = (fn, opts) => watch(timed('watch', caller(true), fn), opts);
     if (poll) {
       SE.poll = (fn, delay, opts = {}) => {
@@ -345,6 +346,11 @@
       };
     }
     if (onChange) SE.onChange = (root, fn, opts) => onChange(root, timed('onChange', caller(true), fn), opts);
+    // Callbacks queued for after a layout, timed per feature (else they show as the runtime's own
+    // ResizeObserver and IntersectionObserver)
+    if (afterLayout) SE.afterLayout = (el, fn) => afterLayout(el, timed('afterLayout', caller(true), fn));
+    if (settled) SE.settled = (fn, ...rest) => settled(timed('settled', caller(true), fn), ...rest);
+    if (rectsOf) SE.rectsOf = (els, fn) => rectsOf(els, timed('rectsOf', caller(true), fn));
     // A feature's step, timed under its name; where it's called from is read once per name
     if (SE.perfStep) {
       const stepSites = new Map();
