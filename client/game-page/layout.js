@@ -144,7 +144,7 @@
   }
 
   function attachHltb() {
-    const integration = window.__seHltb;
+    const integration = window.__seHltbParts;
     if (!integration) return;
     live.hltb?.destroy();
     live.hltb = integration.createCard({

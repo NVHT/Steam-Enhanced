@@ -69,7 +69,7 @@
   function placePlayBarIcons() {
     for (const controls of document.querySelectorAll(RIGHT_CONTROLS)) {
       if (!controls.querySelector(APP_BUTTONS)) continue;
-      const widget = window.__seHltb?.widgetSelector;
+      const widget = window.__seHltbParts?.widgetSelector;
       const walk = (el) => {
         for (const child of el.children) {
           if (widget && child.matches(widget)) continue;
