@@ -253,7 +253,7 @@
     ['main', 'client/settings/millennium/', ['millennium-window.js']],
     // The theme's own settings window: drawn from the main window into a Steam popup (its
     // popup runtime: millennium-window.js), styled in that popup
-    ['desktop', 'client/settings/theme/', ['theme-settings.css', 'spinner-previews.css']],
+    ['desktop', 'client/settings/theme/', ['theme-settings.css', 'theme-settings-pictures.css', 'spinner-previews.css']],
     ['main', 'client/settings/theme/', ['theme-settings.js']],
     ['main', 'client/settings/library-manager/', ['library-manager.css', 'library-manager-data.js', 'library-manager.js']],
     ['main', 'client/game-page/', ['player-count.js']],

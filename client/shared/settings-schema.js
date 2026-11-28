@@ -21,7 +21,7 @@
    * applies with (the window hides it otherwise, and a section left empty; a 'multi' setting holds
    * a value while that choice is on);
    * visual: its choices drawn as pictures
-   * (client/settings/theme/theme-settings.css); hide (multi): a selector, % standing for a
+   * (client/settings/theme/theme-settings-pictures.css); hide (multi): a selector, % standing for a
    * choice (or { choice: selector }, a Steam class through SE.C), whose matches go while that choice is off (client/loader.js applyOptions); type
    * 'text': a kept string, no choices, drawn as a button opening the theme's picker (picker: its
    * choices, client/settings/theme/theme-settings.js PICKERS). scope says where its stylesheets
