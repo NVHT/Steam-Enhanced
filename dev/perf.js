@@ -13,18 +13,38 @@
  *   timeout / interval / frame / idle setTimeout, setInterval, requestAnimationFrame, requestIdleCallback
  *   observer                          MutationObserver, ResizeObserver, IntersectionObserver callbacks
  *   event:<type>                      addEventListener handlers
+ *   step <name>                       SE.perfStep(name, fn): one step of a feature's pass, so a
+ *                                     slow pass shows which step costs (a no-op without this file)
  * Each row has self time (nested theme calls subtracted), calls, the slowest call, and layout:
  * time spent inside layout reads (getBoundingClientRect, offset and client sizes, scroll
- * positions, computed style), which is where a forced reflow shows. Only theme code is wrapped;
+ * positions, computed style), which is where a forced reflow shows; of it, pending: reads made
+ * before the theme task changed anything, which only paid what was already waiting (Steam's
+ * work, or an earlier task's) and the frame would have paid anyway. Only theme code is wrapped;
  * Steam's own registrations pass straight through. Long animation frames (50 ms+, Steam's and
  * the theme's) are listed separately with Chromium's own script attribution.
  *
  * The report opens with totals per folder of the registering file (a feature's).
  *
+ * Rounds: Round keeps the counts so far as round A, B… and starts again; the report then lists
+ * each round's headline beside the one running, and the rows of the last round against now.
+ * Rounds are kept in localStorage per window ("se-perf-rounds:<title>"), so a Reload UI between
+ * a before and an after keeps the before.
+ *
+ * Scenarios: the same steps every time, so two rounds compare (by hand they differed 15-20%).
+ * Each resets the counts, runs, and keeps the result as a round named for it. Scroll: the box
+ * under the window's middle, down a page at a time and back; Switch: Home and the two most
+ * recently played games' pages in turn (main window).
+ *
+ * Max at: when each row's slowest call ran (seconds into the recording), marked * when a long
+ * frame (50 ms+) held it.
+ *
+ * Every window: each armed window answers on a BroadcastChannel ("se-perf"); All windows lists
+ * every one's headline and top rows beside this one's.
+ *
  * Panel: Reset clears the counts (and the snapshot), Copy puts the full report on the clipboard,
  * Disarm stops it loading in new windows (this one keeps it until Steam restarts). Its rows sort
  * by self time, calls, slowest call or layout and filter by site or kind; Live redraws it every
- * second while it's shown (off: it redraws on its controls); Snapshot keeps the counts so far,
+ * second while it's shown (on by default; off: it redraws on its controls); Snapshot keeps the counts so far,
  * and each row then shows what it added since ("new": first seen since), as Copy's "Since
  * snapshot" does for the top changes. The panel (dev/perf-panel.js) loads on its first open,
  * so an armed window that never opens it carries none of it. Wrapping and
@@ -50,6 +70,7 @@
   const plainSetTimeout = window.setTimeout;
   const plainFrame = window.requestAnimationFrame;
   const plainCancelFrame = window.cancelAnimationFrame;
+  const PlainMutationObserver = window.MutationObserver;
   // Set while the profiler builds its own panel, whose listeners aren't the theme's
   let quiet = 0;
 
@@ -85,13 +106,15 @@
   const rowOf = (kind, site) => {
     const label = `${kind}  ${site}`;
     let row = rows.get(label);
-    if (!row) rows.set(label, (row = { label, kind, site, calls: 0, self: 0, max: 0, layout: 0 }));
+    if (!row) rows.set(label, (row = { label, kind, site, calls: 0, self: 0, max: 0, layout: 0, pending: 0 }));
     return row;
   };
 
   const timed = (kind, site, fn) => {
     if (typeof fn !== 'function' || !site) return fn;
     return function perfTimed(...args) {
+      // A theme task starts: what changed before it isn't its own (own or pending, below)
+      if (!active.length) domChanges?.takeRecords();
       const frame = { row: rowOf(kind, site), start: now(), child: 0 };
       active.push(frame);
       try {
@@ -102,7 +125,10 @@
         const self = total - frame.child;
         frame.row.calls++;
         frame.row.self += self;
-        if (self > frame.row.max) frame.row.max = self;
+        if (self > frame.row.max) {
+          frame.row.max = self;
+          frame.row.maxAt = frame.start;
+        }
         const parent = active[active.length - 1];
         if (parent) parent.child += total;
       }
@@ -159,6 +185,23 @@
   /* ---------- Layout reads, charged to the theme call making them ---------- */
 
   /*
+   * Own or pending: a read pays the style and layout waiting when it runs, the theme's own changes
+   * or Steam's. The page's changes since the theme task began (a MutationObserver's records, taken
+   * synchronously; taken again at each read, which leaves everything clean) say which: none, and
+   * the read only paid what was pending before it, which the frame would have paid anyway. The
+   * observer's callback does nothing: its records are only ever taken. Changes inside shadow
+   * roots and to stylesheets' rules (CSSOM) aren't seen: a read after only those counts as pending.
+   */
+  let domChanges = null;
+  try {
+    domChanges = new PlainMutationObserver(() => {});
+    domChanges.observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+  } catch {
+    domChanges = null; /* no observer: every read counts as the theme's own */
+  }
+  const ownChanges = () => !domChanges || domChanges.takeRecords().length > 0;
+
+  /*
    * A pending style pass is flushed on its own first (a computed custom property needs style,
    * not layout), so a slow read shows what was style and what was layout.
    */
@@ -175,6 +218,7 @@
   const chargeLayout = (read) =>
     function perfLayout(...args) {
       if (!active.length || (this instanceof CSSStyleDeclaration && !computed.has(this))) return read.apply(this, args);
+      const own = ownChanges();
       const before = now();
       flushStyle();
       const start = now();
@@ -183,15 +227,18 @@
       } finally {
         const style = start - before;
         const spent = now() - start;
-        active[active.length - 1].row.layout += style + spent;
+        const row = active[active.length - 1].row;
+        row.layout += style + spent;
+        if (!own) row.pending += style + spent;
         // A read that took a layout or a style pass (over 1 ms) is charged to its own line too
         if (style + spent > 1) {
           const site = caller(false) || 'unknown';
           let slow = slowReads.get(site);
-          if (!slow) slowReads.set(site, (slow = { site, calls: 0, total: 0, style: 0, max: 0 }));
+          if (!slow) slowReads.set(site, (slow = { site, calls: 0, total: 0, style: 0, max: 0, pending: 0 }));
           slow.calls++;
           slow.total += style + spent;
           slow.style += style;
+          if (!own) slow.pending += style + spent;
           slow.max = Math.max(slow.max, style + spent);
         }
       }
@@ -298,6 +345,15 @@
       };
     }
     if (onChange) SE.onChange = (root, fn, opts) => onChange(root, timed('onChange', caller(true), fn), opts);
+    // A feature's step, timed under its name; where it's called from is read once per name
+    if (SE.perfStep) {
+      const stepSites = new Map();
+      SE.perfStep = (name, fn) => {
+        let site = stepSites.get(name);
+        if (site === undefined) stepSites.set(name, (site = caller(true)));
+        return site ? timed(`step ${name}`, site, fn)() : fn();
+      };
+    }
     SE.__perf = true;
     return SE;
   };
@@ -411,7 +467,9 @@
 
   /* ---------- Long animation frames (Steam's and the theme's) ---------- */
 
-  const frames = { count: 0, total: 0, blocking: 0, worst: 0, scripts: new Map() };
+  // spans: the recent long frames' [start, end], for a row's slowest call (max at)
+  const frames = { count: 0, total: 0, blocking: 0, worst: 0, scripts: new Map(), spans: [] };
+  const FRAME_SPANS = 400;
   const shortSource = (url) => {
     const clean = (url || '').replace(/[?#].*$/, '');
     if (BASE && clean.startsWith(BASE)) return clean.slice(BASE.length);
@@ -424,6 +482,8 @@
         frames.total += entry.duration;
         frames.blocking += entry.blockingDuration || 0;
         frames.worst = Math.max(frames.worst, entry.duration);
+        frames.spans.push([entry.startTime, entry.startTime + entry.duration]);
+        if (frames.spans.length > FRAME_SPANS) frames.spans.shift();
         for (const script of entry.scripts || []) {
           const label = `${shortSource(script.sourceURL)} ${script.sourceFunctionName || script.invoker || ''}`.trim();
           let row = frames.scripts.get(label);
@@ -441,6 +501,12 @@
   /* ---------- Report ---------- */
 
   const ms = (value) => value.toFixed(1).padStart(8);
+  // When a row's slowest call ran: "12.4s", * when a long frame held it
+  const maxAt = (row) => {
+    if (row.maxAt == null) return ''.padStart(9);
+    const inLong = frames.spans.some(([start, end]) => row.maxAt >= start && row.maxAt <= end);
+    return `${((row.maxAt - started) / 1000).toFixed(1)}s${inLong ? '*' : ' '}`.padStart(9);
+  };
   const count = (value) => String(value).padStart(8);
   const signed = (value, digits) => `${value > 0 ? '+' : ''}${value.toFixed(digits)}`;
   const heads = (...names) => names.map((name) => name.padStart(8)).join('');
@@ -450,7 +516,7 @@
   const SINCE_ROWS = 20;
 
   // The panel's view of the rows; Copy (report() with no argument) ignores it
-  const view = { sort: 'self', filter: '', live: false };
+  const view = { sort: 'self', filter: '', live: true, windows: false };
   // The counts at the press of Snapshot: { at, rows: Map(label → { self, calls, layout }) }
   let snapshot = null;
   const takeSnapshot = () => {
@@ -505,10 +571,10 @@
       '',
       `Rows by ${view.sort === 'max' ? 'slowest call' : view.sort === 'change' ? 'self time since snapshot' : view.sort}${needle ? `, ${matching.length} of ${list.length} matching "${view.filter.trim()}"` : ''}` +
         (snapshot ? `; snapshot ${((now() - snapshot.at) / 1000).toFixed(0)} s ago` : ''),
-      `${heads('self ms', 'ms/s', 'calls', 'max ms', 'layout')}${snapshot ? CHANGE_HEAD : ''}  site`,
+      `${heads('self ms', 'ms/s', 'calls', 'max ms', 'layout', 'pending')}${'max at'.padStart(9)}${snapshot ? CHANGE_HEAD : ''}  site`,
     ];
     for (const row of sorted.slice(0, PANEL_ROWS)) {
-      lines.push(`${ms(row.self)}${ms(row.self / seconds)}${count(row.calls)}${ms(row.max)}${ms(row.layout)}${snapshot ? changeCols(changeOf(row)) : ''}  ${row.label}`);
+      lines.push(`${ms(row.self)}${ms(row.self / seconds)}${count(row.calls)}${ms(row.max)}${ms(row.layout)}${ms(row.pending)}${maxAt(row)}${snapshot ? changeCols(changeOf(row)) : ''}  ${row.label}`);
     }
     if (sorted.length > PANEL_ROWS) lines.push(`  … ${sorted.length - PANEL_ROWS} more`);
     return lines;
@@ -530,26 +596,144 @@
     ];
   };
 
+  /*
+   * ---------- Rounds ----------
+   * Round keeps the counts so far under the next letter and starts again: each round's headline
+   * beside the one running, then the rows of the last round against now, by ms/s.
+   */
+  // { name, label, seconds, js, layout, pending, long, worst, rows: Map(site label → ms/s) }
+  let rounds = [];
+  const ROUND_ROWS = 12;
+  const ROUND_KEEP = 80; // rows kept per round in storage
+  const ROUNDS_KEY = `se-perf-rounds:${document.title || location.pathname}`;
+  const storeRounds = () => {
+    try {
+      if (!rounds.length) localStorage.removeItem(ROUNDS_KEY);
+      else {
+        const plain = rounds.map((r) => ({
+          ...r,
+          rows: [...r.rows].sort((a, b) => b[1] - a[1]).slice(0, ROUND_KEEP),
+        }));
+        localStorage.setItem(ROUNDS_KEY, JSON.stringify(plain));
+      }
+    } catch { /* storage refused or full: the rounds live until the window reloads */ }
+  };
+  try {
+    const kept = JSON.parse(localStorage.getItem(ROUNDS_KEY) || '[]');
+    if (Array.isArray(kept)) rounds = kept.map((r) => ({ ...r, rows: new Map(r.rows || []) }));
+  } catch { /* nothing kept, or unreadable: no rounds yet */ }
+  const summaryOf = () => {
+    const seconds = Math.max(0.001, (now() - started) / 1000);
+    const list = [...rows.values()].filter((row) => row.calls);
+    const sum = (key) => list.reduce((total, row) => total + row[key], 0) / seconds;
+    return {
+      seconds,
+      js: sum('self'),
+      layout: sum('layout'),
+      pending: sum('pending'),
+      long: frames.total / seconds,
+      worst: frames.worst,
+      rows: new Map(list.map((row) => [row.label, row.self / seconds])),
+    };
+  };
+  const roundLine = (name, r) =>
+    `${name.padStart(6)}${r.seconds.toFixed(0).padStart(7)}${ms(r.js)}${ms(r.layout)}${ms(r.pending)}${ms(r.long)}${r.worst.toFixed(0).padStart(8)}  ${r.label || ''}`;
+  const roundLines = (list, seconds) => {
+    if (!rounds.length) return [];
+    const last = rounds[rounds.length - 1];
+    const labels = new Set([...last.rows.keys(), ...list.map((row) => row.label)]);
+    const top = [...labels]
+      .map((label) => [label, last.rows.get(label) || 0, (rows.get(label)?.self || 0) / seconds])
+      .sort((a, b) => Math.max(b[1], b[2]) - Math.max(a[1], a[2]))
+      .slice(0, ROUND_ROWS);
+    return [
+      '',
+      'Rounds (ms/s; worst: the longest frame, ms; now: the round running):',
+      ` round   secs${heads('theme', 'layout', 'pending', 'long', 'worst')}  what`,
+      ...rounds.map((r) => roundLine(r.name, r)),
+      roundLine('now', { ...summaryOf(), label: scenario ? `${scenario.label} (running)` : '' }),
+      '',
+      `Rows, round ${last.name} against now (ms/s, top ${ROUND_ROWS}):`,
+      `${heads(last.name, 'now', 'change')}  site`,
+      ...top.map(([label, was, is]) => `${ms(was)}${ms(is)}${signed(is - was, 1).padStart(8)}  ${label}`),
+    ];
+  };
+
+  /*
+   * ---------- Every window ----------
+   * Each armed window answers an "ask" with its headline and top rows; the asking window keeps
+   * the answers (by window) for its report while All windows is on.
+   */
+  const WINDOW_ID = Math.random().toString(36).slice(2, 8);
+  const windowName = () => `${document.title || location.pathname} (${WINDOW_ID})`;
+  const WINDOW_ROWS = 8;
+  const answers = new Map(); // window name → { at, text }
+  const brief = () => {
+    const seconds = Math.max(0.001, (now() - started) / 1000);
+    const list = [...rows.values()].filter((row) => row.calls).sort((a, b) => b.self - a.self);
+    const sum = (key) => list.reduce((total, row) => total + row[key], 0) / seconds;
+    return [
+      `${seconds.toFixed(0)} s; theme ${sum('self').toFixed(1)} ms/s, layout ${sum('layout').toFixed(1)} (pending ${sum('pending').toFixed(1)}); long frames ${(frames.total / seconds).toFixed(1)} ms/s, worst ${frames.worst.toFixed(0)} ms`,
+      ...list.slice(0, WINDOW_ROWS).map((row) => `${ms(row.self / seconds)} ms/s${ms(row.max)} max  ${row.label}`),
+    ].join('\n');
+  };
+  // Busy: the theme ran there (over 0.05 ms/s) or a long frame held it; the rest are listed by name
+  const busy = () => {
+    const seconds = Math.max(0.001, (now() - started) / 1000);
+    let self = 0;
+    for (const row of rows.values()) self += row.self;
+    return self / seconds > 0.05 || frames.count > 0;
+  };
+  let channel = null;
+  try {
+    channel = new BroadcastChannel('se-perf');
+    channel.onmessage = (event) => {
+      const msg = event.data || {};
+      if (msg.type === 'ask' && msg.from !== WINDOW_ID) {
+        channel.postMessage({ type: 'answer', to: msg.from, name: windowName(), text: brief(), busy: busy() });
+      } else if (msg.type === 'answer' && msg.to === WINDOW_ID) {
+        answers.set(msg.name, { at: now(), text: msg.text, busy: msg.busy !== false });
+      }
+    };
+  } catch {
+    channel = null; /* no BroadcastChannel: only this window's counts */
+  }
+  const askWindows = () => channel?.postMessage({ type: 'ask', from: WINDOW_ID });
+  const ANSWER_TTL_MS = 5000;
+  const windowLines = () => {
+    if (!view.windows) return [];
+    const fresh = [...answers].filter(([, a]) => now() - a.at < ANSWER_TTL_MS).sort((a, b) => a[0].localeCompare(b[0]));
+    const out = ['', `Other windows (${fresh.length} answering; each window's own counts, since its own reset):`];
+    if (!channel) out.push('  (no BroadcastChannel here)');
+    const active = fresh.filter(([, a]) => a.busy);
+    const idle = fresh.filter(([, a]) => !a.busy).map(([name]) => name);
+    for (const [name, a] of active) out.push('', `  ${name}`, ...a.text.split('\n').map((line) => `    ${line}`));
+    if (idle.length) out.push('', `  Idle (no theme work, no long frame): ${idle.join(', ')}`);
+    return out;
+  };
+
   const report = (panel = false) => {
     const seconds = Math.max(0.001, (now() - started) / 1000);
     const list = [...rows.values()].filter((row) => row.calls).sort((a, b) => b.self - a.self);
     const self = list.reduce((sum, row) => sum + row.self, 0);
     const layout = list.reduce((sum, row) => sum + row.layout, 0);
+    const pending = list.reduce((sum, row) => sum + row.pending, 0);
     const lines = [
       `Steam Enhanced profiler: ${document.title || location.href}`,
-      `Recorded ${seconds.toFixed(0)} s${late ? ' (started late: page watchers already running are not split out; restart Steam with it armed)' : ''}`,
-      `Theme JS ${(self / seconds).toFixed(1)} ms/s, of which layout reads ${(layout / seconds).toFixed(1)} ms/s`,
+      `Recorded ${seconds.toFixed(0)} s${late ? ' (started late: page watchers already running are not split out; restart Steam with it armed)' : ''}${scenario ? `; running: ${scenario.label}` : ''}`,
+      `Theme JS ${(self / seconds).toFixed(1)} ms/s, of which layout reads ${(layout / seconds).toFixed(1)} ms/s (pending, the frame's anyway: ${(pending / seconds).toFixed(1)})`,
       frames.unsupported
         ? 'Long frames: not supported in this Chromium'
         : `Long frames (50 ms+): ${frames.count}, ${(frames.total / seconds).toFixed(1)} ms/s, blocking ${(frames.blocking / seconds).toFixed(1)} ms/s, worst ${frames.worst.toFixed(0)} ms`,
+      ...roundLines(list, seconds),
       ...folderLines(list, seconds),
       ...(panel
         ? panelRows(list, seconds)
         : [
           '',
-          '  self ms    ms/s   calls   max ms  layout  site',
+          `${heads('self ms', 'ms/s', 'calls', 'max ms', 'layout', 'pending')}${'max at'.padStart(9)}  site`,
           ...list.slice(0, COPY_ROWS).map((row) =>
-            `${ms(row.self)}${ms(row.self / seconds)}${count(row.calls)}${ms(row.max)}${ms(row.layout)}  ${row.label}`),
+            `${ms(row.self)}${ms(row.self / seconds)}${count(row.calls)}${ms(row.max)}${ms(row.layout)}${ms(row.pending)}${maxAt(row)}  ${row.label}`),
         ]),
     ];
     const scripts = [...frames.scripts.values()].sort((a, b) => b.total - a.total).slice(0, 12);
@@ -559,8 +743,12 @@
     }
     const slow = [...slowReads.values()].sort((a, b) => b.total - a.total).slice(0, 15);
     if (slow.length) {
-      lines.push('', 'Layout reads over 1 ms, by line (style: of the total, the style pass):', '  total ms   calls   max ms  style ms  read at');
-      for (const row of slow) lines.push(`${ms(row.total)}${String(row.calls).padStart(8)}${ms(row.max)}${ms(row.style).padStart(10)}  ${row.site}`);
+      lines.push(
+        '',
+        'Layout reads over 1 ms, by line (style: of the total, the style pass; pending: paid for work waiting before the theme changed anything):',
+        '  total ms   calls   max ms  style ms  pending  read at'
+      );
+      for (const row of slow) lines.push(`${ms(row.total)}${String(row.calls).padStart(8)}${ms(row.max)}${ms(row.style).padStart(10)}${ms(row.pending).padStart(9)}  ${row.site}`);
     }
     const changes = [...rootChanges.entries()].filter(([, row]) => row.count).sort((a, b) => b[1].count - a[1].count);
     if (changes.length) {
@@ -570,6 +758,7 @@
         lines.push(`${String(row.count).padStart(8)}  ${key.padEnd(30)} ${sites || '(not the theme, or a dataset write)'}`);
       }
     }
+    lines.push(...windowLines());
     if (probe) lines.push('', ...probe.lines());
     if (!panel) lines.push(...sinceLines(list));
     return lines.join('\n');
@@ -800,6 +989,86 @@
     render();
   };
 
+  const saveRound = (label = '') => {
+    rounds.push({ name: String.fromCharCode(65 + (rounds.length % 26)), label, ...summaryOf() });
+    storeRounds();
+    reset();
+  };
+
+  /*
+   * ---------- Scenarios ----------
+   * The same steps each time, so rounds compare: reset, run, keep as a round. Timers are the
+   * native ones (not the theme's). Stop ends one early, keeping nothing.
+   */
+  let scenario = null; // { label, stop }
+  const wait = (ms) => new Promise((resolve) => plainSetTimeout.call(window, resolve, ms));
+  const SCROLL_STEPS = 8;
+  const SCROLL_GAP_MS = 400;
+  const SWITCH_ROUNDS = 3;
+  const SWITCH_GAP_MS = 2500;
+  // The box that scrolls under the window's middle (left of the panel, which sits at the right)
+  const scrollBoxAtMiddle = () => {
+    let el = document.elementFromPoint(innerWidth * 0.4, innerHeight * 0.5);
+    for (; el && el !== document.documentElement; el = el.parentElement) {
+      const style = plainComputed.call(window, el);
+      if (/(auto|scroll)/.test(style.overflowY) && el.scrollHeight > el.clientHeight + 4) return el;
+    }
+    return document.scrollingElement;
+  };
+  const SCENARIOS = {
+    async scroll(run) {
+      const box = scrollBoxAtMiddle();
+      if (!box) return false;
+      const step = Math.round(box.clientHeight * 0.9);
+      for (const sign of [1, -1]) {
+        for (let i = 0; i < SCROLL_STEPS && !run.stopped; i++) {
+          box.scrollBy({ top: sign * step, behavior: 'instant' });
+          await wait(SCROLL_GAP_MS);
+        }
+      }
+      return true;
+    },
+    async switch(run) {
+      const SE = window.__se;
+      const store = SE?.global?.('appStore', (st) => st.allApps);
+      const games = (store?.allApps || [])
+        .filter((a) => a?.rt_last_time_played > 0)
+        .sort((a, b) => b.rt_last_time_played - a.rt_last_time_played)
+        .slice(0, 2);
+      if (!SE?.navigate || !games.length) return false;
+      for (let i = 0; i < SWITCH_ROUNDS && !run.stopped; i++) {
+        for (const game of games) {
+          if (run.stopped) break;
+          SE.navigate(`/library/app/${game.appid}`);
+          await wait(SWITCH_GAP_MS);
+          SE.navigate('/library/home');
+          await wait(SWITCH_GAP_MS);
+        }
+      }
+      return true;
+    },
+  };
+  const SCENARIO_LABELS = { scroll: `scroll ×${SCROLL_STEPS} and back`, switch: `Home ↔ games ×${SWITCH_ROUNDS * 2}` };
+  const runScenario = async (key) => {
+    if (scenario || !SCENARIOS[key]) return;
+    const run = { label: SCENARIO_LABELS[key], stopped: false };
+    scenario = run;
+    reset();
+    render();
+    let ran = false;
+    try {
+      ran = await SCENARIOS[key](run);
+    } catch {
+      ran = false; /* the page changed under it: nothing kept */
+    }
+    scenario = null;
+    if (ran && !run.stopped) saveRound(run.label);
+    render();
+  };
+  const stopScenario = () => {
+    if (scenario) scenario.stopped = true;
+  };
+
   const reset = () => {
     rows = new Map();
     slowReads = new Map();
@@ -815,8 +1084,15 @@
 
   // What the panel reads and drives; perf-panel.js adds `toggle`
   const parts = (window.__sePerfParts = {
-    report, reset, runProbe, takeSnapshot, view, ARM_KEY,
+    report, reset, runProbe, saveRound, takeSnapshot, view, ARM_KEY,
     hasSnapshot: () => !!snapshot,
+    roundCount: () => rounds.length,
+    clearRounds: () => {
+      rounds = [];
+      storeRounds();
+    },
+    runScenario, stopScenario, askWindows,
+    scenarioRunning: () => !!scenario,
     clearSnapshot: () => {
       snapshot = null;
     },
@@ -847,7 +1123,7 @@
     panelFile.then(() => parts.toggle?.());
   };
 
-  window[KEY] = { toggle, report, reset, probe: runProbe };
+  window[KEY] = { toggle, report, reset, round: saveRound, probe: runProbe };
   // Loaded by the hotkey (not by the loader at start): show the panel straight away
   if (late) toggle();
 })();

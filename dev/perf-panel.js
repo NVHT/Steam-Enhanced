@@ -1,8 +1,9 @@
 /*
  * Profiler, continued (dev/perf.js, which loads this on the panel's first open): its panel, in a
  * closed shadow root untouched by any page CSS. It reads and drives perf.js's counts through
- * window.__sePerfParts (report, reset, the probe, the snapshot, the view's sort and filter) and
- * adds `toggle` there. Its listeners and timers are the native ones perf.js kept, or added while
+ * window.__sePerfParts (report, reset, rounds, scenarios, every window's answers, the probe, the
+ * snapshot, the view's sort and filter) and adds `toggle` there. One place and one height whatever the report's length, so its
+ * buttons never move under the pointer; the report keeps its scroll as it redraws. Its listeners and timers are the native ones perf.js kept, or added while
  * perf.js is quiet, so none of it counts as the theme's.
  */
 (() => {
@@ -17,7 +18,11 @@
   let redraw = 0;
 
   const render = () => {
-    if (output) output.textContent = parts.report(true);
+    if (!output) return;
+    const { scrollTop, scrollLeft } = output;
+    output.textContent = parts.report(true);
+    output.scrollTop = scrollTop;
+    output.scrollLeft = scrollLeft;
   };
   // Typing in the filter redraws once a frame
   const renderSoon = () => {
@@ -36,6 +41,20 @@
     controls.change.hidden = !parts.hasSnapshot();
     controls.live.setAttribute('aria-pressed', String(view.live));
     controls.snapshot.textContent = parts.hasSnapshot() ? 'Clear snapshot' : 'Snapshot';
+    const rounds = parts.roundCount();
+    controls.round.textContent = `Round ${String.fromCharCode(65 + (rounds % 26))}`;
+    controls.clearRounds.hidden = !rounds;
+    const running = parts.scenarioRunning();
+    for (const button of controls.scenarios) button.hidden = running;
+    controls.stop.hidden = !running;
+    controls.windows.setAttribute('aria-pressed', String(!!view.windows));
+  };
+
+  // Each second: the other windows asked (they answer before the next), the panel redrawn
+  const tick = () => {
+    if (view.windows) parts.askWindows();
+    syncControls();
+    render();
   };
 
   const syncTicker = () => {
@@ -44,7 +63,7 @@
       render();
       // Live view: the counts change with no event to redraw on, so it polls, once a second, only
       // while the panel is shown and the page visible (native timer: not counted as the theme's)
-      ticker = plainSetInterval.call(window, render, 1000);
+      ticker = plainSetInterval.call(window, tick, 1000);
     } else if (!run && ticker) {
       plainClearInterval.call(window, ticker);
       ticker = 0;
@@ -63,10 +82,11 @@
         ::-webkit-scrollbar-thumb { min-height: 40px; border: 3px solid transparent; border-radius: 999px; background: rgba(255, 255, 255, .18) padding-box; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .3) padding-box; }
         :host { all: initial; position: fixed; right: 12px; bottom: 12px; z-index: 2147483647; }
-        .panel { width: min(880px, calc(100vw - 24px)); max-height: 70vh; display: flex; flex-direction: column;
+        /* A fixed height: the buttons stay put however long the report is */
+        .panel { width: min(880px, calc(100vw - 24px)); height: min(70vh, calc(100vh - 24px)); display: flex; flex-direction: column;
           background: #10131a; color: #e6e8eb; border: 1px solid #2b3240; border-radius: 8px;
           box-shadow: 0 12px 40px rgba(0, 0, 0, .5); font: 12px/1.45 Consolas, monospace; }
-        .bar { display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #2b3240; }
+        .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #2b3240; }
         .bar b { flex: 1; font-weight: 600; }
         button { font: inherit; color: inherit; background: #1d2330; border: 1px solid #2b3240; border-radius: 4px;
           padding: 4px 10px; cursor: pointer; }
@@ -80,14 +100,22 @@
         input { flex: 1; min-width: 120px; font: inherit; color: inherit; background: #0b0e13; border: 1px solid #2b3240;
           border-radius: 4px; padding: 4px 8px; }
         input:focus-visible, button:focus-visible { outline: 2px solid #6d8fd8; outline-offset: 1px; }
-        pre { margin: 0; padding: 8px 12px; overflow: auto; white-space: pre; }
+        pre { flex: 1; min-height: 0; margin: 0; padding: 8px 12px; overflow: auto; white-space: pre; }
       </style>
       <div class="panel">
         <div class="head">
           <div class="bar"><b>Profiler</b>
-            <button data-act="reset">Reset</button><button data-act="probe">Probe CSS</button>
-            <button data-act="snapshot">Snapshot</button><button data-act="live" aria-pressed="false">Live</button>
-            <button data-act="copy">Copy</button><button data-act="disarm">Disarm</button><button data-act="close">Close</button>
+            <button data-act="reset">Reset</button><button data-act="round" title="Keep these counts as a round and start the next">Round A</button>
+            <button data-act="clear-rounds" hidden>Clear rounds</button><button data-act="snapshot">Snapshot</button>
+            <button data-act="live" aria-pressed="true">Live</button><button data-act="copy">Copy</button>
+            <button data-act="disarm">Disarm</button><button data-act="close">Close</button>
+          </div>
+          <div class="bar">Scenario
+            <button data-scenario="scroll" title="Reset, scroll the box under the middle down a page at a time and back, keep it as a round">Scroll</button>
+            <button data-scenario="switch" title="Reset, open Home and the two most recent games' pages in turn, keep it as a round">Switch pages</button>
+            <button data-act="stop" hidden>Stop</button>
+            <button data-act="windows" aria-pressed="false" title="Every armed window's headline and top rows">All windows</button>
+            <button data-act="probe">Probe CSS</button>
           </div>
           <div class="bar">Sort
             <span class="seg"><button data-sort="self" aria-pressed="true">self</button><button data-sort="calls">calls</button><button data-sort="max">slowest</button><button data-sort="layout">layout</button><button data-sort="change" hidden>since snapshot</button></span>
@@ -102,6 +130,11 @@
       change: shadow.querySelector('[data-sort="change"]'),
       live: shadow.querySelector('[data-act="live"]'),
       snapshot: shadow.querySelector('[data-act="snapshot"]'),
+      round: shadow.querySelector('[data-act="round"]'),
+      scenarios: [...shadow.querySelectorAll('[data-scenario]')],
+      stop: shadow.querySelector('[data-act="stop"]'),
+      windows: shadow.querySelector('[data-act="windows"]'),
+      clearRounds: shadow.querySelector('[data-act="clear-rounds"]'),
     };
     const filter = shadow.querySelector('input');
     filter.addEventListener('input', () => {
@@ -117,7 +150,17 @@
       if (!button) return;
       const act = button.dataset.act;
       if (button.dataset.sort) view.sort = button.dataset.sort;
+      else if (button.dataset.scenario) {
+        // Runs on its own; the buttons follow its end at the next tick
+        parts.runScenario(button.dataset.scenario);
+      } else if (act === 'stop') parts.stopScenario();
+      else if (act === 'windows') {
+        view.windows = !view.windows;
+        if (view.windows) parts.askWindows();
+      }
       else if (act === 'reset') parts.reset();
+      else if (act === 'round') parts.saveRound();
+      else if (act === 'clear-rounds') parts.clearRounds();
       else if (act === 'probe') parts.runProbe();
       else if (act === 'snapshot') {
         if (parts.hasSnapshot()) parts.clearSnapshot();
