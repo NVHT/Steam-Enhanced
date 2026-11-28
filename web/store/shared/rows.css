@@ -21,7 +21,10 @@ html.se-store-rows {
 /* Pill button with a chevron: "See More", "Explore more", "Customize, Explore by Tag, & More". */
 /* !important: the theme's shared rules (web/store/shared/ui.css) set background, border, box-shadow,
    color, line-height, padding, text-decoration with !important */
-html.se-store-rows:not(#se-none) :is([data-se-shelf-more], .nHdn-Ea4zSg- ._37RLKwjtCwE- :is(a, button), .title_grid .see_more_link > a) * {
+html.se-store-rows:not(#se-none) [data-se-shelf-more] *:not(.se-none):not(se-none),
+html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE- a *,
+html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE- button *,
+html.se-store-rows:not(#se-none) .title_grid .see_more_link > a * {
   padding: 0 !important;
   background: none !important;
   border: 0 !important;
@@ -34,7 +37,10 @@ html.se-store-rows:not(#se-none) :is([data-se-shelf-more], .nHdn-Ea4zSg- ._37RLK
 }
 
 /* The chevron, on these and on New On Steam's "See more" links (explore/page.css) */
-html.se-store-rows:not(#se-none) :is([data-se-shelf-more], .nHdn-Ea4zSg- ._37RLKwjtCwE- :is(a, button), .title_grid .see_more_link > a)::after,
+:where(html.se-store-rows:not(#se-none)) [data-se-shelf-more]:not(#se-none):not(.se-none):not(.se-none):not(se-none):not(se-none)::after,
+:where(html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE-) a:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none)::after,
+:where(html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE-) button:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none)::after,
+:where(html.se-store-rows:not(#se-none) .title_grid .see_more_link) > a:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none)::after,
 html.se-store-explore:not(#se-none) :is(.home_block_footer, .bucket > h2 .right, [data-se-explore-tabs] :is(.tab_see_more, .see_more_link)) a::after {
   content: "";
   flex: none;
@@ -47,7 +53,10 @@ html.se-store-explore:not(#se-none) :is(.home_block_footer, .bucket > h2 .right,
   transition: transform var(--se-dur-slow) var(--se-ease);
 }
 
-html.se-store-rows:not(#se-none) :is([data-se-shelf-more], .nHdn-Ea4zSg- ._37RLKwjtCwE- :is(a, button), .title_grid .see_more_link > a):hover::after,
+:where(html.se-store-rows:not(#se-none)) [data-se-shelf-more]:not(#se-none):not(.se-none):not(.se-none):not(se-none):not(se-none):hover::after,
+:where(html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE-) a:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none):hover::after,
+:where(html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE-) button:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none):hover::after,
+:where(html.se-store-rows:not(#se-none) .title_grid .see_more_link) > a:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none):hover::after,
 html.se-store-explore:not(#se-none) :is(.home_block_footer, .bucket > h2 .right, [data-se-explore-tabs] :is(.tab_see_more, .see_more_link)) a:hover::after {
   transform: translateX(2px) rotate(-90deg);
 }
@@ -55,7 +64,9 @@ html.se-store-explore:not(#se-none) :is(.home_block_footer, .bucket > h2 .right,
 /* Round glass carousel arrows, riding the edges of the row. */
 /* !important: the theme's shared rules (web/store/shared/sale/sale.css) set margin, min-width, z-index with
    !important */
-html.se-store-rows:not(#se-none) :is([data-se-arrow], :is(.CarouselBtnLeft, .CarouselBtnRight)) {
+:where(html.se-store-rows:not(#se-none)) [data-se-arrow]:not(#se-none):not(.se-none):not(se-none),
+:where(html.se-store-rows:not(#se-none)) .CarouselBtnLeft:not(#se-none):not(.se-none):not(se-none),
+:where(html.se-store-rows:not(#se-none)) .CarouselBtnRight:not(#se-none):not(.se-none):not(se-none) {
   z-index: var(--se-z-over-steam) !important;
   min-width: 0 !important;
   margin: 0 !important;
@@ -106,7 +117,8 @@ html.se-store-rows:not(#se-none) [data-se-arrow] > * {
 }
 
 /* !important: inset, opacity, position can come inline from Steam's markup or scripts */
-html.se-store-rows:not(#se-none) :is(.CarouselBtnLeft, .CarouselBtnRight) > * {
+html.se-store-rows:not(#se-none) .CarouselBtnLeft > *,
+html.se-store-rows:not(#se-none) .CarouselBtnRight > * {
   position: absolute !important;
   inset: 0 !important;
   opacity: 0 !important;
@@ -132,7 +144,8 @@ html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- .I8j65FBXdOY- {
 
 /* !important: height, margin, opacity, padding, width can come inline from Steam's markup or
    scripts */
-html.se-store-rows:not(#se-none) :is([data-se-pips], .nHdn-Ea4zSg- .I8j65FBXdOY-) > * {
+html.se-store-rows:not(#se-none) [data-se-pips] > *:not(.se-none),
+html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- .I8j65FBXdOY- > * {
   flex: none;
   width: 8px !important;
   height: 8px !important;
@@ -146,11 +159,13 @@ html.se-store-rows:not(#se-none) :is([data-se-pips], .nHdn-Ea4zSg- .I8j65FBXdOY-
 }
 
 /* !important: display can come inline from Steam's markup or scripts */
-html.se-store-rows:not(#se-none) :is([data-se-pips], .nHdn-Ea4zSg- .I8j65FBXdOY-) > * > * {
+html.se-store-rows:not(#se-none) [data-se-pips] > * > *:not(.se-none),
+html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- .I8j65FBXdOY- > * > * {
   display: none !important;
 }
 
-html.se-store-rows:not(#se-none) :is([data-se-pips], .nHdn-Ea4zSg- .I8j65FBXdOY-) > :hover {
+html.se-store-rows:not(#se-none) [data-se-pips] > :hover:not(.se-none),
+html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- .I8j65FBXdOY- > :hover {
   background: var(--se-white-40);
 }
 
