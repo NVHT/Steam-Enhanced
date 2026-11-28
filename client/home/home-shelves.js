@@ -109,7 +109,27 @@
    */
   const measuredShift = new WeakSet(); // shelves' cover boxes measured
   let shiftsStale = false;
+  /*
+   * The two measuring steps wait while the page scrolls (SE.scrolling): Steam redraws shelves all
+   * through a scroll, and a read then paid a layout of Home each pass. Measured once it stops
+   * (SE.settled); the shifts already known keep applying meanwhile (applyKnownShifts).
+   */
+  let measureLater = false;
+  let stopped = false; // destroy() ran: a measure still waiting does nothing
+  const deferMeasure = () => {
+    if (measureLater) return;
+    measureLater = true;
+    SE.settled(() => {
+      measureLater = false;
+      if (!stopped) schedule();
+    });
+  };
+
   const measureShelfShifts = () => {
+    if (SE.scrolling?.()) {
+      deferMeasure();
+      return [];
+    }
     const stale = shiftsStale;
     shiftsStale = false;
     const measurements = [];
@@ -204,6 +224,11 @@
   const measureCoverButtons = () => {
     const plan = [];
     const chips = SE.settings?.get('cover-chips') !== 'off';
+    // Chips read nothing; Steam's buttons are placed by their offsets: not mid-scroll
+    if (!chips && SE.scrolling?.()) {
+      deferMeasure();
+      return plan;
+    }
     for (const btn of visibleButtons()) {
       if (!chips && btn.closest(WIDE_CAPSULE_SELECTOR)) continue;
       const isUninstalledIcon = btn.matches(UNINSTALLED_ICON_SELECTOR);
@@ -489,6 +514,7 @@
 
   window.__seHomePolish = {
     destroy() {
+      stopped = true;
       observer?.disconnect();
       earlyObserver?.disconnect();
       io?.disconnect();

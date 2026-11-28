@@ -5,7 +5,10 @@
  *
  * Reads stay off the scroll events: a box's place and size are read once when it starts
  * scrolling and again only when a ResizeObserver, a window resize or an outer box's scroll says
- * they moved; each frame reads just its scroll offsets and lengths, before any write.
+ * they moved; each frame reads just its scroll offsets and lengths, before any write, right
+ * after the window's own layout (a ResizeObserver's first callback on the layer), where they
+ * cost nothing: read in an animation frame, Steam's scroll work earlier in it (a Home shelf
+ * redrawing) had left the layout dirty, and the reads paid a layout of the page each.
  *
  * One mount per window; `attach(doc)` mounts another window's document that runs no theme
  * script of its own but has core/scrollbars.css (the dock's chat popup).
@@ -26,21 +29,30 @@
     /** thumb element → [state, axis] */
     const thumbs = new WeakMap();
     let layer = null;
-    let frame = 0;
+    let frame = 0; // 1 while a draw waits for the next layout
     let drag = null;
 
     const pageBox = () => document.scrollingElement || document.documentElement;
 
+    // Already after layout: drawn here (a new observation from inside this callback would wait
+    // a frame, and Chromium reports the loop as an error)
     const resized = new win.ResizeObserver((entries) => {
       for (const entry of entries) {
         const state = bars.get(entry.target);
         if (state) state.dirty = true;
       }
-      schedule();
+      settle.disconnect();
+      draw();
     });
 
+    const settle = new win.ResizeObserver(() => {
+      settle.disconnect();
+      draw();
+    });
     const schedule = () => {
-      if (!frame) frame = win.requestAnimationFrame(draw);
+      if (frame) return;
+      frame = 1;
+      settle.observe(ensureLayer());
     };
 
     const scrolls = (overflow, page) => overflow === 'auto' || overflow === 'scroll' || (page && overflow === 'visible');
@@ -252,7 +264,7 @@
       win.removeEventListener('scroll', onScroll, { capture: true });
       win.removeEventListener('resize', onResize);
       endDrag();
-      win.cancelAnimationFrame(frame);
+      settle.disconnect();
       frame = 0;
       for (const state of [...bars.values()]) drop(state);
       resized.disconnect();

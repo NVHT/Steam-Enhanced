@@ -1,7 +1,9 @@
 /*
  * A Home shelf's cover opening sideways into its hover card (client/home/shelf-hover.js marks
- * <html> while the pointer is on a shelf's cover, with where the card goes and its side, holds
- * that cover still, and marks the shelf while the card shows). The card is
+ * Steam's popover while the pointer is on a shelf's cover with the card's side, holds that cover
+ * still, and marks the shelf with the side while the card shows). Not <html>: a rule here ending
+ * in `:not()` or a bare tag made each mark there restyle the whole window (~50 ms on Home); the
+ * pads (`:not(se-none)`, `:not(.se-none)`) keep the weight <html>'s mark gave. The card is
  * client/shared/hover-cards.css's; here it is pinned edge to edge with the cover at its height,
  * the corners where they meet squared, and unfolds from that edge into the room the covers on its
  * side make, sliding away by its width; its screenshot fills it behind a caption.
@@ -17,7 +19,7 @@
  */
 
 /* One piece with the cover: no ring or shadow of its own, the cover's corners on its far side */
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d:not(#se-none) {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._2sGn0cBsD44TjnUIh-lx9d:not(#se-none) {
   position: fixed;
   left: var(--se-shelf-x);
   top: var(--se-shelf-y);
@@ -29,7 +31,7 @@ html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d:not(#s
   animation: se-unfold var(--se-dur-slower) var(--se-ease) backwards;
 }
 
-html[data-se-shelf-hot="left"] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d:not(#se-none) {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot="left"]:not(se-none) ._2sGn0cBsD44TjnUIh-lx9d:not(#se-none) {
   --se-unfold-from: inset(0 0 0 100%);
   border-radius: var(--se-radius-md) 0 0 var(--se-radius-md);
 }
@@ -43,18 +45,18 @@ html[data-se-shelf-hot="left"] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d
 
 /* The open cover: no ring, its corners (and its picture's, artwork.css) squared against the
    card. !important: beats library.css's cover corners and ring */
-html[data-se-shelf-hot] .V7RuDNUxhxoBRaiGWbk3B[data-se-peek] .WYgDg9NyCcMIVuMyZ_NBC[data-se-peeked] {
+.V7RuDNUxhxoBRaiGWbk3B[data-se-peek]:not(.se-none):not(se-none) .WYgDg9NyCcMIVuMyZ_NBC[data-se-peeked] {
   box-shadow: none !important;
 }
 
-html[data-se-shelf-hot="right"] .V7RuDNUxhxoBRaiGWbk3B[data-se-peek] .WYgDg9NyCcMIVuMyZ_NBC[data-se-peeked],
-html[data-se-shelf-hot="right"] .V7RuDNUxhxoBRaiGWbk3B[data-se-peek] .WYgDg9NyCcMIVuMyZ_NBC[data-se-peeked] img {
+.V7RuDNUxhxoBRaiGWbk3B[data-se-peek="right"]:not(.se-none):not(se-none) .WYgDg9NyCcMIVuMyZ_NBC[data-se-peeked],
+.V7RuDNUxhxoBRaiGWbk3B[data-se-peek="right"]:not(.se-none):not(se-none) .WYgDg9NyCcMIVuMyZ_NBC[data-se-peeked] img {
   border-top-right-radius: 0 !important;
   border-bottom-right-radius: 0 !important;
 }
 
-html[data-se-shelf-hot="left"] .V7RuDNUxhxoBRaiGWbk3B[data-se-peek] .WYgDg9NyCcMIVuMyZ_NBC[data-se-peeked],
-html[data-se-shelf-hot="left"] .V7RuDNUxhxoBRaiGWbk3B[data-se-peek] .WYgDg9NyCcMIVuMyZ_NBC[data-se-peeked] img {
+.V7RuDNUxhxoBRaiGWbk3B[data-se-peek="left"]:not(.se-none):not(se-none) .WYgDg9NyCcMIVuMyZ_NBC[data-se-peeked],
+.V7RuDNUxhxoBRaiGWbk3B[data-se-peek="left"]:not(.se-none):not(se-none) .WYgDg9NyCcMIVuMyZ_NBC[data-se-peeked] img {
   border-top-left-radius: 0 !important;
   border-bottom-left-radius: 0 !important;
 }
@@ -64,7 +66,7 @@ html[data-se-shelf-hot="left"] .V7RuDNUxhxoBRaiGWbk3B[data-se-peek] .WYgDg9NyCcM
  * total, friends playing), "Updated …" under it when Steam shows it. The card's content wraps as
  * a row: the title and the status take the whole width, the facts sit side by side.
  */
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d ._12UNIdjT-Kv1ib31jk6J37:not(#se-none) {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._2sGn0cBsD44TjnUIh-lx9d ._12UNIdjT-Kv1ib31jk6J37:not(#se-none) {
   box-sizing: border-box;
   height: 100%;
   /* Held off the art: the facts are small, the art can be bright */
@@ -80,7 +82,7 @@ html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d ._12UN
 
 /* The screenshot fills the card edge to edge, as the cover's art fills it, darkened at the foot
    under the caption */
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d ._2R6-lF5h4f0SPrOL9B9IAw:not(#se-none) {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._2sGn0cBsD44TjnUIh-lx9d ._2R6-lF5h4f0SPrOL9B9IAw:not(#se-none) {
   position: absolute;
   inset: 0;
   height: auto;
@@ -91,21 +93,21 @@ html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d ._2R6-
 /* A game without screenshots: Steam's fallback (its wide capsule, NoScreenshotFallbackWrapper
    ._25nyFwRA-U4dFGgdVhK6y8, Asset ._13_ZZhj8LJVp4sybgKO6Uj, NoScreenshotFallback
    ._2I4_RhvxHcAw8MQXjPimFk) keeps its own height: filling the card too, cropped as a cover */
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d ._2R6-lF5h4f0SPrOL9B9IAw ._25nyFwRA-U4dFGgdVhK6y8 {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._2sGn0cBsD44TjnUIh-lx9d ._2R6-lF5h4f0SPrOL9B9IAw ._25nyFwRA-U4dFGgdVhK6y8 {
   width: 100%;
   height: 100%;
 }
 
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d ._2R6-lF5h4f0SPrOL9B9IAw ._13_ZZhj8LJVp4sybgKO6Uj {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._2sGn0cBsD44TjnUIh-lx9d ._2R6-lF5h4f0SPrOL9B9IAw ._13_ZZhj8LJVp4sybgKO6Uj {
   object-fit: cover;
 }
 
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d ._2R6-lF5h4f0SPrOL9B9IAw ._2I4_RhvxHcAw8MQXjPimFk {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._2sGn0cBsD44TjnUIh-lx9d ._2R6-lF5h4f0SPrOL9B9IAw ._2I4_RhvxHcAw8MQXjPimFk {
   background-size: cover;
 }
 
 /* Its library hero over that, when it loads (shelf-hover.js) */
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d .se-shelf-hero {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._2sGn0cBsD44TjnUIh-lx9d .se-shelf-hero {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -113,7 +115,7 @@ html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d .se-sh
   object-fit: cover;
 }
 
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d ._2R6-lF5h4f0SPrOL9B9IAw::after {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._2sGn0cBsD44TjnUIh-lx9d ._2R6-lF5h4f0SPrOL9B9IAw::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -124,12 +126,12 @@ html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d ._2R6-
 }
 
 /* Everything else in the card over the art */
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._12UNIdjT-Kv1ib31jk6J37 > :not(._2R6-lF5h4f0SPrOL9B9IAw) {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._12UNIdjT-Kv1ib31jk6J37 > :not(._2R6-lF5h4f0SPrOL9B9IAw) {
   position: relative;
   z-index: var(--se-z-raised-2);
 }
 
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d ._1RfxlV1H3JsSs-aRaXVJQt:not(#se-none) {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._2sGn0cBsD44TjnUIh-lx9d ._1RfxlV1H3JsSs-aRaXVJQt:not(#se-none) {
   flex: 0 0 100%;
   min-width: 0;
   margin: 0;
@@ -137,7 +139,7 @@ html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d ._1Rfx
 }
 
 /* The name on up to two lines before it's cut */
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d ._1Kdi2PBxcdQwDpa-48hrf2:not(#se-none) {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._2sGn0cBsD44TjnUIh-lx9d ._1Kdi2PBxcdQwDpa-48hrf2:not(#se-none) {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -148,12 +150,12 @@ html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d ._1Kdi
 }
 
 /* Playtime: "7 min Last two weeks   492.9 hrs Total", the value lit, its label quiet */
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._12UNIdjT-Kv1ib31jk6J37 > div:has(> ._1VGPO4xU5sgRK6DFt4t74O):not(#se-none) {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._12UNIdjT-Kv1ib31jk6J37 > div:has(> ._1VGPO4xU5sgRK6DFt4t74O):not(#se-none) {
   flex: none;
   margin: 0;
 }
 
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._1VGPO4xU5sgRK6DFt4t74O:not(#se-none) {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._1VGPO4xU5sgRK6DFt4t74O:not(#se-none) {
   display: flex;
   flex-direction: row;
   gap: var(--se-space-3);
@@ -162,7 +164,7 @@ html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._1VGPO4xU5sgRK6DFt4t74O:not(#s
   padding: 0;
 }
 
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._1VGPO4xU5sgRK6DFt4t74O > div:not(.MIHa_O-B1JXrzkoGc255n, [data-se-zero]):not(#se-none) {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._1VGPO4xU5sgRK6DFt4t74O > div:not(.MIHa_O-B1JXrzkoGc255n, [data-se-zero]):not(#se-none) {
   display: flex;
   align-items: baseline;
   gap: var(--se-space-1);
@@ -171,13 +173,13 @@ html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._1VGPO4xU5sgRK6DFt4t74O > div:
   background: none;
 }
 
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._1VGPO4xU5sgRK6DFt4t74O > div[data-se-value]::before {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._1VGPO4xU5sgRK6DFt4t74O > div[data-se-value]::before {
   display: inline;
   font: 600 var(--se-fs-sm)/1.4 var(--se-font);
   color: var(--se-text-strong);
 }
 
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._1VGPO4xU5sgRK6DFt4t74O > div[data-se-value]::after {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._1VGPO4xU5sgRK6DFt4t74O > div[data-se-value]::after {
   display: inline;
   font: 500 var(--se-fs-sm)/1.4 var(--se-font);
   letter-spacing: 0;
@@ -186,13 +188,13 @@ html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._1VGPO4xU5sgRK6DFt4t74O > div[
 }
 
 /* A download (client/shared/hover-cards.css): its line under the title, across the caption */
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._1KHOCigl8AaK2eHxQqPMlc:not(#se-none) {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._1KHOCigl8AaK2eHxQqPMlc:not(#se-none) {
   flex: 0 0 100%;
   margin: 0;
 }
 
 /* Friends playing: its dot and count in the same line, no panel or faces */
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._3_0Qbu8IAsqsv_6W5AxRhe:not(#se-none) {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._3_0Qbu8IAsqsv_6W5AxRhe:not(#se-none) {
   flex: none;
   width: auto;
   margin: 0;
@@ -201,17 +203,17 @@ html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._3_0Qbu8IAsqsv_6W5AxRhe:not(#s
   background: none;
 }
 
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._3_0Qbu8IAsqsv_6W5AxRhe > :not(.dfy8sRBn82Ozvw4RiqewN) {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._3_0Qbu8IAsqsv_6W5AxRhe > :not(.dfy8sRBn82Ozvw4RiqewN) {
   display: none;
 }
 
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._3_0Qbu8IAsqsv_6W5AxRhe ._1hOV3SIw5_c3VcGS_sZ_yU:not(#se-none) {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) ._3_0Qbu8IAsqsv_6W5AxRhe ._1hOV3SIw5_c3VcGS_sZ_yU:not(#se-none) {
   font: 500 var(--se-fs-sm)/1.4 var(--se-font);
   color: var(--se-text-muted);
 }
 
 /* "Updated …": its own quiet line, no panel */
-html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN .My_SveQxVY_oRxfkK5mqN:not(#se-none) {
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot]:not(se-none) .My_SveQxVY_oRxfkK5mqN:not(#se-none) {
   flex: 0 0 100%;
   margin: 0;
   padding: 0;
@@ -233,8 +235,8 @@ html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN .My_SveQxVY_oRxfkK5mqN:not(#se-
 /* While the page scrolls, after a choice in a popup until the pointer moves, and the card of a
    cover a scroll left behind until Steam takes it away (shelf-hover.js): faded out whole
    (visibility wouldn't reach Steam's screenshot) */
-html[data-se-shelf-scrolling] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d,
-html[data-se-shelf-held] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d,
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-scrolling]:not(se-none) ._2sGn0cBsD44TjnUIh-lx9d,
+._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-held]:not(se-none) ._2sGn0cBsD44TjnUIh-lx9d,
 ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d[data-se-gone] {
   opacity: 0;
 }

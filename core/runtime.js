@@ -655,25 +655,48 @@
   /*
    * fn runs right after this window's next layout (afterLayout on <html>, which always has a
    * box), for timer-driven visibility and geometry reads: a timer lands mid-build as often as
-   * not, and its read paid the pending style pass. A window that draws no frame (occluded)
-   * runs fn after SETTLE_BACKSTOP_MS instead. Another window's document can't be observed from
-   * here: fn runs at once.
+   * not, and its read paid the pending style pass. While the window scrolls it waits for the
+   * scroll to stop (SCROLL_QUIET_MS without a scroll event): Steam redraws Home's shelves and
+   * big grids all through a scroll from ResizeObservers of its own, which run before this one,
+   * so a read there still paid a layout of the page (a Home scroll's polls, ~170 ms in 8 s).
+   * A window that draws no frame (occluded) runs fn after SETTLE_BACKSTOP_MS instead. Another
+   * window's document can't be observed from here: fn runs at once.
    */
   const SETTLE_BACKSTOP_MS = 1000;
+  const SCROLL_QUIET_MS = 150;
+  let scrollQuietAt = 0;
+  // Kept for the window's life, as the runtime is: one timestamp per scroll event
+  addEventListener('scroll', () => { scrollQuietAt = performance.now() + SCROLL_QUIET_MS; }, { capture: true, passive: true });
+  const scrolling = () => performance.now() < scrollQuietAt;
   const settled = (fn, doc = document) => {
     if (doc !== document) {
       run(fn);
       return;
     }
     let done = false;
-    const once = () => {
+    let backstop = 0;
+    let waiting = null; // the one afterLayout wait: each arm replaces it, or they'd multiply
+    const attempt = () => {
       if (done) return;
+      // Still scrolling: tried again after a later layout (armed from a frame, not from inside
+      // the observer's callback, where a new observation of <html> waits a frame and Chromium
+      // reports the loop)
+      if (scrolling()) {
+        requestAnimationFrame(arm);
+        return;
+      }
       done = true;
       clearTimeout(backstop);
       run(fn);
     };
-    const backstop = setTimeout(once, SETTLE_BACKSTOP_MS);
-    afterLayout(document.documentElement, once);
+    const arm = () => {
+      if (done) return;
+      clearTimeout(backstop);
+      backstop = setTimeout(attempt, SETTLE_BACKSTOP_MS);
+      waiting?.cancel();
+      waiting = afterLayout(document.documentElement, attempt);
+    };
+    arm();
   };
 
   const poll = (fn, delay, opts = {}) => {
@@ -933,6 +956,7 @@
     visible,
     afterLayout,
     settled,
+    scrolling,
     poll,
     inside,
     attempt,

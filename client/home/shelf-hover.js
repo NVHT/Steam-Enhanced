@@ -18,7 +18,8 @@
   const { C } = SE;
 
   // A shelf's cover box (LibraryItemBox): the grid's cells around it are display: contents
-  const COVER = `.${C.Showcase} .${C.LibraryItemBox}`;
+  const SHELF = `.${C.Showcase}`;
+  const COVER = `${SHELF} .${C.LibraryItemBox}`;
   const HOVER = `.${C.HoverPosition}`;
   const CARD = `.${C.AppPortraitHover}`;
   const HOT = 'data-se-shelf-hot';
@@ -45,6 +46,7 @@
   let hot = null; // the cover under the pointer
   let hotPlace = null; // where hot's card goes, read as the pointer entered: { x, y, h, side, game }
   let open = null; // the cover the card is placed on
+  let openSide = null; // its card's side, marked on Steam's popover (HOT) and the open shelf (PEEK)
   let peek = null; // { shelf, box, slid }: the shelf opened while the card shows
   let cardWidth = 0; // --se-hc-width, read once
   // The hot cover's row, read as the pointer enters (setHot): { item, contents, options }. The
@@ -71,13 +73,33 @@
   // A row's items are all one kind: a grid's cells (display: contents) or a carousel's items
   const movers = (item, contents) => (contents ? [...item.children] : [item]);
 
+  // The tokens read once (a style read as a cover is entered paid Steam's pending style pass)
+  let tokens = null;
   const timing = () => {
-    const style = getComputedStyle(root);
+    if (!tokens) {
+      const style = getComputedStyle(root);
+      tokens = {
+        duration: parseFloat(style.getPropertyValue('--se-dur-slower')) * 1000 || 500,
+        easing: style.getPropertyValue('--se-ease').trim() || 'ease-out',
+      };
+    }
     const still = reduced.matches || SE.settings?.get('motion') === 'reduced';
-    return {
-      duration: still ? 0 : parseFloat(style.getPropertyValue('--se-dur-slower')) * 1000 || 500,
-      easing: style.getPropertyValue('--se-ease').trim() || 'ease-out',
-    };
+    return { duration: still ? 0 : tokens.duration, easing: tokens.easing };
+  };
+
+  /*
+   * Elements' rects without a layout of their own: an IntersectionObserver's first entries, taken
+   * at the window's next rendering. Read at once, or even right after layout, they paid the style
+   * pass Steam's shelves leave as a scroll ends (~50 ms each). fn gets them in els' order.
+   */
+  const rectsOf = (els, fn) => {
+    const io = new IntersectionObserver((entries) => {
+      io.disconnect();
+      const rects = new Map(entries.map((entry) => [entry.target, entry.boundingClientRect]));
+      fn(els.map((el) => rects.get(el)));
+    });
+    for (const el of els) io.observe(el);
+    return { cancel: () => io.disconnect() };
   };
 
   const slide = (items, dx, { contents, options }) =>
@@ -112,15 +134,19 @@
     if (row?.item.isConnected) {
       const peers = [...row.item.parentElement.children];
       const at = peers.indexOf(row.item);
-      const after = root.getAttribute(HOT) === 'right';
+      const after = openSide === 'right';
       slid = slide(after ? peers.slice(at + 1) : peers.slice(0, at), after ? cardWidth : -cardWidth, row);
     }
-    shelf.setAttribute(PEEK, '');
+    shelf.setAttribute(PEEK, openSide || '');
     box.setAttribute(PEEKED, '');
     peek = { shelf, box, slid };
   };
 
+  let placing = null; // rectsOf's handle while hot's place waits for the next rendering
+
   const releaseHot = () => {
+    placing?.cancel();
+    placing = null;
     hot?.removeAttribute(STILL);
     hot = null;
     hotPlace = null;
@@ -130,36 +156,54 @@
   const clearHot = () => {
     releaseHot();
     open = null;
-    root.removeAttribute(HOT);
+    openSide = null;
+    stamp();
     setPlace(null);
     clearPeek();
   };
 
   // The card goes to hot's place
   const openHot = () => {
-    if (open === hot) return;
+    if (open === hot || !hotPlace) return;
     open = hot;
     setPlace(hotPlace.x, hotPlace.y, hotPlace.h);
-    root.setAttribute(HOT, hotPlace.side);
+    openSide = hotPlace.side;
+    stamp();
   };
 
   // The game a card or cover is drawn for (live: Steam may redraw the same card for the next game)
   const gameOf = (el) => SE.appOf(el, { live: true })?.appid;
 
-  // The card's place, from the cover entered, held still first so it's read where it stays
+  /*
+   * The card's place, from the cover entered, held still first so it's read where it stays. Read
+   * from the next rendering (rectsOf): read at once, the still mark's style pass and a layout of
+   * all of Home were paid then, per cover entered and after each scroll
+   */
   const setHot = (cover) => {
     releaseHot();
     hot = cover;
     cover.setAttribute(STILL, '');
+    const shelf = cover.closest(`.${C.Showcase}`);
+    if (!shelf) return;
+    placing = rectsOf([cover, shelf], ([box, shelfBox]) => {
+      placing = null;
+      if (hot !== cover || !cover.isConnected || !box || !shelfBox) return;
+      placeHot(cover, box, shelfBox);
+      // No card up: placed now, before Steam draws one; else once the card shows this game (sync)
+      if (!shownCard()) openHot();
+      else sync();
+    });
+  };
+
+  const placeHot = (cover, box, shelf) => {
     cardWidth ||= parseFloat(getComputedStyle(root).getPropertyValue('--se-hc-width')) || 320;
-    const box = cover.getBoundingClientRect();
-    const shelf = cover.closest(`.${C.Showcase}`).getBoundingClientRect();
     const end = box.right + DISTANCE + cardWidth;
     const right = end - innerWidth <= ALLOWANCE && box.right + cardWidth <= shelf.right;
     const item = itemOf(cover);
     hotRow = item && {
       item,
-      contents: getComputedStyle(item).display === 'contents',
+      // A carousel's item moves itself; a grid's cell (display: contents) moves its children
+      contents: item.parentElement.matches('[role="row"]'),
       options: { ...timing(), fill: 'forwards' },
     };
     hotPlace = {
@@ -169,8 +213,6 @@
       side: right ? 'right' : 'left',
       game: gameOf(cover),
     };
-    // No card up: placed now, before Steam draws one; else once the card shows this game (sync)
-    if (!shownCard()) openHot();
   };
 
   // The cover the pointer last came onto during a scroll (Steam's page moving under it fires the
@@ -225,15 +267,31 @@
   const sync = () => {
     const card = shownCard();
     const game = card && hotPlace?.game != null ? gameOf(card) : null;
-    if (card && hot?.isConnected && !scrollTimer && (game == null || game === hotPlace.game)) {
+    if (card && hot?.isConnected && hotPlace && !scrollTimer && (game == null || game === hotPlace.game)) {
       openHot();
       setPeek(hot);
       giveHero(card, hot);
     } else clearPeek();
-    if (!card && !hot && root.hasAttribute(HOT)) clearHot();
+    if (!card && !hot && openSide) clearHot();
   };
 
   const watcher = SE.watch(sync);
+  /*
+   * The card's state on Steam's popover (shelf-hover.css): its side, and the page scrolling or a
+   * choice holding the cards (faded). A popover mounting meanwhile is marked in the same task,
+   * before it paints (sync, scoped to the popovers), or Steam's own card would show for a frame.
+   * On <html>, each mark restyled the whole window, per cover entered and per scroll
+   */
+  let scrollingNow = false;
+  let heldNow = false;
+  const stamp = () => {
+    for (const pop of document.querySelectorAll(HOVER)) {
+      SE.attr(pop, HOT, openSide);
+      SE.attr(pop, 'data-se-shelf-scrolling', scrollingNow ? '' : null);
+      SE.attr(pop, 'data-se-shelf-held', heldNow ? '' : null);
+    }
+  };
+  const stamper = SE.watch(stamp, { sync: true, scope: HOVER });
   document.addEventListener('pointerover', onOver, true);
 
   /*
@@ -244,17 +302,23 @@
    * cover under the pointer once still is taken up then, and opens a card of its own.
    */
   const SCROLL_QUIET_MS = 200;
-  const SCROLLING = 'data-se-shelf-scrolling';
   let scrollTimer = 0;
   // Cards hidden here, cleared by destroy() (a card Steam keeps would stay hidden)
   const gone = new Set();
-  const onScroll = () => {
-    if (!scrollTimer) root.setAttribute(SCROLLING, '');
+  const onScroll = (e) => {
+    // Only where shelves scroll (the page round them, or a shelf's own row): on <html> it
+    // restyles the document, a big List view's thousand rows included, twice a scroll (looked
+    // for once per spell)
+    if (!scrollTimer && (e.target.querySelector?.(SHELF) || e.target.closest?.(SHELF))) {
+      scrollingNow = true;
+      stamp();
+    }
     clearTimeout(scrollTimer);
     // Debounced: the spell ends a moment after the last scroll event
     scrollTimer = setTimeout(() => {
       scrollTimer = 0;
-      root.removeAttribute(SCROLLING);
+      scrollingNow = false;
+      stamp();
       // The pointer stayed put while the page moved under it: the cover it came onto then
       // (its entering came during the spell, and comes no more; no hit test, which lays out)
       const cover = pending?.isConnected ? pending : null;
@@ -278,13 +342,13 @@
    * never moved: the cards stay faded (data-se-shelf-held, shelf-hover.css) and no cover opens
    * until the pointer moves, then the cover under it is taken up.
    */
-  const HELD = 'data-se-shelf-held';
   let held = null; // where the pointer was at the choice: { x, y }
   const onChoose = (event) => {
     if (!(event.target instanceof Element) || !event.target.closest('.se-placed')) return;
     held = { x: event.clientX, y: event.clientY };
     pending = null;
-    root.setAttribute(HELD, '');
+    heldNow = true;
+    stamp();
     clearPeek(true);
     clearHot();
   };
@@ -293,26 +357,31 @@
   const onMove = (event) => {
     if (!held || Math.abs(event.clientX - held.x) + Math.abs(event.clientY - held.y) < 4) return;
     held = null;
-    root.removeAttribute(HELD);
+    heldNow = false;
+    stamp();
     const cover = pending?.isConnected ? pending : null;
     pending = null;
     enter(cover);
   };
   document.addEventListener('click', onChoose, true);
   document.addEventListener('pointermove', onMove, { capture: true, passive: true });
-  const onResize = () => { cardWidth = 0; };
+  const onResize = () => {
+    cardWidth = 0;
+    tokens = null;
+  };
   addEventListener('resize', onResize);
 
   window.__seShelfHover = {
     destroy() {
       watcher.disconnect();
+      stamper.disconnect();
       document.removeEventListener('pointerover', onOver, true);
       document.removeEventListener('scroll', onScroll, { capture: true });
       document.removeEventListener('click', onChoose, true);
       document.removeEventListener('pointermove', onMove, { capture: true });
-      root.removeAttribute(HELD);
       clearTimeout(scrollTimer);
-      root.removeAttribute(SCROLLING);
+      heldNow = false;
+      scrollingNow = false;
       for (const card of gone) card.removeAttribute('data-se-gone');
       gone.clear();
       removeEventListener('resize', onResize);
