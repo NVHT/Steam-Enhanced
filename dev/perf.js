@@ -42,6 +42,12 @@
  * Every window: each armed window answers on a BroadcastChannel ("se-perf"); All windows lists
  * every one's headline and top rows beside this one's.
  *
+ * Holding: what the theme keeps registered, by site: listeners on the window, the document or a
+ * node still in it (not `once` ones), observers watching such a node, intervals not cleared;
+ * with the JS heap and the document's element count. Each round keeps them: a count that climbs
+ * round after round over the same steps (Switch pages, repeated) is a leak, a destroy() that
+ * left something behind.
+ *
  * Panel: Reset clears the counts (and the snapshot), Copy puts the full report on the clipboard,
  * Disarm stops it loading in new windows (this one keeps it until Steam restarts). Its rows sort
  * by self time, calls, slowest call or layout and filter by site or kind; Live redraws it every
@@ -136,6 +142,72 @@
     };
   };
 
+  /* ---------- Holding: what the theme keeps registered (see the top) ---------- */
+
+  const holding = {
+    listeners: new Set(), // { ref: WeakRef(target), type, fn, capture, site }
+    listenerIndex: new WeakMap(), // target → Map(`type|capture` → Map(fn → entry))
+    observers: new Set(), // WeakRef(observer), each with __seSite and __seTargets (Set of WeakRef)
+    intervals: new Map(), // id → site
+  };
+  const captureOf = (options) => (typeof options === 'boolean' ? options : !!options?.capture);
+  const holdListener = (target, type, fn, options, site) => {
+    if (options?.once || !site) return;
+    const capture = captureOf(options);
+    let byType = holding.listenerIndex.get(target);
+    if (!byType) holding.listenerIndex.set(target, (byType = new Map()));
+    const key = `${type}|${capture}`;
+    let byFn = byType.get(key);
+    if (!byFn) byType.set(key, (byFn = new Map()));
+    if (byFn.has(fn)) return; // the DOM ignores a second identical add
+    const entry = { ref: new WeakRef(target), type, fn, capture, site };
+    byFn.set(fn, entry);
+    holding.listeners.add(entry);
+    if (options?.signal) {
+      addListenerPlain.call(options.signal, 'abort', () => dropListener(target, type, fn, options), { once: true });
+    }
+  };
+  const dropListener = (target, type, fn, options) => {
+    const byFn = holding.listenerIndex.get(target)?.get(`${type}|${captureOf(options)}`);
+    const entry = byFn?.get(fn);
+    if (!entry) return;
+    byFn.delete(fn);
+    holding.listeners.delete(entry);
+  };
+  const addListenerPlain = EventTarget.prototype.addEventListener;
+  // Still reachable: a window, the document, any non-node (a media query, a channel), or a node in a document
+  const reachable = (t) => !!t && (!(t instanceof Node) || t.isConnected);
+  const heldNow = () => {
+    const by = new Map();
+    const add = (label, n = 1) => by.set(label, (by.get(label) || 0) + n);
+    for (const entry of holding.listeners) {
+      const target = entry.ref.deref();
+      if (!target) holding.listeners.delete(entry);
+      else if (reachable(target)) add(`listener ${entry.type}  ${entry.site}`);
+    }
+    for (const ref of holding.observers) {
+      const observer = ref.deref();
+      if (!observer) {
+        holding.observers.delete(ref);
+        continue;
+      }
+      let watching = 0;
+      for (const targetRef of observer.__seTargets) {
+        const target = targetRef.deref();
+        if (!target) observer.__seTargets.delete(targetRef);
+        else if (reachable(target)) watching++;
+      }
+      if (watching) add(`observer  ${observer.__seSite}`, watching);
+    }
+    for (const site of holding.intervals.values()) add(`interval  ${site}`);
+    return by;
+  };
+  // MB of JS heap (Chromium's, coarse between collections) and the document's element count
+  const memoryNow = () => ({
+    heap: (performance.memory?.usedJSHeapSize || 0) / 1048576,
+    nodes: document.getElementsByTagName('*').length,
+  });
+
   /* ---------- Global registrations ---------- */
 
   const wrapCallbackAt = (owner, name, kind) => {
@@ -149,13 +221,47 @@
   wrapCallbackAt(window, 'setInterval', 'interval');
   wrapCallbackAt(window, 'requestAnimationFrame', 'frame');
   wrapCallbackAt(window, 'requestIdleCallback', 'idle');
+  // An interval held until cleared (Holding)
+  const timedInterval = window.setInterval;
+  window.setInterval = function perfInterval(...args) {
+    const id = timedInterval.apply(this, args);
+    const site = caller(false);
+    if (site) holding.intervals.set(id, site);
+    return id;
+  };
+  window.clearInterval = function perfClearInterval(id) {
+    holding.intervals.delete(id);
+    return plainClearInterval.call(this, id);
+  };
 
   for (const name of ['MutationObserver', 'ResizeObserver', 'IntersectionObserver']) {
     const Original = window[name];
     if (typeof Original !== 'function') continue;
     window[name] = class extends Original {
       constructor(fn, ...rest) {
-        super(timed('observer', caller(false), fn), ...rest);
+        const site = caller(false);
+        super(timed('observer', site, fn), ...rest);
+        if (!site) return;
+        this.__seSite = site;
+        this.__seTargets = new Set();
+        holding.observers.add(new WeakRef(this));
+      }
+
+      observe(target, ...rest) {
+        if (this.__seTargets && target && ![...this.__seTargets].some((ref) => ref.deref() === target)) {
+          this.__seTargets.add(new WeakRef(target));
+        }
+        return super.observe(target, ...rest);
+      }
+
+      unobserve(target) {
+        for (const ref of this.__seTargets || []) if (ref.deref() === target) this.__seTargets.delete(ref);
+        return super.unobserve(target);
+      }
+
+      disconnect() {
+        this.__seTargets?.clear();
+        return super.disconnect();
       }
     };
   }
@@ -171,16 +277,23 @@
       if (wrapper === undefined) {
         const site = caller(false);
         wrapper = site ? timed(`event:${type}`, site, fn) : null;
+        if (wrapper) wrapper.__seSite = site;
         wrappedHandlers.set(fn, wrapper);
       }
-      if (wrapper) return addListener.call(this, type, wrapper, options);
+      if (wrapper) {
+        holdListener(this, type, wrapper, options, wrapper.__seSite);
+        return addListener.call(this, type, wrapper, options);
+      }
     }
     return addListener.call(this, type, fn, options);
   };
   proto.removeEventListener = function perfRemove(type, fn, options) {
     const wrapper = typeof fn === 'function' ? wrappedHandlers.get(fn) : null;
     removeListener.call(this, type, fn, options);
-    if (wrapper) removeListener.call(this, type, wrapper, options);
+    if (wrapper) {
+      dropListener(this, type, wrapper, options);
+      removeListener.call(this, type, wrapper, options);
+    }
   };
 
   /* ---------- Layout reads, charged to the theme call making them ---------- */
@@ -607,7 +720,8 @@
    * Round keeps the counts so far under the next letter and starts again: each round's headline
    * beside the one running, then the rows of the last round against now, by ms/s.
    */
-  // { name, label, seconds, js, layout, pending, long, worst, rows: Map(site label → ms/s) }
+  // { name, label, seconds, js, layout, pending, long, worst, rows: Map(site label → ms/s),
+  //   heap, nodes, held: Map(holding label → count) }
   let rounds = [];
   const ROUND_ROWS = 12;
   const ROUND_KEEP = 80; // rows kept per round in storage
@@ -619,6 +733,7 @@
         const plain = rounds.map((r) => ({
           ...r,
           rows: [...r.rows].sort((a, b) => b[1] - a[1]).slice(0, ROUND_KEEP),
+          held: [...(r.held || [])],
         }));
         localStorage.setItem(ROUNDS_KEY, JSON.stringify(plain));
       }
@@ -626,7 +741,7 @@
   };
   try {
     const kept = JSON.parse(localStorage.getItem(ROUNDS_KEY) || '[]');
-    if (Array.isArray(kept)) rounds = kept.map((r) => ({ ...r, rows: new Map(r.rows || []) }));
+    if (Array.isArray(kept)) rounds = kept.map((r) => ({ ...r, rows: new Map(r.rows || []), held: new Map(r.held || []) }));
   } catch { /* nothing kept, or unreadable: no rounds yet */ }
   const summaryOf = () => {
     const seconds = Math.max(0.001, (now() - started) / 1000);
@@ -640,10 +755,15 @@
       long: frames.total / seconds,
       worst: frames.worst,
       rows: new Map(list.map((row) => [row.label, row.self / seconds])),
+      ...memoryNow(),
+      held: heldNow(),
     };
   };
+  const heldTotal = (held) => [...(held || new Map()).values()].reduce((a, b) => a + b, 0);
   const roundLine = (name, r) =>
-    `${name.padStart(6)}${r.seconds.toFixed(0).padStart(7)}${ms(r.js)}${ms(r.layout)}${ms(r.pending)}${ms(r.long)}${r.worst.toFixed(0).padStart(8)}  ${r.label || ''}`;
+    `${name.padStart(6)}${r.seconds.toFixed(0).padStart(7)}${ms(r.js)}${ms(r.layout)}${ms(r.pending)}${ms(r.long)}${r.worst.toFixed(0).padStart(8)}` +
+    `${(r.heap ?? 0).toFixed(0).padStart(8)}${String(r.nodes ?? '').padStart(8)}${String(r.held ? heldTotal(r.held) : '').padStart(8)}  ${r.label || ''}`;
+  const HELD_ROWS = 15;
   const roundLines = (list, seconds) => {
     if (!rounds.length) return [];
     const last = rounds[rounds.length - 1];
@@ -652,16 +772,37 @@
       .map((label) => [label, last.rows.get(label) || 0, (rows.get(label)?.self || 0) / seconds])
       .sort((a, b) => Math.max(b[1], b[2]) - Math.max(a[1], a[2]))
       .slice(0, ROUND_ROWS);
+    const current = summaryOf();
+    // What the theme holds now against the first round with counts: a climb over the same steps
+    const first = rounds.find((r) => r.held?.size);
+    const heldLines = [];
+    if (first) {
+      const labels = new Set([...first.held.keys(), ...current.held.keys()]);
+      const changed = [...labels]
+        .map((label) => [label, first.held.get(label) || 0, current.held.get(label) || 0])
+        .filter(([, was, is]) => was !== is)
+        .sort((a, b) => Math.abs(b[2] - b[1]) - Math.abs(a[2] - a[1]))
+        .slice(0, HELD_ROWS);
+      heldLines.push(
+        '',
+        `Holding, round ${first.name} against now (changed only, top ${HELD_ROWS}; a climb over the same steps is a leak):`,
+        `${heads(first.name, 'now', 'change')}  registration`,
+        ...(changed.length
+          ? changed.map(([label, was, is]) => `${count(was)}${count(is)}${signed(is - was, 0).padStart(8)}  ${label}`)
+          : ['     (none changed)'])
+      );
+    }
     return [
       '',
-      'Rounds (ms/s; worst: the longest frame, ms; now: the round running):',
-      ` round   secs${heads('theme', 'layout', 'pending', 'long', 'worst')}  what`,
+      'Rounds (ms/s; worst: the longest frame, ms; heap: MB of JS; nodes: elements; held: listeners, observed nodes, intervals):',
+      ` round   secs${heads('theme', 'layout', 'pending', 'long', 'worst', 'heap', 'nodes', 'held')}  what`,
       ...rounds.map((r) => roundLine(r.name, r)),
-      roundLine('now', { ...summaryOf(), label: scenario ? `${scenario.label} (running)` : '' }),
+      roundLine('now', { ...current, label: scenario ? `${scenario.label} (running)` : '' }),
       '',
       `Rows, round ${last.name} against now (ms/s, top ${ROUND_ROWS}):`,
       `${heads(last.name, 'now', 'change')}  site`,
       ...top.map(([label, was, is]) => `${ms(was)}${ms(is)}${signed(is - was, 1).padStart(8)}  ${label}`),
+      ...heldLines,
     ];
   };
 
@@ -718,6 +859,13 @@
     return out;
   };
 
+  const heldLine = () => {
+    const { heap, nodes } = memoryNow();
+    const held = heldNow();
+    const kind = (prefix) => [...held].filter(([label]) => label.startsWith(prefix)).reduce((a, [, n]) => a + n, 0);
+    return `Holding ${heldTotal(held)} (listeners ${kind('listener')}, observed nodes ${kind('observer')}, intervals ${kind('interval')}); JS heap ${heap.toFixed(0)} MB, ${nodes} elements`;
+  };
+
   const report = (panel = false) => {
     const seconds = Math.max(0.001, (now() - started) / 1000);
     const list = [...rows.values()].filter((row) => row.calls).sort((a, b) => b.self - a.self);
@@ -731,6 +879,7 @@
       frames.unsupported
         ? 'Long frames: not supported in this Chromium'
         : `Long frames (50 ms+): ${frames.count}, ${(frames.total / seconds).toFixed(1)} ms/s, blocking ${(frames.blocking / seconds).toFixed(1)} ms/s, worst ${frames.worst.toFixed(0)} ms`,
+      heldLine(),
       ...roundLines(list, seconds),
       ...folderLines(list, seconds),
       ...(panel
