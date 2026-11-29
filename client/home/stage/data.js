@@ -164,7 +164,39 @@
     return hit?.count ?? null;
   }
 
+  /*
+   * A game's playtime in minutes ({ forever, recent }). A non-Steam game's library entry keeps
+   * none (minutes_playtime_* stay 0): Steam records it in the game's app details
+   * (nPlaytimeForever, as its game page shows it), asked once per game and kept for the session.
+   */
+  const SHORTCUT = 1073741824; // k_EAppType_Shortcut
+  const shortcutTimes = new Map(); // appid → { forever, recent }, or null while asked
+  function playtimeOf(app) {
+    const own = { forever: app?.minutes_playtime_forever || 0, recent: app?.minutes_playtime_last_two_weeks || 0 };
+    if (!app || app.app_type !== SHORTCUT || own.forever) return own;
+    const id = app.appid;
+    if (shortcutTimes.has(id)) return shortcutTimes.get(id) || own;
+    shortcutTimes.set(id, null);
+    let handle = null;
+    const take = (details) => {
+      if (!details || shortcutTimes.get(id)) return;
+      shortcutTimes.set(id, { forever: Number(details.nPlaytimeForever) || 0, recent: Number(details.nPlaytimeLastTwoWeeks) || 0 });
+      run(() => handle?.unregister());
+      if (live.apps[live.selected]?.appid === id) paintGame();
+      ns.schedule();
+    };
+    const store = run(() => SE.global('appDetailsStore', (s) => typeof s.GetAppDetails === 'function'));
+    const now = run(() => store?.GetAppDetails(id));
+    if (now) take(now);
+    else {
+      handle = typeof store?.RegisterForAppData === 'function'
+        ? run(() => store.RegisterForAppData(id, take))
+        : SE.steamCall('Apps', 'RegisterForAppDetails', id, take);
+    }
+    return shortcutTimes.get(id) || own;
+  }
+
   Object.assign(ns, {
-    CDN, achievementsOf, heroURLs, infoOf, logoURLs, playersOf, recentApps,
+    CDN, achievementsOf, heroURLs, infoOf, logoURLs, playersOf, playtimeOf, recentApps,
   });
 })(window.__se);

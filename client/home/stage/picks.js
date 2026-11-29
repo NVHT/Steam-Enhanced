@@ -32,8 +32,10 @@
       run(() => [...collectionStore().userCollections].find((col) => col?.id === id));
     return c ? run(() => [...c.visibleApps]) || [] : null;
   };
-  const hoursText = (app) =>
-    app.minutes_playtime_forever ? `${hours(app.minutes_playtime_forever)} h` : 'Not played';
+  const hoursText = (app) => {
+    const { forever } = ns.playtimeOf(app);
+    return forever ? `${hours(forever)} h` : 'Not played';
+  };
 
 
   function appById(id) {

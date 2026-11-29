@@ -125,7 +125,7 @@
       hours ? 'h' : '',
       list.length,
       picks ? 'p' : '',
-      ...shown.map((a) => `${a.appid}:${a.minutes_playtime_forever || 0}:${isInstalled(a) ? 1 : 0}`),
+      ...shown.map((a) => `${a.appid}:${ns.playtimeOf(a).forever}:${isInstalled(a) ? 1 : 0}`),
     ].join('|');
 
     const el = entry.el;

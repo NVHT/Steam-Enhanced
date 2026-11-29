@@ -138,12 +138,12 @@
       `<span class="se-hs-stat"${extra}><em>${label}</em><b>${value}</b>${bar}</span>`;
     const info = ns.infoOf(app.appid);
     const now = ns.playersOf(app.appid);
-    const recent = app.minutes_playtime_last_two_weeks || 0;
+    const { forever, recent } = ns.playtimeOf(app);
     const parts = [];
     if (show.hours) {
       parts.push(stat(
         recent ? `Played · ${SE.esc(hours(recent))} h lately` : 'Played',
-        `${SE.esc(hours(app.minutes_playtime_forever))}<small> h</small>`
+        `${SE.esc(hours(forever))}<small> h</small>`
       ));
     }
     if (show.last && app.rt_last_time_played) parts.push(stat('Last played', SE.esc(when(app.rt_last_time_played))));
