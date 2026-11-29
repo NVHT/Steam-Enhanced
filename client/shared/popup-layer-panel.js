@@ -79,8 +79,10 @@
         SE.cssVar(host, '--se-page-x', '0px');
         SE.cssVar(host, '--se-page-y', '0px');
         if (!host.isConnected) document.body.append(host);
+        // Placed by the content's ResizeObserver, whose first callback comes right after the
+        // layout and before the paint: measured here, the just-built panel forced a style pass
+        // and layout of the whole window (~50 ms opening the rail's settings menu)
         shown = mount(host, build, fit);
-        if (shown.content) fit(shown.content);
       },
       release() {
         released = true;
