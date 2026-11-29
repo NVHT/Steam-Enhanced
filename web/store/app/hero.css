@@ -442,6 +442,21 @@ a.se-app-hero__chip:hover {
 }
 
 .se-app-hero__chip[data-se-tone="positive"] { --tone: var(--se-review-positive); }
+
+/* The release date, after a calendar (app/hero.js: its own chip, first in the row) */
+.se-app-hero__chip[data-se-kind="release"] {
+  color: var(--se-text) !important; /* the chip's own colour is !important (above) */
+}
+
+.se-app-hero__chip[data-se-kind="release"]::before {
+  content: "";
+  flex: none;
+  width: var(--se-icon-sm);
+  height: var(--se-icon-sm);
+  background: currentColor;
+  -webkit-mask: var(--se-icon-calendar) center / contain no-repeat;
+  mask: var(--se-icon-calendar) center / contain no-repeat;
+}
 .se-app-hero__chip[data-se-kind="metacritic"][data-se-tone="positive"] { --tone: var(--se-cart); }
 
 /* Age rating: by the youngest age it allows (app/hero-chips.js ratingTone). */

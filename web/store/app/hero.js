@@ -407,8 +407,10 @@
       syncTitle();
 
       const { developer, publisher } = readCredits();
+      // The release date is a chip of its own (first in the status row): in the credits line,
+      // small and spaced out over the art, people missed it
       const date = text(document.querySelector('.release_date .date'));
-      const credits = [developer, publisher !== developer ? publisher : '', date].filter(Boolean);
+      const credits = [developer, publisher !== developer ? publisher : ''].filter(Boolean);
       setText(meta, credits.join(' · '));
       meta.hidden = !credits.length;
 
@@ -436,13 +438,18 @@
         ...(points?.boxes ?? []),
       ].filter(Boolean));
       syncTools();
-      const key = JSON.stringify([reviews, tags, deck, canOpen, rating, descriptors, metacritic, achievements && [achievements.count, achievements.href], points?.href, franchise && [franchise.label, franchise.href], early?.label, early?.report, notes.map((note) => note.label)]);
+      const key = JSON.stringify([date, reviews, tags, deck, canOpen, rating, descriptors, metacritic, achievements && [achievements.count, achievements.href], points?.href, franchise && [franchise.label, franchise.href], early?.label, early?.report, notes.map((note) => note.label)]);
       if (key === chipsKey) return;
       chipsKey = key;
 
       const tagNodes = tags.map((tag) => chip(tag.label, { href: tag.href }));
       tagNodes.forEach((node) => node.setAttribute('role', 'listitem'));
       const nodes = [];
+      if (date) {
+        const node = chip(date, { kind: 'release' });
+        node.title = 'Release date';
+        nodes.push(node);
+      }
       if (early) nodes.push(chip(early.label, { tone: 'early-access', kind: 'early-access', onClick: openEarlyAccess }));
       if (reviews) {
         const label = reviews.count ? `${reviews.summary} · ${reviews.count}` : reviews.summary;
