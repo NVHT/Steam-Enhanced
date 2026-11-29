@@ -94,28 +94,41 @@
 
   const hideTip = () => tip?.removeAttribute('data-on');
 
-  // Tip listeners sit on Steam's own nodes too, which outlive the feature: each is recorded so
-  // destroy() can take it off (unbindTips), and a re-run binds afresh.
-  const tipBindings = new Map(); // node -> [type, listener][]
-  function bind(el, type, fn) {
-    el.addEventListener(type, fn);
-    let list = tipBindings.get(el);
-    if (!list) {
-      if (tipBindings.size >= 200) for (const node of tipBindings.keys()) if (!node.isConnected) tipBindings.delete(node);
-      tipBindings.set(el, (list = []));
-    }
-    list.push([type, fn]);
-  }
+  /*
+   * Tips by delegation: each element with a tip is kept here with its anchor and what entering it
+   * does first (a feed tile mutes Steam's own hover); four listeners on the document show and hide
+   * them, in capture (Steam's React handlers can stop the bubbling). On each element they were
+   * four listeners per icon, ~600 on a game page with a long feed. destroy() takes them off
+   * (unbindTips); a re-run starts a new map.
+   */
+  const tipped = new WeakMap(); // element → { anchor, enter }
+  const tippedOf = (node) => {
+    for (let n = node; n && n.nodeType === 1; n = n.parentElement) if (tipped.has(n)) return n;
+    return null;
+  };
+  const enterTip = (event) => {
+    const el = tippedOf(event.target);
+    if (!el || el.contains(event.relatedTarget)) return;
+    const { anchor, enter } = tipped.get(el);
+    if (event.type === 'mouseover') enter?.();
+    showTip(el, anchor?.() || el);
+  };
+  const leaveTip = (event) => {
+    const el = tippedOf(event.target);
+    if (el && !el.contains(event.relatedTarget)) hideTip();
+  };
+  const TIP_EVENTS = [['mouseover', enterTip], ['focusin', enterTip], ['mouseout', leaveTip], ['focusout', leaveTip]];
+  let tipsListening = false;
   function unbindTips() {
-    for (const [el, list] of tipBindings) for (const [type, fn] of list) el.removeEventListener(type, fn);
-    tipBindings.clear();
+    if (!tipsListening) return;
+    tipsListening = false;
+    for (const [type, fn] of TIP_EVENTS) document.removeEventListener(type, fn, true);
   }
-  function withTip(el, anchor) {
-    const show = () => showTip(el, anchor?.() || el);
-    bind(el, 'mouseenter', show);
-    bind(el, 'mouseleave', hideTip);
-    bind(el, 'focusin', show);
-    bind(el, 'focusout', hideTip);
+  function withTip(el, anchor, enter) {
+    tipped.set(el, { anchor, enter });
+    if (tipsListening) return;
+    tipsListening = true;
+    for (const [type, fn] of TIP_EVENTS) document.addEventListener(type, fn, true);
   }
 
   const ACH_ROW = `.${C.IconRow}`;
@@ -651,15 +664,13 @@
         host.__seAch = tile.__seAch = a;
         muteHost(host);
         tipHosts.add(host);
-        if (tipBindings.has(tile)) continue;
-        bind(tile, 'mouseenter', () => muteHost(host));
-        withTip(tile, () => (icon.isConnected ? icon : tile));
+        if (tipped.has(tile)) continue;
+        withTip(tile, () => (icon.isConnected ? icon : tile), () => muteHost(host));
       }
     }
     for (const h of tipHosts) {
       if (!h.isConnected) tipHosts.delete(h);
     }
-    for (const el of tipBindings.keys()) if (!el.isConnected) tipBindings.delete(el);
     if (!live.muteAll && tipHosts.size) {
       live.muteAll = () => {
         for (const h of tipHosts) muteHost(h);

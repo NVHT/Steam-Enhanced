@@ -186,6 +186,7 @@
       live.cmSizer?.disconnect();
       if (live.muteAll) document.removeEventListener('pointerout', live.muteAll, true);
       unbindTips();
+      live.frShapes = new WeakMap(); // the marks go below: friends.js marks every avatar again
       cancelPass();
       if (live.fitQueued) cancelAnimationFrame(live.fitQueued);
       clearTimeout(live.scrollTimer);
