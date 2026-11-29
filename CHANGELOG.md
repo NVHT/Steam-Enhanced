@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.6.6**](#v1-6-6) | Nov 29, 2026 | Game pages build without overlapping cards or a flash of Steam's look |
 | [**1.6.5**](#v1-6-5) | Nov 29, 2026 | Non-Steam games get stats and launch, the logo over the fade, a logo you place |
 | [**1.6.4**](#v1-6-4) | Nov 28, 2026 | Fixes from your reports, Join game, your wallet on the rail, What's New on Home |
 | [**1.6.3**](#v1-6-3) | Nov 28, 2026 | Collection pages with Wide and List views, a lighter Home and Store |
@@ -39,11 +40,26 @@
 
 <br>
 
+<a name="v1-6-6"></a>
+
+## 1.6.6 · Nov 29, 2026
+
+> Game pages build cleanly: switching between games no longer stacks a page's cards on top of each other, and the Achievements card no longer shows Steam's plain look first.
+
+**Fixes**
+- **Game pages**: switching back and forth between games could leave a page's cards on top of each other (DLC over Achievements and the activity feed); cards now take their place as Steam adds them, before they're drawn.
+- **Achievements card**: it appears in the theme's look straight away, while a page builds and when you come back to it.
+
+**Under the hood**
+- Three folders tidied: the Settings window's stylesheets sit with its scripts, the settings system and the menus have folders of their own, and the dialogs are grouped by kind.
+
+<br>
+
 <a name="v1-6-5"></a>
 
-## 1.6.5 · Nov 29, 2026
-
-> Fixes for what you reported on GitHub: non-Steam games get a full play bar and launch from anywhere, logos sit above the art's fade with the play bar moved below the art, and a new Logo place lets you put a game's logo wherever you like.
+<details>
+<summary><b>1.6.5</b> · Nov 29, 2026 · Fixes for what you reported on GitHub: non-Steam games get a full play bar and launch from anywhere, logos sit above the art's fade with the play bar moved below the art, and a new Logo place lets you put a game's logo wherever you like.</summary>
+<br>
 
 **New**
 - **Logo place: Free**: Theme settings › Library › Logo place; right-click a game's art › Move the logo to drag it anywhere over the art and size it from any corner. It snaps to the middle, thirds and edges (hold Shift to place it freely), the arrow keys nudge it and + / − size it, and each game keeps its own place.
@@ -57,7 +73,7 @@
 **Performance**
 - **Game pages**: the logo's place is worked out only when it changes, and the art no longer scrolls on a 3D layer of its own.
 
-<br>
+</details>
 
 <a name="v1-6-4"></a>
 
