@@ -1,5 +1,5 @@
 /*
- * Header: play bar icons, stat kinds, the game status, the "and N more" developer names,
+ * Header: play bar icons, stat kinds, a non-Steam game's stats, the game status, the "and N more" developer names,
  * labels, the main button's STOP and busy states and the game logo sized to its visible pixels
  * (--se-logo-crop).
  */
@@ -114,6 +114,63 @@
       const kind = statKind(el);
       if (kind) mark(el, 'data-se-stat', kind);
       else unmark(el, 'data-se-stat');
+    }
+  }
+
+  /*
+   * A non-Steam game's stats. Steam draws Last Played and Play Time only once it has been played
+   * (nPlaytimeForever), and a shortcut has no cloud, achievements or install size: the bar held
+   * PLAY alone. The theme adds the program it runs (strShortcutExe, the whole path as its tip)
+   * and, until Steam's own stats show (a minute played), Last played: its date or Never.
+   */
+  const SHORTCUT = 1073741824; // k_EAppType_Shortcut
+  const SC_STAT = 'se-sc-stat';
+  const SC_ROW = `.${C.InPage} .${C.GameStatsSection}`;
+  // Steam keeps the target quoted ("C:\…\app.exe")
+  const unquote = (path) => String(path || '').trim().replace(/^"([^"]*)".*$/, '$1');
+
+  function scStat(row, kind, label, value, tip) {
+    let el = row.querySelector(`:scope > .${SC_STAT}[data-se-sc="${kind}"]`);
+    if (!value) {
+      drop(el);
+      return;
+    }
+    if (!el) {
+      el = own('div', `${SC_STAT} ${C.GameStat}`);
+      el.dataset.seSc = kind;
+      // Inside our own stat, so plain elements: own() would list Steam's label classes for
+      // destroy() to remove
+      const text = document.createElement('span');
+      text.className = `${SC_STAT}-text`;
+      for (const name of [C.PlayBarLabel, C.PlayBarDetailLabel]) {
+        const part = document.createElement('span');
+        part.className = name;
+        text.append(part);
+      }
+      text.firstChild.textContent = label;
+      el.append(text);
+    }
+    const valueEl = el.firstChild.lastChild;
+    if (valueEl.textContent !== value) valueEl.textContent = value;
+    if (tip) mark(el, 'data-se-tip', tip);
+    else unmark(el, 'data-se-tip');
+    // After Steam's stats only: a badge with an id (the player count, a plugin's) that also keeps
+    // itself last would trade places with ours on every pass, a flicker
+    let next = el.nextElementSibling;
+    while (next?.classList.contains(SC_STAT)) next = next.nextElementSibling;
+    if (el.parentNode !== row || (next && !next.id)) row.appendChild(el);
+  }
+
+  function placeShortcutStats() {
+    for (const row of document.querySelectorAll(SC_ROW)) {
+      const props = SE.fromProps(row, 4, (p) => (p.details && p.overview ? p : undefined), { live: true });
+      const shortcut = props?.overview.app_type === SHORTCUT;
+      const path = shortcut ? unquote(props.details.strShortcutExe) : '';
+      // Steam's Last Played needs a minute of play too; a shorter run still sets the date
+      const { nPlaytimeForever: minutes, rtLastTimePlayed: last } = props?.details ?? {};
+      const played = last >= 31536000 ? SE.day(last, { recent: true }) : 'Never';
+      scStat(row, 'played', 'Last played', shortcut && !minutes ? played : '');
+      scStat(row, 'program', 'Program', path.split(/[\\/]/).pop(), path);
     }
   }
 
@@ -396,6 +453,6 @@
 
   Object.assign(ns, {
     LOGO_CROP, onLogoLoad, placeLabels, placeMoreNames, placePlayAction, placePlayBarIcons,
-    placeStatKinds, placeStatus, sizeLogos, stopLogos,
+    placeShortcutStats, placeStatKinds, placeStatus, sizeLogos, stopLogos,
   });
 })(window.__se);

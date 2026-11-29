@@ -6,6 +6,7 @@
 
   const { C } = SE;
   const CACHE_TTL_MS = 60000;
+  const SHORTCUT = 1073741824; // k_EAppType_Shortcut
   const cache = new Map();
   const numberFormat = new Intl.NumberFormat();
 
@@ -397,8 +398,11 @@
     // its row's game isn't the route's (resolveSelectedAppId gives 0). A tie (the same game's page
     // twice) is settled by visibility, checked right after the next layout (SE.afterLayout): in
     // the pass, while the page builds, each check was a style pass of its own.
+    // A non-Steam game has no player count: its row (the theme's stats, play-bar.js) is skipped
     const rows = [...document.querySelectorAll(`.${C.InPage} .${C.GameStatsSection}`)].filter(
-      row => [...row.querySelectorAll(`.${C.GameStat}`)].some(node => node !== badge) && resolveSelectedAppId(row)
+      row => [...row.querySelectorAll(`.${C.GameStat}`)].some(node => node !== badge) &&
+        SE.fromProps(row, 4, (p) => p.overview?.app_type) !== SHORTCUT &&
+        resolveSelectedAppId(row)
     );
     if (rows.length > 1 && !settling) {
       if (!settleQueued) {

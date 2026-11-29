@@ -423,6 +423,29 @@
   --se-stat-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3.5h10M7 20.5h10M8 3.5c0 4 4 5 4 8.5s-4 4.5-4 8.5M16 3.5c0 4-4 5-4 8.5s4 4.5 4 8.5'/%3E%3C/svg%3E");
 }
 
+/*
+ * A non-Steam game's stats (play-bar.js): Last played keeps the default clock, the program it
+ * runs a folder; a long file name is cut short (the whole path is its tip)
+ */
+._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA[data-se-sc="program"] {
+  --se-stat-icon: var(--se-icon-folder);
+}
+
+.se-sc-stat-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-half);
+  min-width: 0;
+}
+
+.se-sc-stat-text > ._2TYVGoD27ZMfjRirKQNLfk {
+  /* PlayBarDetailLabel */
+  max-width: 16rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 /* Player count: the Player Count plugin's badge and the theme's own */
 ._1U7LKpx70kEsz3jJwAFOi- #playercount-badge,
 ._1U7LKpx70kEsz3jJwAFOi- #se-player-count {

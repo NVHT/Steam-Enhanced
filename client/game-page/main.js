@@ -25,7 +25,8 @@
     placeAchFeatured, placeAchIcons, placeAchRings, placeBadge, placeDlcAll, placeEmoDot,
     placeFeedAchAll, placeFeedEvents, placeFeedShots, placeFriends, placeHeadingLinks,
     placeHideCommunity, placeLabels, placeLeftCards, placeMoreNames, placeNewsLink,
-    placePlayAction, placePlayBarIcons, placeRatings, placeReviewPrompt, placeStatKinds, placeStatus,
+    placePlayAction, placePlayBarIcons, placeRatings, placeReviewPrompt, placeShortcutStats,
+    placeStatKinds, placeStatus,
     RIGHT_CONTROLS, schedule, setPass, sized, sizeLogos, stopLogos, tipHosts, unbindTips,
   } = ns;
   const { live } = ns;
@@ -65,6 +66,7 @@
     [placePlayBarIcons],
     [placePlayAction],
     [placeStatKinds],
+    [placeShortcutStats],
     [placeStatus],
     [placeMoreNames],
     [placeLabels],
