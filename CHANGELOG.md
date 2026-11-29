@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.6.7**](#v1-6-7) | Nov 29, 2026 | What's new after each update, friends' game icons, flicker fixes |
 | [**1.6.6**](#v1-6-6) | Nov 29, 2026 | Game pages build without overlapping cards or a flash of Steam's look |
 | [**1.6.5**](#v1-6-5) | Nov 29, 2026 | Non-Steam games get stats and launch, the logo over the fade, a logo you place |
 | [**1.6.4**](#v1-6-4) | Nov 28, 2026 | Fixes from your reports, Join game, your wallet on the rail, What's New on Home |
@@ -40,11 +41,30 @@
 
 <br>
 
+<a name="v1-6-7"></a>
+
+## 1.6.7 · Nov 29, 2026
+
+> After Millennium updates the theme, a dialog now says what changed. Friends' games show their icons in the dock, Home shows every game's logo, and covers and rail buttons stop misbehaving.
+
+**New**
+- **What's new**: after an update, the newest changelog entry opens once in a dialog; Theme settings' version line opens it any time.
+
+**Fixes**
+- **Friends dock**: the game a friend is playing shows its icon instead of an empty square.
+- **Home**: newer games show their logo, and the logo sits above the dark fade behind the game's facts.
+- **Covers**: no more blinking in a collection's Wide view, and Home's wide first card no longer flips between two games.
+- **Rail**: right after Reload UI, hovering a rail button no longer opens Steam's own small menu.
+- **Game list**: hovering the selected game no longer shows Steam's blue behind it.
+- **Theme settings**: the What's new line under the title can be clicked.
+
+<br>
+
 <a name="v1-6-6"></a>
 
-## 1.6.6 · Nov 29, 2026
-
-> Game pages build cleanly: switching between games no longer stacks a page's cards on top of each other, and the Achievements card no longer shows Steam's plain look first.
+<details>
+<summary><b>1.6.6</b> · Nov 29, 2026 · Game pages build cleanly: switching between games no longer stacks a page's cards on top of each other, and the Achievements card no longer shows Steam's plain look first.</summary>
+<br>
 
 **Fixes**
 - **Game pages**: switching back and forth between games could leave a page's cards on top of each other (DLC over Achievements and the activity feed); cards now take their place as Steam adds them, before they're drawn.
@@ -53,7 +73,7 @@
 **Under the hood**
 - Three folders tidied: the Settings window's stylesheets sit with its scripts, the settings system and the menus have folders of their own, and the dialogs are grouped by kind.
 
-<br>
+</details>
 
 <a name="v1-6-5"></a>
 
