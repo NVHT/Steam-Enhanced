@@ -94,8 +94,26 @@
     }</span>`;
   };
 
-  const gameIcon = (g, size, badge) =>
-    `<span class="se-fd-gicon" style="--s:${size}px">${g.icon ? `<img src="${esc(g.icon)}" alt="" draggable="false">` : svg('game', Math.round(size * 0.55))}${badge ? `<b>${badge}</b>` : ''}</span>`;
+  /*
+   * A game's icon: Steam's cached copies of a game you own first (SE.iconURLs), then the game's
+   * icon from Steam's app info (data.js gameIconOf); the next tried on a failure
+   * (onAvatarError, dock.js). The glyph sits under it, so a game none of whose copies load (or
+   * a card in another window, with no error listener) shows the glyph, not an empty square.
+   */
+  const iconSources = (g) => {
+    const store = SE.appStore();
+    const app = g.appid && SE.run(() => store?.GetAppOverviewByAppID(Number(g.appid)));
+    const urls = app ? SE.iconURLs(app, store) : [];
+    if (g.icon) urls.push(g.icon);
+    return [...new Set(urls)].filter((url) => !deadAvatars.has(url));
+  };
+  const gameIcon = (g, size, badge) => {
+    const [first, ...rest] = iconSources(g);
+    const img = first
+      ? `<img src="${esc(first)}" data-urls="${esc(JSON.stringify(rest))}" alt="" draggable="false">`
+      : '';
+    return `<span class="se-fd-gicon" style="--s:${size}px">${svg('game', Math.round(size * 0.55))}${img}${badge ? `<b>${badge}</b>` : ''}</span>`;
+  };
 
   const statusLabel = (st) => ns.COPY[st] || ns.COPY.online;
   const match = (name) => !ns.state.filter || name.toLowerCase().includes(ns.state.filter);

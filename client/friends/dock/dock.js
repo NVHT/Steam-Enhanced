@@ -23,14 +23,23 @@
   /* error doesn't bubble: caught on the way down, for the panel, the rail and the chat chip */
   function onAvatarError(event) {
     const img = event.target;
-    // A group chat's tile, or a friend's face (which keeps its status ring)
-    const tile = img?.tagName === 'IMG' ? img.closest('.se-fd-gav, .se-fd-av') : null;
+    // A group chat's tile, a friend's face (which keeps its status ring), or a game's icon
+    const tile = img?.tagName === 'IMG' ? img.closest('.se-fd-gav, .se-fd-av, .se-fd-gicon') : null;
     if (!tile) return;
     const src = img.getAttribute('src');
     if (src) {
       // Oldest first out: a Set keeps insertion order.
       if (deadAvatars.size >= DEAD_AVATAR_LIMIT) deadAvatars.delete(deadAvatars.values().next().value);
       deadAvatars.add(src);
+    }
+    // A game's icon tries its next copy; with none left, the glyph under it shows
+    if (tile.classList.contains('se-fd-gicon')) {
+      const rest = SE.run(() => JSON.parse(img.dataset.urls || '[]')) || [];
+      if (rest.length) {
+        img.dataset.urls = JSON.stringify(rest.slice(1));
+        img.src = rest[0];
+      } else img.remove();
+      return;
     }
     if (tile.dataset.initials || tile.classList.contains('se-fd-gav')) img.outerHTML = groupInitials(tile.dataset.initials || '#');
     else img.remove();

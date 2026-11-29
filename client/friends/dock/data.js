@@ -100,12 +100,25 @@
   let friendCache = new Map();
   let friendCacheAt = 0;
 
+  /*
+   * A friend's game's icon from Steam's app info (appInfoStore), which fetches a game's on first
+   * ask: until then Steam's own GetCurrentGameIconURL hands back a dark placeholder picture, so
+   * the address without it (icon_url_no_default), empty until the info is in (quickSig then
+   * sees it arrive and the rail is drawn again)
+   */
+  let appInfo = null;
+  const gameIconOf = (appid) => {
+    appInfo ||= SE.global('appInfoStore');
+    return (appid && run(() => appInfo?.GetAppInfo(appid)?.icon_url_no_default)) || '';
+  };
+
   function friendBase(f, p, id, cache, fresh) {
     const appid = p.m_unGamePlayedAppID || 0;
     const ingame = Boolean(run(() => p.is_ingame));
     // A game with no app id (a non-Steam game) is known only by its name: read for those few
     const otherGame = ingame && !appid ? run(() => p.GetCurrentGameName()) || '' : '';
-    const key = `${p.m_ePersonaState}|${appid}|${ingame}|${otherGame}|${p.m_strAvatarHash}|${p.m_strPlayerName}`;
+    const icon = ingame ? gameIconOf(appid) : '';
+    const key = `${p.m_ePersonaState}|${appid}|${ingame}|${otherGame}|${icon}|${p.m_strAvatarHash}|${p.m_strPlayerName}`;
     let base = cache.get(id);
     if (!base || base.key !== key) {
       base = {
@@ -117,7 +130,7 @@
         avatar: run(() => p.avatar_url_medium) || '',
         last: run(() => p.last_seen_online) || 0,
         gameName: ingame ? run(() => p.GetCurrentGameName()) || '' : '',
-        gameIcon: ingame ? run(() => p.GetCurrentGameIconURL()) || '' : '',
+        gameIcon: icon,
       };
     }
     fresh.set(id, base);
@@ -248,6 +261,8 @@
         const appid = p.m_unGamePlayedAppID || 0;
         // A game without an app id (a non-Steam game) is told apart by its name
         const game = appid || (p.is_ingame ? `n${run(() => p.GetCurrentGameName()) || ''}` : '');
+        // Its icon too: Steam fetches a game's info on first ask, and the icon comes with it
+        if (appid && p.is_ingame) parts.push(gameIconOf(appid) ? 1 : 0);
         parts.push(f.accountid, p.m_ePersonaState, game, p.m_strAvatarHash, p.m_strPlayerName);
       }
       for (const g of groupsOf(a)) parts.push(g.m_ulGroupID, groupUnread(g));
