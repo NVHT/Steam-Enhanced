@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.6.5**](#v1-6-5) | Nov 29, 2026 | Non-Steam games get stats and launch, the logo over the fade, a logo you place |
 | [**1.6.4**](#v1-6-4) | Nov 28, 2026 | Fixes from your reports, Join game, your wallet on the rail, What's New on Home |
 | [**1.6.3**](#v1-6-3) | Nov 28, 2026 | Collection pages with Wide and List views, a lighter Home and Store |
 | [**1.6.2**](#v1-6-2) | Nov 27, 2026 | Fixes from your reports, a tidier Library Home, an overlay that clicks |
@@ -38,11 +39,31 @@
 
 <br>
 
+<a name="v1-6-5"></a>
+
+## 1.6.5 · Nov 29, 2026
+
+> Fixes for what you reported on GitHub: non-Steam games get a full play bar and launch from anywhere, logos sit above the art's fade with the play bar moved below the art, and a new Logo place lets you put a game's logo wherever you like.
+
+**New**
+- **Logo place: Free**: Theme settings › Library › Logo place; right-click a game's art › Move the logo to drag it anywhere over the art and size it from any corner. It snaps to the middle, thirds and edges (hold Shift to place it freely), the arrow keys nudge it and + / − size it, and each game keeps its own place.
+
+**Fixes**
+- **Non-Steam games**: the play bar shows the program a game runs and when you last played it, and no longer a player count; PLAY on the Home stage and on covers launches them.
+- **Game page logos**: they sit above the art's fade, no longer darkened; the centred logo is a little bigger.
+- **Game page play bar**: it sits below the art, clear of the logo, and the art fades into the page without a line or a band of the last game's colours.
+- **Move and size the logo**: its Done button is no longer dimmed.
+
+**Performance**
+- **Game pages**: the logo's place is worked out only when it changes, and the art no longer scrolls on a 3D layer of its own.
+
+<br>
+
 <a name="v1-6-4"></a>
 
-## 1.6.4 · Nov 28, 2026
-
-> Fixes for what you reported in the Discord thread, and three things you asked for: Join game back in a friend's menu, your Steam Wallet under your avatar, and What's New as a Home panel. Typing in library search and opening menus get lighter too.
+<details>
+<summary><b>1.6.4</b> · Nov 28, 2026 · Fixes for what you reported in the Discord thread, and three things you asked for: Join game back in a friend's menu, your Steam Wallet under your avatar, and What's New as a Home panel. Typing in library search and opening menus get lighter too.</summary>
+<br>
 
 **New**
 - **Join game**: a friend's right-click menu shows their game again (Join or Launch, Watch, its pages and your game's invites); Theme settings › Friends › Game actions hides them.
@@ -60,7 +81,7 @@
 - **Library search**: what you type reaches Steam after the letter shows, a burst as one search: no stalls while typing.
 - **Menus and the Friends dock**: no forced layouts when a rail menu opens or the window is restored; the Store's back-to-top button reads the scroll once.
 
-<br>
+</details>
 
 <a name="v1-6-3"></a>
 
