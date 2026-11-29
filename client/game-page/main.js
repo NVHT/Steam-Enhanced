@@ -13,7 +13,7 @@
  * Plain scripts, listed part by part in client/loader.js and run in this order, sharing
  * window.__seGamePageParts (values parts reassign live on its `live`): util.js
  * (shared helpers), achievements.js, layout.js, friends.js, activity.js, cards.js, page.js,
- * play-bar.js, play-bar-links.js, logo-free.js, and this one, main.js, which runs every part's
+ * play-bar.js, play-bar-links.js, logo-free.js, game-colour.js, and this one, main.js, which runs every part's
  * steps in one pass per frame and undoes them all in destroy().
  */
 ((SE) => {
@@ -23,7 +23,7 @@
     achRows, attachHltb, banners, cancelPass, clearFreeLogos, CONTAINER, layout, LEFT_CARDS, LINKED,
     LOGO_CROP, placeFreeLogos,
     onAnyScroll, onCommentPill, onEmoClick, onLogoLoad, onResizeTop, ownClasses, placeAchBanner,
-    placeAchFeatured, placeAchIcons, placeAchRings, placeBadge, placeDlcAll, placeEmoDot,
+    placeAchFeatured, placeAchIcons, placeAchRings, placeBadge, placeDlcAll, placeEmoDot, placeGameColour,
     placeFeedAchAll, placeFeedEvents, placeFeedShots, placeFriends, placeHeadingLinks, placeLinks,
     placeHideCommunity, placeLabels, placeLeftCards, placeMoreNames, placeNewsLink,
     placePlayAction, placePlayBarIcons, placeRatings, placeReviewPrompt, placeShortcutStats,
@@ -74,6 +74,7 @@
     [placeStatus],
     [placeMoreNames],
     [placeLabels],
+    [placeGameColour],
   ];
 
   const ON_PAGE = `.${C.AppDetailsMain}, ${CONTAINER}, ${RIGHT_CONTROLS}`;
@@ -209,6 +210,7 @@
       live.linksMenu = undefined;
       live.linkTips?.destroy();
       live.linkTips = undefined;
+      live.gameColour?.stop();
       live.frShapes = new WeakMap(); // the marks go below: friends.js marks every avatar again
       cancelPass();
       clearTimeout(live.scrollTimer);

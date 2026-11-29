@@ -48,6 +48,12 @@
       values: [...PRESETS.map((preset) => opt(preset.v, preset.label)), opt('custom', 'Custom')],
     },
     {
+      key: 'game-colour', tab: 'Appearance', label: 'Game colours',
+      hint: "On a game's page, the accent and a faint tint come from its art.",
+      values: [opt('on', 'On'), opt('off', 'Off')],
+      def: 'off',
+    },
+    {
       key: 'corners', tab: 'Appearance', label: 'Corners', from: 'Corners', scope: 'both',
       hint: 'How round corners are, web pages too.',
       values: [

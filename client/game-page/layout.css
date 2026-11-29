@@ -85,6 +85,14 @@
 }
 
 /*
+ * The pages' holder (AppDetailsTransitionGroup): Steam's own #22242a (sp.css) showed for a frame
+ * or two of every switch, before the next page's body covered it, off the game's colours.
+ */
+._2Dd4T78PcCTUVgOtDGFY5j:not(.se-none) {
+  background: var(--se-bg);
+}
+
+/*
  * No parallax: HighPerfMode (sp.css, div.HighPerfMode HeaderBackgroundImage) sets the art back in
  * 3D so it scrolls at half speed; scrolled, its faded foot slid down under the content, cut off.
  */

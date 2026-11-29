@@ -297,6 +297,8 @@
     Icon: '_34bQcTHo5QKzuujoEyU1tm',
     IconContainer: '_1lI4JF6IbYhApR8FbMR8Nr',
     IconRow: '_1rvHQ_ELBAWYmrssg3iNZE',
+    ImgBlur: 'HSQWw9HUAP6jtA2OZjS-u',
+    ImgSrc: 'HNbe3eZf6H7dtJ042x1vM',
     InClient: '_1DbZPvmB-maGw3IrbnJBAX',
     InCollection: '_3ANruIVwRSgaU7L1eWRnf8',
     InfoBody: '_1fFighONx9alttArw-qWFo',
