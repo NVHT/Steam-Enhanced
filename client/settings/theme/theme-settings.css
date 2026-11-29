@@ -62,7 +62,9 @@
   text-align: start;
   cursor: pointer;
   transition: color var(--se-dur) var(--se-ease);
-  /* In the popup's top strip, which Steam makes a drag area: a click there moved the window */
+  /* Under Steam's title bar (TitleBar: the popup's top 64 px, clear, z 2, its drag strip), which
+     takes the pointer: above it, out of the drag */
+  z-index: var(--se-z-over-steam);
   -webkit-app-region: no-drag;
 }
 
