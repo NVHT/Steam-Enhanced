@@ -28,24 +28,30 @@
 
   const free = () => SE.settings?.get('logo-place') === 'free';
 
+  // The places, read from storage once: the page's pass asks for them on every class change
+  let stored = null;
+
   function readAll() {
+    if (stored) return stored;
     try {
-      return JSON.parse(localStorage.getItem(KEY)) || {};
+      stored = JSON.parse(localStorage.getItem(KEY)) || {};
     } catch { /* storage refused or garbled: no places */
-      return {};
+      stored = {};
     }
+    return stored;
   }
 
   function writeAll(all) {
+    stored = all;
     try {
       localStorage.setItem(KEY, JSON.stringify(all));
-    } catch { /* storage refused: the place lasts until the page redraws */ }
+    } catch { /* storage refused: the place lasts until Steam restarts */ }
   }
 
   const placeOf = (appid) => readAll()[appid] || null;
 
   function setPlace(appid, place) {
-    const all = readAll();
+    const all = { ...readAll() };
     if (place) all[appid] = place;
     else delete all[appid];
     writeAll(all);
@@ -53,11 +59,19 @@
 
   const round = (n) => Math.round(n * 10) / 10;
 
+  // What each box was last given ('' for nothing): an unchanged place isn't written again, as each
+  // write restyles the box
+  const painted = new WeakMap();
+
   function paint(box, place) {
+    const key = place ? `${place.x},${place.y},${place.w}` : '';
+    if ((painted.get(box) ?? '') === key) return;
+    painted.set(box, key);
     if (!place) {
       VARS.forEach((name) => box.style.removeProperty(name));
       return;
     }
+    live.logoPainted = true;
     box.style.setProperty('--se-logo-x', `${place.x}%`);
     box.style.setProperty('--se-logo-y', `${place.y}%`);
     box.style.setProperty('--se-logo-w', `${place.w}%`);
@@ -66,13 +80,18 @@
   // Each game page's logo box takes its game's saved place (none: the stylesheet's default)
   function placeFreeLogos() {
     const on = free();
+    // Off, with nothing placed since: nothing to undo either
+    if (!on && !live.logoPainted) return;
     for (const header of document.querySelectorAll(HEADER)) {
       const box = header.querySelector(BOX);
       if (!box || live.logoEdit?.box === box) continue;
       const appid = on ? SE.appOf(header)?.appid : null;
       paint(box, appid ? placeOf(appid) : null);
     }
-    if (!on) closeEditor(false);
+    if (!on) {
+      live.logoPainted = false;
+      closeEditor(false);
+    }
   }
 
   /* ---------- The editor ---------- */
@@ -300,14 +319,23 @@
     paint(edit.box, save ? edit.place : edit.before);
   }
 
-
-  // The art's menu: whether the shown game has a place of its own (Back to the default place)
   const shownApp = () => {
     const header = shownHeader();
     return header ? SE.appOf(header)?.appid : null;
   };
-  const hasFreePlace = () => Boolean(placeOf(shownApp()));
-  const canEditLogo = () => free() && Boolean(shownHeader()?.querySelector(BOX));
+
+  /*
+   * The art's menu: whether Move the logo can open (Free, a logo on the shown page) and whether the
+   * shown game has a place of its own (Back to the default place). One look for the shown page: each
+   * page's visibility check can pay a style pass while Steam builds the menu, and the menu asks
+   * again on every change to its rows.
+   */
+  function logoMenu() {
+    if (!free()) return { canEdit: false, placed: false };
+    const header = shownHeader();
+    const appid = header?.querySelector(BOX) ? SE.appOf(header)?.appid : null;
+    return { canEdit: Boolean(appid), placed: Boolean(appid && placeOf(appid)) };
+  }
 
   function resetLogo() {
     const appid = shownApp();
@@ -316,6 +344,17 @@
     placeFreeLogos();
   }
 
+  // destroy(): the editor closed and every logo given back to the stylesheet, the record with them
+  function clearFreeLogos() {
+    closeEditor(false);
+    for (const box of document.querySelectorAll(`${HEADER} ${BOX}`)) {
+      VARS.forEach((name) => box.style.removeProperty(name));
+      painted.delete(box);
+    }
+    live.logoPainted = false;
+  }
+
   live.logoEdit = null;
-  Object.assign(ns, { canEditLogo, closeEditor, editLogo, hasFreePlace, placeFreeLogos, resetLogo });
+  live.logoPainted = false;
+  Object.assign(ns, { clearFreeLogos, editLogo, logoMenu, placeFreeLogos, resetLogo });
 })(window.__se);

@@ -20,7 +20,7 @@
   const ns = window.__seGamePageParts;
   if (!ns) return;
   const {
-    achRows, attachHltb, banners, cancelPass, closeEditor, CONTAINER, layout, LEFT_CARDS, LINKED,
+    achRows, attachHltb, banners, cancelPass, clearFreeLogos, CONTAINER, layout, LEFT_CARDS, LINKED,
     LOGO_CROP, placeFreeLogos,
     onAnyScroll, onCommentPill, onEmoClick, onLogoLoad, onResizeTop, ownClasses, placeAchBanner,
     placeAchFeatured, placeAchIcons, placeAchRings, placeBadge, placeDlcAll, placeEmoDot,
@@ -177,10 +177,7 @@
   window.__seGamePage = {
     destroy() {
       stopLogos();
-      closeEditor(false);
-      document.querySelectorAll('[style*="--se-logo-x"]').forEach((el) => {
-        ['--se-logo-x', '--se-logo-y', '--se-logo-w'].forEach((name) => el.style.removeProperty(name));
-      });
+      clearFreeLogos();
       document.removeEventListener('load', onLogoLoad, true);
       document.removeEventListener('error', onLogoLoad, true);
       document.querySelectorAll(`[style*="${LOGO_CROP}"]`).forEach(img => img.style.removeProperty(LOGO_CROP));

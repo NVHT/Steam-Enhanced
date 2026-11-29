@@ -115,21 +115,27 @@
    * (options/library/logo-free.css). The editor is the game page's (client/game-page/logo-free.js).
    */
   function freeLogoRows(panel, instance, laid) {
+    // Only the art's menu (its logo rows), and only asked once per layout
+    if (!laid.found.logoset && !laid.found.logoclear) return;
     const page = window.__seGamePageParts;
-    const artMenu = Boolean(laid.found.logoset || laid.found.logoclear);
-    const on = artMenu && Boolean(run(() => page.canEditLogo()));
+    const state = run(() => page.logoMenu()) || {};
     const act = (fn) => () => {
       run(() => instance.Hide());
       run(fn);
     };
-    const move = own(panel, 'logofree', (doc) =>
-      ownRow(doc, 'logofree', 'Move the logo', instance, act(() => page.editLogo()), { chevron: false }));
-    SE.attr(move, 'data-se-gm-hint', 'Anywhere over the art');
-    keep(move, laid.container, on);
-    const back = own(panel, 'logofreereset', (doc) =>
-      ownRow(doc, 'logofreereset', 'Back to the default place', instance, act(() => page.resetLogo()), { chevron: false }));
-    SE.attr(back, 'data-se-gm-hint', 'Centred near the art’s foot');
-    keep(back, laid.container, on && Boolean(run(() => page.hasFreePlace())));
+    // A row is built only while it shows (own() finds it in the panel again)
+    const row = (key, label, hint, fn, wanted) => {
+      if (!wanted) {
+        panel.querySelector(`[data-se-gm-own="${key}"]`)?.remove();
+        return;
+      }
+      const node = own(panel, key, (doc) => ownRow(doc, key, label, instance, act(fn), { chevron: false }));
+      SE.attr(node, 'data-se-gm-hint', hint);
+      keep(node, laid.container, true);
+    };
+    row('logofree', 'Move the logo', 'Anywhere over the art', () => page.editLogo(), state.canEdit);
+    row('logofreereset', 'Back to the default place', 'Centred near the art’s foot', () => page.resetLogo(),
+      state.canEdit && state.placed);
   }
 
   add({
