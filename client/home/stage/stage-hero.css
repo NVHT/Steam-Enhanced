@@ -167,6 +167,12 @@
    * what's under it, and the logo fits inside that
    */
   align-self: stretch;
+  /*
+   * Above the dark pool behind what's under it (.se-hs-side::before runs up past its top):
+   * .se-hs-side is positioned, so unraised the pool painted over the logo's foot
+   */
+  position: relative;
+  z-index: var(--se-z-raised);
   contain: inline-size;
   display: flex;
   align-items: flex-end;

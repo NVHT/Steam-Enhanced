@@ -137,6 +137,7 @@
       ns.stopParallax(); // after teardown(): its stopArtMedia() queues a centring frame
       setOn(false);
       ns.stopStageSettings?.();
+      ns.dropArtDetails();
       forgetStage();
       removeEventListener('DOMContentLoaded', start);
       delete window.__seHomeStage;

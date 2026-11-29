@@ -47,6 +47,22 @@
     return SE.logoURLs(app.appid, appStore());
   };
 
+  // fn once Steam has the game's details (SE.whenArtDetails), waited on until the Home goes
+  const artWaits = new Set();
+  function whenArtDetails(appid, fn) {
+    libraryArt();
+    const wait = SE.whenArtDetails(appid, () => {
+      artWaits.delete(wait);
+      fn();
+    });
+    artWaits.add(wait);
+  }
+
+  function dropArtDetails() {
+    artWaits.forEach((wait) => wait.cancel());
+    artWaits.clear();
+  }
+
   const achievements = new Map();
 
   function achievementsOf(id) {
@@ -197,6 +213,7 @@
   }
 
   Object.assign(ns, {
-    CDN, achievementsOf, heroURLs, infoOf, logoURLs, playersOf, playtimeOf, recentApps,
+    CDN, achievementsOf, dropArtDetails, heroURLs, infoOf, logoURLs, playersOf, playtimeOf,
+    recentApps, whenArtDetails,
   });
 })(window.__se);

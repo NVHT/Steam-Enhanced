@@ -107,17 +107,34 @@
     applyStageLook();
   }
 
-  function logoFor(app) {
-    let entry = logos.get(app.appid);
-    if (!entry) {
-      entry = { ok: true };
-      entry.img = artImg(ns.logoURLs(app), 'se-hs-logo', () => {
-        entry.ok = false;
-        if (live.apps[live.selected]?.appid === app.appid) paintGame();
-      });
-      logos.set(app.appid, entry);
-    }
+  const isShown = (app) => live.apps[live.selected]?.appid === app.appid;
+
+  function makeLogo(app, urls) {
+    const entry = { ok: true, first: urls[0] };
+    entry.img = artImg(urls, 'se-hs-logo', () => {
+      entry.ok = false;
+      if (isShown(app)) paintGame();
+    });
+    logos.set(app.appid, entry);
     return entry;
+  }
+
+  /*
+   * A logo still loading or failed once Steam has the game's details (data.js whenArtDetails)
+   * starts again from Steam's fuller list; a loaded one stays (no flash)
+   */
+  function logoFor(app) {
+    const entry = logos.get(app.appid);
+    if (entry) return entry;
+    const made = makeLogo(app, ns.logoURLs(app));
+    ns.whenArtDetails(app.appid, () => {
+      const urls = ns.logoURLs(app);
+      const now = logos.get(app.appid);
+      if (now !== made || urls[0] === made.first || (made.ok && !made.img.hasAttribute('data-se-art-wait'))) return;
+      makeLogo(app, urls);
+      if (isShown(app)) paintGame();
+    });
+    return made;
   }
 
   function paintGame() {
@@ -189,12 +206,31 @@
    * Only the art on show and the next in the cycle are loaded: eight full-size heroes decoded
    * at once cost a lot of memory for layers nobody sees.
    */
-  function ensureLayerArt(layer, app) {
-    if (!layer || !app || layer.firstChild) return;
-    const img = artImg(ns.heroURLs(app), 'se-hs-hero');
+  function heroImg(layer, urls) {
+    const img = artImg(urls, 'se-hs-hero');
     // The blurred fill behind the art (stage-hero.css) paints whichever URL actually loaded
     img.addEventListener('load', () => SE.cssVar(layer, '--se-hs-art', `url(${JSON.stringify(img.currentSrc)})`));
+    return img;
+  }
+
+  function ensureLayerArt(layer, app) {
+    if (!layer || !app || layer.firstChild) return;
+    const urls = ns.heroURLs(app);
+    const img = heroImg(layer, urls);
     layer.appendChild(img);
+    /*
+     * Once Steam has the game's details its fuller list may hold the hero the bare names
+     * missed: an image that fell back to the header (or failed) gets it, the old one kept
+     * until the new one has loaded
+     */
+    ns.whenArtDetails(app.appid, () => {
+      const fresh = ns.heroURLs(app);
+      const fellBack = img.hidden || /\/header\.jpg$/.test(img.currentSrc);
+      if (!layer.isConnected || fresh[0] === urls[0] || !fellBack) return;
+      const next = heroImg(layer, fresh);
+      next.addEventListener('load', () => img.remove(), { once: true });
+      layer.appendChild(next);
+    });
   }
 
   function select(i) {

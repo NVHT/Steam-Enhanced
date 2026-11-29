@@ -141,6 +141,48 @@
   };
 
   /*
+   * Steam's hero, header and logo lists read the game's app details, which Steam loads only once
+   * something asks (its own art image registers as it mounts): until then a newer game's lists
+   * hold only the bare names, which 404. fn runs once they're in (nothing when they already
+   * are: the lists are whole); one registration per game, however many ask, let go once they
+   * arrive or nobody waits. → { cancel() }
+   */
+  const artWaits = new Map(); // appid → { handle, fns }
+  const NO_WAIT = Object.freeze({ cancel() {} });
+  const whenArtDetails = (appid, fn) => {
+    appid = Number(appid);
+    let wait = artWaits.get(appid);
+    if (!wait) {
+      const store = libraryArt({ scan: false }) ||
+        global('appDetailsStore', (s) => typeof s.RegisterForAppData === 'function');
+      if (!appid || typeof store?.RegisterForAppData !== 'function' || run(() => store.GetAppDetails(appid))) return NO_WAIT;
+      const entry = { handle: null, fns: new Set() };
+      const take = (details) => {
+        if (!details || artWaits.get(appid) !== entry) return;
+        artWaits.delete(appid);
+        run(() => entry.handle?.unregister());
+        entry.fns.forEach((f) => run(f));
+      };
+      artWaits.set(appid, entry);
+      entry.handle = run(() => store.RegisterForAppData(appid, take));
+      if (!entry.handle) {
+        artWaits.delete(appid);
+        return NO_WAIT;
+      }
+      wait = entry;
+    }
+    const own = () => fn();
+    wait.fns.add(own);
+    return {
+      cancel() {
+        if (!wait.fns.delete(own) || wait.fns.size || artWaits.get(appid) !== wait) return;
+        artWaits.delete(appid);
+        run(() => wait.handle?.unregister());
+      },
+    };
+  };
+
+  /*
    * Art works through its copies (local first, then the CDN): the ones still to try ride in
    * data-urls. Until one has loaded the image is marked data-se-art-wait and drawn as nothing
    * (core/images.css), so a failed copy never shows the broken-image icon. One chain for
@@ -242,6 +284,7 @@
     iconURLs,
     logoURLs,
     libraryArt,
+    whenArtDetails,
     art,
     rarity,
   });
