@@ -105,6 +105,10 @@
   height: 100% !important;
   max-width: none !important;
   object-fit: contain !important;
+  /* No side fade (Steam's test_hero_image_mask.png): through it showed the blurred backdrop,
+     which Steam draws once and keeps from the game shown before (a band of its colours) */
+  -webkit-mask: none;
+  mask: none;
 }
 
 /*
