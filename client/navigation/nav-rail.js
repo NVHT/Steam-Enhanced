@@ -180,20 +180,51 @@
     return undefined;
   }
 
+  function suppressShow(menu) {
+    if (!menu?.Show || patchedMenus.has(menu)) return;
+    const own = Object.getOwnPropertyDescriptor(menu, 'Show');
+    const original = menu.Show;
+    const show = function (...args) {
+      if (railMode()) return undefined;
+      return original.apply(this, args);
+    };
+    menu.Show = show;
+    patchedMenus.set(menu, { own, show });
+  }
+
+  /*
+   * Steam makes a page icon's menu on its first hover and shows it in the same call
+   * (`menu || CreateContextMenuInstance(...)`, then `Show()`; sp.js), and drops it once hidden:
+   * right after Reload UI there was no menu to patch, and the first hover opened Steam's own
+   * dropdown (seen in Steam). The menu manager the icons render under (their React context,
+   * client/header/menu/api.js contextManager) is wrapped instead, so a menu made on a rail icon
+   * has its Show patched before Steam calls it.
+   */
+  const createWraps = new Map(); // manager → { original, wrapped }
+  const onRailIcon = (el) => Boolean(el?.closest?.(`.${C.SuperNavBar} .${C.SuperNavMenu}`));
+
+  function watchMenuCreation(fiber) {
+    const manager = window.__seSteamMenuParts?.contextManager?.(fiber);
+    if (!manager?.CreateContextMenuInstance || createWraps.has(manager)) return;
+    const original = manager.CreateContextMenuInstance;
+    const wrapped = function (...args) {
+      const menu = original.apply(this, args);
+      // args[1]: the element it's made on (the icon's wrapper). Unwound (destroy) but still in a
+      // chain another wrapper kept: it just passes through
+      if (createWraps.get(manager)?.wrapped === wrapped && (onRailIcon(args[1]) || onRailIcon(menu?.position?.element))) {
+        suppressShow(menu);
+      }
+      return menu;
+    };
+    manager.CreateContextMenuInstance = wrapped;
+    createWraps.set(manager, { original, wrapped });
+  }
+
   function suppressSuperNavDropdown(node) {
     for (let fiber = SE.fiber(node), depth = 0; fiber && depth < 15; fiber = fiber.return, depth++) {
       if (!fiber.memoizedProps?.bSuperNavBehavior) continue;
-      const menu = findRetainedPopupMenu(fiber) || fiber.memoizedProps?.refPopupMenu?.current;
-      if (!menu || patchedMenus.has(menu)) return;
-
-      const own = Object.getOwnPropertyDescriptor(menu, 'Show');
-      const original = menu.Show;
-      const show = function (...args) {
-        if (railMode()) return undefined;
-        return original.apply(this, args);
-      };
-      menu.Show = show;
-      patchedMenus.set(menu, { own, show });
+      watchMenuCreation(fiber);
+      suppressShow(findRetainedPopupMenu(fiber) || fiber.memoizedProps?.refPopupMenu?.current);
       return;
     }
   }
@@ -479,6 +510,11 @@
         else delete menu.Show;
       }
       patchedMenus.clear();
+      // Put back where still on top; under another wrapper it stays, passing through
+      for (const [manager, saved] of createWraps) {
+        if (manager.CreateContextMenuInstance === saved.wrapped) manager.CreateContextMenuInstance = saved.original;
+      }
+      createWraps.clear();
     }
   }
 

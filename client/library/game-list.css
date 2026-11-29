@@ -253,6 +253,20 @@
   color: var(--se-text-strong);
 }
 
+/*
+ * Steam paints whatever is hovered inside the selected row #586f96 (sp.css, `.Selected
+ * .GameListItem :hover`): a blue block over the row's fill, under the palette's or a game's
+ * colours. The row's own fill shows; the friends-playing badge and the status button keep theirs.
+ */
+._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ div:hover:not(.cNZ3wORgnf1KSNhI2eE2M, .se-gl-status, #se-none),
+._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ span:hover:not(.cNZ3wORgnf1KSNhI2eE2M, .se-gl-status, #se-none),
+._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ img:hover:not(#se-none),
+._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ div:hover:not(.cNZ3wORgnf1KSNhI2eE2M, .se-gl-status, #se-none),
+._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ span:hover:not(.cNZ3wORgnf1KSNhI2eE2M, .se-gl-status, #se-none),
+._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ img:hover:not(#se-none) {
+  background-color: transparent;
+}
+
 ._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ::before,
 ._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ::before {
   content: '';
