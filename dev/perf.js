@@ -40,7 +40,8 @@
  * frame (50 ms+) held it.
  *
  * Every window: each armed window answers on a BroadcastChannel ("se-perf"); All windows lists
- * every one's headline and top rows beside this one's.
+ * every one's headline and top rows beside this one's. A window that closes (a toast's, a menu's)
+ * sends its last counts as it goes: All windows lists the last few under Closed windows.
  *
  * Holding: what the theme keeps registered, by site: listeners on the window, the document or a
  * node still in it (not `once` ones), observers watching such a node, intervals not cleared;
@@ -815,6 +816,8 @@
   const windowName = () => `${document.title || location.pathname} (${WINDOW_ID})`;
   const WINDOW_ROWS = 8;
   const answers = new Map(); // window name → { at, text }
+  const CLOSED_KEEP = 12;
+  const closed = []; // { at, name, text }, newest last: windows that closed since this one opened
   const brief = () => {
     const seconds = Math.max(0.001, (now() - started) / 1000);
     const list = [...rows.values()].filter((row) => row.calls).sort((a, b) => b.self - a.self);
@@ -840,8 +843,15 @@
         channel.postMessage({ type: 'answer', to: msg.from, name: windowName(), text: brief(), busy: busy() });
       } else if (msg.type === 'answer' && msg.to === WINDOW_ID) {
         answers.set(msg.name, { at: now(), text: msg.text, busy: msg.busy !== false });
+      } else if (msg.type === 'closed') {
+        closed.push({ at: Date.now(), name: msg.name, text: msg.text });
+        if (closed.length > CLOSED_KEEP) closed.shift();
       }
     };
+    // Its last counts, for the windows still open (a toast window lives a few seconds)
+    addEventListener('pagehide', () => {
+      if (busy()) channel?.postMessage({ type: 'closed', name: windowName(), text: brief() });
+    });
   } catch {
     channel = null; /* no BroadcastChannel: only this window's counts */
   }
@@ -856,6 +866,11 @@
     const idle = fresh.filter(([, a]) => !a.busy).map(([name]) => name);
     for (const [name, a] of active) out.push('', `  ${name}`, ...a.text.split('\n').map((line) => `    ${line}`));
     if (idle.length) out.push('', `  Idle (no theme work, no long frame): ${idle.join(', ')}`);
+    if (closed.length) {
+      out.push('', `Closed windows (the last ${closed.length}, newest first; their counts as they closed):`);
+      const time = (at) => new Date(at).toLocaleTimeString();
+      for (const c of closed.slice().reverse()) out.push('', `  ${time(c.at)} ${c.name}`, ...c.text.split('\n').map((line) => `    ${line}`));
+    }
     return out;
   };
 
