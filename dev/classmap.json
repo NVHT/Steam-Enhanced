@@ -947,6 +947,7 @@
 "_2DZ22hi3bSpiIOoroFSaO_": {"key": null, "name": "AppFilterSearch", "module": 134, "core": false},
 "_2D_EJk8-jCnfqiwoKkOMVh": {"key": null, "name": "RareAchievementIconGlowContainer", "module": 67, "core": false},
 "_2Dbxm-Lv_YU2jN88HErlMS": {"key": null, "name": "MajorUpdateContentContainer", "module": 20, "core": false},
+"_2Dd4T78PcCTUVgOtDGFY5j": {"key": "AppDetailsTransitionGroup", "name": "AppDetailsTransitionGroup", "module": 68, "core": true},
 "_2Dfy8vuNMdABIKGO2KHbVF": {"key": "SteamCloudUsage", "name": "SteamCloudUsage", "module": 39, "core": true},
 "_2DpXjzK3WWsOtUWUrcuOG7": {"key": "PagedSettingsDialog_Active", "name": "Active", "module": 4, "core": true},
 "_2Dptk9e7W_k4zYB5wfRTcp": {"key": "MicrophoneTest", "name": "MicrophoneTest", "module": 79, "core": true},

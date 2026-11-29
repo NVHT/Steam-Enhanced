@@ -37,6 +37,7 @@
   window.__seGamePage?.destroy();
 
   let observer;
+  let placer; // the cards placed as Steam inserts them (layout), ahead of the throttled pass
   let offSettings; // a setting change (Rarity tiers) redraws the page's parts
 
   /*
@@ -113,6 +114,10 @@
       throttle: 50,
       ignore: SE.inside(`${SE.SIDE}, .se-ach-tip, .se-tip-label`),
     });
+    // A card Steam adds (a page building in stages: DLC, achievements, the feed) is tagged and
+    // measured in the same task, before it paints: through the throttled pass it showed a frame
+    // or more on one grid row, over the others. Only childList inside the game pages' holder.
+    placer = SE.watch(layout, { sync: true, scope: `.${C.AppDetailsTransitionGroup}` });
     document.addEventListener('load', onLogoLoad, true);
     document.addEventListener('error', onLogoLoad, true);
     document.addEventListener('click', onEmoClick, true);
@@ -184,6 +189,7 @@
       removeEventListener('se-hltb-ready', attachHltb);
       live.hltb?.destroy();
       observer?.disconnect();
+      placer?.disconnect();
       offSettings?.();
       live.sizer?.disconnect();
       live.achSizer?.disconnect();
@@ -194,7 +200,6 @@
       unbindTips();
       live.frShapes = new WeakMap(); // the marks go below: friends.js marks every avatar again
       cancelPass();
-      if (live.fitQueued) cancelAnimationFrame(live.fitQueued);
       clearTimeout(live.scrollTimer);
       live.layoutWaits.forEach((wait) => wait.cancel());
       live.layoutWaits.clear();

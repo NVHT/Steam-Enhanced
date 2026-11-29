@@ -65,6 +65,7 @@
     AppDetailsMain: '_2Nq6ov7A1hGcHXVOXNt_OE',
     AppDetailsOverviewPanel_Header: '_2gZXhRmKUk68pA28-5ZmGQ',
     AppDetailsSection: '_2r4TK4BAuU-J4FuF_O7v_5',
+    AppDetailsTransitionGroup: '_2Dd4T78PcCTUVgOtDGFY5j',
     AppGameInfoContainer: '_25oBZpa3dUcMw8QAsa2u67',
     AppGridSectionHeader: '_3bWISeqP3H2j6YJnFwVEwu',
     AppHeader: '_3_uaa39SNrhTAYH7hF9tbE',

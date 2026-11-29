@@ -76,10 +76,7 @@
   const ROW = 1;
   const GAP = 16;
   live.sizer = undefined;
-  live.fitQueued = 0;
   const sized = new Set();
-  // Each piece's height as its ResizeObserver last reported it (fit() reads no layout)
-  const heights = new WeakMap();
 
   function pieces(c) {
     const out = [];
@@ -98,26 +95,22 @@
     return out;
   }
 
-  function fit() {
-    live.fitQueued = 0;
-    const c = document.querySelector(CONTAINER);
-    if (!c) return;
-    const spans = pieces(c).map((el) => [el, heights.get(el) || 0]);
-    for (const [el, h] of spans) {
-      setVar(el, '--se-span', String(h > 0 ? Math.ceil((h + GAP) / ROW) : 1));
+  /*
+   * Each piece's span from its own height, written in the ResizeObserver's callback: it runs
+   * after layout and before paint, so the span lands in the frame the piece first shows (a frame
+   * later, a new card flashed on one row over the others). Per piece, on whichever page it is:
+   * Steam keeps the page you left mounted (hidden), and the first page in the window isn't always
+   * the one shown. Sizes change only through the observer (it reports each piece once on observe).
+   */
+  function fit(entries) {
+    for (const entry of entries) {
+      const h = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
+      setVar(entry.target, '--se-span', String(h > 0 ? Math.ceil((h + GAP) / ROW) : 1));
     }
   }
 
-  // Sizes change only through the ResizeObserver (it also reports each piece once on observe).
   function placeSpans(c) {
-    if (!live.sizer) {
-      live.sizer = new ResizeObserver((entries) => {
-        for (const entry of entries) {
-          heights.set(entry.target, entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height);
-        }
-        if (!live.fitQueued) live.fitQueued = requestAnimationFrame(fit);
-      });
-    }
+    live.sizer ??= new ResizeObserver(fit);
     for (const el of sized) {
       if (!el.isConnected) {
         live.sizer.unobserve(el);
