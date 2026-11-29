@@ -7,6 +7,7 @@
  * - KINDS, icon(name, cls), BASE_W / TRAY_W / ZOOM, PRUNE_MS: the kinds (eyebrow, accent,
  *   countdown, art, glyph), their duotone glyphs, the tray's size, the layers' crossfade
  * - layer(entry) → { layer, urls }: a Stage layer (art, grade, content, countdown), painted
+ * - artURLs(entry): the art it tries, in order (its game's hero, a screenshot), empty for none
  * - paint(entry, layer) → tier id: its content again (a toast Steam changed)
  * - compactEyebrow(entry): the Compact style's eyebrow (the kind's glyph and label)
  * - entry(kind, fields): an entry as steam.js reads one, filled in from its kind
@@ -398,6 +399,6 @@
   }
 
   SE.toastCard = Object.freeze({
-    BASE_W, KINDS, PRUNE_MS, TRAY_W, ZOOM, compactEyebrow, entry, icon, layer, paint, sample, stopVideos,
+    BASE_W, KINDS, PRUNE_MS, TRAY_W, ZOOM, artURLs, compactEyebrow, entry, icon, layer, paint, sample, stopVideos,
   });
 })(window.__se);

@@ -29,6 +29,11 @@
  * queue (an opener), the stage, its placement and why its toasts ended. Copy puts it all on the
  * clipboard.
  *
+ * Toasts shown: after any toast fires, every toast window is read for a while (its
+ * __seToasts.dump(), client/toasts/main.js) and each toast it drew is listed: its kind and
+ * title, the game its art is of (and a friend's game, for a presence toast) and the art itself.
+ * A toast drawn in a game's overlay can't be seen in a capture; this says what it showed.
+ *
  * Record arms the toast recorder (client/loader.js, localStorage "se-toast-log"; it stays armed
  * across restarts until turned off): every toast window, in a game's overlay or on the desktop,
  * notes how far its loading and placing got, listed here under "Toast windows", newest first.
@@ -209,6 +214,10 @@
       <div class="title">Toast windows <span><button class="small" data-copy-log>Copy</button> <button class="small" data-clear>Clear</button></span></div>
       <pre data-log-lines></pre>
     </div>
+    <div class="report" data-shown hidden>
+      <div class="title">Toasts shown <button class="small" data-copy-shown>Copy</button></div>
+      <pre data-shown-lines></pre>
+    </div>
     <div class="report" data-report hidden>
       <div class="title">Two achievements <button class="small" data-copy>Copy</button></div>
       <pre data-lines></pre>
@@ -359,6 +368,7 @@
     const go = () => {
       SE.run(fn);
       if (holding) later(applyHold, HOLD_CATCH_MS);
+      watchShown();
     };
     if (!delayBox.checked) return go();
     let left = DELAY_S;
@@ -499,6 +509,48 @@
     });
   }
 
+  /* ---------- Toasts shown: what each fired toast drew ---------- */
+
+  const SHOWN_WATCH_MS = 15000;
+  const SHOWN_SAMPLE_MS = 400;
+  const shownBox = root.querySelector('[data-shown]');
+  const shownLines = root.querySelector('[data-shown-lines]');
+  const shownToasts = new Map(); // window name and toast id → its dump, and the window's surface
+  let stopShown = null;
+
+  const artEnd = (url) => (url ? String(url).split('?')[0].split('/').slice(-2).join('/') : 'none');
+  function renderShown() {
+    shownBox.hidden = false;
+    const line = (t) => {
+      const game = t.appid ? `${t.game || '?'} (${t.appid})` : 'no game';
+      const friend = t.personaApp ? ` · friend's game ${t.personaApp}` : '';
+      return `${t.kind} · ${t.title}\n  ${game}${friend} · art ${artEnd(t.art)} · ${t.surface}`;
+    };
+    shownLines.textContent = shownToasts.size ? [...shownToasts.values()].map(line).join('\n') : 'Watching the toast windows…';
+  }
+
+  function watchShown() {
+    stopShown?.();
+    shownToasts.clear();
+    renderShown();
+    // Polling: Steam's toast windows have no change event a dev aid can hook; only while watching
+    const stopSampling = every(SHOWN_SAMPLE_MS, () => {
+      for (const win of toastWindows()) {
+        const surface = /_desktop$/.test(SE.run(() => win.document.title) || '') ? 'desktop' : 'game';
+        for (const t of SE.run(() => win.__seToasts?.dump?.()) || []) shownToasts.set(`${SE.run(() => win.name)}:${t.id}`, { ...t, surface });
+      }
+      renderShown();
+    });
+    const timer = setTimeout(() => stopShown?.(), SHOWN_WATCH_MS);
+    timers.add(timer);
+    stopShown = () => {
+      stopSampling();
+      clearTimeout(timer);
+      timers.delete(timer);
+      stopShown = null;
+    };
+  }
+
   async function copyPair(button) {
     if (!pairState) return;
     copyText(button, JSON.stringify({ windows: [...pairState.seen.values()], closed: [...pairState.closed] }, null, 1));
@@ -525,6 +577,7 @@
       if (pairState?.done) pairState = null;
       pair();
     } else if (button.hasAttribute('data-copy')) copyPair(button);
+    else if (button.hasAttribute('data-copy-shown')) copyText(button, shownLines.textContent);
     else if (button.hasAttribute('data-copy-log')) copyText(button, logLines.textContent);
     else if (button.hasAttribute('data-record')) toggleRecord();
     else if (button.hasAttribute('data-hold')) toggleHold();

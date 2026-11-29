@@ -123,6 +123,13 @@
         title: m.title,
         text: m.text,
         appid: m.appid,
+        // The game the art is of, and the art tried first (the toast preview's Shown lists them)
+        game: m.appid ? run(() => SE.appStore()?.GetAppOverviewByAppID(m.appid)?.display_name) || '' : '',
+        art: run(() => SE.toastCard.artURLs(m)[0]) || '',
+        personaApp: run(() => {
+          const status = templateOf(m.src)?.personaStatus;
+          return Number(status?.m_unGamePlayedAppID ?? status?.m_gameid) || 0;
+        }) || 0,
         pct: m.pct,
         buttons: m.buttons.map(b => b.label),
         stale: m.stale,
