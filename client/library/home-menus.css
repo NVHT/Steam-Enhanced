@@ -48,8 +48,10 @@
 [data-se-lib-menu='home'] [data-se-gm='artworkclear'] { --se-gm-icon: var(--se-icon-photo); }
 [data-se-lib-menu='home'] [data-se-gm='logoset'],
 [data-se-lib-menu='home'] [data-se-gm='logoclear'] { --se-gm-icon: var(--se-icon-logo); }
-[data-se-lib-menu='home'] [data-se-gm='logoedit'] { --se-gm-icon: var(--se-icon-move); }
-[data-se-lib-menu='home'] [data-se-gm='logoreset'] { --se-gm-icon: var(--se-icon-restore); }
+[data-se-lib-menu='home'] [data-se-gm='logoedit'],
+[data-se-lib-menu='home'] [data-se-gm='logofree'] { --se-gm-icon: var(--se-icon-move); }
+[data-se-lib-menu='home'] [data-se-gm='logoreset'],
+[data-se-lib-menu='home'] [data-se-gm='logofreereset'] { --se-gm-icon: var(--se-icon-restore); }
 
 /* Show less: the thumb turned down */
 [data-se-lib-menu='home'] [data-se-gm='fewer']::before {

@@ -277,8 +277,11 @@
     },
     {
       key: 'logo-place', section: 'Game page', tab: 'Library', label: 'Logo place',
-      hint: "Centred above the play bar, or where Steam puts it, moved with Move and size the logo in the art's right-click menu.",
-      values: [opt('centred', 'Centred', 'options/library/logo-centred.css'), opt('steam', "Steam's")],
+      hint: "Centred near the art's foot; where Steam puts it (Move and size the logo, in the art's right-click menu); or Free, anywhere over the art (Move the logo, in the same menu).",
+      values: [
+        opt('centred', 'Centred', 'options/library/logo-centred.css'), opt('steam', "Steam's"),
+        opt('free', 'Free', 'options/library/logo-free.css'),
+      ],
     },
     {
       key: 'game-list-icons', section: 'Game list', tab: 'Library', label: 'Game icons',

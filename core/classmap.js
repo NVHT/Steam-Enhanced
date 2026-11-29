@@ -498,6 +498,7 @@
     ToolbarContainer: '_3OzkVrQFFPv0aV41N4MrHV',
     ToolTipCustom: '_3XGRklQrZMakU2xaYB0cLD',
     TopBar: '_3Z7VQ1IMk4E3HsHvrkLNgo',
+    TopCapsule: 'NZMJ6g2iVnFsOOp-lDmIP',
     TopGap: '_1Ym7esAMrM-Be9YZ3fC54v',
     TopSection: '_373v1eWNyaPKhgnea9FZSt',
     TopSectionMiddle: 'iu7jaxFxWk1sYge_kwKmz',

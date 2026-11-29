@@ -431,7 +431,8 @@
     });
   }
 
-  // Only the centred logo is trimmed (options/library/logo-centred.css): Steam's place draws it whole
+  // The centred and free logos are trimmed (options/library/logo-centred.css, logo-free.css): Steam's
+  // place draws it whole
   const centredLogo = () => SE.settings?.get('logo-place') !== 'steam';
 
   function sizeLogos() {

@@ -242,8 +242,9 @@
    * A row of the theme's, in Steam's row classes (hover, press) so it looks like its neighbours.
    * Pointing at it closes an open submenu (a plugin's), as pointing at Steam's own rows does:
    * through the menu's HideSubMenu, never the submenu's own Hide (that hides its parent too).
+   * { chevron: false } for a row that runs at once (Collections opens a picker).
    */
-  function ownRow(doc, kind, label, instance, onClick) {
+  function ownRow(doc, kind, label, instance, onClick, { chevron = true } = {}) {
     const node = doc.createElement('button');
     node.type = 'button';
     node.className = [live.api?.menuStyles?.MenuItem, C.contextMenuItem, 'contextMenuItem'].filter(Boolean).join(' ');
@@ -251,9 +252,11 @@
     node.setAttribute('data-se-gm', kind);
     node.setAttribute('data-se-gm-slot', kind);
     node.append(label);
-    const chevron = doc.createElement('span');
-    chevron.className = 'se-gm-chevron';
-    node.append(chevron);
+    if (chevron) {
+      const arrow = doc.createElement('span');
+      arrow.className = 'se-gm-chevron';
+      node.append(arrow);
+    }
     node.addEventListener('mouseenter', () => run(() => instance.HideSubMenu?.()));
     node.addEventListener('click', (event) => {
       event.preventDefault();
@@ -616,7 +619,9 @@
    * divider / keep for the theme's nodes among Steam's rows
    */
   kinds.push({ name: 'game', test: isGameMenu, layout, patched: () => flattenManage(menuClass()?.prototype) });
-  ns.libraryMenus = { add: (kind) => kinds.push(kind), layoutRows, source, targetApps, patchLibraryMenu, own, divider, keep };
+  ns.libraryMenus = {
+    add: (kind) => kinds.push(kind), layoutRows, source, targetApps, patchLibraryMenu, own, ownRow, divider, keep,
+  };
 
   ns.createHooks.push(patchLibraryMenu);
   ns.cleanups.push(() => {

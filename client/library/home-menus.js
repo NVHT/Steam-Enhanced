@@ -22,7 +22,7 @@
   if (!ns?.libraryMenus) return;
   const { run } = SE;
   const { live } = ns;
-  const { add, layoutRows, source, own, divider, keep } = ns.libraryMenus;
+  const { add, layoutRows, source, own, ownRow, divider, keep } = ns.libraryMenus;
 
   // What a row runs -> its kind; first match wins (AllCollections before Collection)
   const ACTIONS = [
@@ -109,13 +109,38 @@
     return 'other';
   }
 
+  /*
+   * Logo place: Free. The art's menu (it has the logo rows) gets the theme's Move the logo, and
+   * Back to the default place for a game placed already; Steam's two place rows go
+   * (options/library/logo-free.css). The editor is the game page's (client/game-page/logo-free.js).
+   */
+  function freeLogoRows(panel, instance, laid) {
+    const page = window.__seGamePageParts;
+    const artMenu = Boolean(laid.found.logoset || laid.found.logoclear);
+    const on = artMenu && Boolean(run(() => page.canEditLogo()));
+    const act = (fn) => () => {
+      run(() => instance.Hide());
+      run(fn);
+    };
+    const move = own(panel, 'logofree', (doc) =>
+      ownRow(doc, 'logofree', 'Move the logo', instance, act(() => page.editLogo()), { chevron: false }));
+    SE.attr(move, 'data-se-gm-hint', 'Anywhere over the art');
+    keep(move, laid.container, on);
+    const back = own(panel, 'logofreereset', (doc) =>
+      ownRow(doc, 'logofreereset', 'Back to the default place', instance, act(() => page.resetLogo()), { chevron: false }));
+    SE.attr(back, 'data-se-gm-hint', 'Centred near the art’s foot');
+    keep(back, laid.container, on && Boolean(run(() => page.hasFreePlace())));
+  }
+
   add({
     name: 'home',
     test: isOwnMenu,
-    layout(panel) {
+    layout(panel, instance) {
       const laid = layoutRows(panel, { kindOf, bar: [], hints: HINTS, word: () => null });
+      if (!laid) return;
       // Home's settings set apart, as Steam's separator did (its separators go, game-menu.css)
-      if (laid) keep(own(panel, 'last', (doc) => divider(doc, 'last')), laid.container, Boolean(laid.found.homesettings));
+      keep(own(panel, 'last', (doc) => divider(doc, 'last')), laid.container, Boolean(laid.found.homesettings));
+      freeLogoRows(panel, instance, laid);
     },
   });
 })(window.__se);

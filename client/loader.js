@@ -207,8 +207,9 @@
     ['main', 'client/game-page/', [
       'layout.css', 'play-bar.css', 'overview.css', 'achievements.css', 'friends.css', 'cards.css',
       'activity.css', 'activity-feed.css', 'activity-comments.css', 'spotlights.css', 'player-count.css',
+      'logo-free.css',
       'util.js', 'achievements.js',
-      'layout.js', 'friends.js', 'activity.js', 'cards.js', 'page.js', 'play-bar.js', 'main.js',
+      'layout.js', 'friends.js', 'activity.js', 'cards.js', 'page.js', 'play-bar.js', 'logo-free.js', 'main.js',
     ]],
     ['main', 'client/achievements/', ['achievements-page.css', 'achievements-page.js']],
     // Friends list and chat windows

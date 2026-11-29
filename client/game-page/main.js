@@ -13,14 +13,15 @@
  * Plain scripts, listed part by part in client/loader.js and run in this order, sharing
  * window.__seGamePageParts (values parts reassign live on its `live`): util.js
  * (shared helpers), achievements.js, layout.js, friends.js, activity.js, cards.js, page.js,
- * play-bar.js, and this one, main.js, which runs every part's steps in one pass per frame and
- * undoes them all in destroy().
+ * play-bar.js, logo-free.js, and this one, main.js, which runs every part's steps in one pass
+ * per frame and undoes them all in destroy().
  */
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
   const {
-    achRows, attachHltb, banners, cancelPass, CONTAINER, layout, LEFT_CARDS, LINKED, LOGO_CROP,
+    achRows, attachHltb, banners, cancelPass, closeEditor, CONTAINER, layout, LEFT_CARDS, LINKED,
+    LOGO_CROP, placeFreeLogos,
     onAnyScroll, onCommentPill, onEmoClick, onLogoLoad, onResizeTop, ownClasses, placeAchBanner,
     placeAchFeatured, placeAchIcons, placeAchRings, placeBadge, placeDlcAll, placeEmoDot,
     placeFeedAchAll, placeFeedEvents, placeFeedShots, placeFriends, placeHeadingLinks,
@@ -45,6 +46,7 @@
   const FEED = ['activity'];
   const STEPS = [
     [sizeLogos],
+    [placeFreeLogos],
     [layout],
     [placeAchRings],
     [placeAchBanner, ['achievements'], () => banners.size],
@@ -137,6 +139,7 @@
     'data-se-action',
     'data-se-busy',
     'data-se-label',
+    'data-se-logo-editing',
     'data-se-hidden',
     'data-se-cgrid',
     'data-se-textbtn',
@@ -174,6 +177,10 @@
   window.__seGamePage = {
     destroy() {
       stopLogos();
+      closeEditor(false);
+      document.querySelectorAll('[style*="--se-logo-x"]').forEach((el) => {
+        ['--se-logo-x', '--se-logo-y', '--se-logo-w'].forEach((name) => el.style.removeProperty(name));
+      });
       document.removeEventListener('load', onLogoLoad, true);
       document.removeEventListener('error', onLogoLoad, true);
       document.querySelectorAll(`[style*="${LOGO_CROP}"]`).forEach(img => img.style.removeProperty(LOGO_CROP));
