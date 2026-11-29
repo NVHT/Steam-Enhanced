@@ -218,9 +218,21 @@
       status = 'online';
     }
     SE.attr(account, 'data-se-status', status || null);
-    // Your name under the avatar (nav-rail.css)
-    SE.attr(account, 'data-se-name', persona?.m_strPlayerName || null);
+    // Under the avatar (nav-rail.css, "Under avatar"): your name, your Steam Wallet's balance
+    // (blurred until pointed at), or both, the name on top. Wallet alone shows the name while
+    // Steam has no balance to show.
+    const mode = SE.settings?.get('avatar-name');
+    const wallet = mode === 'wallet' || mode === 'both' ? walletBalance() : '';
+    const name = persona?.m_strPlayerName || '';
+    SE.attr(account, 'data-se-name', (mode === 'wallet' && wallet ? '' : name) || null);
+    SE.attr(account, 'data-se-wallet', wallet || null);
   }
+
+  let offSettings = null;
+
+  // Steam's current user's balance as it writes it ("$12.40"; empty while unknown)
+  const walletBalance = () =>
+    String(SE.run(() => SE.global('App').GetCurrentUser().strAccountBalance) ?? SE.run(() => SE.global('App').m_CurrentUser.strAccountBalance) ?? '');
 
   // The list's rect, re-read only when the geometry key or a watched size says it moved
   function readListGeometry(hidden, downloadsList, list, topBar) {
@@ -456,6 +468,7 @@
     const account = document.querySelector(`.${C.FocusNavigationRoot_TitleBarControls} .${C.AccountMenu}`);
     SE.attr(account, 'data-se-status', null);
     SE.attr(account, 'data-se-name', null);
+    SE.attr(account, 'data-se-wallet', null);
     SE.attr(document.querySelector(`${LIST_SELECTOR} .${C.MenuHeader}`), 'data-se-count', null);
     document.body?.classList.remove('se-list-hidden');
     document.body?.removeAttribute('data-se-list');
@@ -473,8 +486,12 @@
     start() {
       addEventListener('resize', markGeometry);
       document.addEventListener('scroll', onListScroll, { capture: true, passive: true });
+      // "Under avatar" switched (name or wallet): the label changes at once, not on the next pass
+      offSettings ??= SE.settings?.on(() => syncAccountStatus()) || null;
     },
     destroy() {
+      offSettings?.();
+      offSettings = null;
       sizeObserver?.disconnect();
       watchedSizes.clear();
       removeEventListener('resize', markGeometry);

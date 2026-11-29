@@ -595,7 +595,7 @@ html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > :is(._5wILZhsLODVwG
   position: fixed;
   left: calc((var(--se-rail-width) - var(--se-rail-btn)) / 2);
   z-index: calc(var(--se-z-sticky) + 2);
-  /* The name under the avatar; 0 with "Name under avatar: Off" (options/navigation/avatar-name-off.css) */
+  /* The name (or wallet) under the avatar; 0 with "Under avatar: Off" (options/navigation/avatar-name-off.css) */
   --se-rail-name-h: var(--se-rail-name-room, calc(var(--se-fs-2xs) * 1.3 + var(--se-space-1)));
 }
 
@@ -621,6 +621,40 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs
 }
 
 html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC[data-se-name]:not(#se-none):hover::after {
+  color: var(--se-text-strong);
+}
+
+/* Your Steam Wallet's balance ("Under avatar: Wallet" or "Both", client/navigation/title-bar.js):
+   under the name when both show, blurred until the avatar or the balance is pointed at */
+html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC[data-se-wallet]:not(#se-none) {
+  position: relative;
+  overflow: visible !important; /* Steam clips the avatar's box (its own rule, sp.css) */
+}
+
+html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC[data-se-wallet]:not(#se-none)::before {
+  content: attr(data-se-wallet);
+  position: absolute;
+  top: calc(100% + var(--se-space-1));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--se-rail-width) - var(--se-space-2));
+  font: 700 var(--se-fs-2xs)/1.3 var(--se-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--se-text);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  filter: var(--se-blur-private);
+  transition: filter var(--se-dur-fast) var(--se-ease);
+}
+
+html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC[data-se-wallet][data-se-name]:not(#se-none)::before {
+  top: calc(100% + var(--se-space-1) + var(--se-fs-2xs) * 1.3);
+}
+
+html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC[data-se-wallet]:not(#se-none):hover::before {
+  filter: none;
   color: var(--se-text-strong);
 }
 
