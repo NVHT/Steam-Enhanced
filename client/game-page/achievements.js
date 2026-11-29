@@ -485,6 +485,31 @@
     }
   }
 
+  /*
+   * The card stays hidden while it has no banner of the theme's (layout.css): Steam's plain card
+   * showed for a moment as the page built, and again on a return to the page, when Steam renders
+   * the card's insides anew in the same element. One whose banner can't be drawn (its data never
+   * comes) is marked data-se-ach-ready after READY_MS and shows as Steam's; a pass looks then.
+   */
+  const READY_MS = 700;
+  live.achWaits = new Map(); // card → [first seen, its timer]
+
+  function revealLate() {
+    for (const sec of document.querySelectorAll('[data-se-sec="achievements"]:not([data-se-ach-ready])')) {
+      if (sec.querySelector('.se-ach-banner')) continue;
+      const wait = live.achWaits.get(sec);
+      if (!wait) live.achWaits.set(sec, [performance.now(), setTimeout(schedule, READY_MS)]);
+      else if (performance.now() - wait[0] >= READY_MS) mark(sec, 'data-se-ach-ready');
+    }
+    // A wait ends with its card's banner too: a later render of the card starts a new one
+    for (const [sec, [, timer]] of live.achWaits) {
+      const done = sec.hasAttribute('data-se-ach-ready') || sec.querySelector('.se-ach-banner');
+      if (sec.isConnected && !done) continue;
+      clearTimeout(timer);
+      live.achWaits.delete(sec);
+    }
+  }
+
   function placeAchBanner() {
     const seen = new Set();
     const liveBodies = new Set();
@@ -526,6 +551,7 @@
       }
       mark(hl, 'data-se-replaced');
     }
+    revealLate();
     for (const [hl, el] of banners) {
       if (!seen.has(hl) || !hl.isConnected) {
         drop(el);

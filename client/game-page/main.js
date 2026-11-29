@@ -136,6 +136,7 @@
     'data-se-tier-locked',
     'data-se-ach-body',
     'data-se-ach-lead',
+    'data-se-ach-ready',
     'data-se-has-link',
     'data-se-icon',
     'data-se-stat',
@@ -203,6 +204,8 @@
       clearTimeout(live.scrollTimer);
       live.layoutWaits.forEach((wait) => wait.cancel());
       live.layoutWaits.clear();
+      live.achWaits?.forEach(([, timer]) => clearTimeout(timer));
+      live.achWaits?.clear();
       cancelAnimationFrame(live.resizeFrame);
       clearTimeout(live.shotRetry);
       document.removeEventListener('click', onEmoClick, true);

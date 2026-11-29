@@ -302,6 +302,16 @@
 
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"] {
   order: 24;
+  transition: opacity var(--se-dur-fast) var(--se-ease-standard);
+}
+
+/*
+ * Hidden while it has no banner of the theme's (achievements.js; one whose data never comes is
+ * marked data-se-ach-ready after 0.7 s): Steam's plain card showed for a moment as the page built,
+ * and on a return to the page, when Steam renders its insides anew. Its room is kept.
+ */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"]:not([data-se-ach-ready], :has(.se-ach-banner)) {
+  opacity: 0;
 }
 
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="activityrollup"] {
