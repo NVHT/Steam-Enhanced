@@ -66,8 +66,12 @@
   background-position: center top !important;
 }
 
-/* Paint above the artwork and below the logo (z-index: 2). */
-._2gZXhRmKUk68pA28-5ZmGQ::after {
+/*
+ * Paint above the artwork and below the logo (z-index: 2). Drawn in TopCapsule, the logo's
+ * parent: Steam's transform-style: preserve-3d on it (sp.css) makes it a stacking context, so
+ * a shade on the Header painted over the whole capsule, the logo too.
+ */
+._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP::after {
   content: '';
   position: absolute;
   left: 0;
