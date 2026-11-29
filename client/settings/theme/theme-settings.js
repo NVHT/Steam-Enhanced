@@ -48,7 +48,7 @@
     'whats-new-cards': 'cards-row', 'stage-source': 'home-stage', 'stage-collection': 'folder', 'stage-count': 'list-ordered', 'stage-details': 'info',
     'stage-nav': 'stage-picker', 'stage-cycle': 'restore', 'stage-motion': 'art-zoom',
     'hover-delay': 'clock', 'avatar-name': 'user', 'game-count': 'library', 'rail-buttons': 'rail',
-    'dock-start': 'power', 'offline-friends': 'user-offline', 'offline-members': 'user-offline', 'chat-open': 'bubble', 'hover-cards': 'id-card', 'hover-card-delay': 'clock',
+    'dock-start': 'power', 'offline-friends': 'user-offline', 'offline-members': 'user-offline', 'chat-open': 'bubble', 'friend-menu-games': 'games', 'hover-cards': 'id-card', 'hover-card-delay': 'clock',
     'profile-backgrounds': 'photo',
     'toast-time': 'clock', 'toast-queue': 'list', 'stage-position': 'move', 'toast-ach-art': 'photo',
     'toast-hover': 'pause', 'overlay-open': 'open-on', 'overlay-ach-tab': 'badge', 'overlay-panels': 'grid',
@@ -81,7 +81,7 @@
   const CHIP_ICONS = {
     'rail-buttons': {
       store: 'store', library: 'library', community: 'community', profile: 'user', alerts: 'bell',
-      news: 'announcements', games: 'console', downloads: 'install',
+      news: 'announcements', games: 'games', downloads: 'install',
     },
     'game-sections': {
       achievements: 'badge', friends: 'friends', activity: 'activity', screenshots: 'photo', cards: 'inventory',
