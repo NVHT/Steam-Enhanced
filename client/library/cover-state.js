@@ -190,7 +190,7 @@
     if (state !== 'ready' && state !== 'install') return;
     event.stopPropagation();
     event.preventDefault();
-    if (state === 'ready') SE.steamCall('Apps', 'RunGame', String(app.gameid || app.appid), '', -1, 100);
+    if (state === 'ready') SE.runGame(app);
     else SE.steamCall('URL', 'ExecuteSteamURL', `steam://install/${app.appid}`);
   };
   document.addEventListener('click', onClick, true);

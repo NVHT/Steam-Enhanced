@@ -6,8 +6,8 @@
 ((SE) => {
   const ns = window.__seHomeStageParts;
   if (!ns) return;
-  const { client, fitTiles, libraryGames, ownPanel, panelMenuButton, playableGames, tileHTML } = ns;
-  const { isInstalled, navigate, run } = SE;
+  const { fitTiles, libraryGames, ownPanel, panelMenuButton, playableGames, tileHTML } = ns;
+  const { isInstalled, navigate } = SE;
 
   const DAY = 86400;
   const LIST = 30; // capsules painted; fitTiles shows what fits
@@ -34,7 +34,7 @@
         if (!app) return;
         if (e.target.closest('[data-play]')) {
           e.stopPropagation();
-          run(() => client().Apps.RunGame(String(app.appid), '', -1, 100));
+          SE.runGame(app);
           return;
         }
         navigate(`/library/app/${app.appid}`);

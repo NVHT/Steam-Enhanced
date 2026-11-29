@@ -16,6 +16,7 @@
   const { live } = ns;
 
   const { isInstalled, navigate, run } = SE;
+  const SHORTCUT = 1073741824; // k_EAppType_Shortcut
 
   live.scope = null;
   live.scroller = null;
@@ -68,7 +69,8 @@
     if (!act || !app) return;
     const sc = client();
     if (act === 'play') {
-      if (isInstalled(app)) run(() => sc.Apps.RunGame(String(app.appid), '', -1, 100));
+      // A non-Steam game has nothing to install (no steam://install): it always runs
+      if (isInstalled(app) || app.app_type === SHORTCUT) SE.runGame(app);
       else run(() => sc.URL.ExecuteSteamURL(`steam://install/${app.appid}`));
     } else if (act === 'page') {
       navigate(`/library/app/${app.appid}`);

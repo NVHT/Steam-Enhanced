@@ -6,7 +6,7 @@
   const ns = window.__seHomeStageParts;
   if (!ns) return;
   const {
-    appStore, client, collectionStore, ICON_PLAY, imgTag, onImgError, onImgLoad, panelMenuButton,
+    appStore, collectionStore, ICON_PLAY, imgTag, onImgError, onImgLoad, panelMenuButton,
   } = ns;
   const { live } = ns;
 
@@ -104,7 +104,7 @@
         if (!app) return;
         if (play) {
           e.stopPropagation();
-          run(() => client().Apps.RunGame(String(app.appid), '', -1, 100));
+          SE.runGame(app);
           return;
         }
         navigate(`/library/app/${app.appid}`);

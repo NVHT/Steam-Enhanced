@@ -16,6 +16,15 @@
     }
   };
 
+  /*
+   * Launches a game as Steam's own Play does: by its game ID, which for a non-Steam game is
+   * a 64-bit id of its own (its appid launches nothing). Steam's other games share the appid.
+   */
+  const runGame = (app) => {
+    const id = app?.gameid || run(() => app.GetGameID()) || app?.appid;
+    if (id) SE.steamCall('Apps', 'RunGame', String(id), '', -1, 100);
+  };
+
   const resolveAppStore = () => global('appStore');
 
   // A game in the Library's list: a game or mod (app_type 1, 1073741824) not left out of it;
@@ -226,6 +235,7 @@
     appStore: resolveAppStore,
     isLibraryGame,
     isInstalled,
+    runGame,
     coverURLs,
     headerURLs,
     heroURLs,
