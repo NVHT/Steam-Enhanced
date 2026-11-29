@@ -88,6 +88,12 @@
       transparent 100%);
 }
 
+/* Move and size the logo's Done (ExitEditModeButton), a child of TopCapsule: above the shade */
+._2gZXhRmKUk68pA28-5ZmGQ button.i7jBC4aexUlu_modj8Jwm {
+  position: relative;
+  z-index: var(--se-z-raised-2);
+}
+
 /* Steam caps the artwork container at 320px and its image at 1660px. */
 ._2gZXhRmKUk68pA28-5ZmGQ ._1IX7FPSY9Jb82KhBVBSkZa {
   width: 100% !important;
