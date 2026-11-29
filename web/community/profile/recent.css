@@ -82,10 +82,11 @@ html.se-community-profile .recent_game_content :is(.game_info > *, .game_info_st
   margin: 0 !important;
 }
 
-/* Art fills the row's height (the text and achievements tile are taller than its own shape) */
+/* The art at its own shape (the header capsule), at the row's top: stretched to a tall row's
+   height it was cropped to a slice of the game's name */
 html.se-community-profile .game_info_cap {
   grid-area: cap;
-  align-self: stretch;
+  align-self: start;
   width: auto !important;
   height: auto !important;
   min-height: 0;
@@ -95,15 +96,15 @@ html.se-community-profile .game_info_cap a {
   display: block;
   overflow: hidden;
   width: 300px !important;
-  height: 100% !important;
+  height: auto !important;
   border-radius: var(--se-radius-md);
 }
 
 html.se-community-profile .game_info_cap img {
   display: block;
   width: 100% !important;
-  height: 100% !important;
-  min-height: 140px;
+  height: auto !important;
+  aspect-ratio: 460 / 215;
   object-fit: cover;
   border-radius: var(--se-radius-md);
   box-shadow: var(--se-shadow-sm);
@@ -212,6 +213,62 @@ html.se-community-profile .recent_game .game_info_achievement img {
 html.se-community-profile .recent_game .game_info_achievement.plus_more {
   min-width: 36px;
   height: 36px !important;
+}
+
+/*
+ * The game's badge beside its achievements (game_info_badge_border): a compact chip at the
+ * row's centre. Steam's 282 px box stretched to the achievements' full height (a flex item of
+ * game_info_achievements_badge), an empty panel that made the tile, and the art beside it, tall.
+ * !important: Steam's width, border and height (profilev2.css .game_info_badge_border).
+ */
+html.se-community-profile .game_info_achievements_badge {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--se-space-3) var(--se-space-4) !important;
+}
+
+html.se-community-profile .game_info_achievements_badge .game_info_badge_border {
+  flex: none;
+  align-self: center;
+  width: auto !important;
+  max-width: 220px;
+  height: auto !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: var(--se-radius-md);
+  background: var(--se-pill) !important;
+  box-shadow: none !important;
+}
+
+html.se-community-profile .game_info_badge {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-2);
+  padding: var(--se-space-2) var(--se-space-3) var(--se-space-2) var(--se-space-2) !important;
+}
+
+html.se-community-profile .game_info_badge_icon {
+  position: static !important;
+  flex: none;
+}
+
+html.se-community-profile .game_info_badge_icon img.badge_icon.small {
+  display: block;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+html.se-community-profile .game_info_badge_description {
+  min-width: 0;
+  padding: 0 !important;
+  color: var(--se-text-faint) !important;
+  font: var(--se-type-small) !important;
+}
+
+html.se-community-profile .game_info_badge_description .name {
+  color: var(--se-text) !important;
+  font: var(--se-type-control) !important;
 }
 
 html.se-community-profile .game_info_stats_rule:not(se-none),
