@@ -132,6 +132,8 @@
       cancelPass();
       clearTimeout(sizeTimer);
       teardown();
+      live.newsOff?.(); // What's New's news listener (panels-news.js)
+      live.newsOff = null;
       ns.stopParallax(); // after teardown(): its stopArtMedia() queues a centring frame
       setOn(false);
       ns.stopStageSettings?.();

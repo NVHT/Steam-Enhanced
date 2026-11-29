@@ -44,10 +44,10 @@
     },
   };
   const OPT_LABELS = { sort: 'Sort', hours: 'Hours', show: 'Show', games: 'Games' };
-  // The library and Community panels (panels-library.js, panels-community.js): only added from
-  // the Home stage menu's Panels, never in the default
+  // The library, Community and news panels (panels-library.js, panels-community.js,
+  // panels-news.js): only added from the Home stage menu's Panels, never in the default
   const PAINT_MORE = {};
-  const MORE = { ...ns.LIBRARY_PANELS, ...ns.COMMUNITY_PANELS };
+  const MORE = { ...ns.LIBRARY_PANELS, ...ns.COMMUNITY_PANELS, ...ns.NEWS_PANELS };
   for (const [type, { paint, labels, ...def }] of Object.entries(MORE)) {
     PANELS[type] = def;
     PAINT_MORE[type] = paint;
