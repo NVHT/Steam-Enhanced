@@ -216,23 +216,32 @@
   /*
    * The place is measured only after the header or Steam's list resized (barSizer), the game
    * list stopped scrolling (it may be back at its top), or either node changed: every dock pass
-   * measuring it forced a layout of the whole window.
+   * measuring it forced a layout of the whole window. It's read at the next rendering
+   * (SE.rectsOf): a pass runs from the Library's own observer too, mid-change (a window restored
+   * paid a ~55 ms layout there). Steam's resize work can come before that callback, so it reads
+   * nothing of its own either: the list's scroller is found once (again only when it's gone) and
+   * whether it's at its top comes from its scroll events.
    */
   let barNodes = [];
   let barDirty = true;
   let barScrollTimer = 0;
+  let barAtTop = true;
   live.barSizer = undefined;
   live.barScroller = null;
+  live.barRead = null;
   const remeasureBar = () => {
     barDirty = true;
     ns.schedule();
   };
-  const onBarScroll = () => {
+  const onBarScroll = (event) => {
+    barAtTop = !event.currentTarget.scrollTop;
     clearTimeout(barScrollTimer);
     barScrollTimer = setTimeout(remeasureBar, 150);
   };
   live.releaseBar = () => {
     clearTimeout(barScrollTimer);
+    live.barRead?.cancel();
+    live.barRead = null;
     live.barSizer?.disconnect();
     live.barScroller?.removeEventListener('scroll', onBarScroll);
     live.barScroller = null;
@@ -250,22 +259,31 @@
     }
     if (!barDirty) return;
     barDirty = false;
-    if (!header || !content || !header.getClientRects().length) return;
-    // Measured only at the top: the list keeps only its rows in view, so once scrolled the first
-    // header on the page is a later collection's, far down, and would push Steam's list out of the dock
-    const scroller = scrollerOf(header);
-    if (scroller !== live.barScroller) {
-      live.barScroller?.removeEventListener('scroll', onBarScroll);
-      live.barScroller = scroller;
-      scroller?.addEventListener('scroll', onBarScroll, { passive: true });
-    }
-    if (scroller?.scrollTop) return;
-    const box = header.getBoundingClientRect();
-    const centre = box.top + box.height / 2;
-    const y = Math.max(0, Math.round(centre - BAR_H / 2 - content.getBoundingClientRect().top));
-    if (y === barY) return;
-    barY = y;
-    SE.cssVar(dock, '--se-fd-bar-y', `${y}px`);
+    live.barRead?.cancel();
+    live.barRead = null;
+    if (!header || !content) return;
+    live.barRead = SE.rectsOf([header, content], ([box, contentBox]) => {
+      live.barRead = null;
+      if (state.destroyed || !header.isConnected || !box || (!box.width && !box.height)) return;
+      // Measured only at the top: the list keeps only its rows in view, so once scrolled the first
+      // header on the page is a later collection's, far down, and would push Steam's list out of the dock
+      let scroller = live.barScroller;
+      if (!scroller?.isConnected || !scroller.contains(header)) {
+        scroller = scrollerOf(header);
+        if (scroller !== live.barScroller) {
+          live.barScroller?.removeEventListener('scroll', onBarScroll);
+          live.barScroller = scroller;
+          scroller?.addEventListener('scroll', onBarScroll, { passive: true });
+          barAtTop = !scroller?.scrollTop;
+        }
+      }
+      if (scroller && !barAtTop) return;
+      const centre = box.top + box.height / 2;
+      const y = Math.max(0, Math.round(centre - BAR_H / 2 - contentBox.top));
+      if (y === barY) return;
+      barY = y;
+      SE.cssVar(dock, '--se-fd-bar-y', `${y}px`);
+    });
   }
 
   function place() {
