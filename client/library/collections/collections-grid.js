@@ -241,20 +241,32 @@
 
   /*
    * A wide cover's art: the game's header capsule over Steam's vertical one (hidden under it,
-   * data-se-wide, collections.css); a game without one keeps its vertical cover
+   * data-se-wide, collections.css); a game without one keeps its vertical cover. One whose copies
+   * all failed isn't tried again on the next pass (each try hid its cover until it failed: the
+   * cover blinked) until Steam has the game's details, whose list may hold the header the bare
+   * names missed (SE.whenArtDetails).
    */
+  const noHeader = new Set(); // appids
+  const headerWaits = new Map(); // appid → its wait
   function wideArt(box, app) {
     let img = box.querySelector(':scope > .se-cc-wide');
     if (img && img.dataset.app !== String(app.appid)) {
       img.remove();
       img = null;
     }
-    if (img) return;
+    if (img || noHeader.has(app.appid)) return;
     // A wide cover is wider than the 1x header (460 px) on a scaled screen: the 2x one there
     const urls = SE.headerURLs(app.appid, null, { prefer2x: window.devicePixelRatio > 1 });
     img = SE.art.img(urls, 'se-cc-wide', () => {
       img.remove();
       box.removeAttribute('data-se-wide');
+      noHeader.add(app.appid);
+      if (headerWaits.has(app.appid)) return;
+      headerWaits.set(app.appid, SE.whenArtDetails(app.appid, () => {
+        headerWaits.delete(app.appid);
+        noHeader.delete(app.appid);
+        P.schedule?.();
+      }));
     }, { lazy: true });
     img.dataset.app = String(app.appid);
     box.prepend(img);
@@ -335,6 +347,9 @@
       wide = false;
       measures.disconnect();
       dropWideArt(document);
+      headerWaits.forEach((wait) => wait.cancel());
+      headerWaits.clear();
+      noHeader.clear();
       for (const section of document.querySelectorAll('[data-se-section]')) SE.cssVar(section, '--se-section-w', null);
       document.querySelectorAll('.se-cc-label, .se-cc-badges, .se-cc-friends').forEach((e) => e.remove());
       for (const a of ['data-se-grown', 'data-se-sections', 'data-se-section', 'data-se-count', 'data-se-empty']) {

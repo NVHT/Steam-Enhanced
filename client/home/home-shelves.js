@@ -46,6 +46,9 @@
   // The wide first card of Recent Games and Play Next, drawn as a cover like the rest
   const LEAD_BOX = `${COVER_BOX_SELECTOR}${WIDE_CAPSULE_SELECTOR}`;
   const LEAD_COVER = 'se-lead-cover';
+  // Games none of whose cover copies loaded: their card shows the name (noCoverOf). Tried again,
+  // each failure took the card back to wide and the next pass cut it again, a flicker without end
+  const noCover = new Set();
 
   // Covers on screen (IntersectionObserver), so a long grid isn't measured off-screen.
   const onScreen = new Set();
@@ -377,12 +380,21 @@
 
   /*
    * The game's vertical cover over the wide card (Steam draws its header art there), the card
-   * cut to a cover's shape once it's there (data-se-portrait, library-home.css); a game with no
-   * cover keeps the wide card. Redrawn when Steam puts another game in the card.
+   * cut to a cover's shape at once (data-se-portrait, library-home.css); a game with no cover
+   * anywhere shows its name in that shape instead. Redrawn when Steam puts another game in the card.
    */
+  const noCoverOf = (app) => {
+    const el = document.createElement('div');
+    el.className = `${LEAD_COVER} se-lead-noart`;
+    el.textContent = app?.display_name || '';
+    return el;
+  };
+
   const portraitLeads = () => {
     for (const box of document.querySelectorAll(LEAD_BOX)) {
-      const appid = SE.appOf(box)?.appid;
+      // Live: the element's own fiber can hold the card's last game, flipping the cover each pass
+      const app = SE.appOf(box, { live: true });
+      const appid = app?.appid;
       let img = box.querySelector(`:scope > .${LEAD_COVER}`);
       if (img && img.dataset.appid !== String(appid)) {
         img.remove();
@@ -390,10 +402,15 @@
         box.removeAttribute('data-se-portrait');
       }
       if (img || !appid) continue;
-      img = SE.art.img(SE.coverURLs(SE.appOf(box)), LEAD_COVER, () => {
-        img.remove();
-        box.removeAttribute('data-se-portrait');
-      });
+      if (noCover.has(appid)) img = noCoverOf(app);
+      else {
+        img = SE.art.img(SE.coverURLs(app), LEAD_COVER, () => {
+          noCover.add(appid);
+          const name = noCoverOf(app);
+          name.dataset.appid = String(appid);
+          img.replaceWith(name);
+        });
+      }
       img.dataset.appid = String(appid);
       box.append(img);
       SE.mark(box, 'data-se-portrait');
@@ -524,6 +541,7 @@
       io?.disconnect();
       itemsIO?.disconnect();
       inView.clear();
+      noCover.clear();
       for (const el of document.querySelectorAll(`.${C.PartnerEventRowCapsule} > [data-se-lead]`)) {
         el.removeAttribute('data-se-lead');
       }

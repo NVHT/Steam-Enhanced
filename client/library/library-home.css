@@ -933,7 +933,7 @@
  * The wide card as a cover, like the rest of its row: client/home/home-shelves.js lays the game's
  * vertical cover over it (.se-lead-cover) and marks it data-se-portrait, the card then a cover's
  * 2:3 shape, Steam's header art and its blurred copy hidden under it. A game without a cover
- * keeps the wide card.
+ * anywhere shows its name there instead (.se-lead-noart).
  */
 .WYgDg9NyCcMIVuMyZ_NBC.xp7A-08Y404Of3FBHqX32[data-se-portrait] {
   aspect-ratio: 2 / 3;
@@ -952,6 +952,20 @@
   height: 100%;
   object-fit: cover;
   pointer-events: none;
+}
+
+/* No cover anywhere: the game's name, in the cover's shape */
+.se-lead-noart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--se-space-3);
+  background: var(--se-surface-2);
+  font: 600 var(--se-fs-md)/1.3 var(--se-font);
+  color: var(--se-text-dim);
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 /* PortraitImage.Landscape: the card's height (Steam pins it to the top only), above the backdrop */
