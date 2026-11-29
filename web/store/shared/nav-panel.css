@@ -26,23 +26,13 @@ html.se-store [data-se-nav="panel"] {
 }
 
 /*
- * The page dimmed under an open menu. Steam's band is a column: the bar, this panel, then its
- * dim layer filling the rest. The panel keeps Steam's height (250px) while the surface inside
- * is often shorter, so the panel's own box carries the dim too: left clear, it showed the page
- * undimmed between the surface and the layer, a band cut across a game's title.
+ * No dimmed page under an open menu: the menu's surface stands out on its own. Steam's dim layer
+ * (rgba(25, 29, 37, .6), main chunk) fills the band's column under the panel; it stays, see-through,
+ * as what a click outside the menu lands on to close it. Open or not (.xf0Bphr6uMo- is open): as
+ * a menu closes Steam fades the layer out over 0.1s in its closed state, which flashed it dark.
  */
-html.se-store {
-  --se-nav-dim: color-mix(in srgb, var(--se-bg) 60%, transparent);
-}
-
-html.se-store [data-se-nav="panel"]:not(:empty) {
-  background: var(--se-nav-dim);
-  box-shadow: 0 calc(-1 * var(--se-space-2)) 0 var(--se-nav-dim); /* the margin above it, under the bar */
-}
-
-/* Steam's dim layer (main chunk: rgba(25, 29, 37, .6)), in the same colour as the panel's */
-html.se-store [data-se-nav="band"] > .hjG2apu1gQc-.xf0Bphr6uMo- {
-  background: var(--se-nav-dim);
+html.se-store [data-se-nav] > .hjG2apu1gQc- {
+  background: transparent;
 }
 
 /*
