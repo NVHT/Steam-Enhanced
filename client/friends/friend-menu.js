@@ -65,10 +65,13 @@
     add: 'Send a friend request',
     cancel: 'Take back your request',
   };
-  // Hidden: the game they play (its section's label and rows), your game's invites, Recent Names
-  const HIDDEN = new Set([
-    'gametitle', 'launch', 'join', 'get', 'watch', 'info', 'store', 'hub', 'mygametitle', 'invite', 'aliases', 'together',
-  ]);
+  // Hidden: Recent Names, Find games to play together, and the game sections' title rows (the
+  // rows say what they act on)
+  const HIDDEN = new Set(['aliases', 'together', 'gametitle', 'mygametitle']);
+  // The game they play (Join, Watch, Launch, its pages) and your game's invites: rows after the
+  // bar (friend-menu.css), unless Theme settings › Friends › Game actions hides them
+  const GAME_ROWS = new Set(['launch', 'join', 'get', 'watch', 'info', 'store', 'hub', 'invite']);
+  const hidden = (kind) => HIDDEN.has(kind) || (GAME_ROWS.has(kind) && SE.settings?.get('friend-menu-games') === 'hidden');
   // In red: the two that cut a friend off
   const DANGER = ['removefriend', 'block'];
 
@@ -330,7 +333,7 @@
     const { container, rows } = laid;
     const kinds = new Set(rows.map((row) => row.getAttribute('data-se-gm')));
     keep(own(panel, 'danger-start', (doc) => divider(doc, 'danger-start')), container, kinds.has('block'));
-    for (const row of rows) attr(row, 'data-se-fm-hide', HIDDEN.has(row.getAttribute('data-se-gm')) ? '' : null);
+    for (const row of rows) attr(row, 'data-se-fm-hide', hidden(row.getAttribute('data-se-gm')) ? '' : null);
     run(settle, panel, instance);
   }
 

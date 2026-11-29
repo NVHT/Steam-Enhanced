@@ -123,9 +123,12 @@
       values: [opt('off', 'Off'), opt('on', 'On', 'options/appearance/rail-labels.css')],
     },
     {
-      key: 'avatar-name', section: 'Rail', tab: 'Navigation', label: 'Name under avatar',
-      hint: 'Your name under the avatar at the foot of the rail.',
-      values: [opt('on', 'On'), opt('off', 'Off', 'options/navigation/avatar-name-off.css')],
+      key: 'avatar-name', section: 'Rail', tab: 'Navigation', label: 'Under avatar',
+      hint: 'Under the avatar at the foot of the rail: your name, your Steam Wallet balance (blurred until you point at it), or both.',
+      values: [
+        opt('on', 'Name'), opt('wallet', 'Wallet'), opt('both', 'Both', 'options/navigation/avatar-both.css'),
+        opt('off', 'Off', 'options/navigation/avatar-name-off.css'),
+      ],
     },
     {
       key: 'game-count', section: 'Title bar', tab: 'Navigation', label: 'Game count',
@@ -363,6 +366,11 @@
       key: 'offline-members', section: 'Chats', tab: 'Friends', label: 'Offline group members',
       hint: "Offline members in a group chat's member list.",
       values: [opt('hidden', 'Hidden'), opt('shown', 'Shown')],
+    },
+    {
+      key: 'friend-menu-games', section: 'Friend menu', tab: 'Friends', label: 'Game actions',
+      hint: "A friend's right-click menu: Join game, Watch, their game's pages and your game's invites.",
+      values: [opt('shown', 'Shown'), opt('hidden', 'Hidden')],
     },
     {
       key: 'hover-cards', section: 'Friend cards', tab: 'Friends', label: 'Friend cards',
