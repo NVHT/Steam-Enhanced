@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.6.4**](#v1-6-4) | Nov 28, 2026 | Fixes from your reports, Join game, your wallet on the rail, What's New on Home |
 | [**1.6.3**](#v1-6-3) | Nov 28, 2026 | Collection pages with Wide and List views, a lighter Home and Store |
 | [**1.6.2**](#v1-6-2) | Nov 27, 2026 | Fixes from your reports, a tidier Library Home, an overlay that clicks |
 | [**1.6.1**](#v1-6-1) | Nov 27, 2026 | Taskbar Preferences, readable hover rows, the dock's full friend menu |
@@ -37,11 +38,35 @@
 
 <br>
 
+<a name="v1-6-4"></a>
+
+## 1.6.4 · Nov 28, 2026
+
+> Fixes for what you reported in the Discord thread, and three things you asked for: Join game back in a friend's menu, your Steam Wallet under your avatar, and What's New as a Home panel. Typing in library search and opening menus get lighter too.
+
+**New**
+- **Join game**: a friend's right-click menu shows their game again (Join or Launch, Watch, its pages and your game's invites); Theme settings › Friends › Game actions hides them.
+- **Wallet on the rail**: Theme settings › Navigation › Under avatar shows your name, your Steam Wallet balance, or both; the balance stays blurred until you point at it.
+- **What's New on Home**: a Home stage panel of your games' news, added from the Home switch's right-click menu.
+
+**Fixes**
+- **Toasts**: a friend's game in a toast shows their game's art, not the one you're playing.
+- **Store game pages**: the release date is a chip of its own under the title, easy to find.
+- **Store menus**: no more dimmed page or flicker while a menu opens and closes.
+- **Home stage**: a non-Steam game shows the hours you played it.
+- **Rail buttons**: the Games chip shows the gamepad the rail uses.
+
+**Performance**
+- **Library search**: what you type reaches Steam after the letter shows, a burst as one search: no stalls while typing.
+- **Menus and the Friends dock**: no forced layouts when a rail menu opens or the window is restored; the Store's back-to-top button reads the scroll once.
+
+<br>
+
 <a name="v1-6-3"></a>
 
-## 1.6.3 · Nov 28, 2026
-
-> Collection pages grow into a place of their own: a header that previews the game you point at, and Wide and List views beside the grid. Home scrolls and hovers lighter, the Store's pages restyle faster, and every window gets overlay scrollbars.
+<details>
+<summary><b>1.6.3</b> · Nov 28, 2026 · Collection pages grow into a place of their own: a header that previews the game you point at, and Wide and List views beside the grid. Home scrolls and hovers lighter, the Store's pages restyle faster, and every window gets overlay scrollbars.</summary>
+<br>
 
 **Collection pages**
 - **Header**: pointing at a cover shows that game in the header (its art, last played, achievements, friends); a new Collections tab in Theme settings sets whether the header scrolls away, folds to a band or stays, and its art.
@@ -69,7 +94,7 @@
 **Under the hood**
 - Theme settings' picture drawings and the collection pages' parts in files of their own; the profiler's CSS probe finishes again and covers web pages.
 
-<br>
+</details>
 
 <a name="v1-6-2"></a>
 
