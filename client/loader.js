@@ -257,6 +257,8 @@
     // Brew Hub's page in Millennium Settings: after the Millennium files, whose icons and fillHeight it reads
     ['desktop', 'compat/brew-hub/', ['brew-hub.css', 'brew-hub-readme.css', 'brew-hub-settings.css', 'brew-hub.js']],
     ['main', 'client/settings/millennium/', ['millennium-window.js']],
+    // The changelog dialog: in Steam's frame through millennium-window.js's themeDialog
+    ['main', 'client/dialogs/', ['changelog.css', 'changelog.js']],
     // The theme's own settings window: drawn from the main window into a Steam popup (its
     // popup runtime: millennium-window.js), styled in that popup
     ['desktop', 'client/settings/theme/', ['theme-settings.css', 'theme-settings-pictures.css', 'spinner-previews.css']],

@@ -161,11 +161,17 @@
     const mark = make('span', 'se-ts-mark');
     mark.setAttribute('aria-hidden', 'true');
     const names = make('div');
-    const version = make('div', 'se-ts-version');
+    // The version opens the changelog dialog over the main window (client/dialogs/changelog.js),
+    // raised over this popup, or it opened unseen behind it
+    const version = button('se-ts-version');
+    version.title = "What's new";
+    version.addEventListener('click', () => {
+      if (window.__seChangelog?.open()) raise(window);
+    });
     names.append(make('div', 'se-ts-name', TITLE), version);
     brand.append(mark, names);
     SE.themeVersion?.().then((v) => {
-      if (v) version.textContent = `Version ${v}`;
+      if (v) version.textContent = `Version ${v} · What's new`;
     });
 
     const search = make('label', 'se-ts-search');

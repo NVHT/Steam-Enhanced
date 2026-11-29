@@ -745,6 +745,50 @@
     return handle;
   }
 
+  /*
+   * A theme dialog over the main window in Steam's frame (the dim, Esc and a click outside
+   * close it): build(box, close) fills the theme's box once React has placed it and returns its
+   * destroy, run when the dialog goes. → { close() }, or null when Steam's parts weren't found
+   */
+  function themeDialog(className, build) {
+    const React = findRuntime(false)?.React;
+    const Frame = React && modalFrame();
+    if (!Frame) return null;
+    let handle = null;
+    let gone = false; // Steam closed it
+    let wanted = false; // close() came before Steam handed the handle
+    const close = () => {
+      wanted = true;
+      if (handle && !gone) SE.run(() => handle.Close());
+    };
+    const Host = () => {
+      const ref = React.useRef(null);
+      React.useEffect(() => {
+        const destroy = SE.run(() => build(ref.current, close));
+        return () => SE.run(() => destroy?.());
+      }, []);
+      return React.createElement('div', { ref, className, role: 'dialog', 'aria-modal': 'true' });
+    };
+    const element = React.createElement(Frame, { onEscKeypress: close, bHideCloseIcon: true }, React.createElement(Host));
+    try {
+      window.__seFriendsDock?.prepareModal?.();
+      Promise.resolve(showInWindow(element, () => { gone = true; })).then(
+        (result) => {
+          handle = result;
+          if (wanted && !gone) SE.run(() => result?.Close());
+        },
+        (error) => {
+          gone = true;
+          console.warn('[Steam Enhanced] Theme dialog:', error);
+        }
+      );
+    } catch (error) {
+      console.warn('[Steam Enhanced] Theme dialog:', error);
+      return null;
+    }
+    return { close };
+  }
+
   function openOverlay(route, beforeOpen) {
     const React = findRuntime(false)?.React;
     const Frame = React && modalFrame();
@@ -947,6 +991,8 @@
     openDirect,
     // Steam's React and popup modal, for the theme's own popup windows (client/settings/theme/)
     popupRuntime: () => findRuntime(),
+    // A theme dialog over the main window in Steam's frame (client/dialogs/changelog.js)
+    themeDialog,
     showError,
     openLibraryManager: (target) => millBridge.openLibraryManager(target),
     yieldToManager,

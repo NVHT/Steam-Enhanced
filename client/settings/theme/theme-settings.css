@@ -49,10 +49,38 @@
   font: var(--se-type-title);
 }
 
+/* The version: a quiet text button opening the changelog dialog (theme-settings.js) */
 .se-ts-version {
+  position: relative;
+  display: block;
   margin-top: var(--se-space-half);
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--se-text-faint);
   font: var(--se-type-small);
+  text-align: start;
+  cursor: pointer;
+  transition: color var(--se-dur) var(--se-ease);
+  /* In the popup's top strip, which Steam makes a drag area: a click there moved the window */
+  -webkit-app-region: no-drag;
+}
+
+/* The hit area grows to --se-hit tall around the line */
+.se-ts-version::before {
+  content: "";
+  position: absolute;
+  inset: calc((100% - var(--se-hit)) / 2) 0;
+}
+
+.se-ts-version:hover {
+  color: var(--se-accent);
+}
+
+.se-ts-version:focus-visible {
+  outline: var(--se-focus-outline);
+  outline-offset: var(--se-focus-offset);
+  border-radius: var(--se-radius-xs);
 }
 
 .se-ts-search {
