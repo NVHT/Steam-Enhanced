@@ -86,6 +86,48 @@
     mountWait = null;
   }
 
+  /*
+   * What's typed reaches Steam's field after the letter has painted, at most once per FORWARD_MS:
+   * Steam filters the whole list inside the forwarded input event (up to ~170 ms a key with a big
+   * library), which held up the letter and the next key. A key after a quiet spell goes on the
+   * frame after its paint (a frame, then a task); keys in the meantime go as one change (the
+   * callback reads the field when it runs).
+   */
+  const FORWARD_MS = 150;
+  let forwardTimer = 0;
+  let forwardFrame = 0;
+  let forwardedAt = -Infinity;
+  let forwardFn = null;
+
+  function cancelForward() {
+    cancelAnimationFrame(forwardFrame);
+    clearTimeout(forwardTimer);
+    forwardFrame = 0;
+    forwardTimer = 0;
+    forwardFn = null;
+  }
+
+  function forwardNow() {
+    const fn = forwardFn;
+    cancelForward();
+    fn?.();
+    forwardedAt = performance.now();
+  }
+
+  function forward(fn) {
+    forwardFn = fn;
+    if (forwardTimer || forwardFrame) return;
+    const wait = forwardedAt + FORWARD_MS - performance.now();
+    if (wait > 0) {
+      forwardTimer = setTimeout(forwardNow, wait);
+      return;
+    }
+    forwardFrame = requestAnimationFrame(() => {
+      forwardFrame = 0;
+      forwardTimer = setTimeout(forwardNow, 0);
+    });
+  }
+
   // Title-bar library search and filter button
   const setNativeSearchValue = (value) => {
     const native = document.querySelector(SEARCH_INPUT);
@@ -141,15 +183,18 @@
       searchBar.classList.toggle('se-has-text', !!value);
       if (window.__seDownloads?.library) {
         cancelMountWait();
+        cancelForward();
         window.__seDownloads.searchGames(value);
         return;
       }
-      whenLibraryMounted(() => {
-        setNativeSearchValue(searchInput.value);
-        retainSearchFocus();
-        requestAnimationFrame(retainSearchFocus);
-        setTimeout(retainSearchFocus, 120);
-      });
+      forward(() =>
+        whenLibraryMounted(() => {
+          setNativeSearchValue(searchInput.value);
+          retainSearchFocus();
+          requestAnimationFrame(retainSearchFocus);
+          setTimeout(retainSearchFocus, 120);
+        })
+      );
     });
 
     searchInput.addEventListener('blur', () => {
@@ -160,6 +205,7 @@
     searchInput.addEventListener('keydown', (event) => {
       event.stopPropagation();
       if (event.key === 'Escape') {
+        cancelForward();
         searchInput.value = '';
         searchBar.classList.remove('se-has-text');
         const downloads = window.__seDownloads;
@@ -172,6 +218,8 @@
           if (downloads.openFirstGame()) searchInput.blur();
           return;
         }
+        // The list filtered by everything typed first
+        if (forwardFn) forwardNow();
         const firstRow = document.querySelector(GAME_ROW);
         if (firstRow) {
           firstRow.click();
@@ -278,6 +326,7 @@
     },
     destroy() {
       cancelMountWait();
+      cancelForward();
       viewsResizeObserver?.disconnect();
       removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('keydown', onGlobalKeyDown, true);
