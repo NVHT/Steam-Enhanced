@@ -177,12 +177,17 @@
     const seen = read(src);
     const kind = kindOf(note, tpl, `${seen.title} ${seen.text}`);
     const k = KINDS[kind];
+    // A friend's presence toast is about their game: their persona status carries it (else its
+    // name in the text). The props above the toast carry the game whose overlay draws it (the
+    // popup window's appid), so a friend's toast in game took the running game's art.
+    const persona = tpl?.personaStatus;
     const appid =
       appIdOf(field(data, 'appid', 'game_id', 'gameid', 'app_id') || field(note, 'appid')) ||
-      appIdOf(run(() => SE.fromProps(src, FIBER_DEPTH, (p) => (Number(p.appid) > 0 ? Number(p.appid) : undefined)))) ||
-      // A friend's game: their persona status carries it (the toast itself has none).
-      appIdOf(field(tpl?.personaStatus, 'm_unGamePlayedAppID', 'm_gameid', 'unGamePlayedAppID', 'gameid', 'appid')) ||
-      (kind === 'playing' ? appByName(`${seen.title} ${seen.text}`) : 0);
+      (persona
+        ? appIdOf(field(persona, 'm_unGamePlayedAppID', 'm_gameid', 'unGamePlayedAppID', 'gameid', 'appid')) ||
+          (kind === 'playing' ? appByName(`${seen.title} ${seen.text}`) : 0)
+        : appIdOf(run(() => SE.fromProps(src, FIBER_DEPTH, (p) => (Number(p.appid) > 0 ? Number(p.appid) : undefined)))) ||
+          (kind === 'playing' ? appByName(`${seen.title} ${seen.text}`) : 0));
     const dismiss = [tpl?.onDismiss, stack?.onDismiss].find(f => typeof f === 'function') || null;
     const pct = Number(field(data, 'global_achieved_pct', 'global_achieved_percent', 'achieved_pct', 'flAchieved'));
     return {
