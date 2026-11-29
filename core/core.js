@@ -48,7 +48,7 @@
   if (!coreSrc) return;
 
   /*
-   * The theme's settings (client/shared/settings.js): the option stylesheets and colour palette
+   * The theme's settings (client/shared/settings/settings.js): the option stylesheets and colour palette
    * the client sent this site, kept in its own localStorage "se-settings" and put in one
    * <style id="se-options"> before anything shows. The main window sends a change to its browser
    * view as it happens and answers a page that asks as it loads; the site's other views follow
@@ -132,7 +132,7 @@
   }
 
   /*
-   * "Themed sites" (client/shared/settings.js): a site turned off is left as Steam draws it, the
+   * "Themed sites" (client/shared/settings/settings.js): a site turned off is left as Steam draws it, the
    * theme out of the page entirely but for options/web/restyle-off.css, which gives Steam's font
    * back (core/font.css reaches every web view). Applies as a page loads.
    */

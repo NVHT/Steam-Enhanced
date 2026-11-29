@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Cloud: whose saves Steam Cloud keeps, over Steam's two rows (the card
- * pages-hero.css, its covers client/settings/pages-cloud.css).
+ * pages-hero.css, its covers client/settings/dialog/pages/pages-cloud.css).
  *
  * Your recently played games are asked for their app details (Steam's appDetailsStore, else
  * SteamClient.Apps.RegisterForAppDetails), registered only while the page is open; the ones that

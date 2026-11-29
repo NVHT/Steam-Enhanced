@@ -369,7 +369,7 @@
     else if (NAV_ITEMS[key].click) activateTarget(NAV_ITEMS[key].click);
   }
 
-  // The "Click opens" setting (client/shared/settings.js): a click opens the menu and a right
+  // The "Click opens" setting (client/shared/settings/settings.js): a click opens the menu and a right
   // click the page, or the other way round; read at each click, so a change applies at once
   const clickOpensPage = () => SE.settings?.get('click-opens') === 'page';
 

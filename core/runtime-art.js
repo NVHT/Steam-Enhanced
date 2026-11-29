@@ -201,7 +201,7 @@
     Object.freeze({ id: 'common', name: 'Common', max: Infinity, rank: 1 }),
   ]);
   /*
-   * The Rarity tiers setting (client/shared/settings.js keeps it here with setTiers): while off,
+   * The Rarity tiers setting (client/shared/settings/settings.js keeps it here with setTiers): while off,
    * nothing has a tier, so every feature draws its plain rarity (% of players) instead.
    */
   let tiersOn = true;

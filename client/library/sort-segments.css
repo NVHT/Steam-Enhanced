@@ -1,7 +1,7 @@
 /*
  * The sort control of a Library shelf and a collection page (client/library/sort-segments.js):
  * one Sort button on Steam's sort bar ([data-se-sortseg]), naming the order and opening the
- * theme's picker (its button: client/shared/picker.css). Steam's "SORT BY" label and its dropdown stay hidden, the dropdown the source of
+ * theme's picker (its button: client/shared/popups/picker.css). Steam's "SORT BY" label and its dropdown stay hidden, the dropdown the source of
  * truth. Also formats shelf header title pickers and item counts (shelf reorder mode:
  * client/home/shelf-arrange.css). !important: Steam's sort bar and DialogDropDown rules
  * (steamui sp.css).

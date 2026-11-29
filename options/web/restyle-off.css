@@ -1,5 +1,5 @@
 /*
- * A site left out of Themed sites (client/shared/settings.js): core/core.js loads none of the web
+ * A site left out of Themed sites (client/shared/settings/settings.js): core/core.js loads none of the web
  * theme there and links this file alone, which gives the theme font (core/font.css, added to
  * every web view by skin.json "Steam-WebKit") back to Steam's. Doubled :root outranks
  * core/tokens.css.

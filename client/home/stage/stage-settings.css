@@ -1,7 +1,7 @@
 /*
  * The Home's own rows in its settings menus (the stage's, opened by a right click on the title
  * bar's Home switch, client/header/header-actions.js, and each board panel's ⋯): the menu
- * itself is client/shared/menu.css.
+ * itself is client/shared/popups/menu.css.
  */
 /* On/off rows two to a row (the stage's Details) */
 .se-hs-mn-pair {

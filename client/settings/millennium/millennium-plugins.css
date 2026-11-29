@@ -4,7 +4,7 @@
  * Four stat tiles, the All / On / Off filter with its pager, then each plugin as a card, two to a
  * row and six to a page, and the save bar at the window's foot. Millennium's own rows are the
  * cards: this file lays them out; millennium-plugins.js adds the tile, the footer and the bar.
- * Three ids in the selectors outrank the settings cards' row rules (client/settings/layout.css).
+ * Three ids in the selectors outrank the settings cards' row rules (client/settings/dialog/layout.css).
  */
 .MillenniumSettings [data-se-mill-page="plugins"] .DialogBody:has(> .MillenniumPlugins_PluginField):not(#se-none):not(#se-p2) {
   display: grid !important;

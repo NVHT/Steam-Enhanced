@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Friends & Chat: a header of your friends, then Steam's sections as cards
- * (styles: client/settings/pages.css, "Friends & Chat").
+ * (styles: client/settings/dialog/pages/pages.css, "Friends & Chat").
  *
  * The header's art is a wall of your friends' pictures (Steam's "?" left out), online ones bright
  * and offline ones faded, mixed once per view, under the count ("901 friends · 190 online").

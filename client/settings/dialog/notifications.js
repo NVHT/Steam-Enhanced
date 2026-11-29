@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Notifications: the toast switches in a hero beside a sample toast (styles:
- * client/settings/pages-notifications.css).
+ * client/settings/dialog/pages/pages-notifications.css).
  *
  * The sample is the theme's own toast (SE.toastCard, client/toasts/card.js), in the Toast style
  * the theme's settings pick (Stage or Compact), at rest. It starts as an achievement for the game

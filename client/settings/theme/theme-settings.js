@@ -1,5 +1,5 @@
 /*
- * The theme's settings window: every setting (SE.settings, client/shared/settings.js) in a Steam
+ * The theme's settings window: every setting (SE.settings, client/shared/settings/settings.js) in a Steam
  * popup window of its own. A sidebar (the theme's name and version, a search, a tab per group)
  * beside the tab's page. Appearance: the colour presets and Custom as swatch tiles by mood,
  * Custom's editor (every colour a preset sets, with contrast marks), then Fine-tune. Every other
@@ -20,7 +20,7 @@
   const HEIGHT = 820;
 
   // Each tab's icon (a mask token, core/icons-*.css) and the line under its title. The tabs run in
-  // the order the schema first names them (client/shared/settings-schema.js); this list follows it
+  // the order the schema first names them (client/shared/settings/settings-schema.js); this list follows it
   const TABS = {
     Appearance: ['--se-icon-palette', 'How the theme looks, in every window and web page.'],
     Navigation: ['--se-icon-rail', 'The rail, the title bar, menus and shortcuts.'],
@@ -109,7 +109,7 @@
     },
   };
   // The picker's stylesheets, from the main window's list: this window's loader doesn't take them
-  const PICKER_SHEETS = ['client/shared/menu.css', 'client/shared/picker.css'];
+  const PICKER_SHEETS = ['client/shared/popups/menu.css', 'client/shared/popups/picker.css'];
 
   // WCAG contrast of two #rrggbb colours (an rgba() line counts as no text colour)
   const luminance = (hex) => {
@@ -298,7 +298,7 @@
     };
 
     // A setting kept as an id: a button naming the choice, opening the theme's picker
-    // (client/shared/picker.js), which draws in this window
+    // (client/shared/popups/picker.js), which draws in this window
     const pickerButton = (item) => {
       const source = PICKERS[item.picker];
       const node = button('se-pick-btn');

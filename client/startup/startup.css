@@ -191,7 +191,7 @@ html[data-se-startup] .se-startup-bg .se-wf-sweep {
 
 /*
  * The lockup: the logo tile and the wordmark, top left on every startup screen.
- * --se-brand-logo comes from client/dialogs/about-steam.css, loaded in this window too.
+ * --se-brand-logo comes from client/dialogs/system/about-steam.css, loaded in this window too.
  */
 html[data-se-startup] .se-startup-lockup {
   position: absolute;

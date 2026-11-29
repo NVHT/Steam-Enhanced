@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Security: the hero card saying how protected the account is (the card
- * pages-hero.css, its tint client/settings/pages.css, "Security").
+ * pages-hero.css, its tint client/settings/dialog/pages/pages.css, "Security").
  *
  * The hero reads Steam Guard's own row: its icon's state class (EnabledTwoFactor: codes from the
  * Steam app; another Enabled… class: codes by email; none: off) gives the title and the tint,

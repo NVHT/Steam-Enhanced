@@ -9,7 +9,7 @@
  * Read from Steam's live download feeds (SE.downloadFeed, client/shared/download-feed.js; the
  * download store as a fallback) and its app store, redrawn on each feed update while open. Pause / Resume is Steam's own
  * SteamClient.Downloads.EnableAllDownloads. Drawn in a popup-layer panel
- * (client/shared/popup-layer.js), styled by client/header/downloads-card.css, opened as the
+ * (client/shared/popups/popup-layer.js), styled by client/header/downloads-card.css, opened as the
  * rail's other menus open: beside the rail, above the button.
  */
 ((SE) => {
@@ -260,7 +260,7 @@
   /*
    * A click toggles the card (the button's own click, the Downloads page, held back) and a right
    * click opens the page at once; the other way round with "Click opens: Page"
-   * (client/shared/settings.js), read at each click
+   * (client/shared/settings/settings.js), read at each click
    */
   function press(event, secondary) {
     const button = event.target.closest?.(BUTTON);
@@ -276,7 +276,7 @@
   const onContextMenu = (event) => press(event, true);
 
   /*
-   * "Menus open on hover" (client/shared/settings.js): resting on the button opens the card, as
+   * "Menus open on hover" (client/shared/settings/settings.js): resting on the button opens the card, as
    * it opens the rail's menus (their wait, --se-rail-hover-delay); its leave-closer closes it.
    * Delegated: Steam may redraw the button.
    */

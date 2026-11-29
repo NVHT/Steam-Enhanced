@@ -1,4 +1,4 @@
-/* Theme setting (client/shared/settings.js): Corners, Square. No radius; controls and cards follow
+/* Theme setting (client/shared/settings/settings.js): Corners, Square. No radius; controls and cards follow
    (--se-radius-control, --se-radius-card). Pills and circles (--se-radius-pill) stay round.
    Doubled :root outranks core/tokens.css. */
 :root:root {

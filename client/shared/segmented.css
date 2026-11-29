@@ -1,7 +1,7 @@
 /*
  * The segmented control, the theme's only one: a row of mutually exclusive buttons on a
  * field-coloured track, the chosen one raised. Used by the Library Manager, the Millennium
- * settings window (Plugins filter, Logs level), the settings menus (client/shared/menu.js), the
+ * settings window (Plugins filter, Logs level), the settings menus (client/shared/popups/menu.js), the
  * Home board's widths, the collections pages' view switch and sort, Add Non-Steam Game's sort
  * and view, and System Report's Details | Raw. Markup:
  *   <div class="se-seg" role="group" aria-label="…"><button type="button" data-on>All <b>12</b></button>…</div>

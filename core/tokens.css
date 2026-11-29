@@ -7,7 +7,7 @@
 :root {
   /*
    * The base palette: surfaces, lines and text. A colour preset or Custom palette re-points
-   * these (client/shared/settings.js); every other colour of the theme's own derives from them
+   * these (client/shared/settings/settings.js); every other colour of the theme's own derives from them
    * or is a fixed status, brand or art colour.
    */
   /* Surface hierarchy (darkest to lightest) */
@@ -40,7 +40,7 @@
   --se-on-danger: var(--se-bg-ink); /* text on a danger fill (a count badge, a mention): 8:1 */
 
   /* Semantic & status accents */
-  /* The accent is a theme setting: --se-color-accent, set by client/shared/settings.js when not the default */
+  /* The accent is a theme setting: --se-color-accent, set by client/shared/settings/settings.js when not the default */
   --se-accent: var(--se-color-accent, #7cc4ff);
   --se-accent-hover: color-mix(in srgb, var(--se-accent), #fff 25%);
   --se-accent-surface: color-mix(in srgb, var(--se-accent) 18%, var(--se-bg));
@@ -247,7 +247,7 @@
   /* Pop-up panels (menus, dropdowns, tooltips, hover cards): one recipe everywhere */
   --se-panel-bg: color-mix(in srgb, var(--se-surface) 96%, transparent);
   --se-panel-shadow: inset 0 0 0 1px var(--se-hairline), var(--se-shadow-lg);
-  --se-menu-width: 320px; /* the settings menu and the picker (.se-mn, client/shared/menu.css) */
+  --se-menu-width: 320px; /* the settings menu and the picker (.se-mn, client/shared/popups/menu.css) */
   --se-menu-row-h: var(--se-control-h); /* a row of either menu (.se-menu, .se-mn); taller with a hint */
   /* Hover cards (game and friend, client and web): width, inner padding, art banner height */
   --se-hc-width: 320px;

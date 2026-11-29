@@ -1,6 +1,6 @@
 /*
  * The games' right-click menu, part 2 of 2: Collections (client/library/game-menu.js is part 1
- * and describes the menu). Its row opens the theme's picker (SE.picker, client/shared/picker.js)
+ * and describes the menu). Its row opens the theme's picker (SE.picker, client/shared/popups/picker.js)
  * in the menu's place: every collection ticked or not, a search, a row making a new one, and a
  * right-click to rename or delete one; its ‹ shows the menu again. Publishes
  * ns.gameMenuCollections ({ hint, open }), read by part 1 when it lays the menu out.

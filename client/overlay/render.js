@@ -251,7 +251,7 @@
     return `${pad(Math.floor(total / 3600))}:${pad(Math.floor(total / 60) % 60)}:${pad(total % 60)}`;
   };
 
-  // The Clock setting (client/shared/settings.js): the locale's hours, or 12- or 24-hour (Off: CSS)
+  // The Clock setting (client/shared/settings/settings.js): the locale's hours, or 12- or 24-hour (Off: CSS)
   const clockFormats = new Map();
   const clockFormat = () => {
     const mode = SE.settings?.get('overlay-clock') || 'auto';

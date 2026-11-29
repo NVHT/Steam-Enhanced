@@ -284,7 +284,7 @@
 
 /*
  * The game-type menu: the panel in the Settings menu's
- * language (client/shared/popup-layer.css .se-menu), then a summary (.se-type-summary,
+ * language (client/shared/popups/popup-layer.css .se-menu), then a summary (.se-type-summary,
  * sidebar-icons.js: "Showing 4,409", "1 of 5 types · grouped"), then a row per type: the
  * type's duotone icon (drawn on Steam's checkbox, still the click target), its name with the
  * count right after it, and a checkbox at the row's end, accent when on. "Group by Collection",

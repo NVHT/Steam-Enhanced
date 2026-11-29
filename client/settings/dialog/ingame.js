@@ -1,6 +1,6 @@
 /*
  * Steam Settings › In Game: a preview of a game with the overlay over it, and the page's four
- * sections as tabs (styles: client/settings/pages-ingame.css).
+ * sections as tabs (styles: client/settings/dialog/pages/pages-ingame.css).
  *
  * The preview is your last game's art as the screen, drawn from Steam's rows as they are now:
  * - The performance monitor, drawn as Steam draws it in a game (one strip: FPS, CPU, GPU, RAM):

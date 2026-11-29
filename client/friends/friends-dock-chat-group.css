@@ -270,7 +270,7 @@
 }
 
 /*
- * The channel menu's rows, as the action menu's (shared/menu.css): two quiet sections, "Text" and
+ * The channel menu's rows, as the action menu's (shared/popups/menu.css): two quiet sections, "Text" and
  * "Voice" (Steam's titles, "Text Channel" and "Add Voice Channel", give way: theirs is the add
  * button's job), rows at the menu's height, the open text channel on a tile, the voice channel
  * you're in green. The voice title keeps Steam's add button, as a small tile at its end.

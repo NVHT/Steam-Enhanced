@@ -3,7 +3,7 @@
  * scrolls, one row of panels. Its layout (every panel's order, which are on, their settings and
  * width: 4, 8 or 12 of the board's columns, from their ⋯ menu) is kept in localStorage (se-home-board): panels are turned on and
  * off and put in order from the Home stage menu's Panels (setPanelOn, setPanelOrder), set from their own ⋯ menu (a
- * settings menu, client/shared/menu.js), which can also remove them. As the board narrows it takes fewer columns (8, then 4), each
+ * settings menu, client/shared/popups/menu.js), which can also remove them. As the board narrows it takes fewer columns (8, then 4), each
  * panel's width scaled to match and the last in a row stretched to fill it; panels that don't
  * fit on a page move to the next, with arrows and a dot for each page.
  * Panels: Favorites and Collections (tray.js); the library and Community panels

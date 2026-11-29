@@ -93,7 +93,7 @@
 }
 
 /* Padded out past the sidebar's edge, so the current tab's accent bar at the column edge isn't
-   clipped by the list's scrolling (as Steam Settings' page list, client/settings/layout.css) */
+   clipped by the list's scrolling (as Steam Settings' page list, client/settings/dialog/layout.css) */
 .se-ts-tabs {
   display: flex;
   flex-direction: column;
@@ -104,7 +104,7 @@
 }
 
 /* A tab: its icon (--se-ts-icon, a duotone mask token) and name; its states those of Steam
-   Settings' sidebar (client/settings/layout.css, game-properties.css) */
+   Settings' sidebar (client/settings/dialog/layout.css, game-properties.css) */
 .se-ts-tab {
   all: unset;
   position: relative;
@@ -222,7 +222,7 @@
   margin-top: var(--se-space-1);
 }
 
-/* Rows: a card of them, as Steam Settings' (client/settings/controls.css), each an icon tile, a
+/* Rows: a card of them, as Steam Settings' (client/settings/dialog/controls.css), each an icon tile, a
    name and a line, then a segmented control; a hairline between rows */
 .se-ts-rows {
   display: flex;
@@ -281,7 +281,7 @@
   flex: none;
 }
 
-/* A picker's button (client/shared/picker.css): a long collection name stops at half the row */
+/* A picker's button (client/shared/popups/picker.css): a long collection name stops at half the row */
 .se-ts-row > .se-pick-btn {
   max-width: 50%;
 }

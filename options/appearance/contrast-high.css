@@ -1,5 +1,5 @@
 /*
- * Theme setting (client/shared/settings.js): Contrast, High. The quieter text tones and the lines
+ * Theme setting (client/shared/settings/settings.js): Contrast, High. The quieter text tones and the lines
  * step toward the palette's text, so they read on every surface (faint text clears AA on
  * --se-selected under every preset). Each is mixed from --se-text and --se-surface, never from
  * itself, so it follows whichever colour preset or Custom palette is on. Tripled :root outranks

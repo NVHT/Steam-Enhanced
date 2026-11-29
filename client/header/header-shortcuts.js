@@ -99,7 +99,7 @@
 
   function onShortcut(event) {
     if (!event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
-    // The Keyboard shortcuts setting (client/shared/settings.js), read at each press
+    // The Keyboard shortcuts setting (client/shared/settings/settings.js), read at each press
     if (SE.settings?.get('shortcuts') === 'off') return;
     const action = SHORTCUTS[(event.shiftKey ? 'Shift+' : '') + event.code];
     if (!action) return;

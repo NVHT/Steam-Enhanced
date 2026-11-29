@@ -1,7 +1,7 @@
 /*
  * Millennium Settings window styles.
  *
- * Extends the Steam settings styles (`client/settings/layout.css` … `spacing.css`) for `html[data-se-mill]` pages:
+ * Extends the Steam settings styles (`client/settings/dialog/layout.css` … `spacing.css`) for `html[data-se-mill]` pages:
  * Themes grid cards, inline Quick CSS code editor (`.se-qc`) and the General page
  * (millennium-general.css); Plugins, Updates and Logs have files of their own
  * (millennium-plugins.css, -updates.css, -logs.css). Paired with

@@ -156,7 +156,7 @@
 
 /*
  * Steam's dropdowns (sort, filter) and text fields as in the Settings window: the theme styles
- * them inside Settings pages only (client/settings/controls.css), so the same rules here.
+ * them inside Settings pages only (client/settings/dialog/controls.css), so the same rules here.
  */
 .amw-root .v8oJcDOQF6xmlVTw4VhOr:not(#se-none):not(#se-dd),
 .amw-root .DialogDropDown:not(#se-none):not(#se-dd) {
@@ -317,7 +317,7 @@
 /*
  * The navigation column is built from the Settings window's parts (PageListColumn, Title,
  * PageList, PageListItem), so it takes the theme's Settings sidebar as is
- * (client/settings/layout.css): 248 px, the game's name as its title, 34 px rows, the accent
+ * (client/settings/dialog/layout.css): 248 px, the game's name as its title, 34 px rows, the accent
  * tint on the open one. Added here, as in Settings: the open row's accent bar, a duotone icon per row
  * (achievement-manager.js tags them [data-se-am-nav]), the separator, the counts and the note.
  */
@@ -349,7 +349,7 @@
 }
 
 /*
- * The open row's accent bar at the column's edge, as in Settings (client/settings/game-properties.css
+ * The open row's accent bar at the column's edge, as in Settings (client/settings/dialog/game-properties.css
  * draws it there with ::after, which carries the icon here; Settings hides ::before, so this
  * outranks that).
  */

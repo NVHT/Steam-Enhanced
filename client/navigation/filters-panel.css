@@ -444,7 +444,7 @@ html body.se-header-actions-ready .se-sidebar-icons ._20QAC4WMXm8qFE8waUT5oo .vC
  * Over a Store or Community page the panel is its own window, sized to the pane: a popup past
  * the pane's edge is cut by the window's. The suggestions open in the flow there, under the
  * field (Steam shows them while the row has focus: height unset, sp.css), so the pane grows
- * and the window with it (client/shared/popup-layer-panel.js refits on resize).
+ * and the window with it (client/shared/popups/popup-layer-panel.js refits on resize).
  */
 .se-filters-panel ._2DZ22hi3bSpiIOoroFSaO_ ._1axoiZsC1RBp22JQmxiBIc.MIMuVt_bcI4rYVo1e14kR ._32e6rHniKd5ztOQ1lYIulu {
   position: static;

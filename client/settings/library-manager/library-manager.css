@@ -851,7 +851,7 @@
   flex: none;
 }
 
-/* An On / Off pair: a switch, drawn like the client's own (client/settings/controls.css) */
+/* An On / Off pair: a switch, drawn like the client's own (client/settings/dialog/controls.css) */
 .se-lmx-switch {
   all: unset;
   box-sizing: border-box;

@@ -1,6 +1,6 @@
 /*
  * Pickers for the board's panels (Favorites, Collections), opened from a panel's ⋯ menu in its
- * place, on the theme's picker (client/shared/picker.js): what each lists and where its choice is kept.
+ * place, on the theme's picker (client/shared/popups/picker.js): what each lists and where its choice is kept.
  */
 ((SE) => {
   const ns = window.__seHomeStageParts;

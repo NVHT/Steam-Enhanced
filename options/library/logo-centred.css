@@ -1,5 +1,5 @@
 /*
- * Theme setting (client/shared/settings.js): Logo place, Centred (the default). A game page's
+ * Theme setting (client/shared/settings/settings.js): Logo place, Centred (the default). A game page's
  * logo sits centred above the play bar (client/game-page/layout.css), in one box for every game,
  * trimmed to its drawn part (--se-logo-crop, client/game-page/play-bar.js). Steam's own place,
  * set with Move and size the logo, can't show here, so the hero menu's two place rows go

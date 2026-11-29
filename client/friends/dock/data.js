@@ -294,7 +294,7 @@
   };
 
   /*
-   * "Dock at startup" (client/shared/settings.js): Open or Folded sets how this session starts,
+   * "Dock at startup" (client/shared/settings/settings.js): Open or Folded sets how this session starts,
    * written where the dock keeps its choice; As left keeps what's there
    */
   const dockStart = SE.settings?.get('dock-start');

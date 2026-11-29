@@ -1,6 +1,6 @@
 /*
  * The Steam menu (the title bar's Steam button), in the Settings menu's language
- * (client/shared/popup-layer.css): group headings (the account menu's, client/header/
+ * (client/shared/popups/popup-layer.css): group headings (the account menu's, client/header/
  * account-menu.css), an 18px duotone glyph per row and a hint line. Its rows are Steam's own menu
  * items drawn with the theme's content (client/header/menu/actions.js); loaded in every window
  * because Steam's menus open in their own popup windows.
@@ -154,7 +154,7 @@ html.Steam_Root_Menu :has(> [data-se-steam-menu]) > :not([data-se-steam-menu]):n
   gap: 0 !important;
 }
 
-/* A row's shortcut at its end is the menus' .se-menu-keys (client/shared/popup-layer.css) */
+/* A row's shortcut at its end is the menus' .se-menu-keys (client/shared/popups/popup-layer.css) */
 :is(:hover, :focus-visible, .gpfocus) > .se-sm-row .se-sm-hint,
 :is(:hover, :focus-visible, .gpfocus) > .se-sm-row .se-menu-keys {
   color: var(--se-text-muted);

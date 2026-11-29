@@ -425,7 +425,7 @@
 
 /*
  * The row's controls at the chips' height: the view switch's track (its buttons less the track's
- * 2 px inset each side) and the sort picker (client/shared/picker.css). :not(#se-none): over the
+ * 2 px inset each side) and the sort picker (client/shared/popups/picker.css). :not(#se-none): over the
  * theme's general button heights
  */
 [data-se-cpage="collection"] .se-cb-ctrl .se-seg button:not(#se-none) {

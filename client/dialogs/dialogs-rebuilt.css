@@ -34,7 +34,7 @@
 }
 
 /*
- * Modal frame (Install and EULA live in client/dialogs/install.css and eula.css)
+ * Modal frame (Install and EULA live in client/dialogs/library/install.css and eula.css)
  * Steam's modals sit in ModalPosition_Content with a blue gradient line on top
  * (ModalPosition_TopBar): the theme's rounded card with a 1px divider instead.
  */

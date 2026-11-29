@@ -67,9 +67,9 @@
   const FEATURES = [
     // Shared runtime pieces
     ['all', 'core/', ['font.css', 'tokens.css', 'icons-nav.css', 'icons-ui.css', 'icons-ui-settings.css', 'motion.css', 'images.css', 'images.js', 'levels.css']],
-    ['all', 'client/shared/', ['popup-layer.css', 'search-field.css', 'segmented.css']],
+    ['all', 'client/shared/', ['popups/popup-layer.css', 'search-field.css', 'segmented.css']],
     // The theme's settings, kept in step in every window (their stylesheets: applyOptions below)
-    ['all', 'client/shared/', ['settings-palette.js', 'settings-schema.js', 'settings.js']],
+    ['all', 'client/shared/', ['settings/settings-palette.js', 'settings/settings-schema.js', 'settings/settings.js']],
     // A friend's profile background and Steam's "?" picture (toasts, tray, chat, friend dialogs)
     ['content', 'client/shared/', ['mini-profile.js']],
     ['toasts', 'client/shared/', ['mini-profile.js']],
@@ -78,7 +78,7 @@
     ['content', 'client/shared/', ['open-page.js']],
     // Steam's own confirm dialog for a theme prompt (Reload UI during a call)
     ['main', 'client/shared/', ['steam-confirm.js']],
-    ['main', 'client/shared/', ['plugin-rpc.js', 'popup-layer.js', 'popup-layer-panel.js', 'popup-layer-menu.js', 'picker.js', 'menu.js', 'menu.css', 'picker.css', 'news-feed.js', 'column-resize.css', 'column-resize.js', 'window-fold.js']],
+    ['main', 'client/shared/', ['plugin-rpc.js', 'popups/popup-layer.js', 'popups/popup-layer-panel.js', 'popups/popup-layer-menu.js', 'popups/picker.js', 'popups/menu.js', 'popups/menu.css', 'popups/picker.css', 'news-feed.js', 'column-resize.css', 'column-resize.js', 'window-fold.js']],
     // Steam's live download feed: the rail's card and the Downloads page (main), Settings ›
     // Downloads (the settings window)
     ['desktop', 'client/shared/', ['download-feed.js']],
@@ -135,7 +135,7 @@
     // (client/header/menu/)
     ['main', 'client/library/', ['game-menu.js', 'game-menu-collections.js', 'collection-menu.js', 'home-menus.js']],
     // Text and text fields' right-click menu, laid out by the same code
-    ['main', 'client/shared/', ['text-menu.js']],
+    ['main', 'client/shared/', ['popups/text-menu.js']],
     // A friend's right-click menu, then the friends list's game, category and group chat menus,
     // laid out by the game menu's code (ns.libraryMenus)
     ['main', 'client/friends/', ['friend-menu.js', 'group-menus.js']],
@@ -165,13 +165,13 @@
     ['main', 'client/home/stage/', ['stage.css', 'stage-hero.css', 'stage-settings.css', 'stage-tray.css', 'stage-shelves.css', 'stage-panels.css', 'stage-narrow.css', 'util.js', 'tray.js', 'picks.js', 'stage-settings.js', 'panels-library.js', 'panels-community.js', 'panels-news.js', 'board.js', 'home-mode.js', 'stage.js', 'stage-art.js', 'data.js', 'main.js']],
     // Menus, hover cards, notifications, dialogs
     ['all', 'client/dialogs/', ['dialogs.css', 'dialogs-rebuilt.css', 'confirm.css']],
-    ['content', 'client/dialogs/', ['install.css', 'eula.css']],
+    ['content', 'client/dialogs/', ['library/install.css', 'library/eula.css']],
     ['all', 'client/shared/', ['hover-cards.css']],
     ['all', 'client/friends/', ['friend-hover.css', 'friend-hover.js']],
     ['main', 'client/shared/', ['hover-cards.js']],
     ['all', 'client/header/', ['notifications.css', 'notifications.js', 'account-menu.css', 'steam-menu.css']],
     ['all', 'client/library/', ['game-menu.css', 'collection-menu.css', 'home-menus.css']],
-    ['all', 'client/shared/', ['text-menu.css']],
+    ['all', 'client/shared/', ['popups/text-menu.css']],
     ['all', 'client/friends/', ['friend-menu.css', 'group-menus.css']],
     ['all', 'client/header/', ['window-controls.css']],
     // The tray menu (Steam's icon in the Windows tray)
@@ -182,15 +182,18 @@
     ]],
     // A rebuilt dialog's tooltips and copied flash (About Steam, System Information, System Report)
     ['content', 'client/shared/', ['dialog-controls.css', 'dialog-controls.js']],
-    ['content', 'client/dialogs/', ['about-steam.css', 'about-steam.js', 'system-info.css', 'system-info.js', 'survey.css', 'survey.js', 'system-report.css']],
-    ['content', 'client/dialogs/system-report/', ['shared.js', 'parse.js', 'view.js', 'main.js']],
-    ['content', 'client/dialogs/', ['add-non-steam.css', 'add-non-steam.js']],
+    ['content', 'client/dialogs/', ['system/about-steam.css', 'system/about-steam.js', 'system/system-info.css', 'system/system-info.js', 'system/survey.css', 'system/survey.js', 'system/system-report.css']],
+    ['content', 'client/dialogs/system/system-report/', ['shared.js', 'parse.js', 'view.js', 'main.js']],
+    ['content', 'client/dialogs/', ['library/add-non-steam.css', 'library/add-non-steam.js']],
     ['desktop', 'client/dialogs/', [
-      'dialog-art.js', 'activate-product.css', 'activate-product.js', 'backups.css', 'backups.js', 'install.js',
-      'eula.js', 'uninstall.css', 'uninstall.js', 'new-collection.css', 'new-collection.js',
-      'delete-collection.css', 'delete-collection.js', 'mark-private.css', 'mark-private.js',
-      'exit-game.css', 'exit-game.js', 'cd-keys.css', 'cd-keys.js', 'friend-picker.css',
-      'friend-picker.js', 'friend-dialogs.css', 'friend-dialogs.js', 'group-settings.css', 'group-settings.js',
+      'dialog-art.js',
+      'library/activate-product.css', 'library/activate-product.js', 'library/backups.css', 'library/backups.js',
+      'library/install.js', 'library/eula.js', 'library/uninstall.css', 'library/uninstall.js',
+      'library/new-collection.css', 'library/new-collection.js', 'library/delete-collection.css',
+      'library/delete-collection.js', 'library/mark-private.css', 'library/mark-private.js',
+      'exit-game.css', 'exit-game.js', 'library/cd-keys.css', 'library/cd-keys.js',
+      'friends/friend-picker.css', 'friends/friend-picker.js', 'friends/friend-dialogs.css',
+      'friends/friend-dialogs.js', 'friends/group-settings.css', 'friends/group-settings.js',
       'report-content.css', 'whats-new-settings.css', 'whats-new-settings.js',
     ]],
     // Plugin integrations
@@ -225,13 +228,15 @@
     ['all', 'core/', ['scrollbars.css', 'scrollbars.js']],
     ['all', 'core/', ['emoticon-picker.css', 'emoticon-picker.js']],
     // Settings, game properties, Millennium, storage
-    ['desktop', 'client/settings/', [
-      'layout.css', 'controls.css', 'controls-rows.css', 'pages.css', 'pages-notifications.css', 'pages-interface.css',
-      'pages-store.css', 'pages-library.css', 'pages-downloads.css', 'pages-cloud.css', 'pages-ingame.css',
-      'pages-accessibility.css', 'pages-hero.css', 'pages-controller.css', 'pages-gamerecording.css',
-      'pages-voice.css', 'pages-remoteplay.css', 'pages-broadcast.css', 'pages-music.css', 'storage.css',
-      'search.css', 'game-properties.css',
-      'game-properties-install.css', 'game-properties-extras.css', 'spacing.css',
+    ['desktop', 'client/settings/dialog/', [
+      'layout.css', 'controls.css', 'controls-rows.css',
+      'pages/pages.css', 'pages/pages-notifications.css', 'pages/pages-interface.css', 'pages/pages-store.css',
+      'pages/pages-library.css', 'pages/pages-downloads.css', 'pages/pages-cloud.css', 'pages/pages-ingame.css',
+      'pages/pages-accessibility.css', 'pages/pages-hero.css', 'pages/pages-controller.css',
+      'pages/pages-gamerecording.css', 'pages/pages-voice.css', 'pages/pages-remoteplay.css',
+      'pages/pages-broadcast.css', 'pages/pages-music.css',
+      'storage.css', 'search.css', 'game-properties.css', 'game-properties-install.css',
+      'game-properties-extras.css', 'spacing.css',
     ]],
     // A toast as the theme draws it, for the samples on Settings › Notifications and In Game;
     // not in the main window, where its rules cost every style pass (~2 ms on a big Home)
@@ -350,7 +355,7 @@
   // The theme's mark (--se-brand-icon in client/navigation/nav-rail.css), used as a mask
   const BRAND = 'url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2266 66 380 380%22%3E%3Cg transform=%22translate(0 7.92)%22%3E%3Cdefs%3E%3Cmask id=%22h%22 maskUnits=%22userSpaceOnUse%22 x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22%3E%3Crect x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22302%22 cy=%22212%22 r=%2235.5%22 fill=%22%23000%22/%3E%3Ccircle cx=%22302%22 cy=%22212%22 r=%2219.7%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22218%22 cy=%22304%22 r=%2234.3%22 fill=%22%23000%22/%3E%3Cpath d=%22M 218 304 L 106.0 257.0%22 stroke=%22%23000%22 stroke-width=%2260.3%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M 218 304 L 106.0 257.0%22 stroke=%22%23fff%22 stroke-width=%2235%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%22218%22 cy=%22304%22 r=%2218.5%22 fill=%22%23fff%22/%3E%3C/mask%3E%3Cmask id=%22p%22 maskUnits=%22userSpaceOnUse%22 x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22%3E%3Crect x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22 fill=%22%23fff%22/%3E%3Cpath d=%22M 189.2 282.4 L 262.1 178.4 A 52 52 0 1 1 335.6 251.9 L 241.6 330.8 A 36 36 0 1 1 189.2 282.4 Z%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%2231.7%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M 218 304 L 106.0 257.0%22 stroke=%22%23000%22 stroke-width=%2266.7%22 stroke-linecap=%22round%22/%3E%3C/mask%3E%3Cmask id=%22s%22 maskUnits=%22userSpaceOnUse%22 x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22%3E%3Crect x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22 fill=%22%23fff%22/%3E%3Cpath d=%22M50 0 C53 32 68 47 100 50 C68 53 53 68 50 100 C47 68 32 53 0 50 C32 47 47 32 50 0 Z%22 fill=%22%23000%22 transform=%22translate(199.00 49.00) scale(1.14)%22/%3E%3C/mask%3E%3Cmask id=%22q0%22 maskUnits=%22userSpaceOnUse%22 x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22%3E%3Crect x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22 fill=%22%23fff%22/%3E%3Crect width=%2281.0%22 height=%22111.0%22 rx=%2216%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%2237.2%22 transform=%22translate(248.0 230.0) rotate(0) translate(-40.5 -55.5)%22/%3E%3Crect width=%2281.0%22 height=%22111.0%22 rx=%2216%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%2237.2%22 transform=%22translate(285.5 239.0) rotate(20) translate(-40.5 -55.5)%22/%3E%3C/mask%3E%3Cmask id=%22q1%22 maskUnits=%22userSpaceOnUse%22 x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22%3E%3Crect x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22 fill=%22%23fff%22/%3E%3Crect width=%2281.0%22 height=%22111.0%22 rx=%2216%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%2237.2%22 transform=%22translate(285.5 239.0) rotate(20) translate(-40.5 -55.5)%22/%3E%3C/mask%3E%3Cmask id=%22q2%22 maskUnits=%22userSpaceOnUse%22 x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22%3E%3Crect x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22 fill=%22%23fff%22/%3E%3C/mask%3E%3C/defs%3E%3Cg mask=%22url(%23p)%22%3E%3Cg mask=%22url(%23s)%22%3E%3Cpath d=%22M256.00 106.00 A150 150 0 0 1 256.00 406.00%22 fill=%22none%22 stroke=%22%23000%22 stroke-opacity=%220.32%22 stroke-width=%2231.7%22/%3E%3Cpath d=%22M256.00 406.00 A150 150 0 0 1 255.97 106.00%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%2231.7%22/%3E%3Cg mask=%22url(%23q0)%22%3E%3Crect width=%2278.0%22 height=%22108.0%22 rx=%2216%22 fill=%22%23000%22 fill-opacity=%220.32%22 stroke=%22%23000%22 stroke-width=%2218.2%22 transform=%22translate(210.5 239.0) rotate(-22) translate(-39.0 -54.0)%22/%3E%3C/g%3E%3Cg mask=%22url(%23q1)%22%3E%3Crect width=%2281.0%22 height=%22111.0%22 rx=%2216%22 fill=%22%23000%22 fill-opacity=%220.32%22 stroke=%22%23000%22 stroke-width=%2218.2%22 transform=%22translate(248.0 230.0) rotate(0) translate(-40.5 -55.5)%22/%3E%3C/g%3E%3Cg mask=%22url(%23q2)%22%3E%3Crect width=%2281.0%22 height=%22111.0%22 rx=%2216%22 fill=%22%23000%22 fill-opacity=%220.32%22 stroke=%22%23000%22 stroke-width=%2218.2%22 transform=%22translate(285.5 239.0) rotate(20) translate(-40.5 -55.5)%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg mask=%22url(%23h)%22%3E%3Cpath d=%22M 189.2 282.4 L 262.1 178.4 A 52 52 0 1 1 335.6 251.9 L 241.6 330.8 A 36 36 0 1 1 189.2 282.4 Z%22 fill=%22%23000%22/%3E%3Cpath d=%22M 218 304 L 106.0 257.0%22 stroke=%22%23000%22 stroke-width=%2235%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cpath d=%22M50 0 C53 32 68 47 100 50 C68 53 53 68 50 100 C47 68 32 53 0 50 C32 47 47 32 50 0 Z%22 fill=%22%23000%22 transform=%22translate(218.00 68.00) scale(0.76)%22/%3E%3C/g%3E%3C/svg%3E")';
   /*
-   * The theme's settings (client/shared/settings.js, localStorage "se-settings", shared by every
+   * The theme's settings (client/shared/settings/settings.js, localStorage "se-settings", shared by every
    * client window): the option stylesheets they switch on and the colour palette, in one
    * <style id="se-options"> after se-sheets. Read here, before the window's first paint, so it
    * never shows the defaults first; settings.js calls applyOptions again on a change. A new
@@ -702,7 +707,7 @@
 
   /*
    * The window's stylesheets, file → URL in list order (the cascade). Parts that hand theme files
-   * to other windows read it (client/shared/popup-layer.js, compat/steamgriddb/steamgriddb.js).
+   * to other windows read it (client/shared/popups/popup-layer.js, compat/steamgriddb/steamgriddb.js).
    */
   const sheets = new Map();
 
@@ -737,7 +742,7 @@
   };
 
   /*
-   * What a chip setting turns off (its `hide` selectors, client/shared/settings.js), each checked
+   * What a chip setting turns off (its `hide` selectors, client/shared/settings/settings.js), each checked
    * to be a plain attribute selector or a single class (a Steam one). !important beats the
    * features' own display rules and Steam's.
    */

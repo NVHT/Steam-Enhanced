@@ -53,7 +53,7 @@
 
 /*
  * The card starts where the other settings pages start theirs: below the title's line by a
- * section label's height and its margins (client/settings/layout.css: 22 above, 10 below).
+ * section label's height and its margins (client/settings/dialog/layout.css: 22 above, 10 below).
  */
 .MillenniumSettings [data-se-mgen] > .se-mgen-hero:not(#se-none):not(#se-p2):not(#se-p3) {
   margin-top: calc(22px + var(--se-label-lh) + 10px) !important;

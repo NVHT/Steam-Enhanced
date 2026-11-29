@@ -124,7 +124,7 @@
     banner?.setAttribute(HIDDEN, '');
   };
 
-  // The Status chips and Release chips settings (client/shared/settings.js); off: no mark of the
+  // The Status chips and Release chips settings (client/shared/settings/settings.js); off: no mark of the
   // theme's, and none of Steam's either (Steam's buttons: options/library/cover-chips-off.css)
   const showStatus = () => SE.settings?.get('cover-chips') !== 'off';
   const showRelease = () => SE.settings?.get('release-chips') !== 'off';

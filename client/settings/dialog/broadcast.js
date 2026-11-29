@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Broadcast: what your viewers would see (styles:
- * client/settings/pages-broadcast.css, the card pages-hero.css).
+ * client/settings/dialog/pages/pages-broadcast.css, the card pages-hero.css).
  *
  *   [ What viewers see                                       ]
  *   [ Your game, their chat where you put it                 ]

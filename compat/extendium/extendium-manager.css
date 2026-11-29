@@ -24,7 +24,7 @@
  * The enable switch sits in the card's corner; a card that's off dims. All three routes share one
  * frame: full width, a page head (Details and Settings with a back tile), then cards. manager.js
  * sizes the window to fit (920 px). Steam's switches come themed from
- * client/settings/controls.css; buttons from client/dialogs/dialogs.css (with !important, so
+ * client/settings/dialog/controls.css; buttons from client/dialogs/dialogs.css (with !important, so
  * overrides here use it too).
  *
  * Settings drops Extendium's bar margin sliders: they only move the bar for other skins, and the

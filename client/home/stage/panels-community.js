@@ -116,7 +116,7 @@
   // Away and Snooze (EPersonaState 3, 4): in game, the avatar's ring dims (ingame-away)
   const AWAY_STATES = new Set([3, 4]);
 
-  // A friend through SE.friendStatus (client/dialogs/friend-picker.js): no picture for Steam's "?"
+  // A friend through SE.friendStatus (client/dialogs/friends/friend-picker.js): no picture for Steam's "?"
   function friendOf(steamID) {
     const id = run(() => steamID.GetAccountID());
     const player = id ? run(() => friendStore().GetPlayer(id)) : null;
@@ -392,7 +392,7 @@
   }
 
   /*
-   * Hover cards, drawn by the popup layer as the theme's other cards (client/shared/popup-layer.js):
+   * Hover cards, drawn by the popup layer as the theme's other cards (client/shared/popups/popup-layer.js):
    * the achievements of a row (icon, name, description, rarity; up to eight, then +N), or its
    * screenshot larger with its caption. Beside what was hovered, kept inside the window.
    */

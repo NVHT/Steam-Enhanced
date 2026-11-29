@@ -1,5 +1,5 @@
 /*
- * Theme setting (client/shared/settings.js): Status chips, Off. Covers carry no marks at all: the
+ * Theme setting (client/shared/settings/settings.js): Status chips, Off. Covers carry no marks at all: the
  * theme's chips are gone (client/library/cover-state.js) and so are Steam's own cover buttons,
  * at rest and on hover: Play / Install (LibraryItemActionButton ._3AjoLnMNKxYmNTGTJCLfgs) and the
  * install mark of Recent Games and Play Next (UninstalledIcon ._8YrRmy_c6O0FCxFT8gjqo). A game

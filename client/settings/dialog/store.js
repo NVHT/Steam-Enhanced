@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Store: a hero over Steam's preference rows, laid out as tiles in three groups
- * (styles: client/settings/pages-store.css, the card pages-hero.css).
+ * (styles: client/settings/dialog/pages/pages-store.css, the card pages-hero.css).
  *
  * The hero shows the theme's Store front page on its right, drawn as the theme's wireframe
  * (SE.wireframe, view 'store': its store bar, Cinema hero, deal tiles and tabbed list, the client

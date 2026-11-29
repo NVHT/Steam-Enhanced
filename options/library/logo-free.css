@@ -1,5 +1,5 @@
 /*
- * Theme setting (client/shared/settings.js): Logo place, Free. A game page's logo sits where you
+ * Theme setting (client/shared/settings/settings.js): Logo place, Free. A game page's logo sits where you
  * put it (client/game-page/logo-free.js: --se-logo-x / -y, its centre, and -w, its width, all in %
  * of the art), by default centred near the art's foot; trimmed to its drawn part (--se-logo-crop,
  * client/game-page/play-bar.js). Steam's two place rows go from the art's menu: the theme's Move

@@ -1,4 +1,4 @@
-/* Theme setting (client/shared/settings.js): Restyle the overlay, Off. No theme column, so
+/* Theme setting (client/shared/settings/settings.js): Restyle the overlay, Off. No theme column, so
    Steam's Game Recording timeline stays centred on the screen (overlay-popups.css). */
 :root {
   --se-ov-beside-start: 0px;

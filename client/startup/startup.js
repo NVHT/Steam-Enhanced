@@ -44,7 +44,7 @@
   let loginEvents = null;
   let watcher = null;
   let mosaicResizeObserver = null;
-  // The Startup background setting (client/shared/settings.js), read live
+  // The Startup background setting (client/shared/settings/settings.js), read live
   const resolveBackgroundSetting = () => {
     const val = SE.settings?.get('startup-background');
     return VALID_BACKGROUNDS.includes(val) ? val : 'aurora';

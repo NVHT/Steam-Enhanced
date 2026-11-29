@@ -1,5 +1,5 @@
 /*
- * Steam Settings › Account as a profile banner (styles: client/settings/pages.css, "Account").
+ * Steam Settings › Account as a profile banner (styles: client/settings/dialog/pages/pages.css, "Account").
  *
  * Steam's header row (picture, name, status, View Profile) becomes the banner: the theme's
  * friend art behind it (SE.dialogArt.friend: your profile background, else your picture

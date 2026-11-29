@@ -1,9 +1,9 @@
 /*
- * Theme setting (client/shared/settings.js): Menu hints, Off. The line under each menu row's
+ * Theme setting (client/shared/settings/settings.js): Menu hints, Off. The line under each menu row's
  * name goes, and the row takes a plain row's height: the rail's and the theme's menus
- * (client/shared/popup-layer.css), the Steam menu (client/header/steam-menu.css), the account
+ * (client/shared/popups/popup-layer.css), the Steam menu (client/header/steam-menu.css), the account
  * menu (account-menu.css), the library's right-click menus (client/library/game-menu.css) and
- * the settings menus (client/shared/menu.css). Each rule outranks the one it undoes (named
+ * the settings menus (client/shared/popups/menu.css). Each rule outranks the one it undoes (named
  * beside it), whose !important it keeps.
  */
 .se-menu-hint,

@@ -11,7 +11,7 @@ works as a CSS mask in currentColor. Writes:
   --se-brand-icon    client/navigation/nav-rail.css  the mask: rail, title bar, entrance
   BRAND              client/loader.js                the same mask, for the loading cover
   --se-brand-mark    core/spinner.css                the medallion inside a spinner (PNG)
-  --se-brand-logo    client/dialogs/about-steam.css  the app tile, white and gold (PNG)
+  --se-brand-logo    client/dialogs/system/about-steam.css  the app tile, white and gold (PNG)
   assets/logo.png                                    the same tile, 128 px
 
 PNGs are rendered by headless Microsoft Edge (transparent ground). Rerun dev/spinner_svg.py
@@ -216,7 +216,7 @@ def main():
     mark_png = base64.b64encode(png(medallion_svg(), 128)).decode()
     replace_once(root / 'core/spinner.css', r'(--se-brand-mark: url\(")data:image/png;base64,[A-Za-z0-9+/=]*("\))', 'data:image/png;base64,' + mark_png)
     logo = png(logo_svg(), 128)
-    replace_once(root / 'client/dialogs/about-steam.css', r'(--se-brand-logo: url\(")data:image/png;base64,[A-Za-z0-9+/=]*("\))', 'data:image/png;base64,' + base64.b64encode(logo).decode())
+    replace_once(root / 'client/dialogs/system/about-steam.css', r'(--se-brand-logo: url\(")data:image/png;base64,[A-Za-z0-9+/=]*("\))', 'data:image/png;base64,' + base64.b64encode(logo).decode())
     (root / 'assets/logo.png').write_bytes(logo)
     print(f'brand: icon {len(icon)} chars, mark {len(mark_png)} b64, logo {len(logo)} bytes')
 

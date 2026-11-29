@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Library: a live preview of your Library over Steam's rows (styles:
- * client/settings/pages-library.css).
+ * client/settings/dialog/pages/pages-library.css).
  *
  * The preview draws your recently played games as the Library does, from Steam's own rows as
  * they are now, redrawn as they change:

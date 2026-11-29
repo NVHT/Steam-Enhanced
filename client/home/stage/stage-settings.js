@@ -1,8 +1,8 @@
 /*
  * The Home stage's own settings: what it features, which details it shows and how it moves
  * between games, and the menu that edits them (a right click on the title bar's Home switch,
- * client/header/header-actions.js; a settings menu, client/shared/menu.js).
- * Kept in the theme's settings (SE.settings, client/shared/settings.js: the Home tab, where the
+ * client/header/header-actions.js; a settings menu, client/shared/popups/menu.js).
+ * Kept in the theme's settings (SE.settings, client/shared/settings/settings.js: the Home tab, where the
  * settings window edits the same values); a change from either applies at once, no reload.
  *   source      recent | favorites (A–Z) | collection (+ collection id) | added (newest first)
  *   count       games featured: 4, 6, 8 or 10
@@ -183,7 +183,7 @@
     return list;
   }
 
-  /* ---------- The menu (client/shared/menu.js) ---------- */
+  /* ---------- The menu (client/shared/popups/menu.js) ---------- */
 
   const { menuGroup, menuOption, menuRadio, menuSegButtons, menuSegment, menuToggle } = ns;
 

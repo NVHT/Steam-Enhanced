@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Interface › Taskbar Preferences: the tray menu those switches build, beside
- * them (styles: client/settings/pages-interface.css; each option's glyph: core/icons-nav.css).
+ * them (styles: client/settings/dialog/pages/pages-interface.css; each option's glyph: core/icons-nav.css).
  *
  *   [ Status options              ]   [ (NV) NVHT                 ]
  *   [ Online ················ (on)]   [ Online  Away  Invisible   ]

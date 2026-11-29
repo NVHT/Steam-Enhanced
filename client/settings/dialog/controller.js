@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Controller: one card over each of the page's views (the card pages-hero.css, its
- * art client/settings/pages-controller.css). The page's route stays the same while Steam swaps its
+ * art client/settings/dialog/pages/pages-controller.css). The page's route stays the same while Steam swaps its
  * views; the list has the plain header, the others one with a back button (ControllerSettingsHeader).
  *
  * The list: how many controllers are connected.

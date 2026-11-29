@@ -220,7 +220,7 @@
     const left = s.availLeft ?? 0;
     const top = s.availTop ?? 0;
     const where = SE.settings?.get('stage-position');
-    // "Stage position: Corner" (client/shared/settings.js): `lift` in from the work area's right
+    // "Stage position: Corner" (client/shared/settings/settings.js): `lift` in from the work area's right
     const x = where === 'corner'
       ? Math.round(left + s.availWidth - BOX.lift + PAD.x - w)
       : Math.round(left + (s.availWidth - w) / 2);

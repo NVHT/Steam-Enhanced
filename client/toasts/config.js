@@ -60,7 +60,7 @@
     59: 'invite',
   });
 
-  // The Toasts settings (client/shared/settings.js), read live: a change applies to the next toast
+  // The Toasts settings (client/shared/settings/settings.js), read live: a change applies to the next toast
   const setting = (key) => SE.settings?.get(key);
   const enabled = () => setting('toasts') !== 'off' && !(IN_GAME && setting('toasts-in-game') === 'off');
   // The Stage unless compact is asked for (decided once: a window shows one toast).

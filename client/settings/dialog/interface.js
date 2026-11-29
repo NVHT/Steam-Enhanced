@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Interface: a live preview of your Steam client over Steam's rows (styles:
- * client/settings/pages-interface.css).
+ * client/settings/dialog/pages/pages-interface.css).
  *
  * The preview is the theme's wireframe Library (SE.wireframe) in a small window, drawn from what
  * Steam's own rows say now and redrawn as they change:

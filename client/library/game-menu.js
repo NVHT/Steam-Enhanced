@@ -10,7 +10,7 @@
  * drawn in the menu itself: the menu class's BuildManageSubmenu hands back its rows, not the
  * submenu. React owns Steam's rows, so they are never moved: the panel is a grid and each row's
  * place is its CSS `order`. Add to › and Remove from › are hidden: Collections opens the
- * theme's picker (SE.picker, client/shared/picker.js) in the menu's place: every collection
+ * theme's picker (SE.picker, client/shared/popups/picker.js) in the menu's place: every collection
  * ticked or not, a search, and a row making a new one; its ‹ shows the menu again. The theme's
  * row and dividers are plain nodes put among Steam's rows (React never owns them).
  *
@@ -614,7 +614,7 @@
   /*
    * The library's menus, each { name, test(props), layout(panel, instance), patched(element, instance) }:
    * the game menu here; others (client/library/collection-menu.js, home-menus.js;
-   * client/friends/friend-menu.js, group-menus.js; client/shared/text-menu.js, all listed after
+   * client/friends/friend-menu.js, group-menus.js; client/shared/popups/text-menu.js, all listed after
    * this file) through ns.libraryMenus.add, with this file's layoutRows, source and its own /
    * divider / keep for the theme's nodes among Steam's rows
    */

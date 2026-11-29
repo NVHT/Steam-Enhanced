@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Voice: how your microphone sends, drawn as a level meter with the noise
- * threshold across it (styles: client/settings/pages-voice.css, the card pages-hero.css).
+ * threshold across it (styles: client/settings/dialog/pages/pages-voice.css, the card pages-hero.css).
  *
  *   [ Open Microphone                                           ]
  *   [ Sends when you speak above the threshold                  ]

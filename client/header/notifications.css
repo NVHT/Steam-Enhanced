@@ -1,6 +1,6 @@
 /*
  * The notifications panel (the bell's menu), in the theme's menu language (.se-menu,
- * client/shared/popup-layer.css): one surface, small-caps group headings, plain rows that light up
+ * client/shared/popups/popup-layer.css): one surface, small-caps group headings, plain rows that light up
  * on hover, a neutral duotone icon or the game's art at the start, the name over a hint line, and
  * the time at the row's end. Pinned summaries (Friend Requests, Comments, Gifts...) come first,
  * a divider, then the notifications by day. Paired with `client/header/notifications.js`, which

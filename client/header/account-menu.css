@@ -1,6 +1,6 @@
 /*
  * The account menu (your avatar at the rail's foot), in the Settings menu's language
- * (client/shared/popup-layer.css): group headings, an 18px duotone glyph per row, a hint line.
+ * (client/shared/popups/popup-layer.css): group headings, an 18px duotone glyph per row, a hint line.
  * Its rows and sections come from client/header/menu/account.js; this is loaded in every window
  * because Steam's menus open in their own popup windows.
  */
@@ -65,7 +65,7 @@ html.Account_Menu ._2EstNjFIIZm_WUSKm5Wt7n[data-se-closing]:not(#se-none) {
   gap: var(--se-space-2);
   min-height: 32px;
   padding: 0 var(--se-space-2) !important;
-  /* The Settings menu's row type (client/shared/popup-layer.css) */
+  /* The Settings menu's row type (client/shared/popups/popup-layer.css) */
   font: 600 var(--se-fs-base) var(--se-font) !important;
 }
 

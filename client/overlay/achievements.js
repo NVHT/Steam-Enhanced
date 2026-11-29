@@ -15,7 +15,7 @@
   const VIEW_ATTR = 'data-se-ov-view';
   const listState = { tab: null, query: '', tier: null };
 
-  // A view switched off in the Rail views setting (client/shared/settings.js), its tab and panel hidden
+  // A view switched off in the Rail views setting (client/shared/settings/settings.js), its tab and panel hidden
   const viewOff = (id) => {
     const choices = SE.settings?.schema.find((item) => item.key === 'overlay-views')?.values;
     return !!choices?.some((choice) => choice.v === id) && !SE.settings.get('overlay-views').includes(id);
@@ -97,7 +97,7 @@
       unlocked: data.unlocked,
       locked: data.total - data.unlocked,
     };
-    // "Achievements open on" (client/shared/settings.js): its tab; In progress falls back to the
+    // "Achievements open on" (client/shared/settings/settings.js): its tab; In progress falls back to the
     // unlocks when nothing is in progress
     if (!listState.tab || (listState.tab === 'progress' && !counts.progress)) {
       const first = SE.settings?.get('overlay-ach-tab') || 'progress';

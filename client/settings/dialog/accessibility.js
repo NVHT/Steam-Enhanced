@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Accessibility: a slice of the Library as your settings draw it, over Steam's
- * rows (styles: client/settings/pages-accessibility.css).
+ * rows (styles: client/settings/dialog/pages/pages-accessibility.css).
  *
  *   [ Recent games                                          See all ]
  *   [ [cover][cover][cover][cover][cover][cover][cover][cover]       ]

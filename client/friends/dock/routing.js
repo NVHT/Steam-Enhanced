@@ -298,7 +298,7 @@
     return isDesktopContext(browser) || (!activate && isOverlayContext(browser));
   }
 
-  // "Chats open in: Window" (client/shared/settings.js): every chat takes Steam's own path
+  // "Chats open in: Window" (client/shared/settings/settings.js): every chat takes Steam's own path
   function canUseDock() {
     return !state.destroyed && !state.manualWindowOpen && !state.allowNativeWindow && SE.railMode() &&
       SE.settings?.get('chat-open') !== 'window';

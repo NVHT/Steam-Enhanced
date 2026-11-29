@@ -1,6 +1,6 @@
 /*
  * The sort control of a Library shelf and a collection page (Steam's sort bar, its SortingDropDown):
- * one "<icon> <order> ⌄" button opening the theme's picker (SE.picker, client/shared/picker.js)
+ * one "<icon> <order> ⌄" button opening the theme's picker (SE.picker, client/shared/popups/picker.js)
  * with every order Steam offers, the current one marked. The orders, their names (in Steam's
  * language) and the change are Steam's own: read from the bar's props and handed back through its
  * onSortChangeCallback, so Steam's dropdown stays hidden as the source of truth

@@ -1,6 +1,6 @@
 /*
  * Tips for the title bar, rail, sidebar and dock buttons: the theme's own tip, drawn for real
- * as a popup-layer panel (client/shared/popup-layer.js): in the page, or in a popup window above a Store
+ * as a popup-layer panel (client/shared/popups/popup-layer.js): in the page, or in a popup window above a Store
  * or Community page (the dock's tips open over it). One listener for the whole window; a button
  * opts in by being a theme button or carrying [data-se-tip] (its text), [data-se-tip-dir] its
  * side. Steam's own tips on the buttons the theme labels are muted. The tip wears the skin

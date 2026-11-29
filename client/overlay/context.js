@@ -95,7 +95,7 @@
 
   const root = document.documentElement;
 
-  // Restyle the overlay (client/shared/settings.js), read live
+  // Restyle the overlay (client/shared/settings/settings.js), read live
   const enabled = () => SE.settings?.get('overlay') !== 'off';
 
   /* ---------- Steam context ---------- */

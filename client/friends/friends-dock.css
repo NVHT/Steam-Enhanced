@@ -263,7 +263,7 @@ html .se-fd-me::before {
   color: var(--se-text-strong) !important;
 }
 
-/* The dock's status menu marks each row with its status dot (client/shared/popup-layer.js menu()) */
+/* The dock's status menu marks each row with its status dot (client/shared/popups/popup-layer.js menu()) */
 .se-menu i {
   flex: none;
   width: 8px;
@@ -700,7 +700,7 @@ html .se-fd-me::before {
 /*
  * A "+N" flyout (templates.js moreFlyHTML): about ten rows tall (the search finds the rest),
  * less in a short window, its list scrolling under the head and search. --se-wrap-h is the main window's height in a popup card
- * (client/shared/popup-layer-panel.js), whose own viewport is only the card.
+ * (client/shared/popups/popup-layer-panel.js), whose own viewport is only the card.
  */
 .se-fd-fly:has(> .se-fd-flylist) {
   display: flex;

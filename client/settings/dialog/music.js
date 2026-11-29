@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Music: your soundtracks (the card pages-hero.css, its covers
- * client/settings/pages-music.css).
+ * client/settings/dialog/pages/pages-music.css).
  *
  *   [ 6 soundtracks                                             ]
  *   [ [cover][cover][cover][cover][cover][cover]                ]

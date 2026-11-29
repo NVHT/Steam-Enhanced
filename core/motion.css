@@ -29,10 +29,10 @@
 /*
  * A menu opening and closing: a short fade as it settles 4 px down into place, and back up as it
  * goes, a little quicker. The Steam menu, the account menu (client/header/steam-menu.css,
- * account-menu.css), the theme's own menus (client/shared/popup-layer.css) and Brew Hub's use
+ * account-menu.css), the theme's own menus (client/shared/popups/popup-layer.css) and Brew Hub's use
  * them, and a theme setting coming and going in its window (client/settings/theme/theme-settings.css);
  * closing is [data-se-closing], held until it ends (SE.layer.closeWith,
- * client/shared/popup-layer.js). The web's counterpart is se-drop-in (web/shared/base.css).
+ * client/shared/popups/popup-layer.js). The web's counterpart is se-drop-in (web/shared/base.css).
  * Under reduced motion (here and options/appearance/motion-reduced.css) menus just appear and go.
  */
 @keyframes se-menu-in {

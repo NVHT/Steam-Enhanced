@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Downloads: the download running now, over Steam's rows (the card
- * pages-hero.css, its bar client/settings/pages-downloads.css).
+ * pages-hero.css, its bar client/settings/dialog/pages/pages-downloads.css).
  *
  * Read from Steam's live download feed (SE.downloadFeed, client/shared/download-feed.js),
  * subscribed only while the page is open: the game downloading (its art, name, how far, its

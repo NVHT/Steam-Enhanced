@@ -1,4 +1,4 @@
-/* Theme setting (client/shared/settings.js): Menu windows, Solid. Where a popup window can't be
+/* Theme setting (client/shared/settings/settings.js): Menu windows, Solid. Where a popup window can't be
    transparent (Linux under XWayland), its see-through parts draw black: no room for the shadow
    around a panel in its own window (--se-pop-room-*, placement.js reads it; the Steam menu's
    left room follows), and the window's page in the surface colour, so what's past a rounded

@@ -111,7 +111,7 @@
     SE.run(checkNewScreenshot);
   };
 
-  // The view each opening starts on ("Opens on", client/shared/settings.js); Last view keeps it
+  // The view each opening starts on ("Opens on", client/shared/settings/settings.js); Last view keeps it
   const openingView = () => SE.settings?.get('overlay-open') || 'overview';
 
   // Unlocks made while playing should show as soon as the overlay opens.

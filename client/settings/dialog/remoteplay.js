@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Remote Play: this computer and what it can stream to (styles:
- * client/settings/pages-remoteplay.css, the card pages-hero.css).
+ * client/settings/dialog/pages/pages-remoteplay.css, the card pages-hero.css).
  *
  *   [ Remote Play is on                                          ]
  *   [ Stream your games to a TV, phone or computer               ]

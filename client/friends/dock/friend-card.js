@@ -2,7 +2,7 @@
  * The friend card: an avatar hovered in the open panel (Steam's Friends tree) shows who the
  * friend is. The card is Steam's own (its MiniProfile component, given what Steam's hover gives
  * it: the persona and the loader of its community data, the profile background, frame, level
- * and badge), rendered by the theme for real in a popup-layer panel (client/shared/popup-layer.js): in
+ * and badge), rendered by the theme for real in a popup-layer panel (client/shared/popups/popup-layer.js): in
  * the page on the Library, in a popup window above a Store or Community page, which Steam's own
  * hover can't reach above. Steam's hover is hidden; client/shared/hover-cards.css styles both.
  *
@@ -28,7 +28,7 @@
   const layer = SE.layer;
 
   const AVATAR = '.avatarHolder';
-  // The Friend cards and Card delay settings (client/shared/settings.js), for every card below
+  // The Friend cards and Card delay settings (client/shared/settings/settings.js), for every card below
   const cardsOff = () => SE.settings?.get('hover-cards') === 'off';
   const CARD_DELAY = '--se-friend-card-delay';
   const SHEETS = ['core/levels.css', 'client/shared/hover-cards.css', ...ns.dockSheets];
@@ -169,7 +169,7 @@
   /*
    * A friend's row in a rail flyout: the card to the flyout's left, level with the row. Only
    * in the main window: over a browser page the flyout is a popup window itself, and Steam
-   * closes a menu window when another opens (client/shared/popup-layer.js), so the card would
+   * closes a menu window when another opens (client/shared/popups/popup-layer.js), so the card would
    * close the flyout under the pointer.
    */
   const FLY_ROW = '.se-fd-fly .se-fd-row[data-friend]';

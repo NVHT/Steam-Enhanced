@@ -148,7 +148,7 @@
   }
 
   /*
-   * The dock's menus (status, a friend's): the popup layer's menu (client/shared/popup-layer.js),
+   * The dock's menus (status, a friend's): the popup layer's menu (client/shared/popups/popup-layer.js),
    * in the page on the Library, in a popup window above a Store or Community page. It handles
    * keys and outside clicks itself.
    */
@@ -334,7 +334,7 @@
 
   /*
    * Over a browser page the flyout is drawn for real in a popup window (a popup-layer panel,
-   * client/shared/popup-layer.js): the dock's own element, in the main window, would sit under the
+   * client/shared/popups/popup-layer.js): the dock's own element, in the main window, would sit under the
    * page's browser view. Same markup and listeners as the dock's own. Returns false when no
    * window could open, and the dock's element shows instead.
    */

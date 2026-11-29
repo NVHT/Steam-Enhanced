@@ -448,7 +448,7 @@
 
     /*
      * Friends & Chat: a click opens its menu, a right-click shows or folds the dock at once; the
-     * other way round with "Click opens: Page" (client/shared/settings.js), read at each click
+     * other way round with "Click opens: Page" (client/shared/settings/settings.js), read at each click
      */
     const friendsPress = (event, secondary) => {
       const dock = window.__seFriendsDock;
@@ -622,7 +622,7 @@
   /*
    * Settings: one button at the rail's foot, opening Steam Settings, the theme's settings
    * (client/settings/theme/), Millennium and the Library Manager as a menu beside it, its foot on
-   * the button's (the popup layer's menu, client/shared/popup-layer.js): Steam's, the theme's and
+   * the button's (the popup layer's menu, client/shared/popups/popup-layer.js): Steam's, the theme's and
    * Millennium's in three groups, each row with its icon and a line on what it opens.
    */
   let settingsMenu = null;
@@ -668,7 +668,7 @@
   }
 
   /*
-   * "Menus open on hover" (client/shared/settings.js): resting on a foot button opens its menu,
+   * "Menus open on hover" (client/shared/settings/settings.js): resting on a foot button opens its menu,
    * whose leave-closer closes it as for a clicked one. One wait for the rail's foot.
    */
   const footHover = SE.hoverIntent((button, show) => show(), '--se-rail-hover-delay');
@@ -682,7 +682,7 @@
 
   /*
    * Home: a switch beside Friends & Chat between the theme's Home stage and Steam's own Home
-   * (the Home setting, client/shared/settings.js; client/home/stage/home-mode.js), its state the
+   * (the Home setting, client/shared/settings/settings.js; client/home/stage/home-mode.js), its state the
    * line under the icon as Friends & Chat shows the dock's. A right click opens the Home stage's
    * own settings menu while the stage shows (client/home/stage/stage-settings.js).
    */
@@ -815,7 +815,7 @@
   }
 
   /*
-   * Rail buttons (client/shared/settings.js): each one the setting turns off is marked
+   * Rail buttons (client/shared/settings/settings.js): each one the setting turns off is marked
    * data-se-rail-off (nav-rail.css hides it). The foot's buttons are placed by their number from
    * the bottom (--se-foot-n: the avatar 0, Settings 1, then these), renumbered past hidden ones.
    */

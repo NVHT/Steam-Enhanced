@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Game Recording: your last game with what Steam keeps of it (styles:
- * client/settings/pages-gamerecording.css, the card pages-hero.css).
+ * client/settings/dialog/pages/pages-gamerecording.css, the card pages-hero.css).
  *
  *   [ (your last game's art)                                     ]
  *   [ (video) Recording in the background                        ]

@@ -1,6 +1,6 @@
 /*
  * Steam Settings › Family: the Steam Families intro as a hero over your library's art (styles:
- * client/settings/pages.css, "Family").
+ * client/settings/dialog/pages/pages.css, "Family").
  *
  * The art is the capsules of the games you played last (what a family would share), in rows at
  * the hero's right, in the body holding the intro and its button (layout.js marks it

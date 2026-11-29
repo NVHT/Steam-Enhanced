@@ -1,6 +1,6 @@
 /*
  * The shelf picker on Steam's Home: a shelf's name (Steam's CollectionDropDown) opens the theme's
- * picker (SE.picker, client/shared/picker.js) in place of Steam's long dropdown: a search, the
+ * picker (SE.picker, client/shared/popups/picker.js) in place of Steam's long dropdown: a search, the
  * choices grouped (Steam's shelves, your collections, the library), each collection's game count,
  * the shelf's choice marked, and Remove shelf at the end (home-shelves.css draws it red). The
  * choices, their names (in Steam's language) and the change are Steam's own: read from the

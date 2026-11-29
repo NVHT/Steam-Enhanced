@@ -1,5 +1,5 @@
 /*
- * Theme setting (client/shared/settings.js): Rail labels, On. Each rail button's name under it
+ * Theme setting (client/shared/settings/settings.js): Rail labels, On. Each rail button's name under it
  * (.se-rail-label, stamped by client/header/header-actions.js), inside the rail's own width so
  * nothing beside it moves. The rail buttons' step grows by a label's height
  * (--se-rail-label-room, client/navigation/nav-rail.css): the page buttons' gap and the foot's

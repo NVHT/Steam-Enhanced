@@ -1,4 +1,4 @@
-/* Theme setting (client/shared/settings.js): Stage position, Corner. The Stage card at the
+/* Theme setting (client/shared/settings/settings.js): Stage position, Corner. The Stage card at the
    bottom right, where Steam puts its toasts: client/toasts/placement.js moves its window there
    and sets the right inset (`lift` in a work-area window, else the window's side pad). */
 #se-tst {

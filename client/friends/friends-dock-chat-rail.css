@@ -13,7 +13,7 @@
 }
 
 /*
- * The native popup (client/shared/popup-layer.js) changes only the containing surface. Chat/chip
+ * The native popup (client/shared/popups/popup-layer.js) changes only the containing surface. Chat/chip
  * appearance, dimensions, header spacing and control positions use the same rules (friends-dock-chat*.css).
  */
 .se-fdock.se-fd-popup-host {

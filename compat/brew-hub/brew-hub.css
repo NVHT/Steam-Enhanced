@@ -563,7 +563,7 @@
 /*
  * The plugin's buttons, as the row buttons on Themes (millennium.css). !important and the three
  * ids: the plugin's injected <style> (BrewHub's own frontend) sets these with !important, and
- * the settings dialog's DialogButton rules carry two ids (client/settings/controls.css and
+ * the settings dialog's DialogButton rules carry two ids (client/settings/dialog/controls.css and
  * layout.css, the theme's own).
  */
 .MillenniumSettings .bh-root .bh-btn:not(#se-none):not(#se-p2):not(#se-p3) {
@@ -811,7 +811,7 @@
 }
 
 /*
- * Details: Back and the title as a sub-page title (client/settings/layout.css), the item as the
+ * Details: Back and the title as a sub-page title (client/settings/dialog/layout.css), the item as the
  * "theme in use" card on Themes (picture | description, chips, actions), then the README.
  * The card is the grid's ::before, laid behind its rows: the title row stays outside it.
  */

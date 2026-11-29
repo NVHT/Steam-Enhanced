@@ -17,7 +17,7 @@
   // Steam's own source for a game's library art (core/runtime-art.js)
   const { libraryArt } = SE;
 
-  // The settings menu (client/shared/menu.js), under the names the Home's parts use
+  // The settings menu (client/shared/popups/menu.js), under the names the Home's parts use
   const M = SE.settingsMenu;
   Object.assign(ns, {
     closeMenu: M.close, menuGroup: M.group, menuHeight: M.height, menuOption: M.option, menuRadio: M.radio,

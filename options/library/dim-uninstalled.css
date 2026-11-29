@@ -1,5 +1,5 @@
 /*
- * Theme setting (client/shared/settings.js): Dim uninstalled games, On. A cover (LibraryItemBox
+ * Theme setting (client/shared/settings/settings.js): Dim uninstalled games, On. A cover (LibraryItemBox
  * .WYgDg9NyCcMIVuMyZ_NBC) whose game isn't installed (data-se-uninstalled, set by
  * client/library/cover-state.js) has its picture faded and greyed, everywhere covers show
  * (Home's shelves, collections); pointed at, or open beside its hover card

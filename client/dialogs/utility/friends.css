@@ -9,7 +9,7 @@
  * (Friends settings and group settings are paged settings dialogs, styled by the client/settings/ styles.)
  * Create group chat / invite friends: Steam's friend picker (FriendPicker, FriendPicker_Suggestions,
  * FriendPicker_SuggestedFriend, FriendPicker_ChosenFriend, DialogListBuilderInput; its rebuild:
- * client/dialogs/friend-picker.css); the name and nickname dialogs' error (nicknameError); the invite link
+ * client/dialogs/friends/friend-picker.css); the name and nickname dialogs' error (nicknameError); the invite link
  * (InviteFriendToChatDialog_LinkInput). Global class names, not hashed.
  */
 /*
@@ -585,7 +585,7 @@
 
 /*
  * Notification rows: Steam's table of events and their two ticks (Friends settings; a friend's
- * Notifications rebuilds its own, client/dialogs/friend-dialogs.css)
+ * Notifications rebuilds its own, client/dialogs/friends/friend-dialogs.css)
  */
 .FriendsSettingsNotificationRow:not(#se-none) {
   display: flex;
