@@ -27,21 +27,19 @@
      * The page's height comes with <body>'s ResizeObserver entries (pages grow after load: rows,
      * React routes), never a read: read in a frame callback, or even right after layout once
      * Steam's own ResizeObserver callbacks had redrawn, it paid the style pass of a page still
-     * being drawn on every growth. The scroll position is read in its scroll event (where the
-     * page is laid out), not on a growth; the ring is written after the next layout.
+     * being drawn on every growth. The scroll position is read after the next layout too: read
+     * in the scroll event it paid whatever the page had changed since (~180 ms over a profile's
+     * scroll, up to 25 ms a read); the ring is written there.
      */
     let pageH = 0;
-    let y = 0;
     const update = dom.afterLayout(() => {
+      const y = scrollY;
       const range = pageH - innerHeight;
       const progress = range > 0 ? Math.min(1, Math.max(0, y / range)) : 0;
       dom.setVar(button, '--se-scroll', progress.toFixed(4));
       button.toggleAttribute('data-shown', y > innerHeight * SHOW_AFTER);
     });
-    $.listen(window, 'scroll', () => {
-      y = scrollY;
-      update();
-    }, { passive: true });
+    $.listen(window, 'scroll', update, { passive: true });
     $.listen(window, 'resize', update, { passive: true });
     $.add(update.cancel);
 
@@ -49,14 +47,12 @@
     $.add(() => button.remove());
     const page = document.body ?? document.documentElement;
     // The page scrolls <body>'s box and its margins: those read once, in the first entry (right
-    // after a layout), as no site changes them later; the scroll too, for a page that opened
-    // already scrolled (no scroll event follows)
+    // after a layout), as no site changes them later
     let margins = null;
     const resize = new ResizeObserver(([entry]) => {
       if (margins === null) {
         const style = getComputedStyle(page);
         margins = (parseFloat(style.marginTop) || 0) + (parseFloat(style.marginBottom) || 0);
-        y = scrollY;
       }
       pageH = (entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height) + margins;
       update();
