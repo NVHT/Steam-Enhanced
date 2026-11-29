@@ -22,6 +22,9 @@
   /* Header */
   container-type: inline-size;
   position: relative;
+  /* Above the content's background, painted after it: the logo's drop shadow falls past the
+     art's foot, and was cut there in a line (the play bar, z 3 in the content, stays on top) */
+  z-index: var(--se-z-raised);
 }
 
 ._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP.NZMJ6g2iVnFsOOp-lDmIP:not(._1amMH3zqcKV3WYkLKNId8R) {
@@ -63,31 +66,30 @@
 }
 
 /*
- * Paint above the artwork and below the logo (z-index: 2). Drawn in TopCapsule, the logo's
- * parent: Steam's transform-style: preserve-3d on it (sp.css) makes it a stacking context, so
- * a shade on the Header painted over the whole capsule, the logo too.
+ * Steam's blurred copies of the art (ImgBlur, an img or a canvas: the one behind it, 130% tall,
+ * and the flipped reflection, ImgBlurBackdrop) hang below the art into the page. The art fills
+ * its box and fades out itself (below), so they only drew a band under it, kept from the game
+ * shown before.
  */
-._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  /* Overlap the page edge to hide gaps at fractional scroll offsets. */
-  bottom: -2px;
-  height: calc(62% + 2px);
-  z-index: var(--se-z-raised);
-  pointer-events: none;
-  background: linear-gradient(0deg,
-      var(--se-bg) 2px,
-      color-mix(in srgb, var(--se-bg) 78%, transparent) 28%,
-      color-mix(in srgb, var(--se-bg) 32%, transparent) 62%,
-      transparent 100%);
+._2gZXhRmKUk68pA28-5ZmGQ .HNbe3eZf6H7dtJ042x1vM.HSQWw9HUAP6jtA2OZjS-u {
+  display: none;
 }
 
-/* Move and size the logo's Done (ExitEditModeButton), a child of TopCapsule: above the shade */
-._2gZXhRmKUk68pA28-5ZmGQ button.i7jBC4aexUlu_modj8Jwm {
-  position: relative;
-  z-index: var(--se-z-raised-2);
+/*
+ * One page colour behind the hero and the content: Steam's Glassy body (a lighter gradient, sp.css)
+ * showed behind the art, then the content's --se-bg started under it in a hard line.
+ */
+._2Nq6ov7A1hGcHXVOXNt_OE ._3lDczhulqraStjCitLYJ1K._3FmxxjyWNHU1PrBGnBe6tm {
+  /* AppDetailsMain Body (Glassy) */
+  background: var(--se-bg);
+}
+
+/*
+ * No parallax: HighPerfMode (sp.css, div.HighPerfMode HeaderBackgroundImage) sets the art back in
+ * 3D so it scrolls at half speed; scrolled, its faded foot slid down under the content, cut off.
+ */
+._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP ._1IX7FPSY9Jb82KhBVBSkZa {
+  transform: none;
 }
 
 /* Steam caps the artwork container at 320px and its image at 1660px. */
@@ -107,14 +109,17 @@
   height: 100% !important;
   max-width: none !important;
   object-fit: contain !important;
-  /* No side fade (Steam's test_hero_image_mask.png): through it showed the blurred backdrop,
-     which Steam draws once and keeps from the game shown before (a band of its colours) */
-  -webkit-mask: none;
-  mask: none;
+  /*
+   * The art fades into the page itself, from a third down, easing out to nothing: a straight fade
+   * ending in flat colour reads as a line. The page shows through (its body is --se-bg, below).
+   * Steam's own mask (test_hero_image_mask.png) also faded the sides, onto its blurred copy.
+   */
+  -webkit-mask: linear-gradient(#000 34%, rgb(0 0 0 / .86) 46%, rgb(0 0 0 / .66) 57%, rgb(0 0 0 / .45) 67%, rgb(0 0 0 / .27) 76%, rgb(0 0 0 / .13) 84%, rgb(0 0 0 / .05) 91%, rgb(0 0 0 / .01) 96%, transparent);
+  mask: linear-gradient(#000 34%, rgb(0 0 0 / .86) 46%, rgb(0 0 0 / .66) 57%, rgb(0 0 0 / .45) 67%, rgb(0 0 0 / .27) 76%, rgb(0 0 0 / .13) 84%, rgb(0 0 0 / .05) 91%, rgb(0 0 0 / .01) 96%, transparent);
 }
 
 /*
- * The game logo (BoxSizer) above the shade. Where it sits is the Logo place setting: centred
+ * The game logo (BoxSizer) above the art. Where it sits is the Logo place setting: centred
  * above the play bar (options/library/logo-centred.css) or where Steam puts it.
  */
 ._2gZXhRmKUk68pA28-5ZmGQ ._2Eh7Soh97QONu_grMi2m66 {
