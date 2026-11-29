@@ -147,9 +147,10 @@
         part.className = name;
         text.append(part);
       }
-      text.firstChild.textContent = label;
       el.append(text);
     }
+    const labelEl = el.firstChild.firstChild;
+    if (labelEl.textContent !== label) labelEl.textContent = label;
     const valueEl = el.firstChild.lastChild;
     if (valueEl.textContent !== value) valueEl.textContent = value;
     if (tip) mark(el, 'data-se-tip', tip);
@@ -159,6 +160,7 @@
     let next = el.nextElementSibling;
     while (next?.classList.contains(SC_STAT)) next = next.nextElementSibling;
     if (el.parentNode !== row || (next && !next.id)) row.appendChild(el);
+    return el;
   }
 
   function placeShortcutStats() {
@@ -171,7 +173,52 @@
       const played = last >= 31536000 ? SE.day(last, { recent: true }) : 'Never';
       scStat(row, 'played', 'Last played', shortcut && !minutes ? played : '');
       scStat(row, 'program', 'Program', path.split(/[\\/]/).pop(), path);
+      placeCollection(row, props?.overview.appid);
     }
+  }
+
+  /*
+   * The game's collection as a stat (Collection over its name; in several, the first and "+2",
+   * every name in the tip), in place of Steam's pills on the banner (hidden: overview.css). Read
+   * as Steam's pills are, from its collection store: Hidden alone for a hidden game, else the
+   * user's own collections holding it. Clicked, it opens the (first) collection.
+   */
+  let collectionStore = null;
+  function collectionsOf(appid) {
+    collectionStore ||= SE.global('collectionStore');
+    const store = collectionStore;
+    if (!store || appid == null) return [];
+    if (store.BIsHidden?.(appid)) return [{ id: 'hidden', name: 'Hidden' }];
+    return [...(store.userCollections || [])]
+      .filter((c) => !store.BIsSystemCollectionId?.(c.id) && c.apps?.has(appid))
+      .map((c) => ({ id: c.id, name: c.displayName }));
+  }
+
+  const openCollection = (event) => {
+    if (event.type === 'keydown' && event.key !== 'Enter') return;
+    const id = event.currentTarget.dataset.seColl;
+    if (id) SE.navigate(`/library/collection/${encodeURIComponent(id)}`);
+  };
+  const linked = new WeakSet();
+
+  function placeCollection(row, appid) {
+    const list = SE.run(() => collectionsOf(appid)) || [];
+    const more = list.length - 1;
+    const el = scStat(
+      row,
+      'collection',
+      more > 0 ? 'Collections' : 'Collection',
+      list.length ? `${list[0].name}${more > 0 ? ` +${more}` : ''}` : '',
+      more > 0 ? list.map((c) => c.name).join(', ') : '',
+    );
+    if (!el) return;
+    el.dataset.seColl = String(list[0].id);
+    if (linked.has(el)) return;
+    linked.add(el);
+    el.setAttribute('role', 'link');
+    el.tabIndex = 0;
+    el.addEventListener('click', openCollection);
+    el.addEventListener('keydown', openCollection);
   }
 
   /*
@@ -330,43 +377,75 @@
   });
 
   /*
-   * The logo shrunk to the sample's size off the main thread: createImageBitmap decodes and scales
-   * a fetched file (a Blob) there, while from an <img> it works on the main thread. Drawn full
-   * size into the canvas, the decode and scale took ~140 ms of one idle callback, a long task.
-   * A file the fetch can't have (no CORS) is shrunk from the image itself.
+   * The art shrunk to `max` px on its long side, off the main thread: createImageBitmap decodes
+   * and scales a fetched file (a Blob) there, while from an <img> it works on the main thread.
+   * Drawn full size into the canvas, the decode and scale took ~140 ms of one idle callback, a
+   * long task. A file the fetch can't have (no CORS) is shrunk from the image itself. An image
+   * still loading (its size unknown) is fetched at `max` px wide, its height kept in proportion.
    */
-  async function sampleOf(img, source) {
-    const scale = Math.min(1, LOGO_SAMPLE / Math.max(img.naturalWidth, img.naturalHeight));
-    const size = {
-      resizeWidth: Math.max(1, Math.round(img.naturalWidth * scale)),
-      resizeHeight: Math.max(1, Math.round(img.naturalHeight * scale)),
-      resizeQuality: 'low',
-    };
+  async function sampleOf(img, source, max) {
+    const scale = img.naturalWidth ? Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)) : 0;
+    const size = scale
+      ? {
+        resizeWidth: Math.max(1, Math.round(img.naturalWidth * scale)),
+        resizeHeight: Math.max(1, Math.round(img.naturalHeight * scale)),
+        resizeQuality: 'low',
+      }
+      : { resizeWidth: max, resizeQuality: 'low' };
     try {
       const response = await fetch(source);
       if (response.ok) return await createImageBitmap(await response.blob(), size);
-    } catch { /* art that won't load: drawn uncropped */ }
+    } catch { /* a file the fetch can't have: shrunk from the image below */ }
     return createImageBitmap(img, size);
   }
 
-  function measureLogoCrop(bitmap) {
+  // A sample's pixels ({ data, width, height }), or null when the canvas can't be had
+  function pixelsOf(bitmap) {
     const { width, height } = bitmap;
     const canvas = Object.assign(document.createElement('canvas'), { width, height });
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    if (!ctx) {
-      bitmap.close();
-      return '';
-    }
-    let data;
     try {
+      if (!ctx) return null;
       ctx.drawImage(bitmap, 0, 0);
-      ({ data } = ctx.getImageData(0, 0, width, height));
+      return { data: ctx.getImageData(0, 0, width, height).data, width, height };
     } finally {
       // Free the backing stores now rather than at the next GC.
       canvas.width = canvas.height = 0;
       bitmap.close();
     }
+  }
 
+  /*
+   * measure(pixels) on the art shrunk to `max` px, in an idle callback (`idle: false`: at once, for
+   * a sample small enough to cost under a millisecond); null when the art can't be read. Steam may
+   * load remote artwork without CORS: an anonymous copy then gives pixel access.
+   */
+  async function readArt(img, source, max, measure, { idle = true } = {}) {
+    const read = async (from) => {
+      const bitmap = await sampleOf(from, source, max);
+      const run = () => {
+        const pixels = pixelsOf(bitmap);
+        return pixels ? measure(pixels) : null;
+      };
+      return idle ? whenIdle(run) : run();
+    };
+    try {
+      return await read(img);
+    } catch (error) {
+      if (error.name !== 'SecurityError') return null;
+    }
+    const copy = new Image();
+    copy.crossOrigin = 'anonymous';
+    copy.src = source;
+    try {
+      await copy.decode();
+      return await read(copy);
+    } catch {
+      return null;
+    }
+  }
+
+  function measureLogoCrop({ data, width, height }) {
     let left = width;
     let right = -1;
     let top = height;
@@ -392,26 +471,7 @@
     return insets.some(Boolean) ? `inset(${insets.map(value => `${value * 100}%`).join(' ')})` : '';
   }
 
-  async function readLogoCrop(img, source) {
-    try {
-      const bitmap = await sampleOf(img, source);
-      return await whenIdle(() => measureLogoCrop(bitmap));
-    } catch (error) {
-      if (error.name !== 'SecurityError') return '';
-    }
-
-    // Steam may load remote artwork without CORS. Try an anonymous copy for pixel access.
-    const copy = new Image();
-    copy.crossOrigin = 'anonymous';
-    copy.src = source;
-    try {
-      await copy.decode();
-      const bitmap = await sampleOf(copy, source);
-      return await whenIdle(() => measureLogoCrop(bitmap));
-    } catch {
-      return '';
-    }
-  }
+  const readLogoCrop = async (img, source) => (await readArt(img, source, LOGO_SAMPLE, measureLogoCrop)) || '';
 
   function sizeLogo(img) {
     const source = srcOf(img);
@@ -453,7 +513,7 @@
   }
 
   Object.assign(ns, {
-    LOGO_CROP, onLogoLoad, placeLabels, placeMoreNames, placePlayAction, placePlayBarIcons,
+    LOGO_CROP, onLogoLoad, readArt, placeLabels, placeMoreNames, placePlayAction, placePlayBarIcons,
     placeShortcutStats, placeStatKinds, placeStatus, sizeLogos, stopLogos,
   });
 })(window.__se);

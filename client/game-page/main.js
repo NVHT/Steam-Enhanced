@@ -13,8 +13,8 @@
  * Plain scripts, listed part by part in client/loader.js and run in this order, sharing
  * window.__seGamePageParts (values parts reassign live on its `live`): util.js
  * (shared helpers), achievements.js, layout.js, friends.js, activity.js, cards.js, page.js,
- * play-bar.js, logo-free.js, and this one, main.js, which runs every part's steps in one pass
- * per frame and undoes them all in destroy().
+ * play-bar.js, play-bar-links.js, logo-free.js, and this one, main.js, which runs every part's
+ * steps in one pass per frame and undoes them all in destroy().
  */
 ((SE) => {
   const ns = window.__seGamePageParts;
@@ -24,7 +24,7 @@
     LOGO_CROP, placeFreeLogos,
     onAnyScroll, onCommentPill, onEmoClick, onLogoLoad, onResizeTop, ownClasses, placeAchBanner,
     placeAchFeatured, placeAchIcons, placeAchRings, placeBadge, placeDlcAll, placeEmoDot,
-    placeFeedAchAll, placeFeedEvents, placeFeedShots, placeFriends, placeHeadingLinks,
+    placeFeedAchAll, placeFeedEvents, placeFeedShots, placeFriends, placeHeadingLinks, placeLinks,
     placeHideCommunity, placeLabels, placeLeftCards, placeMoreNames, placeNewsLink,
     placePlayAction, placePlayBarIcons, placeRatings, placeReviewPrompt, placeShortcutStats,
     placeStatKinds, placeStatus,
@@ -67,6 +67,7 @@
     [placeNewsLink, FEED],
     [placeReviewPrompt],
     [placePlayBarIcons],
+    [placeLinks],
     [placePlayAction],
     [placeStatKinds],
     [placeShortcutStats],
@@ -117,7 +118,11 @@
     // A card Steam adds (a page building in stages: DLC, achievements, the feed) is tagged and
     // measured in the same task, before it paints: through the throttled pass it showed a frame
     // or more on one grid row, over the others. Only childList inside the game pages' holder.
-    placer = SE.watch(layout, { sync: true, scope: `.${C.AppDetailsTransitionGroup}` });
+    // The links go into the bar in that task too: Steam's row under it otherwise showed a frame.
+    placer = SE.watch(() => {
+      layout();
+      placeLinks();
+    }, { sync: true, scope: `.${C.AppDetailsTransitionGroup}` });
     document.addEventListener('load', onLogoLoad, true);
     document.addEventListener('error', onLogoLoad, true);
     document.addEventListener('click', onEmoClick, true);
@@ -139,6 +144,7 @@
     'data-se-ach-ready',
     'data-se-has-link',
     'data-se-icon',
+    'data-se-links',
     'data-se-stat',
     'data-se-status',
     'data-se-bare',
@@ -199,6 +205,10 @@
       live.cmSizer?.disconnect();
       if (live.muteAll) document.removeEventListener('pointerout', live.muteAll, true);
       unbindTips();
+      live.linksMenu?.release();
+      live.linksMenu = undefined;
+      live.linkTips?.destroy();
+      live.linkTips = undefined;
       live.frShapes = new WeakMap(); // the marks go below: friends.js marks every avatar again
       cancelPass();
       clearTimeout(live.scrollTimer);

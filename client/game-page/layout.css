@@ -208,7 +208,7 @@
   translate: none !important;
   margin-inline: auto !important;
   margin-top: 0 !important;
-  margin-bottom: var(--se-space-1) !important;
+  margin-bottom: var(--se-space-5) !important;
 }
 
 /* LinksSection */
@@ -666,7 +666,7 @@
   /* Steam adds 10px after each MenuButton */
   border: 0 !important;
   border-radius: var(--se-radius-md) !important;
-  background: var(--se-surface-2) !important;
+  background: none !important;
   color: var(--se-text) !important;
   display: flex !important;
   align-items: center;
@@ -683,9 +683,12 @@
 }
 
 .lO1IF132jJ1gc9yz2HYvV ._21hXW2oDD7zvNsoOaW7Yob._2WaHZuAetbqENmqDthu3nl {
-  /* Favorited */
-  background: var(--se-accent-surface) !important;
+  /* Favorited: the heart in the accent, a tile only on hover */
   color: var(--se-accent) !important;
+}
+
+.lO1IF132jJ1gc9yz2HYvV ._21hXW2oDD7zvNsoOaW7Yob._2WaHZuAetbqENmqDthu3nl:hover {
+  background: var(--se-accent-surface) !important;
 }
 
 .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q- svg,

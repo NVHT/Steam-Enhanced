@@ -1,32 +1,130 @@
 /*
- * Game page › play bar: the floating bar, its stats, buttons and PLAY, and the compact bar.
+ * Game page › play bar: the open bar (PLAY between its buttons, the links' "⋯", the stats under
+ * it), PLAY's faces, the stats' icons and states, and the compact bar.
  * Game page styles load in client/loader.js's order.
  */
 
 /*
- * The bar floats over the banner's lower edge — frosted glass, sized to its
- * contents, the stats as icon + label + value with no tiles behind them.
+ * The bar sits open on the page, no card: PLAY, the stats as icon + label + value and the
+ * buttons straight on the banner's fade, sized to its contents.
  */
 ._3Yf8b2v5oOD8Wqsxu04ar._1U7LKpx70kEsz3jJwAFOi- ._3fLo166MlaNqP8r8tTyRz:not(#se-none) {
-  /* In-page PlayBar */
+  /* In-page PlayBar; !important: Steam's PlayBar (sp.css) paints its own background and shadow */
   height: auto !important;
-  border-radius: var(--se-radius-lg);
-  background: var(--se-glass-bar) !important;
-  backdrop-filter: var(--se-blur-bar) !important;
-  box-shadow: inset 0 0 0 1px var(--se-hairline), var(--se-shadow-md) !important;
+  background: none !important;
+  box-shadow: none !important;
 }
 
 ._3Yf8b2v5oOD8Wqsxu04ar._1U7LKpx70kEsz3jJwAFOi- ._3Y87YQY56ZCOqhgcZFaDc5:not(#se-none) {
   padding: var(--se-space-3) var(--se-space-3) var(--se-space-3) var(--se-space-3) !important;
 }
 
+/*
+ * Two rows, centred under the logo: Favorite and Manage, PLAY, then Controller (and any plugin's
+ * buttons) and the links' "⋯" (play-bar-links.js) on the first, PLAY on its middle whatever the
+ * game has; the stats centred under it. Steam's Row holds ActionSection, StatusAndStats and
+ * RightControls > AppButtonsContainer; the two containers give their buttons to the Row
+ * (display: contents) so one flex line orders them round PLAY.
+ */
 ._1U7LKpx70kEsz3jJwAFOi- ._9EHg918wH6CQCQlD5PWOO:not(#se-none) {
-  gap: var(--se-space-5);
-  flex-wrap: nowrap;
+  /* Row */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--se-space-4) var(--se-space-1);
+}
+
+/* !important: layout.css sets both containers' display: flex with !important */
+._1U7LKpx70kEsz3jJwAFOi- ._1EAxK56o5a9Nieu5HYkJ4k:not(#se-none),
+._1U7LKpx70kEsz3jJwAFOi- .lO1IF132jJ1gc9yz2HYvV:not(#se-none) {
+  /* RightControls, AppButtonsContainer */
+  display: contents !important;
+}
+
+/* Right of PLAY: Controller, a plugin's buttons; then "⋯" */
+._1U7LKpx70kEsz3jJwAFOi- ._1EAxK56o5a9Nieu5HYkJ4k > *:not(#se-none),
+._1U7LKpx70kEsz3jJwAFOi- .lO1IF132jJ1gc9yz2HYvV > *:not(#se-none) {
+  order: 4;
+}
+
+/* Left of PLAY: Favorite, then Manage */
+._1U7LKpx70kEsz3jJwAFOi- .lO1IF132jJ1gc9yz2HYvV > ._21hXW2oDD7zvNsoOaW7Yob:not(#se-none),
+._1U7LKpx70kEsz3jJwAFOi- .lO1IF132jJ1gc9yz2HYvV > :has(._21hXW2oDD7zvNsoOaW7Yob):not(#se-none) {
+  /* FavoriteButton */
+  order: 1;
+}
+
+._1U7LKpx70kEsz3jJwAFOi- .lO1IF132jJ1gc9yz2HYvV > ._3oddBTkj_FjknCgBnPqcmQ:not(#se-none) {
+  /* MenuButtonContainer (Manage) */
+  order: 2;
 }
 
 ._1U7LKpx70kEsz3jJwAFOi- ._1YbtIWcfkQJOysLXQbwzRf:not(#se-none) {
-  flex: 0 1 auto !important;
+  /* StatusAndStats: a line of its own; !important: layout.css sets flex: 1 1 auto with !important */
+  order: 6;
+  flex: 1 1 100% !important;
+  justify-content: center;
+}
+
+/* The links: a ghost button as the bar's own, opening them as a menu */
+.se-links-more {
+  order: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--se-radius-md);
+  background: none;
+  color: var(--se-text);
+  cursor: pointer;
+  transition: background-color var(--se-dur-fast) var(--se-ease-standard), color var(--se-dur-fast) var(--se-ease-standard);
+}
+
+.se-links-more::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--se-icon-dots-light) center / contain no-repeat;
+}
+
+.se-links-more:hover,
+.se-links-more[aria-expanded="true"] {
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  color: var(--se-text-strong);
+}
+
+.se-links-more:active {
+  transform: scale(var(--se-press-scale));
+}
+
+.se-links-more:focus-visible {
+  outline: var(--se-focus-outline);
+  outline-offset: var(--se-focus-offset);
+}
+
+/*
+ * Steam's links row, once the bar holds the links: kept laid out (out of flow, as wide as the
+ * page) so Steam still counts every link as shown and its handlers stay live, but not drawn.
+ * !important: layout.css places the row in the grid with !important.
+ */
+._27RcNu8aXKBpYkHcNNrt-X > ._3-V8vjmrwuJM6Ws3tsjFJj[data-se-links] {
+  /* LinksSection */
+  position: absolute;
+  inset-inline: 0;
+  height: 0;
+  margin: 0 !important;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* GameStat and DetailsSection (cloud): no tile, an even 24 px apart (see below) */
@@ -431,6 +529,25 @@
   --se-stat-icon: var(--se-icon-folder);
 }
 
+/* The game's collection (play-bar.js): a link to it, lit and pressed as Steam's clickable stats */
+._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA[data-se-sc="collection"] {
+  --se-stat-icon: var(--se-icon-folder);
+  cursor: pointer;
+}
+
+._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA[data-se-sc="collection"]:hover::before {
+  background: var(--se-accent);
+}
+
+._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA[data-se-sc="collection"]:active {
+  transform: scale(var(--se-press-scale));
+}
+
+._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA[data-se-sc="collection"]:focus-visible {
+  outline: var(--se-focus-outline);
+  outline-offset: var(--se-focus-offset);
+}
+
 .se-sc-stat-text {
   display: flex;
   flex-direction: column;
@@ -543,7 +660,7 @@
   display: none !important;
 }
 
-/* Every button: a 40 px tile with its icon in the middle */
+/* Every button: a 40 px ghost button with its icon in the middle (a tile on hover, layout.css) */
 .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-:not(#se-none),
 .lO1IF132jJ1gc9yz2HYvV ._21hXW2oDD7zvNsoOaW7Yob:not(#se-none) {
   align-items: center !important;
@@ -557,12 +674,13 @@
  * everything else.
  */
 ._1U7LKpx70kEsz3jJwAFOi- ._2zxzStp5qY5M1evOm8keES:not(#se-none) {
-  /* ActionSection */
+  /* ActionSection: between Manage and Controller, a step clear of both */
+  order: 3;
   height: auto !important;
   align-self: center !important;
   display: flex;
   align-items: center;
-  margin: 0 !important;
+  margin: 0 var(--se-space-3) !important;
 }
 
 /* PLAY: the triangle and the word centered together, both white */
@@ -686,20 +804,4 @@
 ._39RheXihcN6H2k2muQTjkI ._3rpUkswF6xc_ste4Ros_xM:not(#se-none) {
   font: 600 var(--se-fs-md)/1.2 var(--se-font) !important;
   color: var(--se-text) !important;
-}
-
-/* Links: Overview · Store Page · DLC · Community Hub… */
-._3-V8vjmrwuJM6Ws3tsjFJj {
-  /* LinksSection */
-  padding: 0 !important;
-}
-
-/* The wrappers (InnerContainer, InnerContainerLower2): no box of their own */
-._3-V8vjmrwuJM6Ws3tsjFJj > div,
-._3-V8vjmrwuJM6Ws3tsjFJj ._1Ak5Eixho9KoGUXjyp1zKD,
-._3-V8vjmrwuJM6Ws3tsjFJj ._2ESi7WxCzXVx5-FsveYJ1f {
-  background: none !important;
-  box-shadow: none !important;
-  border: 0 !important;
-  padding: 0 !important;
 }

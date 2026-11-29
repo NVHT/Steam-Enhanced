@@ -66,7 +66,6 @@
   --se-review-positive: #7cc4ff;
   /* Status accents beyond the core set */
   --se-broadcast: #9c8fd4;
-  --se-hidden: #edc4fd;
   /* Notification and toast kinds */
   --se-kind-violet: #b08cff;
   --se-kind-teal: #5fd4c4;
@@ -105,7 +104,6 @@
   --se-blur-chip: blur(10px) saturate(1.4);
   --se-blur-panel: blur(16px);
   --se-blur-scrim: blur(6px); /* the page dimmed behind a dialog (client and web) */
-  --se-glass-bar: color-mix(in srgb, var(--se-bg) 72%, transparent); /* a bar floating over art (the game page's play bar) */
   --se-blur-bar: blur(18px) saturate(1.15);
   --se-blur-glow: blur(28px) saturate(1.2); /* a small picture blown up into a soft glow (a game's capsule as its hero) */
   --se-blur-ambient: blur(48px); /* a picture blurred into its own backdrop (the Home stage's fill) */
