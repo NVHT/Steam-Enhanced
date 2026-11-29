@@ -34,8 +34,8 @@
 
 /* One box for every logo, shrinking on narrow game pages; !important beats Steam's size rules */
 ._2gZXhRmKUk68pA28-5ZmGQ ._2Eh7Soh97QONu_grMi2m66 img._3NBxSLAZLbbbnul8KfDFjw {
-  width: min(580px, 78cqw) !important;
-  height: min(172px, 23cqw) !important;
+  width: min(760px, 78cqw) !important;
+  height: min(225px, 30cqw) !important;
   max-width: none !important;
   max-height: none !important;
   object-view-box: var(--se-logo-crop, none) !important;
