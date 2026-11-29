@@ -11,7 +11,7 @@
   left: 50% !important;
   right: auto !important;
   top: auto !important;
-  bottom: calc(var(--se-gp-overlap) + 2px) !important;
+  bottom: 0 !important;
   transform: translateX(-50%);
 }
 

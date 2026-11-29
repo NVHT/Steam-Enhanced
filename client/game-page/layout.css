@@ -4,7 +4,7 @@
  * Dissolves Steam's nested two-column wrappers (`display: contents`) into a
  * unified CSS Grid where left-column cards (dock width) and right-column sections
  * stack independently via measured `--se-span` row spans. Styles the hero
- * banner, floating play bar, link pills, game
+ * banner, play bar, link pills, game
  * info summary, achievements, Friends Who Play tabs, left-column grids (DLC,
  * trading cards, screenshots, Workshop), and the activity feed. Paired with
  * `client/game-page/main.js` and its parts.
@@ -14,13 +14,9 @@
  */
 /*
  * Banner
- * A taller banner, the game's logo centered near its
- * bottom, the play bar floating over its lower edge, the art fading into the page.
+ * A taller banner, the game's logo centered near its bottom, the art fading into the page and
+ * the play bar under it, clear of the art and the logo.
  */
-:root {
-  --se-gp-overlap: 52px;
-  /* How far the play bar rises into the banner */
-}
 
 ._2gZXhRmKUk68pA28-5ZmGQ {
   /* Header */
@@ -190,7 +186,7 @@
   grid-column: 1 !important;
   align-self: start;
   order: 0;
-  margin-top: calc(-1 * var(--se-gp-overlap, 52px)) !important;
+  margin-top: 0 !important;
 }
 
 ._27RcNu8aXKBpYkHcNNrt-X > ._3Yf8b2v5oOD8Wqsxu04ar._1U7LKpx70kEsz3jJwAFOi- {
@@ -206,7 +202,7 @@
   inset: auto !important;
   translate: none !important;
   margin-inline: auto !important;
-  margin-top: calc(-1 * var(--se-gp-overlap, 52px)) !important;
+  margin-top: 0 !important;
   margin-bottom: var(--se-space-1) !important;
 }
 
