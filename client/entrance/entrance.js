@@ -258,6 +258,7 @@
     const hero = SE.art.img(game.hero, 'se-hs-hero');
     // The blurred fill (the stage's and the splash's ambient) paints whichever copy loaded
     hero.addEventListener('load', () => {
+      if (hero.parentNode !== layer) return; // replaced while it loaded: the game before this one's
       const url = `url(${JSON.stringify(hero.currentSrc)})`;
       layer.style.setProperty('--se-hs-art', url);
       el.style.setProperty('--ent-art', url);
@@ -273,7 +274,7 @@
     if (game.logo.length) {
       const img = SE.art.img(game.logo, 'se-ent-logo-img', () => img.remove());
       img.addEventListener('load', () => {
-        el.dataset.logo = '';
+        if (img.parentNode === logo) el.dataset.logo = '';
       }, { once: true });
       logo.append(img);
     }
@@ -292,8 +293,10 @@
     el.dataset.game = 'new';
   };
 
-  // Steam has no event for its app list arriving, so this asks until it's there
+  // Steam has no event for its app list arriving, so this asks until it's there; asked until the
+  // live list has spoken, a remembered game drawn meanwhile included
   let waiting = null;
+  let checked = false;
   const tryGame = () => {
     const store = SE.appStore();
     if (!SE.run(() => store.allApps.length)) return;
@@ -318,11 +321,12 @@
     } else if (!game) {
       firstRun();
     }
+    checked = true;
     waiting?.disconnect();
     waiting = null;
   };
   tryGame();
-  if (!el.dataset.game) waiting = SE.poll(tryGame, 150);
+  if (!checked) waiting = SE.poll(tryGame, 150);
   later(firstRun, FIRST_RUN_MS);
 
   /* ---------- Finish: Ready, then the art into Home's stage ---------- */

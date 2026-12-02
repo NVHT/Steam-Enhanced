@@ -346,7 +346,7 @@ html[data-se-login="chooser"] .se-startup-bg::after {
 }
 
 [data-se-si="qr-help"] a:hover {
-  color: #a8d8ff;
+  color: var(--se-accent-hover);
 }
 
 /* The links at the window's foot (so an error line under the form can't push them): help · create one */
@@ -403,7 +403,7 @@ html[data-se-login="chooser"] .se-startup-bg::after {
 }
 
 [data-se-si="create-link"]:hover {
-  color: #a8d8ff;
+  color: var(--se-accent-hover);
 }
 
 /*

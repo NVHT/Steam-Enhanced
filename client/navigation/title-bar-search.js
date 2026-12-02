@@ -167,9 +167,16 @@
     searchInput = searchBar.querySelector('input');
     filtersBtn = searchBar.querySelector('.se-title-filters');
     let lastTypedAt = 0;
+    // Left on purpose (Escape, Enter, Tab): no focus taken back until the next letter
+    let left = false;
+
+    const leaveSearch = () => {
+      left = true;
+      searchInput.blur();
+    };
 
     const retainSearchFocus = () => {
-      if (document.activeElement === searchInput || !searchInput.isConnected) return;
+      if (left || document.activeElement === searchInput || !searchInput.isConnected) return;
       const caretPos = searchInput.value.length;
       searchInput.focus({ preventScroll: true });
       try {
@@ -180,6 +187,7 @@
     searchInput.addEventListener('input', () => {
       const value = searchInput.value;
       lastTypedAt = performance.now();
+      left = false;
       searchBar.classList.toggle('se-has-text', !!value);
       if (window.__seDownloads?.library) {
         cancelMountWait();
@@ -211,11 +219,13 @@
         const downloads = window.__seDownloads;
         if (downloads?.library) downloads.searchGames('');
         else setNativeSearchValue('');
-        searchInput.blur();
+        leaveSearch();
+      } else if (event.key === 'Tab') {
+        left = true;
       } else if (event.key === 'Enter') {
         const downloads = window.__seDownloads;
         if (downloads?.library) {
-          if (downloads.openFirstGame()) searchInput.blur();
+          if (downloads.openFirstGame()) leaveSearch();
           return;
         }
         // The list filtered by everything typed first
@@ -223,7 +233,7 @@
         const firstRow = document.querySelector(GAME_ROW);
         if (firstRow) {
           firstRow.click();
-          searchInput.blur();
+          leaveSearch();
         }
       }
     });

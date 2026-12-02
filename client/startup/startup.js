@@ -442,8 +442,11 @@
   };
 
   const check = () => {
-    if (document.querySelector(`.${CLS.statusBox}`)) startPolling();
-    else if (detectLoginScreen()) update();
+    if (document.querySelector(`.${CLS.statusBox}`)) {
+      // Back from a login screen, its mark still on: drawn now, not at the running poll's next pass
+      if (poller && docRoot.hasAttribute('data-se-login')) update();
+      else startPolling();
+    } else if (detectLoginScreen()) update();
     else if (poller || lockup || bgLayer || docRoot.hasAttribute('data-se-startup')) {
       resetStartupState();
     }
