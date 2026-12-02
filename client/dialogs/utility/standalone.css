@@ -465,7 +465,11 @@
   color: var(--se-text-strong);
   text-decoration: underline;
   text-underline-offset: 3px;
-  outline: none;
+}
+
+._10bN3WMeG0xP9KCqsxx7ea a:focus-visible:not(#se-none) {
+  outline: var(--se-focus-outline);
+  outline-offset: var(--se-focus-offset);
 }
 
 ._10bN3WMeG0xP9KCqsxx7ea ._392iEmqj65Eac9ealm4Pmi:not(#se-none) {
@@ -566,7 +570,7 @@
 ._1Ve4VFO2EEkeNZdel_Asky:focus-within:not(#se-none) {
   box-shadow: none;
   outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
+  outline-offset: calc(-1 * var(--se-focus-offset));
 }
 
 ._1Ve4VFO2EEkeNZdel_Asky > .ProseMirror:not(#se-none) {

@@ -466,7 +466,7 @@ html[data-se-ov] .se-ov-avatar[data-away] {
 }
 
 html[data-se-ov] .se-ov-avatar[data-status='online'][data-away] {
-  --se-ov-ring: color-mix(in srgb, var(--se-online) 50%, transparent);
+  --se-ov-ring: var(--se-away);
 }
 
 .se-ov-avatar img {

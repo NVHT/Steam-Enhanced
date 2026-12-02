@@ -202,13 +202,13 @@
   mask: var(--se-ic) center / 18px 18px no-repeat;
 }
 
+/* PageListItem_Title */
 ._2PPbMrzl8PKBwpkjYs9b0i {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* PageListItem_Title */
 ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7 ._2PPbMrzl8PKBwpkjYs9b0i {
   color: var(--se-text) !important;
 }

@@ -274,7 +274,15 @@
   color: var(--se-accent);
 }
 
+/* The hit area grows to --se-hit around the 30px button; the look stays */
+.se-eula-jump::after {
+  content: '';
+  position: absolute;
+  inset: calc((30px - var(--se-hit)) / 2) 0;
+}
+
 .se-eula-jump {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--se-space-1);

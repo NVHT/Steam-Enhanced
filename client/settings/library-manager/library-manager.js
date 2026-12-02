@@ -150,18 +150,8 @@
   // SE.reloadUI asks first during a voice call (header-shortcuts.js, main window); Steam's own
   // reload from any window that has it otherwise
   function reloadSteam() {
-    if (SE.reloadUI) {
-      SE.reloadUI();
-      return;
-    }
-    for (const o of [window, ...SE.owners()]) {
-      try {
-        if (o.SteamClient?.Browser?.RestartJSContext) {
-          o.SteamClient.Browser.RestartJSContext();
-          return;
-        }
-      } catch { /* Steam's window API refused (window closed or call missing): nothing to do */ }
-    }
+    if (SE.reloadUI) SE.reloadUI();
+    else SE.steamCall('Browser', 'RestartJSContext');
   }
 
   function build(bar) {

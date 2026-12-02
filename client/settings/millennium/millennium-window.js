@@ -219,11 +219,11 @@
       }
       return Promise.reject(new Error('Millennium is not reachable'));
     },
-    openLibraryManager(target) {
+    openLibraryManager() {
       yieldToManager();
       const v = getManagerContext();
       if (typeof v?.openMenu === 'function') {
-        v.openMenu(target?.theme ? { theme: target.theme } : undefined);
+        v.openMenu();
       } else {
         try {
           document.dispatchEvent(
@@ -994,7 +994,7 @@
     // A theme dialog over the main window in Steam's frame (client/dialogs/changelog.js)
     themeDialog,
     showError,
-    openLibraryManager: (target) => millBridge.openLibraryManager(target),
+    openLibraryManager: () => millBridge.openLibraryManager(),
     yieldToManager,
     windows: () => millBridge.windows(),
     destroy() {

@@ -178,7 +178,7 @@
 }
 
 .FriendPicker_SuggestedFriend .friend.awayOrSnooze {
-  --se-pk-ring: color-mix(in srgb, var(--se-online) 50%, transparent);
+  --se-pk-ring: var(--se-away);
 }
 
 .FriendPicker_SuggestedFriend .friend.ingame {
@@ -833,11 +833,11 @@ input.InviteFriendToChatDialog_LinkInput:not(#se-none) {
   color: var(--se-text) !important;
 }
 
+/* NavItems */
 .xSTLmzylFJdIfak7ZdhuA .MWzjHR-uqa-svGrdXYfUl {
   gap: var(--se-space-half);
 }
 
-/* NavItems */
 .xSTLmzylFJdIfak7ZdhuA .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV {
   /* NavItem */
   display: flex;

@@ -45,6 +45,7 @@
   color: inherit !important;
 }
 
+/* Rule → spacer */
 .CFTLX2wIKOK3hNV-fS7_V ._3_uaa39SNrhTAYH7hF9tbE ._2iZ4o1LliFQ93guDcyj81Q:not(#se-none) {
   flex: 1 1 auto !important;
   height: 0 !important;
@@ -54,7 +55,7 @@
   visibility: hidden;
 }
 
-/* Rule → spacer */
+/* SortingDropDown */
 .CFTLX2wIKOK3hNV-fS7_V ._3_uaa39SNrhTAYH7hF9tbE ._1tBzypb5E2AwNuBuVns9Hl {
   display: flex !important;
   align-items: center !important;
@@ -65,7 +66,6 @@
   text-transform: none !important;
 }
 
-/* SortingDropDown */
 .CFTLX2wIKOK3hNV-fS7_V ._3_uaa39SNrhTAYH7hF9tbE ._1tBzypb5E2AwNuBuVns9Hl[data-se-sortlabel]::before {
   content: attr(data-se-sortlabel);
   font: 600 var(--se-fs-base) var(--se-font);
@@ -102,6 +102,7 @@
   color: var(--se-text-strong) !important;
 }
 
+/* Carat after the text */
 .CFTLX2wIKOK3hNV-fS7_V ._2ddeJfhiG4hmAfqvi1FL6X > svg:first-child {
   order: 2;
   width: 12px !important;
@@ -111,12 +112,11 @@
   fill: currentColor;
 }
 
-/* Carat after the text */
+/* Decorative sort icon */
 .CFTLX2wIKOK3hNV-fS7_V ._2ddeJfhiG4hmAfqvi1FL6X .jewgwEvvtdAvjtgVEX2Mh {
   display: none !important;
 }
 
-/* Decorative sort icon */
 .CFTLX2wIKOK3hNV-fS7_V ._2ddeJfhiG4hmAfqvi1FL6X div,
 .CFTLX2wIKOK3hNV-fS7_V ._2ddeJfhiG4hmAfqvi1FL6X span {
   font: inherit !important;
@@ -251,13 +251,13 @@
 }
 
 .CFTLX2wIKOK3hNV-fS7_V ._1ku9Muh0bHhu-FFjExoVL3 button.O_nD7TklmaIZ80TPx3rjt:first-child._19KE2KdEXIYl3OB0p1Y59k:not(#se-none):not(#se-ab) {
-  background: color-mix(in srgb, var(--se-danger) 14%, transparent) !important;
-  color: var(--se-danger-text) !important;
+  background: var(--se-danger-btn-bg) !important;
+  color: var(--se-danger-btn-fg) !important;
 }
 
 .CFTLX2wIKOK3hNV-fS7_V ._1ku9Muh0bHhu-FFjExoVL3 button.O_nD7TklmaIZ80TPx3rjt:first-child._19KE2KdEXIYl3OB0p1Y59k:not(#se-none):not(#se-ab):hover {
-  background: color-mix(in srgb, var(--se-danger) 24%, transparent) !important;
-  color: var(--se-danger-text) !important;
+  background: var(--se-danger-btn-bg-hover) !important;
+  color: var(--se-danger-btn-fg-hover) !important;
 }
 
 .CFTLX2wIKOK3hNV-fS7_V ._1ku9Muh0bHhu-FFjExoVL3 button.O_nD7TklmaIZ80TPx3rjt:last-child._19KE2KdEXIYl3OB0p1Y59k:not(#se-none):not(#se-ab):hover {
@@ -282,7 +282,7 @@
 }
 
 .CFTLX2wIKOK3hNV-fS7_V ._1O1Jq87hokErcc093uvh6L {
-  /* Steam's 98×45 (a header's shape) for every row's picture, never squeezed by the row */
+  /* AppBodyPortrait: Steam's 98×45 (a header's shape) for every row's picture, never squeezed by the row */
   flex: none;
   width: 98px;
   height: 45px;
@@ -298,13 +298,12 @@
   object-fit: cover;
 }
 
-/* portrait */
+/* AppName */
 .CFTLX2wIKOK3hNV-fS7_V .YxhO6W2VNKG69k4WqIrip {
   font: 600 var(--se-fs-md) var(--se-font) !important;
   color: var(--se-text) !important;
 }
 
-/* AppName */
 .CFTLX2wIKOK3hNV-fS7_V ._g4ceYb5tVuSmXg0aNEdR,
 .CFTLX2wIKOK3hNV-fS7_V ._1L9a0QuKYIDA8pw0ztz0tr {
   font: 500 var(--se-fs-sm) var(--se-font) !important;

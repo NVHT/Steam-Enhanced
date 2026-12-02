@@ -32,7 +32,7 @@
 }
 
 .se-friend-head[data-state="away"] {
-  --se-friend-ring: color-mix(in srgb, var(--se-online) 50%, transparent);
+  --se-friend-ring: var(--se-away);
 }
 
 .se-friend-head[data-state="ingame"] {

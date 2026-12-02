@@ -80,6 +80,16 @@
     return node;
   };
 
+  // The hovered switch's part lit: its tile or row, or the note for the taskbar's own options
+  let hovered = null;
+  function light(v) {
+    SE.attr(v.root, 'data-focus', hovered ? '' : null);
+    for (const node of v.root.querySelectorAll('[data-se-tray-option]')) {
+      SE.attr(node, 'data-lit', node.dataset.seTrayOption === hovered ? '' : null);
+    }
+    SE.attr(v.note, 'data-lit', hovered && TASKBAR_ONLY.has(hovered) ? '' : null);
+  }
+
   function draw(v, rows) {
     const key = JSON.stringify(rows);
     if (key === v.key) return;
@@ -92,6 +102,7 @@
     SE.attr(v.pages, 'data-empty', tiles.length ? null : '');
     v.exit.textContent = rows.Exit?.label || '';
     v.exit.dataset.seTrayOption = 'AlwaysExit';
+    light(v); // the tiles are new: the switch just pressed is still hovered
   }
 
   const views = new Set();
@@ -131,20 +142,12 @@
   // Steam's switches flip their On class
   const watcher = SE.watch(sync, { scope: PAGE, attributes: ['class'], throttle: 50, ignore });
 
-  // The hovered switch's part lit: its tile or row, or the note for the taskbar's own options
-  let hovered = null;
   const onOver = (event) => {
     const field = event.target.closest?.(`[data-se-jl] ${ns.FIELD}`);
     const option = field ? optionOf(field) : null;
     if (option === hovered) return;
     hovered = option;
-    for (const v of views) {
-      SE.attr(v.root, 'data-focus', option ? '' : null);
-      for (const node of v.root.querySelectorAll('[data-se-tray-option]')) {
-        SE.attr(node, 'data-lit', node.dataset.seTrayOption === option ? '' : null);
-      }
-      SE.attr(v.note, 'data-lit', option && TASKBAR_ONLY.has(option) ? '' : null);
-    }
+    for (const v of views) light(v);
   };
   document.addEventListener('pointerover', onOver);
 

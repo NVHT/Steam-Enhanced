@@ -235,6 +235,23 @@ button.se-about,
   display: none;
 }
 
+/* Refresh and Restart: their hit areas grow to --se-hit around the 22px buttons; the look stays */
+.se-about-refresh,
+.se-about-restart-chip {
+  position: relative;
+}
+
+.se-about-refresh::after,
+.se-about-restart-chip::after {
+  content: '';
+  position: absolute;
+  inset: calc((22px - var(--se-hit)) / 2) 0;
+}
+
+.se-about-refresh::after {
+  inset-inline: calc((22px - var(--se-hit)) / 2);
+}
+
 .se-about-refresh {
   width: 22px;
   height: 22px;

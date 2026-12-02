@@ -104,7 +104,18 @@
   color: var(--se-label-color) !important;
 }
 
+/* The hit area grows to --se-hit around the 30px button, under its icon (Steam's tooltip listens
+   there); the look stays */
+.vaNI84b_TV6hw20mhGl_d ._2pnPQKKjSPKgzPwlaXMqu_::after {
+  content: '';
+  position: absolute;
+  inset: calc((30px - var(--se-hit)) / 2);
+  z-index: var(--se-z-under);
+}
+
 .vaNI84b_TV6hw20mhGl_d ._2pnPQKKjSPKgzPwlaXMqu_:not(#se-none) {
+  position: relative;
+  isolation: isolate;
   display: flex !important;
   align-items: center;
   justify-content: center;

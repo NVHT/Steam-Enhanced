@@ -131,7 +131,7 @@
 }
 
 .se-fpick-row[data-state="away"] .se-fpick-av {
-  --se-fpick-ring: color-mix(in srgb, var(--se-online) 50%, transparent);
+  --se-fpick-ring: var(--se-away);
 }
 
 .se-fpick-row[data-state="ingame"] .se-fpick-av {

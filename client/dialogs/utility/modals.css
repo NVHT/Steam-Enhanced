@@ -1,14 +1,9 @@
 /*
  * Utility dialogs › secondary client modals: Game Launching, the media viewer, Share/Export,
- * Cloud conflict.
+ * Uninstall, Cloud conflict.
  * Utility dialog styles load in order: base, servers, media, library-tools, modals, friends, standalone.
  */
 
-/*
- * Secondary client modals: Game Launching, Media Viewer, Share/Export,
- * Uninstall, Cloud Conflict, Friends & Chat utility popups, Game Info,
- * Pending Gifts, Remote Play pairing, Shutdown, Linux Runtime, and Steam Input.
- */
 /*
  * Game launching
  * GameLaunchingDialog._2KQRlxOL0nH2Mx4tAGxQQr (a DialogContent), Layout._1ONMa3won-P2Oau-Pa97x8, LeftColumn
@@ -705,7 +700,7 @@ button.O5IopE9S2tZ4CgKGn9YWh._1JjlCEet0U46IH_bumoD0j:not(#se-none):hover {
   object-fit: cover;
 }
 
-/* A group's tiled avatars: keep their grid, just inside the circle */
+/* A group's tiled avatars: keep their grid, just inside the rounded square */
 ._2FUmWtFyO-djtMKkN50SdM ._2FSFfo_7hsy-5sb7I_zgDK > :first-child :has(> img + img):not(#se-none) {
   display: flex !important;
 }

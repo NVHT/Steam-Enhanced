@@ -13,8 +13,8 @@
 
 /*
  * WhatsNewSettingsContainer is Steam's ModalPosition, the whole window (842 × 720): clear. The
- * sheet is its ModalPosition_Content (corners and edge: the modal frame in dialogs.css), filling
- * the window; the form scrolls when it holds more.
+ * sheet is its ModalPosition_Content (corners and edge: the modal frame in dialogs-rebuilt.css),
+ * filling the window; the form scrolls when it holds more.
  */
 ._2JKpGzeAiwmBdY73bfRXz- {
   background: none !important;

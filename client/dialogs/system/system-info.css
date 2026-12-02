@@ -360,30 +360,34 @@ button.se-sysinfo:focus-visible {
 .se-sysreport-filter {
   flex: none;
   width: 168px;
-  height: 28px;
+  height: var(--se-search-h);
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--se-space-1);
-  padding: 0 var(--se-space-1) 0 var(--se-space-2);
-  border-radius: var(--se-radius-pill);
-  background: var(--se-field);
-  box-shadow: var(--se-edge);
-  color: var(--se-text-faint);
+  gap: var(--se-search-gap);
+  padding: 0 var(--se-space-1) 0 var(--se-search-pad); /* the clear button sits at its end */
+  border-radius: var(--se-search-radius);
+  background: var(--se-search-bg);
+  box-shadow: var(--se-search-edge);
+  color: var(--se-search-icon-color);
   cursor: text;
   -webkit-app-region: no-drag;
   transition: box-shadow var(--se-dur) var(--se-ease);
 }
 
+.se-sysinfo-filter:hover,
+.se-sysreport-filter:hover {
+  box-shadow: var(--se-search-edge-hover);
+}
+
 .se-sysinfo-filter:focus-within,
 .se-sysreport-filter:focus-within {
-  box-shadow: var(--se-edge-lift);
-  color: var(--se-text-muted);
+  box-shadow: var(--se-search-edge-focus);
 }
 
 :is(.se-sysinfo-filter, .se-sysreport-filter) > [data-icon] {
-  width: 13px;
-  height: 13px;
+  width: var(--se-search-icon-size);
+  height: var(--se-search-icon-size);
 }
 
 :is(.se-sysinfo-filter, .se-sysreport-filter) input {
@@ -394,12 +398,12 @@ button.se-sysinfo:focus-visible {
   border: 0;
   outline: 0;
   background: none;
-  font: 500 var(--se-fs-sm)/1 var(--se-font);
-  color: var(--se-text);
+  font: var(--se-search-font);
+  color: var(--se-search-text);
 }
 
 :is(.se-sysinfo-filter, .se-sysreport-filter) input::placeholder {
-  color: var(--se-text-faint);
+  color: var(--se-search-placeholder);
 }
 
 :is(.se-sysinfo-filter, .se-sysreport-filter) input::-webkit-search-cancel-button {

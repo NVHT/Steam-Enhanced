@@ -352,12 +352,11 @@
   background: var(--se-surface-2);
 }
 
-/* Exit: a glyph and a word */
-
 .se-jl-pages[data-empty] {
   display: none;
 }
 
+/* Exit: a glyph and a word */
 .se-jl-row {
   display: flex;
   align-items: center;

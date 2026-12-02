@@ -4,7 +4,7 @@
  * Loaded across all Steam windows to style detached dropdown menus
  * (CollectionDropDown, SortingDropDown, DialogDropDownMenu), desktop context
  * menus, the PartnerEvent news reader (What's New settings: whats-new-settings.css), and standard
- * confirmation / installation / EULA modals. Hover cards (game, friend) live in
+ * dialogs (Install and EULA: library/install.css, eula.css). Hover cards (game, friend) live in
  * client/shared/hover-cards.css. What rebuilt dialogs share (About Steam until it's rebuilt, the
  * modal frame, the hero art, eyebrow, game name and capsules) is in dialogs-rebuilt.css, listed
  * right after.

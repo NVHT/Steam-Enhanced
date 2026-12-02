@@ -413,7 +413,6 @@ html[data-se-qce] .DialogHeader::after {
 
 .MillenniumQuickCss_CodeEditor .cm-panel.cm-search input.cm-textfield:focus {
   outline: 0;
-  outline: 0;
   box-shadow: var(--se-field-edge-focus);
 }
 
