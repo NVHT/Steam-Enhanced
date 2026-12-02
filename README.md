@@ -81,12 +81,12 @@ Every screen, from the moment Steam starts to the moment you quit a game.
     <td width="33%" valign="top">
       <picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icon-game-light.svg"><img src="assets/readme/icon-game.svg" width="32" height="32" alt=""></picture><br>
       <h3>Game pages</h3>
-      <sub>A game at a glance, in two columns: HowLongToBeat bars, achievements in rarity tiers, and only the sections you want. Play turns to Stop while the game runs, and a finished game earns a gold <b>Mastered</b> banner.</sub>
+      <sub>A game at a glance, in one band under its art: facts, HowLongToBeat, friends who play and achievements in rarity tiers. A feed that groups what friends did, the game's news, a screenshot viewer, and only the sections you want. Play shows the game's state, and a finished game earns a gold <b>Mastered</b> banner.</sub>
     </td>
     <td width="33%" valign="top">
       <picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icon-collections-light.svg"><img src="assets/readme/icon-collections.svg" width="32" height="32" alt=""></picture><br>
       <h3>Library and collections</h3>
-      <sub>Each cover says if its game is ready, not installed or updating, with a chip that plays or installs it. Collections in a grid or list with a summary banner, and drag and drop that shows where each game will land.</sub>
+      <sub>Each cover says if its game is ready, not installed or updating, with a chip that plays or installs it. Collections in Grid, Wide and List views, under a header that previews the game you point at, and drag and drop that shows where each game will land.</sub>
     </td>
   </tr>
   <tr>
@@ -129,12 +129,15 @@ Every screen, from the moment Steam starts to the moment you quit a game.
 <summary><b>Throughout the client</b> &nbsp;<sub>navigation, menus, tray, dialogs, shortcuts</sub></summary>
 <br>
 
-- **Navigation rail:** icons, with labels if you want them. Store, Library, Community and Profile open their page, or with a right-click a menu of their pages. Notifications, Announcements, Games, Downloads and Settings sit at the foot, above your avatar.
+- **Navigation rail:** icons, with labels if you want them. Store, Library, Community and Profile open their page, or with a right-click a menu of their pages. Notifications, Announcements, Games, Downloads and Settings sit at the foot, above your avatar and, if you like, your Steam Wallet.
 - **Title bar:** Library search with a Filters panel (a row per section and a Clear action), the Home switch, Friends &amp; Chat, and your avatar with an account menu that says what each row does.
 - **Announcements and notifications:** Steam's news and your games' news in one feed, unread marked; notifications grouped by day.
 - **Menus:** one design for every menu, the friends list's and the tray's included. A game's right-click menu has no submenus: Play, Favorite, Files, Hide and Uninstall sit in a bar, and Collections opens a searchable list to add, rename, delete and create.
 - **Tray menu:** your status, the active download, recent games and Steam's pages as tiles.
 - **Dialogs:** install, uninstall, backup, product activation, Mark as Private, Exit Game, collections, Group Settings, a friend's nickname and notifications, all rebuilt around the game's art or the friend's picture.
+- **Emoticon picker:** emoticons filed by game, with a rail to jump between them and your recent ones.
+- **Scrollbars:** thin thumbs over the content, shown while a box scrolls.
+- **What's new:** after a theme update, its changelog entry opens once.
 - **About Steam:** version and update status, build details that copy on click, the beta branch and Steam's latest patch notes.
 - **System Information and Report:** specification tiles and section cards with a filter; IP and MAC addresses and hardware IDs stay blurred until selected.
 - **Millennium Settings and Library Manager:** in the same design, Millennium's settings in a window, over the client or as a page.
@@ -232,6 +235,7 @@ Every option lives in the theme's own settings window: **Theme settings** in the
 | Setting | Options | What it does |
 | --- | --- | --- |
 | Colours | **Enhanced**, Graphite, Nebula, Mono, Tonal, Ember, Forest, Abyss, Rosewood, Slate, Midnight, Sand, Void, Custom | A preset for the client and web pages. Custom sets each colour, with a contrast mark on each. |
+| Game colours | On, **Off** | On a game's page, the accent and a faint tint come from its art. |
 | Font | **SN Pro**, Xmind, Motiva Sans | The typeface everywhere, web pages too. |
 | Corners | Square, Sharp, **Default**, Round | How rounded corners are. |
 | Glass effects | **On**, Off | The blur behind panels and bars. Off is lighter on slower PCs. |
@@ -243,7 +247,8 @@ Every option lives in the theme's own settings window: **Theme settings** in the
 | Click opens | **Page**, Menu | What a click on a rail button opens; a right-click opens the other. |
 | Menus open on hover | **Off**, On | Rail menus and the downloads card open when the pointer rests, after a short, default or long delay. |
 | Rail buttons | all | Which buttons the rail shows. |
-| Rail labels, Name under avatar, Game count | | Names under the rail's icons, your name under your avatar, the Library's game count in the title bar. |
+| Under avatar | **Name**, Wallet, Both, Off | Your name, your Steam Wallet balance (blurred until you point at it), or both. |
+| Rail labels, Game count | | Names under the rail's icons, the Library's game count in the title bar. |
 | Keyboard shortcuts | **On**, Off | The theme's <kbd>Ctrl</kbd> shortcuts. |
 
 </details>
@@ -264,7 +269,7 @@ The stage's settings also open from a right-click on the title bar's Home switch
 | Background | **Zoom**, Parallax, Screenshots, Trailer, Still | Behind the featured game. |
 | Steam's Home | | Which parts show (What's New, the Add shelf row); What's New with or without pictures, its summary on hover, and Auto, 6, 8 or 10 cards across. |
 
-Panels (Favorites, Collections, Recently added, Friend activity) are added, removed and reordered by dragging; each one's ⋯ menu sets its width and content. Without panels, the stage fills the window.
+Panels (Favorites, Collections, Recently added, Friend activity, What's New) are added, removed and reordered by dragging; each one's ⋯ menu sets its width and content. Without panels, the stage fills the window.
 
 </details>
 
@@ -295,11 +300,14 @@ Windows keep the theme's background until they've loaded, so Steam's own look ne
 | Dim uninstalled games | **Off**, On | Covers of games that aren't installed fade back until you point at one. |
 | Game page sections | all | Which sections a game's page shows. |
 | Rarity tiers | **On**, Off | Achievements grouped from Legendary to Common, or the plain % of players. |
-| Logo place | **Centred**, Steam's | A game's logo above its play bar, or where Steam puts it, where Move and size the logo works. |
+| Logo place | **Centred**, Steam's, Free | A game's logo near the art's foot, where Steam puts it, or anywhere over the art: right-click the art › Move the logo. |
+| Collection header | Scrolls away, **Folds**, Stays | What a collection's header does as its page scrolls. |
+| Header art | **Reel**, Band, Duotone, Spotlight | The art in a collection's header, from the games inside. |
 | Game icons, Game list width | | Each game's icon in the list; a fixed list, or one whose edge you drag (double-click resets). |
 | Dock at startup | **As left**, Open, Folded | How the Friends dock starts. Its width is fixed or adjustable, like the game list's. |
 | Chats open in | **Dock**, Window | Beside the dock, or in Steam's chat window. |
 | Offline friends, Offline group members | **Hidden**, Shown | Offline friends in the dock, and offline members in a group chat's list. |
+| Game actions | **Shown**, Hidden | Join game, Watch, the game's pages and invites in a friend's right-click menu. |
 | Friend cards | **On**, Off | A friend's card when you point at them, after a short, default or long delay. |
 | Profile backgrounds | **Video**, Still, Off | Friends' profile backgrounds in cards, dialogs and toasts. |
 

@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.0**](#v1-7-0) | Dec 1, 2026 | The game page redesigned, Game colours, an emoticon picker by game, a quality pass |
 | [**1.6.7**](#v1-6-7) | Nov 29, 2026 | What's new after each update, friends' game icons, flicker fixes |
 | [**1.6.6**](#v1-6-6) | Nov 29, 2026 | Game pages build without overlapping cards or a flash of Steam's look |
 | [**1.6.5**](#v1-6-5) | Nov 29, 2026 | Non-Steam games get stats and launch, the logo over the fade, a logo you place |
@@ -41,11 +42,53 @@
 
 <br>
 
+<a name="v1-7-0"></a>
+
+## 1.7.0 · Dec 1, 2026
+
+> The game page is redesigned: everything about a game in one band under its art, a Play button that says what's going on, a feed that reads like a story and a screenshot viewer of its own. Game colours lets a page take its accent from its art. An audit of everything changed since 1.6.0 fixed bugs across the theme.
+
+**Game page**
+- **One band under the art**: the cover, the description and facts, HowLongToBeat, friends who play and achievements, side by side on the first screen.
+- **Main button**: Play, Install, Update or Stop with its icon, the game's state as its value and progress as a ring round the icon.
+- **Play bar**: the game's links (Store page, Community, guides, DLC) sit in the bar, and its stats name the collection the game is in.
+- **Facts**: review standing, Metacritic, when you got the game and Steam Deck support.
+- **Activity feed**: back-to-back entries read as one, achievements as rows with their rarity, long posts folded, comments a click away, and a right-click menu on friends' entries.
+- **News**: the game's posts as one carousel on top of the feed.
+- **Screenshot viewer**: a screenshot opens beside its caption, likes and comments, with the post's others as a strip.
+- **Loading**: the page shows in two steps, the art and then the band, instead of piece by piece.
+
+**New**
+- **Game colours**: Theme settings › Appearance › Game colours gives a game's page the accent and a faint tint of its art. Off by default.
+- **Emoticon picker**: emoticons filed by game, a rail to jump between games, your recent ones and a name for the one you point at.
+- **Profiles**: showcases in even grids, with compact game badges.
+
+**Fixes**
+- **Tray**: Friends opens the Friends window in front (#28).
+- **Store trailers**: a trailer that breaks while playing recovers, or carries on from another source at the same place; opening a second one no longer stops it (#29).
+- **Chats open in Window**: a message's toast, calls and clicks in the dock open Steam's chat window too.
+- **HowLongToBeat**: games played over 1,000 hours show the right time, and an unplayed game's bar is empty.
+- **Home shelves**: a shelf switched to a collection no longer keeps the old count and line.
+- **Loading spinner**: Comet and Breathe animate everywhere again.
+- **Library search**: Escape, Enter and Tab leave the field right after typing.
+- **Store menus**: links, tiles and game rows light up when you point at them; date lists and group rows too.
+- **Search fields**: pickers, System Information and System Report use the theme's search field.
+- **First start**: settings from before the theme's own settings window are taken over.
+
+**Accessibility**
+- Visible focus rings in review dialogs, larger click areas on small dialog buttons, and readable times on hovered Friend activity rows.
+
+**Under the hood**
+- The dev hotkeys, all but the element picker (`Ctrl+Shift+E`), work only on a theming setup, so a stray press no longer opens one.
+- Dead code and hidden parts removed, shared helpers in place of copies, and stale comments rewritten.
+
+<br>
+
 <a name="v1-6-7"></a>
 
-## 1.6.7 · Nov 29, 2026
-
-> After Millennium updates the theme, a dialog now says what changed. Friends' games show their icons in the dock, Home shows every game's logo, and covers and rail buttons stop misbehaving.
+<details>
+<summary><b>1.6.7</b> · Nov 29, 2026 · After Millennium updates the theme, a dialog now says what changed. Friends' games show their icons in the dock, Home shows every game's logo, and covers and rail buttons stop misbehaving.</summary>
+<br>
 
 **New**
 - **What's new**: after an update, the newest changelog entry opens once in a dialog; Theme settings' version line opens it any time.
@@ -58,7 +101,7 @@
 - **Game list**: hovering the selected game no longer shows Steam's blue behind it.
 - **Theme settings**: the What's new line under the title can be clicked.
 
-<br>
+</details>
 
 <a name="v1-6-6"></a>
 
