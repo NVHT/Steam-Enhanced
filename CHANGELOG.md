@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.2**](#v1-7-2) | Dec 2, 2026 | Game pages on ultrawide screens show more than the art |
 | [**1.7.1**](#v1-7-1) | Dec 2, 2026 | Game pages that fit 1080p, ultrawide and narrow windows |
 | [**1.7.0**](#v1-7-0) | Dec 1, 2026 | The game page redesigned, Game colours, an emoticon picker by game, a quality pass |
 | [**1.6.7**](#v1-6-7) | Nov 29, 2026 | What's new after each update, friends' game icons, flicker fixes |
@@ -43,11 +44,22 @@
 
 <br>
 
+<a name="v1-7-2"></a>
+
+## 1.7.2 · Dec 2, 2026
+
+> On an ultrawide screen, a game page's art no longer takes the whole first screen.
+
+**Game page**
+- **Ultrawide**: the art stops at 60% of the window's height, cropped a little at its top and bottom, so more of what's under it shows without scrolling. 16:9 screens look the same.
+
+<br>
+
 <a name="v1-7-1"></a>
 
-## 1.7.1 · Dec 2, 2026
-
-> Game pages fit more window shapes: at 1080p, on an ultrawide screen and in a narrow or tall window, the parts under the art no longer run over each other.
+<details>
+<summary><b>1.7.1</b> · Dec 2, 2026 · Game pages fit more window shapes: at 1080p, on an ultrawide screen and in a narrow or tall window, the parts under the art no longer run over each other.</summary>
+<br>
 
 **Game page**
 - **Narrow windows**: the cover and the facts sit on top, and Friends who play and Achievements lead the side column under them.
@@ -56,6 +68,8 @@
 **Fixes**
 - **Achievements**: the icons stay inside their section instead of covering My review, and the rarity tiers fit a narrow column.
 - **Resizing**: a window resized while the page is scrolled lays the page out again at once.
+
+</details>
 
 <br>
 
