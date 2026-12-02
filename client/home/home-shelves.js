@@ -354,21 +354,21 @@
   };
 
   /*
-   * The line as the header's subtitle, a span of the theme's right after the shelf's name (the
-   * header's first child), Steam's own line hidden (data-se-moved, home-shelves.css). Written only
-   * when its place or text changed.
-   */
-  /*
    * The count, a span of the theme's at the end of the name's display, where Steam puts a
    * collection's "(12)": marked data-se-count, so the shelf counts' badge draws it ("· 12",
-   * library.css, sort-segments.css)
+   * library.css, sort-segments.css). Steam keeps a shelf's header when another collection is chosen
+   * for it: the span goes with the carousel (kept while arranging, which draws no covers).
    */
   const syncCarouselCounts = () => {
     for (const shelf of document.querySelectorAll(SHELF_SELECTOR)) {
       const count = shelf.querySelectorAll(CAROUSEL_ITEMS).length;
-      const display = count && shelf.querySelector(`.${C.ShowcaseHeader} .DialogDropDown_CurrentDisplay`);
+      const display = shelf.querySelector(`.${C.ShowcaseHeader} .DialogDropDown_CurrentDisplay`);
       if (!display) continue;
       let span = display.querySelector(`:scope > .${COUNT}`);
+      if (!count) {
+        if (span && !shelf.closest(`.${C.Reordering}`)) span.remove();
+        continue;
+      }
       if (!span) {
         span = document.createElement('span');
         span.className = COUNT;
@@ -417,7 +417,16 @@
     }
   };
 
+  /*
+   * The line as the header's subtitle, a span of the theme's right after the shelf's name (the
+   * header's first child), Steam's own line hidden (data-se-moved, home-shelves.css). Written only
+   * when its place or text changed; gone once the shelf shows another collection (the header stays).
+   */
   const syncSubtitles = () => {
+    for (const span of document.querySelectorAll(`${SHELF_SELECTOR} .${SUBTITLE}`)) {
+      const shelf = span.closest(SHELF_SELECTOR);
+      if (!shelf.querySelector(`.${C.PlayNextSubHead}`) && !shelf.closest(`.${C.Reordering}`)) span.remove();
+    }
     for (const sub of document.querySelectorAll(SUBHEAD_SELECTOR)) {
       const name = sub.closest(SHELF_SELECTOR)?.querySelector(`.${C.ShowcaseHeader}`)?.firstElementChild;
       if (!name) continue;
@@ -506,10 +515,6 @@
     schedule();
   };
 
-  /*
-   * Structure changes only (Steam re-renders a date card rather than editing its text), plus
-   * covers scrolling into view (the IntersectionObserver) and resizes.
-   */
   const onImageLoad = (event) => {
     const img = event.target;
     if (img?.tagName !== 'IMG' || !img.closest(COVER_BOX_SELECTOR)) return;
@@ -520,6 +525,10 @@
     schedule();
   };
 
+  /*
+   * Structure changes only (Steam re-renders a date card rather than editing its text), plus
+   * covers scrolling into view (the IntersectionObserver), images loading and resizes.
+   */
   const start = () => {
     observer = SE.watch(schedule, { throttle: 100, ignore: SE.inSide });
     // Sync, so a redrawn shelf's covers keep their shift before paint: scoped to the Home, its

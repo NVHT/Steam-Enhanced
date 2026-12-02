@@ -71,30 +71,35 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* The search box: a quiet field with the magnifier, a hairline of accent while typing */
+/* The search box: the theme's search field (--se-search-*) with the magnifier */
 .se-pick-find {
   flex: none;
   display: flex;
   align-items: center;
-  gap: var(--se-space-2);
-  height: var(--se-control-h);
+  gap: var(--se-search-gap);
+  height: var(--se-search-h);
   margin: var(--se-space-1) var(--se-space-1) var(--se-space-1);
-  padding: 0 var(--se-space-2);
-  border-radius: var(--se-radius-sm);
-  background: var(--se-surface-2);
+  padding: 0 var(--se-search-pad);
+  border-radius: var(--se-search-radius);
+  background: var(--se-search-bg);
+  box-shadow: var(--se-search-edge);
   cursor: text;
   transition: box-shadow var(--se-dur) var(--se-ease);
 }
 
+.se-pick-find:hover:not(:focus-within) {
+  box-shadow: var(--se-search-edge-hover);
+}
+
 .se-pick-find:focus-within {
-  box-shadow: inset 0 0 0 1px var(--se-accent);
+  box-shadow: var(--se-search-edge-focus);
 }
 
 .se-pick-glass {
   flex: none;
-  width: var(--se-icon-glyph);
-  height: var(--se-icon-glyph);
-  background: var(--se-text-muted);
+  width: var(--se-search-icon-size);
+  height: var(--se-search-icon-size);
+  background: var(--se-search-icon-color);
   -webkit-mask: var(--se-icon-search) center / contain no-repeat;
   mask: var(--se-icon-search) center / contain no-repeat;
 }
@@ -103,12 +108,12 @@
   all: unset;
   flex: 1;
   min-width: 0;
-  color: var(--se-text);
-  font: 500 var(--se-fs-base) var(--se-font);
+  color: var(--se-search-text);
+  font: var(--se-search-font);
 }
 
 .se-pick-search::placeholder {
-  color: var(--se-text-faint);
+  color: var(--se-search-placeholder);
 }
 
 .se-pick-search::-webkit-search-cancel-button {

@@ -158,6 +158,7 @@
       icons.clear();
       for (const el of counted) SE.unmark(el, 'data-se-count');
       counted.clear();
+      delete window.__seGameList;
     },
   };
 })(window.__se);

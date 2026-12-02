@@ -3,8 +3,10 @@
  *
  * A collection's hero header and Your collections' title (`.se-cb-*`), Grid view cover
  * metadata strips (`.se-cc-*`) and the collection tiles (`.se-ct-*`). Paired with the scripts
- * beside it (collections.js and its parts). Its part, listed right after it (client/loader.js):
+ * beside it (collections.js and its parts). Its parts, listed after it (client/loader.js):
  *   collections-list.css  List view's table (`.se-clist`, `.se-cl-*`), both pages
+ *   collections-preview.css  the hero header previewing the cover under the pointer (`.se-cpv`)
+ *   collections-art.css  the hero header's artwork from the collection's games (`.se-cart`)
  */
 /* The headers (both pages) */
 [data-se-cpage] {
@@ -695,6 +697,7 @@
 
 /* Its pill (library.css) in the state chip's look: a dot the size of Installed's */
 .se-cc-friends .se-friends-pill {
+  pointer-events: auto; /* its tip (collections-grid.js); a click still reaches the cover */
   height: 24px;
   padding: 0 var(--se-space-2);
   border-radius: var(--se-radius-sm);
@@ -743,7 +746,7 @@
 
 /*
  * Steam's note for the current sort (LibraryItemBoxSubscript, under the cover) is the label's
- * line instead (collections-grid.js); Metacritic keeps its color as a small pill
+ * line instead (collections-grid.js); Metacritic keeps its colour as a dot (below)
  */
 /* !important: over the theme's own flex for a note with a medal (library-home.css, "100% Complete") */
 [data-se-grown] ._1LJqx_qFOC8199RBQO5kU8 {

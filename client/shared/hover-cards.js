@@ -58,6 +58,7 @@
       watcher?.disconnect();
       for (const el of document.querySelectorAll(`${LINE}:is([data-se-src], [data-se-zero])`)) clear(el);
       for (const el of document.querySelectorAll(`${PLAYTIME}[${UNPLAYED}]`)) el.removeAttribute(UNPLAYED);
+      delete window.__seHoverCards;
     },
   };
 })(window.__se);

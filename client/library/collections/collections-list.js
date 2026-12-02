@@ -158,12 +158,14 @@
     onListClick(e);
   }
 
+  const appOfRow = (row) => run(() => SE.appStore()?.GetAppOverviewByAppID(Number(row.dataset.app)));
+
   // A game's row: Steam's game menu, as its cover opens it (SE.openGameMenu); the page's collection
   // for its Remove row
   function onListMenu(e) {
     const row = e.target.closest('.se-clist-row[data-app]');
     if (!row || !SE.openGameMenu) return;
-    const app = run(() => SE.appStore()?.GetAppOverviewByAppID(Number(row.dataset.app)));
+    const app = appOfRow(row);
     const page = row.closest('[data-se-cpage]');
     const collectionId = page && SE.fromProps(page, 12, (q) => (typeof q.strCollectionId === 'string' ? q.strCollectionId : null));
     if (SE.openGameMenu(app, e, { collectionId })) e.preventDefault();
@@ -188,7 +190,7 @@
     e.stopPropagation();
     const w = window.SteamClient;
     if (btn?.dataset.act === 'play') {
-      run(() => w.Apps.RunGame(btn.dataset.gameid, '', -1, 100));
+      SE.runGame(appOfRow(row));
       return;
     }
     if (btn?.dataset.act === 'install') {
@@ -265,7 +267,7 @@
       cell(
         'act',
         inst
-          ? button('se-cl-play', 'play', COPY.play, { act: 'play', gameid: String(app.gameid || app.appid) })
+          ? button('se-cl-play', 'play', COPY.play, { act: 'play' })
           : button('se-cl-install', 'dl', COPY.install, { act: 'install', appid: String(app.appid) })
       )
     );

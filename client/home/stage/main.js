@@ -14,7 +14,7 @@
  * Plain scripts, listed part by part in client/loader.js and run in this order, sharing
  * window.__seHomeStageParts (values parts reassign live on its `live`): util.js
  * (shared helpers), tray.js (panel shell, Favorites, Collections), picks.js, stage-settings.js
- * (the stage's settings and the Steam Enhanced | Steam switch), panels-library.js and panels-community.js (more panels), board.js (the board, its
+ * (the stage's settings and the Steam Enhanced | Steam switch), panels-library.js, panels-community.js and panels-news.js (more panels), board.js (the board, its
  * pages, adding and removing panels and each panel's ⋯ menu), home-mode.js (which Home shows),
  * stage.js (the stage and the layout pass), stage-art.js (the stage's background art), data.js, and this one, main.js, which watches Home, runs one layout pass per frame and undoes
  * everything in destroy().
@@ -63,8 +63,23 @@
   }
 
 
-  // Throttle ResizeObserver callbacks during window/splitter drags to 120ms.
-  function scheduleSize() {
+  /*
+   * Throttle ResizeObserver callbacks during window/splitter drags to 120ms. Only a size that
+   * changed makes the geometry stale: each new Home is observed afresh and reported at once, at
+   * the size the last one had, and its first pass then read the layout of a page Steam was still
+   * building. A window resize passes no entries.
+   */
+  const lastSize = new Map(); // 'scroller' | 'scope' → its last size
+  function scheduleSize(entries) {
+    let changed = !Array.isArray(entries);
+    for (const entry of Array.isArray(entries) ? entries : []) {
+      const role = entry.target === live.scroller ? 'scroller' : 'scope';
+      const size = `${Math.round(entry.contentRect.width)}x${Math.round(entry.contentRect.height)}`;
+      if (lastSize.get(role) === size) continue;
+      lastSize.set(role, size);
+      changed = true;
+    }
+    if (!changed) return;
     ns.staleGeometry();
     const wait = laidAt + 120 - performance.now();
     if (wait <= 0) {
@@ -80,7 +95,7 @@
   }
 
   function onResize() {
-    scheduleSize();
+    scheduleSize(null);
     placePick();
   }
 
@@ -138,6 +153,7 @@
       setOn(false);
       ns.stopStageSettings?.();
       ns.dropArtDetails();
+      ns.dropPlaytimes?.();
       forgetStage();
       removeEventListener('DOMContentLoaded', start);
       delete window.__seHomeStage;

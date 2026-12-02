@@ -71,7 +71,7 @@
     Uninstall: 'uninstall',
   };
 
-  /** instance -> { own, getter, overview } */
+  /** instance -> { own, getter, props, closer } */
   const patched = new Map();
   /** menu panel -> its MutationObserver */
   const observers = new Map();

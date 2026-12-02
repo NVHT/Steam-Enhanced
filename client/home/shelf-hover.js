@@ -283,7 +283,7 @@
   /*
    * Scrolling: a quiet spell, until the page has been still for SCROLL_QUIET_MS. The shelf closes
    * at once and no cover opens meanwhile; every card is faded out (data-se-shelf-scrolling on
-   * <html>, shelf-hover.css): Steam keeps its card up while the page moves, left where the cover
+   * Steam's popover, shelf-hover.css): Steam keeps its card up while the page moves, left where the cover
    * was. The card of the cover left behind stays hidden (data-se-gone) until Steam removes it; the
    * cover under the pointer once still is taken up then, and opens a card of its own.
    */
@@ -292,9 +292,8 @@
   // Cards hidden here, cleared by destroy() (a card Steam keeps would stay hidden)
   const gone = new Set();
   const onScroll = (e) => {
-    // Only where shelves scroll (the page round them, or a shelf's own row): on <html> it
-    // restyles the document, a big List view's thousand rows included, twice a scroll (looked
-    // for once per spell)
+    // Only where shelves scroll (the page round them, or a shelf's own row), looked for once per
+    // spell
     if (!scrollTimer && (e.target.querySelector?.(SHELF) || e.target.closest?.(SHELF))) {
       scrollingNow = true;
       stamp();

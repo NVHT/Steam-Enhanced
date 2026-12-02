@@ -350,9 +350,14 @@
       headerWaits.forEach((wait) => wait.cancel());
       headerWaits.clear();
       noHeader.clear();
-      for (const section of document.querySelectorAll('[data-se-section]')) SE.cssVar(section, '--se-section-w', null);
+      // data-se-empty and data-se-count are other features' names too: only the sections' own
+      for (const section of document.querySelectorAll('[data-se-section]')) {
+        SE.cssVar(section, '--se-section-w', null);
+        SE.unmark(section, 'data-se-empty');
+        SE.unmark(section.firstElementChild?.firstElementChild, 'data-se-count');
+      }
       document.querySelectorAll('.se-cc-label, .se-cc-badges, .se-cc-friends').forEach((e) => e.remove());
-      for (const a of ['data-se-grown', 'data-se-sections', 'data-se-section', 'data-se-count', 'data-se-empty']) {
+      for (const a of ['data-se-grown', 'data-se-sections', 'data-se-section']) {
         document.querySelectorAll(`[${a}]`).forEach((e) => e.removeAttribute(a));
       }
     },

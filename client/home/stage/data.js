@@ -187,17 +187,18 @@
    */
   const SHORTCUT = 1073741824; // k_EAppType_Shortcut
   const shortcutTimes = new Map(); // appid → { forever, recent }, or null while asked
+  const shortcutWaits = new Map(); // appid → Steam's registration, until it answers
   function playtimeOf(app) {
     const own = { forever: app?.minutes_playtime_forever || 0, recent: app?.minutes_playtime_last_two_weeks || 0 };
     if (!app || app.app_type !== SHORTCUT || own.forever) return own;
     const id = app.appid;
     if (shortcutTimes.has(id)) return shortcutTimes.get(id) || own;
     shortcutTimes.set(id, null);
-    let handle = null;
     const take = (details) => {
       if (!details || shortcutTimes.get(id)) return;
       shortcutTimes.set(id, { forever: Number(details.nPlaytimeForever) || 0, recent: Number(details.nPlaytimeLastTwoWeeks) || 0 });
-      run(() => handle?.unregister());
+      run(() => shortcutWaits.get(id)?.unregister());
+      shortcutWaits.delete(id);
       if (live.apps[live.selected]?.appid === id) paintGame();
       ns.schedule();
     };
@@ -205,15 +206,27 @@
     const now = run(() => store?.GetAppDetails(id));
     if (now) take(now);
     else {
-      handle = typeof store?.RegisterForAppData === 'function'
+      const handle = typeof store?.RegisterForAppData === 'function'
         ? run(() => store.RegisterForAppData(id, take))
         : SE.steamCall('Apps', 'RegisterForAppDetails', id, take);
+      // Answered while registering: nothing left to wait for
+      if (shortcutTimes.get(id)) run(() => handle?.unregister());
+      else if (handle) shortcutWaits.set(id, handle);
     }
     return shortcutTimes.get(id) || own;
   }
 
+  // destroy(): the registrations still waiting let go, their games to be asked again
+  function dropPlaytimes() {
+    for (const [id, handle] of shortcutWaits) {
+      run(() => handle.unregister());
+      shortcutTimes.delete(id);
+    }
+    shortcutWaits.clear();
+  }
+
   Object.assign(ns, {
-    CDN, achievementsOf, dropArtDetails, heroURLs, infoOf, logoURLs, playersOf, playtimeOf,
+    CDN, achievementsOf, dropArtDetails, dropPlaytimes, heroURLs, infoOf, logoURLs, playersOf, playtimeOf,
     recentApps, whenArtDetails,
   });
 })(window.__se);

@@ -194,6 +194,10 @@
         opt('classic', 'Classic', 'options/startup/spinner-classic.css'),
       ],
     },
+    /*
+     * Home: which Home shows, and the Home stage's own settings (client/home/stage/stage-settings.js,
+     * whose menu, a right click on the title bar's Home switch, edits the same values).
+     */
     {
       key: 'home', section: 'Home', visual: true, tab: 'Home', label: 'Home',
       hint: "The theme's stage and panels, or Steam's own Home.",
@@ -342,10 +346,6 @@
       def: 'reel',
       values: [opt('reel', 'Reel'), opt('band', 'Band'), opt('duotone', 'Duotone'), opt('spotlight', 'Spotlight')],
     },
-    /*
-     * Home: which Home shows, and the Home stage's own settings (client/home/stage/stage-settings.js,
-     * whose menu, a right click on the title bar's Home switch, edits the same values).
-     */
     {
       key: 'game-list-width', section: 'Game list', tab: 'Library', label: 'Game list width', from: 'Game list width',
       hint: "Adjustable: drag the list's right edge (double-click resets).",

@@ -124,8 +124,10 @@
     if (MAIN) sendToWeb();
   }
 
-  const write = (values) => {
-    run(() => localStorage.setItem(KEY, JSON.stringify(pack(values))));
+  // unasked: only the defaults' stylesheets, kept before Millennium answered migrate() (below); the
+  // next write, a user's change included, drops the mark
+  const write = (values, unasked = false) => {
+    run(() => localStorage.setItem(KEY, JSON.stringify({ ...pack(values), ...(unasked ? { unasked } : null) })));
     changed();
   };
 
@@ -241,10 +243,13 @@
         addEventListener('se-plugin-rpc-ready', done);
       });
 
+  // Settings are kept: a user's, or a migration's that Millennium answered
+  const settled = () => run(() => localStorage.getItem(KEY)) != null && !read().unasked;
+
   // Written only once Millennium answered (an answer without the old Conditions has nothing to
-  // take over): no RPC or both calls failing write nothing, so the next start tries again
+  // take over): no RPC or both calls failing take nothing over, so the next start tries again
   async function migrate() {
-    if (run(() => localStorage.getItem(KEY)) != null) {
+    if (settled()) {
       run(() => localStorage.removeItem(OLD_ENTRANCE_KEY));
       return;
     }
@@ -270,7 +275,7 @@
       }
       break;
     }
-    if (!answered || destroyed || run(() => localStorage.getItem(KEY)) != null) return;
+    if (!answered || destroyed || settled()) return;
     const entrance = run(() => localStorage.getItem(OLD_ENTRANCE_KEY));
     if (!values.entrance && valid(byKey.get('entrance'), entrance)) values.entrance = entrance;
     write(values);
@@ -282,14 +287,15 @@
     listen();
     // The browser view appears once Steam has built the main window: look again as it changes
     if (!asking.size) browserWatch = SE.watch(listen, { throttle: 1000 });
-    migrate();
     // What's kept follows the schema and this machine: a choice's selector or stylesheet
-    // changed, a Steam class rehashed, or a default's stylesheet never kept (a first start
-    // on Linux) is packed again at once instead of on the next change
+    // changed, a Steam class rehashed, or a default's stylesheet never kept (a first start)
+    // is packed again at once instead of on the next change; a first start's marked unasked,
+    // so migrate() still takes the old settings over
     const saved = read();
     const packed = pack(saved.values || {});
     const stale = ['hide', 'client', 'web'].some((part) => JSON.stringify(saved[part] || []) !== JSON.stringify(packed[part]));
-    if (stale) write(saved.values || {});
+    if (stale) write(saved.values || {}, !settled());
+    migrate();
   }
 
   SE.settings = {

@@ -260,11 +260,14 @@
 
   /*
    * The pass's geometry (Home's width, the room under the header, the board's width, the
-   * strip's columns), kept between passes: a mutation pass reads no layout. Read again after a
-   * resize (main.js's ResizeObserver and window resize call staleGeometry), a new stage, or a
-   * change to what shapes it (the board shown, a news post open, the strip's kind).
+   * strip's columns), kept between passes and across returns to Home: a mutation pass reads no
+   * layout, nor does the first pass of a Home Steam is still building (~35 ms a switch). Read
+   * again after a resize (main.js's ResizeObserver, only for a size that changed, and window
+   * resize call staleGeometry), Home off, or a change to what shapes it (the board shown, a news
+   * post open, the strip's kind).
    */
   let geo = null;
+  let keptScroller = null;
   let geoKey = '';
   const staleGeometry = () => {
     geo = null;
@@ -375,7 +378,7 @@
     appliedVh = 0;
     pendingVh = 0;
     clearTimeout(settleTimer);
-    geo = null;
+    if (!leaving) geo = null;
   }
 
   function setOn(on) {
@@ -478,8 +481,11 @@
     if (live.scope !== home) {
       if (live.scope) teardown(true);
       live.scope = home;
-      live.scroller = scrollerOf(home);
-      scopeW = home.clientWidth;
+      // Steam's scroll box outlives each Home: kept, its search (a computed style per ancestor,
+      // read while Steam is still building the page) runs once
+      live.scroller = keptScroller?.isConnected && keptScroller.contains(home) ? keptScroller : scrollerOf(home);
+      keptScroller = live.scroller;
+      if (!geo) scopeW = home.clientWidth;
     }
     if (!live.stage) live.stage = buildStage();
     if (live.stage.parentElement !== live.scope) live.scope.prepend(live.stage);

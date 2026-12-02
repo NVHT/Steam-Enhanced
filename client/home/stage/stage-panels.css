@@ -1,7 +1,7 @@
 /*
  * Continues stage-shelves.css (in order, see client/loader.js): Friend activity
  * (stage/panels-community.js), one row per item in a list that scrolls, its end fading out;
- * then its hover cards.
+ * then its hover cards; and What's New (stage/panels-news.js), a list of the same kind.
  */
 .se-hs-list {
   flex: 1 1 auto;
@@ -86,6 +86,7 @@
 
 .se-hs-item:hover {
   background: var(--se-white-07);
+  --se-text-faint: var(--se-text-muted);
 }
 
 .se-hs-item button {
@@ -258,6 +259,7 @@
 /* Keyboard focus on a row: the row lights as on hover */
 .se-hs-item:has(.se-hs-fmain:focus-visible) {
   background: var(--se-white-07);
+  --se-text-faint: var(--se-text-muted);
 }
 
 /* The hover cards: a row's achievements, or its screenshot larger */

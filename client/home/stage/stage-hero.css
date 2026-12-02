@@ -452,7 +452,7 @@
   box-shadow: 0 0 8px color-mix(in srgb, var(--se-gold) 60%, transparent);
 }
 
-/* The buttons: PLAY as on the game page, Game page as glass */
+/* The button: PLAY (or INSTALL) as on the game page */
 .se-hs-actions {
   display: flex;
   gap: clamp(12px, calc(.75 * var(--se-hs-u)), 18px);
