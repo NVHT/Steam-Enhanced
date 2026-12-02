@@ -5,7 +5,7 @@
 
 /* ---------- Favorite Game ----------
  * Straight on the showcase card: the game's large capsule (616x353, profile/page.js) on the left,
- * the title and stat tiles beside it, the achievement bar (profile/page.js) under both.
+ * the title and stat tiles beside it, the achievements tile (profile/page.js) under the stats.
  */
 
 /* No inner box: the art, title and stats sit straight on the showcase card */
@@ -108,7 +108,7 @@ html.se-community-profile .favoritegame_showcase .showcase_stats_row {
   grid-area: stats;
 }
 
-/* Achievements (moved in by profile/page.js): one more tile in the stats row */
+/* Achievements (moved in by profile/page.js): a tile of its own under the stats */
 html.se-community-profile .favoritegame_showcase .showcase_content_bg > .game_info_stats {
   grid-area: ach;
   display: flex;

@@ -358,8 +358,9 @@ html.se-store [data-se-nav="sug-box"] [data-se-p="row"] {
   box-shadow: none;
 }
 
+/* !important: the row rule above (web/store/shared/nav-suggest.css) sets background with it */
 html.se-store [data-se-nav="sug-box"] [data-se-p="row"]:is(:hover, :focus-visible) {
-  background: var(--se-hover);
+  background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);

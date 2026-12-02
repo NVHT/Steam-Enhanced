@@ -137,6 +137,7 @@
     };
 
     const syncCarousels = () => {
+      for (const node of pinned) if (!node.isConnected) pinned.delete(node); // React dropped it: nothing to undo
       const writes = [];
       const pulls = [];
       for (const carousel of document.querySelectorAll(CAROUSEL)) {

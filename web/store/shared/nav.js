@@ -56,6 +56,11 @@
         forced.get(node).add(name);
       }
     };
+    // React drops a menu's parts as it closes: nothing to undo on those, and holding them kept every
+    // closed menu in memory
+    const dropGone = () => {
+      for (const node of forced.keys()) if (!node.isConnected) forced.delete(node);
+    };
     life.add(() => {
       for (const [node, names] of forced) for (const name of names) node.style.removeProperty(name);
       forced.clear();
@@ -466,6 +471,7 @@
     };
 
     const update = () => {
+      dropGone();
       tagBar();
       measurePanels();
       placeSuggestions();

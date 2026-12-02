@@ -389,7 +389,8 @@ html.se-app-hero-on .apphub_OtherSiteInfo > a > span {
 
 /* ---------- Chips ---------- */
 
-/* Two rows: the top tags, then the game's standing (reviews, Metacritic, Deck, age rating). */
+/* Up to three rows: the franchise, the top tags, then the game's standing (release date, reviews,
+   Metacritic, Deck, age rating...). */
 .se-app-hero__chips {
   display: flex;
   flex-direction: column;
@@ -525,7 +526,7 @@ html.se-app-hero-on .game_meta_data div:has(> a[href*="/points/shop/app/"]) {
   display: none !important;
 }
 
-/* Franchise chip: its own row above the tags. Chips carry no icons: the label says it all. */
+/* Franchise chip: its own row above the tags. */
 /* !important: another rule in this file sets color with !important */
 .se-app-hero__chip[data-se-kind="franchise"] {
   color: var(--se-text) !important;
@@ -623,9 +624,8 @@ html.se-app-hero-on .newmodal:has(.se-app-dialog) {
 }
 
 /* ---------- Steam Deck details (Steam's modal, opened by the hero's Deck chip) ----------
- * Steam's own dialog (.DeckVerifiedModalDialog, React, hashed classes): the theme's shared
- * modal card (client/dialogs/dialogs.css) already rounds it; this gives it the theme's
- * surface instead of Steam's navy, with the fades of its scrolling pane to match, the
+ * Steam's own dialog (.DeckVerifiedModalDialog, React, hashed classes): the theme's surface
+ * instead of Steam's navy, with the fades of its scrolling pane to match, the
  * device tabs (Steam Deck, Steam Machine, SteamOS, Steam Frame) as pills, and the theme's
  * text colours. Found by structure and Steam's stable names (ActiveTab, role="button").
  */

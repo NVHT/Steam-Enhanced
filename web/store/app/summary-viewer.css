@@ -1,7 +1,6 @@
 /*
- * Continues summary.css (in order, see web/store/loader.js): Screenshot viewer; Rail; The
- * theme's video player; Steam's store CSS styles every select and range input on the page;
- * Narrow strip.
+ * Continues summary.css (in order, see web/store/loader.js): the screenshot and trailer viewer,
+ * the theme's video player in it, and the strip's details row in narrow windows.
  */
 
 /* ---------- Screenshot viewer (app/viewer.js) ---------- */

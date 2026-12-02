@@ -383,12 +383,13 @@ html.se-store-agecheck:not(#se-none) [data-se-age~="dates"] > [role="listbox"] >
   cursor: pointer;
 }
 
+/* !important: the option rule above (web/store/agecheck/page.css) sets background and color with it */
 html.se-store-agecheck:not(#se-none) [data-se-age~="dates"] > [role="listbox"] > [role="option"]:is(:hover, :focus-visible) {
-  background: var(--se-hover);
+  background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
-  color: var(--se-white);
+  color: var(--se-white) !important;
 }
 
 html.se-store-agecheck:not(#se-none) [data-se-age~="dates"] > [role="listbox"] > [role="option"]:active {

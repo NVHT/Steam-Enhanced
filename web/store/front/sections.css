@@ -106,8 +106,9 @@ html.se-store-front #module_discounts_and_events .I5xcEcLqHQE-:hover {
   transform: translateY(-3px);
 }
 
+/* !important: the shared card rule (web/store/shared/ui.css) sets box-shadow with it */
 html.se-store-front #module_discounts_and_events .I5xcEcLqHQE-:hover .nL4oSzmS8Ds- {
-  box-shadow: var(--se-shadow-lift);
+  box-shadow: var(--se-shadow-lift) !important;
 }
 
 html.se-store-front #module_discounts_and_events .I5xcEcLqHQE-:hover .auc77O9GIek- {
@@ -616,8 +617,9 @@ html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- .maxz19gKOQc- .rsPEubiF9HI- {
   line-height: 24px;
 }
 
+/* !important: the shared glass chip rule (web/store/shared/ui-flags.css) sets background with it */
 html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- .maxz19gKOQc- .rsPEubiF9HI-:hover {
-  background: var(--se-glass-btn-hover);
+  background: var(--se-glass-btn-hover) !important;
 }
 
 /* ---------- Discovery Queue banner (discoveryqueuewidget.css) ---------- */

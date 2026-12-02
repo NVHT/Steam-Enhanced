@@ -13,7 +13,7 @@
  *
  * Keys: ← / → step (wrapping), Home / End jump, Esc closes (native to <dialog>); the player
  * takes its own keys while focused. Clicking the dark backdrop closes too. Neighbouring
- * shots are preloaded so stepping feels instant. Styles: app/summary.css (.se-viewer).
+ * shots are preloaded so stepping feels instant. Styles: app/summary-viewer.css (.se-viewer).
  */
 (() => {
   'use strict';
@@ -27,6 +27,7 @@
     let noun = 'Screenshot';
     let onFail = null;
     let player = null; // made on the first trailer
+    let showing = 0; // the trailer shown last: an earlier one's failure is ignored
 
     const image = el('img', { class: 'se-viewer__image', alt: '', decoding: 'async' });
     const counter = el('span', { class: 'se-viewer__count', 'aria-live': 'polite' });
@@ -61,8 +62,14 @@
       }
       player.element.hidden = false;
       const at = index;
-      player.load({ ...shot.video, poster: shot.full || shot.tile, title: shot.title }).then((ok) => {
-        if (!ok && at === index && dialog.open) onFail?.(at);
+      showing += 1;
+      const mine = showing;
+      const failed = () => {
+        if (mine === showing && dialog.open) onFail?.(at);
+      };
+      // It can fail as it loads, or later, mid-play
+      player.load({ ...shot.video, poster: shot.full || shot.tile, title: shot.title, onLost: failed }).then((ok) => {
+        if (!ok) failed();
       });
       player.focus();
     };
@@ -142,6 +149,7 @@
     // Keep the page still behind the viewer; a closed viewer stops its trailer.
     life.listen(dialog, 'close', () => {
       document.documentElement.classList.remove('se-viewer-open');
+      showing += 1;
       player?.unload();
     });
 

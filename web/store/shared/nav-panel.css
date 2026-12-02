@@ -1,8 +1,6 @@
 /*
- * Continues nav.css (in order, see web/store/loader.js): Dropdown panel; The surface spans
- * exactly the capsule. shared/nav.js measures the capsule's offset in the; The panel's outer box
- * spans the whole band width; Steam paints it; Steam sizes the panel's inner boxes for its own
- * full-width layout; at the capsule's width.
+ * Continues nav.css (in order, see web/store/loader.js): the store bar's dropdown panel, its
+ * surface and its contents (links, tiles, game rows, prices).
  */
 
 /* ---------- Dropdown panel: its own surface (the band behind it is transparent now) ---------- */
@@ -118,12 +116,13 @@ html.se-store [data-se-p="link"] {
   transition: color var(--se-dur), background-color var(--se-dur);
 }
 
+/* !important: the link rule above (web/store/shared/nav-panel.css) sets color with it */
 html.se-store [data-se-p="link"]:is(:hover, :focus-visible) {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
-  color: var(--se-text);
+  color: var(--se-text) !important;
   outline: none;
 }
 
@@ -146,13 +145,14 @@ html.se-store [data-se-p="mosaic"] {
   transition: transform var(--se-dur-slow) var(--se-ease), box-shadow var(--se-dur-slow), background-color var(--se-dur);
 }
 
+/* !important: the tile rule above (web/store/shared/nav-panel.css) sets box-shadow with it */
 html.se-store [data-se-p="art"]:is(:hover, :focus-visible),
 html.se-store [data-se-p="stage"]:is(:hover, :focus-visible),
 html.se-store [data-se-p="icon"]:is(:hover, :focus-visible),
 html.se-store [data-se-p="button"]:is(:hover, :focus-visible),
 html.se-store [data-se-p="mosaic"]:is(:hover, :focus-visible) {
   transform: translateY(-2px);
-  box-shadow: var(--se-menu-ring-hi), var(--se-shadow-md);
+  box-shadow: var(--se-menu-ring-hi), var(--se-shadow-md) !important;
   outline: none;
 }
 
@@ -277,8 +277,9 @@ html.se-store [data-se-p="row"] {
   background: var(--se-surface-2) !important;
 }
 
+/* !important: the row rule above (web/store/shared/nav-panel.css) sets background with it */
 html.se-store [data-se-p="row"]:is(:hover, :focus-visible) {
-  background: var(--se-hover);
+  background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
@@ -314,9 +315,10 @@ html.se-store [data-se-p="mosaic"] {
   color: var(--se-text);
 }
 
+/* !important: the rule above (web/store/shared/nav-panel.css) sets background with it */
 html.se-store [data-se-p="button"]:is(:hover, :focus-visible),
 html.se-store [data-se-p="mosaic"]:is(:hover, :focus-visible) {
-  background: var(--se-hover);
+  background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);

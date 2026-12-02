@@ -171,8 +171,7 @@ html.se-store-search:not(#se-none) #sort_by_droplist a:active {
 }
 
 /* ==========================================================================
- * Text fields: pickers and search boxes, a raised rounded field with a ring. Members with an
- * icon set --se-field-pad-start to clear it.
+ * Text fields: pickers and search boxes, a raised rounded field with a ring.
  * ========================================================================== */
 /* !important: the theme's shared rules (web/store/account/page.css, web/store/cart/page.css,
    web/store/charts/page.css) set background, border, border-radius, box-shadow, padding with
@@ -182,7 +181,7 @@ html.se-store:not(#se-none) .-hv44tztogk- .DialogInput,
 html.se-store-search:not(#se-none) #TagSuggest {
   box-sizing: border-box;
   height: var(--se-ctl);
-  padding: 0 var(--se-space-3) 0 var(--se-field-pad-start, var(--se-space-3)) !important;
+  padding: 0 var(--se-space-3) !important;
   border: 0 !important;
   border-radius: var(--se-radius-control) !important;
   background: var(--se-field-bg) !important;

@@ -340,8 +340,9 @@ html.se-store-awards-react:not(#se-none) .kKJRutf6pAo- {
   transition: translate var(--se-dur-slow) var(--se-ease);
 }
 
+/* !important: the winner rule above (web/store/awards/results-2022.css) sets translate with it */
 html.se-store-awards-react:not(#se-none) .kKJRutf6pAo-:hover {
-  translate: 0 -3px;
+  translate: 0 -3px !important;
 }
 
 html.se-store-awards-react:not(#se-none) .kKJRutf6pAo- > a {

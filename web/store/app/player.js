@@ -3,13 +3,14 @@
  *
  *   const player = createPlayer(dom);
  *   stage.append(player.element);
- *   await player.load({ hls, mp4, poster, title });   // true once it can play
+ *   await player.load({ hls, mp4, poster, title, onLost });   // true once its media is in
  *   player.unload();  player.destroy();
  *
- * Steam streams trailers as HLS (and DASH). HLS plays natively where the browser can, else
- * through hls.js (its classic build, web/store/vendor/hls.min.js), added on first use.
+ * Steam streams trailers as HLS (and DASH). HLS plays through hls.js (its classic build,
+ * web/store/vendor/hls.min.js, added on first use), else natively where the browser can.
  * A plain MP4 / WebM plays as is. load() resolves false when nothing here can play the trailer,
- * so the caller can fall back to Steam's own player.
+ * and onLost() runs when one that was playing breaks and nothing else can take over, so the
+ * caller can fall back to Steam's own player.
  *
  * Controls: play / pause, seek (with buffered range), time, mute + volume, quality (HLS levels,
  * "Auto" first), fullscreen. Keys while the player has focus: Space / K play-pause, M mute,
@@ -26,8 +27,12 @@
    */
   const VENDOR = '../vendor/hls.min.js';
   const SELF = document.currentScript?.src;
-  /** How long a source may take to show its first frame's metadata before the next is tried. */
-  const LOAD_TIMEOUT_MS = 10000;
+  /**
+   * How long a source may stay silent (nothing arriving) before its metadata, until the next is
+   * tried: one that is only slow keeps its turn. hls.js gets longer, as it retries on its own.
+   */
+  const QUIET_MS = 10000;
+  const HLS_QUIET_MS = 30000;
   const IDLE_MS = 2200;
   const STEP_S = 10;
 
@@ -74,6 +79,8 @@
     const life = scope();
     let hls = null;
     let ticket = 0;
+    let waiting = null; // the source waited for (mediaReady): { alive(), done(ok) }
+    let broken = null; // what a media error means for the source in the player
 
     const video = el('video', { class: 'se-player__video', playsInline: true, preload: 'metadata' });
     const button = (mod, label) => el('button', { class: `se-player__btn se-player__btn--${mod}`, type: 'button', 'aria-label': label, title: label });
@@ -229,98 +236,171 @@
 
     /* ---------- Loading ---------- */
 
+    life.listen(video, 'error', () => broken?.());
+
+    const start = () => video.play().catch(() => renderPlay()); // autoplay may be refused: the big play button stays
+
+    const dropSource = () => {
+      const old = hls;
+      hls = null; // before destroy(): whatever it still reports belongs to no one
+      broken = null;
+      old?.destroy();
+      showQuality(false);
+    };
+
     const unload = () => {
       ticket += 1;
-      hls?.destroy();
-      hls = null;
+      dropSource();
+      waiting?.done(false);
       video.pause();
       video.removeAttribute('src');
       video.removeAttribute('poster');
       video.load();
-      showQuality(false);
       setStatus('');
       renderPlay();
       renderTime();
     };
 
+    /** True once the source's metadata is in; false when done(false) ends it or nothing arrives for `quiet` ms. */
+    const mediaReady = (quiet) =>
+      new Promise((resolve) => {
+        const wait = scope();
+        let timer = 0;
+        const done = (ok) => {
+          if (!wait.alive) return;
+          wait.destroy();
+          waiting = null;
+          resolve(ok);
+        };
+        const alive = () => {
+          clearTimeout(timer);
+          timer = setTimeout(() => done(false), quiet);
+        };
+        wait.add(() => clearTimeout(timer));
+        wait.listen(video, 'loadedmetadata', () => done(true));
+        wait.listen(video, 'progress', alive);
+        waiting = { alive, done };
+        alive();
+      });
+
+    /** A file (or the browser's own HLS) as the source. `lost(at, going)`: it broke after it was ready. */
+    const openFile = (url, lost) => {
+      broken = () => {
+        const at = video.currentTime;
+        const going = !video.paused;
+        broken = null;
+        if (waiting) waiting.done(false);
+        else lost(at, going);
+      };
+      const ready = mediaReady(QUIET_MS);
+      video.src = url;
+      return ready;
+    };
+
+    /**
+     * A stream through hls.js. A fatal error gets one try at recovery per kind (the network: load
+     * on; the media: hls.js re-attaches and carries on from where it was), then the source is given up.
+     */
+    const openStream = async (manifest, mine, lost) => {
+      const Hls = await loadHls();
+      if (!Hls || mine !== ticket) return false;
+      const { Events, ErrorTypes } = Hls;
+      const stream = new Hls({ capLevelToPlayerSize: true, startLevel: -1 });
+      hls = stream;
+      const tried = new Set();
+      let kept = 0; // where a media recovery left off, until the video is back there
+
+      const recover = (type, at, going) => {
+        if (tried.has(type)) return false;
+        tried.add(type);
+        const parsed = stream.levels?.length > 0;
+        if (type === ErrorTypes.NETWORK_ERROR) {
+          if (parsed) stream.startLoad();
+          else stream.loadSource(manifest);
+        } else if (type === ErrorTypes.MEDIA_ERROR && parsed) {
+          kept = at;
+          stream.recoverMediaError();
+          if (going) start(); // re-attaching pauses the video
+        } else return false;
+        waiting?.alive();
+        return true;
+      };
+      const fail = (type) => {
+        if (hls !== stream) return;
+        const at = video.currentTime || kept;
+        const going = !video.paused;
+        if (recover(type, at, going)) return;
+        dropSource();
+        if (waiting) waiting.done(false);
+        else lost(at, going);
+      };
+
+      broken = () => fail(ErrorTypes.MEDIA_ERROR);
+      stream.on(Events.ERROR, (_, data) => {
+        if (!data.fatal) return;
+        console.warn('[Steam Enhanced] trailer stream failed:', data.type, data.details);
+        fail(data.type);
+      });
+      stream.on(Events.MANIFEST_PARSED, renderLevels);
+      stream.on(Events.LEVEL_SWITCHED, () => {
+        if (quality.value !== '-1') {
+          quality.value = String(stream.currentLevel);
+          qualityMenu?.();
+        }
+      });
+      for (const event of [Events.MANIFEST_LOADED, Events.LEVEL_LOADED, Events.FRAG_LOADING, Events.FRAG_LOADED]) {
+        stream.on(event, () => waiting?.alive());
+      }
+
+      const ready = mediaReady(HLS_QUIET_MS);
+      stream.loadSource(manifest);
+      stream.attachMedia(video);
+      const ok = await ready;
+      if (!ok && hls === stream) dropSource();
+      return ok && mine === ticket;
+    };
+
     /**
      * Load a trailer and start it. Order: hls.js (adaptive, with the quality menu), the
      * browser's own HLS where it claims it (Chromium can answer "maybe" yet never load, so it is
-     * timed out), then MP4 / WebM. Resolves true when playback can start, false when nothing here
-     * can play it.
+     * timed out), then MP4 / WebM. Resolves true once a source's media is in, false when nothing
+     * here can play it. A source that breaks later hands over to the next one, from where it was;
+     * with none left, onLost().
      */
-    const load = async ({ hls: manifest, mp4, poster, title } = {}) => {
+    const load = async ({ hls: manifest, mp4, poster, title, onLost } = {}) => {
       unload();
       const mine = ticket;
       if (poster) video.poster = poster;
       element.setAttribute('aria-label', title ? `Trailer: ${title}` : 'Trailer');
-      setStatus('Loading…');
 
-      const ready = () =>
-        new Promise((resolve) => {
-          const done = (ok) => {
-            clearTimeout(timer);
-            video.removeEventListener('loadedmetadata', yes);
-            video.removeEventListener('error', no);
-            resolve(ok);
-          };
-          const yes = () => done(true);
-          const no = () => done(false);
-          const timer = setTimeout(no, LOAD_TIMEOUT_MS);
-          video.addEventListener('loadedmetadata', yes, { once: true });
-          video.addEventListener('error', no, { once: true });
-        });
-
-      let ok = false;
-      if (manifest) {
-        const Hls = await loadHls();
-        if (mine !== ticket) return false;
-        if (Hls) {
-          hls = new Hls({ capLevelToPlayerSize: true, startLevel: -1 });
-          const parsed = new Promise((resolve) => {
-            const timer = setTimeout(() => resolve(false), LOAD_TIMEOUT_MS);
-            hls.once(Hls.Events.MANIFEST_PARSED, () => {
-              clearTimeout(timer);
-              resolve(true);
-            });
-            hls.on(Hls.Events.ERROR, (_, data) => {
-              if (!data.fatal) return;
-              console.warn('[Steam Enhanced] trailer stream failed:', data.type, data.details);
-              clearTimeout(timer);
-              resolve(false);
-            });
-          });
-          hls.on(Hls.Events.LEVEL_SWITCHED, () => {
-            if (quality.value !== '-1') {
-              quality.value = String(hls.currentLevel);
-              qualityMenu?.();
-            }
-          });
-          hls.loadSource(manifest);
-          hls.attachMedia(video);
-          ok = await parsed;
-          if (ok) renderLevels();
-          else {
-            hls.destroy();
-            hls = null;
-          }
+      const sources = [];
+      const next = async (at, going) => {
+        setStatus('Loading…');
+        while (sources.length) {
+          const ok = await sources.shift()();
+          if (mine !== ticket) return false;
+          if (!ok) continue;
+          setStatus('');
+          renderSound();
+          if (at > 0) video.currentTime = at;
+          if (going) start();
+          return true;
         }
+        dropSource();
+        setStatus('');
+        return false;
+      };
+      const lost = async (at, going) => {
+        const ok = await next(at, going);
+        if (!ok && mine === ticket) onLost?.();
+      };
+
+      if (manifest) {
+        sources.push(() => openStream(manifest, mine, lost));
+        if (video.canPlayType('application/vnd.apple.mpegurl')) sources.push(() => openFile(manifest, lost));
       }
-      if (!ok && manifest && mine === ticket && video.canPlayType('application/vnd.apple.mpegurl')) {
-        video.src = manifest;
-        ok = await ready();
-      }
-      if (!ok && mp4 && mine === ticket) {
-        video.src = mp4;
-        ok = await ready();
-      }
-      if (mine !== ticket) return false;
-      setStatus('');
-      if (ok) {
-        renderSound();
-        video.play().catch(() => renderPlay()); // autoplay may be refused: the big play button stays
-      }
-      return ok;
+      if (mp4) sources.push(() => openFile(mp4, lost));
+      return next(0, true);
     };
 
     renderPlay();

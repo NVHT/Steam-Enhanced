@@ -86,7 +86,7 @@ html.se-community-ui .commentthread_pagelinks {
 }
 
 /* Entry box: avatar beside the field when Steam renders one, the buttons under it */
-/* !important: the theme's shared rules (web/community/activity/page.css, web/community/profile/page.css)
+/* !important: the theme's shared rules (web/community/activity/page.css, web/community/profile/side.css)
    set margin with !important; padding can come inline from Steam's markup or scripts */
 html.se-community-ui .commentthread_entry {
   margin: 0 0 var(--se-space-2) !important;
@@ -120,7 +120,7 @@ html.se-community-ui .commentthread_entry > .blotter_poststatus_avatar {
 
 /* !important: Steam's own rules (community_gamepad.css) set background, border, margin, padding at
    equal or higher weight; the theme's shared rules (web/community/activity/page.css,
-   web/community/profile/page.css) set margin with !important; min-height can come inline from Steam's
+   web/community/profile/side.css) set margin with !important; min-height can come inline from Steam's
    markup or scripts */
 /* The composer card: the field (quotebox) on top, its tool bar (submitlink) under it, one field
    surface with one edge; the edge takes the accent ring while you type */
@@ -553,7 +553,7 @@ html.se-community-ui .commentthread_count .commentthread_subscribe_hint_q:hover 
    older markup has it beside the content. Both are laid out as avatar | name · time, then text. */
 /* !important: Steam's own rules (community_gamepad.css, forums.css, forums_gamepad.css) set
    background, border, height, margin, padding at equal or higher weight; the theme's shared rules
-   (web/community/profile/page.css) set background, border, border-top, padding with !important */
+   (web/community/profile/side.css) set background, border, border-top, padding with !important */
 html.se-community-ui .commentthread_comment {
   position: relative;
   display: flex;
@@ -607,7 +607,7 @@ html.se-community-ui .commentthread_comment_content {
 }
 
 /* !important: Steam's own rules (community_gamepad.css, forums.css) set display, margin at equal
-   or higher weight; the theme's shared rules (web/community/profile/page.css) set display with
+   or higher weight; the theme's shared rules (web/community/profile/side.css) set display with
    !important; height, min-height, padding can come inline from Steam's markup or scripts */
 html.se-community-ui .commentthread_comment_author {
   display: flex !important;
@@ -628,7 +628,7 @@ html.se-community-ui .commentthread_comment_author:has(> .commentthread_comment_
 }
 
 /* Friend indicator: Steam lays it over the avatar (it tinted the whole picture): left out */
-/* !important: the theme's shared rules (web/community/profile/page.css) set display with !important */
+/* !important: the theme's shared rules (web/community/profile/side.css) set display with !important */
 html.se-community-ui .commentthread_comment_friendindicator {
   display: none !important;
 }
@@ -643,14 +643,14 @@ html.se-community-ui .commentthread_comment_container {
 }
 
 /* !important: Steam's own rules (forums_gamepad.css) set margin at equal or higher weight; the
-   theme's shared rules (web/community/activity/page.css, web/community/profile/page.css) set margin,
+   theme's shared rules (web/community/activity/page.css, web/community/profile/side.css) set margin,
    padding with !important */
 html.se-community-ui .commentthread_comments {
   margin: 0 !important;
   padding: 0 !important;
 }
 
-/* !important: the theme's shared rules (web/community/profile/page.css) set display with !important;
+/* !important: the theme's shared rules (web/community/profile/side.css) set display with !important;
    margin, width can come inline from Steam's markup or scripts */
 html.se-community-ui .author_name_group {
   flex: 1;
@@ -694,7 +694,7 @@ html.se-community-ui .commentthread_comment_timestamp {
 }
 
 /* !important: Steam's own rules (community_gamepad.css, forums_gamepad.css) set color, font at
-   equal or higher weight; the theme's shared rules (web/community/profile/page.css) set color with
+   equal or higher weight; the theme's shared rules (web/community/profile/side.css) set color with
    !important; padding can come inline from Steam's markup or scripts */
 html.se-community-ui .commentthread_comment_text {
   float: none;

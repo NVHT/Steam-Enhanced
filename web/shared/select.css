@@ -241,7 +241,7 @@ html:is(.se-store, .se-community) .dselect_container.active button.trigger::afte
 }
 
 /* The list: the theme's menu. A long one scrolls inside itself, so opening it never grows the
-   page (which brought up the page scrollbar and shifted the page sideways).
+   page.
    !important: Steam's own rules set background, border, box-shadow, padding at equal or higher
    weight, some inline */
 :where(html:is(.se-store, .se-community)) div.filterselect_options:not(#se-none),

@@ -55,7 +55,7 @@
   -webkit-app-region: no-drag !important;
 }
 
-/* Browse: title, toolbar, label row, cards. Columns: the three tabs (Themes, Plugins,
+/* Browse: title, toolbar, pager row, cards. Columns: the three tabs (Themes, Plugins,
    Unofficial), search, Sort, Tags; on Unofficial the add field spans search and Sort, Add takes
    Tags' place. */
 .MillenniumSettings .bh-root:is([data-se-bh="grid"], [data-se-bh="unofficial"]) {
@@ -113,8 +113,8 @@
   mask: var(--se-icon-chevron) center / contain no-repeat !important;
 }
 
-/* Themes | Plugins: the segmented control's look (client/shared/segmented.css). The plugin's two
-   tabs are separate grid items, so brew-hub.js draws the track behind them (.se-bh-track); the
+/* Themes | Plugins | Unofficial: the segmented control's look (client/shared/segmented.css). The
+   plugin's three tabs are separate grid items, so brew-hub.js draws the track behind them (.se-bh-track); the
    tabs are positioned, so they paint over it. */
 .MillenniumSettings .se-bh-track {
   grid-column: 1 / 4;

@@ -743,7 +743,7 @@ html.se-store-charts:not(#se-none) body.PjNfTdZzbec- .responsive_page_frame {
   background: var(--se-bg) !important;
 }
 
-/* store-nav.js widens "the page column" it finds; here that is the app root, which then ran
+/* shared/nav.js widens "the page column" it finds; here that is the app root, which then ran
    past the window. This app lays itself out inside #page_root. */
 html.se-store-charts:not(#se-none) #page_root [data-se-wide] {
   width: auto !important;

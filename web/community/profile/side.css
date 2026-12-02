@@ -221,8 +221,9 @@ html.se-community-profile .profile_group_membercount {
   align-self: start;
 }
 
+/* !important: the group rule above (web/community/profile/side.css) sets background with it */
 html.se-community-profile .profile_group:hover {
-  background: var(--se-hover);
+  background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
