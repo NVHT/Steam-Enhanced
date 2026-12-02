@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.1**](#v1-7-1) | Dec 2, 2026 | Game pages that fit 1080p, ultrawide and narrow windows |
 | [**1.7.0**](#v1-7-0) | Dec 1, 2026 | The game page redesigned, Game colours, an emoticon picker by game, a quality pass |
 | [**1.6.7**](#v1-6-7) | Nov 29, 2026 | What's new after each update, friends' game icons, flicker fixes |
 | [**1.6.6**](#v1-6-6) | Nov 29, 2026 | Game pages build without overlapping cards or a flash of Steam's look |
@@ -42,11 +43,27 @@
 
 <br>
 
+<a name="v1-7-1"></a>
+
+## 1.7.1 · Dec 2, 2026
+
+> Game pages fit more window shapes: at 1080p, on an ultrawide screen and in a narrow or tall window, the parts under the art no longer run over each other.
+
+**Game page**
+- **Narrow windows**: the cover and the facts sit on top, and Friends who play and Achievements lead the side column under them.
+- **Tall windows**: the cover no longer grows until it squeezes the rest.
+
+**Fixes**
+- **Achievements**: the icons stay inside their section instead of covering My review, and the rarity tiers fit a narrow column.
+- **Resizing**: a window resized while the page is scrolled lays the page out again at once.
+
+<br>
+
 <a name="v1-7-0"></a>
 
-## 1.7.0 · Dec 1, 2026
-
-> The game page is redesigned: everything about a game in one band under its art, a Play button that says what's going on, a feed that reads like a story and a screenshot viewer of its own. Game colours lets a page take its accent from its art. An audit of everything changed since 1.6.0 fixed bugs across the theme.
+<details>
+<summary><b>1.7.0</b> · Dec 1, 2026 · The game page is redesigned: everything about a game in one band under its art, a Play button that says what's going on, a feed that reads like a story and a screenshot viewer of its own. Game colours lets a page take its accent from its art. An audit of everything changed since 1.6.0 fixed bugs across the theme.</summary>
+<br>
 
 **Game page**
 - **One band under the art**: the cover, the description and facts, HowLongToBeat, friends who play and achievements, side by side on the first screen.
@@ -81,6 +98,8 @@
 **Under the hood**
 - The dev hotkeys, all but the element picker (`Ctrl+Shift+E`), work only on a theming setup, so a stray press no longer opens one.
 - Dead code and hidden parts removed, shared helpers in place of copies, and stale comments rewritten.
+
+</details>
 
 <br>
 
