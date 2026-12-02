@@ -183,6 +183,22 @@
 }
 
 /*
+ * An ultrawide window: at its full shape the art is taller than the first screen's most (3440 x 1440:
+ * 1090 px), so it stops at 60% of the window's height and fills that, cropped top and bottom. A 16:9
+ * window's art never gets there. !important and the weight: the rules above.
+ */
+@media (min-aspect-ratio: 2 / 1) {
+  ._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP.NZMJ6g2iVnFsOOp-lDmIP:not(._1amMH3zqcKV3WYkLKNId8R) {
+    --header-height: min(100cqw * 620 / 1920, 60vh) !important;
+  }
+
+  ._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP:not(._1amMH3zqcKV3WYkLKNId8R) .QlR9EFwTdUNm_J5vx54_Z > img.HNbe3eZf6H7dtJ042x1vM:not(._3NBxSLAZLbbbnul8KfDFjw):not(._2Eh7Soh97QONu_grMi2m66 img) {
+    object-fit: cover !important;
+    object-position: center 30% !important;
+  }
+}
+
+/*
  * The game logo (BoxSizer) above the art. Where it sits is the Logo place setting: centred
  * above the play bar (options/library/logo-centred.css) or where Steam puts it.
  */
