@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.3**](#v1-7-3) | Dec 2, 2026 | Non-Steam game pages, Store notices back, fixes from your reports |
 | [**1.7.2**](#v1-7-2) | Dec 2, 2026 | Game pages on ultrawide screens show more than the art |
 | [**1.7.1**](#v1-7-1) | Dec 2, 2026 | Game pages that fit 1080p, ultrawide and narrow windows |
 | [**1.7.0**](#v1-7-0) | Dec 1, 2026 | The game page redesigned, Game colours, an emoticon picker by game, a quality pass |
@@ -44,14 +45,36 @@
 
 <br>
 
+<a name="v1-7-3"></a>
+
+## 1.7.3 · Dec 2, 2026
+
+> Non-Steam games' pages show sooner and lay out properly with the Steam Cartridges plugin, and Friends who play works while you're signed out of Friends. Fixes from your reports, too.
+
+**Non-Steam games**
+- **Sooner**: the page no longer waits for art and details the game doesn't have.
+- **Steam Cartridges**: pages the plugin fills no longer squash the cover or overlap, and its achievements get the theme's card. A game with nothing to show has no empty space where a cover would be.
+- **Steam's note** about non-Steam games is plain text, shown once.
+
+**Fixes**
+- **Friends who play**: signed out of Friends & Chat, the section no longer draws over Achievements, and its button signs you in.
+- **Games with no achievements and no friends who play**: no stray line down the page.
+- **Millennium settings**: when their window can't open on your Steam version, they open as a page, so you can still change the theme.
+- **Store game pages**: third-party DRM, anti-cheat, account and EULA notices are back, at the top of Features.
+- **Featured badge** (Edit Profile): the badges line up, and long names wrap instead of overlapping.
+
+<br>
+
 <a name="v1-7-2"></a>
 
-## 1.7.2 · Dec 2, 2026
-
-> On an ultrawide screen, a game page's art no longer takes the whole first screen.
+<details>
+<summary><b>1.7.2</b> · Dec 2, 2026 · On an ultrawide screen, a game page's art no longer takes the whole first screen.</summary>
+<br>
 
 **Game page**
 - **Ultrawide**: the art stops at 60% of the window's height, cropped a little at its top and bottom, so more of what's under it shows without scrolling. 16:9 screens look the same.
+
+</details>
 
 <br>
 
