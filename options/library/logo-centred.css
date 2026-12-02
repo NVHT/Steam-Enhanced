@@ -1,7 +1,8 @@
 /*
  * Theme setting (client/shared/settings/settings.js): Logo place, Centred (the default). A game page's
  * logo sits centred above the play bar (client/game-page/layout.css), in one box for every game,
- * trimmed to its drawn part (--se-logo-crop, client/game-page/play-bar.js). Steam's own place,
+ * trimmed to its drawn part (--se-logo-crop, client/game-page/play-bar.js); a game without one has
+ * its name there. Steam's own place,
  * set with Move and size the logo, can't show here, so the hero menu's two place rows go
  * (data-se-gm, client/library/home-menus.js). Steam's place: none of this; Steam draws the logo.
  */
@@ -40,6 +41,22 @@
   max-height: none !important;
   object-view-box: var(--se-logo-crop, none) !important;
   object-fit: contain !important;
+}
+
+/*
+ * A game without a logo: its name (client/game-page/game-name.js) takes the logo's place, centred
+ * at the art's foot, clear of the play bar.
+ */
+._2gZXhRmKUk68pA28-5ZmGQ ._30acA_E0q_GuOxBqxgDJj4 {
+  /* TitleSection; sp.css pads it 24 px left and 20 px below */
+  padding: 0 var(--se-space-6) var(--se-space-3);
+}
+
+._2gZXhRmKUk68pA28-5ZmGQ ._3sUYxfgWcbeGFzYMkx1YDG {
+  /* TextNameSpace */
+  display: flex;
+  justify-content: center;
+  text-align: center;
 }
 
 /*

@@ -267,9 +267,8 @@
   --se-install: color-mix(in srgb, var(--se-accent) 62%, var(--se-bg-ink));
   --se-install-fill: linear-gradient(180deg, color-mix(in srgb, var(--se-install) 72%, var(--se-accent) 28%), var(--se-install));
   --se-install-glow: var(--se-accent-strong);
-  /* Stop (the game running): the same recipe in red */
+  /* Stop (the game running): its red, for the menus' tints below */
   --se-stop: color-mix(in srgb, var(--se-danger) 58%, var(--se-bg-ink));
-  --se-stop-fill: linear-gradient(180deg, color-mix(in srgb, var(--se-stop) 72%, var(--se-danger) 28%), var(--se-stop));
   /* The same faces as row tints: the games' right-click menu's main row (client/library/game-menu.css) */
   --se-play-tint: color-mix(in srgb, var(--se-play) 30%, transparent);
   --se-play-tint-hover: color-mix(in srgb, var(--se-play) 45%, transparent);
@@ -277,6 +276,14 @@
   --se-install-tint-hover: color-mix(in srgb, var(--se-install) 65%, transparent);
   --se-stop-tint: color-mix(in srgb, var(--se-stop) 45%, transparent);
   --se-stop-tint-hover: color-mix(in srgb, var(--se-stop) 65%, transparent);
+  /* The game page's ghost main button (client/game-page/play-button.css): each action's colour as a
+     light tone for its icon on the page; the icon sits at --se-action-rest of it until hovered */
+  --se-play-ink: oklch(.80 .2 140);
+  --se-install-ink: oklch(from var(--se-accent) .80 calc(c * 1.4) h);
+  --se-stop-ink: oklch(from var(--se-danger) .76 calc(c * 1.15) h);
+  --se-warn-ink: oklch(from var(--se-warning) .82 calc(c * 1.1) h);
+  --se-neutral-ink: oklch(.78 .02 255);
+  --se-action-rest: 80%;
   --se-lime: #c6ef5a; /* a bright label on dark art (Labs, sale tiers) */
   --se-control-off: var(--se-border-strong); /* a checkbox that is on but disabled, and its unchecked ring */
   --se-text-halo: 0 0 3px var(--se-bg-ink), 0 1px 2px var(--se-bg-ink); /* text-shadow for small text over art */

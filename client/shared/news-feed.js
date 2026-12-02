@@ -431,5 +431,6 @@
     delete SE.news;
   };
 
-  SE.news = { KINDS, items, open, openHub, cancelOpen, onChange };
+  // language, publishedAt, TYPE_KIND: for a game's own posts (client/game-page/news.js)
+  SE.news = { KINDS, TYPE_KIND, items, open, openHub, cancelOpen, onChange, language, publishedAt };
 })(window.__se);

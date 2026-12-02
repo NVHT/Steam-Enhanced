@@ -5,15 +5,29 @@
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { day, drop, own, parseCount, placePopup, schedule, steamClient, when } = ns;
+  const { day, drop, listed, own, parseCount, placePopup, routeApp, schedule, steamClient, when } = ns;
   const { live } = ns;
 
   const { C, esc, fromProps, mark, props: propsOf, cssVar: setVar, unmark } = SE;
 
   function placeAchRings() {
+    // The play bar's stat: its trophy turns gold once every achievement is unlocked, a still glow
+    // behind it and three stars twinkling in turn (.se-ach-shine, play-bar.css)
     for (const el of document.querySelectorAll(`.${C.InPage} .${C.MiniAchievements}`)) {
       const n = parseCount(el.querySelector(`.${C.AchievementCountLabel}`)?.textContent);
-      setVar(el, '--se-pct', String(n ? Math.round((100 * n[0]) / n[1]) : 0));
+      const shine = el.querySelector(':scope > .se-ach-shine');
+      if (n && n[0] >= n[1]) {
+        mark(el, 'data-se-ach-done');
+        if (!shine) {
+          const s = own('span', 'se-ach-shine');
+          s.setAttribute('aria-hidden', 'true');
+          s.innerHTML = '<i></i><i></i><i></i>';
+          el.prepend(s);
+        }
+      } else {
+        unmark(el, 'data-se-ach-done');
+        drop(shine);
+      }
     }
     for (const el of document.querySelectorAll(`.${C.HighlightDiv}`)) {
       const n = parseCount(el.querySelector(`.${C.UnlockedLabel}`)?.textContent);
@@ -81,6 +95,10 @@
     tip.innerHTML =
       `<div class="se-ach-tip-main"><div class="se-ach-tip-ico${a.locked ? ' se-locked' : ''}">${img}</div>` +
       `<div class="se-ach-tip-text"><div class="se-ach-tip-name">${esc(a.name)}</div>${a.description ? `<div class="se-ach-tip-desc">${esc(a.description)}</div>` : ''}</div></div>` +
+      // A friend's unlock in the feed says how it stands with you (feed-groups.js sets mine)
+      (a.mine === undefined
+        ? ''
+        : `<div class="se-ach-tip-mine"${a.mine ? ' data-got' : ''}>${a.mine ? `You unlocked it ${a.mine.rt ? esc(day(a.mine.rt)) : ''}` : 'You haven’t unlocked it yet'}</div>`) +
       `<div class="se-ach-tip-info"><div class="se-ach-tip-when">${whenStr}</div>` +
       (tier
         ? `<div class="se-ach-tip-pct" data-se-tier="${tier.id}">${tier.name} · ${esc(fmtPct(pct))}% of players</div>`
@@ -169,20 +187,17 @@
 
   /*
    * A 120-deep fiber walk per card on every pass adds up, so the answer is kept per element
-   * for as long as the route names the same app (switching games changes the route; React
+   * for as long as Steam's route names the same app (switching games changes the route; React
    * may reuse the same nodes for the next game).
    */
   const appIds = new WeakMap();
   const appIdOf = (el) => {
-    const route = location.href;
-    const routeId = +(route.match(/\/app\/(\d+)/) || [])[1] || 0;
-    const hit = appIds.get(el);
-    if (routeId && hit?.route === route) return hit.id;
+    const routeId = routeApp();
+    if (routeId && appIds.get(el) === routeId) return routeId;
     const fromFiber = fiberAppId(el);
-    const id = fromFiber || routeId;
     // Cache only an answer the route agrees with: a reused node can still hold the last game.
-    if (routeId && fromFiber === routeId) appIds.set(el, { route, id });
-    return id;
+    if (routeId && fromFiber === routeId) appIds.set(el, routeId);
+    return fromFiber || routeId;
   };
 
   // One fetch of the player's achievements per app, shared by the icon rows and the banner.
@@ -210,12 +225,14 @@
       .sort((a, b) => a.hidden - b.hidden || (b.flAchieved || 0) - (a.flAchieved || 0));
 
     const tiers = TIERS.map((t) => ({ ...t, got: 0, total: 0 }));
+    // Each tier's count, and a rarity inside it (the banner's tile draws the tier's effects from it)
     for (const a of [...unlocked, ...locked]) {
       const t = tierOf(a.flAchieved);
       if (!t) continue;
       const slot = tiers[TIERS.indexOf(t)];
       slot.total++;
       if (!a.locked) slot.got++;
+      slot.pct ??= a.flAchieved;
     }
     const times = unlocked.map((a) => a.rt).filter((rt) => rt > 0);
     const rarest = unlocked
@@ -226,6 +243,8 @@
       unlocked,
       locked,
       pct: new Map(all.map((a) => [a.strID, a.flAchieved])),
+      // Each achievement as the feed asks about it: yours or not, when, secret, how rare
+      byId: new Map(all.map((a) => [a.strID, { got: Boolean(a.bAchieved), rt: a.rtUnlocked || 0, hidden: Boolean(a.bHidden), pct: a.flAchieved }])),
       summary: {
         got: unlocked.length,
         total: all.length,
@@ -233,12 +252,14 @@
         first: times.length ? Math.min(...times) : 0,
         last: times.length ? Math.max(...times) : 0,
         rarest,
+        recent: unlocked.slice(0, RECENT),
         remaining: locked,
       },
     };
   }
 
   const ASKED_MAX = 40;
+  const RECENT = 3; // the latest unlocks under the banner
 
   function achData(appid, key) {
     const sc = steamClient();
@@ -271,6 +292,14 @@
 
   const clientLists = (row) => achData(appIdOf(row), `${unlockedKey(row)}|${tiersMode()}`);
 
+  // The player's achievements for the page's game, for the feed: the same fetch the card's rows
+  // use (the same key, read from its own page's Achievements card: Steam keeps the page you left
+  // mounted), so neither asks again
+  const myAchievements = (el) => {
+    const label = el.closest(ns.CONTAINER)?.querySelector(`[data-se-sec="achievements"] .${C.UnlockedLabel}`);
+    return achData(appIdOf(el), `${label?.textContent.replace(/\s+/g, ' ') || ''}|${tiersMode()}`);
+  };
+
   /*
    * Steam's achievement objects no longer carry the global unlock rate (the row fetches it on
    * its own), so missing rates come from the player's achievement data, matched by API name.
@@ -290,53 +319,64 @@
     return rated;
   }
 
-  // The unlocked row leaves out what the card already features (the latest unlock).
-  function withoutFeatured(list, row) {
-    const sec = row.closest('[data-se-sec="achievements"]');
-    const names = new Set();
-    for (const n of sec?.querySelectorAll(
-      `.${C.Featured}:not(.${C.Featured_RemainderContainer}) .${C.Featured_Name}`
-    ) || []) {
-      names.add(n.textContent.trim());
-    }
-    return names.size ? list.filter((a) => !names.has(a.name.trim())) : list;
-  }
-
   const achRows = new Map();
   live.achSizer = undefined;
-  const ICON = 52;
-  const ICON_GAP = 12;
+  const ICON = 48; // every game's icons: as many 48 px columns as the card fits, stretched to it
+  const ICON_GAP = 8; // .se-ach-row gap, --se-space-2
+  const ICON_ROWS = 3; // at most: the card breathes rather than filling with icons
 
-  // The row's width comes from its ResizeObserver (read there, after layout): the page's pass
-  // reading it forced a layout on every pass
+  /*
+   * One icon size for every game: as many columns as ICON-sized icons fit the card's width, as
+   * many rows as fit the room it has (mine.__seRoom, px of height), up to ICON_ROWS and no more
+   * than the list needs; a list that runs over ends in "+N". No room known (no band): two rows.
+   */
+  function iconGrid(count, w, room) {
+    const cols = Math.max(1, Math.floor((w + ICON_GAP) / (ICON + ICON_GAP)));
+    const size = (w - (cols - 1) * ICON_GAP) / cols;
+    const fit = room > 0 ? Math.max(1, Math.floor((room + ICON_GAP) / (size + ICON_GAP))) : 2;
+    return { cols, rows: Math.min(fit, ICON_ROWS, Math.ceil(count / cols)) };
+  }
+
+  // Clicks go to Steam's own row (hidden, still mounted), which opens the achievements page.
+  const opener = (root) => () => root.querySelector(`${ACH_ITEM} [role="link"], ${ACH_ITEM}, ${ICON_WRAP}`)?.click();
+
+  // An achievement's icon: its tier's effects, locked dimmed, the theme's tip on hover
+  function achButton(a, onClick) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'se-ach-ico';
+    b.toggleAttribute('data-locked', Boolean(a.locked));
+    b.__seAch = a;
+    b.innerHTML = a.icon ? `<img src="${esc(a.icon)}" alt="" loading="lazy">` : '<span class="se-ach-q">?</span>';
+    decorateTier(b, a);
+    const tier = tierOf(a.flAchieved);
+    b.setAttribute('aria-label', tier ? `${a.name}, ${tier.name}` : a.name);
+    withTip(b);
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  /*
+   * A grid as wide as the card (--se-ach-cols columns, the icons stretched to them); the last
+   * cell "+N" when the list runs over. The width comes from the row's ResizeObserver (read there,
+   * after layout): the page's pass reading it forced a layout on every pass.
+   */
   function fillAchRow(mine) {
     const list = mine.__seList || [];
     const w = mine.__seW;
     if (!w) return;
-    const fits = Math.max(1, Math.floor((w + ICON_GAP) / (ICON + ICON_GAP)));
-    const n = list.length > fits ? fits - 1 : list.length;
-    const key = `${n}/${list.length}/${mine.__seSig}`;
+    const { cols: fits, rows } = iconGrid(list.length, w, mine.__seRoom || 0);
+    const room = fits * rows;
+    const n = list.length > room ? room - 1 : list.length;
+    const key = `${n}/${fits}/${list.length}/${mine.__seSig}`;
     if (mine.dataset.seKey === key) return;
     mine.dataset.seKey = key;
+    mine.style.setProperty('--se-ach-cols', String(fits));
     mine.textContent = '';
 
     const steam = mine.__seSteam;
-    // Clicks go to Steam's own row (hidden, still mounted), which opens the achievements page.
-    const openSteam = () => steam.querySelector(`${ACH_ITEM} [role="link"], ${ACH_ITEM}, ${ICON_WRAP}`)?.click();
-    for (const a of list.slice(0, n)) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'se-ach-ico';
-      b.__seAch = a;
-      b.setAttribute('aria-label', a.name);
-      b.innerHTML = a.icon ? `<img src="${esc(a.icon)}" alt="" loading="lazy">` : '<span class="se-ach-q">?</span>';
-      decorateTier(b, a);
-      const tier = tierOf(a.flAchieved);
-      if (tier) b.setAttribute('aria-label', `${a.name}, ${tier.name}`);
-      withTip(b);
-      b.addEventListener('click', openSteam);
-      mine.appendChild(b);
-    }
+    const openSteam = opener(steam);
+    for (const a of list.slice(0, n)) mine.appendChild(achButton(a, openSteam));
     if (n < list.length) {
       const m = document.createElement('button');
       m.type = 'button';
@@ -351,16 +391,60 @@
     }
   }
 
+  /*
+   * The height the icons have: the band's (layout.js measures it, live.bandH) under the heading,
+   * the banner (its emblem and text, the tier chips) and the latest unlock. 0 without a band.
+   */
+  const ACH_HEAD = 232; // the heading, banner and recent unlocks above the icons, and the grid's padding
+
+  function iconRoom(row) {
+    const sec = row.closest('[data-se-sec="achievements"]');
+    const band = live.bandH?.get(sec.closest(ns.CONTAINER)) || 0;
+    return band ? band - ACH_HEAD : 0;
+  }
+
+  // Rarest first; no rate yet (it comes with the player's data) sorts last
+  const rarity = (a) => (typeof a.flAchieved === 'number' ? a.flAchieved : 101);
+
+  // A row's achievements: Steam's own list, else the player's data
+  function listOfRow(row, locked) {
+    const list = rowList(row, locked);
+    if (list?.length) return list;
+    const api = clientLists(row);
+    return api && (locked ? api.locked : api.unlocked);
+  }
+
+  /*
+   * One grid per card: the unlocked (rarest first), then the locked, all one size. It replaces the
+   * card's first row; the locked section, its label too, steps out (data-se-ach-merged) once its
+   * achievements are in that grid. A card with nothing unlocked keeps its one locked row as it is.
+   */
   function placeAchIcons() {
     const seen = new Set();
-    for (const row of document.querySelectorAll(`[data-se-sec="achievements"] ${ACH_ROW}`)) {
-      const locked = Boolean(row.closest(ACH_LOCKED));
-      let list = rowList(row, locked);
-      if (!list?.length) {
-        const api = clientLists(row);
-        list = api && (locked ? api.locked : api.unlocked);
+    for (const sec of document.querySelectorAll('[data-se-sec="achievements"]')) {
+      const rows = [...sec.querySelectorAll(ACH_ROW)];
+      const row = rows[0];
+      const lockedSec = sec.querySelector(ACH_LOCKED);
+      if (!row) {
+        if (lockedSec) unmark(lockedSec, 'data-se-ach-merged');
+        continue;
       }
-      if (!locked && list?.length) list = withoutFeatured(list, row);
+      const locked = Boolean(row.closest(ACH_LOCKED));
+      let list = listOfRow(row, locked);
+      let merged = false;
+      if (list?.length && !locked) {
+        list = [...list].sort((a, b) => rarity(a) - rarity(b));
+        const rest = rows.slice(1).filter((r) => r.closest(ACH_LOCKED)).flatMap((r) => listOfRow(r, true) || []);
+        if (rest.length) {
+          list = [...list, ...rest];
+          merged = true;
+        }
+      }
+      if (lockedSec) {
+        if (merged) mark(lockedSec, 'data-se-ach-merged');
+        else unmark(lockedSec, 'data-se-ach-merged');
+      }
+      const room = iconRoom(row);
       let mine = achRows.get(row);
       if (!list?.length) {
         if (mine) dropAchRow(row, mine);
@@ -382,10 +466,18 @@
         }
         live.achSizer.observe(mine);
       }
+      const rated = withRates(list, row);
       mine.__seList = list;
       mine.__seSteam = row;
-      mine.__seSig = `${list.length}:${list[0]?.name || ''}:${withRates(list, row)}:${tiersMode()}`;
+      mine.__seRoom = room;
+      mine.__seSig = `${list.length}:${list[0]?.name || ''}:${list.filter((a) => a.locked).length}:${rated}:${Math.round(room)}:${tiersMode()}`;
       if (row.nextElementSibling !== mine) row.after(mine);
+      // The card body's piece holding the grid takes the room above it (the icons sit at the band's
+      // foot, achievements.css)
+      let foot = mine;
+      while (foot.parentElement && foot.parentElement !== sec && !foot.parentElement.matches(ns.BODY)) foot = foot.parentElement;
+      for (const f of sec.querySelectorAll('[data-se-ach-foot]')) if (f !== foot) unmark(f, 'data-se-ach-foot');
+      if (foot.parentElement?.matches(ns.BODY)) mark(foot, 'data-se-ach-foot');
       mark(row, 'data-se-replaced');
       fillAchRow(mine);
     }
@@ -405,14 +497,6 @@
   // Replaces Steam's ring + bar with one banner: "In progress" while unlocking, "Mastered" at 100%.
   const CUP = 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4';
 
-  function listOf(parts) {
-    try {
-      return new Intl.ListFormat(undefined, { style: 'long', type: 'conjunction' }).format(parts);
-    } catch {
-      return parts.join(', ');
-    }
-  }
-
   function bannerText(s) {
     const left = s.total - s.got;
     if (!left) {
@@ -431,7 +515,7 @@
       const named = s.remaining.filter((a) => !a.hidden).map((a) => a.name);
       const hidden = s.remaining.length - named.length;
       if (hidden) named.push(hidden === 1 ? 'a hidden achievement' : `${hidden} hidden achievements`);
-      sub += `: ${listOf(named)}`;
+      sub += `: ${listed(named)}`;
     } else if (s.rarest) {
       sub += ` · Rarest so far: ${s.rarest.name}, ${fmtPct(s.rarest.flAchieved)}% of players`;
     } else if (!s.got) {
@@ -442,17 +526,6 @@
 
   function bannerHtml(s, done) {
     const { eyebrow, title, sub } = bannerText(s);
-    const chips = s.tiers
-      .filter((t) => t.total)
-      .map(
-        (t) =>
-          `<span class="se-ach-banner-chip" data-se-tier="${t.id}"${t.got === t.total ? ' data-full' : ''} ` +
-          `title="${t.name}: ${t.got} of ${t.total}">` +
-          `<span class="se-ach-banner-count"><b>${t.name[0]}</b>${t.got}<small>/${t.total}</small></span>` +
-          `<span class="se-ach-banner-meter"><span style="width: ${((100 * t.got) / t.total).toFixed(1)}%"></span></span>` +
-          '</span>'
-      )
-      .join('');
     return (
       '<span class="se-ach-banner-emblem" aria-hidden="true">' +
       `<svg viewBox="0 0 24 24"><path d="${CUP}"/></svg>` +
@@ -462,27 +535,77 @@
       `<span class="se-ach-banner-eyebrow">${esc(eyebrow)}</span>` +
       `<span class="se-ach-banner-title">${esc(title)}</span>` +
       `<span class="se-ach-banner-sub">${esc(sub)}</span>` +
-      '</div>' +
-      (chips ? `<div class="se-ach-banner-tiers">${chips}</div>` : '')
+      '</div>'
     );
   }
 
+  // A tier's tile: the grid's icon tile with the tier's effects, a trophy in the tier's colour
+  // (locked while none of the tier is unlocked); a click opens the achievements page
+  function tierTile(t, onClick) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'se-ach-ico se-ach-tier-tile';
+    b.innerHTML = '<i class="se-ach-tier-trophy" aria-hidden="true"></i>';
+    b.setAttribute('aria-label', `${t.name}: ${t.got} of ${t.total}`);
+    decorateTier(b, { flAchieved: t.pct, locked: !t.got });
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  // The tiers on the banner's right: each its tile over the tier's count
+  function bannerTiers(s, sec) {
+    const tiers = s.tiers.filter((t) => t.total);
+    if (!tiers.length) return null;
+    const box = document.createElement('div');
+    box.className = 'se-ach-banner-tiers';
+    const open = opener(sec);
+    for (const t of tiers) {
+      const tier = document.createElement('span');
+      tier.className = 'se-ach-banner-tier';
+      tier.dataset.seTier = t.id;
+      tier.setAttribute('aria-label', `${t.name}: ${t.got} of ${t.total}`);
+      const count = document.createElement('span');
+      count.className = 'se-ach-banner-count';
+      count.innerHTML = t.got === t.total ? `${t.total}` : `${t.got}<small>/${t.total}</small>`;
+      tier.append(tierTile(t, open), count);
+      box.appendChild(tier);
+    }
+    return box;
+  }
+
   const banners = new Map();
-  // Card bodies laid out as [banner | latest unlock] over the icon rows, so a stale one can be reset.
-  const leadBodies = new Set();
 
-  // The latest unlock (Steam features one, or two when exactly two are unlocked).
-  const leadOf = (sec) => sec?.querySelector(`.${C.Featured}:not(.${C.Featured_RemainderContainer})`) || null;
-
-  function setLead(body, lead) {
-    for (const el of body ? body.querySelectorAll(':scope > [data-se-ach-lead]') : []) {
-      if (el !== lead) unmark(el, 'data-se-ach-lead');
+  /*
+   * Recent unlocks under the banner, in place of Steam's latest-unlock tile (hidden,
+   * achievements.css): a line each, the newest first; each icon the grid's, its tip (with the
+   * description) and click.
+   */
+  function bannerRecent(s, sec) {
+    if (!s.recent.length) return null;
+    const box = own('div', 'se-ach-recent');
+    const first = tierOf(s.recent[0].flAchieved);
+    if (first) box.dataset.seTier = first.id;
+    const eyebrow = document.createElement('span');
+    eyebrow.className = 'se-ach-recent-eyebrow';
+    eyebrow.textContent = s.recent.length > 1 ? 'Recent unlocks' : 'Latest unlock';
+    box.appendChild(eyebrow);
+    const open = opener(sec);
+    for (const a of s.recent) {
+      const t = tierOf(a.flAchieved);
+      const rate = typeof a.flAchieved === 'number' ? `${fmtPct(a.flAchieved)}% of players` : '';
+      const row = document.createElement('div');
+      row.className = 'se-ach-recent-row';
+      if (t) row.dataset.seTier = t.id;
+      const text = document.createElement('div');
+      text.className = 'se-ach-recent-text';
+      text.innerHTML =
+        `<span class="se-ach-recent-name">${esc(a.name)}</span>` +
+        (a.rt ? `<span class="se-ach-recent-when">${esc(day(a.rt))}</span>` : '') +
+        `<span class="se-ach-recent-meta">${t ? `<b>${t.name}</b>${rate ? ' · ' : ''}` : ''}${esc(rate)}</span>`;
+      row.append(achButton(a, open), text);
+      box.appendChild(row);
     }
-    if (body && lead) {
-      mark(body, 'data-se-ach-body');
-      mark(lead, 'data-se-ach-lead');
-      leadBodies.add(body);
-    }
+    return box;
   }
 
   /*
@@ -512,12 +635,12 @@
 
   function placeAchBanner() {
     const seen = new Set();
-    const liveBodies = new Set();
     for (const hl of document.querySelectorAll(`[data-se-sec="achievements"] .${C.HighlightDiv}`)) {
       const s = achData(appIdOf(hl), `${unlockedKey(hl)}|${tiersMode()}`)?.summary;
       let el = banners.get(hl);
       if (!s?.total) {
         if (el) {
+          drop(el.__seRecent);
           drop(el);
           banners.delete(hl);
         }
@@ -539,65 +662,27 @@
         el.toggleAttribute('data-done', done);
         el.setAttribute('aria-label', `Achievements: ${s.got} of ${s.total} unlocked`);
         el.style.setProperty('--se-banner', done ? 'var(--se-gold)' : SE.rarity.progressTone(s.got / s.total));
-        el.style.setProperty('--se-pct', ((100 * s.got) / s.total).toFixed(1));
         el.innerHTML = bannerHtml(s, done);
+        const sec = hl.closest('[data-se-sec="achievements"]');
+        const tiers = bannerTiers(s, sec);
+        if (tiers) el.appendChild(tiers);
+        drop(el.__seRecent);
+        el.__seRecent = bannerRecent(s, sec);
       }
-      const lead = leadOf(hl.closest('[data-se-sec="achievements"]'));
-      const anchor = lead || hl;
-      if (anchor.previousElementSibling !== el) anchor.before(el);
-      if (lead) {
-        setLead(lead.parentElement, lead);
-        liveBodies.add(lead.parentElement);
-      }
+      // Banner, Steam's summary (hidden), then the recent unlocks: placed around the summary, so
+      // neither placing moves the other (a move every pass restarted the sparkles' animation)
+      if (hl.previousElementSibling !== el) hl.before(el);
+      if (el.__seRecent && hl.nextElementSibling !== el.__seRecent) hl.after(el.__seRecent);
       mark(hl, 'data-se-replaced');
     }
     revealLate();
     for (const [hl, el] of banners) {
       if (!seen.has(hl) || !hl.isConnected) {
+        drop(el.__seRecent);
         drop(el);
         banners.delete(hl);
       }
     }
-    for (const body of leadBodies) {
-      if (liveBodies.has(body) && body.isConnected) continue;
-      setLead(body, null);
-      unmark(body, 'data-se-ach-body');
-      leadBodies.delete(body);
-    }
-  }
-
-  /*
-   * The latest-unlock card beside the banner: an eyebrow above the name and the tier, rarity
-   * and unlock date below the description. The card takes the tier's color (--se-tier).
-   */
-  function decorateLead(card, a) {
-    const tier = tierOf(a.flAchieved);
-    if (tier) mark(card, 'data-se-tier', tier.id);
-    else unmark(card, 'data-se-tier');
-
-    const name = card.querySelector(`.${C.Featured_Name}`);
-    const text = name?.parentElement;
-    if (!text) return;
-    const rate = typeof a.flAchieved === 'number' ? `${fmtPct(a.flAchieved)}% of players` : '';
-    const meta = [tier ? `${tier.name} · ${rate}` : rate, a.rt && `Unlocked ${day(a.rt)}`]
-      .filter(Boolean)
-      .join(' · ');
-
-    let eyebrow = text.querySelector(':scope > .se-ach-lead-eyebrow');
-    if (!eyebrow) {
-      eyebrow = own('span', 'se-ach-lead-eyebrow');
-      eyebrow.textContent = 'Latest unlock';
-    }
-    if (text.firstElementChild !== eyebrow) text.prepend(eyebrow);
-
-    let line = text.querySelector(':scope > .se-ach-lead-meta');
-    if (!meta) {
-      drop(line);
-      return;
-    }
-    if (!line) line = own('span', 'se-ach-lead-meta');
-    if (line.textContent !== meta) line.textContent = meta;
-    if (text.lastElementChild !== line) text.append(line);
   }
 
   const noop = () => {};
@@ -660,11 +745,9 @@
   const FEED_ACH = `:is(.${C.PrimaryAchievement}, .PrimaryAchievement)`;
 
   function placeAchFeatured() {
-    for (const sec of document.querySelectorAll('[data-se-sec="achievements"], [data-se-sec="activity"]')) {
-      const feed = sec.dataset.seSec === 'activity';
+    for (const sec of document.querySelectorAll('[data-se-sec="activity"]')) {
       for (const icon of sec.querySelectorAll(ICON_WRAP)) {
-        if (icon.closest(`${ACH_ROW}, .se-ach-row`)) continue;
-        if (feed && !icon.closest(FEED_ACH)) continue;
+        if (!icon.closest(FEED_ACH)) continue;
         let host = null;
         for (let n = icon; n && n !== sec; n = n.parentElement) {
           const p = propsOf(n);
@@ -676,17 +759,11 @@
         host = host || icon.closest('[role="link"]') || icon;
         const a = featuredData(icon, host);
         if (!a) continue;
-        if (!feed) {
-          withRates([a], icon);
-          decorateTier(icon, a);
-          const card = icon.closest('[data-se-ach-lead]');
-          if (card) decorateLead(card, a);
-        }
         /*
          * Steam's hover target is only the icon (AchievementHoverContainer); the tip opens from
          * the whole tile, name and description included (the description is clipped to two lines).
          */
-        const tile = (feed ? icon.closest(FEED_ACH) : icon.closest(`.${C.Featured}`)) || host;
+        const tile = icon.closest(FEED_ACH) || host;
         host.__seAch = tile.__seAch = a;
         muteHost(host);
         tipHosts.add(host);
@@ -758,7 +835,7 @@
 
   Object.assign(ns, {
     unbindTips,
-    achRows, appIdOf, banners, placeAchBanner, placeAchFeatured, placeAchIcons, placeAchRings,
+    achRows, appIdOf, banners, myAchievements, placeAchBanner, placeAchFeatured, placeAchIcons, placeAchRings,
     placeFeedAchAll, tipHosts,
   });
 })(window.__se);

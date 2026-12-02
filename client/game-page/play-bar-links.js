@@ -51,6 +51,19 @@
     support: '--se-icon-help',
   };
 
+  // Each kind's line under its name (the Menu hints setting shows or hides it, like every menu's)
+  const HINT_OF = {
+    store: "The game's store page",
+    dlc: 'Add-ons for this game',
+    points: 'Profile items for this game',
+    hub: 'News, art and broadcasts',
+    discussions: "Players' forums",
+    guides: 'Walkthroughs and tips',
+    workshop: 'Mods and community items',
+    market: 'Cards and items for sale',
+    support: 'Help with this game',
+  };
+
   // The Points Shop's address holds /app/ too, so it is told first
   function kindOf(props) {
     if (props.link) return BY_NAME[props.link] || 'link';
@@ -83,7 +96,12 @@
     const items = [];
     sorted.forEach((link, i) => {
       if (i && link.set !== sorted[i - 1].set) items.push({ separator: true });
-      items.push({ label: link.label, icon: ICON_OF[link.kind] || '--se-icon-link', run: () => link.anchor.click() });
+      items.push({
+        label: link.label,
+        hint: HINT_OF[link.kind],
+        icon: ICON_OF[link.kind] || '--se-icon-link',
+        run: () => link.anchor.click(),
+      });
     });
     return items;
   }
@@ -140,5 +158,5 @@
     }
   }
 
-  Object.assign(ns, { placeLinks });
+  Object.assign(ns, { placeBy, placeLinks });
 })(window.__se);

@@ -4,7 +4,7 @@
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { drop, own } = ns;
+  const { own } = ns;
   const { live } = ns;
 
   const { C, mark, cssVar: setVar, unmark } = SE;
@@ -146,6 +146,8 @@
     const wait = SE.afterLayout(t, () => {
       live.layoutWaits.delete(wait);
       placeScrolled(t);
+      // Back at the top with the band's size skipped while scrolled (layout.js)
+      if (live.bandStale && t.isConnected && t.scrollTop === 0) ns.refitBand?.();
     });
     live.layoutWaits.add(wait);
   }
@@ -199,34 +201,46 @@
   const RV_UP = `.${C.Up}`;
   const RV_DOWN = `.${C.Down}`;
 
+  /*
+   * No review yet, and no thumbs to pick from (the side card's short form: the playtime and one
+   * "Write a review for …" button): the button is drawn as the card's foot link, as Edit My Review
+   * is once there is one (cards.css data-se-rv-write)
+   */
+  function placeWriteReview() {
+    for (const sec of document.querySelectorAll('[data-se-sec="review"]')) {
+      for (const b of sec.querySelectorAll('button, .DialogButton')) {
+        const write = !b.matches(`.se-ach-view, [data-se-replaced], ${RV_BTN}`) && !b.closest(RV_BOX) && !b.querySelector('svg, img');
+        if (write) mark(b, 'data-se-rv-write');
+        else unmark(b, 'data-se-rv-write');
+      }
+    }
+  }
+
+  /*
+   * The review prompt as your own entry atop the feed (overview.css): your picture with its status
+   * ring, "You played it for 13 hours" as its headline, the question as its line, Yes / No / Maybe
+   * Later in the likes row's look. Steam's words where they aren't English.
+   */
   function placeReviewPrompt() {
+    placeWriteReview();
     for (const box of document.querySelectorAll(RV_BOX)) {
       const time = box.querySelector(RV_TIME);
       const row = box.querySelector(RV_ROW);
       if (!time || !row) continue;
+      let pic = box.querySelector(':scope > .se-rv-av');
+      if (!pic) {
+        pic = own('img', 'se-rv-av');
+        pic.alt = '';
+      }
+      const me = ns.myPersona?.();
+      const src = SE.run(() => me.avatar_url_medium);
+      if (src && pic.getAttribute('src') !== src) pic.src = src;
+      if (me) mark(pic, 'data-se-fr-state', ns.frState(me));
+      if (box.firstElementChild !== pic) box.prepend(pic);
       const said = time.textContent.trim();
-      const m =
-        said.match(/^You['’]ve played for ([\d.,]+)\s+(\S+)$/i) || said.match(/([\d][\d.,]*)\s+(\S+)/);
-      let tile = row.querySelector(':scope > .se-rv-hours');
-      if (m) {
-        if (!tile) {
-          tile = own('div', 'se-rv-hours');
-          tile.innerHTML = '<b></b><i></i>';
-        }
-        if (tile.firstChild.textContent !== m[1]) tile.firstChild.textContent = m[1];
-        if (tile.lastChild.textContent !== m[2]) tile.lastChild.textContent = m[2];
-        if (row.firstElementChild !== tile) row.prepend(tile);
-        mark(box, 'data-se-rv-hours');
-      } else {
-        drop(tile);
-        unmark(box, 'data-se-rv-hours');
-      }
-      const english = /^You['’]ve played for /i.test(said);
-      if (english && m) {
-        mark(time, 'data-se-rv-text', 'Your review helps other players decide.');
-      } else {
-        unmark(time, 'data-se-rv-text');
-      }
+      const m = said.match(/^You['’]ve played for ([\d.,]+)\s+(\S+)$/i);
+      if (m) mark(time, 'data-se-rv-text', `played it for ${m[1]} ${m[2]}`);
+      else unmark(time, 'data-se-rv-text');
       const btns = [...box.querySelectorAll(RV_BTN)];
       const pics = btns.filter((b) => b.querySelector('svg, img'));
       btns.forEach((b, n) => {
@@ -246,7 +260,7 @@
       const ask = box.querySelector(RV_ASK);
       if (ask) {
         if (/^Would you recommend this game to other players\?$/i.test(ask.textContent.trim())) {
-          mark(ask, 'data-se-rv-text', 'Would you recommend this game?');
+          mark(ask, 'data-se-rv-text', 'Would you recommend it? Your review helps other players decide.');
         } else {
           unmark(ask, 'data-se-rv-text');
         }

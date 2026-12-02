@@ -80,6 +80,9 @@
   // Each game page's logo box takes its game's saved place (none: the stylesheet's default)
   function placeFreeLogos() {
     const on = free();
+    // The page being edited gone, or drawn for another game: the editor with it
+    const header = live.logoEdit?.box.closest(HEADER);
+    if (live.logoEdit && (!header?.isConnected || SE.appOf(header)?.appid !== live.logoEdit.appid)) closeEditor(false);
     // Off, with nothing placed since: nothing to undo either
     if (!on && !live.logoPainted) return;
     for (const header of document.querySelectorAll(HEADER)) {
@@ -231,6 +234,10 @@
 
     edit.onDown = (e) => startDrag(e, e.target.closest('.se-logo-edit-handle') ? 'size' : 'move');
     edit.onKey = (e) => {
+      // Its page left (Steam keeps it mounted, hidden): the editor ends, the key is the new page's
+      if (!SE.visible(box)) return closeEditor(false);
+      // Typing elsewhere (the search box)
+      if (e.target.closest?.('input, textarea, [contenteditable="true"]')) return;
       const step = e.shiftKey ? 5 : 1;
       const nudge = { ArrowLeft: [-step, 0, 0], ArrowRight: [step, 0, 0], ArrowUp: [0, -step, 0], ArrowDown: [0, step, 0],
         '+': [0, 0, step], '=': [0, 0, step], '-': [0, 0, -step], '_': [0, 0, -step] }[e.key];

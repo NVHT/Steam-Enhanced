@@ -1,6 +1,6 @@
 /*
  * Header: play bar icons, stat kinds, a non-Steam game's stats, the game status, the "and N more" developer names,
- * labels, the main button's STOP and busy states and the game logo sized to its visible pixels
+ * labels, the main button's STOP state and the game logo sized to its visible pixels
  * (--se-logo-crop).
  */
 ((SE) => {
@@ -99,21 +99,93 @@
         if ('label' in p) stat = p;
         continue;
       }
+      // Last Played's parent passes bIsApplicationOrTool (play-button.js moves it into the button)
+      if ('bIsApplicationOrTool' in p) return 'last';
       const d = p.details;
       if (!d) continue;
       const plain = !stat.icon && !stat.classNames && !stat.strTooltip;
-      return plain && !('bIsApplicationOrTool' in p) && !d.bHasAnyLocalContent && d.lDiskSpaceRequiredBytes > 0
+      return plain && !d.bHasAnyLocalContent && d.lDiskSpaceRequiredBytes > 0
         ? 'space'
         : null;
     }
     return null;
   }
 
+  /*
+   * Size on Disk's stat (the plugin's, compat/steam-size-on-disk): Last Played's component with an
+   * icon, not clickable. Steam's Cloud Status is built the same, in its container and button
+   * (ClickablePlayBarItem); ProtonDB Library Badges' is marked .pdb-stat-icon. Clicked, it opens
+   * the game's Installed Files in Game Properties (its size, Browse, Verify), lit like Collection.
+   */
+  const LAST_PLAYED = C.LastPlayed;
+  const SIZE_ICONS = [C.PlaytimeIcon, C.PlaytimeIconForced];
+  const CLOUD = C.PlayBarCloudStatusContainer;
+  const isSize = (el) =>
+    el.classList.contains(LAST_PLAYED) &&
+    !el.closest(`button, .${CLOUD}`) &&
+    [...el.children].some((c) => SIZE_ICONS.some((k) => c.classList.contains(k)) && !c.classList.contains('pdb-stat-icon'));
+
+  function sizeStatOpen(event) {
+    const el = event.target.closest?.('[data-se-stat="size"]');
+    if (!el || (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ')) return;
+    const appid = SE.fromProps(el, 12, (p) => p.overview?.appid || p.details?.unAppID || undefined);
+    if (!appid) return;
+    event.preventDefault();
+    SE.steamCall('Apps', 'OpenAppSettingsDialog', appid, 'localfiles');
+  }
+
   function placeStatKinds() {
     for (const el of document.querySelectorAll(GAME_STAT)) {
-      const kind = statKind(el);
+      const size = isSize(el);
+      const kind = size ? 'size' : statKind(el);
       if (kind) mark(el, 'data-se-stat', kind);
       else unmark(el, 'data-se-stat');
+      if (size && !el.hasAttribute('tabindex')) {
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
+      }
+    }
+    placeStatLoading();
+  }
+
+  /*
+   * A stat's value while Steam still says "Loading…" (its #Loading, in the client's language) is
+   * held (data-se-loading, play-bar.css) and fades in once it's real. Steam swaps the words in
+   * place, a text change the page's watch doesn't see: while one is held a look comes every
+   * LOADING_MS, for LOADING_CAP at most (a value Steam never fills then shows as Steam has it).
+   */
+  const STAT_VALUE = `.${C.InPage} .${C.PlayBarDetailLabel}`;
+  const LOADING_MS = 400;
+  const LOADING_CAP = 8000;
+  const bare = (text) => text.replace(/[.…\s]+$/u, '').trim().toLowerCase();
+  let loadingWord;
+  live.loadingLook = 0;
+  let loadingSince = 0;
+
+  function loadingText() {
+    loadingWord ??= bare(
+      SE.run(() => SE.global('LocalizationManager', (m) => typeof m.LocalizeString === 'function')?.LocalizeString('#Loading', true)) ||
+        'Loading'
+    );
+    return loadingWord;
+  }
+
+  function placeStatLoading() {
+    let loading = false;
+    const late = loadingSince && performance.now() - loadingSince > LOADING_CAP;
+    for (const el of document.querySelectorAll(STAT_VALUE)) {
+      const text = bare(el.textContent);
+      const waiting = text === loadingText() || text === 'loading';
+      loading ||= waiting;
+      if (waiting && !late) mark(el, 'data-se-loading');
+      else unmark(el, 'data-se-loading');
+    }
+    clearTimeout(live.loadingLook);
+    // The cap runs from the first value held to the last one filled
+    if (!loading) loadingSince = 0;
+    else if (!late) {
+      loadingSince ||= performance.now();
+      live.loadingLook = setTimeout(ns.schedule, LOADING_MS);
     }
   }
 
@@ -223,9 +295,8 @@
 
   /*
    * Game status (Launching, Installing, Update Queued…): Steam's DetailsSection, one markup for
-   * every state. Its kind comes from the overview's display_status (EDisplayStatus): busy states
-   * turn the theme's spinner ring (.se-spin-arc, so they follow the Loading spinner setting), the
-   * rest get a still icon by data-se-status (play-bar.css).
+   * every state. Its kind comes from the overview's display_status (EDisplayStatus) and is marked
+   * data-se-status for the main button (play-button.js), which shows the status in the line's place.
    */
   const STATUS = `.${C.StatusAndStats} > .${C.DetailsSection}`;
   const STATUS_KINDS = new Map([
@@ -234,9 +305,9 @@
     ...[18, 22].map((s) => [s, 'paused']),
     ...[20, 24].map((s) => [s, 'required']),
     ...[38, 39].map((s) => [s, 'error']),
+    ...[34, 35].map((s) => [s, 'cloud']),
     ...[12, 14, 17, 21, 25, 26].map((s) => [s, 'blocked']),
   ]);
-  const SPIN = 'se-status-spin';
 
   function statusKind(section) {
     const overview = SE.fromProps(section, 6, (p) => p.overview);
@@ -246,28 +317,31 @@
   }
 
   function placeStatus() {
-    for (const section of document.querySelectorAll(STATUS)) {
-      const kind = statusKind(section);
-      mark(section, 'data-se-status', kind);
-      // Only a bar under the status (Starting / Stopping download): no detail text to show
-      const value = section.querySelector(`.${C.PlayBarDetailLabel}`);
-      if (value && !value.textContent.trim()) mark(section, 'data-se-bare');
-      else unmark(section, 'data-se-bare');
-      let spin = section.querySelector(`:scope > .${SPIN}`);
-      if (kind !== 'busy') {
-        drop(spin);
-        continue;
-      }
-      // Appended last: React inserts its own children before ours, and the grid places them all.
-      if (!spin) {
-        spin = own('span', `${SPIN} se-spin-arc`);
-        spin.setAttribute('aria-hidden', 'true');
-      }
-      if (section.lastElementChild !== spin) section.appendChild(spin);
-    }
+    for (const section of document.querySelectorAll(STATUS)) mark(section, 'data-se-status', statusKind(section));
   }
 
   const SHOW_FIRST = 1;
+
+  /*
+   * "and 7 more" opens the other names as the theme's action menu (under it, placed as the links'
+   * menu: play-bar-links.js placeBy); each row clicks Steam's own name, so its page opens as
+   * Steam's link does. The details row never grows. A press while open closes it.
+   */
+  function onMoreNames(event) {
+    const link = event.currentTarget;
+    event.stopPropagation();
+    if (live.namesMenu && !live.namesMenu.released) {
+      live.namesMenu.release();
+      live.namesMenu = undefined;
+      return;
+    }
+    const names = [...(link.parentElement?.querySelectorAll(`:scope > ${NAME}`) || [])].slice(SHOW_FIRST);
+    const items = names
+      .map((name) => ({ label: name.textContent.trim(), icon: '--se-icon-store', run: () => name.click() }))
+      .filter((item) => item.label);
+    if (!items.length || !SE.layer?.menu || !ns.placeBy) return;
+    live.namesMenu = SE.layer.menu(items, ns.placeBy(link), { owner: link }) || undefined;
+  }
 
   function placeMoreNames() {
     for (const list of document.querySelectorAll(ASSOCIATION)) {
@@ -281,18 +355,12 @@
       if (!link) {
         link = own('button', 'se-assoc-more');
         link.type = 'button';
-        link.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const collapsed = list.classList.toggle('se-assoc-collapsed');
-          link.textContent = collapsed ? `and ${list.dataset.seMoreCount} more` : 'show less';
-        });
-        list.classList.add('se-assoc-collapsed');
+        link.setAttribute('aria-haspopup', 'menu');
+        link.addEventListener('click', onMoreNames);
       }
-      list.dataset.seMoreCount = String(hidden);
-      if (list.classList.contains('se-assoc-collapsed')) {
-        const labelStr = `and ${hidden} more`;
-        if (link.textContent !== labelStr) link.textContent = labelStr;
-      }
+      list.classList.add('se-assoc-collapsed');
+      const labelStr = `and ${hidden} more`;
+      if (link.textContent !== labelStr) link.textContent = labelStr;
       if (list.lastElementChild !== link) list.appendChild(link);
     }
   }
@@ -305,41 +373,10 @@
   const PLAY_CONTAINER = `.${C.PlayButtonContainer}`;
   const PLAY_GREEN = `.${C.Green}`;
 
-  /*
-   * No action while Steam works on the game (Validating…): Steam draws an empty button with
-   * only its throbber. The button is marked data-se-busy and gets the theme's ring and the
-   * game's status word (the Status stat's, Steam's own and localized) in place of the throbber.
-   */
-  const PLAY_BUTTON = `.${C.ButtonChild_PlayButton}`;
-  const PLAY_THROBBER = `.${C.ThrobberContainer}`;
-  const PLAY_ROW = `.${C.AchievementCountLabel_Row}`;
-  const BUSY = 'se-play-busy';
-
-  function placeBusy(container) {
-    const button = container.querySelector(`:scope > ${PLAY_BUTTON}`);
-    let busy = button?.querySelector(`:scope > .${BUSY}`);
-    if (!button?.querySelector(PLAY_THROBBER)) {
-      drop(busy);
-      unmark(container, 'data-se-busy');
-      return;
-    }
-    const word = container.closest(PLAY_ROW)?.querySelector(`${STATUS} > div`)?.textContent.trim() || '';
-    if (!busy) {
-      busy = own('span', BUSY);
-      busy.append(own('i', `${BUSY}-ring se-spin-arc`), own('span', `${BUSY}-word`));
-      busy.firstChild.setAttribute('aria-hidden', 'true');
-    }
-    if (busy.lastChild.textContent !== word) busy.lastChild.textContent = word;
-    // Appended last: React inserts its own children before ours
-    if (button.lastElementChild !== busy) button.appendChild(busy);
-    mark(container, 'data-se-busy');
-  }
-
   function placePlayAction() {
     for (const el of document.querySelectorAll(PLAY_CONTAINER)) {
       if (!el.matches(PLAY_GREEN) && SE.isRunning(SE.appOf(el)?.appid)) mark(el, 'data-se-action', 'stop');
       else unmark(el, 'data-se-action');
-      placeBusy(el);
     }
   }
 
@@ -355,6 +392,32 @@
   const logoCrops = new Map();
   const logoSources = new WeakMap();
   let logoSizingActive = CSS.supports('object-view-box', 'inset(1%)');
+
+  /*
+   * Each logo's trim kept across restarts (localStorage `se-logo-crops`, [address, crop] oldest
+   * first; '' for a logo with nothing to trim, such as an opaque custom logo; an unreadable logo
+   * isn't kept, so it's tried again): a logo seen before takes its
+   * size at once, while a new one waits for the idle moment its read needs, which comes only once
+   * Steam stops building the page (page-reveal.js holds the logo until then).
+   */
+  const CROPS_KEY = 'se-logo-crops';
+  const CROPS_MAX = 300;
+  const savedCrops = new Map();
+  try {
+    const saved = JSON.parse(localStorage.getItem(CROPS_KEY));
+    if (Array.isArray(saved)) {
+      for (const [source, crop] of saved) if (typeof source === 'string' && typeof crop === 'string') savedCrops.set(source, crop);
+    }
+  } catch { /* storage refused or unreadable: trims are read again */ }
+
+  function saveCrop(source, crop) {
+    savedCrops.delete(source);
+    savedCrops.set(source, crop);
+    while (savedCrops.size > CROPS_MAX) savedCrops.delete(savedCrops.keys().next().value);
+    try {
+      localStorage.setItem(CROPS_KEY, JSON.stringify([...savedCrops]));
+    } catch { /* storage refused: kept for this session only */ }
+  }
 
   /*
    * Pixel reads must stay on the CPU. A default 2D canvas is GPU-backed, and reading it back
@@ -471,12 +534,20 @@
     return insets.some(Boolean) ? `inset(${insets.map(value => `${value * 100}%`).join(' ')})` : '';
   }
 
-  const readLogoCrop = async (img, source) => (await readArt(img, source, LOGO_SAMPLE, measureLogoCrop)) || '';
+  // The trim, '' when the logo has no clear edge, null when its pixels can't be read
+  const readLogoCrop = (img, source) => readArt(img, source, LOGO_SAMPLE, measureLogoCrop);
 
   function sizeLogo(img) {
     const source = srcOf(img);
     if (logoSources.get(img) === source) return;
     img.style.removeProperty(LOGO_CROP);
+    // A logo trimmed before: its trim at once, before it has even loaded
+    if (source && savedCrops.has(source)) {
+      logoSources.set(img, source);
+      setVar(img, LOGO_CROP, savedCrops.get(source));
+      img.__seLogoDone = source;
+      return;
+    }
     if (!source || !img.complete || !img.naturalWidth) return;
 
     logoSources.set(img, source);
@@ -488,8 +559,16 @@
       if (crop && logoSizingActive && img.isConnected && img.matches(LOGO) && srcOf(img) === source) {
         setVar(img, LOGO_CROP, crop);
       }
+      // Trimmed (or nothing to trim): the logo may show now (page-reveal.js); kept for next time
+      img.__seLogoDone = source;
+      if (crop != null && logoSizingActive) saveCrop(source, crop);
+      ns.schedule();
     });
   }
+
+  // The logo at its final size: loaded, and trimmed when trimming is on
+  const logoSettled = (img) =>
+    !logoSizingActive || !centredLogo() || (img.complete && img.__seLogoDone === srcOf(img));
 
   // The centred and free logos are trimmed (options/library/logo-centred.css, logo-free.css): Steam's
   // place draws it whole
@@ -513,7 +592,7 @@
   }
 
   Object.assign(ns, {
-    LOGO_CROP, onLogoLoad, readArt, placeLabels, placeMoreNames, placePlayAction, placePlayBarIcons,
-    placeShortcutStats, placeStatKinds, placeStatus, sizeLogos, stopLogos,
+    LOGO, LOGO_CROP, logoSettled, onLogoLoad, readArt, placeLabels, placeMoreNames, placePlayAction, placePlayBarIcons,
+    placeShortcutStats, placeStatKinds, placeStatus, sizeLogos, sizeStatOpen, stopLogos,
   });
 })(window.__se);

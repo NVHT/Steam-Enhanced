@@ -22,7 +22,7 @@
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { live, readArt, schedule, srcOf } = ns;
+  const { live, readArt, routeApp, schedule, srcOf } = ns;
   const { C } = SE;
 
   // Run again (a dev reload): the last run's colours go, read again by this one
@@ -160,6 +160,7 @@
   let dwell = 0;
   const reading = new Map(); // appid → the art address being read
   const failed = new Set(); // art that couldn't be read once loaded: not tried again this session
+  const missed = new Set(); // games none of whose addresses could be read ahead: read only once drawn
   const waiting = new WeakSet(); // hero images a load is awaited on
 
   // appid → { source, colour } (colour: { hue, chroma } or { grey }), kept across restarts, oldest first
@@ -303,7 +304,7 @@
    * next copy (the local one, the CDN's) is tried in turn.
    */
   async function readAhead(appid) {
-    if (!appid || known.has(appid) || reading.has(appid)) return;
+    if (!appid || known.has(appid) || reading.has(appid) || missed.has(appid)) return;
     reading.set(appid, '');
     for (const source of SE.heroURLs(appid).slice(0, 4).map(absolute)) {
       if (failed.has(source)) continue;
@@ -316,14 +317,8 @@
       return;
     }
     reading.delete(appid);
+    missed.add(appid);
   }
-
-  // The game the Library shows, from Steam's route (/library/app/<appid>); 0 on any other page
-  const routeApp = () => {
-    const path = SE.run(() => SE.mainWindow().m_history.location.pathname) || '';
-    const match = /^\/library\/app\/(\d+)/.exec(path);
-    return match ? Number(match[1]) : 0;
-  };
 
   /*
    * A pass step, and Steam's route changing: the colours of the routed game, the palette's off

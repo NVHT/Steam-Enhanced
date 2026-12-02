@@ -402,12 +402,25 @@
     (!sub.scope || verdict(sub.scope, node, inside(sub.scope))) &&
     !(sub.ignore && verdict(sub.ignore, node, sub.ignore));
 
-  // A scope root that mounts or unmounts is a change for that scope too: its parent, the
-  // record's target, sits outside it.
+  /*
+   * A scope root that mounts or unmounts is a change for that scope too: its parent, the
+   * record's target, sits outside it. Each added or removed element is tested once against every
+   * subscriber's scope together (most of Steam's nodes hold none: one query settles all of them),
+   * and only then against the one scope, each answer kept for the dispatch: tested per
+   * subscriber, a page switch's large subtrees were searched once for each scope.
+   */
+  let allScopes = null; // every subscriber's scope as one selector list; null: build it again
+  const scopesList = () =>
+    (allScopes ??= [...new Set(subscribers.map((sub) => sub.scope).filter(Boolean))].join(', '));
+  const holdsAnyScope = (node) => {
+    const all = scopesList();
+    return all ? verdict(' any', node, (el) => el.matches(all) || !!el.querySelector(all)) : false;
+  };
+  const holdsScope = (scope) => (el) => el.matches(scope) || !!el.querySelector(scope);
   const touchesScope = (scope, record) => {
     for (const list of [record.addedNodes, record.removedNodes]) {
       for (const node of list) {
-        if (node.nodeType === 1 && (node.matches(scope) || node.querySelector(scope))) return true;
+        if (node.nodeType === 1 && holdsAnyScope(node) && verdict(` in ${scope}`, node, holdsScope(scope))) return true;
       }
     }
     return false;
@@ -568,12 +581,14 @@
       timer: 0,
     };
     subscribers.push(sub);
+    allScopes = null;
     syncObserver();
     return {
       disconnect() {
         const idx = subscribers.indexOf(sub);
         if (idx < 0) return;
         subscribers.splice(idx, 1);
+        allScopes = null;
         pendingSubs.delete(sub);
         if (sub.timer) {
           clearTimeout(sub.timer);
@@ -1008,10 +1023,8 @@
     importOf,
     global,
     cssVar,
-    token,
     px,
     tipSpot,
-    ms,
     hoverIntent,
     railMode,
     libraryShown,

@@ -5,7 +5,7 @@
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { BODY, day, drop, HEADING, isWide, own, placePopup, SEEK, sharedParent, srcOf } = ns;
+  const { BODY, day, drop, HEADING, isWide, live, own, placePopup, SEEK, sharedParent, srcOf } = ns;
 
   const { C, esc, fromProps, mark, unmark } = SE;
 
@@ -216,7 +216,8 @@
           tpl?.base ? `${tpl.base}/${id}/header.jpg` : '',
           `${STORE}/${id}/header.jpg`,
           `https://cdn.cloudflare.steamstatic.com/steam/apps/${id}/header.jpg`,
-          tpl?.src || '',
+          // Steam's own drawn picture, when it's this DLC's
+          tpl?.src.includes(`/${id}/`) ? tpl.src : '',
         ].filter(Boolean)
       ),
     ];
@@ -225,10 +226,13 @@
     b.type = 'button';
     b.className = 'se-dlc-tile';
     b.setAttribute('aria-label', d.strName || '');
+    b.__seName = d.strName || '';
     b.toggleAttribute('data-owned', d.rtPurchaseDate > 0);
     const added =
       d.rtPurchaseDate > 0 ? `Added ${day(d.rtPurchaseDate)}` : '';
-    b.addEventListener('mouseenter', () => showLabel(b, d.strName || '', added));
+    b.addEventListener('mouseenter', () => {
+      if (!b.dataset.seDlcMore) showLabel(b, d.strName || '', added);
+    });
     b.addEventListener('mouseleave', hideLabel);
 
     const img = document.createElement('img');
@@ -252,11 +256,45 @@
 
     b.addEventListener('click', (e) => {
       e.stopPropagation();
+      // The "+N" tile opens Steam's DLC page, as the heading's link does
+      if (b.dataset.seDlcMore) {
+        b.closest('[data-se-sec]')?.querySelector('.se-ach-view:not(.se-ach-manager)')?.click();
+        return;
+      }
       const steamImg = [...steamGrid.querySelectorAll('img')].find((i) => srcOf(i).includes(`/apps/${id}/`));
       if (steamImg) (steamImg.closest('[role="link"], [tabindex]') || steamImg).click();
       else SE.openPage(`https://store.steampowered.com/app/${id}`);
     });
     return b;
+  }
+
+  /*
+   * The DLC grid shows three rows, its last tile "+N" for the rest: four across, three in a column
+   * narrower than NARROW_DLC (data-se-narrow, cards.css), from a ResizeObserver entry's width.
+   */
+  const DLC_ROWS = 3;
+  const NARROW_DLC = 520;
+  live.dlcSizer = undefined;
+
+  function fitDlc(grid) {
+    const w = grid.__seW;
+    if (!w) return;
+    const narrow = w < NARROW_DLC;
+    grid.toggleAttribute('data-se-narrow', narrow);
+    const room = (narrow ? 3 : 4) * DLC_ROWS;
+    const tiles = [...grid.children];
+    const shown = tiles.length > room ? room - 1 : tiles.length;
+    tiles.forEach((t, i) => {
+      t.toggleAttribute('data-se-dlc-cut', i > shown);
+      const more = i === shown ? tiles.length - shown : 0;
+      if (more) {
+        t.dataset.seDlcMore = `+${more}`;
+        t.setAttribute('aria-label', `${more} more DLC`);
+      } else if (t.dataset.seDlcMore) {
+        delete t.dataset.seDlcMore;
+        t.setAttribute('aria-label', t.__seName || '');
+      }
+    });
   }
 
   function placeDlcAll() {
@@ -280,11 +318,21 @@
       const sorted = list.slice().sort(dlcSort);
       const sig =
         sorted.map((d) => `${d.unAppID}:${d.rtPurchaseDate > 0 ? 1 : 0}`).join(',') + `|${tpl?.src || ''}`;
-      if (!mine) mine = own('div', 'se-dlc-grid');
+      if (!mine) {
+        mine = own('div', 'se-dlc-grid');
+        live.dlcSizer ??= new ResizeObserver((entries) => {
+          for (const entry of entries) {
+            entry.target.__seW = entry.contentRect.width;
+            fitDlc(entry.target);
+          }
+        });
+        live.dlcSizer.observe(mine);
+      }
       if (mine.dataset.sig !== sig) {
         mine.dataset.sig = sig;
         mine.textContent = '';
         for (const d of sorted) mine.appendChild(dlcTile(d, tpl, steamGrid));
+        fitDlc(mine);
       }
       if (steamGrid.nextElementSibling !== mine) steamGrid.after(mine);
       mark(steamGrid, 'data-se-replaced');

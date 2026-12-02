@@ -1,13 +1,15 @@
 /*
- * "Friends who play" card: group tabs, avatar stacks, status rings and the footer.
+ * "Friends who play" card: the group shown, avatar stacks, status rings and the footer. In the band
+ * under the hero (client/game-page/layout.css) it is as tall as the band: who plays now and
+ * recently, as many as fit, then the stacks and "View all".
  */
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { BODY, drop, isWide, own, schedule, sharedParent, srcOf } = ns;
+  const { BODY, CONTAINER, isWide, own, schedule, sharedParent, srcOf } = ns;
   const { live } = ns;
 
-  const { C, esc, fromProps, mark } = SE;
+  const { C, esc, fromProps, mark, unmark } = SE;
 
 
   const FR_SUB = `:is(.${C.Subsection}, .Subsection)`;
@@ -15,11 +17,7 @@
   const FR_ITEM = `:is(.${C.FriendsSection_AvatarAndLabel}, .AvatarAndLabel)`;
   const FR_INGAME = `.${C.InGame}, .InGame`;
   const FR_RECENT = `.${C.Recent}, .Recent`;
-  const FR_TABS = [
-    ['recent', 'Recently'],
-    ['ever', 'Previously'],
-    ['wishlist', 'Wishlist'],
-  ];
+  const FR_GROUPS = ['recent', 'ever', 'wishlist']; // one shown at a time (data-se-fr-tab), the first it has
 
   function frKind(sub, subs) {
     const byTag = fromProps(sub, 4, (p) => {
@@ -142,40 +140,6 @@
     return [...srcs];
   };
 
-  function frTabs(sec, subs, counts, tab, tabs) {
-    let bar = sec.querySelector('.se-fr-tabs');
-    if (tabs.length < 2) {
-      drop(bar);
-      return;
-    }
-    if (!bar) {
-      bar = own('div', 'se-fr-tabs');
-      bar.setAttribute('role', 'tablist');
-    }
-    const count = (k) => (counts[k] || 0) + (k === 'recent' ? counts.ingame || 0 : 0);
-    const sig = `${tab}|${tabs.map(([k]) => k + count(k)).join(',')}`;
-    if (bar.dataset.sig !== sig) {
-      bar.dataset.sig = sig;
-      bar.textContent = '';
-      for (const [k, label] of tabs) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.setAttribute('role', 'tab');
-        b.className = 'se-fr-tab';
-        b.toggleAttribute('data-on', k === tab);
-        b.setAttribute('aria-selected', String(k === tab));
-        b.innerHTML = `${label}<span>· ${count(k)}</span>`;
-        b.addEventListener('click', (e) => {
-          e.stopPropagation();
-          sec.dataset.seFrTab = k;
-          schedule();
-        });
-        bar.appendChild(b);
-      }
-    }
-    if (bar.nextElementSibling !== subs[0]) subs[0].parentElement.insertBefore(bar, subs[0]);
-  }
-
   function frFoot(sec, subs, counts) {
     let foot = sec.querySelector('.se-fr-foot');
     if (!foot) foot = own('div', 'se-fr-foot');
@@ -202,7 +166,12 @@
           .join('')}</span><span>${n} ${words}</span>`;
         st.addEventListener('click', (e) => {
           e.stopPropagation();
-          sec.dataset.seFrTab = k;
+          // A stack opens the whole list, Steam's own; without it, its group here and back
+          if (foot.__seBtn) {
+            foot.__seBtn.click();
+            return;
+          }
+          sec.dataset.seFrTab = sec.dataset.seFrTab === k ? 'recent' : k;
           schedule();
         });
         foot.appendChild(st);
@@ -226,6 +195,63 @@
     else if (lastSub.nextElementSibling !== foot) lastSub.after(foot);
   }
 
+  /*
+   * In the band the column shows the friends that fit its height whole (the band's height,
+   * layout.js; no layout read): the heading, the footer's stacks and link, and 52 px a friend,
+   * sizes fixed by friends.css's band rules. The rest are marked off (data-se-fr-cut); "View all"
+   * has them.
+   */
+  const BAND_HEAD = 28 + 4; // the heading's 16 px line, its 12 px margin, the list's 4 px top
+  const BAND_ROW = 36; // a friend's picture
+  const BAND_GAP = 16; // between friends, and between the groups
+  const BAND_FOOT = 16 + 12 + 1; // the last group's margin, the footer's padding and hairline
+  const BAND_STACK = 26 + 8; // a stack's faces, and the gap after it
+  const BAND_LINK = 20; // "View all friends who play"
+
+  const bandOf = (sec) => {
+    const c = sec.closest(CONTAINER);
+    return (c && live.bandH?.get(c)) || 0;
+  };
+
+  /*
+   * Steam's "played before" group is pictures only (each friend's name in its aria-label): in the
+   * band, where it fills the room the recent friends leave, each gets the name and a quiet line.
+   */
+  function labelEver(item) {
+    if (item.querySelector(':scope > .se-fr-label')) return;
+    const label = own('span', 'se-fr-label');
+    label.innerHTML = `<b>${esc(item.getAttribute('aria-label') || '')}</b><span>Played before</span>`;
+    item.appendChild(label);
+  }
+
+  function fitBand(sec, tab) {
+    const band = bandOf(sec);
+    // In the band, friends who played before fill the room the recent ones leave, or the whole
+    // column when no one played recently (their group is then the first)
+    const ever = band && (tab === 'recent' || tab === 'ever') ? sec.querySelector('[data-se-fr="ever"]') : null;
+    const lists = tab === 'recent' ? [...sec.querySelectorAll('[data-se-fr="ingame"], [data-se-fr="recent"]')] : [];
+    if (ever) lists.push(ever);
+    const friends = lists.flatMap((sub) => [...(sub.querySelector('[data-se-fr-grid]')?.children || [])]);
+    let fit = friends.length;
+    if (band) {
+      const foot = sec.querySelector('.se-fr-foot');
+      const stacks = foot ? foot.querySelectorAll('.se-fr-stack').length : 0;
+      const room =
+        band -
+        BAND_HEAD -
+        (foot ? BAND_FOOT + stacks * BAND_STACK + (foot.querySelector('.se-fr-all') ? BAND_LINK : -8) : 0);
+      fit = Math.max(1, Math.floor((room + BAND_GAP) / (BAND_ROW + BAND_GAP)));
+    }
+    friends.forEach((el, i) => (i < fit ? unmark(el, 'data-se-fr-cut') : mark(el, 'data-se-fr-cut')));
+    for (const sub of sec.querySelectorAll('[data-se-fr="ever"]')) {
+      const shown = sub === ever && [...(sub.querySelector('[data-se-fr-grid]')?.children || [])].some((el) => !el.hasAttribute('data-se-fr-cut'));
+      if (shown) {
+        mark(sub, 'data-se-fr-fill');
+        for (const el of sub.querySelector('[data-se-fr-grid]').children) if (!el.hasAttribute('data-se-fr-cut')) labelEver(el);
+      } else unmark(sub, 'data-se-fr-fill');
+    }
+  }
+
   function placeFriends() {
     for (const sec of document.querySelectorAll('[data-se-sec="friends"]')) {
       const subs = [...sec.querySelectorAll(FR_SUB)];
@@ -237,12 +263,12 @@
         counts[kind] = (counts[kind] || 0) + (n || 0);
         frMark(sub);
       }
-      const tabs = FR_TABS.filter(([k]) => counts[k] || (k === 'recent' && counts.ingame));
+      const groups = FR_GROUPS.filter((k) => counts[k] || (k === 'recent' && counts.ingame));
       let tab = sec.dataset.seFrTab;
-      if (!tabs.some(([k]) => k === tab)) tab = tabs[0]?.[0] || 'recent';
+      if (!groups.includes(tab)) tab = groups[0] || 'recent';
       mark(sec, 'data-se-fr-tab', tab);
-      frTabs(sec, subs, counts, tab, tabs);
       frFoot(sec, subs, counts);
+      fitBand(sec, tab);
     }
   }
 

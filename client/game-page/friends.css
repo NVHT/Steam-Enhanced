@@ -6,10 +6,9 @@
 /*
  * Friends who play (client/game-page/friends.js marks the groups, the grid, the avatars
  * and their status bars by structure, since the class names differ between Steam builds).
- * Tabs (Recently · n / Previously · n / Wishlist · n) above Steam's groups, one group shown at
- * a time, Steam's own "Show all" kept; Recently as a list (the card sits in the left column, under
- * How Long To Beat) with rounded-square avatars and a status ring; a footer with avatar stacks
- * and "View all friends who play".
+ * One of Steam's groups shown at a time; Recently as a list with rounded-square avatars and a status
+ * ring; a footer with avatar stacks and "View all friends who play". In the band under the hero
+ * it is as tall as the band (below).
  */
 [data-se-sec="friends"] [data-se-fr] > .nTb1NqsRSnwl0UTOYn_JA,
 [data-se-sec="friends"] [data-se-fr] > .SubsectionHeader {
@@ -30,56 +29,6 @@
 
 [data-se-sec="friends"] [data-se-fr="ingame"]:not(#se-none) {
   margin-bottom: var(--se-space-3) !important;
-}
-
-.se-fr-tabs {
-  display: flex;
-  gap: var(--se-space-half);
-  box-sizing: border-box;
-  width: 100%;
-  margin: 0 0 var(--se-space-3);
-  padding: var(--se-space-half);
-  border-radius: var(--se-radius-md);
-  background: var(--se-surface-2);
-}
-
-/* 32 px tall: the minimum hit target (its overflow, for the ellipsis, would clip a larger hit area) */
-.se-fr-tab {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 32px;
-  padding: 0 var(--se-space-2);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  border: 0;
-  border-radius: var(--se-radius-sm);
-  background: transparent;
-  cursor: pointer;
-  font: 600 var(--se-fs-base) var(--se-font);
-  color: var(--se-text-muted);
-  white-space: nowrap;
-}
-
-.se-fr-tab span {
-  margin-left: var(--se-space-1);
-  font-weight: 500;
-  color: var(--se-text-faint);
-}
-
-.se-fr-tab:hover {
-  color: var(--se-text);
-}
-
-.se-fr-tab[data-on] {
-  background: var(--se-hover);
-  --se-text-faint: var(--se-text-muted);
-  --se-label-color: var(--se-text-muted);
-  --se-offline: var(--se-text-muted);
-  color: var(--se-text-strong);
-}
-
-.se-fr-tab[data-on] span {
-  color: var(--se-text-dim);
 }
 
 /* The grids: Recently / playing now a list of avatar, name and time (more columns if the card
@@ -221,6 +170,9 @@
   border: 0 !important;
   box-shadow: none !important;
   background: none !important;
+  /* Steam shrinks a friend not in game to 86% (avatarHolder, sp.css): their pictures and rings
+     came out smaller and thinner than the one playing */
+  transform: none;
 }
 
 [data-se-sec="friends"] :is([data-se-fr="recent"], [data-se-fr="ingame"]) [data-se-fr-av] {
@@ -263,25 +215,42 @@
 
 /*
  * The status ring is drawn on the image itself, 2 px out from it: green in game, blue
- * online, faded when away (--se-away, --se-away-ingame), gray offline. Shared with the feed's avatars.
+ * online, faded when away (--se-away, --se-away-ingame), gray offline. Shared with the feed's avatars
+ * your picture on the review prompt (overview.css), the screenshot viewer's (shot-viewer.css) and
+ * the Post-Game Summary's days (spotlights.css).
  */
-:is([data-se-sec="friends"], [data-se-sec="activity"]) img[data-se-fr-pic][data-se-fr-state^="ingame"] {
+:is([data-se-sec="friends"], [data-se-sec="activity"]) img[data-se-fr-pic][data-se-fr-state^="ingame"],
+._3LE-6w1ItIAB4CKJFCa3Od > .se-rv-av[data-se-fr-state^="ingame"],
+.se-sv img[data-se-fr-state^="ingame"],
+.se-pgs-av[data-se-fr-state^="ingame"] {
   --se-fr-ring: var(--se-running);
 }
 
-:is([data-se-sec="friends"], [data-se-sec="activity"]) img[data-se-fr-pic][data-se-fr-state^="online"] {
+:is([data-se-sec="friends"], [data-se-sec="activity"]) img[data-se-fr-pic][data-se-fr-state^="online"],
+._3LE-6w1ItIAB4CKJFCa3Od > .se-rv-av[data-se-fr-state^="online"],
+.se-sv img[data-se-fr-state^="online"],
+.se-pgs-av[data-se-fr-state^="online"] {
   --se-fr-ring: var(--se-online);
 }
 
-:is([data-se-sec="friends"], [data-se-sec="activity"]) img[data-se-fr-pic][data-se-fr-state="offline"] {
+:is([data-se-sec="friends"], [data-se-sec="activity"]) img[data-se-fr-pic][data-se-fr-state="offline"],
+._3LE-6w1ItIAB4CKJFCa3Od > .se-rv-av[data-se-fr-state="offline"],
+.se-sv img[data-se-fr-state="offline"],
+.se-pgs-av[data-se-fr-state="offline"] {
   --se-fr-ring: var(--se-offline);
 }
 
-:is([data-se-sec="friends"], [data-se-sec="activity"]) img[data-se-fr-pic][data-se-fr-state$="-away"] {
+:is([data-se-sec="friends"], [data-se-sec="activity"]) img[data-se-fr-pic][data-se-fr-state$="-away"],
+._3LE-6w1ItIAB4CKJFCa3Od > .se-rv-av[data-se-fr-state$="-away"],
+.se-sv img[data-se-fr-state$="-away"],
+.se-pgs-av[data-se-fr-state$="-away"] {
   --se-fr-ring: var(--se-away);
 }
 
-:is([data-se-sec="friends"], [data-se-sec="activity"]) img[data-se-fr-pic][data-se-fr-state^="ingame"][data-se-fr-state$="-away"] {
+:is([data-se-sec="friends"], [data-se-sec="activity"]) img[data-se-fr-pic][data-se-fr-state^="ingame"][data-se-fr-state$="-away"],
+._3LE-6w1ItIAB4CKJFCa3Od > .se-rv-av[data-se-fr-state^="ingame"][data-se-fr-state$="-away"],
+.se-sv img[data-se-fr-state^="ingame"][data-se-fr-state$="-away"],
+.se-pgs-av[data-se-fr-state^="ingame"][data-se-fr-state$="-away"] {
   --se-fr-ring: var(--se-away-ingame);
 }
 
@@ -382,4 +351,192 @@
   color: var(--se-text-strong);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/*
+ * In the band under the hero (client/game-page/layout.css places it): no card, a column on the
+ * page like the achievements beside it, as tall as the band. Who plays now and recently, as many
+ * as fit (friends.js marks the rest data-se-fr-cut, from the sizes fixed here: keep them in step
+ * with its BAND_* numbers); the stacks and "View all" at its foot. A stack opens Steam's whole
+ * list.
+ */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"]:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] > ._2r4TK4BAuU-J4FuF_O7v_5:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] ._31ptFGGMZrSQc5BCX1e5lm:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] ._31ptFGGMZrSQc5BCX1e5lm > ._5uvIN6jXDXzzck59F-nhv:not(#se-none) {
+  display: flex !important;
+  flex-direction: column;
+  min-height: 0;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] > ._2r4TK4BAuU-J4FuF_O7v_5:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] ._31ptFGGMZrSQc5BCX1e5lm:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] ._31ptFGGMZrSQc5BCX1e5lm > ._5uvIN6jXDXzzck59F-nhv:not(#se-none) {
+  flex: 1 1 0;
+  overflow: hidden;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] > ._2r4TK4BAuU-J4FuF_O7v_5:not(#se-none) {
+  /* AppDetailsSection: the side column's card (overview.css) */
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] ._1Q2q_tQ9_Eq8YdEHNAHS3F:not(#se-none) {
+  /* SectionHeader: one 16 px line (BAND_HEAD) */
+  flex: none;
+  line-height: 16px !important;
+  margin: 0 0 var(--se-space-3);
+}
+
+/* Body: room for the first friend's ring, 4 px over its picture (BAND_HEAD; the boxes clip) */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] ._31ptFGGMZrSQc5BCX1e5lm > ._5uvIN6jXDXzzck59F-nhv:not(#se-none) {
+  padding-top: var(--se-space-1) !important;
+}
+
+/* Not Steam's "Show all recently played": the stacks and "View all" have the rest */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] ._34gmVq6C3FNtdHqDLa3-XR,
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] .ShowMore,
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] [data-se-fr-cut]:not(#se-none) {
+  display: none !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] [data-se-fr]:not(#se-none) {
+  flex: none;
+  margin: 0 0 var(--se-space-4) !important;
+  /* The status ring sits 4 px outside the picture: room for it at the column's left edge (the
+     card's boxes clip) */
+  padding-left: var(--se-space-1) !important;
+}
+
+/*
+ * Steam's collapsed list (OverflowBoxContent, BoxCollapsed) holds every recent friend but caps
+ * itself at five rows (an inline max-height: 180px) and fades its foot (a mask), which also faded
+ * the last friend's ring: the band shows the friends that fit instead (friends.js). The ring sits
+ * 4 px outside a picture, past Steam's boxes (overflow: hidden).
+ */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] [data-se-fr]:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] [data-se-fr-wrap]:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] [data-se-fr-grid]:not(#se-none) {
+  /* !important: max-height is Steam's inline style */
+  max-height: none !important;
+  overflow: visible !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+}
+
+/* Friends who played before, filling the room the recent ones leave (friends.js) */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] [data-se-fr="ever"][data-se-fr-fill]:not(#se-none) {
+  display: flex !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] [data-se-fr="ever"][data-se-fr-fill] [data-se-fr-grid]:not(#se-none) {
+  /* A list like the recent one, not Steam's rows of pictures; its width for the names (cqw) */
+  display: grid !important;
+  width: auto !important;
+  container-type: inline-size;
+}
+
+/*
+ * Each one is Steam's picture, the box its hover card is placed beside: it stays the picture's
+ * size, the name drawn out past it (absolute), so the card opens by the picture as a recent
+ * friend's does, not at the column's far edge
+ */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] [data-se-fr="ever"][data-se-fr-fill] [data-se-fr-grid] > :not([data-se-fr-cut]):not(#se-none) {
+  position: relative;
+  display: flex !important;
+  justify-self: start;
+}
+
+.se-fr-label {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* In line with the recent friends' names (Steam's LabelHolder sits 8 px further in) */
+  left: calc(100% + var(--se-space-3) + var(--se-space-2));
+  width: calc(100cqw - 100% - var(--se-space-3) - var(--se-space-2));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+}
+
+/*
+ * One type and colour for every friend in the band, recent or played before: the name 14 px in
+ * its state's colour (the theme's offline grey, Steam's online blue and in-game green kept), the
+ * line under it 12 px faint. Steam's offline grey (#a0a0a0) and its line's plain gray
+ * (!important in sp.css) were off the theme's palette.
+ */
+.se-fr-label b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 400 var(--se-fs-md)/1.3 var(--se-font);
+  color: var(--se-text-muted);
+}
+
+[data-se-fr-avwrap]:has(img[data-se-fr-state^="online"]) > .se-fr-label b {
+  color: var(--se-online);
+}
+
+.se-fr-label span,
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] [data-se-fr-grid] ._1xGH4bGLz6sI7erzB8VWff:not(#se-none) {
+  /* PlaytimeStatus: Steam's color: gray !important */
+  font: 400 var(--se-fs-sm)/1.3 var(--se-font) !important;
+  color: var(--se-text-faint) !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] [data-se-fr-grid] .offline .nOdcT-MoOaXGePXLyPe0H:not(#se-none) {
+  /* playerName, offline: Steam's #a0a0a0 */
+  color: var(--se-text-muted);
+}
+
+/* One friend a row, 36 px tall, 16 px apart: 8 px between two friends' rings (BAND_ROW, BAND_GAP) */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] [data-se-fr="ever"][data-se-fr-fill] [data-se-fr-grid]:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] :is([data-se-fr="recent"], [data-se-fr="ingame"]) [data-se-fr-grid]:not(#se-none) {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: var(--se-space-4) !important;
+  padding: 0 !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] [data-se-fr-grid] > :not(#se-none) {
+  min-height: 36px;
+  max-height: 36px;
+}
+
+/* The footer at the card's foot: a stack a line, "View all" on the right (BAND_FOOT,
+   BAND_STACK, BAND_LINK) */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] .se-fr-foot {
+  flex: none;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: var(--se-space-2);
+  margin-top: auto;
+  padding-top: var(--se-space-3);
+}
+
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] .se-fr-stack {
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+/* In the band's narrow column (240 px at 1080p) four faces, and the words cut only as a last
+   resort: six faces left "235 played before" clipped mid-word */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] .se-fr-faces img:nth-child(n + 5) {
+  display: none;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] .se-fr-stack > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] .se-fr-all {
+  align-self: flex-end;
+  line-height: 20px;
 }

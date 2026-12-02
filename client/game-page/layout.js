@@ -20,6 +20,8 @@
   const SEEK = C.SeekTarget;
   const CONTROLLER = `.${C.ControllerSectionBody}, .${C.ControllerSupportSectionHeader}`;
   const HEADING = `.${C.SectionHeader}`;
+  const REVIEW_ASK = `.${C.ReviewContainer}`;
+  const SUMMARY = `.${C.GamePlaySummaryContainer}`;
   const BODY = `:is(.${C.Body}, .Body)`;
   const RIGHT_CONTROLS = `.${C.RightControls}`;
   const APP_BUTTONS = `.${C.AppButtonsContainer}`;
@@ -47,11 +49,40 @@
   const sectionName = (el) =>
     fromProps(el, 6, (p) => (typeof p.name === 'string' && NAMES.has(p.name) ? p.name : null));
 
+  // The levels whose children are the page grid's pieces (layout.css's :where() list)
+  const atGridLevel = (p, c, cols) =>
+    p === c ||
+    (cols && p === cols) ||
+    p.classList.contains(C.LeftColumn) ||
+    p.classList.contains(C.RightColumn) ||
+    p.classList.contains(C.ConciseContainer_Container) ||
+    p.classList.contains(C.InnerContainer);
+
   function tagSections(c) {
-    for (const el of c.querySelector(INFO)?.children || []) {
-      if (!el.classList.contains(C.InnerContainer)) mark(el, 'data-se-sec', 'notice');
-    }
     const cols = c.querySelector(COLUMNS);
+    // The review prompt and the Post-Game Summary (your entries, summary.js) move under
+    // Activity's heading (layout.css): their grid piece (Steam puts both in Spotlights, the prompt
+    // before any spotlight) carries the heading, the feed's own steps aside, and the prompt goes
+    // first in it
+    const box = c.querySelector(REVIEW_ASK);
+    let ask = box || c.querySelector(SUMMARY);
+    while (ask && ask.parentElement && !atGridLevel(ask.parentElement, c, cols)) ask = ask.parentElement;
+    // Not the page itself, nor a section of Steam's that holds it
+    if (ask === c || ask?.classList.contains(SEEK)) ask = null;
+    for (const old of c.querySelectorAll('[data-se-sec="reviewask"]')) {
+      if (old !== ask) {
+        unmark(old, 'data-se-sec');
+        unmark(old, 'data-se-heading');
+      }
+    }
+    if (ask) mark(ask, 'data-se-sec', 'reviewask');
+    const slot = ask && box !== ask ? [...ask.children].find((el) => el.contains(box)) : null;
+    for (const old of c.querySelectorAll('[data-se-rv-slot]')) if (old !== slot) unmark(old, 'data-se-rv-slot');
+    if (slot) mark(slot, 'data-se-rv-slot');
+    if (ask) SE.attr(ask, 'data-se-rv-prompt', slot ? '' : null);
+    for (const el of c.querySelector(INFO)?.children || []) {
+      if (el !== ask && !el.classList.contains(C.InnerContainer)) mark(el, 'data-se-sec', 'notice');
+    }
     if (!cols) return;
     for (const [col, side] of [
       [cols.querySelector(`:scope > ${RIGHT}`), 'right'],
@@ -59,6 +90,7 @@
     ]) {
       if (!col) continue;
       for (const el of col.children) {
+        if (el === ask) continue;
         const seek = el.classList.contains(SEEK);
         const name = seek
           ? sectionName(el)
@@ -69,8 +101,55 @@
               : 'mastersubincluded';
         if (name) mark(el, 'data-se-sec', name);
         else unmark(el, 'data-se-sec');
+        // Some games get a card Steam renders with nothing in it: it steps out, hairline and all
+        if (el.textContent.trim() || el.querySelector('img, video, svg, canvas')) unmark(el, 'data-se-blank');
+        else mark(el, 'data-se-blank');
       }
     }
+    const feed = cols.querySelector('[data-se-sec="activity"]');
+    const heading = ask && feed?.querySelector(HEADING)?.textContent.trim();
+    if (heading) {
+      mark(ask, 'data-se-heading', heading);
+      mark(c, 'data-se-rv-ask');
+    } else {
+      if (ask) unmark(ask, 'data-se-heading');
+      unmark(c, 'data-se-rv-ask');
+    }
+    // A game without achievements (Steam keeps the section, empty) or friends who play: the band's
+    // other column, else its middle, takes the room (layout.css)
+    if (cols.querySelector('[data-se-sec="achievements"]')?.firstElementChild) unmark(c, 'data-se-no-ach');
+    else mark(c, 'data-se-no-ach');
+    if (cols.querySelector(`[data-se-sec="friends"] :is(.${C.Subsection}, .Subsection)`)) unmark(c, 'data-se-no-fr');
+    else mark(c, 'data-se-no-fr');
+    // A short side card whose partner is missing takes the column's whole width (layout.css)
+    for (const [a, b] of PAIRS) {
+      const one = cols.querySelector(`[data-se-sec="${a}"]`);
+      const two = cols.querySelector(`[data-se-sec="${b}"]`);
+      for (const el of [one, two]) {
+        if (!el) continue;
+        if (one && two) unmark(el, 'data-se-solo');
+        else mark(el, 'data-se-solo');
+      }
+    }
+  }
+
+  /*
+   * The short side cards that share a row, each in half the achievements' column (layout.css). A
+   * pair takes the taller one's span, so both halves end together and nothing packs into a gap,
+   * and its height (--se-pair-h) for the divider between them.
+   */
+  const PAIRS = [
+    ['controller', 'notes'],
+    ['additionalcontent', 'workshop'],
+  ];
+  const PARTNER = new Map(PAIRS.flatMap(([a, b]) => [[a, b], [b, a]]));
+  const spanOf = (h) => String(h > 0 ? Math.ceil((h + GAP) / ROW) : 1);
+
+  // The pair partner of a side card sharing its row, if both are there
+  function partnerOf(el) {
+    const other = PARTNER.get(el.dataset.seSec);
+    if (!other || el.hasAttribute('data-se-solo')) return null;
+    return el.parentElement?.querySelector(`:scope > [data-se-sec="${other}"]`) || null;
   }
 
   const ROW = 1;
@@ -91,7 +170,7 @@
         else out.push(el);
       }
     }
-    out.push(...c.querySelectorAll(':scope > .se-hltb-card'));
+    out.push(...c.querySelectorAll(':scope > :is(.se-hltb-card, .se-news)'));
     return out;
   }
 
@@ -103,11 +182,113 @@
    * the one shown. Sizes change only through the observer (it reports each piece once on observe).
    */
   function fit(entries) {
+    const bands = bandReads();
     for (const entry of entries) {
-      const h = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
-      setVar(entry.target, '--se-span', String(h > 0 ? Math.ceil((h + GAP) / ROW) : 1));
+      if (scrollBoxes.has(entry.target)) continue;
+      const el = entry.target;
+      el.__seH = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
+      const mate = partnerOf(el);
+      if (mate?.__seH === undefined) {
+        setVar(el, '--se-span', spanOf(el.__seH));
+        continue;
+      }
+      const tall = Math.max(el.__seH, mate.__seH);
+      const span = spanOf(tall);
+      // --se-pair-h: the divider between the halves runs the taller one's height (layout.css)
+      for (const half of [el, mate]) {
+        setVar(half, '--se-span', span);
+        setVar(half, '--se-pair-h', `${Math.ceil(tall)}px`);
+      }
     }
+    let changed = false;
+    for (const [c, h, gap] of bands) {
+      if (live.bandH.get(c) === h && c.__seBandGap === gap) continue;
+      changed ||= live.bandH.get(c) !== h;
+      live.bandH.set(c, h);
+      c.__seBandGap = gap;
+      for (const [name, v] of [['--se-gp-band', h], ['--se-gp-gap', gap]]) {
+        if (v > 0) setVar(c, name, `${v}px`);
+        else c.style.removeProperty(name);
+      }
+    }
+    // The achievements' icons are sized to the band's height (achievements.js)
+    if (changed) schedule();
   }
+
+  /*
+   * The band under the hero fills the first screen: its height (--se-gp-band, layout.css) is the
+   * room from its top to the page's scroll box foot, less the band's foot margin, so what follows
+   * (Friends, the news…) starts just past the window's foot. Read in the observer's callback (after
+   * layout) before any write; the band's top is the cover's (the info card's first piece, row 3).
+   * The middle's spare height goes above How Long To Beat (--se-gp-gap). The scroll
+   * box is observed too, for a window resized in height. Too short a room (a small window) leaves
+   * the band its own height (0: no properties); a room shorter than the middle's pieces gives way
+   * to them, so the band then runs past the window's foot.
+   */
+  const BAND_FOOT = 32; // --se-space-6, the band's foot margin
+  const BAND_MIN = 200;
+  const BAND_GAP = 24; // --se-space-5, the least gap above How Long To Beat
+  const TOP_GAPS = 24 + 16; // under the facts (--se-space-5) and the description (--se-space-4)
+  const MORE_GAP = 16; // under the features, with more facts after them (--se-space-4, facts.js)
+  live.bandH = new WeakMap();
+  const scrollBoxes = new Set();
+  const scrollerOf = new WeakMap();
+
+  function findScroller(c) {
+    if (scrollerOf.has(c)) return scrollerOf.get(c);
+    let box = c.parentElement;
+    while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+    scrollerOf.set(c, box || null);
+    return box || null;
+  }
+
+  function bandReads() {
+    const out = [];
+    live.bandStale = false;
+    for (const c of sizedContainers) {
+      const first = c.isConnected && c.querySelector(`${INFO} > .${C.InnerContainer}`)?.firstElementChild;
+      const box = first && scrollerOf.get(c);
+      if (!box) continue;
+      // Measured only at the page's top: scrolled past the play bar, Steam swaps it for its compact
+      // bar and what's above the band changes height, so a read then grew the band (and the cover
+      // with it) by that much, kept once back at the top. The last read stands meanwhile.
+      if (box.scrollTop > 0 && live.bandH.has(c)) {
+        // Measured again once a scroll settles at the top (page.js, refitBand): a window resized
+        // while scrolled kept the band of its old size
+        live.bandStale = true;
+        continue;
+      }
+      const at = first.getBoundingClientRect();
+      if (!at.height && !at.width) continue; // the page left mounted, hidden
+      const frame = box.getBoundingClientRect();
+      // The band's top as if the page were at its top, and the foot of what shows: the box's,
+      // within the window
+      const top = at.top + box.scrollTop;
+      const foot = Math.min(frame.top + box.clientHeight, innerHeight);
+      const h = Math.round(foot - top - BAND_FOOT);
+      // The middle's pieces (the facts, description, features, more facts, How Long To Beat): the room their
+      // own heights and the top block's fixed gaps leave goes above How Long To Beat, so it ends at
+      // the band's foot (heights only: the gap doesn't change them, so a second read gives the same)
+      // Only pieces in the band: Steam puts more in the info card that lands under it (its Steam
+      // Deck compatibility bar)
+      let content = 0;
+      for (const el of [...first.parentElement.children, c.querySelector(':scope > .se-hltb-card')]) {
+        if (!el || el === first) continue;
+        const r = el.getBoundingClientRect();
+        if (r.top < at.bottom - 1) content += r.height;
+      }
+      const more = first.parentElement.querySelector(':scope > .se-gp-facts') ? MORE_GAP : 0;
+      // Never shorter than the middle needs: in a smaller window (1080p) its text took more than
+      // the room, the grid grew to hold it, and the cover (its width), Friends and the
+      // achievements, sized to the room, came out stretched or with an empty stretch under them
+      const band = Math.max(h, Math.ceil(content + TOP_GAPS + more + BAND_GAP));
+      const gap = Math.max(BAND_GAP, Math.floor(band - content - TOP_GAPS - more));
+      out.push(h >= BAND_MIN ? [c, band, gap] : [c, 0, 0]);
+    }
+    return out;
+  }
+
+  const sizedContainers = new Set();
 
   function placeSpans(c) {
     live.sizer ??= new ResizeObserver(fit);
@@ -115,9 +296,17 @@
       if (!el.isConnected) {
         live.sizer.unobserve(el);
         sized.delete(el);
+        scrollBoxes.delete(el);
       }
     }
-    for (const el of pieces(c)) {
+    for (const el of sizedContainers) {
+      if (!el.isConnected) sizedContainers.delete(el);
+    }
+    const box = findScroller(c);
+    const watch = box ? [...pieces(c), box] : pieces(c);
+    if (box) scrollBoxes.add(box);
+    sizedContainers.add(c);
+    for (const el of watch) {
       if (!sized.has(el)) {
         sized.add(el);
         live.sizer.observe(el);
@@ -125,12 +314,19 @@
     }
   }
 
-  function layout() {
+  /*
+   * `sync`: run in the task Steam adds a piece (main.js's placer), where the spans must land before
+   * it paints; How Long To Beat waits for the regular pass then (the band is held while it builds,
+   * page-reveal.js, so a frame later never shows).
+   */
+  function layout({ sync = false } = {}) {
     for (const c of document.querySelectorAll(CONTAINER)) {
       if (!c.querySelector(COLUMNS)) continue;
-      for (const step of [tagSections, live.hltb?.place, placeSpans]) {
+      // Each a row of its own in the profiler (SE.perfStep)
+      const steps = [['tag sections', tagSections], ['hltb', sync ? null : live.hltb?.place], ['spans', placeSpans]];
+      for (const [name, step] of steps) {
         try {
-          step?.(c);
+          if (step) SE.perfStep(name, () => step(c));
         } catch { /* one step failing (Steam's markup changed) leaves the others running */ }
       }
     }
@@ -158,5 +354,13 @@
   Object.assign(ns, {
     APP_BUTTONS, ASSOCIATION, BODY, CONTAINER, HEADING, NAME, RIGHT_CONTROLS, SEEK, attachHltb,
     layout, sized,
+    // The band measured again (page.js, a scroll settled at the top after a read was skipped)
+    refitBand: () => fit([]),
+    // destroy(): the band's boxes go with the spans
+    clearFold() {
+      scrollBoxes.clear();
+      sizedContainers.clear();
+      live.bandH = new WeakMap();
+    },
   });
 })(window.__se);

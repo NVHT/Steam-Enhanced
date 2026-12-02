@@ -41,6 +41,20 @@
   const when = (rt) => formatTime(rt, { ...DAY, hour: 'numeric', minute: 'numeric' });
   const day = (rt) => formatTime(rt, DAY);
 
+  // "3 clips"; "2 clips, 1 card and 4 screenshots"
+  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  const listed = (parts) => (parts.length < 2 ? parts[0] || '' : `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`);
+
+  // A 64-bit Steam ID less its account ID
+  const STEAM_ID_BASE = 76561197960265728n;
+
+  // The game the Library shows, from Steam's route (/library/app/<appid>); 0 on any other page
+  const routeApp = () => {
+    const path = SE.run(() => SE.mainWindow().m_history.location.pathname) || '';
+    const match = /^\/library\/app\/(\d+)/.exec(path);
+    return match ? Number(match[1]) : 0;
+  };
+
   function sharedParent(a, b, stop) {
     while (a.parentElement && a.parentElement !== stop && !a.parentElement.contains(b)) {
       a = a.parentElement;
@@ -114,7 +128,7 @@
 
   Object.assign(ns, {
     isWide,
-    cancelPass, day, drop, formatTime, own, ownClasses, parseCount, placePopup, schedule, setPass,
-    sharedParent, srcOf, steamClient, when,
+    cancelPass, day, drop, formatTime, listed, own, ownClasses, parseCount, placePopup, plural, routeApp, schedule,
+    setPass, sharedParent, srcOf, STEAM_ID_BASE, steamClient, when,
   });
 })(window.__se);

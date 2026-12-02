@@ -208,11 +208,11 @@
     ['desktop', 'compat/steamgriddb/', ['steamgriddb.css', 'steamgriddb-browser.css', 'steamgriddb.js']],
     // Game page and achievements
     ['main', 'client/game-page/', [
-      'layout.css', 'play-bar.css', 'overview.css', 'achievements.css', 'friends.css', 'cards.css',
-      'activity.css', 'activity-feed.css', 'activity-comments.css', 'spotlights.css', 'player-count.css',
-      'logo-free.css',
+      'layout.css', 'play-bar.css', 'play-button.css', 'overview.css', 'achievements.css', 'friends.css', 'cards.css',
+      'activity.css', 'activity-feed.css', 'activity-comments.css', 'news.css', 'shot-viewer.css', 'spotlights.css', 'player-count.css',
+      'logo-free.css', 'game-name.css',
       'util.js', 'achievements.js',
-      'layout.js', 'friends.js', 'activity.js', 'cards.js', 'page.js', 'play-bar.js', 'play-bar-links.js', 'logo-free.js', 'game-colour.js', 'main.js',
+      'layout.js', 'facts.js', 'friends.js', 'activity.js', 'feed-groups.js', 'news.js', 'feed-tools.js', 'shot-viewer.js', 'cards.js', 'page.js', 'summary.js', 'play-bar.js', 'play-bar-links.js', 'play-button.js', 'page-reveal.js', 'logo-free.js', 'game-name.js', 'game-colour.js', 'main.js',
     ]],
     ['main', 'client/achievements/', ['achievements-page.css', 'achievements-page.js']],
     // Friends list and chat windows
@@ -873,7 +873,7 @@
     // The toast recorder, null unless armed in a toast window (client/toasts/)
     toastLog,
     // Steam's moves held for the stage in an in-game toast window (null elsewhere): its `native`
-    // MoveTo, `take(fn)` hands the moves to fn, `release()` gives them back to Steam
+    // MoveTo, `held()` the moves held so far, `take(fn)` hands the moves to fn, `take(null)` back to Steam
     moveHold,
     devReload(scripts) {
       devReload(scripts);
