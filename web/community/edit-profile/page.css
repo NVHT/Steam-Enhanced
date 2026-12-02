@@ -365,6 +365,56 @@ html.se-community-edit-profile [data-se-edit="main"] .DialogDropDown {
   cursor: pointer;
 }
 
+/* ---------- Featured Badge's list ---------- */
+
+/* Steam centres each badge in its column and lets a long name run over the next one */
+html.se-community-edit-profile [data-se-edit="picks"] {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+  justify-items: stretch !important;
+  gap: var(--se-space-2) !important;
+}
+
+html.se-community-edit-profile [data-se-edit="picks"] > * {
+  box-sizing: border-box;
+  align-items: center;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: var(--se-space-1) var(--se-space-2) !important;
+  border-radius: var(--se-radius-md);
+}
+
+html.se-community-edit-profile [data-se-edit="picks"] > :hover {
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+}
+
+html.se-community-edit-profile [data-se-edit="picks"] > * > img {
+  flex: none;
+}
+
+html.se-community-edit-profile [data-se-edit="picks"] > * > div,
+html.se-community-edit-profile [data-se-edit="picks"] > * > div > div {
+  min-width: 0 !important;
+  white-space: normal !important; /* a long name takes a second line */
+  overflow-wrap: anywhere;
+}
+
+html.se-community-edit-profile [data-se-edit="picks"] > * > div {
+  flex: 1 !important;
+  padding: 0 var(--se-space-3) !important;
+  color: var(--se-text) !important;
+  font-size: var(--se-fs-base) !important;
+  line-height: 1.35 !important;
+}
+
+/* Its game */
+html.se-community-edit-profile [data-se-edit="picks"] > * > div > div + div {
+  color: var(--se-text-faint) !important;
+}
+
 /* ---------- Buttons and the action bar ---------- */
 
 html.se-community-edit-profile [data-se-edit="main"] button.DialogButton {

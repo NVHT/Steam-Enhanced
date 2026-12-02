@@ -2,7 +2,8 @@
  * Game page details row (a part: web.parts.appDetails, used by app/summary.js): three columns
  * under the overview's tags, read from Steam's page, which then hides the originals:
  *   relevance   "Is this game relevant to you?" (.game_meta_data's reasons or no-info note)
- *   features    #category_block: the feature rows, Accessibility Features, controller support
+ *   features    #category_block: its notices (DRM, anti-cheat, third-party accounts and EULAs), the
+ *               feature rows, Accessibility Features, controller support
  *   languages   #languageTable, as a grid with "Show all N languages"
  * A column taller than the room beside the media (or than the next tallest, alone) is cut over
  * a "Show all".
@@ -112,10 +113,12 @@
     /* Features */
 
     const featureList = el('ul', { class: 'se-app-summary__features se-app-summary__features--single', 'aria-label': 'Features' });
+    const notices = el('div', { class: 'se-app-summary__notices' });
     const access = el('div', { class: 'se-app-summary__group' });
     const controller = el('div', { class: 'se-app-summary__group' });
     const features = el('div', { class: 'se-app-summary__group', role: 'region', 'aria-labelledby': 'se-app-features-title' }, [
       el('h2', { class: 'se-app-summary__heading', id: 'se-app-features-title', text: 'Features' }),
+      notices, // first: a column cut to the room (balanceDetails) never hides them
       featureList,
       access,
       controller,
@@ -286,6 +289,15 @@
       );
     };
 
+    // <div class="DRM_notice">text, or lines of their own; an EULA's link opens by its inline onclick,
+    // which a copy keeps
+    const syncNotices = (block) => {
+      const found = [...block.querySelectorAll('.DRM_notice')].filter((node) => text(node));
+      render(notices, found.map((node) => node.innerHTML).join('|'), () =>
+        found.map((node) => el('div', { class: 'se-app-summary__notice' }, [...node.childNodes].map(copyOf))),
+      );
+    };
+
     // React: <details><summary>…Accessibility Features (6) ?</summary><ul><li>Visual<ul><li><a>…
     const syncAccess = (block) => {
       const details = block.querySelector('details');
@@ -340,11 +352,12 @@
     const syncFeatureColumn = () => {
       const block = steamFeatures();
       if (block) {
+        syncNotices(block);
         syncFeatures(block);
         syncAccess(block);
         syncController(block);
       }
-      features.hidden = !block || (featureList.hidden && access.hidden && controller.hidden);
+      features.hidden = !block || (notices.hidden && featureList.hidden && access.hidden && controller.hidden);
     };
 
     /** The row shows whichever of its three columns have content, and goes when none do. */
