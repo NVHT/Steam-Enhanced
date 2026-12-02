@@ -261,7 +261,35 @@
   const ASKED_MAX = 40;
   const RECENT = 3; // the latest unlocks under the banner
 
+  /*
+   * A non-Steam game's achievements: a plugin's (Steam Cartridges), in Steam's own details store;
+   * SteamClient has none for it. A locked hidden one is listed whole there, so it's named here as
+   * Steam's are; a rate of 0 is one the plugin doesn't know (it would make every one Legendary).
+   */
+  const FIRST_SHORTCUT = 0x80000000; // a non-Steam game's appid has the top bit set
+  const ownLists = new WeakMap(); // the store's list → { key, data }
+  function ownAchData(appid, key) {
+    const list = SE.run(() => SE.global('appDetailsStore').GetAchievements(appid));
+    if (!Array.isArray(list?.vecAchieved)) return null;
+    const had = ownLists.get(list);
+    if (had?.key === key) return had.data;
+    const all = new Map();
+    for (const a of [...list.vecAchieved, ...(list.vecUnachieved || []), ...(list.vecHidden || [])]) {
+      if (all.has(a.strID)) continue;
+      const secret = a.bHidden && !a.bAchieved;
+      all.set(a.strID, {
+        ...a,
+        ...(secret ? { strName: 'Hidden achievement', strDescription: '', strImage: '' } : null),
+        flAchieved: a.flAchieved || undefined,
+      });
+    }
+    const data = all.size ? digest([...all.values()]) : null;
+    ownLists.set(list, { key, data });
+    return data;
+  }
+
   function achData(appid, key) {
+    if (appid >= FIRST_SHORTCUT) return ownAchData(appid, key);
     const sc = steamClient();
     if (!appid || !sc) return null;
     const had = asked.get(appid);

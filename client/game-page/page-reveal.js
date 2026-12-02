@@ -11,6 +11,10 @@
  *             more; shown as they came, How Long To Beat drew across the page and the cards below
  *             were pushed down as each section landed.
  *
+ * A non-Steam game or mod waits only for what it has: art and a logo of its own, and a plugin's
+ * description and achievements (Steam Cartridges); Steam has none for it, and each of those waited
+ * out the cap on an empty page.
+ *
  * A part that never comes (Steam's data late or missing) waits WAIT_MS at most. Each wait is per
  * game: Steam reuses the page for the next game, and keeps a page you left mounted.
  */
@@ -55,12 +59,17 @@
     }
   }
 
+  // A non-Steam game or a mod, as Steam tells one
+  const ownApp = (el) => Boolean(SE.run(() => SE.appStore().GetAppOverviewByAppID(appIdOf(el)).BIsModOrShortcut()));
+
   const loaded = (img) => Boolean(img?.complete && img.naturalWidth);
 
   // Steam's top capsule component (sp.js), above the art: bHasLogoImage is false for a game with
   // no logo art, and turns false once every logo source failed; the logo then never comes
-  const logoState = (header) =>
-    SE.fromProps(header.querySelector(ART), 24, (p, fiber) => {
+  // (bHasHeaderImage: the same for the art). Read from the art, so not before Steam has a game's
+  // images; a non-Steam game may have no art at all, and its sources are known at once
+  const heroState = (header, own) =>
+    SE.fromProps(header.querySelector(own ? `.${C.TopCapsule}` : ART), 24, (p, fiber) => {
       const state = fiber.stateNode?.state;
       return state && typeof state === 'object' && 'bHasLogoImage' in state ? state : undefined;
     });
@@ -69,9 +78,14 @@
   // until then, sp.css): it's waited for, unless Steam has none to draw
   function logoWaitsFor(header) {
     const logo = header.querySelector(LOGO);
-    if (!logo) return logoState(header)?.bHasLogoImage === false ? '' : 'no logo';
+    if (!logo) return heroState(header, ownApp(header))?.bHasLogoImage === false ? '' : 'no logo';
     if (!logo.classList.contains(C.Loaded) || !loaded(logo)) return 'logo loading';
     return logoSettled(logo) ? '' : 'logo trim';
+  }
+
+  function artWaitsFor(header) {
+    if (loaded(header.querySelector(ART))) return '';
+    return ownApp(header) && heroState(header, true)?.bHasHeaderImage === false ? '' : 'art loading';
   }
 
   // The hero first: the bar and the band wait while their page's art or logo is still held
@@ -81,8 +95,20 @@
   // and the band measured; the details say whether it has achievements, and then the band waits
   // for their banner. Read from Steam's details store (SE.libraryArt): the play bar's row's props
   // don't carry them
+  const ACH_SHOWN = '[data-se-sec="achievements"] .se-ach-banner, [data-se-sec="achievements"][data-se-ach-ready]';
+
+  function ownBandWaitsFor(c) {
+    const inner = c.querySelector(INNER);
+    const text = SE.run(() => SE.global('appDetailsStore').GetAppData(appIdOf(c)).descriptionsData.strSnippet);
+    if (text && !(inner?.childElementCount > 1)) return 'description';
+    if (inner && !c.hasAttribute('data-se-no-cover') && !live.bandH.has(c)) return 'band size';
+    const ach = c.querySelector('[data-se-sec="achievements"]')?.firstElementChild;
+    return !ach || c.querySelector(ACH_SHOWN) ? '' : 'achievements';
+  }
+
   function bandWaitsFor(c) {
     if (!heroShown(c)) return 'hero';
+    if (ownApp(c)) return ownBandWaitsFor(c);
     if (!(c.querySelector(INNER)?.childElementCount > 1)) return 'description';
     if (!live.bandH.has(c)) return 'band size';
     const app = appIdOf(c);
@@ -92,7 +118,7 @@
     } catch { /* Steam's store changed: the band waits for the cap */ }
     if (!details) return 'details';
     if (!(details?.achievements?.nTotal > 0)) return '';
-    return c.querySelector('[data-se-sec="achievements"] .se-ach-banner, [data-se-sec="achievements"][data-se-ach-ready]') ? '' : 'achievements';
+    return c.querySelector(ACH_SHOWN) ? '' : 'achievements';
   }
 
   function placeReveal() {
@@ -102,7 +128,7 @@
       live.revealWaits.delete(el);
     }
     for (const header of document.querySelectorAll(HEADER)) {
-      hold(header, 'data-se-art-wait', () => (loaded(header.querySelector(ART)) ? '' : 'art loading'));
+      hold(header, 'data-se-art-wait', () => artWaitsFor(header));
       hold(header, 'data-se-logo-wait', () => logoWaitsFor(header));
     }
     for (const bar of document.querySelectorAll(BAR)) hold(bar, 'data-se-bar-wait', () => (heroShown(bar) ? '' : 'hero'));

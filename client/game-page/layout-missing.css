@@ -1,0 +1,99 @@
+/*
+ * Continues layout.css: the band of a game some of its parts are missing for.
+ */
+/*
+ * A game without achievements or with no friends who play (layout.js marks the grid). The columns
+ * stay the same either way, so the side cards under the band keep the same place and width:
+ * without achievements Friends who play takes their column and the middle reaches it; without
+ * friends the achievements take theirs; without both the middle spans the band. Steam's empty
+ * achievements section steps out (it kept the column's divider).
+ */
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach] [data-se-sec="achievements"]:not(#se-none) {
+  display: none !important; /* !important: achievements.css's display: flex !important */
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-fr] [data-se-sec="friends"]:not(#se-none) {
+  /* The same for friends; !important: friends.css's display: flex !important kept it, a hairline
+     down the middle of a page with neither */
+  display: none !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach]:not([data-se-no-fr]) [data-se-sec="friends"]:not(#se-none) {
+  grid-column: 5 / -1 !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach]:not([data-se-no-fr]) ._3cntzF30xAuwn1ARWJjvCb:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach]:not([data-se-no-fr]) ._2AMl0koRXkR77BaY7Sa3Ie:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach]:not([data-se-no-fr]) .nkIX48cHLbjc0eaP5CNmM:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach]:not([data-se-no-fr]) .se-gp-facts:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach]:not([data-se-no-fr]) [data-se-sec="hltb"]:not(#se-none) {
+  grid-column: 2 / 5 !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-fr] [data-se-sec="achievements"]:not(#se-none) {
+  grid-column: 4 / -1 !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach][data-se-no-fr] ._3cntzF30xAuwn1ARWJjvCb:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach][data-se-no-fr] ._2AMl0koRXkR77BaY7Sa3Ie:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach][data-se-no-fr] .nkIX48cHLbjc0eaP5CNmM:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach][data-se-no-fr] .se-gp-facts:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach][data-se-no-fr] [data-se-sec="hltb"]:not(#se-none) {
+  grid-column: 2 / -1 !important;
+}
+
+/*
+ * The cover alone (layout.js: data-se-bare): no text whose spare room fills the band, so the cover holds
+ * its height, and How Long To Beat starts at its top. A narrow page's cover keeps its own 2:3.
+ */
+._27RcNu8aXKBpYkHcNNrt-X[data-se-bare]:not([data-se-gp-narrow]) ._1Id6ZFEUVa5PKEMIvSg4nE:not(#se-none) {
+  /* Portrait */
+  min-height: var(--se-gp-band, 252px);
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-bare] [data-se-sec="hltb"]:not(#se-none) {
+  grid-row: 3 / 8 !important; /* !important: the band's place (above) */
+  align-self: start;
+  padding-top: 0;
+  box-shadow: none;
+}
+
+/*
+ * Nothing beside the cover: no band. The cover leads the flow under it, Steam's note beside it, so
+ * the side cards stack from the top; without art it steps out. !important: the band's places (layout.css).
+ */
+._27RcNu8aXKBpYkHcNNrt-X[data-se-bare="alone"] ._1Id6ZFEUVa5PKEMIvSg4nE:not(#se-none) {
+  grid-row: 8 / span var(--se-span, 1) !important;
+  align-self: start;
+  margin-bottom: var(--se-space-4) !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-bare="alone"]:not([data-se-no-cover]) [data-se-sec="notice"] {
+  grid-column: 2 / 5;
+  grid-row: 8 / span var(--se-span, 1);
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-cover] ._1Id6ZFEUVa5PKEMIvSg4nE:not(#se-none) {
+  display: none;
+}
+
+/* Steam's section for a non-Steam game (AppDetailsSectionContainer, its Body): a plain note, not a
+   dashed box in a card. !important: overview.css's card and Body rules */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notice"] > ._31ptFGGMZrSQc5BCX1e5lm:has(._1TGl52GwsFQg3CXUYvThP-):not(#se-none) {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notice"] ._1TGl52GwsFQg3CXUYvThP-:not(#se-none) {
+  display: block;
+  min-height: 0;
+  margin: 0;
+  padding: 0 !important;
+  border: 0;
+  background: none;
+  font-size: var(--se-fs-sm);
+  line-height: 1.5;
+  color: var(--se-text-muted);
+}

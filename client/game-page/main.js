@@ -172,6 +172,8 @@
     'data-se-ach-ready',
     'data-se-no-ach',
     'data-se-no-fr',
+    'data-se-bare',
+    'data-se-no-cover',
     'data-se-gp-narrow',
     'data-se-kind',
     'data-se-feed-list',

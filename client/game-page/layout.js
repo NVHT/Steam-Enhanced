@@ -85,6 +85,9 @@
       if (el !== ask && !el.classList.contains(C.InnerContainer)) mark(el, 'data-se-sec', 'notice');
     }
     if (!cols) return;
+    // With the info card shown for a non-Steam game (Steam Cartridges), Steam says the same there and
+    // in its own section
+    const said = new Set([...c.querySelectorAll(`${INFO} > [data-se-sec="notice"]`)].map((el) => el.textContent.trim()));
     for (const [col, side] of [
       [cols.querySelector(`:scope > ${RIGHT}`), 'right'],
       [cols.querySelector(`:scope > ${LEFT}`), 'left'],
@@ -102,8 +105,11 @@
               : 'mastersubincluded';
         if (name) mark(el, 'data-se-sec', name);
         else unmark(el, 'data-se-sec');
-        // Some games get a card Steam renders with nothing in it: it steps out, hairline and all
-        if (el.textContent.trim() || el.querySelector('img, video, svg, canvas')) unmark(el, 'data-se-blank');
+        // Some games get a card Steam renders with nothing in it: it steps out, hairline and all; so
+        // does a note said already
+        const text = el.textContent.trim();
+        if (name === 'notice' && text && said.has(text)) mark(el, 'data-se-blank');
+        else if (text || el.querySelector('img, video, svg, canvas')) unmark(el, 'data-se-blank');
         else mark(el, 'data-se-blank');
       }
     }
@@ -123,6 +129,15 @@
     // Signed out of Friends, Steam's section is a heading and "Sign in to see friend activity": it keeps its column
     if (cols.querySelector('[data-se-sec="friends"]:not([data-se-blank])')) unmark(c, 'data-se-no-fr');
     else mark(c, 'data-se-no-fr');
+    // A non-Steam game's info card (a plugin's, Steam Cartridges) can hold its cover alone
+    // ("alone": nothing beside it in the band either); one without art is Steam's title on a
+    // plain ground
+    const info = c.querySelector(`${INFO} > .${C.InnerContainer}`);
+    const bare = info?.childElementCount === 1;
+    const alone =
+      bare && c.hasAttribute('data-se-no-ach') && c.hasAttribute('data-se-no-fr') && !c.querySelector(':scope > .se-hltb-card');
+    SE.attr(c, 'data-se-bare', bare ? (alone ? 'alone' : '') : null);
+    SE.attr(c, 'data-se-no-cover', alone && info.textContent.trim() ? '' : null);
     // A short side card whose partner is missing takes the column's whole width (layout.css)
     for (const [a, b] of PAIRS) {
       const one = cols.querySelector(`[data-se-sec="${a}"]`);
