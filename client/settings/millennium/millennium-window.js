@@ -5,7 +5,9 @@
  *   legacy popup modal, never the main Library viewport;
  * - overlay: the same route in a Steam dialog over the client (Steam's ModalPosition frame
  *   through its showModal, never popped out), in a box of the theme's with a close button;
- * - page: Millennium's own way, the route in the main window.
+ * - page: Millennium's own way, the route in the main window. Also where it opens for the rest of
+ *   the session when Steam's parts for the other two aren't found (usePage: a newer Steam), or
+ *   nobody could change the theme from there.
  * The route guard (PopupOnlySettings) stays in every mode and lets the route through on Page,
  * so switching never has to unwrap what plugins wrapped around it. Also exposes an FFI /
  * Library Manager bridge (`__seMillBridge`) to the popup window.
@@ -20,7 +22,9 @@
   let popup;
   // How the open one was opened: 'window' or 'overlay'
   let popupMode = null;
+  let broken = false; // the window or overlay can't open here: Page, whatever is chosen
   const mode = () => {
+    if (broken) return 'page';
     const how = SE.settings?.get?.('millennium-open');
     return how === 'overlay' || how === 'page' ? how : 'window';
   };
@@ -556,6 +560,7 @@
   }
 
   function installRouteGuards() {
+    if (broken) return;
     for (const owner of SE.owners()) {
       try {
         const entry = settingsRoutes(owner)?.get(SETTINGS_ROUTE);
@@ -848,6 +853,25 @@
     }
   }
 
+  /*
+   * Millennium's own page, its route given back. Opened a moment later: from the route itself the
+   * guard has just left it, and Millennium's component rendered in the guard's place there would
+   * give React other hooks.
+   */
+  const LEAVE_MS = 200;
+  function usePage(beforeOpen) {
+    beforeOpen?.();
+    console.warn('[Steam Enhanced] Millennium settings open as a page:', failure);
+    broken = true;
+    lastMode = 'page';
+    routeGuardPoll.disconnect();
+    removeRouteGuards();
+    setTimeout(() => {
+      if (!destroyed && !SE.navigate(SETTINGS_ROUTE)) showError();
+    }, LEAVE_MS);
+    return true;
+  }
+
   function openDirect(beforeOpen) {
     const how = mode();
     if (popup && popupMode !== how) closePopup();
@@ -866,7 +890,7 @@
         failure = 'Millennium settings route was not found.';
         return false;
       }
-      return openOverlay(route, beforeOpen);
+      return openOverlay(route, beforeOpen) || usePage(beforeOpen);
     }
 
     if (popup) {
@@ -896,10 +920,11 @@
     window.__seFriendsDock?.prepareModal?.();
     const route = settingsRoute();
     const runtime = findRuntime();
-    if (!route || !runtime) {
-      if (!route) failure = 'Millennium settings route was not found.';
+    if (!route) {
+      failure = 'Millennium settings route was not found.';
       return false;
     }
+    if (!runtime) return usePage(beforeOpen);
 
     try {
       const element = runtime.React.createElement(route.component, route.real ? { [REAL]: route.real } : null);
@@ -922,7 +947,7 @@
       result = runtime.showModal(element, window, 'Millennium', options, undefined, { bHideActions: false });
       if (!result || typeof result.Close !== 'function') {
         failure = 'Steam returned no popup handle.';
-        return false;
+        return usePage();
       }
       popup = result;
       popupMode = 'window';
@@ -945,8 +970,7 @@
       popupMode = null;
       stopPopupTracking();
       failure = error?.message || String(error);
-      console.warn('[Steam Enhanced] Millennium window:', error);
-      return false;
+      return usePage();
     }
   }
 
