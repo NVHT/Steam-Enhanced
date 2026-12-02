@@ -13,8 +13,8 @@ Flags (each one breaks a rule):
   - motion: a transition or keyframes moving a layout property (width, height, top, margin...)
     with no comment in or right before the rule saying why
   - easing: a bare CSS easing keyword (ease, ease-in, ease-out, ease-in-out) in a transition or
-    animation: a --se-ease-* token (the generated spinner pictures, whose SVGs carry their own
-    CSS, are left out)
+    animation: a --se-ease-* token (not inside a data: URL: an SVG picture's own CSS can't see
+    the page's tokens, so it keeps the keywords)
   - font: a typeface named in a feature file, fallbacks too (only --se-font and
     --se-font-mono; core/font.css and the font options name faces)
   - icon colour: an inline SVG in a script with a baked fill or stroke (icons are
@@ -298,16 +298,14 @@ def motion_checks(sheets):
 
 EASING = re.compile(r'(?<![\w-])(?:ease-in-out|ease-out|ease-in|ease)(?![\w-])')
 TIMED = {'transition', 'animation', 'transition-timing-function', 'animation-timing-function'}
-# Generated SVG pictures whose own CSS (in a data URL, which no token reaches) animates
-GENERATED = {'client/settings/theme/spinner-previews.css'}
+# An SVG picture's own CSS, which no token reaches
+DATA_URL = re.compile(r'url\("data:[^"]*"\)')
 
 
 def easing_checks(sheets):
     flags = []
     for f, raw in sheets.items():
-        if f in GENERATED:
-            continue
-        for selector, decls, start, end, line in rules(raw):
+        for selector, decls, start, end, line in rules(DATA_URL.sub('url()', raw)):
             for p, v in decls:
                 if p in TIMED and EASING.search(v):
                     flags.append(f'easing: {f}:{line}: {selector}: {p}: {v.strip()} (a --se-ease-* token)')

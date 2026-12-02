@@ -34,7 +34,8 @@
  * Scenarios: the same steps every time, so two rounds compare (by hand they differed 15-20%).
  * Each resets the counts, runs, and keeps the result as a round named for it. Scroll: the box
  * under the window's middle, down a page at a time and back; Switch: Home and the two most
- * recently played games' pages in turn (main window).
+ * recently played games' pages in turn (main window); Game pages: six games' pages from Home,
+ * each twice, every load timed part by part (dev/perf-loads.js, loaded on its first run).
  *
  * Max at: when each row's slowest call ran (seconds into the recording), marked * when a long
  * frame (50 ms+) held it.
@@ -70,6 +71,7 @@
   const BASE = SELF ? new URL('../', SELF).href.replace(/[?#].*$/, '') : '';
   const SELF_PATH = 'dev/perf.js';
   const PANEL_PATH = 'dev/perf-panel.js';
+  const LOADS_PATH = 'dev/perf-loads.js';
   const late = !!(window.__se || window.__seWeb);
   const now = () => performance.now();
   // The panel's own timers, taken before the wrapping below
@@ -98,7 +100,7 @@
       const url = match[1].replace(/[?#].*$/, '');
       if (!url.startsWith(BASE)) return null;
       const path = url.slice(BASE.length);
-      if (path === SELF_PATH || path === PANEL_PATH || (skipRuntime && path === 'core/runtime.js')) continue;
+      if (path === SELF_PATH || path === PANEL_PATH || path === LOADS_PATH || (skipRuntime && path === 'core/runtime.js')) continue;
       return `${path}:${match[2]}`;
     }
     return null;
@@ -465,12 +467,13 @@
     if (afterLayout) SE.afterLayout = (el, fn) => afterLayout(el, timed('afterLayout', caller(true), fn));
     if (settled) SE.settled = (fn, ...rest) => settled(timed('settled', caller(true), fn), ...rest);
     if (rectsOf) SE.rectsOf = (els, fn) => rectsOf(els, timed('rectsOf', caller(true), fn));
-    // A feature's step, timed under its name; where it's called from is read once per name
+    // A feature's step, timed under its name; where it's called from is read once per name (the
+    // runtime's own steps, from inside its observer, under core/runtime.js)
     if (SE.perfStep) {
       const stepSites = new Map();
       SE.perfStep = (name, fn) => {
         let site = stepSites.get(name);
-        if (site === undefined) stepSites.set(name, (site = caller(true)));
+        if (site === undefined) stepSites.set(name, (site = caller(true) || caller(false)));
         return site ? timed(`step ${name}`, site, fn)() : fn();
       };
     }
@@ -602,7 +605,11 @@
         frames.total += entry.duration;
         frames.blocking += entry.blockingDuration || 0;
         frames.worst = Math.max(frames.worst, entry.duration);
-        frames.spans.push([entry.startTime, entry.startTime + entry.duration]);
+        // [start, end, script ms, style and layout ms]: where a long frame went
+        const end = entry.startTime + entry.duration;
+        let script = 0;
+        for (const s of entry.scripts || []) script += s.duration;
+        frames.spans.push([entry.startTime, end, script, entry.styleAndLayoutStart ? end - entry.styleAndLayoutStart : 0]);
         if (frames.spans.length > FRAME_SPANS) frames.spans.shift();
         for (const script of entry.scripts || []) {
           const label = `${shortSource(script.sourceURL)} ${script.sourceFunctionName || script.invoker || ''}`.trim();
@@ -929,6 +936,7 @@
       }
     }
     lines.push(...windowLines());
+    if (parts.loads) lines.push(...parts.loads.lines());
     if (probe) lines.push('', ...probe.lines());
     if (!panel) lines.push(...sinceLines(list));
     return lines.join('\n');
@@ -1217,8 +1225,17 @@
       }
       return true;
     },
+    // Several games' pages from Home, each load timed (dev/perf-loads.js)
+    async games(run) {
+      await loadsFile();
+      return parts.loads ? parts.loads.run(run) : false;
+    },
   };
-  const SCENARIO_LABELS = { scroll: `scroll ×${SCROLL_STEPS} and back`, switch: `Home ↔ games ×${SWITCH_ROUNDS * 2}` };
+  const SCENARIO_LABELS = {
+    scroll: `scroll ×${SCROLL_STEPS} and back`,
+    switch: `Home ↔ games ×${SWITCH_ROUNDS * 2}`,
+    games: 'game pages ×12 (6 games, twice)',
+  };
   const runScenario = async (key) => {
     if (scenario || !SCENARIOS[key]) return;
     const run = { label: SCENARIO_LABELS[key], stopped: false };
@@ -1260,6 +1277,11 @@
     clearRounds: () => {
       rounds = [];
       storeRounds();
+      // The Game pages runs too: named for their rounds
+      parts.loads?.clear();
+      try {
+        localStorage.removeItem('se-perf-loads');
+      } catch { /* storage refused: nothing kept */ }
     },
     runScenario, stopScenario, askWindows,
     scenarioRunning: () => !!scenario,
@@ -1276,21 +1298,55 @@
       }
     },
     plainSetInterval, plainClearInterval, plainFrame, plainCancelFrame, addListener, removeListener,
+    PlainMutationObserver, now, wait,
+    render: () => {}, // until perf-panel.js puts its own here
+    // The theme's self time so far (ms), for a part's own before and after
+    themeSelf: () => {
+      let total = 0;
+      for (const row of rows.values()) total += row.self;
+      return total;
+    },
+    // Long frames between two times: their total, the longest, and of the total the scripts'
+    // and the style and layout's (ms)
+    longFrames: (from, to) => {
+      const out = { total: 0, worst: 0, script: 0, render: 0 };
+      for (const [start, end, script = 0, render = 0] of frames.spans) {
+        if (end < from || start > to) continue;
+        out.total += end - start;
+        out.worst = Math.max(out.worst, end - start);
+        out.script += script;
+        out.render += render;
+      }
+      return out;
+    },
   });
-  let panelFile = null;
+  // A dev/ file beside this one, with this one's own query (core/core.js loads it plain, so both
+  // may come from the cache), once
+  const files = new Map();
+  const loadFile = (path) => {
+    if (!files.has(path)) {
+      files.set(path, new Promise((done) => {
+        const script = document.createElement('script');
+        const url = new URL(path.slice('dev/'.length), SELF || location.href);
+        if (SELF) url.search = new URL(SELF).search;
+        script.src = url.href;
+        addListener.call(script, 'load', () => done(), { once: true });
+        addListener.call(script, 'error', () => done(), { once: true });
+        (document.head || document.documentElement).append(script);
+      }));
+    }
+    return files.get(path);
+  };
+  const loadsFile = () => loadFile(LOADS_PATH);
   const toggle = () => {
     if (parts.toggle) return parts.toggle();
-    panelFile ??= new Promise((done) => {
-      const script = document.createElement('script');
-      // Beside this file, fresh from disk when this one was (core/core.js's ?t=)
-      const url = new URL(PANEL_PATH.slice('dev/'.length), SELF || location.href);
-      if (SELF) url.search = new URL(SELF).search;
-      script.src = url.href;
-      addListener.call(script, 'load', () => done(), { once: true });
-      addListener.call(script, 'error', () => done(), { once: true });
-      (document.head || document.documentElement).append(script);
-    });
-    panelFile.then(() => parts.toggle?.());
+    // An earlier Game pages run kept: its loads in the report from the first open
+    let kept = false;
+    try {
+      kept = !!localStorage.getItem('se-perf-loads');
+    } catch { /* storage refused: nothing kept */ }
+    if (kept) loadsFile();
+    loadFile(PANEL_PATH).then(() => parts.toggle?.());
   };
 
   window[KEY] = { toggle, report, reset, round: saveRound, probe: runProbe };

@@ -40,7 +40,7 @@
     compact: SE.C.Compact,
     formContainer: SE.C.FormContainer,
     logoContainer: SE.C.LogoContainer,
-    headerLogo: SE.C.HeaderLogo,
+    headerLogo: SE.C.AccountCreation_HeaderLogo,
     flexCol: SE.C.FlexCol,
     alignCenter: SE.C.AlignItemsCenter,
     protectingAccount: SE.C.ProtectingAccount,
@@ -73,7 +73,7 @@
     errorReference: SE.C.MutedErrorReference,
     // The segmented code input
     codeInput: SE.C.SegmentedCharacterInput,
-    codeInputDanger: SE.C.Danger,
+    codeInputDanger: SE.C.BackupCode_Danger,
     codeInputBackup: SE.C.BackupCode,
     codeInputCell: SE.C.Input,
     // The sign-in form (the login module, embedded in the client)

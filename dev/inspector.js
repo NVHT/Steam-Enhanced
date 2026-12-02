@@ -50,7 +50,7 @@
     return;
   }
   // The report builder: dev/inspector-report.js, loaded just before this file
-  const { report, pageReport, pathOf, snapshot, diff } = window.__seInspectorReport || {};
+  const { report, pageReport, pathOf, rectOf, snapshot, diff } = window.__seInspectorReport || {};
   if (!report) return;
 
   /* ---------- UI (closed shadow root) ---------- */
@@ -175,7 +175,7 @@
       return;
     }
     closeAsk();
-    const r = el.getBoundingClientRect();
+    const r = (rectOf?.(el) ?? el.getBoundingClientRect());
     const note = `  — by selector ${selector}${matches.length > 1 ? ` (first of ${matches.length})` : ''}${r.width && r.height ? '' : '; it has no size now (hidden or empty)'}`;
     // Found again by the selector typed, not a built path: it names what was meant
     take(el, { title: 'Selector report', note, path: selector });
@@ -187,7 +187,7 @@
       ui.box.hidden = ui.tag.hidden = true;
       return;
     }
-    const r = el.getBoundingClientRect();
+    const r = (rectOf?.(el) ?? el.getBoundingClientRect());
     Object.assign(ui.box.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
     ui.tag.innerHTML = '';
     const name = document.createElement('b');
@@ -303,7 +303,7 @@
   /** Reports an element: at `point` (the pointer), else at its centre (its corner when it has no size). */
   const take = async (el, { title = 'Element report', note = '', path = pathOf?.(el) ?? null, point = null } = {}) => {
     if (!point) {
-      const r = el.getBoundingClientRect();
+      const r = (rectOf?.(el) ?? el.getBoundingClientRect());
       point = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
     }
     lastPoint = point;
@@ -370,7 +370,7 @@
   };
 
   const shown = (el) => {
-    const r = el.getBoundingClientRect();
+    const r = (rectOf?.(el) ?? el.getBoundingClientRect());
     return r.width > 40 && r.height > 20 && getComputedStyle(el).visibility !== 'hidden';
   };
 
@@ -392,7 +392,7 @@
   const caught = (dialog) => {
     stopCatching();
     const at = () => {
-      const r = dialog.getBoundingClientRect();
+      const r = (rectOf?.(dialog) ?? dialog.getBoundingClientRect());
       lastPoint = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
       return { pending: report(dialog, '', lastPoint), snap: snapshot?.(dialog) ?? null, path: pathOf?.(dialog) ?? null };
     };

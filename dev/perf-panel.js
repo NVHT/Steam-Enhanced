@@ -113,6 +113,7 @@
           <div class="bar">Scenario
             <button data-scenario="scroll" title="Reset, scroll the box under the middle down a page at a time and back, keep it as a round">Scroll</button>
             <button data-scenario="switch" title="Reset, open Home and the two most recent games' pages in turn, keep it as a round">Switch pages</button>
+            <button data-scenario="games" title="Reset, open six games' pages from Home, each twice, timing each load part by part; keep it as a round">Game pages</button>
             <button data-act="stop" hidden>Stop</button>
             <button data-act="windows" aria-pressed="false" title="Every armed window's headline and top rows">All windows</button>
             <button data-act="probe">Probe CSS</button>

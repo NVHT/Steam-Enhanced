@@ -372,7 +372,11 @@
 /*
  * Dev hotkeys, theming and performance aids: Ctrl+Shift+<key> loads a dev/ script on its first
  * press, so each costs nothing until then. One listener for all; a key whose `ready` fails
- * passes through to Steam untouched.
+ * passes through to Steam untouched. A `dev` key runs only while dev/live-reload.json says
+ * {"enabled": true} (excluded from git, so never in a released build), read at each press. That read
+ * ends after the key event, so the last answer (localStorage "se-live-reload") says whether the
+ * press is kept from the page: in a released build it never is. The element picker is for
+ * everyone: bug reports use it.
  */
 (() => {
   if (window.__seDevHotkeys) return;
@@ -393,26 +397,41 @@
     else console.warn('[Steam Enhanced] Element picker: theme folder not found from this window.');
   };
   const inClient = () => Boolean(window.__seClient && coreSrc);
-  // fn once dev/live-reload.json, read at each press, says {"enabled": true}
-  const whenDevReload = (fn) => {
+  const stored = (key) => {
+    try {
+      return localStorage.getItem(key) === '1';
+    } catch {
+      return false; // storage unreadable: off
+    }
+  };
+  const DEV_KEY = 'se-live-reload'; // the web boot's LIVE_KEY above, on web pages
+  // fn once dev/live-reload.json, read at each press, says {"enabled": true}; the answer is kept
+  const whenDev = (fn) => {
+    if (!coreSrc) return;
     fetch(new URL(`../dev/live-reload.json?t=${Date.now()}`, coreSrc), { cache: 'no-store' })
       .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null)
       .then((config) => {
+        try {
+          if (config?.enabled) localStorage.setItem(DEV_KEY, '1');
+          else localStorage.removeItem(DEV_KEY);
+        } catch { /* storage refused (full or blocked): the press reaches the page too */ }
         if (config?.enabled) fn();
-      })
-      .catch(() => {});
+      });
   };
 
-  // event.code → { alt: Alt allowed, ready: client-only gate, run }
+  // event.code → { dev: only with dev/live-reload.json on, open: a dev key's way in without it,
+  // alt: Alt allowed, ready: client-only gate, run }
   const HOTKEYS = new Map([
     // Element picker (inspector.js): any Steam window or web page; later presses toggle it
     ['KeyE', { run: () => (window.__seInspector ? window.__seInspector.toggle() : loadInspector()) }],
     // Startup preview (startup-preview.js): draws the startup window's screens; runs client/startup/
-    ['KeyL', { ready: inClient, run: () => load('startup-preview.js') }],
+    ['KeyL', { dev: true, ready: inClient, run: () => load('startup-preview.js') }],
     // Dialog launcher (dialog-launcher.js): opens Steam's own dialogs; later presses toggle it
     [
       'KeyD',
       {
+        dev: true,
         ready: inClient,
         run: () => (window.__seDialogLauncher ? window.__seDialogLauncher.toggle() : load('dialog-launcher.js')),
       },
@@ -421,16 +440,20 @@
     [
       'KeyT',
       {
+        dev: true,
         ready: inClient,
         run: () => (window.__seToastPreview ? window.__seToastPreview.toggle() : load('toast-preview.js')),
       },
     ],
     // Profiler (perf.js): arms it in every client window, or on a web page its site (localStorage
     // "se-perf"; client/loader.js, or the web boot above, then loads it before the theme's
-    // scripts) and opens its panel here
+    // scripts) and opens its panel here. Already loaded or armed, it opens in any build: its panel's
+    // Disarm is the way out
     [
       'KeyP',
       {
+        dev: true,
+        open: () => Boolean(window.__sePerf) || stored('se-perf'),
         run: () => {
           if (window.__sePerf) return window.__sePerf.toggle();
           if (!coreSrc) return;
@@ -442,26 +465,24 @@
       },
     ],
     // Dev reload (client/loader.js devReload): stylesheets, with Alt scripts too, in every client
-    // window. Armed only while dev/live-reload.json says {"enabled": true} (excluded from git),
-    // read at each press, so released builds never reload.
+    // window
     [
       'KeyU',
       {
+        dev: true,
         alt: true,
         ready: () => Boolean(window.__seClient?.devReload && coreSrc),
-        run: (event) => {
-          const scripts = event.altKey;
-          whenDevReload(() => window.__seClient.devReload(scripts));
-        },
+        run: (event) => window.__seClient.devReload(event.altKey),
       },
     ],
-    // Reload one file (client/loader.js devPick): a list of this window's files, this window only;
-    // armed as dev reload is. Later presses close it
+    // Reload one file (client/loader.js devPick): a list of this window's files, this window only.
+    // Later presses close it
     [
       'KeyY',
       {
+        dev: true,
         ready: () => Boolean(window.__seClient?.devPick && coreSrc),
-        run: () => whenDevReload(() => window.__seClient.devPick()),
+        run: () => window.__seClient.devPick(),
       },
     ],
   ]);
@@ -472,9 +493,13 @@
       const hotkey = HOTKEYS.get(event.code);
       if (!hotkey || !event.ctrlKey || !event.shiftKey || event.metaKey || (event.altKey && !hotkey.alt)) return;
       if (hotkey.ready && !hotkey.ready()) return;
-      event.preventDefault();
-      event.stopPropagation();
-      hotkey.run(event);
+      const gated = hotkey.dev && !hotkey.open?.();
+      if (!gated || stored(DEV_KEY)) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      if (gated) whenDev(() => hotkey.run(event));
+      else hotkey.run(event);
     },
     true
   );
@@ -482,5 +507,5 @@
   // it loads: armed in this tab, load it at once
   try {
     if (sessionStorage.getItem('se-inspector-catch') === '1') loadInspector();
-  } catch {} // storage blocked: no armed catch to resume
+  } catch { /* storage blocked: no armed catch to resume */ }
 })();

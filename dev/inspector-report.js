@@ -9,6 +9,26 @@
 (() => {
   if (window.__seInspectorReport) return;
 
+  /*
+   * An element's box on screen. Before Chromium's standardized CSS zoom (no currentCSSZoom),
+   * getBoundingClientRect inside a zoomed box (the feed's game rows, feed-groups.js) comes back
+   * divided by that zoom, so the outline and sizes landed small and off up-left: scaled back here.
+   */
+  const LEGACY_ZOOM = !('currentCSSZoom' in Element.prototype);
+  const zoomOf = (el) => {
+    let z = 1;
+    for (let node = el; node instanceof Element; node = node.parentElement) {
+      const step = parseFloat(getComputedStyle(node).zoom);
+      if (step && step !== 1) z *= step;
+    }
+    return z;
+  };
+  const rectOf = (el) => {
+    const r = el.getBoundingClientRect();
+    const z = LEGACY_ZOOM ? zoomOf(el) : 1;
+    return z === 1 ? r : new DOMRect(r.x * z, r.y * z, r.width * z, r.height * z);
+  };
+
   const MAX_HTML = 6000;
   const MAX_OUTLINE = 500;
   const MAX_DEPTH = 16;
@@ -21,6 +41,8 @@
     'display', 'position', 'inset', 'width', 'height', 'margin', 'padding', 'z-index', 'opacity',
     'background-color', 'background-image', 'color', 'border', 'border-radius', 'box-shadow',
     'font-family', 'font-size', 'font-weight', 'line-height', 'transform', 'translate', 'pointer-events',
+    // Why a box has its size: its limits, containment and grid place
+    'min-height', 'max-height', 'contain', 'align-self', 'grid-area',
   ];
   // Compare: the report's styles and the common layout and paint ones beside them
   const COMPARE_PROPS = [...new Set([
@@ -45,6 +67,12 @@
     const id = el.id ? `#${el.id}` : '';
     const classes = [...el.classList].map((c) => `.${c}`).join('');
     return `${el.tagName.toLowerCase()}${id}${classes}`;
+  };
+
+  /** The element's theme marks (data-se-*), in full. */
+  const themeMarks = (el) => {
+    const marks = [...el.attributes].filter((a) => a.name.startsWith('data-se-'));
+    return marks.length ? ['', 'Theme marks:', ...marks.map((a) => `  ${a.name}="${a.value}"`)] : [];
   };
 
   /** The element's own markup with long attribute values (art URLs, inline styles) shortened. */
@@ -82,7 +110,7 @@
 
   /** Box size for the page outline: only blocks big enough to matter for layout. */
   const size = (node) => {
-    const r = node.getBoundingClientRect();
+    const r = rectOf(node);
     return r.width >= 40 && r.height >= 24 ? `  [${Math.round(r.width)}×${Math.round(r.height)}]` : '';
   };
 
@@ -257,7 +285,7 @@
   const probeState = () =>
     Object.entries(probe).map(([kind, ran]) => `${kind} ${ran ? 'runs' : 'never ran'}`).join(', ');
 
-  // The popup layer (client/shared/popup-layer*.js), which draws flyouts and menus over a browser page
+  // The popup layer (client/shared/popups/popup-layer*.js), which draws flyouts and menus over a browser page
   const layerState = () => {
     const SE = window.__se;
     const layer = SE?.layer;
@@ -441,7 +469,7 @@
       if (own(node)) continue;
       const style = getComputedStyle(node);
       if (style.boxShadow === 'none' && !style.filter.includes('drop-shadow')) continue;
-      const r = node.getBoundingClientRect();
+      const r = rectOf(node);
       if (!r.width || !r.height) continue;
       const inside = point.x >= r.left && point.x <= r.right && point.y >= r.top && point.y <= r.bottom;
       if (inside) continue;
@@ -461,7 +489,7 @@
     const hitSet = new Set(hit);
     const unhit = [...document.querySelectorAll('body *')].filter((node) => {
       if (hitSet.has(node) || own(node)) return false;
-      const r = node.getBoundingClientRect();
+      const r = rectOf(node);
       return r.width && r.height && point.x >= r.left && point.x <= r.right && point.y >= r.top && point.y <= r.bottom &&
         [null, '::before', '::after'].some((pseudo) => paint(node, pseudo)) ||
         (/^(IMG|VIDEO|CANVAS|IFRAME)$/.test(node.tagName) && r.width && point.x >= r.left && point.x <= r.right && point.y >= r.top && point.y <= r.bottom);
@@ -470,7 +498,7 @@
     const unhitSet = new Set(unhit);
     return nodes.map((node) => {
       const style = getComputedStyle(node);
-      const r = node.getBoundingClientRect();
+      const r = rectOf(node);
       const marks = [...node.attributes].filter((attr) => attr.name.startsWith('data-se-')).map((attr) => attr.name);
       const layer = style.position === 'static' ? '' : ` ${style.position}${style.zIndex === 'auto' ? '' : ` z${style.zIndex}`}`;
       const media = /^(IMG|VIDEO|PICTURE|CANVAS|IFRAME)$/.test(node.tagName) ? ` src ${short(node.currentSrc || node.src || '', 100)}` : '';
@@ -562,7 +590,7 @@
    * Steam's stylesheets: by the time they arrive a hover popup may have closed.
    */
   const report = async (el, note = '', lastPoint = null) => {
-    const rect = el.getBoundingClientRect();
+    const rect = rectOf(el);
     const inline = el.getAttribute('style');
     const before = styles(el, '::before');
     const after = styles(el, '::after');
@@ -593,6 +621,9 @@
       markup(el),
       '',
       inline ? `Inline style: ${short(inline, 600)}` : 'Inline style: (none)',
+      // The theme's marks in full: Markup trims long attributes, and a mark can carry a value worth
+      // reading whole (a measurement, a state)
+      ...themeMarks(el),
       '',
       'Computed style:',
       styles(el),
@@ -662,5 +693,5 @@
       .replace(/\n(?=Steam stylesheets:|Structure)/g, '\n\n');
   };
 
-  window.__seInspectorReport = { report, pageReport, pathOf, snapshot, diff };
+  window.__seInspectorReport = { report, pageReport, pathOf, rectOf, snapshot, diff };
 })();
