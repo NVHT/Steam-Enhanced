@@ -50,6 +50,11 @@
   height: 460px; /* layout.js: NARROW_FRIENDS, what friends.js fits the friends to */
 }
 
+/* Signed out of Friends: the heading and Steam's sign-in button, two lines of it at most */
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-narrow][data-se-gp-narrow][data-se-gp-narrow] [data-se-sec="friends"]:not([data-se-fr-tab]):not(#se-none) {
+  height: 96px;
+}
+
 ._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-narrow][data-se-gp-narrow][data-se-gp-narrow] [data-se-sec="achievements"]:not(#se-none) {
   order: 13; /* after Friends who play, before My review (14) */
   height: 560px;

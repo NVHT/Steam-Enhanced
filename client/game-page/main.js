@@ -25,7 +25,7 @@
     LOGO_CROP, placeFreeLogos,
     onAnyScroll, onCommentPill, onEmoClick, onLogoLoad, onResizeTop, ownClasses, placeAchBanner,
     placeAchFeatured, placeAchIcons, placeAchRings, placeBadge, placeDlcAll, placeEmoDot, placeGameColour,
-    onRowPage, placeEmptyFeed, placeFacts, placeFeedAchAll, placeFeedEvents, placeFeedGroups, placeNews, placeFeedShots, placeFeedVideos, placeFriends,
+    onFriendsSignIn, onRowPage, placeEmptyFeed, placeFacts, placeFeedAchAll, placeFeedEvents, placeFeedGroups, placeNews, placeFeedShots, placeFeedVideos, placeFriends,
     placeGameName,
     placeHeadingLinks, placeLinks, onFeedMenu, sizeStatOpen, stopFeedTools,
     placeHideCommunity, placeLabels, placeLeftCards, placeMoreNames, placePostBox, onPostFocus, onPostKey, onPostPress,
@@ -150,6 +150,7 @@
     document.addEventListener('keydown', onPostKey, true);
     document.addEventListener('click', onCommentPill, true);
     document.addEventListener('click', onRowPage, true);
+    document.addEventListener('click', onFriendsSignIn, true);
     document.addEventListener('contextmenu', onFeedMenu, true);
     document.addEventListener('click', sizeStatOpen, true);
     document.addEventListener('keydown', sizeStatOpen, true);
@@ -308,6 +309,7 @@
       document.removeEventListener('contextmenu', onFeedMenu, true);
       document.removeEventListener('click', sizeStatOpen, true);
       document.removeEventListener('keydown', sizeStatOpen, true);
+      document.removeEventListener('click', onFriendsSignIn, true);
       document.querySelectorAll('[data-se-stat="size"]').forEach((el) => {
         el.removeAttribute('tabindex');
         el.removeAttribute('role');

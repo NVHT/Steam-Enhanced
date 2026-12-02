@@ -120,7 +120,8 @@
     // other column, else its middle, takes the room (layout.css)
     if (cols.querySelector('[data-se-sec="achievements"]')?.firstElementChild) unmark(c, 'data-se-no-ach');
     else mark(c, 'data-se-no-ach');
-    if (cols.querySelector(`[data-se-sec="friends"] :is(.${C.Subsection}, .Subsection)`)) unmark(c, 'data-se-no-fr');
+    // Signed out of Friends, Steam's section is a heading and "Sign in to see friend activity": it keeps its column
+    if (cols.querySelector('[data-se-sec="friends"]:not([data-se-blank])')) unmark(c, 'data-se-no-fr');
     else mark(c, 'data-se-no-fr');
     // A short side card whose partner is missing takes the column's whole width (layout.css)
     for (const [a, b] of PAIRS) {

@@ -255,7 +255,10 @@
   function placeFriends() {
     for (const sec of document.querySelectorAll('[data-se-sec="friends"]')) {
       const subs = [...sec.querySelectorAll(FR_SUB)];
-      if (!subs.length) continue;
+      if (!subs.length) {
+        unmark(sec, 'data-se-fr-tab'); // signed out of Friends: Steam's sign-in button alone (friends.css)
+        continue;
+      }
       const counts = {};
       for (const sub of subs) {
         const [kind, n] = frKind(sub, subs);
@@ -272,5 +275,18 @@
     }
   }
 
-  Object.assign(ns, { emptyOf, frState, placeFriends });
+  /*
+   * Signed out of Friends & Chat, the section's one button posts a message nothing in Steam's UI
+   * answers: the click signs in as the Friends list's Sign In does, to the status last chosen.
+   */
+  const ONLINE = 1; // EPersonaState
+  function onFriendsSignIn(e) {
+    if (!e.target.closest?.('[data-se-sec="friends"]:not([data-se-fr-tab]) .DialogButton')) return;
+    SE.run(() => {
+      const store = SE.global('g_FriendsUIApp', (app) => app.FriendStore).FriendStore;
+      store.SetUserPersonaState(store.GetPersonaStatePreference() || ONLINE);
+    });
+  }
+
+  Object.assign(ns, { emptyOf, frState, onFriendsSignIn, placeFriends });
 })(window.__se);

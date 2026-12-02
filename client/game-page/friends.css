@@ -396,6 +396,24 @@
   padding-top: var(--se-space-1) !important;
 }
 
+/* Signed out of Friends there is no list to clip, and the boxes cut the button's focus ring */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"]:not([data-se-fr-tab]) > ._2r4TK4BAuU-J4FuF_O7v_5:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"]:not([data-se-fr-tab]) ._31ptFGGMZrSQc5BCX1e5lm:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"]:not([data-se-fr-tab]) ._31ptFGGMZrSQc5BCX1e5lm > ._5uvIN6jXDXzzck59F-nhv:not(#se-none) {
+  overflow: visible;
+}
+
+/* Signed out of Friends: Steam's sign-in button, under the heading's start (Steam centres it) */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"]:not([data-se-fr-tab]) .DialogButton:not(#se-none) {
+  flex: none;
+  align-self: flex-start;
+  max-width: 100%;
+  height: auto;
+  min-height: var(--se-btn-h);
+  margin: 0;
+  white-space: normal;
+}
+
 /* Not Steam's "Show all recently played": the stacks and "View all" have the rest */
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] ._34gmVq6C3FNtdHqDLa3-XR,
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] .ShowMore,
