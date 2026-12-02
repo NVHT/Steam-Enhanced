@@ -735,6 +735,19 @@
   }
 }
 
+/* A side column (layout-narrow.css): the line starts at the edge, or the last tiers ran past it */
+@container (width < 380px) {
+  .se-ach-banner-tiers {
+    flex-basis: 100%;
+    gap: var(--se-space-2);
+    margin-left: 0;
+  }
+
+  .se-ach-banner-text {
+    flex: 1 1 0;
+  }
+}
+
 .se-ach-banner-tier {
   display: flex;
   flex-direction: column;

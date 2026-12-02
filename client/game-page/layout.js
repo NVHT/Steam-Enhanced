@@ -20,6 +20,7 @@
   const SEEK = C.SeekTarget;
   const CONTROLLER = `.${C.ControllerSectionBody}, .${C.ControllerSupportSectionHeader}`;
   const HEADING = `.${C.SectionHeader}`;
+  const NARROW = 'data-se-gp-narrow';
   const REVIEW_ASK = `.${C.ReviewContainer}`;
   const SUMMARY = `.${C.GamePlaySummaryContainer}`;
   const BODY = `:is(.${C.Body}, .Body)`;
@@ -127,7 +128,8 @@
       const two = cols.querySelector(`[data-se-sec="${b}"]`);
       for (const el of [one, two]) {
         if (!el) continue;
-        if (one && two) unmark(el, 'data-se-solo');
+        // On a narrow page every card takes the whole width (layout-narrow.css)
+        if (one && two && !c.hasAttribute(NARROW)) unmark(el, 'data-se-solo');
         else mark(el, 'data-se-solo');
       }
     }
@@ -202,12 +204,14 @@
     }
     let changed = false;
     for (const [c, h, gap] of bands) {
+      const narrow = !gap;
       if (live.bandH.get(c) === h && c.__seBandGap === gap) continue;
-      changed ||= live.bandH.get(c) !== h;
+      changed ||= live.bandH.get(c) !== h || narrow !== c.hasAttribute(NARROW);
       live.bandH.set(c, h);
+      SE.attr(c, NARROW, narrow ? '' : null);
       c.__seBandGap = gap;
       for (const [name, v] of [['--se-gp-band', h], ['--se-gp-gap', gap]]) {
-        if (v > 0) setVar(c, name, `${v}px`);
+        if (!narrow) setVar(c, name, `${v}px`);
         else c.style.removeProperty(name);
       }
     }
@@ -221,12 +225,17 @@
    * (Friends, the news…) starts just past the window's foot. Read in the observer's callback (after
    * layout) before any write; the band's top is the cover's (the info card's first piece, row 3).
    * The middle's spare height goes above How Long To Beat (--se-gp-gap). The scroll
-   * box is observed too, for a window resized in height. Too short a room (a small window) leaves
-   * the band its own height (0: no properties); a room shorter than the middle's pieces gives way
-   * to them, so the band then runs past the window's foot.
+   * box is observed too, for a window resized in height. A room shorter than the middle's pieces
+   * gives way to them, or to BAND_LEAST, so the band then runs past the window's foot: an ultrawide
+   * window's hero alone takes the first screen. Nor does it outgrow the page's width (a tall
+   * window's): its cover, as wide as two thirds of it, squeezed the columns. A page too narrow for
+   * them all is marked (layout-narrow.css) and its band left alone: no properties, gap 0.
    */
   const BAND_FOOT = 32; // --se-space-6, the band's foot margin
-  const BAND_MIN = 200;
+  const BAND_LEAST = 360; // the achievements' heading, banner, recent unlocks and a row of icons
+  const BAND_MOST = 0.3; // of the page's width: a cover a fifth of it
+  const NARROW_W = 1360; // under this the band's four columns don't fit
+  const NARROW_FRIENDS = 460; // Friends who play's height then (layout-narrow.css)
   const BAND_GAP = 24; // --se-space-5, the least gap above How Long To Beat
   const TOP_GAPS = 24 + 16; // under the facts (--se-space-5) and the description (--se-space-4)
   const MORE_GAP = 16; // under the features, with more facts after them (--se-space-4, facts.js)
@@ -252,12 +261,24 @@
       // Measured only at the page's top: scrolled past the play bar, Steam swaps it for its compact
       // bar and what's above the band changes height, so a read then grew the band (and the cover
       // with it) by that much, kept once back at the top. The last read stands meanwhile.
-      if (box.scrollTop > 0 && live.bandH.has(c)) {
-        // Measured again once a scroll settles at the top (page.js, refitBand): a window resized
-        // while scrolled kept the band of its old size
-        live.bandStale = true;
+      const width = box.clientWidth;
+      if (!width) continue; // the page left mounted, hidden
+      if (width < NARROW_W) {
+        c.__seBandBox = '';
+        out.push([c, NARROW_FRIENDS, 0]);
         continue;
       }
+      const size = `${width}x${box.clientHeight}`;
+      const scrolled = box.scrollTop > 0 && live.bandH.has(c);
+      if (scrolled) {
+        // Measured again once a scroll settles at the top (page.js, refitBand). A window resized
+        // while scrolled can't keep the band of its old size (its columns ran over what follows):
+        // until then it is as tall as its pieces need, and follows them (__seBandOwn)
+        live.bandStale = true;
+        if (c.__seBandBox === size && !c.__seBandOwn) continue;
+      }
+      c.__seBandBox = size;
+      c.__seBandOwn = scrolled;
       const at = first.getBoundingClientRect();
       if (!at.height && !at.width) continue; // the page left mounted, hidden
       const frame = box.getBoundingClientRect();
@@ -265,7 +286,7 @@
       // within the window
       const top = at.top + box.scrollTop;
       const foot = Math.min(frame.top + box.clientHeight, innerHeight);
-      const h = Math.round(foot - top - BAND_FOOT);
+      const h = scrolled ? 0 : Math.min(Math.round(foot - top - BAND_FOOT), Math.round(width * BAND_MOST));
       // The middle's pieces (the facts, description, features, more facts, How Long To Beat): the room their
       // own heights and the top block's fixed gaps leave goes above How Long To Beat, so it ends at
       // the band's foot (heights only: the gap doesn't change them, so a second read gives the same)
@@ -281,9 +302,9 @@
       // Never shorter than the middle needs: in a smaller window (1080p) its text took more than
       // the room, the grid grew to hold it, and the cover (its width), Friends and the
       // achievements, sized to the room, came out stretched or with an empty stretch under them
-      const band = Math.max(h, Math.ceil(content + TOP_GAPS + more + BAND_GAP));
+      const band = Math.max(h, BAND_LEAST, Math.ceil(content + TOP_GAPS + more + BAND_GAP));
       const gap = Math.max(BAND_GAP, Math.floor(band - content - TOP_GAPS - more));
-      out.push(h >= BAND_MIN ? [c, band, gap] : [c, 0, 0]);
+      out.push([c, band, gap]);
     }
     return out;
   }

@@ -7,7 +7,8 @@
  * sections, stacking independently via measured `--se-span` row spans. Paired with
  * `client/game-page/main.js` and its parts.
  *
- * This file: the banner, the logo and the page grid. Game page styles load in
+ * This file: the banner, the logo and the page grid; continued by layout-narrow.css (a narrow
+ * page). Game page styles load in
  * client/loader.js's order.
  */
 /*

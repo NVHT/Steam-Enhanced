@@ -393,14 +393,54 @@
 
   /*
    * The height the icons have: the band's (layout.js measures it, live.bandH) under the heading,
-   * the banner (its emblem and text, the tier chips) and the latest unlock. 0 without a band.
+   * the banner and the recent unlocks, as tall as they are (in a narrow column, 1080p's, the
+   * banner's tiers take a line of their own). 0 without a band.
    */
-  const ACH_HEAD = 232; // the heading, banner and recent unlocks above the icons, and the grid's padding
+  const ACH_FRAME = 80; // the heading, the banner's and the recent unlocks' margins, the grid's padding
+  const ACH_ABOVE = '.se-ach-banner, .se-ach-recent';
 
   function iconRoom(row) {
     const sec = row.closest('[data-se-sec="achievements"]');
     const band = live.bandH?.get(sec.closest(ns.CONTAINER)) || 0;
-    return band ? band - ACH_HEAD : 0;
+    if (!band) return 0;
+    // The section as it's drawn, whatever the band was measured at
+    const height = sec.__seAchH || band;
+    const above = [...sec.querySelectorAll(ACH_ABOVE)].reduce((sum, el) => sum + (el.__seH || 0), 0);
+    return Math.max(1, height - ACH_FRAME - above);
+  }
+
+  /*
+   * The grids' widths, and the heights of what stands over them (which change the rows that fit),
+   * from the observer's entries: reading them here forced a layout once Steam's own observers had
+   * changed the page. A grid has no side padding, so its content box is its clientWidth.
+   */
+  function onAchSizes(entries) {
+    const grids = new Set();
+    for (const { target, contentBoxSize, borderBoxSize, contentRect } of entries) {
+      if (!target.isConnected) continue;
+      if (target.matches(ACH_ABOVE)) {
+        target.__seH = borderBoxSize?.[0]?.blockSize ?? contentRect.height;
+        const sec = target.closest('[data-se-sec="achievements"]');
+        for (const mine of sec?.querySelectorAll('.se-ach-row') || []) grids.add(mine);
+      } else if (target.matches('[data-se-sec="achievements"]')) {
+        // The section's own (contain: size: the icons don't change it)
+        target.__seAchH = contentRect.height;
+        for (const mine of target.querySelectorAll('.se-ach-row')) grids.add(mine);
+      } else {
+        target.__seW = contentBoxSize?.[0]?.inlineSize ?? contentRect.width;
+        grids.add(target);
+      }
+    }
+    for (const mine of grids) {
+      if (!achRows.has(mine.__seSteam)) continue;
+      mine.__seRoom = iconRoom(mine.__seSteam);
+      fillAchRow(mine);
+    }
+  }
+
+  function watchAchSize(el) {
+    live.achSizer ??= new ResizeObserver(onAchSizes);
+    live.achSizer.observe(el);
   }
 
   // Rarest first; no rate yet (it comes with the player's data) sorts last
@@ -456,15 +496,8 @@
         mine = own('div', 'se-ach-row');
         if (locked) mine.dataset.locked = '';
         achRows.set(row, mine);
-        if (!live.achSizer) {
-          live.achSizer = new ResizeObserver((es) => {
-            // The entry's own width (the row has no side padding, so it is clientWidth): reading
-            // clientWidth here forced a layout once Steam's own observers had changed the page
-            for (const e of es) e.target.__seW = e.contentBoxSize?.[0]?.inlineSize ?? e.contentRect.width;
-            for (const e of es) fillAchRow(e.target);
-          });
-        }
-        live.achSizer.observe(mine);
+        watchAchSize(mine);
+        watchAchSize(sec);
       }
       const rated = withRates(list, row);
       mine.__seList = list;
@@ -486,9 +519,13 @@
     }
   }
 
+  function dropSized(el) {
+    if (el) live.achSizer?.unobserve(el);
+    drop(el);
+  }
+
   function dropAchRow(row, mine) {
-    live.achSizer?.unobserve(mine);
-    drop(mine);
+    dropSized(mine);
     achRows.delete(row);
   }
 
@@ -640,8 +677,8 @@
       let el = banners.get(hl);
       if (!s?.total) {
         if (el) {
-          drop(el.__seRecent);
-          drop(el);
+          dropSized(el.__seRecent);
+          dropSized(el);
           banners.delete(hl);
         }
         unmark(hl, 'data-se-replaced');
@@ -652,6 +689,7 @@
         el = own('div', 'se-ach-banner');
         el.setAttribute('role', 'group');
         banners.set(hl, el);
+        watchAchSize(el);
       }
       const done = s.got === s.total;
       const sig = `${s.got}/${s.total}/${s.last}/${tiersMode()}`;
@@ -666,8 +704,9 @@
         const sec = hl.closest('[data-se-sec="achievements"]');
         const tiers = bannerTiers(s, sec);
         if (tiers) el.appendChild(tiers);
-        drop(el.__seRecent);
+        dropSized(el.__seRecent);
         el.__seRecent = bannerRecent(s, sec);
+        if (el.__seRecent) watchAchSize(el.__seRecent);
       }
       // Banner, Steam's summary (hidden), then the recent unlocks: placed around the summary, so
       // neither placing moves the other (a move every pass restarted the sparkles' animation)
@@ -678,8 +717,8 @@
     revealLate();
     for (const [hl, el] of banners) {
       if (!seen.has(hl) || !hl.isConnected) {
-        drop(el.__seRecent);
-        drop(el);
+        dropSized(el.__seRecent);
+        dropSized(el);
         banners.delete(hl);
       }
     }
