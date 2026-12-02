@@ -149,10 +149,8 @@
     );
   }
 
-  const header = (me) =>
-    `<div class="se-fd-me">${avatar(me?.avatar, me?.state || 'online', 36)}` +
-    `<button type="button" class="se-fd-status" data-act="status"><span class="se-fd-myname">${esc(me?.name || '')}</span><span class="se-fd-mystate" data-state="${me?.state || 'online'}">${esc(statusLabel(me?.state))}${svg('down', 12)}</span></button>` +
-    `<button type="button" class="se-fd-icon" data-act="search" data-se-tip="${ns.COPY.search}" aria-label="${ns.COPY.search}">${svg('search', 20)}</button>` +
+  const header = () =>
+    `<div class="se-fd-me"><button type="button" class="se-fd-icon" data-act="search" data-se-tip="${ns.COPY.search}" aria-label="${ns.COPY.search}">${svg('search', 20)}</button>` +
     // Collapsing is the title bar's button, beside Friends & Chat (client/header/header-actions.js)
     `<button type="button" class="se-fd-icon" data-act="add" data-se-tip="${ns.COPY.add}" aria-label="${ns.COPY.add}"><span class="se-fd-mask" data-icon="invite" aria-hidden="true"></span></button></div>` +
     (ns.state.steamError ? `<div class="se-fd-error">${esc(ns.state.steamError)}</div>` : '');
@@ -168,7 +166,7 @@
     const gr = d.groups.filter((g) => match(g.name));
 
     return (
-      header(d.me) +
+      header() +
       (ns.state.searching
         ? `<label class="se-fd-search">${svg('search', 14)}<input type="search" spellcheck="false" placeholder="${ns.COPY.search}" value="${esc(ns.state.searchText)}"></label>`
         : '') +

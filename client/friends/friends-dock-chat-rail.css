@@ -90,7 +90,7 @@ html:not(.se-layer-document) body[data-se-friend-card] ._2QPdq7GZ_03AD1ioPixVXW:
 }
 
 .se-chat-rail-face[data-state="awayOrSnooze"] {
-  --se-rail-ring: color-mix(in srgb, var(--se-online) 50%, transparent);
+  --se-rail-ring: var(--se-away);
 }
 
 .se-chat-rail-face[data-state="ingame"] {

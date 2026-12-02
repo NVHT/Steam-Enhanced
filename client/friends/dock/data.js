@@ -81,15 +81,6 @@
 
   const byName = (x, y) => x.name.localeCompare(y.name, undefined, { sensitivity: 'base' });
 
-  function readSelf(a) {
-    const self = run(() => a.FriendStore.self);
-    return self && {
-      name: run(() => self.display_name) || run(() => self.persona.m_strPlayerName) || '',
-      avatar: run(() => self.persona.avatar_url_medium) || '',
-      state: STATE[run(() => self.persona.m_ePersonaState)] || 'online',
-    };
-  }
-
   /*
    * Each friend's values from Steam's getters (name with nickname, avatar address, last online,
    * game name and icon), kept by the raw fields they follow. Read outside a MobX reaction those
@@ -253,8 +244,6 @@
   function quickSig(a) {
     const parts = [];
     try {
-      const self = a.FriendStore.self?.persona;
-      parts.push(self?.m_ePersonaState, self?.m_strAvatarHash);
       for (const f of a.FriendStore.all_friends || []) {
         const p = f?.persona;
         if (!p) continue;
@@ -283,14 +272,13 @@
   function read() {
     const a = app();
     if (!a) return null;
-    const me = readSelf(a);
     const { games, online, offline, byId } = readFriends(a);
     const list = sortFriends(games, online, offline);
     const { groups, groupById } = readGroups(a);
     const favorites = readFavorites(a, byId, groupById);
     const chats = readChats(a, byId, groups);
     const compact = readCompact(a);
-    return { me, games: list, online, offline, groups, favorites, chats, compact };
+    return { games: list, online, offline, groups, favorites, chats, compact };
   }
 
   const store = {
@@ -331,7 +319,6 @@
     view: 'steam',
     steamError: '',
     destroyed: false,
-    statusTimer: 0,
     firstGameOpened: false,
     filter: '',
     searchText: '',

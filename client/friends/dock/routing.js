@@ -299,9 +299,26 @@
   }
 
   // "Chats open in: Window" (client/shared/settings/settings.js): every chat takes Steam's own path
+  const dockChats = () => SE.settings?.get('chat-open') !== 'window';
+
   function canUseDock() {
-    return !state.destroyed && !state.manualWindowOpen && !state.allowNativeWindow && SE.railMode() &&
-      SE.settings?.get('chat-open') !== 'window';
+    return !state.destroyed && !state.manualWindowOpen && !state.allowNativeWindow && SE.railMode() && dockChats();
+  }
+
+  /*
+   * A chat asked for here (the dock's rows and menus, Steam's list in it, a call): in the dock, or
+   * in Steam's own window when the setting says so, through Steam's patched openers, which let it
+   * by (canUseDock). In the desktop's context: Steam's default is the overlay's while a game runs.
+   */
+  function openChosenChat(id, group, browserOverride) {
+    if (dockChats()) return openDockChat(id, browserOverride, group);
+    const a = app();
+    const browser = a && desktopChatContext(a, browserOverride);
+    if (!browser) return false;
+    const open = group
+      ? () => a.UIStore.ShowAndOrActivateChatRoomGroup(browser, group, true)
+      : () => findFriend(id).OpenChatDialog(browser);
+    return run(() => (open(), true)) === true;
   }
 
   function openRoutedChat(id, browser, chat, activate, room, mirror = activate) {
@@ -318,7 +335,8 @@
   }
 
   function openFriendNotification(accountId) {
-    if (state.destroyed || !SE.railMode() || !/^\d{1,10}$/.test(accountId)) return false;
+    // Chats in Steam's window: Steam's own click on the toast opens it
+    if (state.destroyed || !SE.railMode() || !dockChats() || !/^\d{1,10}$/.test(accountId)) return false;
     const id = Number(accountId);
     if (!id || id > 0xffffffff) return false;
     const a = app();
@@ -629,10 +647,10 @@
 
   Object.assign(ns, {
     canRouteChat, canUseDock, chatError, chatErrorText, closeMirroredChat, holdChatError,
-    desktopChatContext, desktopChatFocused, dismissChatError, findFriend, findGroup, findGroupTab,
+    desktopChatContext, desktopChatFocused, dismissChatError, dockChats, findFriend, findGroup, findGroupTab,
     gameInForeground, groupUniqueId, interactionEvents, isDesktopContext, isInGame,
     isOverlayContext, markDesktopInteraction, markDockInteraction, onDesktopChatFocus,
-    openDockChat, openFriendNotification, openRoutedChat, overlayChatContexts, pendingOverlayChats,
+    openChosenChat, openFriendNotification, openRoutedChat, overlayChatContexts, pendingOverlayChats,
     queueOverlayChat, reportChatError, requestChatHandoff, resetRouteState, resolveGroupFromRow,
     resumeOverlayChat, revealDock, runBypassedChat, shouldBypassDock, syncWithOverlay,
   });

@@ -4,7 +4,7 @@
 ((SE) => {
   const ns = window.__seFriendsDockParts;
   if (!ns) return;
-  const { app, COPY, ctx, filterFly, flyHTML, moreFlyHTML, railModel, state, statusLabel, store } = ns;
+  const { app, COPY, ctx, filterFly, flyHTML, moreFlyHTML, railModel, state, store } = ns;
   const { live } = ns;
 
   const { mainWindow, run } = SE;
@@ -38,7 +38,7 @@
         uid &&
         (live.lastNativeRoute?.id === uid || live.lastNativeRoute?.uid === uid) &&
         performance.now() - live.lastNativeRoute.at < 350;
-      if (group && uid && (justRouted || ns.openDockChat(uid, undefined, group))) {
+      if (group && uid && (justRouted || ns.openChosenChat(uid, group))) {
         event.preventDefault();
         event.stopImmediatePropagation();
       }
@@ -62,7 +62,7 @@
       friend &&
       (live.lastNativeRoute?.id === fid || live.lastNativeRoute?.uid === fuid) &&
       performance.now() - live.lastNativeRoute.at < 350;
-    if (friend && ns.findFriend(friend.accountid) && (justRouted || ns.openDockChat(friend.accountid))) {
+    if (friend && ns.findFriend(friend.accountid) && (justRouted || ns.openChosenChat(friend.accountid))) {
       event.preventDefault();
       event.stopImmediatePropagation();
     }
@@ -87,7 +87,7 @@
       (live.lastNativeRoute?.id === uid || live.lastNativeRoute?.uid === uid) &&
       performance.now() - live.lastNativeRoute.at < 350;
     if (!justRouted) {
-      ns.openDockChat(uid, undefined, group);
+      ns.openChosenChat(uid, group);
     }
   }
 
@@ -95,7 +95,7 @@
     const a = app();
     const f = ns.findFriend(id);
     if (!a || !f) return;
-    if (!ns.openDockChat(id)) {
+    if (!ns.openChosenChat(id)) {
       if (SE.railMode()) ns.reportChatError();
       else run(() => f.OpenChatDialog(ctx(a)));
     }
@@ -106,7 +106,7 @@
     const g = ns.findGroup(id);
     if (!a || !g) return;
     const uid = ns.groupUniqueId(g);
-    if (uid && ns.openDockChat(uid, ctx(a), g)) return;
+    if (uid && ns.openChosenChat(uid, g, ctx(a))) return;
     if (SE.railMode()) ns.reportChatError();
     else run(() => a.UIStore.ShowAndOrActivateChatRoomGroup(ctx(a), g, true));
   }
@@ -148,7 +148,7 @@
   }
 
   /*
-   * The dock's menus (status, a friend's): the popup layer's menu (client/shared/popups/popup-layer.js),
+   * The dock's menus (a friend's, a group chat's): the popup layer's menu (client/shared/popups/popup-layer.js),
    * in the page on the Library, in a popup window above a Store or Community page. It handles
    * keys and outside clicks itself.
    */
@@ -159,7 +159,6 @@
     /^client\/friends\/friends-dock[^/]*\.css$/.test(file)
   );
   ns.dockSheets = DOCK_SHEETS;
-  const menuOpen = () => Boolean(live.menu && !live.menu.released);
 
   function hideMenu() {
     live.menu?.release();
@@ -167,49 +166,14 @@
   }
 
   // At (x, y), kept a margin inside the main window.
-  function showMenu(items, x, y, owner) {
+  function showMenu(items, x, y) {
     hideMenu();
     const margin = SE.px('--se-space-2');
     const spot = (w, h) => ({
       left: Math.max(margin, Math.min(x, innerWidth - w - margin)),
       top: Math.max(margin, Math.min(y, innerHeight - h - margin)),
     });
-    live.menu = SE.layer?.menu(items, spot, { sheets: DOCK_SHEETS, owner }) || null;
-  }
-
-  const PERSONA = { online: 1, away: 3, invisible: 7 };
-
-  function setStatus(st) {
-    const a = app();
-    const done =
-      st === 'offline'
-        ? run(() => (a.SignOutOfFriends ? (a.SignOutOfFriends(), true) : false))
-        : run(() => (a.FriendStore.SetUserPersonaState(PERSONA[st]), true));
-    if (!done) steamURL(`steam://friends/status/${st}`);
-    clearTimeout(state.statusTimer);
-    state.statusTimer = setTimeout(() => {
-      state.statusTimer = 0;
-      state.sig = '';
-      ns.render();
-    }, 300);
-  }
-
-  function statusMenu(btn) {
-    if (menuOpen()) {
-      hideMenu();
-      return;
-    }
-    const r = btn.getBoundingClientRect();
-    showMenu(
-      ['online', 'away', 'invisible', 'offline'].map((st) => ({
-        state: st,
-        label: statusLabel(st),
-        run: () => setStatus(st),
-      })),
-      r.left,
-      r.bottom + 6,
-      btn
-    );
+    live.menu = SE.layer?.menu(items, spot, { sheets: DOCK_SHEETS }) || null;
   }
 
   const sourceOf = (fn) => Function.prototype.toString.call(fn);
@@ -519,7 +483,7 @@
 
   Object.assign(ns, {
     noteNavigation, hideFly, hideMenu, onContext, onNativeChannelClick,
-    onNativeFriendClick, openChat, openFlyRow, openGroup, wireFlySearch, pressRow, schedule, setMode, showFly, statusMenu,
+    onNativeFriendClick, openChat, openFlyRow, openGroup, wireFlySearch, pressRow, schedule, setMode, showFly,
     steamURL, sync,
   });
 })(window.__se);

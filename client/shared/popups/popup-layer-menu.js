@@ -11,11 +11,10 @@
    * The theme's action menu, in a panel (above a browser page too). One open at a time. Controls
    * that stay open and need focus (segments, a list to reorder) go in the settings menu
    * (client/shared/popups/menu.js) instead.
-   *   items   rows [{ label, run, state, icon, art, hint, keys, time, unread, external, checked,
+   *   items   rows [{ label, run, icon, art, hint, keys, time, unread, external, checked,
    *           danger }],
-   *           with { heading, action }, { separator: true } and { note } between them. state
-   *           goes on the row as data-state with an <i> before the label for the caller's mark
-   *           (the dock's status dots); icon is a mask token's name (a duotone icon); art an
+   *           with { heading, action }, { separator: true } and { note } between them.
+   *           icon is a mask token's name (a duotone icon); art an
    *           image URL drawn as a tile at the row's start (the icon in the tile while it's
    *           missing or fails; '' for the icon's tile alone); hint a line under the label;
    *           keys a shortcut at the row's end; time a short time at the row's end; unread
@@ -219,10 +218,6 @@
         if (item.current) row.setAttribute('aria-current', 'page');
         // A row that destroys something (Delete): in red (popup-layer.css)
         if (item.danger) row.setAttribute('data-danger', '');
-        if (item.state) {
-          row.dataset.state = item.state;
-          row.append(doc.createElement('i'));
-        }
         if (item.art != null) {
           const tile = part('span', 'se-menu-art');
           tile.setAttribute('aria-hidden', 'true');

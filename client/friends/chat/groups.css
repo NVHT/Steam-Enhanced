@@ -387,9 +387,12 @@
   position: relative;
 }
 
+/* Above its control's own hit area (an ::after after it, friends-chats.css), which took the
+   pointer from the tooltip */
 .se-chat-tooltip-host {
   position: absolute;
   inset: 0;
+  z-index: var(--se-z-raised);
   display: block;
 }
 

@@ -15,7 +15,7 @@
     onNativeChannelClick, onNativeFriendClick, onSearch, onStore, openChat, openFlyRow, openFriendNotification,
     openGames, openGroup, own, pendingOverlayChats, place, pressRow, releaseFlyoutTabs, render,
     requestChatHandoff, resetMinimized, restoreChat, restoreChatRenderer, restoreChatRouting,
-    resumeOverlayChat, schedule, setMode, showFly, state, statusMenu, steamHost,
+    resumeOverlayChat, schedule, setMode, showFly, state, steamHost,
     steamURL, store, svg, sync, syncBrowserClicks, syncChatTabs, unguardLibraryManagers, wireFlySearch,
   } = ns;
   const { live } = ns;
@@ -139,9 +139,7 @@
     if (!el || !dock.contains(el)) return;
     e.stopPropagation();
     const act = el.dataset.act;
-    if (act === 'collapse') return setMode('rail');
     if (act === 'add') return steamURL('steam://friends/add');
-    if (act === 'status') return statusMenu(el);
     if (act === 'search') {
       state.searching = !state.searching;
       if (!state.searching) {
@@ -327,7 +325,6 @@
       browserClickListeners.clear();
       cancelChatNavigation();
       ns.holdChatError();
-      clearTimeout(state.statusTimer);
       hideFly(true);
       watcher.disconnect();
       chatWatcher.disconnect();

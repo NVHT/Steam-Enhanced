@@ -4,8 +4,10 @@
  * Downloads card (client/header/downloads-card.js), the Downloads page (client/downloads/page/)
  * and Settings › Downloads (client/settings/dialog/downloads.js). Steam's download store can
  * sit stale while no one subscribes, so these are the source of truth. Registered while anyone listens, dropped with the last.
- *   SE.downloadFeed  { overview, items, subscribe(fn) → unsubscribe, queue(fallback) }
+ *   SE.downloadFeed  { overview, items, subscribe(fn) → unsubscribe, queue(fallback), bytesOf(item),
+ *                      speed(bytesPerSecond), timeLeft(seconds) }
  *     queue: the games still to come, in queue order (fallback: a list to read while the feed has none)
+ *     bytesOf: a queue item's { done, total } download bytes; speed / timeLeft: "12.4 MB/s", "1 min left"
  */
 ((SE) => {
   window.__seDownloadFeed?.destroy?.();
@@ -14,7 +16,39 @@
 
   const listeners = new Set();
   let registrations = [];
-  const feed = { overview: null, items: null, subscribe, queue };
+  const feed = { overview: null, items: null, subscribe, queue, bytesOf, speed, timeLeft };
+
+  /*
+   * A queue item's download bytes: its content types summed (update_type_info[].progress, the
+   * Download step), as Steam's Downloads page adds them. The item has no byte counts of its own.
+   */
+  const DOWNLOAD = 2; // EAppUpdateProgress.k_EAppUpdateProgress_Download (library.js)
+
+  function bytesOf(item) {
+    let done = 0;
+    let total = 0;
+    for (const info of Object.values(item?.update_type_info || {})) {
+      const step = info?.progress?.[DOWNLOAD];
+      done += Number(step?.bytes_in_progress) || 0;
+      total += Number(step?.bytes_total) || 0;
+    }
+    return { done, total };
+  }
+
+  function speed(bytesPerSecond) {
+    const n = Number(bytesPerSecond) || 0;
+    return n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB/s` : `${Math.round(n / 1e3)} KB/s`;
+  }
+
+  function timeLeft(seconds) {
+    if (!(seconds > 0)) return '';
+    if (seconds < 60) return `${Math.ceil(seconds)} s left`;
+    const minutes = Math.ceil(seconds / 60);
+    if (minutes < 60) return `${minutes} min left`;
+    const hours = Math.floor(minutes / 60);
+    const rest = minutes % 60;
+    return rest ? `${hours} h ${rest} min left` : `${hours} h left`;
+  }
 
   const notify = () => {
     for (const fn of listeners) run(fn);

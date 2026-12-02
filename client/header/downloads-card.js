@@ -66,21 +66,13 @@
     return {
       ...base,
       state: base.paused || item.paused ? 'paused' : 'queued',
-      percent: percentOf(Number(item.downloaded_bytes) || 0, Number(item.total_bytes) || 0),
+      percent: run(() => {
+        const { done, total } = feed?.bytesOf(item) || {};
+        return percentOf(done, total);
+      }),
       speed: 0,
       seconds: 0,
     };
-  }
-
-  const speedText = (bytes) => (bytes >= 1e6 ? `${(bytes / 1e6).toFixed(1)} MB/s` : `${Math.round(bytes / 1e3)} KB/s`);
-
-  function timeText(seconds) {
-    if (!(seconds > 0)) return '';
-    const minutes = Math.ceil(seconds / 60);
-    if (minutes < 60) return `${minutes} min left`;
-    const hours = Math.floor(minutes / 60);
-    const rest = minutes % 60;
-    return rest ? `${hours} h ${rest} min left` : `${hours} h left`;
   }
 
   function detailText(state) {
@@ -89,8 +81,8 @@
     if (state.state === 'paused') parts.push('Paused');
     else if (state.state === 'queued') parts.push('Queued');
     else {
-      if (state.speed) parts.push(speedText(state.speed));
-      const left = timeText(state.seconds);
+      if (state.speed) parts.push(feed?.speed(state.speed));
+      const left = feed?.timeLeft(state.seconds) || '';
       if (left) parts.push(left);
     }
     return parts.join(' · ');

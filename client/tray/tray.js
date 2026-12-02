@@ -9,6 +9,9 @@
  * header and the download are the theme's, built before first paint. Styled by
  * client/tray/tray.css.
  *
+ * Friends opens the Friends window itself, past the Friends dock that otherwise takes Steam's
+ * friends list call (onFriends).
+ *
  * The header offers the statuses Steam put rows in for (Settings › Interface › Taskbar
  * Preferences turns each on), none when they're all off.
  *
@@ -227,6 +230,28 @@
       const menu = SE.fromProps(root, 20, (p) => (typeof p.instance?.Hide === 'function' ? p.instance : undefined));
       run(() => menu?.Hide());
     };
+    /*
+     * Friends: the Friends window itself. Steam's row opens the friends list, which the Friends
+     * dock (client/friends/dock/) takes over while it shows; its openWindow lets this one call
+     * through, as the title bar's Friends menu does. Steam's row's own URL, handled after this
+     * returns: openWindow holds the dock off until the dock is next used. Never
+     * ShowPopupFriendsList from here: it wants Steam's browser context. Without the dock, Steam's
+     * row runs as is.
+     */
+    const onFriends = (event) => {
+      if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+      const row = event.target.closest?.('[data-se-tray-option="Friends"]');
+      // The dock lives in the main window, which isn't this window's opener (Steam's shared
+      // context is): reached through the main window's own BrowserWindow
+      const main = row && run(() => SE.mainWindow()?.BrowserWindow);
+      const dock = run(() => main.__seFriendsDock);
+      if (typeof dock?.openWindow !== 'function') return;
+      event.preventDefault();
+      event.stopPropagation();
+      run(() => dock.openWindow(() => client().URL.ExecuteSteamURL('steam://open/friends')));
+      const menu = SE.fromProps(root, 20, (p) => (typeof p.instance?.Hide === 'function' ? p.instance : undefined));
+      run(() => menu?.Hide());
+    };
     const onDownloadKey = (event) => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
       event.preventDefault();
@@ -265,6 +290,9 @@
     head.addEventListener('keydown', onStatusKey);
     download.addEventListener('click', openDownloads);
     download.addEventListener('keydown', onDownloadKey);
+    // Capture: ahead of React's handler for the row, at the window's root
+    root.addEventListener('click', onFriends, true);
+    root.addEventListener('keydown', onFriends, true);
     // Steam shows the kept window again on each open (and focuses it): read you and the rows anew
     document.addEventListener('visibilitychange', refresh);
     window.addEventListener('focus', refresh);
@@ -280,6 +308,8 @@
         head.removeEventListener('keydown', onStatusKey);
         download.removeEventListener('click', openDownloads);
         download.removeEventListener('keydown', onDownloadKey);
+        root.removeEventListener('click', onFriends, true);
+        root.removeEventListener('keydown', onFriends, true);
         document.removeEventListener('visibilitychange', refresh);
         window.removeEventListener('focus', refresh);
         run(() => feed.unregister());

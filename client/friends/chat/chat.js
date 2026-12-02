@@ -551,7 +551,7 @@
           for (const name of ['data-se-run', 'data-se-streak', 'data-se-time', 'data-se-trailing', 'data-se-pos']) el.removeAttribute(name);
         }
         // Only the group headers' pictures (markGroupPicture): the Friends list and mini-profiles
-        // mark their own with SE.markGroupFaces, and the game page uses data-se-bare too
+        // mark their own with SE.markGroupFaces
         for (const picture of doc.querySelectorAll('.multiChatDialog .chatWindow > .chatHeader .ChatRoomMultiFriendAvatar')) {
           picture.removeAttribute('data-se-faces');
           for (const face of picture.querySelectorAll('[data-se-bare]')) face.removeAttribute('data-se-bare');

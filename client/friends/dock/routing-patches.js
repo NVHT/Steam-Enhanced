@@ -7,8 +7,8 @@
   if (!ns) return;
   const {
     app, canRouteChat, canUseDock, closeMirroredChat, desktopChatContext, desktopChatFocused,
-    findFriend, findGroup, findGroupTab, flyoutOwnedTabs, gameInForeground, groupUniqueId,
-    isDesktopContext, isInGame, isOverlayContext, openDockChat, openFriendNotification,
+    dockChats, findFriend, findGroup, findGroupTab, flyoutOwnedTabs, gameInForeground, groupUniqueId,
+    isDesktopContext, isInGame, isOverlayContext, openChosenChat, openFriendNotification,
     openRoutedChat, overlayChatContexts, pendingOverlayChats, queueOverlayChat, reportChatError,
     resetRouteState, revealDock, runBypassedChat, schedule, shouldBypassDock, state,
     syncWithOverlay,
@@ -205,9 +205,11 @@
             !state.manualWindowOpen &&
             !state.allowNativeWindow &&
             SE.railMode() &&
-            findFriend(id)
+            findFriend(id) &&
+            // Steam accepts again by itself to re-sync a call that's on: its window stays where it is
+            (dockChats() || !run(() => this.IsVoiceActiveForFriend(id)))
           ) {
-            if (!openDockChat(id)) reportChatError();
+            if (!openChosenChat(id)) reportChatError();
           }
           return original.apply(this, args);
         });
