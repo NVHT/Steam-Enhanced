@@ -24,6 +24,7 @@
 
     const AUTOPLAY_MS = 7000;
     const MAX_SLIDES = 10;
+    const NAME_WAIT_MS = 2500; // the most a slide waits for its logo before its capsule shows
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     /* ---------- Data: read Steam's featured capsules ---------- */
@@ -149,10 +150,10 @@
     };
 
     const artCache = createCache('se-store-library-art-v1', (entry) => Boolean(entry.logo || entry.hero));
-    const detailsCache = createCache(`se-store-details-v3-${pageLanguage}`, (entry) => Boolean(entry.description || entry.shots?.length || entry.header));
-    // Older versions' entries (v1, 1.5.0's; v2 had no type), unused: dropped from storage
+    const detailsCache = createCache(`se-store-details-v4-${pageLanguage}`, (entry) => Boolean(entry.description || entry.shots?.length || entry.header));
+    // Older versions' entries (v1, 1.5.0's; v2 had no type; v3 no game), unused: dropped from storage
     try {
-      for (const v of [1, 2]) localStorage.removeItem(`se-store-details-v${v}-${pageLanguage}`);
+      for (const v of [1, 2, 3]) localStorage.removeItem(`se-store-details-v${v}-${pageLanguage}`);
     } catch { /* storage refused: the old entries stay, unused */ }
 
     const fetchLibraryArt = async (appid) => {
@@ -176,6 +177,8 @@
         const data = (await fetchJson(url, { credentials: 'same-origin' }))?.[appid]?.data;
         const details = {
           type: data?.type || '',
+          // A DLC's or soundtrack's game
+          game: data?.fullgame?.appid ? { appid: String(data.fullgame.appid), name: squash(data.fullgame.name) } : null,
           description: decodeHtml(data?.short_description),
           shots: (data?.screenshots ?? []).slice(0, 4).map((shot) => ({ thumb: shot.path_thumbnail, full: shot.path_full })),
           header: data?.header_image || '',
@@ -201,6 +204,7 @@
         slide.promo = true;
         changed = true;
       }
+      slide.game ??= details?.game ?? null;
       const add = (list, url) => {
         if (!url || list.includes(url)) return;
         list.push(url);
@@ -237,6 +241,21 @@
       return changed;
     };
 
+    /*
+     * A DLC seldom has a logo of its own (Steam lists none): its game's, with the rest of its name
+     * under it ("Barotrauma - Home & Harbor" → "Home & Harbor"), before its cover. True if set.
+     */
+    const plain = (name) => squash(name.replace(/[™®©]/g, ''));
+    const applyGameLogo = (slide, art) => {
+      if (slide.logo.length || !slide.game || !art?.logo) return false;
+      const name = plain(slide.title);
+      const game = plain(slide.game.name);
+      const shared = game && name.toLowerCase().startsWith(game.toLowerCase());
+      slide.logo.push(art.logo);
+      slide.under = shared ? name.slice(game.length).replace(/^[\s:–—-]+/, '') : name;
+      return true;
+    };
+
     const readSlide = (capsule) => {
       const appid = appOf(capsule);
       const mainCapsule = capsule.querySelector('.main_capsule');
@@ -262,12 +281,15 @@
         art: [full(shots[0]), shots[0], thumb].filter(Boolean),
         logo: [],
         capsule: [thumb2x, thumb].filter(Boolean),
+        game: null,
+        under: '', // the line under a borrowed logo (applyGameLogo)
         requested: false,
       };
       // Cached data applies before the first paint.
       if (appid) {
         applyLibraryArt(slide, artCache.get(appid));
         applyStoreDetails(slide, detailsCache.get(appid));
+        if (slide.game && artCache.get(appid)) applyGameLogo(slide, artCache.get(slide.game.appid));
       }
       return slide;
     };
@@ -371,7 +393,8 @@
       const capsuleArt = el('img', { class: 'se-cinema__capsule', alt: '', decoding: 'async' });
       // A heading by role, not an <h2>: Steam's store styles h2 small and grey, over the hero's own size
       const title = el('div', { class: 'se-cinema__title', role: 'heading', 'aria-level': '2' });
-      const head = el('div', { class: 'se-cinema__head' }, [logo, capsuleArt, title]);
+      const under = el('div', { class: 'se-cinema__under', 'aria-hidden': 'true' });
+      const head = el('div', { class: 'se-cinema__head' }, [logo, under, capsuleArt, title]);
 
       /* Bottom: one glass bar with facts, screenshots and the buy controls. */
       const meta = el('div', { class: 'se-cinema__meta' });
@@ -506,6 +529,7 @@
         tabs[target].firstChild.append(progress);
         counter.textContent = `${target + 1} / ${slides.length}`;
         title.textContent = slide.title;
+        under.textContent = slide.under;
         cta.href = slide.href;
         cta.setAttribute('aria-label', `View ${slide.title} in store`);
 
@@ -535,22 +559,38 @@
         // a refresh that brings anything redraws it full
         hero.classList.toggle('is-bare', !meta.childElementCount && description.hidden && shots.hidden && price.hidden);
 
-        hero.classList.remove('has-logo', 'has-capsule');
         hero.classList.toggle('is-long-title', slide.title.length > 28);
         hero.classList.toggle('is-promo', Boolean(slide.promo));
-        // A promotion's art names it: no logo or capsule repeating it
-        hero.classList.toggle('is-art-pending', !slide.promo);
-        if (!slide.promo) loadFirst(logo, slide.logo).then(async (ok) => {
-          if (ticket !== token) return;
-          if (ok) hero.classList.add('has-logo');
-          else if (await loadFirst(capsuleArt, slide.capsule) && ticket === token) hero.classList.add('has-capsule');
-          if (ticket === token) hero.classList.remove('is-art-pending');
-        });
-
-        swapArt(slide.art, ticket);
         // This slide's and the next one's remote data, so the next change has it ready.
         request(slide);
         request(slides[(target + 1) % slides.length]);
+        drawName(slide, ticket);
+        swapArt(slide.art, ticket);
+      };
+
+      /*
+       * The slide's logo, else its capsule, once the lookups say which (slide.ready): the capsule
+       * first, then the logo, flickered. A refresh leaves the logo it already shows. A promotion's
+       * art names it: no logo or capsule repeating it.
+       */
+      let named = null; // the slide whose logo shows
+      const drawName = async (slide, ticket) => {
+        if (named === slide && !slide.promo) return;
+        named = null;
+        hero.classList.remove('has-logo', 'has-capsule');
+        hero.classList.toggle('is-art-pending', !slide.promo);
+        if (slide.promo) return;
+        if (!slide.logo.length) await slide.ready;
+        if (ticket !== token) return;
+        const ok = await loadFirst(logo, slide.logo);
+        if (ticket !== token) return;
+        if (ok) {
+          named = slide;
+          hero.classList.add('has-logo');
+        } else if (await loadFirst(capsuleArt, slide.capsule) && ticket === token) {
+          hero.classList.add('has-capsule');
+        }
+        if (ticket === token) hero.classList.remove('is-art-pending');
       };
 
       /** Re-render the slide in place if it is on screen (its data changed); autoplay continues. */
@@ -567,8 +607,21 @@
         const done = (changed) => {
           if (life.alive && changed) refresh(slide);
         };
-        if (!artCache.get(slide.appid)) fetchLibraryArt(slide.appid).then((art) => done(applyLibraryArt(slide, art)));
-        if (!detailsCache.get(slide.appid)) fetchStoreDetails(slide.appid).then((details) => done(applyStoreDetails(slide, details)));
+        const lookups = [];
+        if (!artCache.get(slide.appid)) lookups.push(fetchLibraryArt(slide.appid).then((art) => done(applyLibraryArt(slide, art))));
+        if (!detailsCache.get(slide.appid)) lookups.push(fetchStoreDetails(slide.appid).then((details) => done(applyStoreDetails(slide, details))));
+        // Once both are in: no logo of its own, and the game it belongs to
+        const settled = Promise.all(lookups).then(async () => {
+          if (!life.alive) return;
+          if (!slide.logo.length && slide.game) {
+            const { appid } = slide.game;
+            done(applyGameLogo(slide, artCache.get(appid) ?? (await fetchLibraryArt(appid))));
+          }
+          // In the cache before its slide shows
+          if (slide.logo.length) new Image().src = slide.logo[0];
+        });
+        // A slow answer doesn't hold the capsule for long
+        slide.ready = Promise.race([settled, new Promise((resolve) => life.timeout(resolve, NAME_WAIT_MS))]);
       };
 
       /* ---------- Autoplay ---------- */
@@ -665,6 +718,8 @@
         art: [],
         logo: [],
         capsule: [],
+        game: null,
+        under: '',
         requested: false,
       };
       if (!appid) return slide;
