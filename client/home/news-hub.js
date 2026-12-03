@@ -18,6 +18,8 @@
   const MORE_LEAD = 12 * 60 * 60;
   // Batches loaded on top of the first, per refresh, when the choices leave less than one to show
   const MAX_REFILLS = 8;
+  // Waits before asking again when a request fails, or your games' feed comes back empty
+  const RETRY_MS = [5000, 15000, 45000, 120000];
   const EVENT_TYPES = '9,10,11,12,13,14,15,16,20,21,22,23,24,25,26,27,28,29,31,32,34,35';
   const CAROUSEL_SELECTOR = `.${C.EventRowCarousel}, [class*="EventRowCarousel"]`;
   const CONTAINER_SELECTOR = `.${C.UpdatesContainer}`;
@@ -32,6 +34,8 @@
     requests: 0,
     refills: 0,
     refilling: false,
+    // To be asked again soon (retryLater): what's missing may only be late
+    retrying: false,
     activeUntil: 0,
     // The next batch, for the theme's What's New nearing its last page (SE.news.changed tells it's
     // in): only posts it shows, wants(type) its own filter
@@ -49,6 +53,8 @@
   const wrappers = {};
   const emptySince = new WeakMap();
   const skippedGids = new Set();
+  // Listed posts Steam has no model for: left out until the next refresh
+  const unresolved = new Set();
 
   let emptyTimer;
   let lastFullScanAt = -Infinity;
@@ -57,6 +63,8 @@
   let partnerStore;
   let initPoll;
   let refreshTimer;
+  let retryTimer;
+  let retries = 0;
   const REFRESH_MS = 10 * 60 * 1000;
   let observer;
   let nativeHost;
@@ -118,7 +126,7 @@
 
   const pendingDocuments = () =>
     [...state.documents.entries()]
-      .filter(([id, doc]) => !state.events.has(id) && isWithinWindow(doc))
+      .filter(([id, doc]) => !state.events.has(id) && !unresolved.has(id) && isWithinWindow(doc))
       .sort((a, b) => b[1].time - a[1].time);
 
   function wantedDocuments(wants) {
@@ -312,6 +320,46 @@
     }
   }
 
+  /*
+   * Your games' feed has listed nothing. At startup it can be Steam's library not in yet (no feed
+   * asked for) or the store's sign-in not ready, which answers an empty list, not an error.
+   */
+  function libraryEmpty() {
+    const feed = state.feeds.find(({ key }) => key === 'library');
+    return !feed || (feed.done && !feed.ids.size);
+  }
+
+  // Asked again after a wait, longer each time, then not until the next refresh
+  function retryLater() {
+    clearTimeout(retryTimer);
+    state.retrying = !state.stopped && retries < RETRY_MS.length;
+    if (!state.retrying) return;
+    const again = () => {
+      // Busy with a batch someone asked for: after it
+      if (state.busy) retryTimer = setTimeout(again, 1000);
+      else resetFeeds();
+    };
+    retryTimer = setTimeout(again, RETRY_MS[retries++]);
+  }
+
+  // Pages of a feed until it has a batch to load. Steam's official feed failing leaves your games'
+  async function listBatch(feed, canContinue) {
+    try {
+      while (
+        !feed.done &&
+        [...feed.ids].filter(id => !state.events.has(id) && isWithinWindow(state.documents.get(id)))
+          .length < CARD_BATCH
+      ) {
+        if (!canContinue()) return;
+        await fetchFeedPage(feed);
+      }
+    } catch (err) {
+      if (feed.key === 'library') throw err;
+      feed.done = true;
+      console.warn('[Steam Enhanced News Hub]', err);
+    }
+  }
+
   async function pumpFeed(initial = false, wants = null) {
     if (state.busy || state.stopped || (!initial && (!isUserActive() || !isScrolledNearEnd()))) {
       return;
@@ -325,16 +373,7 @@
       // Inside the try: a throw here must still clear `busy` in finally.
       patchNativeCap();
       notifyEventStore();
-      for (const feed of state.feeds) {
-        while (
-          !feed.done &&
-          [...feed.ids].filter(id => !state.events.has(id) && isWithinWindow(state.documents.get(id)))
-            .length < CARD_BATCH
-        ) {
-          if (!canContinue()) return;
-          await fetchFeedPage(feed);
-        }
-      }
+      for (const feed of state.feeds) await listBatch(feed, canContinue);
       if (!canContinue()) return;
 
       const batch = (wants ? wantedDocuments(wants) : pendingDocuments()).slice(0, CARD_BATCH);
@@ -346,10 +385,14 @@
       if (state.stopped) return;
 
       const resolved = batch.map(([id, doc]) => [id, { ...doc, model: partnerStore.GetClanEventModel(id) }]);
-      if (resolved.some(([, entry]) => !entry.model)) {
+      // One Steam can't give is left out; none at all is a failed request
+      if (resolved.length && !resolved.some(([, entry]) => entry.model)) {
         throw new Error('Failed to resolve partner event models');
       }
-      for (const [id, entry] of resolved) state.events.set(id, entry);
+      for (const [id, entry] of resolved) {
+        if (entry.model) state.events.set(id, entry);
+        else unresolved.add(id);
+      }
       state.loaded = true;
     } catch (err) {
       state.error = true;
@@ -357,6 +400,12 @@
     } finally {
       state.busy = false;
       if (!state.stopped) {
+        if (state.error || (state.loaded && libraryEmpty())) retryLater();
+        else if (state.loaded) {
+          clearTimeout(retryTimer);
+          retries = 0;
+          state.retrying = false;
+        }
         notifyEventStore();
         SE.news?.changed();
         patchNativeCap();
@@ -406,7 +455,9 @@
     state.cutoff = nowSeconds() - WINDOW_SECONDS;
     state.end = nowSeconds();
     skippedGids.clear();
-    state.events.clear();
+    unresolved.clear();
+    // The loaded posts stay (but those past the week): they show until the new list is in, or if it fails
+    for (const [id, entry] of state.events) if (!isWithinWindow(entry)) state.events.delete(id);
     state.documents.clear();
     state.loaded = false;
     state.refills = 0;
@@ -491,6 +542,7 @@
       patchNativeCap();
       const area = findScrollArea();
       if (!state.busy && !isUserActive() && (!area || Math.abs(area.scrollLeft) < 1)) {
+        retries = 0;
         resetFeeds();
       }
     }, REFRESH_MS);
@@ -503,6 +555,7 @@
     initPoll?.disconnect();
     refreshTimer?.disconnect();
     clearTimeout(emptyTimer);
+    clearTimeout(retryTimer);
     observer?.disconnect();
     for (const type of ['scroll', 'wheel', 'keydown']) {
       document.removeEventListener(type, onUserActivity, true);

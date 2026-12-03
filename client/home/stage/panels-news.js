@@ -57,7 +57,8 @@
       items,
       cards: items.map(cardHTML),
       total: items.length + waiting,
-      loading: all.loading || (waiting > 0 && !hub.error),
+      loading: all.loading || Boolean(hub?.retrying) || (waiting > 0 && !hub.error),
+      failed: Boolean(hub?.error),
     };
     cache.at = Date.now();
     return cache.read;
@@ -142,7 +143,7 @@
   }
 
   // The cards: ones added at the end join those drawn (which keep their pictures), else all anew
-  function drawCards(entry, track, cards, loading) {
+  function drawCards(entry, track, { cards, loading, failed }) {
     const before = entry.drawn || [];
     const kept = before.length > 0 && before.length <= cards.length && before.every((html, i) => html === cards[i]);
     if (kept && before.length === cards.length) {
@@ -151,7 +152,9 @@
     }
     // None loaded of the kinds on: the feed may have some listed
     if (!cards.length) more();
-    const none = kindsOff().length ? 'No news of the kinds turned on this week' : 'No news from your games this week';
+    const none = failed
+      ? "Couldn't load your games' news"
+      : kindsOff().length ? 'No news of the kinds turned on this week' : 'No news from your games this week';
     const empty = cards.length ? '' : loading ? 'Loading news…' : none;
     if (empty && empty === entry.empty) return;
     entry.drawn = cards;
@@ -175,11 +178,11 @@
       });
       el.addEventListener('contextmenu', (e) => onNewsMenu(e, self.items));
     });
-    const { items, cards, total, loading } = read();
+    const { items, total } = read();
     entry.items = items;
     entry.total = total;
     const track = entry.el.querySelector('.se-news-track');
-    drawCards(entry, track, cards, loading);
+    drawCards(entry, track, read());
     // Kinds turned on or off: from the first page again
     if (entry.off !== undefined && entry.off !== cache.off) paged.toStart(entry);
     entry.off = cache.off;
