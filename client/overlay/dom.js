@@ -441,6 +441,13 @@
       else if (event.target.dataset.backdrop) ns.setBackdrop(event.target.dataset.backdrop, Number(event.target.value));
       else if (event.target.closest('[data-note-field]')) ns.noteEdited();
     });
+    // Steam's overlay browser, a window of its own, can keep the keys after a click here: asked for
+    // as Steam does when a page of its gives them back (sp.js, its window focus coordinator)
+    wrap.addEventListener('pointerdown', (event) => {
+      if (event.target.closest('input, [data-note-field], [data-note-new]')) {
+        SE.run(() => window.SteamClient.Window.SetKeyFocus(true));
+      }
+    });
     wrap.addEventListener('change', (event) => {
       if (event.target.dataset.notePick !== undefined) ns.pickNote(event.target.value);
     });
