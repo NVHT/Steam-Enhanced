@@ -210,6 +210,79 @@
   overflow-y: auto;
 }
 
+.se-ts-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--se-space-4);
+}
+
+/*
+ * Back to the defaults (theme-settings.js): quiet, for the page beside its title, for everything at
+ * the sidebar's foot; asking (data-armed), the danger button's look
+ */
+.se-ts-reset {
+  all: unset;
+  flex: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-2);
+  height: var(--se-control-h);
+  padding: 0 var(--se-space-3);
+  border-radius: var(--se-radius-control);
+  color: var(--se-text-muted);
+  font: var(--se-type-control-lg);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
+}
+
+.se-ts-reset[hidden] {
+  display: none;
+}
+
+.se-ts-reset::before {
+  content: '';
+  flex: none;
+  width: var(--se-icon-md);
+  height: var(--se-icon-md);
+  background: currentColor;
+  -webkit-mask: var(--se-icon-restore) center / contain no-repeat;
+  mask: var(--se-icon-restore) center / contain no-repeat;
+}
+
+.se-ts-reset:hover {
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  color: var(--se-text-strong);
+}
+
+.se-ts-reset[data-armed] {
+  background: var(--se-danger-btn-bg);
+  color: var(--se-danger-btn-fg);
+}
+
+.se-ts-reset[data-armed]:hover {
+  background: var(--se-danger-btn-bg-hover);
+  color: var(--se-danger-btn-fg-hover);
+}
+
+.se-ts-reset:active {
+  transform: scale(var(--se-press-scale));
+}
+
+.se-ts-reset:focus-visible {
+  outline: var(--se-focus-outline);
+  outline-offset: calc(-1 * var(--se-focus-offset));
+}
+
+.se-ts-reset-all {
+  margin-top: auto;
+}
+
 .se-ts-title {
   margin: 0;
   color: var(--se-text-strong);

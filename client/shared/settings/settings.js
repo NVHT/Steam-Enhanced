@@ -141,6 +141,18 @@
     write({ ...current(), [key]: next });
   };
 
+  // The settings not at their default (only those are kept)
+  const changedKeys = () => Object.keys(current()).filter((key) => byKey.has(key));
+
+  // The settings in `keys` back to their defaults, in one change. Custom colours stay kept, off
+  const reset = (keys) => {
+    const values = current();
+    const gone = changedKeys().filter((key) => keys.includes(key));
+    if (!gone.length) return;
+    for (const key of gone) delete values[key];
+    write(values);
+  };
+
   // The palette in use, by token key ({ bg: '#…', … })
   const palette = () => paletteColors(current());
 
@@ -306,6 +318,8 @@
     readOn: READ_ON,
     get,
     set,
+    changedKeys,
+    reset,
     palette,
     customColors,
     setCustom,

@@ -4,7 +4,8 @@
  * beside the tab's page. Appearance: the colour presets and Custom as swatch tiles by mood,
  * Custom's editor (every colour a preset sets, with contrast marks), then Fine-tune. Every other
  * setting: a row with a segmented control, picture tiles (a visual one) or chips (a multi one).
- * A change applies at once, everywhere.
+ * A change applies at once, everywhere. The page's settings, or all of them, go back to their
+ * defaults by a button of two presses.
  *
  * Opened from the rail's Settings menu (client/header/header-actions.js) through
  * window.__seThemeSettings.open(). The popup is Steam's own popup modal (Steam's React and modal
@@ -196,7 +197,50 @@
         return [name, node];
       })
     );
-    side.append(brand, search, tabList);
+
+    /*
+     * Back to the defaults: the settings scope() names, at the second press; the first says how many.
+     * Away from it, or ARMED_MS on, it's the first again. Not there while nothing in it is changed.
+     */
+    const ARMED_MS = 5000;
+    const DOUBLE_MS = 400; // a double-click's second press isn't an answer
+    let armed = null; // the button asking: { node, at, timer, off() }
+    const resetButton = (label, scope) => {
+      const node = button('se-ts-reset');
+      const words = make('span', '', label);
+      words.setAttribute('aria-live', 'polite');
+      node.append(words);
+      const left = () => settings.changedKeys().filter((key) => scope().includes(key));
+      const disarm = () => {
+        if (armed?.node !== node) return;
+        clearTimeout(armed.timer);
+        armed = null;
+        node.removeAttribute('data-armed');
+        words.textContent = label;
+      };
+      node.addEventListener('click', () => {
+        if (armed?.node === node) {
+          if (performance.now() - armed.at < DOUBLE_MS) return;
+          disarm();
+          settings.reset(scope());
+          return;
+        }
+        const n = left().length;
+        armed?.off();
+        armed = { node, at: performance.now(), timer: setTimeout(disarm, ARMED_MS), off: disarm };
+        node.setAttribute('data-armed', '');
+        words.textContent = `Reset ${n} ${n === 1 ? 'setting' : 'settings'}?`;
+      });
+      node.addEventListener('blur', disarm);
+      const update = () => {
+        node.hidden = !left().length;
+        if (node.hidden) disarm();
+      };
+      return { node, update };
+    };
+    const resetAll = resetButton('Reset all settings', () => settings.schema.map((item) => item.key));
+    resetAll.node.classList.add('se-ts-reset-all');
+    side.append(brand, search, tabList, resetAll.node);
 
     /* Page */
     // The page: its header stays while the content under it scrolls, as Steam Settings' does
@@ -539,10 +583,17 @@
       return box;
     };
 
-    const header = (title, line) => {
+    const header = (title, line, items) => {
       const head = make('header', 'se-ts-head');
-      head.append(make('h1', 'se-ts-title', title));
-      if (line) head.append(make('p', 'se-ts-intro', line));
+      const words = make('div');
+      words.append(make('h1', 'se-ts-title', title));
+      if (line) words.append(make('p', 'se-ts-intro', line));
+      head.append(words);
+      if (items) {
+        const reset = resetButton('Reset this page', () => items.map((item) => item.key));
+        head.append(reset.node);
+        updates.push(reset.update);
+      }
       return head;
     };
 
@@ -562,7 +613,8 @@
 
     // The page: the tab's, or every match of the search
     const render = () => {
-      updates = [];
+      armed?.off();
+      updates = [resetAll.update];
       const words = query.toLowerCase().split(/\s+/).filter(Boolean);
       const matches = (item) => {
         const text = [item.label, item.hint, item.tab, ...item.values.map((c) => c.label)].join(' ').toLowerCase();
@@ -583,7 +635,7 @@
       } else {
         const items = settings.schema.filter((item) => item.tab === tab);
         const body = tab === 'Appearance' ? appearance(items) : sections(items);
-        parts = [header(tab, TABS[tab]?.[1]), ...body];
+        parts = [header(tab, TABS[tab]?.[1], items), ...body];
       }
       const [head, ...body] = parts;
       pageHead.replaceChildren(head);
@@ -640,6 +692,7 @@
     const destroy = () => {
       cancelAnimationFrame(frame);
       clearTimeout(searchTimer);
+      armed?.off();
       off();
       host.replaceChildren();
       if (view?.doc === doc) view = null;
