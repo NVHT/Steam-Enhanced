@@ -3,7 +3,8 @@
  * games), read from the theme's settings (SE.settings: the settings window's Home tab, the only
  * place that edits them; a change applies at once, no reload), and the Panels menu: the board's
  * panels on, off and in order (the board's + button, board.js; a settings menu, client/shared/popups/menu.js).
- *   source      recent | favorites (A–Z) | collection (+ collection id) | added (newest first)
+ *   source      recent | favorites (A–Z) | collection (+ collection id) | added (newest first) |
+ *               random (the library's, others each time you come back to Home)
  *   count       games featured: 4, 6, 8 or 10
  *   details     logo, by, reviews, live, desc, hours, ach, last: shown or not
  *   nav         thumbs | dots | none          cycle   off | slow | normal | fast
@@ -15,7 +16,7 @@
 ((SE) => {
   const ns = window.__seHomeStageParts;
   if (!ns) return;
-  const { collectionApps, collectionStore, schedule, sorted, userCollections } = ns;
+  const { appStore, collectionApps, collectionStore, schedule, sorted, userCollections } = ns;
   const { live } = ns;
 
   const { run } = SE;
@@ -32,7 +33,7 @@
   };
   // The values each field takes
   const OPTIONS = {
-    source: ['recent', 'favorites', 'collection', 'added'],
+    source: ['recent', 'favorites', 'collection', 'added', 'random'],
     count: [4, 6, 8, 10],
     nav: ['thumbs', 'dots', 'none'],
     cycle: ['off', 'slow', 'normal', 'fast'],
@@ -76,13 +77,14 @@
    */
   let seen = '';
   const settingsSig = () =>
-    JSON.stringify(['home', 'game-colour', 'stage-rest', 'cover-chips', ...Object.values(SETTING), 'stage-details'].map(setting));
+    JSON.stringify(['home', 'game-colour', 'stage-rest', 'panel-style', 'cover-chips', ...Object.values(SETTING), 'stage-details'].map(setting));
   function onSettings() {
     const sig = settingsSig();
     if (sig === seen) return;
     seen = sig;
     current = null;
     appsCache.sig = '';
+    if (stageSettings().source !== 'random') randomIds = []; // chosen again: other games
     applyStageLook();
     if (live.stage && live.apps.length) {
       ns.select(live.selected);
@@ -139,6 +141,38 @@
     return (a) => SE.isLibraryGame(a, store);
   };
 
+  // Random: kept while Home is the page, or the stage would change under you; a game gone since
+  // (removed, hidden) gives its place to another
+  const RANDOM_MOST = OPTIONS.count.at(-1);
+  let randomIds = [];
+  function randomApps(n) {
+    if (collectionApps('favorite') === null) return []; // Steam's collections not in: hidden games can't be told yet
+    const playable = playableGames();
+    const list = randomIds.map((id) => run(() => appStore().GetAppOverviewByAppID(id))).filter(playable);
+    if (list.length < RANDOM_MOST) {
+      const pool = ns.libraryGames().filter((app) => playable(app) && !list.includes(app));
+      while (list.length < RANDOM_MOST && pool.length) list.push(...pool.splice(Math.floor(Math.random() * pool.length), 1));
+      randomIds = list.map((app) => app.appid);
+    }
+    return list.slice(0, n);
+  }
+
+  /*
+   * Others drawn as Home is left, not as it's come back to: a Home still mounted under a Store or
+   * Community page takes them there, out of sight. A news post over Home is still Home.
+   */
+  const HOME = /^\/library(\/home)?\/?$/;
+  const isHome = () => HOME.test(run(() => SE.mainWindow().m_history.location.pathname) || '');
+  let wasHome = isHome();
+  const offRoute = run(() => SE.mainWindow().m_history.listen(() => {
+    const left = wasHome && !isHome();
+    wasHome = isHome();
+    if (!left || stageSettings().source !== 'random') return;
+    randomIds = [];
+    appsCache.sig = '';
+    schedule();
+  }));
+
   const appsCache = { at: 0, sig: '', list: [] };
 
   /** The featured games; an empty source (no favorites yet) falls back to recently played. */
@@ -149,6 +183,8 @@
     let list = [];
     if (s.source === 'added') {
       list = ns.addedApps(s.count);
+    } else if (s.source === 'random') {
+      list = randomApps(s.count);
     } else if (s.source === 'favorites') {
       list = sorted((collectionApps('favorite') || []).filter(playableGames()), 'az').slice(0, s.count);
     } else if (s.source === 'collection') {
@@ -347,7 +383,10 @@
   migrate();
   seen = settingsSig();
   const offSettings = SE.settings?.on(onSettings);
-  const stopStageSettings = () => offSettings?.();
+  const stopStageSettings = () => {
+    offSettings?.();
+    if (typeof offRoute === 'function') offRoute();
+  };
 
   Object.assign(ns, {
     applyStageLook, cycleSeconds, openPanelsMenu, stageApps, stageSettings, stopStageSettings,

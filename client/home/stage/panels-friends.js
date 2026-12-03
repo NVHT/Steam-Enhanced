@@ -479,6 +479,7 @@
     return { entry, grid: entry.el.querySelector('.se-news-track'), fit: fitRows };
   }
 
+  ns.dropHoverCards = dropCards; // every card the board's panels open, the game card too (stage-rest.js)
   ns.stopFriendPanel = () => {
     stopWaiting();
     dropCards();

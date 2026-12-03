@@ -1,6 +1,6 @@
 /*
- * Home at rest (the Rest setting, off by default): with the panels hidden (or none on) and nothing
- * touched for a minute or five, everything but the game's logo fades out, the logo glides into the
+ * Home at rest (the Rest setting, off by default): with nothing
+ * touched for 30 seconds to 5 minutes, everything but the game's logo fades out, the logo glides into the
  * lower left corner and the art shows in its own light. The games keep switching, slower
  * (REST_SECONDS, stage.js restartCycle), unless Auto-switch is off. Any pointer move, key, scroll
  * or press wakes it; a press or key that does only wakes it, so nothing hidden is pressed by
@@ -12,7 +12,7 @@
   const { live, reducedMotion } = ns;
 
   const REST_SECONDS = 30;
-  // Blocked (a game running, the panels open): looked at again this often; at rest, so is whether it still may
+  // Blocked (a game running, a menu open): looked at again this often; at rest, so is whether it still may
   const AGAIN_MS = 5000;
   const EDGE = 24; // the logo's room under it at rest (--se-space-5, as the stage's sides)
   const EVENTS = ['pointermove', 'pointerdown', 'wheel', 'keydown'];
@@ -29,7 +29,6 @@
   function mayRest() {
     return (
       document.visibilityState === 'visible' &&
-      ns.boardLine() &&
       !live.scope?.hasAttribute('data-se-hs-event') &&
       !document.querySelector('.se-placed, .se-menu') &&
       !SE.run(() => SE.global('SteamUIStore').RunningApps.length) &&
@@ -46,14 +45,36 @@
     SE.cssVar(live.stage, '--se-hs-rest-y', `${down}px`);
   }
 
-  // On the stage and the board, never Home's root (its rules would restyle all of Steam's Home)
+  /*
+   * The art, sized for the room over the panels, as large as with none under it (stage-hero.css's
+   * .se-hs-hero: 3.1 times the stage's height, 140% of its width at most, 190% without panels; 240% in
+   * a portrait window): grown by a transform, not laid out again.
+   */
+  function placeArt() {
+    const art = live.stage?.querySelector('.se-hs-art');
+    if (!resting || !art) return;
+    const { offsetWidth: w, offsetHeight: view } = art;
+    const portrait = innerHeight > innerWidth;
+    const heroW = (h, most) => Math.max(w, Math.min(h * 3.1, w * most));
+    const now = heroW(live.stage.offsetHeight, portrait ? 2.4 : ns.boardLine() ? 1.9 : 1.4);
+    const full = heroW(view, portrait ? 2.4 : 1.9);
+    SE.cssVar(live.stage, '--se-hs-rest-scale', now > 0 ? Math.max(1, full / now).toFixed(3) : null);
+  }
+
+  // On the stage and the board, never Home's root (its rules would restyle all of Steam's Home); but
+  // the pointer's hiding: over the board, which takes no pointer at rest, the root is what's under it
   function setResting(on) {
     if (resting === on) return;
     resting = on;
     for (const el of [live.stage, live.stage?.parentElement?.querySelector(':scope > .se-hs-board')]) {
       SE.attr(el, 'data-se-hs-rest', on ? '' : null);
     }
-    if (on) placeLogo();
+    if (live.scope) live.scope.style.cursor = on ? 'none' : '';
+    if (on) {
+      ns.dropHoverCards?.(); // a pointer left on a panel holds its card open
+      placeLogo();
+      placeArt();
+    }
     if (!live.stage?.isConnected || !live.apps.length) return;
     // Its own beat; awake, the timer under the thumbnail starts over with it
     if (!on) ns.select(live.selected);
@@ -93,7 +114,9 @@
     touched = performance.now();
     if (!resting) return;
     const pressed = event.type === 'pointerdown' || event.type === 'keydown';
-    if (pressed && live.stage?.contains(event.target)) {
+    // On the board a key alone: it takes no pointer at rest, but what has the focus there would be pressed
+    const on = live.stage?.contains(event.target) || event.target.closest?.('.se-hs-board');
+    if (pressed && on) {
       event.preventDefault();
       event.stopImmediatePropagation();
       swallow = event.type === 'pointerdown';

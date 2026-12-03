@@ -280,9 +280,13 @@
   const CELL_TOP = 16;
   const CELL_BOTTOM = 12;
   const CELL_SIDES = 32;
+  // Panel style, Cards (options/home/panels-cards.css): the card's foot and sides, its 6 px in from the
+  // cell each side, and the row's 10 px margins
+  const cardSizes = () =>
+    (SE.settings?.get('panel-style') === 'cards' ? { bottom: 16, sides: 44, margins: 20 } : { bottom: CELL_BOTTOM, sides: CELL_SIDES, margins: 0 });
   const HEAD_H = 40;
   // The design height: 3 x 3 of Steam's wide capsules (460 x 215, 8 px apart) in a third of the board
-  const designH = (cellW) => (cellW - CELL_SIDES - 16) * (215 / 460) + 16;
+  const designH = (cellW, sides) => (cellW - sides - 16) * (215 / 460) + 16;
 
   // The columns and the cells of the page showing
   function showingCells(width) {
@@ -301,10 +305,12 @@
     if (!(width > 0)) return ROW_LEAST;
     const { cols, cells } = showingCells(width);
     const span4 = Math.min(cols, Math.max(cols === 12 ? ns.PANEL_LEAST : 4, Math.round((4 * cols) / 12)));
-    const around = CELL_TOP + HEAD_H + CELL_BOTTOM + 2;
-    const most = Math.min(designH((width * span4) / cols), room - around);
+    const { bottom, sides, margins } = cardSizes();
+    const rowW = width - margins;
+    const around = CELL_TOP + HEAD_H + bottom + 2;
+    const most = Math.min(designH((rowW * span4) / cols, sides), room - around);
     const heights = cells.map(({ type, span }) =>
-      PANELS[type].ideal?.((width * span) / cols - CELL_SIDES, shareOf(type) ? room - around : most, panelOf(type).opts) ?? most);
+      PANELS[type].ideal?.((rowW * span) / cols - sides, shareOf(type) ? room - around : most, panelOf(type).opts) ?? most);
     return Math.ceil(around + (heights.length ? Math.max(...heights) : most));
   }
 

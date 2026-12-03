@@ -19,7 +19,7 @@
  *
  * Only the Library: the startup window before it has already
  * shown Network and sign-in. The game is the one Home's stage will feature first (its Games
- * setting: recent, favorites, a collection, added; client/home/stage/stage-settings.js); with
+ * setting: recent, favorites, a collection, added, random; client/home/stage/stage-settings.js); with
  * Home off (Steam's own) or Splash art None, no game's art, only the greeting. Its art's loaded copies are kept in localStorage, so it draws at
  * once, and checked against Steam's stores once they arrive (the splash comes after sign-in).
  * With none played yet it says "Welcome" over the wireframe alone. The move is skipped (the art
@@ -267,7 +267,8 @@
     const stage = window.__seHomeStageParts;
     if (!stage?.stageApps || !stage.collectionApps) return undefined;
     const source = SE.settings?.get('stage-source');
-    const id = source === 'favorites' ? 'favorite' : source === 'collection' ? SE.settings?.get('stage-collection') : '';
+    // Random waits for them too: they hold the hidden games
+    const id = source === 'favorites' || source === 'random' ? 'favorite' : source === 'collection' ? SE.settings?.get('stage-collection') : '';
     if (id && stage.collectionApps(id) === null && performance.now() - started < COLLECTIONS_MS) return undefined;
     return SE.run(() => stage.stageApps()[0]) || null;
   };
@@ -317,8 +318,9 @@
     el.dataset.game = 'back';
   }
 
-  // The remembered game is last run's: only the "Last played" choice draws it ahead of the list
-  const hint = ART === 'last' ? readHint() : null;
+  // The remembered game is last run's: only the "Last played" choice draws it ahead of the list,
+  // and not with Home's games Random, which are others each run
+  const hint = ART === 'last' && SE.settings?.get('stage-source') !== 'random' ? readHint() : null;
   if (hint) paintGame({ appid: hint.appid, name: hint.name, hero: [hint.hero], logo: hint.logo ? [hint.logo] : [] });
 
   const firstRun = () => {

@@ -79,7 +79,7 @@
     },
     {
       key: 'backdrop', requires: [['glass', 'on']], tab: 'Appearance', label: 'Window backdrop',
-      hint: "Game art: on a game's page, its art, blurred, fills the window, with the page, game list and Friends dock straight on it.",
+      hint: "Game art: on a game's page and Home, the game's art, blurred, fills the window, with the page, game list and Friends dock straight on it.",
       values: [opt('off', 'Off'), opt('art', 'Game art', 'options/appearance/backdrop-art.css')], // client/game-page/backdrop.js
     },
     {
@@ -237,8 +237,8 @@
     },
     {
       key: 'stage-source', section: 'Featured games', requires: [['home', 'theme']], tab: 'Home', label: 'Games',
-      hint: 'Which games the stage features: recently played, favorites, a collection, or recently added.',
-      values: [opt('recent', 'Recent'), opt('favorites', 'Favorites'), opt('collection', 'Collection'), opt('added', 'Added')],
+      hint: 'Which games the stage features: recently played, favorites, a collection, recently added, or random ones from your library, new each time you come back to Home.',
+      values: [opt('recent', 'Recent'), opt('favorites', 'Favorites'), opt('collection', 'Collection'), opt('added', 'Added'), opt('random', 'Random')],
     },
     {
       key: 'stage-collection', section: 'Featured games', requires: [['home', 'theme'], ['stage-source', 'collection']],
@@ -272,9 +272,15 @@
     },
     {
       key: 'stage-rest', section: 'Switching games', requires: [['home', 'theme']], tab: 'Home', label: 'Rest',
-      hint: 'With the panels hidden and Home untouched this long, only the art and the logo stay. Any move brings the rest back.',
-      values: [opt('off', 'Off'), opt('1', '1 min'), opt('5', '5 min')],
+      hint: 'With Home untouched this long, only the art and the logo stay. Any move brings the rest back.',
+      values: [opt('off', 'Off'), opt('0.5', '30 s'), opt('1', '1 min'), opt('5', '5 min')], // minutes (stage-rest.js)
       def: 'off',
+    },
+    {
+      key: 'panel-style', section: 'Panels', requires: [['home', 'theme']], tab: 'Home', label: 'Panel style',
+      hint: "The panels under the stage: open on the page with thin lines between, or each in a card.",
+      values: [opt('open', 'Open'), opt('cards', 'Cards', 'options/home/panels-cards.css')],
+      def: 'cards',
     },
     {
       key: 'stage-motion', section: 'Background art', visual: true, requires: [['home', 'theme']], tab: 'Home', label: 'Background',
@@ -295,6 +301,7 @@
       key: 'section-style', section: 'Game page', tab: 'Library', label: 'Section style',
       hint: "A game page's sections: open on the page with thin lines between, or each in a card.",
       values: [opt('open', 'Open'), opt('cards', 'Cards', 'options/library/sections-cards.css')],
+      def: 'cards',
     },
     {
       key: 'rarity-tiers', section: 'Game page', tab: 'Library', label: 'Rarity tiers',

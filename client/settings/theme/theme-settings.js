@@ -46,7 +46,7 @@
     'millennium-open': 'millennium',
     home: 'home', 'steam-home-parts': 'grid', 'whats-new-art': 'photo', 'whats-new-summary': 'news',
     'whats-new-cards': 'cards-row', 'stage-source': 'home-stage', 'stage-collection': 'folder', 'stage-count': 'list-ordered', 'stage-details': 'info',
-    'stage-nav': 'stage-picker', 'stage-cycle': 'restore', 'stage-rest': 'moon', 'stage-motion': 'art-zoom',
+    'stage-nav': 'stage-picker', 'stage-cycle': 'restore', 'stage-rest': 'moon', 'panel-style': 'cards-row', 'stage-motion': 'art-zoom',
     'hover-delay': 'clock', 'avatar-name': 'user', 'game-count': 'library', 'rail-buttons': 'rail',
     'dock-start': 'power', 'offline-friends': 'user-offline', 'offline-members': 'user-offline', 'chat-open': 'bubble', 'friend-menu-games': 'games', 'hover-cards': 'id-card', 'hover-card-delay': 'clock',
     'profile-backgrounds': 'photo',

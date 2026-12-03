@@ -59,7 +59,10 @@
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity var(--se-dur-ambient) var(--se-ease-standard);
+  transform-origin: center top; /* grown at rest (below) */
+  transition:
+    opacity var(--se-dur-ambient) var(--se-ease-standard),
+    transform var(--se-dur-ambient) var(--se-ease-standard);
 }
 
 .se-hs-layer[data-on] {
@@ -830,6 +833,16 @@
 
 .se-hs-stage[data-se-hs-rest] .se-hs-art::after {
   opacity: 1;
+}
+
+/* Faded, not gone: nothing of it pressed or pointed at */
+.se-hs-board[data-se-hs-rest] {
+  pointer-events: none;
+}
+
+/* The art takes the room the panels leave (--se-hs-rest-scale); a screenshot or trailer stays whole */
+.se-hs-stage[data-se-hs-rest] .se-hs-layer:not([data-media]) {
+  transform: scale(var(--se-hs-rest-scale, 1));
 }
 
 .se-hs-stage[data-se-hs-rest] .se-hs-title {
