@@ -71,7 +71,7 @@
     values.palette === 'custom' ? fillPalette(values['palette-custom']) : { ...presetOf(values.palette).colors };
 
   // What's kept: the values not at their default, the stylesheets the chosen values switch on
-  // (a default's too: Menu windows defaults to Solid on Linux) and the palette's tokens (none
+  // (a default's too: Menu windows defaults to Solid off Windows) and the palette's tokens (none
   // for Enhanced: tokens.css holds it)
   const pack = (values) => {
     const kept = {};

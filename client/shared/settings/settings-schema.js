@@ -88,12 +88,13 @@
       values: [opt('on', 'On'), opt('off', 'Off', 'options/appearance/game-art-off.css')],
     },
     {
-      // Linux (XWayland, or X11 without a compositor) draws a popup window's transparent parts
-      // black: the shadow's room and what's past the rounded corners. Solid there unless chosen otherwise.
+      // Steam asks for a see-through menu window on Windows alone (STEAM-NOTES.md): elsewhere its
+      // transparent parts can draw black, the shadow's room and what's past the rounded corners. Solid
+      // there unless chosen otherwise.
       key: 'popups', tab: 'Appearance', label: 'Menu windows',
-      hint: 'Solid: menus in their own window lose their shadow and rounded corners, which Linux shows black.',
+      hint: 'A black border round menus? Solid: no see-through window behind them, so no shadow either.',
       values: [opt('shadowed', 'Shadowed'), opt('solid', 'Solid', 'options/appearance/popups-solid.css')],
-      def: /\bLinux\b/.test(navigator.userAgent) ? 'solid' : 'shadowed',
+      def: /\bWindows\b/.test(navigator.userAgent) ? 'shadowed' : 'solid',
     },
     {
       key: 'menu-hints', tab: 'Appearance', label: 'Menu hints',
