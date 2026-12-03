@@ -1,6 +1,5 @@
 /*
- * Library Home, drawn by the theme: the hero stage over the board of panels (Favorites,
- * Collections, Recently added, Friend activity).
+ * Library Home, drawn by the theme: the hero stage over the board of panels.
  *
  * Scoped to `[data-se-hs]` (Steam's Home container, managed by `client/home/stage/`). Steam's
  * own Home stays mounted underneath, out of sight and out of layout (display: none), so it
@@ -9,16 +8,14 @@
  *
  * This file: the grid and Steam's Home kept out of sight. Continued, in order
  * (client/loader.js), by stage-hero.css (the stage: art, game, stats, buttons, strip),
- * stage-settings.css (the stage's settings button and menu), stage-tray.css (the board's
- * glass, cells and pages, a panel's heading), stage-shelves.css (Favorites, Collections,
- * Recently added, the pickers), stage-panels.css (Friend activity) and stage-narrow.css
- * (narrow windows).
+ * stage-settings.css (the Panels menu's and panel menus' rows), stage-tray.css (the board's
+ * cells, pages and folded bar, a panel's heading), stage-shelves.css (a panel's box
+ * and ⋯ button), stage-panels.css (each panel's own look) and stage-narrow.css (narrow windows).
  */
 /* The grid: the stage, then the board */
 [data-se-hs]:not(#se-none) {
-  /* Soft text over the art, and the board's glass (no theme tokens for these yet) */
+  /* Soft text over the art */
   --se-hs-on-art: var(--se-on-art);
-  --se-hs-glass: var(--se-glass);
   /* !important: beats the display and padding Steam's own CSS gives its Home container (the
      .LibraryHome parent, a CSS module in steamui/sp.js) */
   display: grid !important;

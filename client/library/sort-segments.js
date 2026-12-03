@@ -86,8 +86,41 @@
     if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
   };
 
-  // SE.sortOrder.set(root, sort): the order of the sort bar inside root (Steam's ESortOption)
+  // Steam's ten orders as its sort menu lists them, for a list of the theme's own (Home's Favorites):
+  // Steam's words for each, the theme's English while Steam has none
+  const ORDERS = [
+    [1, '#Library_SortByAlphabetical', 'Alphabetical'],
+    [10, '#Library_SortByFriendsPlaying', 'Friends Playing'],
+    [2, '#Library_SortByPctAchievementsComplete', '% of Achievements Complete'],
+    [4, '#Library_SortByHoursPlayed', 'Hours Played'],
+    [5, '#Library_SortByLastPlayed', 'Last Played'],
+    [6, '#Library_SortByReleaseDate', 'Release Date'],
+    [7, '#Library_SortByAddedToLibrary', 'Date Added to Library'],
+    [8, '#Library_SortBySizeOnDisk', 'Size on Disk'],
+    [9, '#Library_SortByMetacriticScore', 'Metacritic Score'],
+    [11, '#Library_SortBySteamReview', 'Steam Review'],
+  ];
+  const wordsOf = (token) =>
+    SE.run(() => SE.global('LocalizationManager', (m) => typeof m.LocalizeString === 'function')?.LocalizeString(token, true));
+
+  // Steam's own comparison for an order (the module's one function: sort → compare). Scans Steam's
+  // modules once (a long task), so only when an order but Alphabetical is asked for
+  const comparisons = () =>
+    SE.findModule('library-sort-compare', (src, id, req) => {
+      if (!src.includes('.metacritic_score||0') || !src.includes('.CompareSortAs(')) return null;
+      const found = Object.values(SE.run(() => req(id)) || {}).filter((value) => typeof value === 'function');
+      return found.length === 1 ? found[0] : null;
+    });
+
+  /*
+   * SE.sortOrder.set(root, sort): the order of the sort bar inside root (Steam's ESortOption)
+   * .ids: Steam's ten orders; .rows(): them as a picker's rows, { id, name, icon }
+   * .compare(sort): Steam's comparison of two games for that order, null when not found
+   */
   SE.sortOrder = Object.freeze({
+    ids: ORDERS.map(([sort]) => String(sort)),
+    rows: () => ORDERS.map(([sort, token, name]) => ({ id: String(sort), name: wordsOf(token) || name, icon: ICONS[sort] })),
+    compare: (sort) => SE.run(() => comparisons()(Number(sort))) || null,
     set(root, sort) {
       const host = root?.querySelector(SORT_HOST_SELECTOR);
       if (host) change(host, sort);

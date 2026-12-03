@@ -132,6 +132,13 @@ html[data-se-ent-hold] .BrowserWrapper {
   inset: calc(70 * var(--u)) calc(80 * var(--u));
   box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--se-wf-line);
   opacity: .9;
+  /* The game list and the Friends dock as wide as they'll open, at the frame's scale (entrance.js) */
+  --se-wf-list-w: calc(var(--se-list-w) * var(--ent-scale));
+  --se-wf-dock-w: calc(var(--se-fd-w) * var(--ent-scale));
+}
+
+#se-entrance .se-wf[data-dock="rail"] {
+  --se-wf-dock-w: calc(var(--se-fd-rail) * var(--ent-scale));
 }
 
 /* Home's column stays put: entrance.js measures its stage, which a draw-in would offset */

@@ -25,8 +25,8 @@
     news: '--se-icon-news',
     events: '--se-icon-calendar',
     streams: '--se-icon-broadcast',
-    updates: '--se-icon-refresh',
-    releases: '--se-icon-store',
+    updates: '--se-icon-workshop',
+    releases: '--se-icon-games',
     sales: '--se-icon-tag',
   };
 

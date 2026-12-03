@@ -20,9 +20,7 @@
   // The settings menu (client/shared/popups/menu.js), under the names the Home's parts use
   const M = SE.settingsMenu;
   Object.assign(ns, {
-    closeMenu: M.close, menuGroup: M.group, menuHeight: M.height, menuOption: M.option, menuRadio: M.radio,
-    menuSegButtons: M.segButtons, menuSegment: M.segment, menuSide: M.side, menuToggle: M.toggle,
-    openMenu: M.open, placeMenu: M.place, repaintMenu: M.repaint,
+    closeMenu: M.close, menuSegment: M.segment, openMenu: M.open, placeMenu: M.place, repaintMenu: M.repaint,
   });
 
   // The art fallback chain (core/runtime-art.js SE.art)
@@ -39,16 +37,12 @@
 
   const compact = (n) => new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 }).format(n);
 
-  function hours(minutes) {
-    const h = (minutes || 0) / 60;
-    return h < 100 ? String(Math.round(h * 10) / 10) : Math.round(h).toLocaleString();
-  }
+  // Play time as the shelves say it (client/library/sort-labels.js): "12 min", "493 h"
+  const hours = (minutes) =>
+    (minutes < 60 ? `${Math.round(minutes || 0)} min` : `${Math.round(minutes / 60).toLocaleString()} h`);
 
   // A day relative to today: Today, Yesterday, n days ago, then the date
   const when = (t) => SE.day(t, { recent: true });
-
-  const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" fill-opacity=".32" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"></path></svg>';
-  const ICON_INSTALL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 
   const ICON_DOTS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
 
@@ -81,7 +75,7 @@
   }
 
   Object.assign(ns, {
-    ICON_INSTALL, ICON_PLAY, appStore,
+    appStore,
     panelMenuButton, artImg, cancelPass, client, collectionStore, compact,
     hours, imgTag, libraryArt, NARROW_AT, onImgError, onImgLoad,
     reducedMotion, schedule, setHTML, setPass, when,

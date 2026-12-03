@@ -180,7 +180,7 @@
   display: flex;
   flex: none;
   flex-direction: column;
-  width: calc(240 * var(--u));
+  width: var(--se-wf-list-w, calc(240 * var(--u)));
   padding: 0 calc(12 * var(--u));
   overflow: hidden;
   box-shadow: inset calc(-2 * var(--u)) 0 0 var(--se-wf-line-soft);
@@ -323,16 +323,24 @@
   box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--se-accent);
 }
 
-/* The board: three panels in one box */
+/* The board: its panels open under the stage, a hairline between them */
 .se-wf-board {
   display: grid;
   flex: none;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  height: calc(230 * var(--u));
+  grid-template-columns: repeat(var(--se-wf-board-cols, 3), minmax(0, 1fr));
+  /* Its margins too, where the caller gives the room it takes (the splash: --se-wf-board-h) */
+  height: calc(var(--se-wf-board-h, 261 * var(--u)) - 31 * var(--u));
   margin: calc(9 * var(--u)) calc(15 * var(--u)) calc(22 * var(--u));
   overflow: hidden;
-  border-radius: calc(10 * var(--u));
-  box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--se-wf-line-soft);
+}
+
+/* Folded: a line of its panels' names */
+.se-wf-board[data-folded] {
+  display: flex;
+  align-items: center;
+  gap: calc(24 * var(--u));
+  height: var(--se-wf-board-h, calc(50 * var(--u)));
+  margin-block: 0;
 }
 
 .se-wf-panel {
@@ -385,7 +393,7 @@
   flex: none;
   flex-direction: column;
   gap: calc(14 * var(--u));
-  width: calc(240 * var(--u));
+  width: var(--se-wf-dock-w, calc(240 * var(--u)));
   padding: calc(12 * var(--u)) calc(12 * var(--u)) 0;
   overflow: hidden;
   box-shadow: inset calc(2 * var(--u)) 0 0 var(--se-wf-line-soft);
@@ -440,6 +448,33 @@
   height: calc(25 * var(--u));
   border-radius: 23%;
   box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--se-wf-green);
+}
+
+/*
+ * The columns as the window has them, where the caller says so (the splash: --se-wf-list-w,
+ * --se-wf-dock-w, data-list and data-dock on the frame): hidden, or the dock's rail, pictures alone
+ */
+.se-wf[data-list="hidden"] > .se-wf-list,
+.se-wf[data-dock="hidden"] > .se-wf-friends {
+  display: none;
+}
+
+.se-wf[data-dock="rail"] > .se-wf-friends {
+  align-items: center;
+  padding-inline: 0;
+}
+
+.se-wf[data-dock="rail"] > .se-wf-friends .se-wf-txt,
+.se-wf[data-dock="rail"] > .se-wf-friends .se-wf-head {
+  display: none;
+}
+
+.se-wf[data-dock="rail"] .se-wf-favs {
+  flex-direction: column;
+}
+
+.se-wf[data-dock="rail"] .se-wf-friend {
+  padding-left: 0;
 }
 
 /* ---------- Other views (SE.wireframe({ view })): Store, Friend Activity, Community, Friends, Big Picture ---------- */

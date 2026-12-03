@@ -4,7 +4,8 @@
  * client/library/cover-state.js) has its picture faded and greyed, everywhere covers show
  * (Home's shelves, collections); pointed at, or open beside its hover card
  * (client/home/shelf-hover.js), it shows in full. On the picture: a filter on the box itself
- * doesn't paint. Its install button stays as it is.
+ * doesn't paint. Its install button stays as it is. Home's Favorites capsules the same
+ * (client/home/stage/panels-favorites.js).
  */
 .WYgDg9NyCcMIVuMyZ_NBC[data-se-uninstalled] img {
   filter: grayscale(.7) brightness(.55);
@@ -12,5 +13,14 @@
 }
 
 .WYgDg9NyCcMIVuMyZ_NBC[data-se-uninstalled]:is(:hover, [data-se-still], [data-se-peeked]) img {
+  filter: none;
+}
+
+.se-hs-cap[data-se-uninstalled] .se-hs-cap-img {
+  filter: grayscale(.7) brightness(.55);
+  transition: filter var(--se-dur-mid) var(--se-ease), transform var(--se-dur) var(--se-ease);
+}
+
+.se-hs-cap[data-se-uninstalled]:is(:hover, :focus-within) .se-hs-cap-img {
   filter: none;
 }

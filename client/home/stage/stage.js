@@ -9,14 +9,13 @@
   const ns = window.__seHomeStageParts;
   if (!ns) return;
   const {
-    applyStageLook, artImg, clearMarks, client, closeMenu, closePick, compact,
-    cycleSeconds, dropAllOwn, fitGrids, hours, ICON_INSTALL, ICON_PLAY, mark, NARROW_AT,
-    reducedMotion, schedule, scrollerOf, setHTML, stageSettings, when,
+    applyStageLook, artImg, clearMarks, closeMenu, compact,
+    cycleSeconds, dropAllOwn, fitGrids, hours, mark, NARROW_AT,
+    reducedMotion, schedule, scrollerOf, setHTML, stageSettings,
   } = ns;
   const { live } = ns;
 
-  const { isInstalled, navigate, run } = SE;
-  const SHORTCUT = 1073741824; // k_EAppType_Shortcut
+  const { navigate } = SE;
 
   live.scope = null;
   live.scroller = null;
@@ -67,11 +66,8 @@
     const act = actEl?.dataset.act;
     const app = live.apps[live.selected];
     if (!act || !app) return;
-    const sc = client();
     if (act === 'play') {
-      // A non-Steam game has nothing to install (no steam://install): it always runs
-      if (isInstalled(app) || app.app_type === SHORTCUT) SE.runGame(app);
-      else run(() => sc.URL.ExecuteSteamURL(`steam://install/${app.appid}`));
+      ns.playAct(app);
     } else if (act === 'page') {
       navigate(`/library/app/${app.appid}`);
     }
@@ -152,26 +148,24 @@
     title.querySelector('.se-hs-name').textContent = app.display_name || '';
 
     const ach = ns.achievementsOf(app.appid);
-    // A stat: its label over its value (the developer line's small caps), a bar under it if given
-    const stat = (label, value, { bar = '', extra = '' } = {}) =>
-      `<span class="se-hs-stat"${extra}><em>${label}</em><b>${value}</b>${bar}</span>`;
+    // A stat as the game page's play bar: its icon (stage-hero.css, by data-stat), its label over its value
+    const stat = (kind, label, value, extra = '', over = '') =>
+      `<span class="se-hs-stat" data-stat="${kind}"${extra}>${over}<em>${label}</em><b>${value}</b></span>`;
     const info = ns.infoOf(app.appid);
     const now = ns.playersOf(app.appid);
-    const { forever, recent } = ns.playtimeOf(app);
+    const { recent } = ns.playtimeOf(app);
     const parts = [];
-    if (show.hours) {
-      parts.push(stat(
-        recent ? `Played · ${SE.esc(hours(recent))} h lately` : 'Played',
-        `${SE.esc(hours(forever))}<small> h</small>`
-      ));
+    if (show.last && app.rt_last_time_played) {
+      parts.push(stat('last', 'Last played', SE.esc(ns.when(app.rt_last_time_played))));
     }
-    if (show.last && app.rt_last_time_played) parts.push(stat('Last played', SE.esc(when(app.rt_last_time_played))));
+    if (show.hours) {
+      const lately = recent ? ` title="${SE.esc(hours(recent))} in the last two weeks"` : '';
+      parts.push(stat('hours', 'Play time', SE.esc(ns.hoursText(app)), lately));
+    }
     if (ach && show.ach) {
-      const pct = Math.round((ach.got / ach.total) * 100);
-      parts.push(stat('Achievements', `${ach.got}<small> / ${ach.total}</small>`, {
-        bar: `<span class="se-hs-achbar" aria-hidden="true"><span style="width:${pct}%"></span></span>`,
-        extra: pct === 100 ? ' data-perfect' : '',
-      }));
+      const done = ach.got === ach.total;
+      const shine = '<span class="se-ach-shine" aria-hidden="true"><i></i><i></i><i></i></span>';
+      parts.push(stat('ach', 'Achievements', `${ach.got} / ${ach.total}`, done ? ' data-perfect' : '', done ? shine : ''));
     }
     const meta = live.stage.querySelector('.se-hs-meta');
     setHTML(meta, parts.join(''));
@@ -182,7 +176,7 @@
       chips.push(`<span class="se-hs-chip" data-reviews="${tone}"><b>${info.pct}%</b>${SE.esc(info.score || 'positive')}</span>`);
     }
     if (now != null && now > 0 && show.live) {
-      chips.push(`<span class="se-hs-chip" data-live><i></i><b>${SE.esc(compact(now))}</b>playing now</span>`);
+      chips.push(`<span class="se-hs-chip" data-live><b>${SE.esc(compact(now))}</b>playing now</span>`);
     }
     setHTML(live.stage.querySelector('.se-hs-chips'), chips.join(''));
 
@@ -196,10 +190,7 @@
     if (by.textContent !== byText) by.textContent = byText;
     by.hidden = !byText;
 
-    const play = live.stage.querySelector('.se-hs-play');
-    const installed = isInstalled(app);
-    setHTML(play, installed ? `${ICON_PLAY}<span>Play</span>` : `${ICON_INSTALL}<span>Install</span>`);
-    SE.mark(play, 'data-kind', installed ? 'play' : 'install');
+    ns.paintPlay?.();
   }
 
   /*
@@ -256,6 +247,8 @@
     paintGame();
     // Screenshots or the trailer behind the game now on show (stage-art.js)
     ns.paintArtMedia?.();
+    ns.paintColour?.();
+    ns.paintRest?.();
   }
 
   /*
@@ -294,7 +287,8 @@
     clearInterval(cycleTimer);
     cycleTimer = 0;
     SE.attr(live.stage, 'data-se-hs-idle', null);
-    const seconds = cycleSeconds();
+    // At rest a slower beat, where they switch at all (stage-rest.js)
+    const seconds = cycleSeconds() && (ns.restSeconds?.() || cycleSeconds());
     if (!seconds || reducedMotion.matches) return;
     live.stage?.style.setProperty('--se-hs-cycle', `${seconds}s`);
     // A fixed beat, not SE.poll: it keeps time with the thumbnail's progress bar (--se-hs-cycle),
@@ -311,7 +305,8 @@
     const idle = document.visibilityState !== 'visible' || !SE.visible(live.stage);
     SE.attr(live.stage, 'data-se-hs-idle', idle ? '' : null);
     const shown = stageSettings().nav === 'none' ? live.apps.length : stripCount();
-    if (idle || hovering || shown < 2) return;
+    // The pointer left over the stage holds the game, but not at rest: it's only lying there
+    if (idle || (hovering && !ns.restSeconds?.()) || shown < 2) return;
     select((live.selected + 1) % shown);
   }
 
@@ -360,13 +355,14 @@
   }
 
   function teardown(leaving) {
-    closePick();
     closeMenu();
     unlockScroller();
     clearMarks();
     dropAllOwn(leaving);
     ns.dropBoard(leaving);
+    ns.stopRest?.(); // first: waking selects the game, which starts its media and cycle
     ns.stopArtMedia?.();
+    ns.stopPlay?.();
     if (!leaving) appsSig = '';
     live.stage?.remove();
     clearInterval(cycleTimer);
@@ -393,10 +389,18 @@
     (!live.scroller || live.scroller === document.scrollingElement || (geo ? geo.view : live.scroller.clientHeight) >= 300);
 
   let isNarrow = false;
-  // The board's bottom margin (--se-space-5), under the glass
+  // The board's bottom margin (--se-space-5); folded, its bar's (--se-space-2)
   const BOARD_MARGIN = 24;
-  // The most of the room under the header the board takes (the stage keeps at least the rest)
-  const BOARD_SHARE = 0.32;
+  const FOLDED_MARGIN = 8;
+  // The widest the art grows with no panels under it (its line alone): the stage fills the window, and so does it
+  const HERO_FULL = '190%';
+  /*
+   * The stage's most height in a portrait window: the art's there (240% of the width at Steam's hero
+   * shape, stage-hero.css) and the game's block under it. The board follows right after, and what's
+   * left of a very tall window stays empty at its foot, not between the art and the block. Figured
+   * from the width, not the block's own height, so nothing moves from one game to the next.
+   */
+  const stageMost = (boardW) => (innerHeight > innerWidth && boardW > 0 ? Math.round(boardW * 0.78) + 552 : Infinity);
 
   // Reads only: the room under the header, the board's width and the strip's columns (read
   // here with the rest: read later, after the pass's writes, it forced a style pass of its own)
@@ -416,7 +420,7 @@
   }
 
   // Writes only, from measureStage()'s numbers: the board's height, the stage gets the rest.
-  function applyStageDimensions({ measured, boardW }, showBoard) {
+  function applyStageDimensions({ measured, boardW }, folded) {
     const now = performance.now();
 
     if (!appliedVh || measured === appliedVh) {
@@ -435,20 +439,25 @@
     const vh = appliedVh;
     /*
      * The board as tall as its capsules need (board.js's boardIdeal, from its width), but never
-     * more than BOARD_SHARE of the room, so it shrinks with a shorter window instead of leaving
+     * more than its share of the room (boardShare), so it shrinks with a shorter window instead of leaving
      * the stage to take all of it; never under its least row, and the stage the rest, never
      * under 340 px. A taller window doesn't grow it past what its capsules need: the stage
      * takes that.
      */
-    const want = Math.min(ns.boardIdeal(boardW), Math.round(vh * BOARD_SHARE));
-    const boardBox = showBoard ? Math.max(0, Math.min(Math.max(want, ns.boardLeast()), vh - 340 - BOARD_MARGIN)) : 0;
+    const room = Math.round(vh * ns.boardShare(boardW));
+    const want = Math.min(ns.boardIdeal(boardW, room), room);
+    const boardBox = ns.boardGone() ? 0 : folded ? ns.FOLD_H : Math.max(0, Math.min(Math.max(want, ns.boardLeast()), vh - 340 - BOARD_MARGIN));
     ns.sizeBoard(boardBox);
-    const boardH = boardBox ? boardBox + BOARD_MARGIN : 0;
+    const boardH = boardBox ? boardBox + (folded ? FOLDED_MARGIN : BOARD_MARGIN) : 0;
+    const stageH = Math.max(340, Math.min(vh - boardH, stageMost(boardW)));
 
     SE.cssVar(live.stage, '--se-hs-vh', `${vh}px`);
-    SE.cssVar(live.stage, '--se-hs-h', `${Math.max(340, vh - boardH)}px`);
+    SE.cssVar(live.stage, '--se-hs-h', `${stageH}px`);
+    SE.cssVar(live.stage, '--se-hs-hero-max', boardBox && !folded ? null : HERO_FULL);
     if (live.scope.hasAttribute('data-se-hs-event')) unlockScroller();
     else lockScroll();
+    // The splash draws the board at the foot: an open one from where the stage ends
+    return boardBox && !folded ? Math.max(boardH, vh - stageH) : boardH;
   }
 
   function layout() {
@@ -490,12 +499,10 @@
     if (!live.stage) live.stage = buildStage();
     if (live.stage.parentElement !== live.scope) live.scope.prepend(live.stage);
 
-    // The board; with every panel removed it goes and the stage fills the window, until the Home
-    // stage menu's Panels add one back
-    const showBoard = ns.boardLayout().panels.length > 0;
+    // The board; with every panel removed, its line with Add panels (nothing with that hidden too)
+    const folded = ns.boardLine();
     const board = ns.boardEl();
-    if (!showBoard) board.remove();
-    else if (board.previousElementSibling !== live.stage) live.stage.after(board);
+    if (board.previousElementSibling !== live.stage) live.stage.after(board);
 
     clearMarks(new Set([live.scope]));
     mark(live.scope, 'data-se-hs');
@@ -503,7 +510,7 @@
     const eventOpen = Boolean(SE.run(() => SE.mainWindow().m_history.location.state.event_to_show));
     if (eventOpen) mark(live.scope, 'data-se-hs-event');
     else SE.unmark(live.scope, 'data-se-hs-event');
-    const key = `${showBoard}|${eventOpen}|${stageSettings().nav}`;
+    const key = `${folded}|${ns.boardGone()}|${eventOpen}|${stageSettings().nav}`;
     if (key !== geoKey) {
       geoKey = key;
       geo = null;
@@ -530,15 +537,19 @@
       if (!cycleTimer) restartCycle();
     }
     setOn(true);
+    ns.startPlay?.();
+    ns.startRest?.();
 
     // Reads (kept from the last pass unless stale), then the writes they decide: sizes first,
     // then the page of panels and their fit.
     if (!geo) geo = measureStage();
     const dims = geo;
-    applyStageDimensions(dims, showBoard);
-    const fits = showBoard ? ns.paintBoard(dims.boardW) : [];
+    const boardRoom = applyStageDimensions(dims, folded);
+    const fits = ns.paintBoard(dims.boardW);
     fitGrids(fits);
     fitStrip();
+    ns.keepDrawn(boardRoom, live.stage.style.getPropertyValue('--se-hs-hero-max'), ns.boardShare(dims.boardW));
+    ns.paintColour?.();
   }
 
   /** destroy(): let go of the stage element. */

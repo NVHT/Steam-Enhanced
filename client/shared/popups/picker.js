@@ -211,7 +211,7 @@
   }
 
   // The header's count and the footer's rows: Show all / Show none, or Clear (a choice that
-  // replaces something when it has any: the Favorites panel's games)
+  // replaces something when it has any)
   function paintPickFoot() {
     if (!pickEl || pickOpts.single) return;
     if (pickOpts.count) {

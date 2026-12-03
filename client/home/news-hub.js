@@ -1,5 +1,7 @@
 /*
- * Demand-paged News Hub feed for Library Home What's New carousel.
+ * Demand-paged News Hub feed for Library Home What's New carousel, and through it the theme's own
+ * What's New and Announcements (SE.news). It stands in for Steam's list, so it applies Steam's
+ * What's New choices itself: show less / more from a game, only product updates, hidden games.
  */
 ((SE) => {
   const { C } = SE;
@@ -8,6 +10,14 @@
   const WINDOW_SECONDS = 7 * 24 * 60 * 60;
   const CARD_BATCH = 24;
   const ACTIVE_MS = 800;
+  // Steam's event types. Only product updates: small, regular and major updates
+  const UPDATE_TYPES = new Set([12, 13, 14]);
+  // All that shows of a game shown less: its release, major updates and DLC
+  const LESS_TYPES = new Set([10, 14, 15]);
+  // A post of a game shown more sorts as if it were this much newer
+  const MORE_LEAD = 12 * 60 * 60;
+  // Batches loaded on top of the first, per refresh, when the choices leave less than one to show
+  const MAX_REFILLS = 8;
   const EVENT_TYPES = '9,10,11,12,13,14,15,16,20,21,22,23,24,25,26,27,28,29,31,32,34,35';
   const CAROUSEL_SELECTOR = `.${C.EventRowCarousel}, [class*="EventRowCarousel"]`;
   const CONTAINER_SELECTOR = `.${C.UpdatesContainer}`;
@@ -20,7 +30,18 @@
     loaded: false,
     stopped: false,
     requests: 0,
+    refills: 0,
+    refilling: false,
     activeUntil: 0,
+    // The next batch, for the theme's What's New nearing its last page (SE.news.changed tells it's
+    // in): only posts it shows, wants(type) its own filter
+    more: (wants) => {
+      if (canLoad() && state.waiting(wants)) pumpFeed(true, wants);
+    },
+    // Your games' posts listed but not loaded yet, for the theme's What's New's total
+    waiting: (wants) => wantedDocuments(wants).length,
+    // A game's lead in seconds (MORE_LEAD, or none): the theme's What's New sorts with it too
+    lead: (appid) => (appsShowing('More').includes(Number(appid)) ? MORE_LEAD : 0),
   });
 
   const savedCaps = new Map();
@@ -55,16 +76,55 @@
     return entry.time >= current - WINDOW_SECONDS && entry.time <= current;
   };
 
-  const visibleModels = () =>
-    [...state.events.values()]
-      .filter(entry => isWithinWindow(entry) && !skippedGids.has(String(entry.model.GID)))
-      .sort((a, b) => b.time - a.time)
+  // The games shown 'Less' or 'More' (Steam's events store)
+  const appsShowing = (which) => SE.run(() => eventStore[`GetAppsShowing${which}`]()) || [];
+
+  // What Steam's choices let through. Steam's official posts (not from the library feed) always pass
+  function choiceFilter() {
+    const less = new Set(appsShowing('Less'));
+    const onlyUpdates = Boolean(SE.run(() => owner.settingsStore.clientSettings.library_whats_new_show_only_product_updates));
+    const collections = SE.global('collectionStore');
+    return ({ library, appid, type }) => {
+      if (!library) return true;
+      if (onlyUpdates && !UPDATE_TYPES.has(type)) return false;
+      if (less.has(appid) && !LESS_TYPES.has(type)) return false;
+      return !SE.run(() => collections.BIsHidden(appid));
+    };
+  }
+
+  function visibleModels() {
+    const chosen = choiceFilter();
+    return [...state.events.values()]
+      .filter(entry => isWithinWindow(entry) && !skippedGids.has(String(entry.model.GID)) && chosen(entry))
+      .map(({ time, model }) => ({ model, rank: time + state.lead(model.appid) }))
+      .sort((a, b) => b.rank - a.rank)
       .map(entry => entry.model);
+  }
+
+  const canLoad = () =>
+    state.loaded && !state.refilling && !state.busy && !state.error && !state.stopped && !isFeedExhausted();
+
+  // The choices left less than a batch to show: load the next one
+  function refill(shown) {
+    if (shown >= CARD_BATCH || state.refills >= MAX_REFILLS || !canLoad()) return;
+    state.refills++;
+    // Several readers ask in one go: one batch for them all
+    state.refilling = true;
+    queueMicrotask(() => {
+      state.refilling = false;
+      pumpFeed(true);
+    });
+  }
 
   const pendingDocuments = () =>
     [...state.documents.entries()]
       .filter(([id, doc]) => !state.events.has(id) && isWithinWindow(doc))
       .sort((a, b) => b[1].time - a[1].time);
+
+  function wantedDocuments(wants) {
+    const chosen = choiceFilter();
+    return pendingDocuments().filter(([, doc]) => doc.library && chosen(doc) && wants(doc.type));
+  }
 
   const isFeedExhausted = () => state.feeds.every(feed => feed.done) && !pendingDocuments().length;
   const isUserActive = () => Date.now() < state.activeUntil;
@@ -233,7 +293,9 @@
       }
       const id = String(doc.unique_id);
       if (!state.documents.has(id)) newlyAdded++;
-      state.documents.set(id, { time });
+      // In both feeds: Steam's official one keeps it
+      const library = feed.key === 'library' && state.documents.get(id)?.library !== false;
+      state.documents.set(id, { time, library, appid: Number(doc.appid), type: Number(doc.event_type) });
       feed.ids.add(id);
     }
 
@@ -250,7 +312,7 @@
     }
   }
 
-  async function pumpFeed(initial = false) {
+  async function pumpFeed(initial = false, wants = null) {
     if (state.busy || state.stopped || (!initial && (!isUserActive() || !isScrolledNearEnd()))) {
       return;
     }
@@ -275,7 +337,7 @@
       }
       if (!canContinue()) return;
 
-      const batch = pendingDocuments().slice(0, CARD_BATCH);
+      const batch = (wants ? wantedDocuments(wants) : pendingDocuments()).slice(0, CARD_BATCH);
       const missingIds = batch.map(([id]) => id).filter(id => !partnerStore.GetClanEventModel(id));
       if (missingIds.length) {
         if (!canContinue()) return;
@@ -296,11 +358,32 @@
       state.busy = false;
       if (!state.stopped) {
         notifyEventStore();
+        SE.news?.changed();
         patchNativeCap();
         if (!state.error && !isFeedExhausted() && isUserActive() && isScrolledNearEnd()) {
           queueMicrotask(() => pumpFeed());
         }
+        if (!state.error) queueMicrotask(listRest);
       }
+    }
+  }
+
+  /*
+   * The rest of the week's list for your games (no posts loaded), so waiting() counts them all.
+   * Failed, it isn't tried again until the next refresh: the total is then of what's listed.
+   */
+  async function listRest() {
+    const feed = state.feeds.find(({ key }) => key === 'library');
+    if (!feed || feed.done || feed.listFailed || state.busy || state.stopped) return;
+    state.busy = true;
+    try {
+      while (!feed.done && !state.stopped) await fetchFeedPage(feed);
+    } catch (err) {
+      feed.listFailed = true;
+      console.warn('[Steam Enhanced News Hub]', err);
+    } finally {
+      state.busy = false;
+      if (!state.stopped) SE.news?.changed();
     }
   }
 
@@ -326,6 +409,7 @@
     state.events.clear();
     state.documents.clear();
     state.loaded = false;
+    state.refills = 0;
     state.activeUntil = 0;
     state.feeds = [{ key: 'steam', cursor: state.end, pageSize: 50, done: false, ids: new Set() }];
     if (ownedLibraryAppIds().size) {
@@ -374,11 +458,13 @@
     };
     wrappers.takeovers = () => [];
     wrappers.status = function () {
+      const eventsToShow = visibleModels();
+      refill(eventsToShow.length);
       return {
         ...originals.status.call(this),
         bEventsLoaded: state.loaded || state.error,
         bInitialLoadPending: state.busy && !state.loaded,
-        eventsToShow: visibleModels(),
+        eventsToShow,
         takeoverEvents: [],
       };
     };
@@ -398,6 +484,8 @@
     let refreshedAt = performance.now();
     refreshTimer = SE.poll(() => {
       if (!homeScope() || performance.now() - refreshedAt < REFRESH_MS - 1000) return;
+      // The theme's What's New on a later page: a refresh would take it away
+      if (document.querySelector('.se-hs-news .se-news-track')?.scrollLeft > 1) return;
       refreshedAt = performance.now();
       notifyEventStore();
       patchNativeCap();

@@ -1,22 +1,8 @@
 /*
- * The Home's own rows in its settings menus (the stage's, opened by a right click on the title
- * bar's Home switch, client/header/header-actions.js, and each board panel's ⋯): the menu
+ * The Home's own rows in its settings menus (Panels, opened by a right click on the
+ * title bar's Home switch, client/header/header-actions.js, and each board panel's ⋯): the menu
  * itself is client/shared/popups/menu.css.
  */
-/* On/off rows two to a row (the stage's Details) */
-.se-hs-mn-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px var(--se-space-1);
-}
-
-/* The collections to choose from (the stage's "A collection", the Favorites panel's) */
-.se-hs-mn-colls {
-  max-height: 200px;
-  overflow-y: auto;
-  margin-left: calc(var(--se-icon-glyph) + var(--se-space-2));
-}
-
 /*
  * A panel's width in its menu's header (board.js): each choice a picture of the board's 12
  * columns, a hairline bar filled to the panel's share (--se-hs-w), lit when set
@@ -43,7 +29,7 @@
 }
 
 /*
- * The Home stage menu's Panels (stage-settings.js): in their order on Home, each row with a
+ * The Panels menu's rows (stage-settings.js): in their order on Home, each row with a
  * grip; any part of a row drags it, the row lifting and following the pointer.
  */
 .se-hs-mn-panels {

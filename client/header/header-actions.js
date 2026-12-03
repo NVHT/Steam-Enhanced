@@ -683,8 +683,8 @@
   /*
    * Home: a switch beside Friends & Chat between the theme's Home stage and Steam's own Home
    * (the Home setting, client/shared/settings/settings.js; client/home/stage/home-mode.js), its state the
-   * line under the icon as Friends & Chat shows the dock's. A right click opens the Home stage's
-   * own settings menu while the stage shows (client/home/stage/stage-settings.js).
+   * line under the icon as Friends & Chat shows the dock's. A right click shows or hides
+   * the board's + while the stage shows (client/home/stage/board.js openHomeMenu).
    */
   const homeOn = () => SE.settings?.get('home') !== 'steam';
   function onHome() {
@@ -693,7 +693,7 @@
   function onHomeMenu(event) {
     event.preventDefault();
     const stage = window.__seHomeStageParts;
-    if (homeOn() && stage?.live?.stage) stage.openStageMenu(homeButton);
+    if (homeOn() && stage?.live?.stage) stage.openHomeMenu(homeButton);
   }
   function syncHomeButton() {
     const friends = proxies.get('friends')?.button;

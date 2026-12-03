@@ -4,26 +4,24 @@
  * Renders the featured games in a full-bleed hero carousel with game logo,
  * store review summary, live player count, playtime/achievement counters,
  * Play/Install action button, and a strip of thumbnails or dots. Below the
- * stage, the board's panels (Favorites, Collections, Recently added, Friend activity) on
- * pages, as tall as nine capsules need. Steam's own Home stays mounted, never drawn.
+ * stage, the board's panels (Favorites, What's New), on pages. Steam's own Home stays mounted, never drawn.
  *
- * Controlled by the stage's own settings (stage-settings.js, kept in localStorage): the Home
- * stage menu, which also switches to Steam's own Home (home-mode.js) and adds or removes the
- * board's panels (none: the stage fills the window).
+ * Controlled by the theme's settings (stage-settings.js), the Home switch (home-mode.js) and the
+ * Panels menu, which adds or removes the board's panels (none: the stage fills the window).
  *
  * Plain scripts, listed part by part in client/loader.js and run in this order, sharing
  * window.__seHomeStageParts (values parts reassign live on its `live`): util.js
- * (shared helpers), tray.js (panel shell, Favorites, Collections), picks.js, stage-settings.js
- * (the stage's settings and the Steam Enhanced | Steam switch), panels-library.js, panels-community.js and panels-news.js (more panels), board.js (the board, its
+ * (shared helpers), tray.js (what panels share), picks.js (what's read from the library), stage-settings.js
+ * (the stage's settings and the Panels menu), paged.js (a panel in pages), game-card.js (a game's hover card), panels-favorites.js, panels-news.js (What's New), board-drag.js (a panel dragged by its heading), board-resize.js (the divider between two), board.js (the board, its
  * pages, adding and removing panels and each panel's ⋯ menu), home-mode.js (which Home shows),
- * stage.js (the stage and the layout pass), stage-art.js (the stage's background art), data.js, and this one, main.js, which watches Home, runs one layout pass per frame and undoes
+ * stage.js (the stage and the layout pass), play-state.js (its main button's states), stage-art.js (the stage's background art), stage-colour.js (Game colours on Home), stage-rest.js (Home at rest), data.js, and this one, main.js, which watches Home, runs one layout pass per frame and undoes
  * everything in destroy().
  */
 ((SE) => {
   const ns = window.__seHomeStageParts;
   if (!ns) return;
   const {
-    cancelPass, forgetStage, layout, placePick, reducedMotion,
+    cancelPass, forgetStage, layout, reducedMotion,
     restartCycle, schedule, select, setOn, setPass, teardown,
   } = ns;
   const { live } = ns;
@@ -96,7 +94,6 @@
 
   function onResize() {
     scheduleSize(null);
-    placePick();
   }
 
   function onMutate() {
@@ -149,6 +146,11 @@
       teardown();
       live.newsOff?.(); // What's New's news listener (panels-news.js)
       live.newsOff = null;
+      ns.paged.drop();
+      ns.stopFavorites();
+      live.newsMenu?.release();
+      live.newsMenu = null;
+      ns.stopColour?.();
       ns.stopParallax(); // after teardown(): its stopArtMedia() queues a centring frame
       setOn(false);
       ns.stopStageSettings?.();

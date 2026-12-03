@@ -340,5 +340,5 @@
     py = 0;
   }
 
-  Object.assign(ns, { paintArtMedia, stopArtMedia, startParallax, stopParallax });
+  Object.assign(ns, { mediaOf, paintArtMedia, stopArtMedia, startParallax, stopParallax });
 })(window.__se);

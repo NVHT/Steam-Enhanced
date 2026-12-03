@@ -1,74 +1,223 @@
 /*
- * A board panel of news (board.js adds it to its list): What's New, the news of your games that
- * Steam's own Home shows (SE.news, client/shared/news-feed.js), one row per item with its
- * picture, title, game and age; a row opens the item as Steam does. Not on the board until
- * turned on in the Home stage menu.
+ * A board panel of news (board.js adds it to its list): What's New, your games' news as Steam's own
+ * Home row has it (SE.news, client/shared/news-feed.js; the list is the theme's News Hub feed,
+ * client/home/news-hub.js), as the game page's news cards
+ * (client/game-page/news.css) made small: a picture, its age on it, beside the game and the title,
+ * four down (eight or more in a portrait window, by its height) and 2, 4 or 6 across by the panel's width, newest across the rows, in pages (paged.js).
+ * A card opens the item as Steam does; its right-click menu shows less or more from
+ * its game (Steam's own choice). Not on the board until turned on in the Panels menu.
  */
 ((SE) => {
   const ns = window.__seHomeStageParts;
   if (!ns) return;
-  const { imgTag, ownPanel, panelMenuButton } = ns;
+  const { imgTag, ownPanel, paged } = ns;
   const { live } = ns;
 
-  const LIST = 30; // rows painted; the list scrolls
   const KEEP_MS = 5000; // the board repaints on every Home change: the items are read at most this often
 
   // SE.news tells of new items; the board repaints then. This file run again lets go first.
   live.newsOff?.();
   live.newsOff = null;
   const listen = () => {
-    live.newsOff ??= SE.news?.onChange(() => ns.schedule()) || null;
+    live.newsOff ??= SE.news?.onChange(() => {
+      cache.read = null;
+      ns.schedule();
+    }) || null;
   };
 
+  // The kinds of post its ⋯ menu turns on and off: a live stream counts as an event, any other type
+  // as news. By Steam's type alone, which the feed's list has before a post is loaded
+  const KINDS = { updates: 'Updates', releases: 'Releases', sales: 'Sales', events: 'Events', news: 'News' };
+  const kindOf = (type) => {
+    const kind = SE.news.TYPE_KIND[type];
+    return kind === 'streams' ? 'events' : KINDS[kind] ? kind : 'news';
+  };
+  const panel = () => ns.boardLayout().panels.find((p) => p.type === 'whatsnew');
+  const kindsOff = () => Object.keys(KINDS).filter((kind) => panel()?.opts[kind] === 'off');
+  const wants = (type) => panel()?.opts[kindOf(type)] !== 'off';
+  const more = () => window.__seNewsHub?.more(wants);
+
   // Your games' news only (Steam's official posts are the rail's Announcements'), newest first
-  const cache = { at: 0, read: null };
+  const cache = { at: 0, read: null, off: '' };
   const read = () => {
-    if (cache.read && Date.now() - cache.at < KEEP_MS) return cache.read;
+    const off = kindsOff().join();
+    if (cache.read && cache.off === off && Date.now() - cache.at < KEEP_MS) return cache.read;
+    cache.off = off;
     const all = SE.run(() => SE.news.items()) || { items: [], loading: false };
-    const items = all.items.filter((it) => it.ev && it.kind !== 'steam').slice(0, LIST);
-    cache.read = { items, loading: all.loading };
+    // A game shown more leads, as in the feed
+    const items = all.items
+      .filter((it) => it.ev && it.kind !== 'steam' && wants(Number(it.ev.type)))
+      .map((it) => ({ it, rank: it.t + (window.__seNewsHub?.lead(it.ev.appid) || 0) }))
+      .sort((a, b) => b.rank - a.rank)
+      .map(({ it }) => it);
+    // The week's: the ones loaded, and those the feed has only listed yet
+    const hub = window.__seNewsHub;
+    const waiting = (!all.loading && hub?.waiting(wants)) || 0;
+    cache.read = {
+      items,
+      cards: items.map(cardHTML),
+      total: items.length + waiting,
+      loading: all.loading || (waiting > 0 && !hub.error),
+    };
     cache.at = Date.now();
     return cache.read;
   };
 
-  const rowHTML = (it) => {
-    const meta = [it.game, it.t ? SE.ago(it.t) : ''].filter(Boolean).map(SE.esc).join(' · ');
-    // Its picture, else its game's header (a news item without one names Steam's root-relative
-    // copy, which this window can't load): the next tried when one fails (ownPanel's listeners)
+  // Its picture, else its game's header (a news item without one names Steam's root-relative copy,
+  // which this window can't load): the next tried when one fails (ownPanel's listeners)
+  const cardHTML = (it) => {
     const appid = Number(it.ev?.appid) || 0;
     const own = /^https?:/.test(it.img || '') ? [it.img] : [];
     const urls = [...own, ...(appid ? SE.run(() => SE.headerURLs(appid, SE.appStore())) || [] : [])];
-    const art = `<span class="se-hs-nart">${urls.length ? imgTag(urls, '') : ''}</span>`;
+    const app = appid ? SE.run(() => SE.appStore().GetAppOverviewByAppID(appid)) : null;
+    const icons = (app && SE.run(() => SE.iconURLs(app))) || [];
     return (
-      `<div class="se-hs-nitem" role="listitem"><button type="button" class="se-hs-nmain" data-key="${SE.esc(it.key)}">` +
-      `${art}<span class="se-hs-ntext"><b>${SE.esc(it.title)}</b><small>${meta}</small></span></button></div>`
+      `<button type="button" class="se-news-card" data-key="${SE.esc(it.key)}">` +
+      `<span class="se-news-art">${urls.length ? imgTag(urls, 'se-news-img') : ''}<span class="se-news-tag"></span></span>` +
+      `<span class="se-news-kind">${icons.length ? imgTag(icons, 'se-hs-nicon') : ''}<span>${SE.esc(it.game)}</span></span><span class="se-news-title">${SE.esc(it.title)}</span></button>`
     );
   };
 
+  // Four down, and across by the panel's width: 2, 4 or 6 for 4, 8 or 12 of the board's columns,
+  // fewer where a card would be narrower than CARD_W. A row is as tall as its picture (two fifths
+  // of the card wide, 128 px at most); a shorter panel shrinks it to its words, then drops rows
+  const CARD_W = 230;
+  const rowsMost = () => (innerHeight > innerWidth ? Math.max(8, Math.floor(innerHeight / 240)) : 4); // a portrait window has the height for more
+  const GAP = 16; // stage-panels.css: the gap between columns (--se-space-4)
+  const ROW_GAP = 12; // and between rows (--se-space-3)
+  const WORDS = 58; // a card's kind and two lines of title
+  const PICTURE = 72;
+  const across = (width) => {
+    return Math.max(1, Math.min(Math.floor((panel()?.span || 4) / 2), Math.floor((width + GAP) / (CARD_W + GAP))));
+  };
+  const rowH = (width) => {
+    const cols = across(width);
+    const picture = ((width - GAP * (cols - 1)) / cols) * 0.4 * (9 / 16);
+    return Math.max(WORDS, Math.min(PICTURE, Math.floor(picture)));
+  };
+  const cardsH = (row, rows) => rows * row + (rows - 1) * ROW_GAP;
+  // The rows its items fill (all of them until the news is in)
+  const rowsFilled = (width) => Math.min(rowsMost(), Math.ceil(read().items.length / across(width)) || rowsMost());
+
+  // The track's own size (tray.js fitGrids): writes only
+  function fitNews(entry, { W, H }) {
+    if (!(W > 0 && H > 0)) return;
+    let rows = rowsMost();
+    while (rows > 1 && cardsH(WORDS, rows) > H + 1) rows--;
+    const row = Math.min(rowH(W), Math.floor((H + 1 - (rows - 1) * ROW_GAP) / rows));
+    paged.place(entry, { W, cols: across(W), rows, row, gap: GAP });
+  }
+
+  // A card's right-click menu: Steam's show less / more from its game, or back to usual
+  function onNewsMenu(e, items) {
+    const card = e.target.closest('[data-key]');
+    const it = card && items?.find((item) => String(item.key) === card.dataset.key);
+    const choice = it && SE.layer?.menu && SE.run(() => SE.news.priority(it));
+    if (!choice) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const name = it.game || 'this game';
+    const rows = [];
+    if (choice.less) rows.push({ label: `Show less from ${name}`, hint: 'Only its release, major updates and DLC', icon: '--se-icon-minus', run: choice.less });
+    if (choice.more) rows.push({ label: `Show more from ${name}`, hint: 'Its posts come sooner', icon: '--se-icon-plus', run: choice.more });
+    if (choice.usual) rows.push({ label: `Show ${name} as usual`, hint: 'No longer less or more', icon: '--se-icon-restore', run: choice.usual });
+    // From the keyboard's menu key the event may have no pointer: the menu opens on the card
+    const r = card.getBoundingClientRect();
+    const [x, y] = e.clientX || e.clientY ? [e.clientX, e.clientY] : [r.left, r.bottom];
+    live.newsMenu?.release();
+    live.newsMenu = SE.layer.menu(rows, (w, h) => ({
+      left: Math.max(0, Math.min(x, innerWidth - w)),
+      top: y + h <= innerHeight ? y : Math.max(0, y - h),
+    }));
+  }
+
+  /*
+   * The feed's next batch is asked for once the last card is within a page of the one showing.
+   * entry.near keeps it, for a batch that brought nothing to show (drawCards asks again; the feed
+   * stops at its end).
+   */
+  function onNear(entry, near) {
+    entry.near = near;
+    if (near) more();
+  }
+
+  // The cards: ones added at the end join those drawn (which keep their pictures), else all anew
+  function drawCards(entry, track, cards, loading) {
+    const before = entry.drawn || [];
+    const kept = before.length > 0 && before.length <= cards.length && before.every((html, i) => html === cards[i]);
+    if (kept && before.length === cards.length) {
+      if (entry.near) more();
+      return;
+    }
+    // None loaded of the kinds on: the feed may have some listed
+    if (!cards.length) more();
+    const none = kindsOff().length ? 'No news of the kinds turned on this week' : 'No news from your games this week';
+    const empty = cards.length ? '' : loading ? 'Loading news…' : none;
+    if (empty && empty === entry.empty) return;
+    entry.drawn = cards;
+    entry.empty = empty;
+    if (kept) track.insertAdjacentHTML('beforeend', cards.slice(before.length).join(''));
+    else track.innerHTML = cards.join('') || `<span class="se-hs-empty">${empty}</span>`;
+    entry.near = false;
+    paged.drawn(entry, (near) => onNear(entry, near));
+  }
+
   function paintNews(cell) {
     listen();
-    const entry = ownPanel(cell, 'se-hs-news', (el, self) => {
-      el.innerHTML =
-        `<div class="se-hs-ohead"><span class="se-hs-nh">What's New</span>${panelMenuButton("What's New")}</div>` +
-        '<div class="se-hs-list" role="list"></div>';
+    const entry = ownPanel(cell, 'se-hs-news se-hs-paged', (el, self) => {
+      el.innerHTML = paged.html("What's New", { prev: 'Newer news', next: 'Older news', back: 'Back to the newest' });
+      paged.wire(self);
       el.addEventListener('click', (e) => {
-        const row = e.target.closest('[data-key]');
-        const it = row && self.items?.find((item) => String(item.key) === row.dataset.key);
+        if (paged.onClick(self, e)) return;
+        const card = e.target.closest('[data-key]');
+        const it = card && self.items?.find((item) => String(item.key) === card.dataset.key);
         if (it) SE.run(() => SE.news.open(it));
       });
+      el.addEventListener('contextmenu', (e) => onNewsMenu(e, self.items));
     });
-    const { items, loading } = read();
+    const { items, cards, total, loading } = read();
     entry.items = items;
-    const html = items.map(rowHTML).join('');
-    const sig = `${loading}|${html}`;
-    if (entry.sig !== sig) {
-      entry.sig = sig;
-      entry.el.querySelector('.se-hs-list').innerHTML =
-        html || `<span class="se-hs-empty">${loading ? 'Loading news…' : 'No news from your games this week'}</span>`;
-    }
-    // Scrolls rather than fits: nothing to fit once measured
-    return { entry, grid: entry.el.querySelector('.se-hs-list'), fit: () => {} };
+    entry.total = total;
+    const track = entry.el.querySelector('.se-news-track');
+    drawCards(entry, track, cards, loading);
+    // Kinds turned on or off: from the first page again
+    if (entry.off !== undefined && entry.off !== cache.off) paged.toStart(entry);
+    entry.off = cache.off;
+    // The ages change by the minute: their words alone, so the cards keep their place and pictures.
+    // Without "ago" ("9 h"): the tag covers less of the picture
+    track.querySelectorAll('.se-news-tag').forEach((tag, i) => {
+      SE.setText(tag, items[i]?.t ? SE.ago(items[i].t).replace(/ ago$/, '') : '');
+    });
+    return { entry, grid: track, fit: fitNews };
   }
+
+  /*
+   * Steam's What's New settings, opened by its own What's New row (a React component Steam's
+   * Home keeps mounted under the stage; the dialog itself isn't exported). It reads only the
+   * clicked element's window from the event.
+   */
+  const STEPS = 3000;
+  function steamRow() {
+    const stack = [SE.liveFiber(live.scope)?.child];
+    for (let i = 0; stack.length && i < STEPS; i++) {
+      const fiber = stack.pop();
+      if (!fiber) continue;
+      if (typeof fiber.stateNode?.OpenWhatsNewSettings === 'function') return fiber.stateNode;
+      stack.push(fiber.sibling, fiber.child);
+    }
+    return null;
+  }
+  function settingsLink() {
+    const row = steamRow();
+    return row && {
+      name: "What's New settings",
+      icon: 'sliders',
+      run: () => row.OpenWhatsNewSettings({ currentTarget: document.body }),
+    };
+  }
+
+  // How many there are, in the heading and the folded board (board.js)
+  const newsBrief = () => String(read().total || '');
 
   /* ---------- Its place on the board (board.js) ---------- */
 
@@ -77,7 +226,14 @@
       name: "What's New",
       desc: "Your games' news, as Steam's Home shows it",
       span: 4,
-      opts: {},
+      opts: Object.fromEntries(Object.keys(KINDS).map((kind) => [kind, [['on', 'On'], ['off', 'Off']]])),
+      labels: KINDS,
+      icons: { updates: 'workshop', releases: 'games', sales: 'tag', events: 'calendar', news: 'news' },
+      brief: newsBrief,
+      link: settingsLink,
+      // The height its cards take in a panel this wide, up to `most` (boardIdeal)
+      ideal: (width, most) => Math.min(most, cardsH(rowH(width), rowsFilled(width))),
+      share: 0.5, // of the room under the header: four rows need more than the board's own (boardShare)
       paint: paintNews,
     },
   };

@@ -128,6 +128,16 @@
     return excerpt.length > 320 ? excerpt.slice(0, 320).trimEnd() + '…' : excerpt;
   }
 
+  // A post's excerpt, made once (a week of posts is listed again on every read)
+  const excerpts = new WeakMap();
+  function excerptFor(ev, lang, title, game) {
+    const kept = excerpts.get(ev);
+    if (kept?.title === title && kept.game === game) return kept.text;
+    const text = excerptOf(run(() => ev.GetSummaryWithFallback(lang, 320)), title, game);
+    if (text) excerpts.set(ev, { title, game, text });
+    return text;
+  }
+
   // One key per post, the same for its native event and its feed copy: what dedupes them, and
   // what a reader marks as read.
   const keyOf = (game, title) =>
@@ -177,7 +187,7 @@
       game,
       icon: (app && run(() => appStore().GetIconURLForApp(app))) || '',
       kind: source ? 'steam' : eventKind(ev, title, game),
-      excerpt: excerptOf(run(() => ev.GetSummaryWithFallback(lang, 320)), title, game),
+      excerpt: excerptFor(ev, lang, title, game),
       ev,
       t: publishedAt(ev),
     };
@@ -322,10 +332,11 @@
     const events = store ? run(() => store.GetWhatsNewEvents()) : null;
     const loading = Boolean(events && !events.bEventsLoaded && events.bInitialLoadPending);
     const lang = language();
+    const keys = new Set();
+    // Once each: Steam adds its takeover events again on every refetch
     const all = [...(events?.takeoverEvents || []), ...(events?.eventsToShow || [])]
       .map((ev) => eventItem(ev, lang))
-      .filter((it) => it.title);
-    const keys = new Set(all.map((it) => it.key));
+      .filter((it) => it.title && !keys.has(it.key) && keys.add(it.key));
     for (const it of officialItems()) {
       if (!keys.has(it.key)) all.push(it);
     }
@@ -334,6 +345,33 @@
     // would be a request per game
     for (const it of all) it.avatar = it.kind === 'steam' ? avatarOf(it.clan) : '';
     return { items: all, loading };
+  }
+
+  /*
+   * Steam's show less / more for a post's game, as the News Hub feed applies it (client/home/
+   * news-hub.js): { less, more } while the game has neither, { usual } to take one back; each a
+   * function. Steam reads its lists again after a change, with no word of when they're in: the
+   * listeners are told a moment later.
+   */
+  const REREAD_MS = 2000;
+  let reread = 0;
+  function priority(it) {
+    const store = eventsStore();
+    const appid = Number(it?.ev?.appid) || 0;
+    if (!appid || typeof store?.LowerAppPriorityForApp !== 'function') return null;
+    const change = (method) => () => {
+      Promise.resolve(run(() => store[method](appid)))
+        .then(() => {
+          if (state.destroyed) return;
+          clearTimeout(reread);
+          reread = setTimeout(notify, REREAD_MS);
+        })
+        .catch(() => { /* Steam's request failed: its choice stays as it was */ });
+    };
+    const set = ['GetAppsShowingLess', 'GetAppsShowingMore'].some((list) => run(() => store[list]().includes(appid)));
+    return set
+      ? { usual: change('ResetUserAppPriorityForApp') }
+      : { less: change('LowerAppPriorityForApp'), more: change('RaiseAppPriorityForApp') };
   }
 
   const NEWS_HUB = 'https://store.steampowered.com/news/collection/library/';
@@ -418,7 +456,10 @@
     openRequest++;
   };
 
-  /** fn runs whenever Steam's official news or a group's avatar comes in; returns the unsubscribe. */
+  /**
+   * fn runs whenever Steam's official news, a group's avatar or the News Hub feed (it calls
+   * changed()) comes in; returns the unsubscribe.
+   */
   function onChange(fn) {
     listeners.add(fn);
     return () => listeners.delete(fn);
@@ -426,11 +467,12 @@
 
   state.destroy = () => {
     state.destroyed = true;
+    clearTimeout(reread);
     cancelOpen();
     listeners.clear();
     delete SE.news;
   };
 
   // language, publishedAt, TYPE_KIND: for a game's own posts (client/game-page/news.js)
-  SE.news = { KINDS, TYPE_KIND, items, open, openHub, cancelOpen, onChange, language, publishedAt };
+  SE.news = { KINDS, TYPE_KIND, items, open, openHub, cancelOpen, onChange, changed: notify, priority, language, publishedAt };
 })(window.__se);

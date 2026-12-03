@@ -82,7 +82,7 @@
     return null;
   }
 
-  const INFO_KEY = 'se-home-info';
+  const INFO_KEY = 'se-home-info-2';
   const INFO_DAYS = 7;
   const infoCache = (() => {
     try {
@@ -92,8 +92,10 @@
     }
   })();
   try {
+    // Earlier caches, the second without the full descriptions
     localStorage.removeItem('se-home-desc');
-  } catch { /* storage refused: the old entry stays, unused */ }
+    localStorage.removeItem('se-home-info');
+  } catch { /* storage refused: the old entries stay, unused */ }
 
   const infoAsked = new Set();
   let langAsk = null;
@@ -110,6 +112,24 @@
     return el.value;
   }
 
+  // The first sentences of a store page's full description, its pictures, headings and tags out: an
+  // older game (Half-Life, Portal) has no short one there
+  const FULL_MOST = 400;
+  const FULL_LEAST = 120;
+  function fromFull(bbcode) {
+    const text = decode(
+      String(bbcode || '')
+        .replace(/\[(img|video|previewyoutube|h[1-6])\b[^\]]*\][\s\S]*?\[\/\1\]/gi, ' ')
+        .replace(/\[\/?[a-z*][^\]]*\]/gi, ' ')
+    )
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (text.length <= FULL_MOST) return text;
+    const start = text.slice(0, FULL_MOST);
+    const sentences = /^.*(?:[.!?](?=\s)|[。！？])/.exec(start)?.[0] || '';
+    return sentences.length >= FULL_LEAST ? sentences : `${start.replace(/\s+\S*$/, '')}…`;
+  }
+
   function infoOf(id) {
     const hit = infoCache[id];
     if (hit && Date.now() - hit.at < INFO_DAYS * 864e5) return hit;
@@ -122,7 +142,7 @@
           ids: [{ appid: id }],
           // GetItems answers nothing without a country and the Steam realm
           context: { language: lang, country_code: 'US', steam_realm: 1 },
-          data_request: { include_basic_info: true, include_release: true, include_reviews: true },
+          data_request: { include_basic_info: true, include_release: true, include_reviews: true, include_full_description: true },
         };
         return fetch(
           `https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=${encodeURIComponent(JSON.stringify(input))}`,
@@ -140,7 +160,7 @@
           at: Date.now(),
           text: decode(String(b.short_description || ''))
             .replace(/\s+/g, ' ')
-            .trim(),
+            .trim() || fromFull(item.full_description_bbcode),
           dev: (b.developers || [])
             .map((d) => d?.name)
             .filter(Boolean)

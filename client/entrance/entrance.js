@@ -9,6 +9,9 @@
  *   loading  the last played game's art in the box where Home's stage sits on the
  *            wireframe Library (SE.wireframe, alive and busy), its art blurred round it, "Welcome back", its
  *            logo and name, one Library bar creeping toward 90%
+ *            The wireframe's game list and Friends dock are drawn as they'll open (hidden, the
+ *            dock's rail, their widths: SE.columns), so the art's box is in the stage's place;
+ *            under it the board as Home last drew it (DRAWN_KEY, client/home/stage/board.js)
  *   ready    the bar fills, runs into gold and shines, the spinner gives way to a tick, "Ready"
  *   leave    everything but the art fades off the built Library, while the art moves into the
  *            real stage's art box (.se-hs-stage .se-hs-art), drawn with the stage's own art
@@ -80,6 +83,18 @@
   let view = viewOf(SE.run(() => localStorage.getItem(START_KEY)));
   if (!VIEWS[view]) view = viewOf('library');
 
+  // Home's board as it was last drawn: its height, folded or not, its panels, and the art's widest
+  const DRAWN_KEY = 'se-home-board-drawn';
+  const board = (() => {
+    try {
+      const kept = JSON.parse(localStorage.getItem(DRAWN_KEY));
+      return Array.isArray(kept?.cells) && Number.isFinite(kept.height) ? kept : null;
+    } catch {
+      return null; /* storage refused or unreadable: the wireframe's own board */
+    }
+  })();
+  const frameHTML = () => SE.wireframe?.({ alive: true, busy: true, view, board }) || ''; // client/shared/wireframe.js
+
   const el = document.createElement('div');
   el.id = 'se-entrance';
   el.dataset.phase = 'loading';
@@ -87,7 +102,7 @@
   el.setAttribute('aria-hidden', 'true');
   el.innerHTML =
     '<div class="se-ent-ground"><div class="se-ent-ambient"></div>' +
-    `${SE.wireframe?.({ alive: true, busy: true, view }) || ''}<div class="se-ent-shadow"></div></div>` + // client/shared/wireframe.js
+    `${frameHTML()}<div class="se-ent-shadow"></div></div>` +
     // The stage's own art classes (client/home/stage/stage-hero.css), so it hands off unchanged
     '<div class="se-ent-art"><div class="se-hs-art"><div class="se-hs-layer" data-on></div><div class="se-hs-grade"></div></div></div>' +
     '<div class="se-ent-block"><div class="se-ent-game"><span class="se-ent-eyebrow"></span>' +
@@ -106,6 +121,8 @@
 
   const art = el.querySelector('.se-ent-art');
   const layer = el.querySelector('.se-hs-layer');
+  // As wide as the stage's own will be (folded or no panels: wider)
+  if (board?.heroMax) art.style.setProperty('--se-hs-hero-max', board.heroMax);
   const status = el.querySelector('.se-ent-step');
   const libBar = el.querySelector('.se-ent-bar > span');
   const CREEP_FROM = 0.04;
@@ -147,8 +164,25 @@
     wfBox?.setAttribute('data-se-ent-box', '');
   };
   markBox();
+  // The columns as the window will have them, at the frame's scale of it (entrance.css insets the
+  // frame 80 design px each side, 70 top and bottom), and the board's height; a smaller window than
+  // last time holds the board to the share of it Home does, about (board.js boardShare)
+  const FRAME_SIDES = 160;
+  const FRAME_ENDS = 140;
+  const BOARD_MOST = (board?.share || 0.32) + 0.03;
+  const placeColumns = () => {
+    const frame = el.querySelector('.se-ent-ground > .se-wf');
+    const { list, dock } = SE.columns.atStart();
+    SE.attr(frame, 'data-list', list);
+    SE.attr(frame, 'data-dock', dock);
+    const u = Math.min(innerWidth / 1920, innerHeight / 1080);
+    SE.cssVar(el, '--ent-scale', (1 - (FRAME_SIDES * u) / innerWidth).toFixed(4));
+    const tall = board && Math.min(board.height, innerHeight * BOARD_MOST) * (1 - (FRAME_ENDS * u) / innerHeight);
+    SE.cssVar(el, '--se-wf-board-h', board ? `${tall.toFixed(1)}px` : null);
+  };
   // One read, then the writes it decides: the art, its shadow and the game's block follow it
   const place = () => {
+    placeColumns();
     const r = wfBox?.getBoundingClientRect();
     if (!r?.width) return;
     box = { left: r.left, top: r.top, width: r.width, height: r.height };
@@ -350,6 +384,8 @@
     const radius = (RADIUS * Math.min(innerWidth / 1920, innerHeight / 1080)) / scale;
     Object.assign(art.style, { left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px`, height: `${height}px` });
     art.style.setProperty('--se-hs-h', `${stageH}px`);
+    // The panels folded or none on: the stage's art is wider (stage.js), so the splash's lands so too
+    art.style.setProperty('--se-hs-hero-max', stage.style.getPropertyValue('--se-hs-hero-max'));
     el.dataset.move = '';
     moving = art.animate([
       {
@@ -442,7 +478,7 @@
       SE.attr(el, 'data-art', hasArt && view === 'library' ? '' : null);
       const old = el.querySelector('.se-ent-ground > .se-wf');
       const tmp = document.createElement('div');
-      tmp.innerHTML = SE.wireframe?.({ alive: true, busy: true, view }) || '';
+      tmp.innerHTML = frameHTML();
       if (old && tmp.firstElementChild) old.replaceWith(tmp.firstElementChild);
       if (el.dataset.phase === 'loading') status.textContent = VIEWS[view].step;
       markBox();

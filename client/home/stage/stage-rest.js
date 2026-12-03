@@ -1,0 +1,142 @@
+/*
+ * Home at rest (the Rest setting, off by default): with the panels hidden (or none on) and nothing
+ * touched for a minute or five, everything but the game's logo fades out, the logo glides into the
+ * lower left corner and the art shows in its own light. The games keep switching, slower
+ * (REST_SECONDS, stage.js restartCycle), unless Auto-switch is off. Any pointer move, key, scroll
+ * or press wakes it; a press or key that does only wakes it, so nothing hidden is pressed by
+ * accident. Never while a game runs, a menu is open or Home is out of sight.
+ */
+((SE) => {
+  const ns = window.__seHomeStageParts;
+  if (!ns) return;
+  const { live, reducedMotion } = ns;
+
+  const REST_SECONDS = 30;
+  // Blocked (a game running, the panels open): looked at again this often; at rest, so is whether it still may
+  const AGAIN_MS = 5000;
+  const EDGE = 24; // the logo's room under it at rest (--se-space-5, as the stage's sides)
+  const EVENTS = ['pointermove', 'pointerdown', 'wheel', 'keydown'];
+
+  let delay = 0; // ms untouched before resting, 0 while off
+  let touched = 0;
+  let timer = 0;
+  let resting = false;
+  let pointer = ''; // where it last was: Chromium also fires a move when the page moves under it
+  let swallow = false;
+
+  const still = () => reducedMotion.matches || SE.settings?.get('motion') === 'reduced';
+
+  function mayRest() {
+    return (
+      document.visibilityState === 'visible' &&
+      ns.boardLine() &&
+      !live.scope?.hasAttribute('data-se-hs-event') &&
+      !document.querySelector('.se-placed, .se-menu') &&
+      !SE.run(() => SE.global('SteamUIStore').RunningApps.length) &&
+      SE.visible(live.stage)
+    );
+  }
+
+  // The logo's way down to the corner. offsetTop, not its rect: a transform it already has doesn't count
+  function placeLogo() {
+    const title = live.stage?.querySelector('.se-hs-title');
+    const art = live.stage?.querySelector('.se-hs-art');
+    if (!resting || !title || !art) return;
+    const down = still() ? 0 : Math.max(0, art.offsetHeight - EDGE - (title.offsetTop + title.offsetHeight));
+    SE.cssVar(live.stage, '--se-hs-rest-y', `${down}px`);
+  }
+
+  // On the stage and the board, never Home's root (its rules would restyle all of Steam's Home)
+  function setResting(on) {
+    if (resting === on) return;
+    resting = on;
+    for (const el of [live.stage, live.stage?.parentElement?.querySelector(':scope > .se-hs-board')]) {
+      SE.attr(el, 'data-se-hs-rest', on ? '' : null);
+    }
+    if (on) placeLogo();
+    if (!live.stage?.isConnected || !live.apps.length) return;
+    // Its own beat; awake, the timer under the thumbnail starts over with it
+    if (!on) ns.select(live.selected);
+    ns.restartCycle();
+  }
+
+  /** The game on show changed (stage.js select): its logo can stand at another height. */
+  function paintRest() {
+    if (resting && live.stage) SE.afterLayout(live.stage, placeLogo);
+  }
+
+  function arm(ms) {
+    clearTimeout(timer);
+    timer = delay ? setTimeout(() => SE.settled(check), ms) : 0;
+  }
+
+  // One timer, not one per pointer move: when it's due it looks at how long ago the last touch was
+  function check() {
+    if (!delay || !live.stage?.isConnected) return;
+    const left = delay - (performance.now() - touched);
+    if (!resting && left > 0) {
+      arm(left);
+      return;
+    }
+    setResting(mayRest());
+    arm(AGAIN_MS);
+  }
+
+  function onTouch(event) {
+    if (event.type === 'pointermove') {
+      const at = `${event.screenX},${event.screenY}`;
+      if (at === pointer) return;
+      pointer = at;
+    }
+    // A press that made no click (a right one) leaves nothing to swallow
+    if (event.type === 'pointerdown') swallow = false;
+    touched = performance.now();
+    if (!resting) return;
+    const pressed = event.type === 'pointerdown' || event.type === 'keydown';
+    if (pressed && live.stage?.contains(event.target)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      swallow = event.type === 'pointerdown';
+    }
+    setResting(false);
+    arm(delay);
+  }
+
+  // The click of a press that woke it
+  function onClick(event) {
+    if (!swallow) return;
+    swallow = false;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+
+  const onResize = () => setResting(false);
+
+  /** Each pass with Home on show: listening while the setting is on. */
+  function startRest() {
+    const next = (Number(SE.settings?.get('stage-rest')) || 0) * 60000;
+    if (next === delay) return;
+    stopRest();
+    if (!next) return;
+    delay = next;
+    touched = performance.now();
+    for (const type of EVENTS) addEventListener(type, onTouch, { capture: true, passive: type === 'pointermove' || type === 'wheel' });
+    addEventListener('click', onClick, true);
+    addEventListener('resize', onResize);
+    arm(delay);
+  }
+
+  /** teardown(): Home gone. */
+  function stopRest() {
+    clearTimeout(timer);
+    timer = 0;
+    delay = 0;
+    swallow = false;
+    for (const type of EVENTS) removeEventListener(type, onTouch, true);
+    removeEventListener('click', onClick, true);
+    removeEventListener('resize', onResize);
+    setResting(false);
+  }
+
+  Object.assign(ns, { paintRest, restSeconds: () => (resting ? REST_SECONDS : 0), startRest, stopRest });
+})(window.__se);

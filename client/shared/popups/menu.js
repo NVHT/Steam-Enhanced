@@ -1,29 +1,22 @@
 /*
  * The theme's settings menu (SE.settingsMenu), for controls that stay open and need focus (rows
  * that run and close go in the action menu, SE.layer.menu): one at a time, over the page by
- * the button that opened it (the Home stage's sliders button, a Home panel's ⋯), in the theme's
+ * the button that opened it (the title bar's Home switch, a Home panel's ⋯), in the theme's
  * menu language (the game-type menu, client/navigation/sidebar-icons.css): a header (the
  * title, a control at its right if given), rows that light up on hover with a mark at their
- * end, headings and dividers, Reset as the last row. Styled by client/shared/popups/menu.css; the picker
+ * end, Reset as the last row. Styled by client/shared/popups/menu.css; the picker
  * (client/shared/popups/picker.js) draws in the same classes and SE.placePop places both.
  * It closes on Escape, a click outside or its button again; every change applies at once.
  *   SE.settingsMenu  { open, close, place, repaint, height(), side() } and the row builders.
- * Rows the caller can use:
- *   segment()     a label and a segmented control (data-set / data-val); segButtons() alone
- *   option()      a row choosing one of several: icon, name, a line under it, a round mark
- *                 (data-set / data-val)
- *   toggle()      an on/off row with a square mark (data-toggle)
- *   radio()       a row with a radio input (onChange), for long lists such as collections
- *   group()       a heading, a control at its right if given
- *   open(anchor, { label, title, head, paint, foot, side, onClick, onChange, onReset })
+ * A row the caller can use:
+ *   segment()     a label and a segmented control (data-set / data-val)
+ *   open(anchor, { label, title, head, paint, foot, side, onClick })
  *     head()         markup at the title's right (a segmented control), repainted with the body
  *     paint()        the body's markup, called on open and on repaint()
- *     onClick(e)     a click inside, after the menu's own buttons
- *     onChange(e)    a radio changed
+ *     onClick(e)     a click inside
  *     onKeyDown(e), onMouseDown(e)  a key or a press inside (a list the caller lets you reorder)
- *     foot           rows after Reset in the footer (markup, painted once)
+ *     foot           rows in the footer (markup, painted once)
  *     side           'below' or 'above' its button, when it takes a popup's place (placePop)
- *     onReset()      the Reset row (none without it)
  */
 ((SE) => {
   if (SE.settingsMenu) return;
@@ -70,23 +63,18 @@
     side = SE.placePop(menu, anchor, side);
   }
 
-  /** Repaint the body, keeping focus on the control that had it (by data-set/val or name/value). */
+  /** Repaint the body, keeping focus on the control that had it (by its data attribute). */
   function repaintMenu() {
     if (!menu) return;
     const active = document.activeElement;
     const key = active && menu.contains(active)
       ? active.dataset.set
         ? `[data-set="${active.dataset.set}"][data-val="${active.dataset.val}"]`
-        : active.name
-          ? `input[name="${active.name}"][value="${CSS.escape(active.value)}"]`
-          : active.dataset.act
-            ? `[data-act="${active.dataset.act}"]`
-            : active.dataset.toggle
-              ? `[data-toggle="${active.dataset.toggle}"]`
-              : active.dataset.panel
-                ? `[data-panel="${active.dataset.panel}"]`
-
-              : null
+        : active.dataset.act
+          ? `[data-act="${active.dataset.act}"]`
+          : active.dataset.panel
+            ? `[data-panel="${active.dataset.panel}"]`
+            : null
       : null;
     menu.querySelector('.se-mn-body').innerHTML = opts.paint();
     menu.querySelector('.se-mn-head').innerHTML = opts.head?.() || '';
@@ -112,25 +100,8 @@
     menu.innerHTML =
       `<div class="se-mn-sum"><span class="se-mn-title">${esc(options.title)}</span><span class="se-mn-head"></span></div>` +
       '<div class="se-mn-body"></div>' +
-      (options.onReset || options.foot
-        ? '<div class="se-mn-foot">' +
-          (options.onReset
-            ? '<button type="button" class="se-mn-row" data-mn-reset>' +
-              '<span class="se-mn-icon" style="--se-mn-icon: var(--se-icon-restore)"></span>' +
-              '<span class="se-mn-name">Reset to defaults</span></button>'
-            : '') +
-          (options.foot || '') +
-          '</div>'
-        : '');
-    menu.addEventListener('click', (e) => {
-      if (e.target.closest('[data-mn-reset]')) {
-        opts.onReset();
-        repaintMenu();
-        return;
-      }
-      opts.onClick?.(e);
-    });
-    menu.addEventListener('change', (e) => opts.onChange?.(e));
+      (options.foot ? `<div class="se-mn-foot">${options.foot}</div>` : '');
+    menu.addEventListener('click', (e) => opts.onClick?.(e));
     menu.addEventListener('keydown', (e) => opts.onKeyDown?.(e));
     menu.addEventListener('mousedown', (e) => opts.onMouseDown?.(e));
     document.body.appendChild(menu);
@@ -138,7 +109,7 @@
     document.addEventListener('keydown', onKey, true);
     addEventListener('resize', placeMenu);
     repaintMenu();
-    menu.querySelector('input:checked, [data-on], input, button')?.focus();
+    menu.querySelector('[data-on], button')?.focus();
   }
 
   /* ---------- Rows ---------- */
@@ -159,31 +130,9 @@
   const segment = (key, label, options, value, iconName) =>
     `<div class="se-mn-field">${icon(iconName)}<span class="se-mn-label">${esc(label)}</span>${segButtons(key, label, options, value)}</div>`;
 
-  /** A row choosing one of several (data-set / data-val), its round mark lit when `on`. */
-  const option = (key, value, name, sub, iconName, on) =>
-    `<button type="button" class="se-mn-row" role="radio" aria-checked="${on}" data-set="${key}" data-val="${esc(value)}"${on ? ' data-on' : ''}>` +
-    icon(iconName) +
-    `<span class="se-mn-text"><span class="se-mn-name">${esc(name)}</span>${sub ? `<span class="se-mn-sub">${esc(sub)}</span>` : ''}</span>` +
-    '<span class="se-mn-mark" data-round></span></button>';
-
-  /** An on/off row (data-toggle="key"), its square mark lit when `on`. */
-  const toggle = (key, name, on) =>
-    `<button type="button" class="se-mn-row" aria-pressed="${Boolean(on)}" data-toggle="${key}"${on ? ' data-on' : ''}>` +
-    `<span class="se-mn-name">${esc(name)}</span><span class="se-mn-mark"></span></button>`;
-
-  /** A row with a radio input (onChange), for long lists: name, a quiet count after it, round mark. */
-  const radio = (name, value, label, on, count = '') =>
-    '<label class="se-mn-row">' +
-    `<input type="radio" class="se-mn-input" name="${name}" value="${esc(value)}"${on ? ' checked' : ''}>` +
-    `<span class="se-mn-name">${esc(label)}${count ? ` <span class="se-mn-count">${esc(count)}</span>` : ''}</span>` +
-    '<span class="se-mn-mark" data-round></span></label>';
-
-  /** A section's heading, with an optional control at its right (a segmented control). */
-  const group = (text, extra = '') => `<div class="se-mn-group"><span>${esc(text)}</span>${extra}</div>`;
-
   SE.settingsMenu = {
     open: openMenu, close: closeMenu, place: placeMenu, repaint: repaintMenu,
     height: () => menu?.offsetHeight || 0, side: () => side,
-    group, option, radio, segButtons, segment, toggle,
+    segment,
   };
 })(window.__se);
