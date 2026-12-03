@@ -9,12 +9,23 @@ Usage:
   python3 classmap.py rehash  <NEW_STEAM_SRC> <THEME_DIR>
       Match recorded classes against new Steam bundles by module similarity and
       update hashes in core/classmap.js, CSS files, and dev/classmap.json.
+  python3 classmap.py keep    <STEAM_SRC>
+      Keep that build's stylesheets in dev/steam-css.zip (local only), for `follow` to compare
+      with once Steam has replaced them. STEAM_SRC is a steamui folder.
+  python3 classmap.py follow  <NEW_STEAM_SRC> <THEME_DIR> [--table=<JSON>] [--write]
+      For a build without readable class names (ES modules, 11-character classes), where rehash
+      finds no modules: match the recorded classes by their CSS rules (classmatch.py) against the
+      kept stylesheets. A report only; --write updates the theme, dev/classmap.json and what's
+      kept. Never --write before that build is the one people run. --table: Millennium's own class
+      table (its repo's src/class_maps/<build>.json), for what the rules can't tell; where the two
+      disagree, neither is taken.
 """
 import collections
 import json
 import os
 import re
 import sys
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -22,6 +33,7 @@ import steamclasses as sc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, 'classmap.json')
+KEPT = os.path.join(HERE, 'steam-css.zip')
 # Same length range as steamclasses.HASH_RE, so every indexed class can be found in the theme
 HASH = re.compile(r'(?<![\w$-])-?[_a-zA-Z][\w-]{16,26}(?![\w-])')
 # `const { C } = SE` or a destructured `{ C, ... }` parameter: the file can use bare C.<Key>
@@ -369,6 +381,67 @@ def rehash(new_src, theme):
     save({'modules': modules, 'classes': classes})
 
 
+def keep(src):
+    files = sorted(Path(src, 'css').glob('*.css'))
+    if not files:
+        sys.exit(f'no stylesheets in {Path(src, "css")}')
+    with zipfile.ZipFile(KEPT, 'w', zipfile.ZIP_DEFLATED) as z:
+        for f in files:
+            z.write(f, f.name)
+    print(f'{len(files)} stylesheets kept')
+
+
+def follow(new_src, theme, write, table=None):
+    import classmatch
+
+    if not os.path.exists(KEPT):
+        sys.exit('no kept stylesheets: run `keep` on the build the theme was made for')
+    with zipfile.ZipFile(KEPT) as z:
+        old = [z.read(n).decode('utf-8') for n in z.namelist()]
+    new = [f.read_text(encoding='utf-8') for f in sorted(Path(new_src, 'css').glob('*.css'))]
+    state = json.loads(Path(STATE).read_text(encoding='utf-8'))
+    still = set(classmatch.read(new)[0])
+    pairs = classmatch.match(old, new)
+    theirs = json.loads(Path(table).read_text(encoding='utf-8'))['map'] if table else {}
+    moves, lost, odd = {}, [], {}
+    for h in state['classes']:
+        if h in still:
+            continue
+        mine = pairs[h][0] if h in pairs else None
+        other = theirs.get(h) if theirs.get(h) in still else None
+        if mine and other and mine != other:
+            odd[h] = f' (rules: {mine}, table: {other})'
+        if h not in odd and (mine or other):
+            moves[h] = mine or other
+        else:
+            lost.append(h)
+
+    targets = [Path(theme, 'core', 'classmap.js'), *map(Path, css_files(theme)), *map(Path, js_files(theme))]
+    texts = {f: f.read_bytes().decode('utf-8') for f in targets}
+    for h in sorted(lost, key=lambda h: (not state['classes'][h]['key'], state['classes'][h]['name'])):
+        info = state['classes'][h]
+        word = re.compile(rf'(?<![\w-]){re.escape(h)}(?![\w-])')
+        key = info['key'] and re.compile(rf'\bC\.{re.escape(info["key"])}(?![\w$])')
+        where = [
+            f.relative_to(theme).as_posix() for f, text in texts.items()
+            if f.name != 'classmap.js' and (word.search(text) or (key and key.search(text)))
+        ]
+        print(f'  {info["key"] or info["name"]} ({h}): {", ".join(where) or "core/classmap.js only"}{odd.get(h, "")}')
+    print(f'{len(moves)} classes followed, {len(lost)} to find by hand')
+    if not write:
+        return
+    if moves:
+        # A class alone, never part of a longer name
+        any_of = re.compile(r'(?<![\w-])(?:' + '|'.join(map(re.escape, moves)) + r')(?![\w-])')
+        for f, text in texts.items():
+            updated = any_of.sub(lambda m: moves[m.group(0)], text)
+            if updated != text:
+                f.write_bytes(updated.encode('utf-8'))
+    state['classes'] = {moves.get(h, h): v for h, v in state['classes'].items()}
+    save(state)
+    keep(new_src)
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'build':
@@ -377,3 +450,9 @@ if __name__ == '__main__':
         convert(sys.argv[2])
     elif cmd == 'rehash':
         rehash(sys.argv[2], sys.argv[3])
+    elif cmd == 'keep':
+        keep(sys.argv[2])
+    elif cmd == 'follow':
+        options = sys.argv[4:]
+        table = next((o.partition('=')[2] for o in options if o.startswith('--table=')), None)
+        follow(sys.argv[2], sys.argv[3], '--write' in options, table)
