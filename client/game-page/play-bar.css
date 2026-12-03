@@ -402,7 +402,8 @@
 /*
  * Native buttons right of the stats (Favorite, Manage, controller, game
  * info) wear one set of dual-tone icons (outline over a 32% fill, like the rail's), 18 px, in the text color; client/game-page/play-bar.js
- * names each in data-se-icon. Plugins' buttons keep their own icons.
+ * names each in data-se-icon. Plugins' buttons keep their own icons, but Game Theme Song's
+ * (compat/game-theme-song/).
  */
 ._1EAxK56o5a9Nieu5HYkJ4k [data-se-icon] > * {
   display: none !important;
@@ -449,7 +450,7 @@
 
 /* The game-details toggle is hidden (always-open-game-details.js keeps the details open) */
 ._1EAxK56o5a9Nieu5HYkJ4k [data-se-icon="info"]:not(#se-none),
-.lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-:has(.zvLq1GUCH3yLuqv_TXBJ1):not(#se-none),
+.lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-:not(.gts-music-btn):has(.zvLq1GUCH3yLuqv_TXBJ1):not(#se-none),
 .lO1IF132jJ1gc9yz2HYvV ._2v1XDHrL4pTW4qCXaYUPG6:has(.zvLq1GUCH3yLuqv_TXBJ1):not(#se-none) {
   display: none !important;
 }

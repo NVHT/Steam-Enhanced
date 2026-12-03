@@ -207,6 +207,7 @@
     ['tiers', 'client/shared/', ['achievement-tiers.css']],
     ['desktop', 'compat/achievement-manager/', ['achievement-manager.css', 'achievement-manager.js']],
     ['desktop', 'compat/steamgriddb/', ['steamgriddb.css', 'steamgriddb-browser.css', 'steamgriddb.js']],
+    ['desktop', 'compat/game-theme-song/', ['game-theme-song.css', 'game-theme-song.js']],
     // Game page and achievements
     ['main', 'client/game-page/', [
       'layout.css', 'layout-missing.css', 'layout-narrow.css', 'play-bar.css', 'play-button.css', 'overview.css', 'achievements.css', 'friends.css', 'cards.css',

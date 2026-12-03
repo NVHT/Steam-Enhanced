@@ -14,8 +14,12 @@
   const UNIT = `.${C.MenuButtonContainer}, .${C.PlayBar_MenuButton}, ${FAVORITE}`;
   const TILE = `.${C.PlayBar_MenuButton}, ${FAVORITE}`;
   const holds = (el, sel) => el.matches(sel) || Boolean(el.querySelector(sel));
+  // Game Theme Song's button (compat/game-theme-song/), built from Manage's classes, and on Linux
+  // from the info button's: told before either
+  const THEME_SONG = '[title="Game Theme Song"], .gts-music-btn';
   const ICONS = [
     ['heart', (el) => Boolean(el.closest(FAVORITE)) || Boolean(el.querySelector(FAVORITE))],
+    ['music', (el) => holds(el, THEME_SONG)],
     ['gear', (el) => el.matches(`.${C.MenuButtonContainer}`) && !el.matches('[id], [role="button"]')],
     ['pad', (el) => holds(el, `.${C.ControllerConfigButton}`)],
     ['info', (el) => holds(el, `.${C.GameInfoButton}, .${C.DotDotDot}`)],
