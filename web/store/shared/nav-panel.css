@@ -74,7 +74,7 @@ html.se-store [data-se-nav="panel"] > div {
   max-width: none !important;
   margin: 0 0 0 var(--se-nav-bar-x, 0px) !important;
   padding-inline: var(--se-space-4) !important;  /* Steam pads it out to the page width; the capsule is that width already */
-  border-radius: var(--se-radius-card);
+  border-radius: var(--se-radius-menu);
   background: var(--se-surface) !important;
   box-shadow: var(--se-elevation-3) !important;
   overflow: hidden;
@@ -126,15 +126,17 @@ html.se-store [data-se-p="link"]:is(:hover, :focus-visible) {
   outline: none;
 }
 
-/* Every tile: rounded, hairline ring, lifts on hover. */
+/* Every tile: rounded, hairline ring, lifts on hover. At an ID's weight, as the icon tiles below:
+   Steam's own tile rules (js.css) have three classes and more. Not a row: the search suggestions'
+   are plainer (nav-suggest.css). */
 /* !important: another rule in this file sets box-shadow with !important; position can come inline
    from Steam's markup or scripts */
-html.se-store [data-se-p="art"],
-html.se-store [data-se-p="stage"],
-html.se-store [data-se-p="icon"],
+html.se-store:not(#se-none) [data-se-p="art"],
+html.se-store:not(#se-none) [data-se-p="stage"],
+html.se-store:not(#se-none) [data-se-p="icon"],
 html.se-store [data-se-p="row"],
-html.se-store [data-se-p="button"],
-html.se-store [data-se-p="mosaic"] {
+html.se-store:not(#se-none) [data-se-p="button"],
+html.se-store:not(#se-none) [data-se-p="mosaic"] {
   position: relative !important;
   overflow: hidden;
   border: 0;
@@ -146,11 +148,11 @@ html.se-store [data-se-p="mosaic"] {
 }
 
 /* !important: the tile rule above (web/store/shared/nav-panel.css) sets box-shadow with it */
-html.se-store [data-se-p="art"]:is(:hover, :focus-visible),
-html.se-store [data-se-p="stage"]:is(:hover, :focus-visible),
-html.se-store [data-se-p="icon"]:is(:hover, :focus-visible),
-html.se-store [data-se-p="button"]:is(:hover, :focus-visible),
-html.se-store [data-se-p="mosaic"]:is(:hover, :focus-visible) {
+html.se-store:not(#se-none) [data-se-p="art"]:is(:hover, :focus-visible),
+html.se-store:not(#se-none) [data-se-p="stage"]:is(:hover, :focus-visible),
+html.se-store:not(#se-none) [data-se-p="icon"]:is(:hover, :focus-visible),
+html.se-store:not(#se-none) [data-se-p="button"]:is(:hover, :focus-visible),
+html.se-store:not(#se-none) [data-se-p="mosaic"]:is(:hover, :focus-visible) {
   transform: translateY(-2px);
   box-shadow: var(--se-menu-ring-hi), var(--se-shadow-md) !important;
   outline: none;
@@ -199,9 +201,13 @@ html.se-store [data-se-p="stage"]:hover img {
 /* Steam's white label boxes: dropped, the text sits on the art. */
 /* !important: padding can come inline from Steam's markup or scripts */
 html.se-store [data-se-p="label"] {
-  position: relative;
-  z-index: var(--se-z-raised-2);
+  position: relative; /* Browse's labels keep Steam's own: absolute, centred (js.css, three classes) */
   padding: 0 !important;
+}
+
+/* Its look, at an ID's weight: Browse's labels are styled by Steam with three classes (js.css) */
+html.se-store:not(#se-none) [data-se-p="label"] {
+  z-index: var(--se-z-raised-2);
   background: none;
   box-shadow: none;
   color: var(--se-white);
@@ -211,22 +217,75 @@ html.se-store [data-se-p="label"] {
   text-shadow: 0 1px 12px var(--se-black-80);
 }
 
+/* Those two tiles stay dark: Steam paints them violet and teal, brighter on hover, by place (js.css,
+   five classes), which washed their labels out */
+html.se-store:not(#se-none) [data-se-p="art"].a-U-GT11cxQ-,
+html.se-store:not(#se-none) [data-se-p="art"].Iu8tq8U-V3s- {
+  background: var(--se-bg-ink); /* under see-through art: a surface greyed it */
+}
+
+/* No scrim: their labels are in the middle, and the art is dimmed whole (below). Over a foot that
+   falls part-way through a pixel, the rounded clip softened art and scrim apart: a bright line */
+html.se-store:not(#se-none) [data-se-p="art"].a-U-GT11cxQ-::after,
+html.se-store:not(#se-none) [data-se-p="art"].Iu8tq8U-V3s-::after {
+  content: none;
+}
+
+/*
+ * Browse's Top Sellers and Discounts art: a tilted grid of nine headers (3 × 3) Steam sizes in px
+ * for its narrower tiles, short of these tiles' end. It follows the tile's width from its middle
+ * instead, tilted less, so it reaches every corner however wide the tile. In any role: the tile is
+ * a button until its covers are in (nav.js), and the small rows' grid is hidden (mosaic, below).
+ */
+html.se-store:not(#se-none) [data-se-p] > .bJZ-HBwLX78-,
+html.se-store:not(#se-none) [data-se-p] > .QtOF4NTnTmU- {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  width: 126%;
+  opacity: .42; /* Steam's .3 is for its bright tiles; more, and the label fails AA on white art */
+  transform: translate(-50%, -50%) rotate(-12deg);
+}
+
+html.se-store:not(#se-none) [data-se-p] > :is(.bJZ-HBwLX78-, .QtOF4NTnTmU-) img {
+  width: calc(100% / 3);
+}
+
 html.se-store [data-se-p="label"] * {
   color: inherit;
 }
 
 /* Icon tiles (Ways to Play, Special Sections): dark, glyph in a neutral badge. */
-html.se-store [data-se-p="icon"] {
+html.se-store:not(#se-none) [data-se-p="icon"] {
   background: var(--se-surface-2);
   background-image: none;
   color: var(--se-text);
 }
 
-html.se-store [data-se-p="icon"]:is(:hover, :focus-visible) {
+html.se-store:not(#se-none) [data-se-p="icon"]:is(:hover, :focus-visible) {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
+}
+
+/* Their names as the art tiles' labels: no capitals, and still on hover (the tile lifts) */
+html.se-store:not(#se-none) [data-se-p="icon"] span:not([data-se-p="badge"]) {
+  color: inherit;
+  font: 600 var(--se-fs-md) / 1.3 var(--se-font);
+  text-transform: none;
+}
+
+html.se-store:not(#se-none) [data-se-p="icon"]:is(:hover, :focus-visible) span {
+  transform: none;
+}
+
+/* Steam's rows of icon tiles, 4px apart */
+html.se-store:not(#se-none) [data-se-nav="panel"] .NKayr3t9P6Q-,
+html.se-store:not(#se-none) [data-se-nav="panel"] .Fp3sktsxh98-,
+html.se-store:not(#se-none) [data-se-nav="panel"] .NKayr3t9P6Q- .ow46A2R3ru4-,
+html.se-store:not(#se-none) [data-se-nav="panel"] .Fp3sktsxh98- .uE7SRhzps2Q- {
+  gap: var(--se-space-3);
 }
 
 html.se-store [data-se-p="icon"] svg {
@@ -402,11 +461,6 @@ html.se-store [data-se-nav="panel"] .awopm9AseKk- {
   background: linear-gradient(270deg, transparent 20%, var(--se-surface) 85%) !important;
 }
 
-html.se-store [data-se-nav="panel"] .tlx2FXGxPBc-,
-html.se-store [data-se-nav="panel"] .OQI7NrDyNQM- {
-  background: var(--se-menu-scrim);
-}
-
 /*
  * Category tiles: the row's width shared among its tiles. Steam fixes each tile's width and
  * spreads them apart (space-between); the art then fills the wider tile.
@@ -479,7 +533,17 @@ html.se-store:not(#se-none) :is([data-se-nav="panel"], :is(.O2jUvAs3OiU-, .SdFPq
 html.se-store:not(#se-none) :is([data-se-nav="panel"], :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-)) :is(.QHiQcR8jG10-, .cO0trRuLfzA-) .FY3FS-llgYw-,
 html.se-store:not(#se-none) :is([data-se-nav="panel"], :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-)) :is(.QHiQcR8jG10-, .cO0trRuLfzA-) .qy5xFmO5xOU- {
   flex: none !important;
+  flex-flow: row-reverse nowrap; /* the price last, so prices line up; "Includes 2 games" before it */
+  align-items: center;
+  column-gap: var(--se-space-3);
   margin: 0 !important;
+}
+
+/* A pack's "Includes 2 games": Steam's grey fails AA here */
+html.se-store:not(#se-none) :is([data-se-nav="panel"], :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-)) :is(.QHiQcR8jG10-, .cO0trRuLfzA-) .yimHZxX1Vo8-,
+html.se-store:not(#se-none) :is([data-se-nav="panel"], :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-)) :is(.QHiQcR8jG10-, .cO0trRuLfzA-) .XG3WxbEbgs4- {
+  color: var(--se-text-muted);
+  font-size: var(--se-fs-sm);
 }
 
 /*
@@ -500,6 +564,7 @@ html.se-store:not(#se-none) :is(.l8Ot6WpreQ8-, .qLQjwozYKNA-) > .cO0trRuLfzA- {
   flex: 1 1 0;
   height: auto !important;
   min-height: 56px !important;
+  padding-inline-end: var(--se-space-3); /* the price off the row's end */
   overflow: hidden;
 }
 
@@ -521,4 +586,100 @@ html.se-store:not(#se-none) :is(.l8Ot6WpreQ8-, .qLQjwozYKNA-) > :is(.QHiQcR8jG10
   width: 100% !important;
   height: 100% !important;
   object-fit: cover;
+}
+
+/*
+ * Recommendations' calendar tile (an art tile): its words and tag above the tiles' scrim, its
+ * button the theme's primary one, its New a quiet tag. The button's fill is a gradient, so nav.js
+ * doesn't see a blue call to action (cta). An ID's weight: Steam's rules have three classes (js.css).
+ */
+html.se-store:not(#se-none) [data-se-p="art"] .vaMjSHdU4fo-,
+html.se-store:not(#se-none) [data-se-p="art"] .fJyhKfVIRy0-,
+html.se-store:not(#se-none) [data-se-p="art"] .D99kHv4fRj8-,
+html.se-store:not(#se-none) [data-se-p="art"] .GKTMS0L6Uik- {
+  z-index: var(--se-z-raised-2);
+}
+
+html.se-store:not(#se-none) [data-se-p="art"] ._7LZ74DkC-IQ-,
+html.se-store:not(#se-none) [data-se-p="art"] .d30iSoA-0mw- {
+  border-radius: var(--se-radius-md);
+  background: var(--se-btn-primary-bg);
+  transition: background-color var(--se-dur) var(--se-ease);
+}
+
+html.se-store:not(#se-none) [data-se-p="art"]:is(:hover, :focus-visible) ._7LZ74DkC-IQ-,
+html.se-store:not(#se-none) [data-se-p="art"]:is(:hover, :focus-visible) .d30iSoA-0mw- {
+  background: var(--se-btn-primary-bg-hover);
+}
+
+html.se-store:not(#se-none) [data-se-p="art"] :is(._7LZ74DkC-IQ-, .d30iSoA-0mw-) span {
+  color: var(--se-btn-primary-color);
+  font: 600 var(--se-fs-base) / 20px var(--se-font);
+}
+
+html.se-store:not(#se-none) [data-se-p="art"] :is(._7LZ74DkC-IQ-, .d30iSoA-0mw-) svg {
+  fill: var(--se-btn-primary-color);
+}
+
+html.se-store:not(#se-none) [data-se-p="art"] .D99kHv4fRj8-,
+html.se-store:not(#se-none) [data-se-p="art"] .GKTMS0L6Uik- {
+  padding: var(--se-space-half) var(--se-space-2);
+  border-radius: var(--se-radius-xs);
+  background: var(--se-accent-surface);
+  color: var(--se-accent);
+  font: var(--se-label-font);
+  letter-spacing: var(--se-label-spacing);
+}
+
+/*
+ * Categories' art tiles. The fade for the label is the cover's own, over near-black, in place of the
+ * tiles' scrim and Steam's tint on top: at a foot that falls part-way through a pixel, the rounded clip
+ * softens each layer apart and undimmed art showed as a bright line.
+ */
+html.se-store:not(#se-none) [data-se-p="art"].KavVa0CZLis-,
+html.se-store:not(#se-none) [data-se-p="art"]._2CkNRBK5B5k- {
+  background: var(--se-bg-ink);
+}
+
+html.se-store:not(#se-none) [data-se-p="art"].KavVa0CZLis-::after,
+html.se-store:not(#se-none) [data-se-p="art"]._2CkNRBK5B5k-::after {
+  content: none;
+}
+
+/* Steam's tint, by the tile's place */
+html.se-store:not(#se-none) [data-se-nav="panel"] .tlx2FXGxPBc-,
+html.se-store:not(#se-none) [data-se-nav="panel"] .OQI7NrDyNQM- {
+  display: none;
+}
+
+html.se-store:not(#se-none) [data-se-p="art"] > .e7N2OCPY2oM-,
+html.se-store:not(#se-none) [data-se-p="art"] > ._1i-qAoxv0gs- {
+  -webkit-mask: linear-gradient(#000 30%, rgb(0 0 0 / .27) 72%, rgb(0 0 0 / .08));
+  mask: linear-gradient(#000 30%, rgb(0 0 0 / .27) 72%, rgb(0 0 0 / .08));
+}
+
+/* The label's box: Steam moves it on hover, a layer of its own then, under whatever is over the art */
+html.se-store:not(#se-none) [data-se-p="art"] > .XTif2LuD1Eo-,
+html.se-store:not(#se-none) [data-se-p="art"] > .n7dlzdt47hk- {
+  z-index: var(--se-z-raised-2);
+}
+
+/* The tags under them (the shared tag chip, ui.css): one line of them, as tall as a chip */
+html.se-store:not(#se-none) [data-se-nav="panel"] .cd1NGh6oIOo-,
+html.se-store:not(#se-none) [data-se-nav="panel"] .GRmUHltqGK4- {
+  gap: var(--se-space-2);
+  height: var(--se-chip-h);
+}
+
+/* Expand, View all: Steam's blue */
+html.se-store:not(#se-none) [data-se-nav="panel"] button.Un3zTmTFcr4-,
+html.se-store:not(#se-none) [data-se-nav="panel"] button.b0nTNEz4-gE- {
+  color: var(--se-accent);
+  font-weight: 600;
+  transition: color var(--se-dur);
+}
+
+html.se-store:not(#se-none) [data-se-nav="panel"] button.Un3zTmTFcr4-:hover,
+html.se-store:not(#se-none) [data-se-nav="panel"] button.b0nTNEz4-gE-:hover {
+  color: var(--se-accent-hover);
 }

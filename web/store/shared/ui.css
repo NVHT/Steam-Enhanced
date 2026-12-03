@@ -236,6 +236,8 @@ html.se-store-explore:not(#se-none) #tab_preview_container .tags a,
 html.se-store-front:not(#se-none) #tab_preview_container .tab_preview .tags > a,
 html.se-store:not(#se-none) .WidgetTag:not(.se-none),
 html.se-store:not(#se-none) .IX0d42JL3W4- ._5F2vJItlDB0-,
+html.se-store:not(#se-none) .cd1NGh6oIOo- .G2kxyJoDZqw-,
+html.se-store:not(#se-none) .GRmUHltqGK4- .HIS-lBmeobo-,
 html.se-store:not(#se-none) .game_hover_box .hover_tag_row .app_tag,
 html.se-store:not(#se-none) .se-chip-tag,
 html.se-store-rows:not(#se-none) [data-se-tile] .deep_dive_tag,
@@ -261,6 +263,8 @@ html.se-store-search:not(#se-none) .search_result_row .includes_games_results {
 html.se-store-explore:not(#se-none) #tab_preview_container .tags a:hover,
 html.se-store-front:not(#se-none) #tab_preview_container .tab_preview .tags > a:hover,
 html.se-store:not(#se-none) a:is(.WidgetTag, .IX0d42JL3W4- ._5F2vJItlDB0-):hover,
+html.se-store:not(#se-none) .cd1NGh6oIOo- .G2kxyJoDZqw-:hover,
+html.se-store:not(#se-none) .GRmUHltqGK4- .HIS-lBmeobo-:hover,
 html.se-store-wishlist:not(#se-none) [data-se-wl="tag"]:hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);

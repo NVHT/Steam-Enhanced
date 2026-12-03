@@ -56,7 +56,7 @@ html.se-store [data-se-nav="bar"] {
   height: var(--se-nav-h) !important;
   margin-block: 0 !important;
   padding: 0 var(--se-space-2) !important;
-  border-radius: var(--se-radius-card);
+  border-radius: var(--se-radius-menu); /* its controls' corners (10px) and the 5px around them */
   background: var(--se-surface);
   box-shadow: var(--se-elevation-2);
 }
@@ -83,7 +83,7 @@ html.se-store [data-se-nav="item"] {
   margin: 0 !important;
   padding: 0 var(--se-space-4) 0 var(--se-space-3) !important;
   gap: var(--se-space-2);
-  border-radius: var(--se-radius-sm);
+  border-radius: var(--se-radius-md);
   color: var(--se-text-muted) !important;
   font-size: var(--se-fs-base);
   font-weight: 400;
@@ -171,11 +171,14 @@ html.se-store [data-se-nav="search"]::before { left: 0; }
 html.se-store [data-se-nav="search"]::after { right: 0; }
 
 /* The field is the shared search field (web/shared/search-field.css; Steam's submit square is its
-   magnifier); here only its size and place. */
+   magnifier); here only its size and place. Steam's form has a pale fill of its own with squarer
+   corners, 2px shorter, which showed behind the field's. */
 /* !important: max-width, min-width can come inline from Steam's markup or scripts */
 html.se-store [data-se-nav="search-form"] {
   --se-search-h: var(--se-nav-ctl);
   flex: 1;
+  height: var(--se-nav-ctl);
+  background: none;
   min-width: 0 !important;
   max-width: none !important;
 }
@@ -194,13 +197,23 @@ html.se-store [data-se-nav="cart-src"] {
   display: none !important;
 }
 
+/* Steam's box around them: its own margin and padding left a gap before the first */
+html.se-store [data-se-nav="actions"] {
+  margin: 0;
+  padding: 0;
+}
+
+/* A square, as wide as its count needs when it has one */
 html.se-store .se-nav-btn {
-  position: relative;
   flex: none;
-  display: grid;
-  place-items: center;
-  width: var(--se-nav-ctl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--se-space-2);
+  box-sizing: border-box;
+  min-width: var(--se-nav-ctl);
   height: var(--se-nav-ctl);
+  padding: 0 var(--se-space-2);
   margin-left: var(--se-space-2);
   border-radius: var(--se-radius-md);
   background: var(--se-surface-2);
@@ -224,6 +237,7 @@ html.se-store .se-nav-btn:focus-visible {
 }
 
 html.se-store .se-nav-btn__icon {
+  flex: none;
   width: 19px;
   height: 19px;
   background: currentColor;
@@ -236,11 +250,8 @@ html.se-store .se-nav-btn[data-se-own="cart"] .se-nav-btn__icon {
   mask-image: var(--se-icon-cart);
 }
 
-/* Count bubble pinned to the top-right corner, ringed so it reads on the capsule. */
+/* The count, beside the icon: over its corner, three digits covered it */
 html.se-store .se-nav-btn__count {
-  position: absolute;
-  top: -4px;
-  right: -7px;
   box-sizing: border-box;
   min-width: 16px;
   height: 16px;
@@ -254,8 +265,6 @@ html.se-store .se-nav-btn__count {
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  box-shadow: 0 0 0 2px var(--se-surface);
-  pointer-events: none;
 }
 
 html.se-store .se-nav-btn__count[hidden] {

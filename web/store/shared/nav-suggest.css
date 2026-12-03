@@ -34,7 +34,7 @@ html.se-store .SdFPqnbn0yI- {
   overflow-x: hidden; /* never a sideways scrollbar: everything inside wraps or clips */
   overflow-y: auto;
   padding: var(--se-space-2) !important;
-  border-radius: var(--se-radius-card) !important;
+  border-radius: var(--se-radius-menu) !important;
   background: var(--se-surface) !important;
   box-shadow: var(--se-elevation-3) !important;
   scrollbar-width: auto !important; /* thin (or any width) drops the theme's bar (core/scrollbars.css) for Chromium's */
@@ -342,7 +342,7 @@ html.se-store [data-se-nav="sug-box"] {
   overflow-y: auto;
   padding: var(--se-space-2) !important;
   border: 0;
-  border-radius: var(--se-radius-card) !important;
+  border-radius: var(--se-radius-menu) !important;
   background: var(--se-surface) !important;
   box-shadow: var(--se-elevation-3) !important;
   scrollbar-width: auto !important; /* thin (or any width) drops the theme's bar (core/scrollbars.css) for Chromium's */

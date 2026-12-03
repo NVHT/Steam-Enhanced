@@ -137,9 +137,11 @@
      *   link     plain text links; label: Steam's white label boxes; cta: blue buttons
      *   pct/was  discount percent and struck-out price; badge: icon holder inside "icon"
      *   rule     dividers
-     * Each element is classified once, after it has a layout box.
+     * Each element is classified once, after it has a layout box; a link again when pictures join
+     * it (Browse's tiles are drawn first, their covers asked for after).
      */
-    const classified = new WeakSet();
+    const classified = new WeakMap(); // node -> the pictures it held
+    const picturesIn = (node) => (node.matches('a') ? node.querySelectorAll('img').length : 0);
 
     /** null = not decidable yet (images still loading); try again on a later pass. */
     const classifyLink = (link, rect) => {
@@ -163,7 +165,8 @@
     };
 
     const tagPanelNode = (node) => {
-      if (classified.has(node)) return;
+      const pictures = picturesIn(node);
+      if (classified.get(node) === pictures) return;
       const rect = node.getBoundingClientRect();
       if (!rect.width || !rect.height) return; // not laid out yet (panel opening): try again later
       let role = '';
@@ -182,8 +185,11 @@
         else if (isBlue(bg) && text && rect.height < 64) role = 'cta';
         else if (node.matches('span, div') && node.parentElement?.matches(`a[${PANEL_ATTR}="icon"]`) && node.querySelector('svg') && !text) role = 'badge';
       }
-      classified.add(node);
-      if (role) node.setAttribute(PANEL_ATTR, role);
+      classified.set(node, pictures);
+      if (!role || node.getAttribute(PANEL_ATTR) === role) return;
+      // Its boxes' marks were its old role's (markInner sets them again when the new one takes them)
+      if (node.hasAttribute(PANEL_ATTR)) node.querySelectorAll(`[${INNER_ATTR}]`).forEach((inner) => inner.removeAttribute(INNER_ATTR));
+      node.setAttribute(PANEL_ATTR, role);
     };
 
     /** Links first, so their children see the link's role (badge, label). */
@@ -468,6 +474,8 @@
 
       mirrorButton(bar, 'wishlist', 'a[href*="/wishlist"]:not([data-se-own])');
       mirrorButton(bar, 'cart', 'a[href*="/cart"]:not([data-se-own])');
+      const actions = bar.querySelector('[data-se-own]')?.parentElement;
+      if (actions !== bar) tag(actions, 'actions');
     };
 
     const update = () => {
