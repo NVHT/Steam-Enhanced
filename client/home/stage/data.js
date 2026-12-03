@@ -11,26 +11,31 @@
   const { run } = SE;
 
 
-  let recentCache = { at: 0, list: [] };
+  const RECENT_MOST = 36; // four pages of the Recent games and Recently added panels at their own width
+  const KEEP_MS = 5000; // the panels look every 2 s: the whole library is read at most this often
 
-  /** The n most recently played games (the stage's "Recently played"), up to 10. */
-  function recentApps(n = 8) {
-    if (Date.now() - recentCache.at < 5000) return recentCache.list.slice(0, n);
-    const store = appStore();
-    let list = [];
-    if (store) {
-      const collections = collectionStore();
-      list =
-        run(() =>
+  // The library's games with the latest time of a kind first: n => the first n, up to RECENT_MOST
+  function latestBy(time) {
+    let cache = { at: 0, list: [] };
+    return (n = RECENT_MOST) => {
+      if (Date.now() - cache.at >= KEEP_MS) {
+        const store = appStore();
+        const collections = store && collectionStore();
+        const list = store && run(() =>
           store.allApps
-            .filter((a) => a?.rt_last_time_played > 0 && SE.isLibraryGame(a, collections))
-            .sort((a, b) => b.rt_last_time_played - a.rt_last_time_played)
-            .slice(0, 10)
-        ) || [];
-    }
-    recentCache = { at: Date.now(), list };
-    return list.slice(0, n);
+            .filter((a) => a?.[time] > 0 && SE.isLibraryGame(a, collections))
+            .sort((a, b) => b[time] - a[time])
+            .slice(0, RECENT_MOST)
+        );
+        cache = { at: Date.now(), list: list || [] };
+      }
+      return cache.list.slice(0, n);
+    };
   }
+
+  /** The most recently played games, and the ones added last (the stage's sources, the board's panels). */
+  const recentApps = latestBy('rt_last_time_played');
+  const addedApps = latestBy('rt_purchased_time');
 
   const CDN = (id) => `https://shared.steamstatic.com/store_item_assets/steam/apps/${id}`;
 
@@ -247,6 +252,6 @@
 
   Object.assign(ns, {
     CDN, achievementsOf, dropArtDetails, dropPlaytimes, heroURLs, infoOf, logoURLs, playersOf, playtimeOf,
-    recentApps, whenArtDetails,
+    addedApps, recentApps, whenArtDetails,
   });
 })(window.__se);

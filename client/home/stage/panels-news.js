@@ -5,7 +5,7 @@
  * (client/game-page/news.css) made small: a picture, its age on it, beside the game and the title,
  * four down (eight or more in a portrait window, by its height) and 2, 4 or 6 across by the panel's width, newest across the rows, in pages (paged.js).
  * A card opens the item as Steam does; its right-click menu shows less or more from
- * its game (Steam's own choice). Not on the board until turned on in the Panels menu.
+ * its game (Steam's own choice). On the board by default (board.js).
  */
 ((SE) => {
   const ns = window.__seHomeStageParts;

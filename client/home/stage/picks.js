@@ -22,13 +22,16 @@
     return [...new Set(list)];
   }
 
-  // A collection's games, or null when Steam has no such collection. Falls back to the user
-  // collection list if the lookup comes back empty.
+  // Steam's collection. Falls back to the user collection list if the lookup comes back empty.
+  const collectionOf = (id) =>
+    run(() => collectionStore().GetCollection(id)) ||
+    run(() => [...collectionStore().userCollections].find((col) => col?.id === id));
+  const collectionName = (id) => collectionOf(id)?.displayName || '';
+
+  // A collection's games, or null when Steam has no such collection
   const collectionApps = (id) => {
     if (!id) return null;
-    const c =
-      run(() => collectionStore().GetCollection(id)) ||
-      run(() => [...collectionStore().userCollections].find((col) => col?.id === id));
+    const c = collectionOf(id);
     return c ? run(() => [...c.visibleApps]) || [] : null;
   };
   const hoursText = (app) => {
@@ -38,13 +41,14 @@
 
   const libraryGames = () => run(() => appStore().allApps.filter((a) => SE.isLibraryGame(a))) || [];
 
-  // By name, or the last played first
+  // By name, or the last played or the last added first
+  const TIMES = { recent: 'rt_last_time_played', added: 'rt_purchased_time' };
   const sorted = (list, k) =>
     list.slice().sort(
-      k === 'recent'
-        ? (a, b) => (b.rt_last_time_played || 0) - (a.rt_last_time_played || 0)
+      TIMES[k]
+        ? (a, b) => (b[TIMES[k]] || 0) - (a[TIMES[k]] || 0)
         : (a, b) => String(a.sort_as || a.display_name || '').localeCompare(String(b.sort_as || b.display_name || ''))
     );
 
-  Object.assign(ns, { collectionApps, hoursText, libraryGames, sorted, wideURLs });
+  Object.assign(ns, { collectionApps, collectionName, hoursText, libraryGames, sorted, wideURLs });
 })(window.__se);

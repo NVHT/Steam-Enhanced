@@ -1,7 +1,7 @@
 /*
  * What the board's panels share (stage/board.js): the shell a panel is drawn in (ownPanel) and its
  * fit to the size it gets (fitGrids); Steam's scroller and the marks the stage puts on Steam's
- * elements; your collections (the settings window's Collection picker, theme-settings.js).
+ * elements; your collections (the settings window's Collection picker, theme-settings.js; the Panels menu's, stage-settings.js).
  */
 ((SE) => {
   const ns = window.__seHomeStageParts;
@@ -12,17 +12,18 @@
   const own = new Map();
   const spare = new Map();
 
-  function ownPanel(row, cls, build) {
+  // key: what tells the panel from others of the same class, when it's kept for the next Home
+  function ownPanel(row, cls, build, key = cls) {
     let entry = own.get(row);
-    if (!entry && spare.has(cls)) {
-      entry = spare.get(cls);
-      spare.delete(cls);
+    if (!entry && spare.has(key)) {
+      entry = spare.get(key);
+      spare.delete(key);
       own.set(row, entry);
     }
     if (!entry) {
       const el = document.createElement('div');
       el.className = `se-hs-own ${cls}`;
-      entry = { el, sig: '', cls, apps: [] };
+      entry = { el, sig: '', key, apps: [] };
       build(el, entry);
       el.addEventListener('error', onImgError, true);
       el.addEventListener('load', onImgLoad, true);
@@ -45,7 +46,7 @@
       if (keep) {
         e.el.remove();
         own.delete(row);
-        spare.set(e.cls, e);
+        spare.set(e.key, e);
       } else {
         dropOwn(row);
       }

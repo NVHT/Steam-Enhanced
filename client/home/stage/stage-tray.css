@@ -109,6 +109,43 @@
   right: calc(var(--se-space-4) + var(--se-hit) + var(--se-space-1));
 }
 
+/* More panels than fit: the pages button before them, with the page showing, of how many (board.js).
+   Two classes: .se-hs-pickbtn's width, in stage-shelves.css, comes after */
+.se-hs-board .se-hs-pages {
+  position: absolute;
+  top: var(--se-space-4);
+  right: calc(var(--se-space-4) + 2 * (var(--se-hit) + var(--se-space-1)));
+  z-index: var(--se-z-raised);
+  gap: var(--se-space-1);
+  width: 68px;
+  font: 600 var(--se-fs-sm)/1 var(--se-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The icon tells it from a panel's own "1 / 3" */
+.se-hs-pages::before {
+  content: "";
+  flex: none;
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  -webkit-mask: var(--se-icon-cards) center / contain no-repeat;
+  mask: var(--se-icon-cards) center / contain no-repeat;
+}
+
+.se-hs-board:not([data-pages]) .se-hs-pages {
+  display: none;
+}
+
+.se-hs-board[data-no-add] .se-hs-pages {
+  right: calc(var(--se-space-4) + var(--se-hit) + var(--se-space-1));
+}
+
+.se-hs-board[data-pages] {
+  --se-hs-pages-room: calc(68px + var(--se-space-1));
+}
+
 /* Folded: at the line's end, past Show panels */
 .se-hs-board[data-folded] .se-hs-add {
   top: var(--se-space-2);
@@ -120,7 +157,21 @@
 }
 
 .se-hs-cell[data-end] .se-hs-ohead {
-  padding-right: calc(2 * (var(--se-hit) + var(--se-space-1)));
+  padding-right: calc(2 * (var(--se-hit) + var(--se-space-1)) + var(--se-hs-pages-room, 0px));
+}
+
+/* A long name gives way to the buttons */
+.se-hs-cell[data-end] .se-hs-nh {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Less room still with the pages button: the panel's arrows alone (as under 380 px, stage-panels.css) */
+@container se-hs-end (width < 460px) {
+  .se-hs-board[data-pages] .se-hs-paged .se-hs-nat {
+    display: none;
+  }
 }
 
 /* The + hidden (board.js openHomeMenu): its room given back; with no panel on, nothing is left */
@@ -130,7 +181,7 @@
 }
 
 .se-hs-board[data-no-add] .se-hs-cell[data-end] .se-hs-ohead {
-  padding-right: calc(var(--se-hit) + var(--se-space-1));
+  padding-right: calc(var(--se-hit) + var(--se-space-1) + var(--se-hs-pages-room, 0px));
 }
 
 .se-hs-board[data-no-add] .se-hs-folded {
@@ -233,85 +284,11 @@
   outline-offset: -2px; /* inside the board, which clips */
 }
 
-/* More panels than fit: pages, with arrows and a dot for each */
-.se-hs-pager {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--se-space-1);
-  padding-bottom: var(--se-space-2);
-}
-
-.se-hs-pager[hidden] {
-  display: none;
-}
-
-.se-hs-pager button {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-width: var(--se-hit);
-  height: var(--se-control-h-sm);
-  padding: 0;
-  border: 0;
-  border-radius: var(--se-radius-sm);
-  background: transparent;
-  color: var(--se-text-muted);
-  cursor: pointer;
-}
-
-/* The hit area up to --se-hit tall: the box keeps its height, which board.js's PAGER_H counts */
-.se-hs-pager button::after {
-  content: "";
-  position: absolute;
-  inset: calc((var(--se-control-h-sm) - var(--se-hit)) / 2) 0;
-}
-
-.se-hs-pager button:hover {
-  color: var(--se-text-strong);
-  background: var(--se-hairline);
-}
-
-.se-hs-pager button:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
-.se-hs-pager button:disabled {
-  color: var(--se-text-faint);
-  background: transparent;
-  cursor: default;
-}
-
-.se-hs-pager svg {
-  width: 16px;
-  height: 16px;
-}
-
-/* A page's dot: a wider pill for the page showing */
-.se-hs-pager [data-page]::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: var(--se-radius-pill);
-  background: var(--se-white-25);
-  /* width, not scaleX(): a scaled pill squashes its round ends; the dot sits alone in its
-     button's box, so its widening lays out nothing else */
-  transition: width var(--se-dur-slow) var(--se-ease), background var(--se-dur);
-}
-
-.se-hs-pager [data-page][aria-current="true"]::before {
-  width: 22px;
-  background: var(--se-accent);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .se-hs-cell,
   .se-hs-folded {
     animation: none;
   }
-  .se-hs-pager [data-page]::before,
   .se-hs-cells[data-dragging] .se-hs-cell {
     transition: none;
   }

@@ -6,12 +6,13 @@
  * off and put in order from the Panels menu (the + beside Hide panels / Show panels; setPanelOn, setPanelOrder; or dragged by their headings, board-drag.js), set from their own ⋯ menu (a
  * settings menu, client/shared/popups/menu.js), which can also remove them. As the board narrows it takes fewer columns (8, then 4), each
  * panel's width scaled to match (a row they don't fill stays open at its end); panels that don't
- * fit on a page move to the next, with arrows and a dot for each page. Folded (Hide panels, kept
+ * fit on a page move to the next, the pages button beside the + turning them (a click, the wheel, or a right click to pick one). Folded (Hide panels, kept
  * in the layout), it's one line at the window's foot, each panel's name and its brief() (its
  * count): a name opens the board at that panel, Show panels where it was. With no panel on, the line holds
  * Add panels alone. The + can be hidden (a right click on the title bar's Home switch, openHomeMenu); with
  * no panel on either, the board goes.
- * Panels: each from a file of its own (Favorites: panels-favorites.js; What's New: panels-news.js), joining the list here. A pass paints the page showing and hands
+ * Panels: each from a file of its own (Favorites, Recent games, Recently added, Your games and a panel per collection: panels-favorites.js; What's New: panels-news.js; Friend activity: panels-friends.js), joining the list here: a collection's
+ * only while it's on the board, as there can be any number. A pass paints the page showing and hands
  * back what to fit once measured (stage.js runs paint, measure, fit in that order).
  */
 ((SE) => {
@@ -24,15 +25,25 @@
   /* ---------- The layout ---------- */
 
   const KEY = 'se-home-board';
-  // Each panel's file gives its name, default width (of 12), settings with their choices and paint:
-  // only added from the Panels menu, never in the default
+  // The panels as the Panels menu lists them at first, and the ones on until a layout is saved: a row
+  // of three
+  const ORDER = ['whatsnew', 'fav', 'added', 'recent', 'picks', 'factivity'];
+  const ON = ['whatsnew', 'fav', 'added'];
+  // Each panel's file gives its name, default width (of 12), settings with their choices and paint
   const PANELS = {};
   const OPT_LABELS = {};
-  const PAINT = {};
-  for (const [type, { paint, labels, ...def }] of Object.entries({ ...ns.FAVORITES_PANELS, ...ns.NEWS_PANELS })) {
+  function addType(type, def) {
     PANELS[type] = def;
-    PAINT[type] = paint;
-    Object.assign(OPT_LABELS, labels);
+    Object.assign(OPT_LABELS, def.labels);
+  }
+  const DEFS = { ...ns.FAVORITES_PANELS, ...ns.NEWS_PANELS, ...ns.FRIENDS_PANELS };
+  for (const type of ORDER) addType(type, DEFS[type]);
+
+  // A panel the board can show; a collection's is made the first time it's asked for
+  const isCollection = (type) => Boolean(ns.collectionPanel.idOf(type));
+  function known(type) {
+    if (!PANELS[type] && isCollection(type)) addType(type, ns.collectionPanel.make(type));
+    return Boolean(PANELS[type]);
   }
   // A panel's widths, of the board's 12 columns: a third, two thirds, all of it
   const WIDTHS = [4, 8, 12];
@@ -40,7 +51,6 @@
   const isWidth = (n) => Number.isInteger(n) && n >= ns.PANEL_LEAST && n <= 12;
   // A row's least height, so a panel always has room for its heading and a few items
   const ROW_LEAST = 220;
-  const PAGER_H = 36;
   // The folded board: its line
   const FOLD_H = 48;
 
@@ -56,12 +66,13 @@
   /*
    * Every panel in the order the Panels menu lists them (stage-settings.js), the order the
    * board shows the ones turned on: the saved order, then the panels on the board it doesn't
-   * name, then the rest in PANELS' order.
+   * name, then the rest in PANELS' order. A collection's panel is in it only while it's on.
    */
   function fullOrder(saved, panels) {
     const list = [];
     const add = (type) => {
-      if (PANELS[type] && !list.includes(type)) list.push(type);
+      if (!known(type) || list.includes(type)) return;
+      if (!isCollection(type) || panels.some((p) => p.type === type)) list.push(type);
     };
     if (Array.isArray(saved)) saved.forEach(add);
     panels.forEach((p) => add(p.type));
@@ -72,8 +83,8 @@
   // A layout's panels in its order
   const inOrder = (order, panels) => panels.slice().sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
 
-  // No panel on until one is turned on: the stage fills the window
-  const defaultLayout = () => ({ order: fullOrder(null, []), panels: [], folded: false, add: true });
+  const newPanel = (type) => ({ type, span: PANELS[type].span, opts: panelOpts(type) });
+  const defaultLayout = () => ({ order: [...ORDER], panels: ON.map(newPanel), folded: false, add: true });
 
   let layoutCache = null;
 
@@ -91,7 +102,7 @@
       return layoutCache;
     }
     const panels = saved.panels
-      .filter((p) => PANELS[p?.type] && !seen.has(p.type) && seen.add(p.type))
+      .filter((p) => known(p?.type) && !seen.has(p.type) && seen.add(p.type))
       .map((p) => ({
         type: p.type,
         // The width kept for it, of the board's 12 columns, else the panel's own
@@ -166,9 +177,6 @@
   // Folded or opened by a click: focus goes to the button that undoes it
   let refocus = false;
 
-  const ICON_PREV = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
-  const ICON_NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
-
   function goTo(n) {
     const next = Math.max(0, Math.min(pageCount - 1, n));
     if (next === page) return;
@@ -212,12 +220,12 @@
     board.className = 'se-hs-board';
     board.innerHTML =
       '<div class="se-hs-cells"></div>' +
-      '<div class="se-hs-pager" role="group" aria-label="Panel pages" hidden></div>' +
+      '<button type="button" class="se-hs-pickbtn se-hs-pages"><span></span></button>' +
       `<button type="button" class="se-hs-pickbtn se-hs-add" title="Add panels" aria-label="Add panels" aria-haspopup="dialog" aria-expanded="false">${ICON_ADD}</button>` +
       `<button type="button" class="se-hs-pickbtn se-hs-hide" title="Hide panels" aria-label="Hide panels">${ICON_FOLD}</button>` +
       `<div class="se-hs-folded"><div class="se-hs-briefs"></div><button type="button" class="se-hs-show">Show panels${ICON_UNFOLD}</button></div>`;
     cellsEl = board.querySelector('.se-hs-cells');
-    pager = board.querySelector('.se-hs-pager');
+    pager = board.querySelector('.se-hs-pages');
     // One button, folded or open: the menu it opened stays as a panel added opens the board
     const add = board.querySelector('.se-hs-add');
     add.addEventListener('click', () => ns.openPanelsMenu(add));
@@ -231,12 +239,12 @@
       if (b) openPanelMenu(b, b.closest('.se-hs-cell').dataset.panel);
     });
     cellsEl.addEventListener('mousedown', (e) => ns.dragPanel.start(e, cellsEl, onDropped));
-    pager.addEventListener('click', (e) => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      if (b.dataset.step) goTo(page + Number(b.dataset.step));
-      else if (b.dataset.page) goTo(Number(b.dataset.page));
+    pager.addEventListener('click', () => {
+      pagesMenu?.release(); // the menu leaves its button's presses to it
+      goTo((page + 1) % pageCount); // past the last, the first
     });
+    pager.addEventListener('contextmenu', openPages);
+    pager.addEventListener('wheel', onPagerWheel, { passive: false });
     // Friends and achievements change with nothing on Home changing: a pass every half minute
     // (polled: Steam has no change event Home could hear for them)
     refresh = SE.poll(schedule, 30000, { active: () => board?.isConnected });
@@ -265,8 +273,7 @@
 
   /*
    * The board's height: its row as tall as the panels showing need (a panel's `ideal`), never past
-   * the design height (a panel with a `share` of its own may be), plus the pager when there are
-   * pages. `room` is the most the board may take.
+   * the design height (a panel with a `share` of its own may be). `room` is the most the board may take.
    * The numbers are the stylesheets': the cell's padding (stage-tray.css), the heading
    * (stage-shelves.css); 2 px to spare so rounding never narrows what's in it.
    */
@@ -294,15 +301,12 @@
     if (!(width > 0)) return ROW_LEAST;
     const { cols, cells } = showingCells(width);
     const span4 = Math.min(cols, Math.max(cols === 12 ? ns.PANEL_LEAST : 4, Math.round((4 * cols) / 12)));
-    const around = CELL_TOP + HEAD_H + CELL_BOTTOM + 2 + (pageCount > 1 ? PAGER_H : 0);
+    const around = CELL_TOP + HEAD_H + CELL_BOTTOM + 2;
     const most = Math.min(designH((width * span4) / cols), room - around);
     const heights = cells.map(({ type, span }) =>
       PANELS[type].ideal?.((width * span) / cols - CELL_SIDES, shareOf(type) ? room - around : most, panelOf(type).opts) ?? most);
     return Math.ceil(around + (heights.length ? Math.max(...heights) : most));
   }
-
-  /** The board's least height for its row (and the pager when there are pages). */
-  const boardLeast = () => ROW_LEAST + (pageCount > 1 ? PAGER_H : 0);
 
   /*
    * How the board was last drawn, for the splash to draw before Home exists (client/entrance/
@@ -373,21 +377,41 @@
     return cell;
   }
 
-  function paintPager(folded) {
-    const hide = folded || pageCount < 2;
-    if (pager.hidden !== hide) pager.hidden = hide;
+  // The pages button: the page showing, of how many, and the next one's panels in its tip
+  let pageNames = []; // each page's panels
+  function paintPager(pages) {
+    const hide = !pages || pageCount < 2;
+    SE.attr(board, 'data-pages', hide ? null : '');
     if (hide) return;
-    const sig = `${page}/${pageCount}`;
-    if (pager.dataset.sig === sig) return;
-    pager.dataset.sig = sig;
-    let dots = '';
-    for (let i = 0; i < pageCount; i++) {
-      dots += `<button type="button" data-page="${i}" aria-label="Page ${i + 1} of ${pageCount}"${i === page ? ' aria-current="true"' : ''}></button>`;
-    }
-    pager.innerHTML =
-      `<button type="button" data-step="-1" aria-label="Previous page"${page === 0 ? ' disabled' : ''}>${ICON_PREV}</button>` +
-      dots +
-      `<button type="button" data-step="1" aria-label="Next page"${page === pageCount - 1 ? ' disabled' : ''}>${ICON_NEXT}</button>`;
+    pageNames = pages.map((rows) => rows.flatMap((row) => row.cells).map(({ type }) => PANELS[type].name).join(', '));
+    const next = `Next page: ${pageNames[(page + 1) % pageCount]}`;
+    SE.setText(pager.firstElementChild, `${page + 1} / ${pageCount}`);
+    SE.attr(pager, 'title', next);
+    SE.attr(pager, 'aria-label', `Page ${page + 1} of ${pageCount}. ${next}`);
+  }
+
+  // A right click on it: every page by its panels, the one showing ticked
+  let pagesMenu = null;
+  function openPages(e) {
+    e.preventDefault();
+    pagesMenu?.release();
+    const r = pager.getBoundingClientRect();
+    pagesMenu = SE.layer?.menu?.(
+      pageNames.map((label, i) => ({ label, icon: i === page ? '--se-icon-check' : '--se-icon-cards', run: () => goTo(i) })),
+      { left: r.left, top: r.bottom + SE.placePop.gap },
+      { owner: pager }
+    );
+  }
+
+  // The wheel over it turns a page, one a notch
+  const TURN_MS = 300;
+  let turnedAt = 0;
+  function onPagerWheel(e) {
+    if (e.ctrlKey || !e.deltaY) return;
+    e.preventDefault();
+    if (e.timeStamp - turnedAt < TURN_MS) return;
+    turnedAt = e.timeStamp;
+    goTo(page + Math.sign(e.deltaY));
   }
 
   /**
@@ -405,7 +429,7 @@
       board.querySelector(folded ? '.se-hs-show' : '.se-hs-hide').focus({ preventScroll: true });
     }
     if (folded) {
-      paintPager(true);
+      paintPager(null);
       paintFolded();
       ns.placeMenu(); // the last panel turned off in the menu + opened: the button is in the line now
       return [];
@@ -447,12 +471,12 @@
     SE.attr(cellsEl, 'data-movable', order.length > 1 ? '' : null);
     // The dividers move on the whole board only: a narrower one scales the widths
     SE.attr(cellsEl, 'data-wide', cols === 12 ? '' : null);
-    paintPager(false);
+    paintPager(pages);
 
     const fits = [];
     for (const cell of order) {
       const type = cell.dataset.panel;
-      const job = PAINT[type](cell, panelOf(type)?.opts || panelOpts(type));
+      const job = PANELS[type].paint(cell, panelOf(type)?.opts || panelOpts(type));
       if (job) fits.push(job);
     }
     // An open menu follows its button when the board moves it (a panel moved, a new page)
@@ -464,6 +488,7 @@
   function dropBoard(leaving) {
     ns.dragPanel.cancel();
     ns.gameCard.leave();
+    pagesMenu?.release();
     for (const cell of cells.values()) dropOwn(cell);
     board?.remove();
     if (!leaving) {
@@ -551,11 +576,12 @@
     `<span class="se-mn-icon" style="--se-mn-icon: var(--se-icon-${icon})"></span>` +
     `<span class="se-mn-name">${SE.esc(name)}</span></button>`;
 
-  // The footer's rows: the panel's own link (its `link()`: { name, icon, run }, null when
-  // it has nowhere to go now), then taking the panel off Home (the Panels menu adds it back)
+  // The panel's own links (its `link()`: { name, icon, run }, or a list; null when it has nowhere to go now)
+  const linksOf = (type) => [SE.run(() => PANELS[type].link?.()) || []].flat();
+
+  // The footer's rows: its links, then taking the panel off Home (the Panels menu adds it back)
   function footRows(type) {
-    const link = SE.run(() => PANELS[type].link?.());
-    return (link ? footRow('link', link.icon, link.name) : '') + footRow('remove', 'eye-off', 'Remove from Home');
+    return linksOf(type).map((link, i) => footRow(`link-${i}`, link.icon, link.name)).join('') + footRow('remove', 'eye-off', 'Remove from Home');
   }
 
   // A copy of the layout to change, and the open menu's panel in it
@@ -574,8 +600,9 @@
       setPanelOn(type, false);
       return;
     }
-    if (e.target.closest('[data-act="link"]')) {
-      const link = SE.run(() => PANELS[menuType].link());
+    const linkAt = e.target.closest('[data-act^="link-"]')?.dataset.act.slice('link-'.length);
+    if (linkAt) {
+      const link = linksOf(menuType)[linkAt];
       ns.closeMenu();
       SE.run(() => link.run());
       return;
@@ -614,14 +641,16 @@
   function setPanelOn(type, on) {
     const layout = boardLayout();
     const has = layout.panels.some((p) => p.type === type);
-    if (!PANELS[type] || has === on) return;
+    if (!known(type) || has === on) return;
     if (on) {
       follow = type;
-      const panels = [...layout.panels, { type, span: PANELS[type].span, opts: panelOpts(type) }];
+      const panels = [...layout.panels, newPanel(type)];
       // Added while folded: opened, or it wouldn't be seen
-      saveLayout({ ...layout, panels: inOrder(layout.order, panels), folded: false });
+      const order = fullOrder(layout.order, panels);
+      saveLayout({ ...layout, order, panels: inOrder(order, panels), folded: false });
     } else {
-      saveLayout({ ...layout, panels: layout.panels.filter((p) => p.type !== type) });
+      const panels = layout.panels.filter((p) => p.type !== type);
+      saveLayout({ ...layout, order: fullOrder(layout.order, panels), panels });
     }
   }
 
@@ -663,12 +692,12 @@
   Object.assign(ns, {
     BOARD_PANELS: PANELS,
     FOLD_H,
+    ROW_LEAST,
     boardEl,
     boardGone,
     boardLayout,
     boardLine,
     boardIdeal,
-    boardLeast,
     boardShare,
     boardWidth,
     dropBoard,

@@ -15,7 +15,7 @@
 ((SE) => {
   const ns = window.__seHomeStageParts;
   if (!ns) return;
-  const { collectionApps, collectionStore, libraryGames, schedule, sorted } = ns;
+  const { collectionApps, collectionStore, schedule, sorted, userCollections } = ns;
   const { live } = ns;
 
   const { run } = SE;
@@ -148,11 +148,7 @@
     if (sig === appsCache.sig && Date.now() - appsCache.at < 5000) return appsCache.list;
     let list = [];
     if (s.source === 'added') {
-      const playable = playableGames();
-      list = libraryGames()
-        .filter((a) => playable(a) && a.rt_purchased_time > 0)
-        .sort((a, b) => b.rt_purchased_time - a.rt_purchased_time)
-        .slice(0, s.count);
+      list = ns.addedApps(s.count);
     } else if (s.source === 'favorites') {
       list = sorted((collectionApps('favorite') || []).filter(playableGames()), 'az').slice(0, s.count);
     } else if (s.source === 'collection') {
@@ -168,7 +164,8 @@
   /*
    * The board's panels (board.js), in the order the board shows them: each row a grip, its name
    * over what it shows, the square mark lit while it's on Home. Turning one on adds it in its
-   * place; off takes it away. Dragging a row (dragPanels), or Alt + Up / Down on it, changes the
+   * place; off takes it away. A collection's panel is listed while it's on; Collections, in the
+   * footer, picks which are. Dragging a row (dragPanels), or Alt + Up / Down on it, changes the
    * order, and the board's with it.
    */
   function panelRows() {
@@ -281,10 +278,44 @@
     placePanel(row.dataset.panel, placeOf(row.dataset.panel) + (e.key === 'ArrowUp' ? -1 : 1));
   }
 
+  // Your collections, each ticked while its panel is on the board
+  function openCollections() {
+    const button = panelsButton;
+    const { side, height } = SE.settingsMenu;
+    const from = { side: side(), height: height() };
+    const { typeOf, idOf } = ns.collectionPanel;
+    const chosen = () => ns.boardLayout().panels.filter((p) => idOf(p.type));
+    ns.closeMenu();
+    SE.picker.open(button, {
+      ...from,
+      title: 'Collections',
+      placeholder: 'Find a collection',
+      empty: 'No collections yet',
+      items: (q) => [{
+        label: '',
+        rows: userCollections()
+          .map((c) => ({
+            id: String(c.id),
+            name: c.displayName || String(c.id),
+            sub: (run(() => c.visibleApps.length) || 0).toLocaleString(),
+          }))
+          .filter(({ name }) => name.toLowerCase().includes(q)),
+      }],
+      checked: (id) => chosen().some((p) => p.type === typeOf(id)),
+      count: () => (chosen().length ? `${chosen().length} on Home` : 'None'),
+      onToggle: (id, on) => ns.setPanelOn(typeOf(id), on),
+      back: (at) => openPanelsMenu(button, at),
+    });
+  }
+
   function onMenuClick(e) {
     // The click that ends a drag only drops the row
     if (dragged) {
       dragged = false;
+      return;
+    }
+    if (e.target.closest('[data-act="collections"]')) {
+      openCollections();
       return;
     }
     const panel = e.target.closest('[data-panel]');
@@ -293,8 +324,17 @@
     ns.repaintMenu();
   }
 
-  function openPanelsMenu(button) {
+  const COLLECTIONS_ROW =
+    '<button type="button" class="se-mn-row" data-act="collections">' +
+    '<span class="se-mn-icon" style="--se-mn-icon: var(--se-icon-folder-plus)"></span>' +
+    '<span class="se-mn-name">Collections</span><span class="se-mn-chev"></span></button>';
+
+  let panelsButton = null;
+  function openPanelsMenu(button, side = null) {
+    panelsButton = button;
     ns.openMenu(button, {
+      side,
+      foot: COLLECTIONS_ROW,
       label: 'Home panels',
       title: 'Panels',
       paint: panelRows,
