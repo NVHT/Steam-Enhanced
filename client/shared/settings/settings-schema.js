@@ -306,8 +306,8 @@
     },
     {
       key: 'rarity-tiers', section: 'Game page', tab: 'Library', label: 'Rarity tiers',
-      hint: 'Achievements grouped by rarity (Legendary to Common); Off shows the plain % of players.',
-      values: [opt('on', 'On'), opt('off', 'Off')],
+      hint: 'Achievements grouped by rarity (Legendary to Common). Still: no twinkling, in toasts too; Off shows the plain % of players.',
+      values: [opt('on', 'On'), opt('still', 'Still', 'options/library/rarity-tiers-still.css'), opt('off', 'Off')],
     },
     {
       key: 'logo-place', section: 'Game page', tab: 'Library', label: 'Logo place',

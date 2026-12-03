@@ -279,6 +279,13 @@
   outline-offset: calc(-1 * var(--se-focus-offset));
 }
 
+/* The page's: under Steam's title bar, as the version (.se-ts-version) */
+.se-ts-head .se-ts-reset {
+  position: relative;
+  z-index: var(--se-z-over-steam);
+  -webkit-app-region: no-drag;
+}
+
 .se-ts-reset-all {
   margin-top: auto;
 }
