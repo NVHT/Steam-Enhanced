@@ -65,6 +65,8 @@
    */
   /** @type {[group: string, folder: string, files: string[]][]} */
   const FEATURES = [
+    // First: it has to patch Steam's startup restore before that runs (needs only the runtime)
+    ['main', 'client/friends/', ['friends-background.js']],
     // Shared runtime pieces
     ['all', 'core/', ['font.css', 'tokens.css', 'icons-nav.css', 'icons-ui.css', 'icons-ui-settings.css', 'motion.css', 'images.css', 'images.js', 'levels.css']],
     ['all', 'client/shared/', ['popups/popup-layer.css', 'search-field.css', 'segmented.css']],
@@ -90,7 +92,6 @@
       'friends.js', 'notes.js', 'browser.js', 'achievements.js', 'main.js',
     ]],
     ['all', 'client/overlay/', ['overlay-popups.css']],
-    ['main', 'client/friends/', ['friends-background.js']],
     // Notification toasts
     ['toasts', 'client/toasts/', [
       'card.css', 'toasts.css', 'card.js', 'context.js', 'config.js', 'steam.js', 'stage.js', 'hub.js', 'placement.js',
