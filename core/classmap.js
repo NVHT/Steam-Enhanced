@@ -312,6 +312,7 @@
     HeadlineGameName: 'Gy1Y7lb4Y47vK8odzSru2',
     HiddenLabel: '_1ABm6sfuqiZZDSL9z8mW1a',
     HiddenLabel_AchievementIconWrapper: '_1DmdUWkRKPlUYGtbBrrRtx',
+    HidePlayBar: '_3SSPIdErMyF10Bul9E0qhX',
     Highlight: '_1zuuucB7YqhY_RMCWAJp6G',
     HighlightDiv: '_2xTb6N-jUUQ-mIkMB6OVMm',
     HomeBox: '_3AhYljPF4e4E8LaBt-FoY0',

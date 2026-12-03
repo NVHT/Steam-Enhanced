@@ -217,8 +217,7 @@
  * RightColumn via `display: contents` so child cards participate in a single
  * grid. Rows 1-2: the play bar and the links. Rows 3-7, the first screen under the hero, one
  * band: the cover (column 1) as tall as the band, beside it the facts, the description, the
- * features, more facts and How Long To Beat (columns 2-3), Friends who play (column 4) and the achievements
- * (columns 5-6). Under the band, the sections (columns 1-4) and the side cards (columns 5-6) stack
+ * features, more facts and How Long To Beat (columns 2-3) and the achievements (columns 4-6). Under the band, the sections (columns 1-4) and the side cards (columns 5-6) stack
  * independently by their measured `--se-span` row spans.
  */
 ._27RcNu8aXKBpYkHcNNrt-X {
@@ -229,23 +228,22 @@
    */
   --se-gp-cover: calc(var(--se-gp-band, 252px) * 2 / 3);
   --se-gp-side: clamp(220px, 26%, var(--se-col-w));
-  /* Friends who play in the band: a list of names, as wide as its longest lines need */
-  --se-gp-friends: clamp(240px, 16%, 300px);
+  /* What the achievements take in the band past the side cards' columns */
+  --se-gp-wide: clamp(240px, 16%, 300px);
   display: grid !important;
   /*
    * Columns 1-2 together: the default column width (--se-col-w), not a dragged one, so
    * resizing the game list or the Friends dock never reflows the page. It gives way to the content
    * early, a quarter of the page (from about 1300 px of page down), to 220px at about 850, so the
    * sections keep room to read. Column 1 is the band's cover; column 2 the rest of the side.
-   * Column 4 is Friends who play; columns 5-6 (the achievements) a little wider than 3, so the
-   * band's middle (2-3) and the achievements come out about even. Under the band 5 and 6 are the
-   * side cards' two halves: the short ones share a row (Controller and Notes…), the rest span both.
+   * Columns 4-6 are the achievements. Under the band 4 is the feed's and 5 and 6 are the side
+   * cards' two halves: the short ones share a row (Controller and Notes…), the rest span both.
    */
   grid-template-columns:
     var(--se-gp-cover)
     minmax(0, calc(var(--se-gp-side) - var(--se-gp-cover) - var(--se-space-5)))
     minmax(0, 1fr)
-    var(--se-gp-friends)
+    var(--se-gp-wide)
     minmax(0, .625fr)
     minmax(0, .625fr);
   grid-template-rows: repeat(7, auto);
@@ -261,8 +259,8 @@
 }
 
 /*
- * Under the band: the feed and the rest from the cover's left edge to Friends who play's right
- * (columns 1-4); the side cards in the achievements' columns (5-6, below)
+ * Under the band: the feed and the rest from the cover's left edge to the side cards
+ * (columns 1-4); those under the achievements (columns 5-6, below)
  */
 :where(._27RcNu8aXKBpYkHcNNrt-X > *, ._27RcNu8aXKBpYkHcNNrt-X > ._25oBZpa3dUcMw8QAsa2u67 > ._2jPMy2QZr8bWi6yrk5ZzHA > *, ._27RcNu8aXKBpYkHcNNrt-X > ._25oBZpa3dUcMw8QAsa2u67 > ._2jPMy2QZr8bWi6yrk5ZzHA > ._37mmOlZM_8n5yJAG5CHiW7 > *, ._27RcNu8aXKBpYkHcNNrt-X > .OhSdLYuggDtBcWjYP0j_9 > *, ._27RcNu8aXKBpYkHcNNrt-X > .OhSdLYuggDtBcWjYP0j_9 > :is(._2aor4XVOYzN1PBSREk0UbO, ._1sZgBDTw5NH-yuVDZK1SUU) > *) {
   grid-column: 1 / 5;
@@ -388,23 +386,12 @@
 }
 
 /*
- * Friends who play and the achievements: columns of the band, past a hairline each. Their own
- * heights don't size the band (contain: size): friends.js shows the friends that fit, and
- * achievements.js counts the icon rows to fit.
+ * The achievements: the band's last columns, past a hairline. Their own height doesn't size the
+ * band (contain: size): achievements.js counts the icon rows to fit.
  */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"]:not(#se-none) {
-  grid-column: 4 !important;
-  grid-row: 3 / 8 !important;
-  order: 13;
-}
-
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"]:not(#se-none) {
-  grid-column: 5 / -1 !important;
+  grid-column: 4 / -1 !important;
   grid-row: 3 / 8 !important;
-}
-
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"]:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"]:not(#se-none) {
   align-self: stretch;
   contain: size;
   margin-bottom: var(--se-space-6) !important;
@@ -413,9 +400,10 @@
 }
 
 /*
- * Under the band, the side cards (My review, Controller, Notes, DLC, add-ons, trading cards,
- * screenshots, Workshop) in the achievements' columns, the feed beside them
+ * Under the band, the side cards (Friends who play, My review, Controller, Notes, DLC, add-ons, trading cards,
+ * screenshots, Workshop) in columns 5-6, under the achievements, the feed beside them
  */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"],
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="review"],
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="controller"],
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"],
@@ -426,7 +414,7 @@
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="screenshots"],
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"] {
   grid-column: 5 / -1;
-  /* Past the achievements' divider like their content, so the headings line up; the hairline over
+  /* Past the divider beside the feed (below), so the headings line up; the hairline over
      each runs the column's whole width, as the band's foot does */
   padding-left: var(--se-space-5);
   box-shadow: var(--se-rule-top);
@@ -440,6 +428,7 @@
  * last line, clear of the hairlines between cards (as the pairs' divider, below). The right half
  * of a pair draws the pair's own divider instead.
  */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"],
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="review"],
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="controller"],
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"],
@@ -452,6 +441,7 @@
   position: relative;
 }
 
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"]::after,
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="review"]::after,
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="controller"]::after,
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"]::after,
@@ -516,6 +506,10 @@
   display: none !important; /* !important: the band's grid places (above) */
 }
 
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] {
+  order: 13;
+}
+
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="review"] {
   order: 14;
 }
@@ -561,6 +555,7 @@
 ._27RcNu8aXKBpYkHcNNrt-X > .se-news {
   order: 21;
   padding-top: var(--se-space-5);
+  padding-bottom: var(--se-space-4); /* 32 px before the next, with the grid's 16: the side cards' */
   box-shadow: var(--se-rule-top);
 }
 
@@ -599,6 +594,7 @@
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="activity"] {
   order: 29;
   padding-top: var(--se-space-5);
+  padding-bottom: var(--se-space-4);
   box-shadow: var(--se-rule-top);
 }
 
@@ -977,7 +973,7 @@
   /* Steam adds 10px after each MenuButton */
   border: 0 !important;
   border-radius: var(--se-radius-md) !important;
-  background: none !important;
+  background: var(--se-surface-2) !important;
   color: var(--se-text) !important;
   display: flex !important;
   align-items: center;
@@ -994,12 +990,9 @@
 }
 
 .lO1IF132jJ1gc9yz2HYvV ._21hXW2oDD7zvNsoOaW7Yob._2WaHZuAetbqENmqDthu3nl {
-  /* Favorited: the heart in the accent, a tile only on hover */
-  color: var(--se-accent) !important;
-}
-
-.lO1IF132jJ1gc9yz2HYvV ._21hXW2oDD7zvNsoOaW7Yob._2WaHZuAetbqENmqDthu3nl:hover {
+  /* Favorited */
   background: var(--se-accent-surface) !important;
+  color: var(--se-accent) !important;
 }
 
 .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q- svg,

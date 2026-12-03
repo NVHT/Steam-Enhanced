@@ -80,7 +80,7 @@
     ['content', 'client/shared/', ['open-page.js']],
     // Steam's own confirm dialog for a theme prompt (Reload UI during a call)
     ['main', 'client/shared/', ['steam-confirm.js']],
-    ['main', 'client/shared/', ['plugin-rpc.js', 'popups/popup-layer.js', 'popups/popup-layer-panel.js', 'popups/popup-layer-menu.js', 'popups/picker.js', 'popups/menu.js', 'popups/menu.css', 'popups/picker.css', 'news-feed.js', 'column-resize.css', 'column-resize.js', 'window-fold.js']],
+    ['main', 'client/shared/', ['plugin-rpc.js', 'popups/popup-layer.js', 'popups/popup-layer-panel.js', 'popups/popup-layer-menu.js', 'popups/picker.js', 'popups/menu.js', 'popups/menu.css', 'popups/picker.css', 'news-feed.js', 'news-cards.js', 'column-resize.css', 'column-resize.js', 'window-fold.js']],
     // Steam's live download feed: the rail's card and the Downloads page (main), Settings ›
     // Downloads (the settings window)
     ['desktop', 'client/shared/', ['download-feed.js']],
@@ -213,7 +213,7 @@
       'activity.css', 'activity-feed.css', 'activity-comments.css', 'news.css', 'shot-viewer.css', 'spotlights.css', 'player-count.css',
       'logo-free.css', 'game-name.css',
       'util.js', 'achievements.js',
-      'layout.js', 'facts.js', 'friends.js', 'activity.js', 'feed-groups.js', 'news.js', 'feed-tools.js', 'shot-viewer.js', 'cards.js', 'page.js', 'summary.js', 'play-bar.js', 'play-bar-links.js', 'play-button.js', 'page-reveal.js', 'logo-free.js', 'game-name.js', 'game-colour.js', 'main.js',
+      'layout.js', 'facts.js', 'friends.js', 'activity.js', 'feed-groups.js', 'news.js', 'feed-tools.js', 'shot-viewer.js', 'cards.js', 'page.js', 'summary.js', 'play-bar.js', 'play-bar-links.js', 'play-button.js', 'page-reveal.js', 'logo-free.js', 'game-name.js', 'game-colour.js', 'backdrop.js', 'main.js',
     ]],
     ['main', 'client/achievements/', ['achievements-page.css', 'achievements-page.js']],
     // Friends list and chat windows

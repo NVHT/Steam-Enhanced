@@ -126,8 +126,15 @@
   // its drawn width forced one per new image on every page pass). One not loaded yet: `unknown`.
   const isWide = (img, min, unknown = false) => (img.complete && img.naturalWidth ? img.naturalWidth >= min : unknown);
 
+  // What a section's card adds over and under its content (Section style: Cards,
+  // options/library/sections-cards.css: 16 px each)
+  const cardPad = () => (SE.settings?.get('section-style') === 'cards' ? 32 : 0);
+
+  // Appearance › Window backdrop (backdrop.js), which glass effects off leaves out
+  const backdropOn = () => SE.settings?.get('backdrop') === 'art' && SE.settings.get('glass') !== 'off';
+
   Object.assign(ns, {
-    isWide,
+    isWide, cardPad, backdropOn,
     cancelPass, day, drop, formatTime, listed, own, ownClasses, parseCount, placePopup, plural, routeApp, schedule,
     setPass, sharedParent, srcOf, STEAM_ID_BASE, steamClient, when,
   });

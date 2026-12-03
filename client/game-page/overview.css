@@ -164,6 +164,7 @@
   /* Inline like the tag holding it, so the line clamp counts the tags' lines */
   display: inline !important;
   margin: 0;
+  color: inherit; /* the tag's, not Steam's own grey */
 }
 
 /*
@@ -506,6 +507,7 @@
 }
 
 /* The side cards under the band: headings 16 px over their content */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] ._1Q2q_tQ9_Eq8YdEHNAHS3F,
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="review"] ._1Q2q_tQ9_Eq8YdEHNAHS3F,
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="controller"] ._1Q2q_tQ9_Eq8YdEHNAHS3F,
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"] ._1Q2q_tQ9_Eq8YdEHNAHS3F,

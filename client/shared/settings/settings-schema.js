@@ -49,7 +49,7 @@
     },
     {
       key: 'game-colour', tab: 'Appearance', label: 'Game colours',
-      hint: "On a game's page, the accent and a faint tint come from its art.",
+      hint: "On a game's page and Home's stage, the accent and a faint tint come from the game's art.",
       values: [opt('on', 'On'), opt('off', 'Off')],
       def: 'off',
     },
@@ -76,6 +76,11 @@
       key: 'glass', tab: 'Appearance', label: 'Glass effects', from: 'Glass effects', scope: 'both',
       hint: 'The frosted blur behind panels and bars. Off is lighter on slower PCs.',
       values: [opt('on', 'On'), opt('off', 'Off', 'options/appearance/glass-off.css')],
+    },
+    {
+      key: 'backdrop', requires: [['glass', 'on']], tab: 'Appearance', label: 'Window backdrop',
+      hint: "Game art: on a game's page, its art, blurred, fills the window, with the page, game list and Friends dock straight on it.",
+      values: [opt('off', 'Off'), opt('art', 'Game art', 'options/appearance/backdrop-art.css')], // client/game-page/backdrop.js
     },
     {
       key: 'game-art', tab: 'Appearance', label: 'Game art',
@@ -195,8 +200,8 @@
       ],
     },
     /*
-     * Home: which Home shows, and the Home stage's own settings (client/home/stage/stage-settings.js,
-     * whose menu, a right click on the title bar's Home switch, edits the same values).
+     * Home: which Home shows, and the Home stage's own settings (client/home/stage/stage-settings.js
+     * reads them).
      */
     {
       key: 'home', section: 'Home', visual: true, tab: 'Home', label: 'Home',
@@ -266,6 +271,12 @@
       def: 'normal',
     },
     {
+      key: 'stage-rest', section: 'Switching games', requires: [['home', 'theme']], tab: 'Home', label: 'Rest',
+      hint: 'With the panels hidden and Home untouched this long, only the art and the logo stay. Any move brings the rest back.',
+      values: [opt('off', 'Off'), opt('1', '1 min'), opt('5', '5 min')],
+      def: 'off',
+    },
+    {
       key: 'stage-motion', section: 'Background art', visual: true, requires: [['home', 'theme']], tab: 'Home', label: 'Background',
       hint: 'The art behind the featured game; always still when motion is reduced.',
       values: [opt('zoom', 'Zoom'), opt('parallax', 'Parallax'), opt('shots', 'Screenshots'), opt('trailer', 'Trailer'), opt('still', 'Still')],
@@ -279,6 +290,11 @@
         opt('screenshots', 'Screenshots'), opt('cards', 'Trading cards'), opt('dlc', 'DLC'),
         opt('workshop', 'Workshop'), opt('review', 'My review'), opt('notes', 'Notes'),
       ],
+    },
+    {
+      key: 'section-style', section: 'Game page', tab: 'Library', label: 'Section style',
+      hint: "A game page's sections: open on the page with thin lines between, or each in a card.",
+      values: [opt('open', 'Open'), opt('cards', 'Cards', 'options/library/sections-cards.css')],
     },
     {
       key: 'rarity-tiers', section: 'Game page', tab: 'Library', label: 'Rarity tiers',

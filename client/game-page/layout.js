@@ -6,7 +6,7 @@
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { appIdOf, drop, own, schedule } = ns;
+  const { appIdOf, cardPad, drop, own, schedule } = ns;
   const { live } = ns;
 
   const { C, esc, fromProps, mark, cssVar: setVar, unmark } = SE;
@@ -122,20 +122,16 @@
       if (ask) unmark(ask, 'data-se-heading');
       unmark(c, 'data-se-rv-ask');
     }
-    // A game without achievements (Steam keeps the section, empty) or friends who play: the band's
-    // other column, else its middle, takes the room (layout.css)
+    // A game without achievements (Steam keeps the section, empty): the band's middle takes the
+    // room (layout-missing.css)
     if (cols.querySelector('[data-se-sec="achievements"]')?.firstElementChild) unmark(c, 'data-se-no-ach');
     else mark(c, 'data-se-no-ach');
-    // Signed out of Friends, Steam's section is a heading and "Sign in to see friend activity": it keeps its column
-    if (cols.querySelector('[data-se-sec="friends"]:not([data-se-blank])')) unmark(c, 'data-se-no-fr');
-    else mark(c, 'data-se-no-fr');
     // A non-Steam game's info card (a plugin's, Steam Cartridges) can hold its cover alone
     // ("alone": nothing beside it in the band either); one without art is Steam's title on a
     // plain ground
     const info = c.querySelector(`${INFO} > .${C.InnerContainer}`);
     const bare = info?.childElementCount === 1;
-    const alone =
-      bare && c.hasAttribute('data-se-no-ach') && c.hasAttribute('data-se-no-fr') && !c.querySelector(':scope > .se-hltb-card');
+    const alone = bare && c.hasAttribute('data-se-no-ach') && !c.querySelector(':scope > .se-hltb-card');
     SE.attr(c, 'data-se-bare', bare ? (alone ? 'alone' : '') : null);
     SE.attr(c, 'data-se-no-cover', alone && info.textContent.trim() ? '' : null);
     // A short side card whose partner is missing takes the column's whole width (layout.css)
@@ -152,7 +148,7 @@
   }
 
   /*
-   * The short side cards that share a row, each in half the achievements' column (layout.css). A
+   * The short side cards that share a row, each in half the side cards' column (layout.css). A
    * pair takes the taller one's span, so both halves end together and nothing packs into a gap,
    * and its height (--se-pair-h) for the divider between them.
    */
@@ -193,6 +189,17 @@
   }
 
   /*
+   * The play bar's height while it shows (--se-bar-h), which it keeps once Steam hides it for the
+   * compact bar (play-bar.css)
+   */
+  function keepBarHeight({ target, borderBoxSize }) {
+    const bar = target.classList;
+    if (!bar.contains(C.InPage) || bar.contains(C.HidePlayBar)) return;
+    const h = borderBoxSize?.[0]?.blockSize;
+    if (h) setVar(target, '--se-bar-h', `${h}px`); // 0: the page left mounted, hidden
+  }
+
+  /*
    * Each piece's span from its own height, written in the ResizeObserver's callback: it runs
    * after layout and before paint, so the span lands in the frame the piece first shows (a frame
    * later, a new card flashed on one row over the others). Per piece, on whichever page it is:
@@ -202,7 +209,10 @@
   function fit(entries) {
     const bands = bandReads();
     for (const entry of entries) {
-      if (scrollBoxes.has(entry.target)) continue;
+      if (frames.has(entry.target)) {
+        keepBarHeight(entry);
+        continue;
+      }
       const el = entry.target;
       el.__seH = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
       const mate = partnerOf(el);
@@ -241,22 +251,36 @@
    * (Friends, the news…) starts just past the window's foot. Read in the observer's callback (after
    * layout) before any write; the band's top is the cover's (the info card's first piece, row 3).
    * The middle's spare height goes above How Long To Beat (--se-gp-gap). The scroll
-   * box is observed too, for a window resized in height. A room shorter than the middle's pieces
+   * box is observed too, for a window resized in height, with the hero and the play bar over the band. A room shorter than the middle's pieces
    * gives way to them, or to BAND_LEAST, so the band then runs past the window's foot: an ultrawide
    * window's hero alone takes the first screen. Nor does it outgrow the page's width (a tall
    * window's): its cover, as wide as two thirds of it, squeezed the columns. A page too narrow for
    * them all is marked (layout-narrow.css) and its band left alone: no properties, gap 0.
    */
   const BAND_FOOT = 32; // --se-space-6, the band's foot margin
+  const CARD_GAP = 16; // --se-space-4, the same with its pieces in cards (sections-cards.css)
   const BAND_LEAST = 360; // the achievements' heading, banner, recent unlocks and a row of icons
   const BAND_MOST = 0.3; // of the page's width: a cover a fifth of it
-  const NARROW_W = 1360; // under this the band's four columns don't fit
-  const NARROW_FRIENDS = 460; // Friends who play's height then (layout-narrow.css)
+  const NARROW_W = 1500; // under this the band's columns don't fit
+  const NARROW_ACH = 560; // the achievements' height then (layout-narrow.css)
   const BAND_GAP = 24; // --se-space-5, the least gap above How Long To Beat
   const TOP_GAPS = 24 + 16; // under the facts (--se-space-5) and the description (--se-space-4)
   const MORE_GAP = 16; // under the features, with more facts after them (--se-space-4, facts.js)
   live.bandH = new WeakMap();
-  const scrollBoxes = new Set();
+  const frames = new Set(); // what the band's place hangs on, not pieces: the scroll box, the hero, the play bar
+  /*
+   * The scroll box moved without a change of size: back from the Store or Community, Steam shows the
+   * Library at the window's top for a moment, then under the title bar, and the band kept the 48 px
+   * more it had measured. Its foot goes past the window's then, which this sees.
+   */
+  live.boxSight = undefined;
+  const sights = new Set();
+  function watchPlace(box) {
+    if (sights.has(box)) return;
+    live.boxSight ??= new IntersectionObserver(() => fit([]), { threshold: [0, 0.9, 0.95, 0.98, 1] });
+    sights.add(box);
+    live.boxSight.observe(box);
+  }
   const scrollerOf = new WeakMap();
 
   function findScroller(c) {
@@ -275,13 +299,14 @@
       const box = first && scrollerOf.get(c);
       if (!box) continue;
       // Measured only at the page's top: scrolled past the play bar, Steam swaps it for its compact
-      // bar and what's above the band changes height, so a read then grew the band (and the cover
-      // with it) by that much, kept once back at the top. The last read stands meanwhile.
+      // bar, and what's above the band can change height then (a bar whose height isn't known yet,
+      // keepBarHeight), so a read grew the band (and the cover with it) by that much, kept once
+      // back at the top. The last read stands meanwhile.
       const width = box.clientWidth;
       if (!width) continue; // the page left mounted, hidden
       if (width < NARROW_W) {
         c.__seBandBox = '';
-        out.push([c, NARROW_FRIENDS, 0]);
+        out.push([c, NARROW_ACH, 0]);
         continue;
       }
       const size = `${width}x${box.clientHeight}`;
@@ -302,7 +327,7 @@
       // within the window
       const top = at.top + box.scrollTop;
       const foot = Math.min(frame.top + box.clientHeight, innerHeight);
-      const h = scrolled ? 0 : Math.min(Math.round(foot - top - BAND_FOOT), Math.round(width * BAND_MOST));
+      const h = scrolled ? 0 : Math.min(Math.round(foot - top - (cardPad() ? CARD_GAP : BAND_FOOT)), Math.round(width * BAND_MOST));
       // The middle's pieces (the facts, description, features, more facts, How Long To Beat): the room their
       // own heights and the top block's fixed gaps leave goes above How Long To Beat, so it ends at
       // the band's foot (heights only: the gap doesn't change them, so a second read gives the same)
@@ -316,10 +341,12 @@
       }
       const more = first.parentElement.querySelector(':scope > .se-gp-facts') ? MORE_GAP : 0;
       // Never shorter than the middle needs: in a smaller window (1080p) its text took more than
-      // the room, the grid grew to hold it, and the cover (its width), Friends and the
+      // the room, the grid grew to hold it, and the cover (its width) and the
       // achievements, sized to the room, came out stretched or with an empty stretch under them
-      const band = Math.max(h, BAND_LEAST, Math.ceil(content + TOP_GAPS + more + BAND_GAP));
-      const gap = Math.max(BAND_GAP, Math.floor(band - content - TOP_GAPS - more));
+      // In a card (Section style: Cards) the gap holds its foot's padding and the room to the next
+      const least = Math.max(BAND_GAP, cardPad());
+      const band = Math.max(h, BAND_LEAST + cardPad(), Math.ceil(content + TOP_GAPS + more + least));
+      const gap = Math.max(least, Math.floor(band - content - TOP_GAPS - more));
       out.push([c, band, gap]);
     }
     return out;
@@ -333,15 +360,26 @@
       if (!el.isConnected) {
         live.sizer.unobserve(el);
         sized.delete(el);
-        scrollBoxes.delete(el);
+        frames.delete(el);
       }
     }
     for (const el of sizedContainers) {
       if (!el.isConnected) sizedContainers.delete(el);
     }
     const box = findScroller(c);
-    const watch = box ? [...pieces(c), box] : pieces(c);
-    if (box) scrollBoxes.add(box);
+    const above = [
+      c.closest(`.${C.AppDetailsMain}`)?.querySelector(`.${C.AppDetailsOverviewPanel_Header}`),
+      ...c.querySelectorAll(`:scope > .${C.InPage}, :scope > .${C.LinksSection}`),
+    ];
+    for (const el of sights) {
+      if (el.isConnected) continue;
+      live.boxSight.unobserve(el);
+      sights.delete(el);
+    }
+    if (box) watchPlace(box);
+    const around = [box, ...above].filter(Boolean);
+    for (const el of around) frames.add(el);
+    const watch = [...pieces(c), ...around];
     sizedContainers.add(c);
     for (const el of watch) {
       if (!sized.has(el)) {
@@ -395,7 +433,8 @@
     refitBand: () => fit([]),
     // destroy(): the band's boxes go with the spans
     clearFold() {
-      scrollBoxes.clear();
+      frames.clear();
+      sights.clear();
       sizedContainers.clear();
       live.bandH = new WeakMap();
     },

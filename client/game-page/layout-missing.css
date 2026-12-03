@@ -2,43 +2,19 @@
  * Continues layout.css: the band of a game some of its parts are missing for.
  */
 /*
- * A game without achievements or with no friends who play (layout.js marks the grid). The columns
- * stay the same either way, so the side cards under the band keep the same place and width:
- * without achievements Friends who play takes their column and the middle reaches it; without
- * friends the achievements take theirs; without both the middle spans the band. Steam's empty
- * achievements section steps out (it kept the column's divider).
+ * A game without achievements (layout.js marks the grid): the middle takes their columns too; the
+ * side cards under the band keep their place and width. Steam's empty achievements section steps
+ * out (it kept the column's divider).
  */
 ._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach] [data-se-sec="achievements"]:not(#se-none) {
   display: none !important; /* !important: achievements.css's display: flex !important */
 }
 
-._27RcNu8aXKBpYkHcNNrt-X[data-se-no-fr] [data-se-sec="friends"]:not(#se-none) {
-  /* The same for friends; !important: friends.css's display: flex !important kept it, a hairline
-     down the middle of a page with neither */
-  display: none !important;
-}
-
-._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach]:not([data-se-no-fr]) [data-se-sec="friends"]:not(#se-none) {
-  grid-column: 5 / -1 !important;
-}
-
-._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach]:not([data-se-no-fr]) ._3cntzF30xAuwn1ARWJjvCb:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach]:not([data-se-no-fr]) ._2AMl0koRXkR77BaY7Sa3Ie:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach]:not([data-se-no-fr]) .nkIX48cHLbjc0eaP5CNmM:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach]:not([data-se-no-fr]) .se-gp-facts:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach]:not([data-se-no-fr]) [data-se-sec="hltb"]:not(#se-none) {
-  grid-column: 2 / 5 !important;
-}
-
-._27RcNu8aXKBpYkHcNNrt-X[data-se-no-fr] [data-se-sec="achievements"]:not(#se-none) {
-  grid-column: 4 / -1 !important;
-}
-
-._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach][data-se-no-fr] ._3cntzF30xAuwn1ARWJjvCb:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach][data-se-no-fr] ._2AMl0koRXkR77BaY7Sa3Ie:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach][data-se-no-fr] .nkIX48cHLbjc0eaP5CNmM:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach][data-se-no-fr] .se-gp-facts:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach][data-se-no-fr] [data-se-sec="hltb"]:not(#se-none) {
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach] ._3cntzF30xAuwn1ARWJjvCb:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach] ._2AMl0koRXkR77BaY7Sa3Ie:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach] .nkIX48cHLbjc0eaP5CNmM:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach] .se-gp-facts:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach] [data-se-sec="hltb"]:not(#se-none) {
   grid-column: 2 / -1 !important;
 }
 

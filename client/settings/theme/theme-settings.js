@@ -38,7 +38,7 @@
 
   // Each setting's icon in its row's tile (a mask token, core/icons-*.css)
   const ICONS = {
-    font: 'typeface', 'game-colour': 'palette', contrast: 'contrast', corners: 'corner', glass: 'glass', popups: 'menu-shadow', 'menu-hints': 'list', 'rail-labels': 'rail-labels',
+    font: 'typeface', 'game-colour': 'palette', contrast: 'contrast', corners: 'corner', glass: 'glass', backdrop: 'photo', popups: 'menu-shadow', 'menu-hints': 'list', 'rail-labels': 'rail-labels',
     'game-art': 'photo', motion: 'motion', entrance: 'play', 'startup-background': 'startup-screen',
     spinner: 'refresh', 'game-list-width': 'view-expanded', 'dock-width': 'view-expanded', toasts: 'bell',
     'toasts-in-game': 'console', 'toast-style': 'view-compact', 'toast-position': 'move', overlay: 'tv',
@@ -46,7 +46,7 @@
     'millennium-open': 'millennium',
     home: 'home', 'steam-home-parts': 'grid', 'whats-new-art': 'photo', 'whats-new-summary': 'news',
     'whats-new-cards': 'cards-row', 'stage-source': 'home-stage', 'stage-collection': 'folder', 'stage-count': 'list-ordered', 'stage-details': 'info',
-    'stage-nav': 'stage-picker', 'stage-cycle': 'restore', 'stage-motion': 'art-zoom',
+    'stage-nav': 'stage-picker', 'stage-cycle': 'restore', 'stage-rest': 'moon', 'stage-motion': 'art-zoom',
     'hover-delay': 'clock', 'avatar-name': 'user', 'game-count': 'library', 'rail-buttons': 'rail',
     'dock-start': 'power', 'offline-friends': 'user-offline', 'offline-members': 'user-offline', 'chat-open': 'bubble', 'friend-menu-games': 'games', 'hover-cards': 'id-card', 'hover-card-delay': 'clock',
     'profile-backgrounds': 'photo',
@@ -54,7 +54,7 @@
     'toast-hover': 'pause', 'overlay-open': 'open-on', 'overlay-ach-tab': 'badge', 'overlay-panels': 'grid',
     'overlay-views': 'rail', 'overlay-clock': 'clock', 'overlay-playtime': 'activity',
     'web-sites': 'globe', 'page-width': 'view-expanded',
-    'game-sections': 'grid', 'game-list-icons': 'list-icons', 'dim-uninstalled': 'drive-download', 'cover-chips': 'check-circle', 'cover-chips-show': 'eye', 'cover-friends': 'friends', 'deck-badge-show': 'deck', 'release-chips': 'sparkle', 'rarity-tiers': 'badge', 'logo-place': 'move',
+    'game-sections': 'grid', 'section-style': 'cards-row', 'game-list-icons': 'list-icons', 'dim-uninstalled': 'drive-download', 'cover-chips': 'check-circle', 'cover-chips-show': 'eye', 'cover-friends': 'friends', 'deck-badge-show': 'deck', 'release-chips': 'sparkle', 'rarity-tiers': 'badge', 'logo-place': 'move',
     'collection-header': 'fold', 'collection-art': 'motion',
     'splash-when': 'calendar', 'startup-wait': 'pause', 'splash-art': 'photo', 'background-motion': 'art-parallax',
   };
@@ -290,8 +290,7 @@
     };
 
     // Picking a palette's Custom brings back the colours kept, or starts from the palette in use
-    // Choosing a collection as the stage's games with none picked yet starts on the first, as the
-    // stage's menu does (client/home/stage/stage-settings.js)
+    // Choosing a collection as the stage's games with none picked yet starts on the first
     const pick = (item, value) => {
       if (item.key === 'palette' && value === 'custom' && !settings.customColors()) settings.setCustom();
       else {

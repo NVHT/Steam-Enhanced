@@ -311,7 +311,11 @@
 
   function statusKind(section) {
     const overview = SE.fromProps(section, 6, (p) => p.overview);
-    if (!overview) return 'busy';
+    return overview ? statusKindOf(overview) : 'busy';
+  }
+
+  // A game's kind of status from its overview (Home's main button too, client/home/stage/play-state.js)
+  function statusKindOf(overview) {
     if (overview.BIsAppBlocked?.()) return 'blocked';
     return STATUS_KINDS.get(overview.selected_per_client_data?.display_status) ?? 'info';
   }
@@ -593,6 +597,6 @@
 
   Object.assign(ns, {
     LOGO, LOGO_CROP, logoSettled, onLogoLoad, readArt, placeLabels, placeMoreNames, placePlayAction, placePlayBarIcons,
-    placeShortcutStats, placeStatKinds, placeStatus, sizeLogos, sizeStatOpen, stopLogos,
+    placeShortcutStats, placeStatKinds, placeStatus, sizeLogos, sizeStatOpen, statusKindOf, stopLogos,
   });
 })(window.__se);

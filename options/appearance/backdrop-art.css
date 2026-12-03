@@ -1,0 +1,188 @@
+/*
+ * Theme setting (client/shared/settings/settings.js): Window backdrop, Game art. The layer behind
+ * the window and the surfaces that let it through (client/game-page/backdrop.js draws it, marks
+ * Steam's boxes in between data-se-through, and sets data-se-backdrop on <html> while it shows, on
+ * a game's page).
+ *
+ * One seamless scene: the rail, the title bar, the game list, the page and the Friends dock have no
+ * ground of their own, and the hero art fades into the same art, blurred, on every side. The art is
+ * dimmed for text (backdrop.js DIM, LIGHT). No backdrop-filter but the play bar's, over the hero's
+ * foot, and the compact bar's: it is blurred already.
+ */
+/*
+ * Text over the art: the quieter tones step up to the palette's text, the accent and the status
+ * colours (core/tokens.css --se-running, --se-online) toward white, as the art is far lighter than
+ * the grounds they were picked for. Four deep: over Contrast, High and Game colours (:root:root:root).
+ */
+:root:root:root[data-se-backdrop] {
+  --se-text-dim: color-mix(in srgb, var(--se-text) 98%, var(--se-surface));
+  --se-text-muted: color-mix(in srgb, var(--se-text) 96%, var(--se-surface));
+  --se-text-faint: color-mix(in srgb, var(--se-text) 93%, var(--se-surface));
+  --se-offline: var(--se-text-muted);
+  --se-accent: color-mix(in srgb, var(--se-color-accent, #7cc4ff), #fff 40%);
+  --se-running: color-mix(in srgb, #6cc24a, #fff 45%);
+  --se-online: color-mix(in srgb, #4cb4ff, #fff 45%);
+}
+
+/* The layer's own floor: over the body's colour, under everything in it (placed inline, backdrop.js) */
+html body.se-header-actions-ready {
+  isolation: isolate;
+}
+
+.se-backdrop {
+  overflow: hidden;
+  background: var(--se-sidebar);
+}
+
+html:not([data-se-backdrop]) .se-backdrop {
+  display: none;
+}
+
+.se-backdrop > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--se-dur-long) var(--se-ease-standard);
+}
+
+.se-backdrop > canvas[data-on] {
+  opacity: 1;
+}
+
+/* A fine grain, still: the stretched art would band in its long blends */
+.se-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px 180px;
+}
+
+/* Steam's boxes in between. !important: the theme's grounds on some of them (nav-rail.css,
+   library.css, artwork.css) and Steam's black Wrapper */
+html[data-se-backdrop] [data-se-through]:not(#se-none) {
+  background: none !important;
+}
+
+/* The rail and the title bar (TopBar): the art itself. !important: nav-rail.css's own */
+html[data-se-backdrop] body.se-header-actions-ready::before {
+  background: none;
+}
+
+html[data-se-backdrop] body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo {
+  background: none !important;
+}
+
+/* Steam's half-pixel line over a game's page (AppDetailsMain): clear, so the page keeps its place */
+html[data-se-backdrop] ._2Nq6ov7A1hGcHXVOXNt_OE {
+  border-top-color: transparent;
+}
+
+/* The title bar's search */
+html[data-se-backdrop] .se-title-search {
+  --se-search-bg: color-mix(in srgb, var(--se-bg-ink) 34%, transparent);
+  --se-search-edge: var(--se-edge-soft);
+}
+
+/* The game list (GameListHomeAndSearch Container, the whole column). !important:
+   sidebar-icons.css's own */
+html[data-se-backdrop] ._3x1HklzyDs4TEjACrRO2tB {
+  background: none !important;
+}
+
+/* The Friends dock, open or a rail of faces. Its chat, chat chip and cards are solid */
+html[data-se-backdrop] .se-fdock {
+  background: none;
+}
+
+/* !important: client/friends/list/friends.css's own */
+html[data-se-backdrop] .se-fd-steam .friendlist:not(.GamepadMode),
+html[data-se-backdrop] .se-fd-steam .friendlist:not(.GamepadMode) .FriendsListContent,
+html[data-se-backdrop] .se-fd-steam .friendlist:not(.GamepadMode) .friendlistListContainer,
+html[data-se-backdrop] .se-fd-steam .friendlist:not(.GamepadMode) .listContentContainer,
+html[data-se-backdrop] .se-fd-steam .friendlist:not(.GamepadMode) .friendListHeaderContainer,
+html[data-se-backdrop] .se-fd-steam .friendlist:not(.GamepadMode) .FriendsListChatSection {
+  background: none !important;
+}
+
+/* An open game's heading in it */
+html[data-se-backdrop] .se-fd-steam .friendlist:not(.GamepadMode) {
+  --se-surface: color-mix(in srgb, var(--se-bg-ink) 24%, transparent);
+}
+
+/* Rows pointed at, and selected in the game's accent */
+html[data-se-backdrop] ._3x1HklzyDs4TEjACrRO2tB,
+html[data-se-backdrop] .se-fd-steam .friendlist:not(.GamepadMode) {
+  --se-hover: var(--se-white-07);
+  --se-selected: color-mix(in srgb, var(--se-color-accent, #7cc4ff) 14%, transparent);
+}
+
+/* The frame's painted corners (nav-rail.css) and the hero's (layout.css) would show solid */
+html[data-se-backdrop] body.se-header-actions-ready ._1rDh5rXSFZJOqCa4UpnI4z::before,
+html[data-se-backdrop] body.se-header-actions-ready ._1rDh5rXSFZJOqCa4UpnI4z::after,
+html[data-se-backdrop] ._2gZXhRmKUk68pA28-5ZmGQ::before {
+  content: none;
+}
+
+/*
+ * The page: its pane (MainPanel) square, not clipped round (nav-rail.css), and nothing on the pages'
+ * holder (AppDetailsTransitionGroup)
+ */
+html[data-se-backdrop] body.se-header-actions-ready ._3xRRJfD2xy95i9NhJxLTp0 > ._3BFcmjAaMyP6GTPwc0VyWi {
+  clip-path: none;
+}
+
+html[data-se-backdrop] ._2Dd4T78PcCTUVgOtDGFY5j:not(.se-none) {
+  background: none;
+}
+
+/*
+ * The hero art: layout.css's fade to its foot, and one to the top and each side too. Three masks,
+ * each cutting the last (-webkit-mask-composite: an older Chromium's name for it).
+ */
+html[data-se-backdrop] ._2gZXhRmKUk68pA28-5ZmGQ .QlR9EFwTdUNm_J5vx54_Z > img.HNbe3eZf6H7dtJ042x1vM {
+  --se-bd-foot: linear-gradient(#000 34%, rgb(0 0 0 / .86) 46%, rgb(0 0 0 / .66) 57%, rgb(0 0 0 / .45) 67%, rgb(0 0 0 / .27) 76%, rgb(0 0 0 / .13) 84%, rgb(0 0 0 / .05) 91%, rgb(0 0 0 / .01) 96%, transparent);
+  --se-bd-sides: linear-gradient(90deg, transparent, rgb(0 0 0 / .1) .15%, rgb(0 0 0 / .5) .45%, rgb(0 0 0 / .9) .8%, #000 1%, #000 99%, rgb(0 0 0 / .9) 99.2%, rgb(0 0 0 / .5) 99.55%, rgb(0 0 0 / .1) 99.85%, transparent);
+  --se-bd-top: linear-gradient(transparent, rgb(0 0 0 / .1) 2%, rgb(0 0 0 / .5) 7%, rgb(0 0 0 / .9) 12%, #000 16%);
+  -webkit-mask-image: var(--se-bd-foot), var(--se-bd-sides), var(--se-bd-top);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--se-bd-foot), var(--se-bd-sides), var(--se-bd-top);
+  mask-composite: intersect;
+}
+
+/* The compact bar, over the page as it scrolls: frosted, no slab. !important: layout.css's own */
+html[data-se-backdrop] ._2L3s2nzh7yCnNESfI5_dN1._39RheXihcN6H2k2muQTjkI ._3fLo166MlaNqP8r8tTyRz {
+  background: color-mix(in srgb, var(--se-bg-ink) 40%, transparent) !important;
+  -webkit-backdrop-filter: var(--se-blur-bar);
+  backdrop-filter: var(--se-blur-bar);
+  box-shadow: none !important;
+}
+
+/* The page itself clear (AppDetailsMain's Body, Container). !important: layout.css's on the last */
+html[data-se-backdrop] ._2Nq6ov7A1hGcHXVOXNt_OE ._3lDczhulqraStjCitLYJ1K._3FmxxjyWNHU1PrBGnBe6tm {
+  background: none;
+}
+
+html[data-se-backdrop] ._27RcNu8aXKBpYkHcNNrt-X {
+  background: none !important;
+  /* Its cards and their rows, dark glass: the page's alone, menus and dialogs keep the palette's */
+  --se-surface: color-mix(in srgb, var(--se-bg-ink) 28%, transparent);
+  --se-surface-2: color-mix(in srgb, var(--se-bg-ink) 24%, transparent);
+  --se-glass-bar: var(--se-surface);
+  --se-edge: var(--se-edge-soft);
+}
+
+/* The feed's date lines scroll with it: pinned, they need a solid ground (activity.css) */
+html[data-se-backdrop] [data-se-sec="activity"] ._19LfMT7PFWg2xHOqNjR99q:not(#se-none),
+html[data-se-backdrop] [data-se-sec="activity"] .AppActivityDate:not(#se-none) {
+  position: static;
+  background: none;
+}
+
+/* Steam keeps the page it leaves drawn under the next one for 0.8 s (AppDetailsTransitionExit):
+   it would show through */
+html[data-se-backdrop] ._2Nq6ov7A1hGcHXVOXNt_OE._3bkBJzcCjCELn8Prxy5Mkm {
+  visibility: hidden;
+}

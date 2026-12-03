@@ -1,7 +1,8 @@
 /*
  * Game page › the news carousel on top of the feed (client/game-page/news.js): a heading row (News,
  * View all news, the arrows) over four cards to a view, each its picture (the
- * newest tagged Latest), its kind and date and its title. The feed's own copies are hidden.
+ * newest tagged Latest), its kind and date and its title. The feed's own copies are hidden. Home's
+ * What's New draws the same cards and arrows (client/home/stage/stage-panels.css fits them there).
  */
 
 /* Steam's posts in the carousel, and a day that held only news */
@@ -13,7 +14,7 @@
 .se-news {
   display: flex;
   flex-direction: column;
-  gap: var(--se-space-3);
+  gap: var(--se-space-2); /* and the 9 px the 32 px row keeps under its label: the side cards' 16, near enough */
   min-width: 0;
 }
 

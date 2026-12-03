@@ -1,12 +1,12 @@
 /*
- * "Friends who play" card: the group shown, avatar stacks, status rings and the footer. In the band
- * under the hero (client/game-page/layout.css) it is as tall as the band: who plays now and
- * recently, as many as fit, then the stacks and "View all".
+ * "Friends who play" card: the group shown, avatar stacks, status rings and the footer. The first of
+ * the side cards under the band (client/game-page/layout.css): who plays now and recently, then the
+ * stacks and "View all".
  */
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { BODY, CONTAINER, isWide, own, schedule, sharedParent, srcOf } = ns;
+  const { BODY, isWide, own, schedule, sharedParent, srcOf } = ns;
   const { live } = ns;
 
   const { C, esc, fromProps, mark, unmark } = SE;
@@ -195,27 +195,13 @@
     else if (lastSub.nextElementSibling !== foot) lastSub.after(foot);
   }
 
-  /*
-   * In the band the column shows the friends that fit its height whole (the band's height,
-   * layout.js; no layout read): the heading, the footer's stacks and link, and 52 px a friend,
-   * sizes fixed by friends.css's band rules. The rest are marked off (data-se-fr-cut); "View all"
-   * has them.
-   */
-  const BAND_HEAD = 28 + 4; // the heading's 16 px line, its 12 px margin, the list's 4 px top
-  const BAND_ROW = 36; // a friend's picture
-  const BAND_GAP = 16; // between friends, and between the groups
-  const BAND_FOOT = 16 + 12 + 1; // the last group's margin, the footer's padding and hairline
-  const BAND_STACK = 26 + 8; // a stack's faces, and the gap after it
-  const BAND_LINK = 20; // "View all friends who play"
-
-  const bandOf = (sec) => {
-    const c = sec.closest(CONTAINER);
-    return (c && live.bandH?.get(c)) || 0;
-  };
+  // Friends shown: whole rows at each of the list's column counts, 1 to 3 (friends.css). "View all"
+  // has the rest
+  const SHOWN = 6;
 
   /*
-   * Steam's "played before" group is pictures only (each friend's name in its aria-label): in the
-   * band, where it fills the room the recent friends leave, each gets the name and a quiet line.
+   * Steam's "played before" group is pictures only (each friend's name in its aria-label): shown as
+   * the list (no one played recently), each gets the name and a quiet line.
    */
   function labelEver(item) {
     if (item.querySelector(':scope > .se-fr-label')) return;
@@ -224,32 +210,17 @@
     item.appendChild(label);
   }
 
-  function fitBand(sec, tab) {
-    const band = bandOf(sec);
-    // In the band, friends who played before fill the room the recent ones leave, or the whole
-    // column when no one played recently (their group is then the first)
-    const ever = band && (tab === 'recent' || tab === 'ever') ? sec.querySelector('[data-se-fr="ever"]') : null;
-    const lists = tab === 'recent' ? [...sec.querySelectorAll('[data-se-fr="ingame"], [data-se-fr="recent"]')] : [];
-    if (ever) lists.push(ever);
-    const friends = lists.flatMap((sub) => [...(sub.querySelector('[data-se-fr-grid]')?.children || [])]);
-    let fit = friends.length;
-    if (band) {
-      const foot = sec.querySelector('.se-fr-foot');
-      const stacks = foot ? foot.querySelectorAll('.se-fr-stack').length : 0;
-      const room =
-        band -
-        BAND_HEAD -
-        (foot ? BAND_FOOT + stacks * BAND_STACK + (foot.querySelector('.se-fr-all') ? BAND_LINK : -8) : 0);
-      fit = Math.max(1, Math.floor((room + BAND_GAP) / (BAND_ROW + BAND_GAP)));
-    }
-    friends.forEach((el, i) => (i < fit ? unmark(el, 'data-se-fr-cut') : mark(el, 'data-se-fr-cut')));
-    for (const sub of sec.querySelectorAll('[data-se-fr="ever"]')) {
-      const shown = sub === ever && [...(sub.querySelector('[data-se-fr-grid]')?.children || [])].some((el) => !el.hasAttribute('data-se-fr-cut'));
-      if (shown) {
-        mark(sub, 'data-se-fr-fill');
-        for (const el of sub.querySelector('[data-se-fr-grid]').children) if (!el.hasAttribute('data-se-fr-cut')) labelEver(el);
-      } else unmark(sub, 'data-se-fr-fill');
-    }
+  function cutFriends(sec, tab) {
+    const shown = { recent: '[data-se-fr="ingame"], [data-se-fr="recent"]', ever: '[data-se-fr="ever"]' }[tab];
+    if (!shown) return;
+    const friends = [...sec.querySelectorAll(shown)].flatMap((sub) => [...(sub.querySelector('[data-se-fr-grid]')?.children || [])]);
+    friends.forEach((el, i) => {
+      if (i >= SHOWN) mark(el, 'data-se-fr-cut');
+      else {
+        unmark(el, 'data-se-fr-cut');
+        if (tab === 'ever') labelEver(el);
+      }
+    });
   }
 
   function placeFriends() {
@@ -271,7 +242,7 @@
       if (!groups.includes(tab)) tab = groups[0] || 'recent';
       mark(sec, 'data-se-fr-tab', tab);
       frFoot(sec, subs, counts);
-      fitBand(sec, tab);
+      cutFriends(sec, tab);
     }
   }
 

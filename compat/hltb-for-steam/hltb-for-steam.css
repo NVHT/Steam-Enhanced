@@ -3,7 +3,8 @@
  * the heading with a link to the game's HowLongToBeat page, then one row: the big line (your
  * hours against the next stage, what's left) and a segment per stage, sized to its length, the
  * one you're in lit and filling (hltb-for-steam.js). The fill is the page's accent (the game's
- * colour); past the last stage, gold. No card: it sits on the page like the description.
+ * colour); past the last stage, gold. No card, but with Section style on Cards
+ * (options/library/sections-cards.css): it sits on the page like the description.
  * Hide the plugin widget once the theme card has data.
  */
 :is(#hltb-for-steam, #hltb-for-millennium)[data-se-copied] {

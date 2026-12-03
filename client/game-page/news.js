@@ -110,9 +110,7 @@
     const root = e.currentTarget;
     const page = e.target.closest(`.${ROOT}-page`);
     if (page) {
-      const track = root.querySelector(`.${ROOT}-track`);
-      // One page: the track's width (a read on a click, not per scroll)
-      track.scrollBy({ left: Number(page.dataset.dir) * track.clientWidth, behavior: 'smooth' });
+      SE.newsCards.turn(page, root);
       return;
     }
     if (e.target.closest(`.${ROOT}-all`)) {
@@ -124,23 +122,10 @@
     if (post) openPost(post.ev);
   }
 
-  // The arrows go dim at either end: an IntersectionObserver on the first and last cards (a lone
-  // card is both)
+  // The arrows go dim at either end (client/shared/news-cards.js)
   function watchEnds(root) {
     live.newsIOs.get(root)?.disconnect();
-    const track = root.querySelector(`.${ROOT}-track`);
-    const cards = track.children;
-    const io = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        for (const [dir, card] of [['-1', cards[0]], ['1', cards[cards.length - 1]]]) {
-          if (entry.target !== card) continue;
-          root.querySelector(`.${ROOT}-page[data-dir="${dir}"]`)?.toggleAttribute('disabled', entry.intersectionRatio > 0.95);
-        }
-      }
-    }, { root: track, threshold: [0.95] });
-    live.newsIOs.set(root, io);
-    io.observe(cards[0]);
-    if (cards.length > 1) io.observe(cards[cards.length - 1]);
+    live.newsIOs.set(root, SE.newsCards.ends(root));
   }
 
   // The feed's own copies of the posts (its Featured post, its days' news) hidden while the

@@ -318,6 +318,17 @@
   color: var(--se-text-faint);
 }
 
+/* Steam Workshop in half the column: Visit this Workshop, too wide for the heading's line, starts the
+   next one, over View My Subscriptions */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"]:not([data-se-solo]) ._1Q2q_tQ9_Eq8YdEHNAHS3F .se-ach-view:not(#se-none) {
+  margin-inline-start: 0;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"]:not([data-se-solo]) ._1Q2q_tQ9_Eq8YdEHNAHS3F:not(#se-none) {
+  margin-bottom: var(--se-space-2);
+  row-gap: var(--se-space-3);
+}
+
 /* Steam Workshop: View My Subscriptions right under its heading (Visit this Workshop is in it) */
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"] [data-se-textbtn]:not([data-se-replaced]):not(#se-none) {
   margin: 0 !important; /* !important: the cards' link rule below */
@@ -390,6 +401,7 @@
   width: 44px !important;
   height: 44px !important;
   flex: none;
+  margin-inline-start: 0; /* on the heading's line, not Steam's margin in */
 }
 
 /*
@@ -455,6 +467,9 @@
   display: block !important;
   width: fit-content !important;
   min-width: 0 !important;
+  /* One line, as the other cards' links: a button's height left 10 px over and under it */
+  height: auto !important;
+  min-height: 0 !important;
   margin: var(--se-space-3) 0 0 auto !important;
   padding: 0 !important;
   border: 0 !important;

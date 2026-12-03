@@ -351,7 +351,7 @@
   live.achSizer = undefined;
   const ICON = 48; // every game's icons: as many 48 px columns as the card fits, stretched to it
   const ICON_GAP = 8; // .se-ach-row gap, --se-space-2
-  const ICON_ROWS = 3; // at most: the card breathes rather than filling with icons
+  const ICON_ROWS = 4; // at most: the card breathes rather than filling with icons
 
   /*
    * One icon size for every game: as many columns as ICON-sized icons fit the card's width, as

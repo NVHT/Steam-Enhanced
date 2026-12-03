@@ -17,12 +17,14 @@
  * lightness and only turn toward that hue, so every text contrast of the palette holds. One
  * <style> re-points the palette's tokens over se-options (`:root:root:root`, one id heavier than
  * paletteCSS's rule, client/loader.js): a palette for the whole window, like the Colours setting,
- * restyling it once per game opened. Off a game page, the palette comes back.
+ * restyling it once per game opened. With Game colours off, the window backdrop (backdrop.js) takes
+ * the accent alone. Off a game page, the palette comes back;
+ * Home's stage and board take the featured game's on themselves alone (colourTokens).
  */
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { live, readArt, routeApp, schedule, srcOf } = ns;
+  const { backdropOn, live, readArt, routeApp, schedule, srcOf } = ns;
   const { C } = SE;
 
   // Run again (a dev reload): the last run's colours go, read again by this one
@@ -207,7 +209,8 @@
     return surfaces;
   }
 
-  function cssOf({ hue, chroma }) {
+  // The palette's tokens in a game's colour, [name, value]
+  function tokensOf({ hue, chroma }) {
     const key = optionsKey();
     if (!base || key !== baseKey) {
       // Read with this part's rule out, then put back as it was
@@ -218,15 +221,35 @@
       if (style) style.disabled = false;
     }
     const accent = hexOf(ACCENT_L, Math.min(0.16, Math.max(0.09, chroma * 1.2)), hue);
-    const tokens = [`--se-color-accent:${accent}`, '--se-on-accent:var(--se-bg-ink)'];
+    const tokens = [['--se-color-accent', accent], ['--se-on-accent', 'var(--se-bg-ink)']];
     for (const [name, turn, [L, a, b]] of base) {
       // Most of the palette's own cast goes; the game's hue comes in at the surface's turn
       const ta = a * 0.4 + Math.cos(hue) * turn;
       const tb = b * 0.4 + Math.sin(hue) * turn;
       const tinted = hexOf(L, Math.hypot(ta, tb), Math.atan2(tb, ta));
-      if (tinted) tokens.push(`${name}:${tinted}`);
+      if (tinted) tokens.push([name, tinted]);
     }
-    return `:root:root:root{${tokens.join(';')}}`;
+    return tokens;
+  }
+
+  const coloursOn = () => SE.settings?.get('game-colour') !== 'off';
+  const ACCENT_TOKENS = 2; // tokensOf's first two: the accent and the text on it
+  const cssOf = (colour) =>
+    `:root:root:root{${tokensOf(colour).slice(0, coloursOn() ? undefined : ACCENT_TOKENS).map((pair) => pair.join(':')).join(';')}}`;
+
+  /*
+   * A game's tokens for a box of its own rather than the window (Home's stage and board,
+   * client/home/stage/stage-colour.js): null for the palette's own (Game colours off, grey art,
+   * or not read yet: read now, onRead once it is)
+   */
+  function colourTokens(appid, onRead) {
+    if (!alive || !coloursOn()) return null;
+    const entry = known.get(appid);
+    if (entry) return entry.colour.grey ? null : tokensOf(entry.colour);
+    readAhead(appid).then(() => {
+      if (alive && known.has(appid)) onRead();
+    });
+    return null;
   }
 
   /*
@@ -326,7 +349,7 @@
    * (it unmounts the old page first: read from the page, every switch went to the palette and back).
    */
   function placeGameColour() {
-    const appid = SE.settings?.get('game-colour') === 'off' ? 0 : routeApp();
+    const appid = coloursOn() || backdropOn() ? routeApp() : 0;
     if (!appid) return void show('');
     const entry = known.get(appid);
     // Known: shown now. Art other than what was read (a custom hero, another copy) is read again
@@ -371,7 +394,7 @@
   function onOver(event) {
     clearTimeout(dwell);
     const game = event.target.closest?.(GAME);
-    if (!game || SE.settings?.get('game-colour') === 'off') return;
+    if (!game || !(coloursOn() || backdropOn())) return;
     dwell = setTimeout(() => {
       if (alive && game.isConnected) readAhead(gameOf(game));
     }, DWELL);
@@ -390,6 +413,6 @@
     },
   };
 
-  Object.assign(ns, { placeGameColour });
+  Object.assign(ns, { colourTokens, placeGameColour });
 })(window.__se);
 

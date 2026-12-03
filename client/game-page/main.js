@@ -24,7 +24,7 @@
     achRows, attachHltb, banners, cancelPass, clearFreeLogos, CONTAINER, layout, LEFT_CARDS, LINKED,
     LOGO_CROP, placeFreeLogos,
     onAnyScroll, onCommentPill, onEmoClick, onLogoLoad, onResizeTop, ownClasses, placeAchBanner,
-    placeAchFeatured, placeAchIcons, placeAchRings, placeBadge, placeDlcAll, placeEmoDot, placeGameColour,
+    placeAchFeatured, placeAchIcons, placeAchRings, placeBadge, placeDlcAll, placeEmoDot, placeBackdrop, placeGameColour,
     onFriendsSignIn, onRowPage, placeEmptyFeed, placeFacts, placeFeedAchAll, placeFeedEvents, placeFeedGroups, placeNews, placeFeedShots, placeFeedVideos, placeFriends,
     placeGameName,
     placeHeadingLinks, placeLinks, onFeedMenu, sizeStatOpen, stopFeedTools,
@@ -86,6 +86,7 @@
     [placeMoreNames],
     [placeLabels],
     [placeGameColour],
+    [placeBackdrop],
     [placeReveal],
   ];
 
@@ -171,7 +172,6 @@
     'data-se-ach-done',
     'data-se-ach-ready',
     'data-se-no-ach',
-    'data-se-no-fr',
     'data-se-bare',
     'data-se-no-cover',
     'data-se-gp-narrow',
@@ -212,7 +212,6 @@
     'data-se-pb-icon',
     'data-se-pb-still',
     'data-se-pb-ring',
-    'data-se-pb-moved',
     'data-se-art-wait',
     'data-se-logo-wait',
     'data-se-gp-wait',
@@ -231,7 +230,6 @@
     'data-se-fr',
     'data-se-fr-tab',
     'data-se-fr-cut',
-    'data-se-fr-fill',
     'data-se-fr-pic',
     'data-se-fr-av',
     'data-se-fr-status',
@@ -273,6 +271,7 @@
       placer?.disconnect();
       offSettings?.();
       live.sizer?.disconnect();
+      live.boxSight?.disconnect();
       live.achSizer?.disconnect();
       live.topSizer?.disconnect();
       live.iconSizer?.disconnect();
@@ -293,6 +292,7 @@
       live.pbTips = undefined;
       document.querySelectorAll('[style*="--se-pb-at"]').forEach((el) => el.style.removeProperty('--se-pb-at'));
       live.gameColour?.stop();
+      live.backdrop?.stop();
       live.frShapes = new WeakMap(); // the marks go below: friends.js marks every avatar again
       cancelPass();
       clearTimeout(live.scrollTimer);
@@ -308,10 +308,10 @@
       document.removeEventListener('keydown', onPostKey, true);
       document.removeEventListener('click', onCommentPill, true);
       document.removeEventListener('click', onRowPage, true);
+      document.removeEventListener('click', onFriendsSignIn, true);
       document.removeEventListener('contextmenu', onFeedMenu, true);
       document.removeEventListener('click', sizeStatOpen, true);
       document.removeEventListener('keydown', sizeStatOpen, true);
-      document.removeEventListener('click', onFriendsSignIn, true);
       document.querySelectorAll('[data-se-stat="size"]').forEach((el) => {
         el.removeAttribute('tabindex');
         el.removeAttribute('role');
@@ -338,6 +338,7 @@
       }
       document.querySelectorAll('.se-assoc-collapsed').forEach((el) => el.classList.remove('se-assoc-collapsed'));
       document.querySelectorAll('[style*="--se-span"]').forEach((el) => el.style.removeProperty('--se-span'));
+      document.querySelectorAll('[style*="--se-bar-h"]').forEach((el) => el.style.removeProperty('--se-bar-h'));
       document.querySelectorAll('[style*="--se-pair-h"]').forEach((el) => el.style.removeProperty('--se-pair-h'));
       document.querySelectorAll('[style*="--se-row-w"]').forEach((el) => {
         el.style.removeProperty('--se-row-w');
