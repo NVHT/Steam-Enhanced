@@ -1,11 +1,12 @@
 /*
- * A game's hover card beside a capsule of the board's (Favorites, panels-favorites.js): the card a
+ * A game's hover card beside a capsule of the board's (Favorites, panels-favorites.js) or a picture in Friend activity (panels-friends.js): the card a
  * Library cover opens (client/shared/hover-cards.css), drawn by the theme, since Steam's opens only
  * from its own cover. Its screenshots one after another (the game's art until the first is in, or
  * without any), the name, the
  * play time, a download under way, friends in the game. It takes no pointer; its look:
  * stage-panels.css (.se-hs-card).
- *   ns.gameCard.enter(el, app)  the pointer or the focus is on el, the game's capsule
+ *   ns.gameCard.enter(el, app)  the pointer or the focus is on el, the game's capsule; a game you don't
+ *                               own (Friend activity's) as { appid, display_name, art: its addresses }
  *   ns.gameCard.leave()         off it, or it moved, was pressed or is gone: closed at once. The card
  *                               also closes itself once the pointer is anywhere else in the window, or
  *                               the window loses focus: a capsule replaced under it tells no one
@@ -31,6 +32,7 @@
       .filter((friend) => friend && !friend.is_blocked);
 
   function tiles(app) {
+    if (app.art) return '<span class="se-hs-card-none">Not in your library</span>';
     const { forever, recent } = ns.playtimeOf(app);
     const lines = [['Last two weeks', recent], ['Total', forever]].filter(([, minutes]) => minutes > 0);
     if (!lines.length) return '<span class="se-hs-card-none">Not played yet</span>';
@@ -65,7 +67,7 @@
     card.setAttribute('aria-hidden', 'true');
     card.addEventListener('error', SE.art.onError, true);
     card.addEventListener('load', SE.art.onLoad, true);
-    const art = ns.wideURLs(app);
+    const art = app.art || ns.wideURLs(app);
     card.innerHTML =
       `<span class="se-hs-card-art">${art.length ? SE.art.tag(art, '') : ''}</span>` +
       `<b class="se-hs-card-name">${SE.esc(app.display_name || '')}</b>` +

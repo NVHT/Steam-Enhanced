@@ -1,5 +1,5 @@
 /*
- * A board panel that turns in pages (What's New, panels-news.js; Favorites, panels-favorites.js): its
+ * A board panel that turns in pages (What's New, panels-news.js; the games', panels-favorites.js; Friend activity, panels-friends.js): its
  * heading with the count, the arrows (SE.newsCards) and the page between them ("3 / 18", a click on
  * it back to the first), and its track, filled a row at a time; the mouse wheel over it turns a page. Its look: stage-panels.css
  * (.se-hs-paged). A panel's entry (ownPanel) carries total, what the count and the pages are of.
@@ -9,6 +9,9 @@
  *   ns.paged.place(entry, { W, cols, rows, row, gap })  the track's grid: writes only
  *   ns.paged.drawn(entry, onNear)       its children drawn anew: watched, the arrows shown; onNear(near)
  *                                       says whether the last is within a page of the one showing
+ *   ns.paged.fill(entry, items, { empty, art, onMove, onNear })  the track's items ({ id, html, art }), or the
+ *                                       markup `empty`; art: the selector of an item's picture, kept while
+ *                                       its addresses (item.art) are; onMove() before any is moved
  *   ns.paged.toStart(entry)             back to page 1, at once
  *   ns.paged.drop()                     destroy(): every observer let go
  */
@@ -142,6 +145,48 @@
     watched.set(entry, observers);
   }
 
+  // entry.drawn: what's in the track. The items that didn't change stay, one that did keeps its loaded picture
+  function fill(entry, items, { empty, art: picked, onMove, onNear }) {
+    const track = trackOf(entry);
+    const before = entry.drawn || new Map(); // id → { html, art, node }
+    if (!items.length) {
+      if (entry.empty === empty) return;
+      entry.empty = empty;
+      entry.drawn = new Map();
+      onMove?.();
+      track.innerHTML = empty;
+      drawn(entry);
+      return;
+    }
+    entry.empty = null;
+    const next = new Map();
+    const holder = document.createElement('template');
+    for (const { id, html, art } of items) {
+      const old = before.get(id);
+      let node = old?.node;
+      if (!old || old.html !== html) {
+        holder.innerHTML = html;
+        node = holder.content.firstElementChild;
+        const picture = old?.art === art && old.node.querySelector(picked);
+        if (picture) node.querySelector(picked)?.replaceWith(picture);
+      }
+      next.set(id, { html, art, node });
+    }
+    entry.drawn = next;
+    const nodes = [...next.values()].map(({ node }) => node);
+    const { children } = track;
+    if (children.length === nodes.length && nodes.every((node, i) => node === children[i])) return;
+    onMove?.();
+    // Only the ones in another place are moved: a panel on a later page stays there
+    nodes.forEach((node, i) => {
+      if (children[i] === node) return;
+      if (children[i] && !nodes.includes(children[i])) children[i].replaceWith(node);
+      else track.insertBefore(node, children[i] || null);
+    });
+    while (children.length > nodes.length) track.lastElementChild.remove();
+    drawn(entry, onNear);
+  }
+
   function toStart(entry) {
     trackOf(entry).scrollLeft = 0;
     entry.page = 1;
@@ -149,5 +194,5 @@
 
   const drop = () => [...watched.keys()].forEach(unwatch);
 
-  ns.paged = { html, wire, onClick, place, drawn, toStart, drop };
+  ns.paged = { html, wire, onClick, place, drawn, fill, toStart, drop };
 })(window.__se);

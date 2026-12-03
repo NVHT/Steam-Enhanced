@@ -194,7 +194,7 @@
 }
 
 /*
- * ---------- Favorites (stage/panels-favorites.js) ----------
+ * ---------- Favorites and collections (stage/panels-favorites.js) ----------
  * Wide capsules; the name under each picture, seen while it loads or when there is none
  */
 .se-hs-favs {
@@ -457,4 +457,353 @@
   margin-inline-start: calc(-1 * var(--se-space-1));
   border-radius: var(--se-avatar-radius);
   box-shadow: 0 0 0 2px var(--se-surface-2);
+}
+
+/* Nothing chosen yet (Your games): the button that chooses */
+.se-hs-start {
+  display: block;
+  height: var(--se-hit);
+  margin-top: var(--se-space-2);
+  padding: 0 var(--se-space-3);
+  border: 0;
+  border-radius: var(--se-radius-sm);
+  background: var(--se-surface-2);
+  color: var(--se-text);
+  font: 600 var(--se-fs-base) var(--se-font);
+  cursor: pointer;
+}
+
+.se-hs-start:hover {
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  color: var(--se-text-strong);
+}
+
+.se-hs-start:focus-visible {
+  outline: var(--se-focus-outline);
+  outline-offset: -2px; /* inside the track, which clips */
+}
+
+/*
+ * ---------- Friend activity (stage/panels-friends.js) ----------
+ * A row: the friend's picture in their presence's ring, their name and its age over what they did, a
+ * picture in the shape of Steam's wide art, whole (its ROW, GAP and COL_GAP: keep in step)
+ */
+.se-hs-friends {
+  --se-hs-col-gap: var(--se-space-5);
+}
+
+.se-hs-item {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-3);
+  min-width: 0;
+  padding-inline-start: var(--se-space-1); /* the ring's room: the track clips */
+  scroll-snap-align: start;
+  font-family: var(--se-font);
+}
+
+.se-hs-item button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.se-hs-item button:focus-visible {
+  outline: var(--se-focus-outline);
+  outline-offset: -2px;
+}
+
+/* 2 px gap, then a 2 px line, as every avatar (core/tokens.css --se-avatar-radius) */
+.se-hs-item .se-hs-iicon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--se-avatar-radius);
+  background: var(--se-surface-2);
+  outline: 2px solid var(--se-hs-fstate, var(--se-offline));
+  outline-offset: 2px;
+}
+
+.se-hs-iicon[data-state="online"] {
+  --se-hs-fstate: var(--se-online);
+}
+
+.se-hs-iicon[data-state="away"] {
+  --se-hs-fstate: var(--se-away);
+}
+
+.se-hs-iicon[data-state="ingame"] {
+  --se-hs-fstate: var(--se-running);
+}
+
+.se-hs-iicon[data-state="ingame-away"] {
+  --se-hs-fstate: var(--se-away-ingame);
+}
+
+.se-hs-item .se-hs-iicon:focus-visible {
+  outline: var(--se-focus-outline);
+  outline-offset: 1px;
+}
+
+.se-hs-iicon > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+/* No picture: their initials */
+.se-hs-iicon > span {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--se-initials-bg);
+  box-shadow: var(--se-initials-edge);
+  color: var(--se-initials-ink);
+  font-size: var(--se-fs-sm);
+  font-weight: var(--se-initials-weight);
+  letter-spacing: var(--se-initials-spacing);
+}
+
+.se-hs-item .se-hs-fmain {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-3);
+  min-width: 0;
+  height: 100%;
+  border-radius: var(--se-radius-sm);
+}
+
+.se-hs-ftext {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.se-hs-fwho {
+  display: flex;
+  align-items: baseline;
+  gap: var(--se-space-2);
+  font: 600 var(--se-fs-base)/18px var(--se-font);
+  white-space: nowrap;
+}
+
+.se-hs-fwho > b {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  color: var(--se-text);
+}
+
+/* What they did, two lines at most, the game in bold: 50 px with the name, in the row's 52 */
+.se-hs-fline {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font: 500 var(--se-fs-sm)/16px var(--se-font);
+  color: var(--se-text-muted);
+}
+
+.se-hs-fline b {
+  font-weight: 600;
+  color: var(--se-text);
+}
+
+.se-hs-fmain:hover .se-hs-fwho > b,
+.se-hs-fmain:hover .se-hs-fline b {
+  color: var(--se-text-strong);
+}
+
+/* "N more": a card of the friend's other games */
+.se-hs-fothers {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+.se-hs-fpic {
+  flex: none;
+  width: 96px;
+  aspect-ratio: 460 / 215;
+  overflow: hidden;
+  border-radius: var(--se-radius-sm);
+  background: var(--se-surface-2);
+}
+
+.se-hs-fart {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Its age, beside the name */
+.se-hs-fage {
+  flex: none;
+  font-size: var(--se-fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--se-text-faint);
+}
+
+/* New since your last look */
+.se-hs-item[data-new] .se-hs-fage {
+  color: var(--se-accent);
+}
+
+/* Loading: the rows' places, a light passing */
+.se-hs-paged .se-hs-fwait {
+  grid-area: 1 / 1 / -1 / span var(--se-news-across, 1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-3);
+  padding: 0;
+}
+
+.se-hs-fwait i {
+  flex: none;
+  height: 52px;
+  border-radius: var(--se-radius-sm);
+  background:
+    linear-gradient(100deg, transparent 30%, var(--se-white-04) 50%, transparent 70%) 0 0 / 200% 100%,
+    var(--se-white-04);
+  animation: se-shimmer var(--se-dur-shimmer) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .se-hs-fwait i {
+    animation: none;
+  }
+}
+
+/* The hover cards: a row's achievements, or its screenshot larger */
+.se-hs-fcard {
+  box-sizing: border-box;
+  width: 320px;
+  padding: var(--se-space-2);
+  border-radius: var(--se-radius-menu);
+  background: var(--se-surface);
+  box-shadow: var(--se-shadow-pop);
+  font-family: var(--se-font);
+  color: var(--se-text);
+  animation: se-menu-in var(--se-dur) var(--se-ease);
+}
+
+.se-hs-fcard-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--se-space-2);
+  padding: var(--se-space-1) var(--se-space-1) var(--se-space-2);
+  font: 600 var(--se-fs-base) / 1.3 var(--se-font);
+  color: var(--se-text-strong);
+}
+
+.se-hs-fcard-head span {
+  flex: none;
+  font: var(--se-label-font);
+  letter-spacing: var(--se-label-spacing);
+  text-transform: uppercase;
+  color: var(--se-label-color);
+}
+
+.se-hs-fcard-row {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-3);
+  padding: var(--se-space-1);
+}
+
+.se-hs-fcard-row > img {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--se-radius-xs);
+}
+
+.se-hs-fcard-row > img:is([data-se-tier="legendary"], [data-se-tier="epic"]) {
+  box-shadow: 0 0 0 1px var(--se-tier), var(--se-tier-aura) color-mix(in srgb, var(--se-tier) 45%, transparent);
+}
+
+.se-hs-fcard-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-half);
+}
+
+.se-hs-fcard-text b {
+  overflow: hidden;
+  font-size: var(--se-fs-sm);
+  font-weight: 600;
+  color: var(--se-text-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.se-hs-fcard-text span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: var(--se-fs-xs);
+  line-height: 1.3;
+  color: var(--se-text-muted);
+}
+
+/* Its rarity: the tier's name in its colour, the unlock rate under it */
+.se-hs-fcard-rare {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: var(--se-fs-2xs);
+  font-weight: 700;
+  color: var(--se-tier);
+}
+
+.se-hs-fcard-rare span {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--se-text-faint);
+}
+
+.se-hs-fcard-foot {
+  padding: var(--se-space-1) var(--se-space-1) 0;
+  font-size: var(--se-fs-xs);
+  font-weight: 600;
+  color: var(--se-text-faint);
+}
+
+.se-hs-fcard[data-shot] {
+  width: 420px;
+}
+
+.se-hs-fcard-shot {
+  display: block;
+  width: 100%;
+  /* Its room held before it loads, so the card doesn't grow and move under the pointer */
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--se-surface-2);
+  border-radius: var(--se-radius-sm);
+}
+
+.se-hs-fcard-caption {
+  padding: var(--se-space-2) var(--se-space-1) 0;
+  font-size: var(--se-fs-sm);
+  line-height: 1.35;
+  color: var(--se-text);
 }
