@@ -90,9 +90,18 @@
   transition: opacity var(--se-dur-mid) var(--se-ease-standard);
 }
 
-/* Let go together, each a step after the one before: the logo, the play bar, the band */
+/* Let go together, each a step after the one before: the logo, the play bar, the band. Without the
+   step where there's nothing to follow (page-reveal.js: data-se-quick) */
 ._27RcNu8aXKBpYkHcNNrt-X > ._1U7LKpx70kEsz3jJwAFOi- {
   transition-delay: var(--se-dur-mid);
+}
+
+._27RcNu8aXKBpYkHcNNrt-X > ._1U7LKpx70kEsz3jJwAFOi-[data-se-quick] {
+  transition-delay: 0s;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-quick] {
+  --se-gp-step: 0s;
 }
 
 ._27RcNu8aXKBpYkHcNNrt-X > ._25oBZpa3dUcMw8QAsa2u67 > ._2jPMy2QZr8bWi6yrk5ZzHA > ._37mmOlZM_8n5yJAG5CHiW7 > *,
@@ -103,7 +112,7 @@
 ._27RcNu8aXKBpYkHcNNrt-X > .se-news,
 ._27RcNu8aXKBpYkHcNNrt-X > div:not(._1U7LKpx70kEsz3jJwAFOi-, ._3-V8vjmrwuJM6Ws3tsjFJj),
 ._27RcNu8aXKBpYkHcNNrt-X > .OhSdLYuggDtBcWjYP0j_9 > div:not(._2aor4XVOYzN1PBSREk0UbO, ._1sZgBDTw5NH-yuVDZK1SUU) {
-  transition-delay: var(--se-dur-long);
+  transition-delay: var(--se-gp-step, var(--se-dur-long));
 }
 
 ._2gZXhRmKUk68pA28-5ZmGQ[data-se-art-wait] ._1IX7FPSY9Jb82KhBVBSkZa,
@@ -580,7 +589,7 @@
 
 /*
  * Hidden while it has no banner of the theme's (achievements.js; one whose data never comes is
- * marked data-se-ach-ready after 0.7 s): Steam's plain card showed for a moment as the page built,
+ * marked data-se-ach-ready after 0.7 s, 4 while it's still asked for): Steam's plain card showed for a moment as the page built,
  * and on a return to the page, when Steam renders its insides anew. Its room is kept.
  */
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"]:not([data-se-ach-ready], :has(.se-ach-banner)) {

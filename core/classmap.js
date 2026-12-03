@@ -383,6 +383,7 @@
     New: '_1vFy9XM83l2YQ2QjmWl1CK',
     NewCollection: '_2_dwxMdH27kBf-gQ3Wrk7z',
     NoActivity: '_2-kDc3UDR-GN6V1lBpSupb',
+    NoArt: '_1amMH3zqcKV3WYkLKNId8R',
     NoBottomGap: 'kSXF93bSHe9G2fC96Bf8X',
     NoScreenshotFallbackWrapper: '_25nyFwRA-U4dFGgdVhK6y8',
     NoticeInstallFolder: 'WonjNtnAq8aOefGl_x2v4',

@@ -211,9 +211,9 @@
     ['main', 'client/game-page/', [
       'layout.css', 'layout-missing.css', 'layout-narrow.css', 'play-bar.css', 'play-button.css', 'overview.css', 'achievements.css', 'friends.css', 'cards.css',
       'activity.css', 'activity-feed.css', 'activity-comments.css', 'news.css', 'shot-viewer.css', 'spotlights.css', 'player-count.css',
-      'logo-free.css', 'game-name.css',
+      'logo-free.css', 'game-name.css', 'game-hero.css',
       'util.js', 'achievements.js',
-      'layout.js', 'facts.js', 'friends.js', 'activity.js', 'feed-groups.js', 'news.js', 'feed-tools.js', 'shot-viewer.js', 'cards.js', 'page.js', 'summary.js', 'play-bar.js', 'play-bar-links.js', 'play-button.js', 'page-reveal.js', 'logo-free.js', 'game-name.js', 'game-colour.js', 'backdrop.js', 'main.js',
+      'layout.js', 'facts.js', 'friends.js', 'activity.js', 'feed-groups.js', 'news.js', 'feed-tools.js', 'shot-viewer.js', 'cards.js', 'page.js', 'summary.js', 'play-bar.js', 'play-bar-links.js', 'play-button.js', 'page-reveal.js', 'logo-free.js', 'game-name.js', 'game-hero.js', 'game-colour.js', 'backdrop.js', 'main.js',
     ]],
     ['main', 'client/achievements/', ['achievements-page.css', 'achievements-page.js']],
     // Friends list and chat windows

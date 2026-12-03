@@ -288,27 +288,43 @@
     return data;
   }
 
+  // Steam's server can refuse or miss a request: asked again after each of these, then not until a
+  // pass ASK_AGAIN_MS later (once failed, the card kept Steam's plain look for the session)
+  const RETRY_MS = [500, 1500];
+  const ASK_AGAIN_MS = 30000;
+  const ownRun = (live.achRun = {}); // gone with destroy() (main.js), or this file run again
+  const alive = () => live.achRun === ownRun;
+  async function askAchievements(sc, appid) {
+    for (let i = 0; ; i++) {
+      try {
+        let r = await sc.Apps.GetMyAchievementsForApp(String(appid));
+        if (typeof r === 'string') r = JSON.parse(r);
+        if (r?.result === 1 && Array.isArray(r.data?.rgAchievements)) return r.data.rgAchievements;
+      } catch { /* refused, or an answer that isn't JSON: asked again below */ }
+      if (i >= RETRY_MS.length || !alive()) return null;
+      await new Promise((resolve) => setTimeout(resolve, RETRY_MS[i]));
+    }
+  }
+
   function achData(appid, key) {
     if (appid >= FIRST_SHORTCUT) return ownAchData(appid, key);
     const sc = steamClient();
     if (!appid || !sc) return null;
     const had = asked.get(appid);
-    if (had && had.key === key) return had.data;
-    const entry = { key, data: had?.data || null };
+    const failed = had && !had.data && !had.waiting && performance.now() - had.at > ASK_AGAIN_MS;
+    if (had && had.key === key && !failed) return had.data;
+    const entry = { key, data: had?.data || null, waiting: true, at: 0 };
     asked.delete(appid);
     asked.set(appid, entry);
     if (asked.size > ASKED_MAX) asked.delete(asked.keys().next().value);
 
-    Promise.resolve(sc.Apps.GetMyAchievementsForApp(String(appid)))
-      .then((r) => {
-        if (typeof r === 'string') r = JSON.parse(r);
-        const all = r?.data?.rgAchievements;
-        if (r?.result !== 1 || !Array.isArray(all)) return;
-        entry.data = digest(all);
-        schedule();
-      })
-      .catch(() => {});
-
+    askAchievements(sc, appid).then((all) => {
+      if (!alive()) return;
+      if (all) entry.data = digest(all);
+      entry.waiting = false;
+      entry.at = performance.now();
+      schedule();
+    });
     return entry.data;
   }
 
@@ -677,17 +693,31 @@
    * The card stays hidden while it has no banner of the theme's (layout.css): Steam's plain card
    * showed for a moment as the page built, and again on a return to the page, when Steam renders
    * the card's insides anew in the same element. One whose banner can't be drawn (its data never
-   * comes) is marked data-se-ach-ready after READY_MS and shows as Steam's; a pass looks then.
+   * comes) is marked data-se-ach-ready after READY_MS and shows as Steam's; a pass looks then. With the data
+   * still asked for it stays hidden up to READY_MOST_MS: plain, it changed under you as they came.
    */
   const READY_MS = 700;
-  live.achWaits = new Map(); // card → [first seen, its timer]
+  const READY_MOST_MS = 4000;
+  live.achWaits = new Map(); // card → [first seen, its timer, whether that's the last]
 
   function revealLate() {
     for (const sec of document.querySelectorAll('[data-se-sec="achievements"]:not([data-se-ach-ready])')) {
       if (sec.querySelector('.se-ach-banner')) continue;
       const wait = live.achWaits.get(sec);
       if (!wait) live.achWaits.set(sec, [performance.now(), setTimeout(schedule, READY_MS)]);
-      else if (performance.now() - wait[0] >= READY_MS) mark(sec, 'data-se-ach-ready');
+      else {
+        const waited = performance.now() - wait[0];
+        if (waited < READY_MS) continue;
+        if (waited >= READY_MOST_MS || !asked.get(appIdOf(sec))?.waiting) mark(sec, 'data-se-ach-ready');
+        else if (!wait[2]) {
+          wait[1] = setTimeout(schedule, READY_MOST_MS - waited);
+          wait[2] = true;
+        }
+      }
+    }
+    // Its banner came after all: the mark goes, or the card's next render would show plain at once
+    for (const sec of document.querySelectorAll('[data-se-sec="achievements"][data-se-ach-ready]')) {
+      if (sec.querySelector('.se-ach-banner')) unmark(sec, 'data-se-ach-ready');
     }
     // A wait ends with its card's banner too: a later render of the card starts a new one
     for (const [sec, [, timer]] of live.achWaits) {

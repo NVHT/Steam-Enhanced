@@ -329,7 +329,9 @@
   async function readAhead(appid) {
     if (!appid || known.has(appid) || reading.has(appid) || missed.has(appid)) return;
     reading.set(appid, '');
-    for (const source of SE.heroURLs(appid).slice(0, 4).map(absolute)) {
+    // Without a hero, its cover's, as its page has it (game-hero.js)
+    const app = SE.run(() => SE.appStore().GetAppOverviewByAppID(appid));
+    for (const source of [...SE.heroURLs(appid).slice(0, 4), ...SE.coverURLs(app, SE.appStore()).slice(0, 3)].map(absolute)) {
       if (failed.has(source)) continue;
       const colour = await readArt(new Image(), source, SAMPLE, measureColour, { idle: false });
       if (!alive || reading.get(appid) !== '') return;

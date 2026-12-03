@@ -1,0 +1,48 @@
+/*
+ * Game page: a game without hero art (Steam marks its banner NoArt and draws nothing in it): the
+ * game's cover, large and blurred, in the art's place (game-hero.css), the banner as tall as with
+ * art of its own. Only once the page's art hold has let go (page-reveal.js): Steam says NoArt too
+ * until it has a game's images, and a late one then takes its place back. A game without a cover
+ * either keeps Steam's bare banner.
+ */
+((SE) => {
+  const ns = window.__seGamePageParts;
+  if (!ns) return;
+  const { appIdOf, drop, own } = ns;
+  const { C, mark, unmark } = SE;
+
+  const HEADER = `.${C.AppDetailsOverviewPanel_Header}`;
+  const BANNER = `${HEADER} .${C.TopCapsule}`;
+  const HERO = 'se-gp-hero';
+  const ON = 'data-se-cover-hero';
+
+  function clear(banner) {
+    drop(banner.querySelector(`:scope > .${HERO}`));
+    unmark(banner, ON);
+  }
+
+  function placeGameHero() {
+    for (const banner of document.querySelectorAll(BANNER)) {
+      const header = banner.closest(HEADER);
+      const appid = banner.classList.contains(C.NoArt) && !header.matches('[data-se-art-wait]') ? appIdOf(header) : 0;
+      const box = banner.querySelector(`:scope > .${HERO}`);
+      if (!appid) {
+        if (box) clear(banner);
+        continue;
+      }
+      if (box?.dataset.app === String(appid)) continue;
+      clear(banner);
+      const urls = SE.coverURLs(SE.run(() => SE.appStore().GetAppOverviewByAppID(appid)), SE.appStore());
+      if (!urls.length) continue;
+      const next = own('div', HERO);
+      next.dataset.app = String(appid);
+      next.setAttribute('aria-hidden', 'true');
+      // No copy of it loads: the box stays, empty, so it isn't tried at every pass
+      next.append(SE.art.img(urls, `${HERO}-img`, () => unmark(banner, ON)));
+      banner.prepend(next);
+      mark(banner, ON);
+    }
+  }
+
+  Object.assign(ns, { placeGameHero });
+})(window.__se);

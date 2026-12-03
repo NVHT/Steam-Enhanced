@@ -14,7 +14,7 @@
  * window.__seGamePageParts (values parts reassign live on its `live`): util.js
  * (shared helpers), achievements.js, layout.js, facts.js, friends.js, activity.js, feed-groups.js,
  * news.js, feed-tools.js, shot-viewer.js, cards.js, page.js, summary.js, play-bar.js, play-bar-links.js, play-button.js,
- * page-reveal.js, logo-free.js, game-name.js, game-colour.js, and this one, main.js, which runs every part's
+ * page-reveal.js, logo-free.js, game-name.js, game-hero.js, game-colour.js, backdrop.js, and this one, main.js, which runs every part's
  * steps in one pass per frame and undoes them all in destroy().
  */
 ((SE) => {
@@ -26,7 +26,7 @@
     onAnyScroll, onCommentPill, onEmoClick, onLogoLoad, onResizeTop, ownClasses, placeAchBanner,
     placeAchFeatured, placeAchIcons, placeAchRings, placeBadge, placeDlcAll, placeEmoDot, placeBackdrop, placeGameColour,
     onFriendsSignIn, onRowPage, placeEmptyFeed, placeFacts, placeFeedAchAll, placeFeedEvents, placeFeedGroups, placeNews, placeFeedShots, placeFeedVideos, placeFriends,
-    placeGameName,
+    placeGameHero, placeGameName,
     placeHeadingLinks, placeLinks, onFeedMenu, sizeStatOpen, stopFeedTools,
     placeHideCommunity, placeLabels, placeLeftCards, placeMoreNames, placePostBox, onPostFocus, onPostKey, onPostPress,
     placePlayAction, placePlayBarIcons, placeRatings, placeReviewPrompt, placeShortcutStats, placeSummary, clearSummary,
@@ -88,6 +88,7 @@
     [placeGameColour],
     [placeBackdrop],
     [placeReveal],
+    [placeGameHero], // after the art's hold, which it waits for
   ];
 
   const ON_PAGE = `.${C.AppDetailsMain}, ${CONTAINER}, ${RIGHT_CONTROLS}`;
@@ -174,6 +175,8 @@
     'data-se-no-ach',
     'data-se-bare',
     'data-se-no-cover',
+    'data-se-cover-hero',
+    'data-se-quick',
     'data-se-gp-narrow',
     'data-se-kind',
     'data-se-feed-list',
@@ -283,6 +286,8 @@
       unbindTips();
       live.linksMenu?.release();
       live.linksMenu = undefined;
+      live.collMenu?.release();
+      live.collMenu = undefined;
       live.linkTips?.destroy();
       live.linkTips = undefined;
       clearTimeout(live.loadingLook);
@@ -300,6 +305,7 @@
       live.layoutWaits.clear();
       live.achWaits?.forEach(([, timer]) => clearTimeout(timer));
       live.achWaits?.clear();
+      live.achRun = null;
       cancelAnimationFrame(live.resizeFrame);
       clearTimeout(live.shotRetry);
       document.removeEventListener('click', onEmoClick, true);

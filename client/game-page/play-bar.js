@@ -253,7 +253,7 @@
    * The game's collection as a stat (Collection over its name; in several, the first and "+2",
    * every name in the tip), in place of Steam's pills on the banner (hidden: overview.css). Read
    * as Steam's pills are, from its collection store: Hidden alone for a hidden game, else the
-   * user's own collections holding it. Clicked, it opens the (first) collection.
+   * user's own collections holding it. Clicked, it opens the collection; in several, a menu of them.
    */
   let collectionStore = null;
   function collectionsOf(appid) {
@@ -268,8 +268,23 @@
 
   const openCollection = (event) => {
     if (event.type === 'keydown' && event.key !== 'Enter') return;
-    const id = event.currentTarget.dataset.seColl;
-    if (id) SE.navigate(`/library/collection/${encodeURIComponent(id)}`);
+    const el = event.currentTarget;
+    const list = el.__seColls || [];
+    const open = ({ id }) => SE.navigate(`/library/collection/${encodeURIComponent(id)}`);
+    if (list.length < 2 || !SE.layer?.menu) {
+      if (list.length) open(list[0]);
+      return;
+    }
+    // A press while open closes (the menu leaves its owner's presses to it)
+    if (live.collMenu && !live.collMenu.released) {
+      live.collMenu.release();
+      return;
+    }
+    live.collMenu = SE.layer.menu(
+      list.map((c) => ({ label: c.name, icon: '--se-icon-folder', run: () => open(c) })),
+      ns.placeBy(el),
+      { owner: el }
+    );
   };
   const linked = new WeakSet();
 
@@ -284,10 +299,11 @@
       more > 0 ? list.map((c) => c.name).join(', ') : '',
     );
     if (!el) return;
-    el.dataset.seColl = String(list[0].id);
+    el.__seColls = list;
+    SE.attr(el, 'role', more > 0 ? 'button' : 'link');
+    SE.attr(el, 'aria-haspopup', more > 0 ? 'menu' : null);
     if (linked.has(el)) return;
     linked.add(el);
-    el.setAttribute('role', 'link');
     el.tabIndex = 0;
     el.addEventListener('click', openCollection);
     el.addEventListener('keydown', openCollection);

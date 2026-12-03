@@ -141,7 +141,7 @@
   background: var(--se-surface);
   box-shadow: var(--se-edge);
   pointer-events: none;
-  transition: opacity var(--se-dur-mid) var(--se-ease-standard) var(--se-dur-long);
+  transition: opacity var(--se-dur-mid) var(--se-ease-standard) var(--se-gp-step, var(--se-dur-long));
 }
 
 /* Held and let go with the band (layout.css) */

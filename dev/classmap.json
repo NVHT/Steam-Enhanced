@@ -685,7 +685,7 @@
 "_1aKegVl9_lSdNAyWYZQlr9": {"key": "PlayBar_Playtime", "name": "Playtime", "module": 32, "core": true},
 "_1aSkOCX_EmlK4A7z7HBIj": {"key": "ResultBody", "name": "ResultBody", "module": 70, "core": true},
 "_1afD5GFkn8LOOPGvTn_n3a": {"key": null, "name": "Dongle", "module": 20, "core": false},
-"_1amMH3zqcKV3WYkLKNId8R": {"key": null, "name": "NoArt", "module": 18, "core": false},
+"_1amMH3zqcKV3WYkLKNId8R": {"key": "NoArt", "name": "NoArt", "module": 18, "core": true},
 "_1aml4h4CSJbtrNbX4brUYs": {"key": null, "name": "Disabled", "module": 37, "core": false},
 "_1aw7cA3mAZfWt8idAlVJWi": {"key": null, "name": "FieldChildrenWithIcon", "module": 83, "core": false},
 "_1axoiZsC1RBp22JQmxiBIc": {"key": null, "name": "FilterBucket", "module": 138, "core": false},
