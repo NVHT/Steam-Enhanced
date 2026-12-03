@@ -130,10 +130,9 @@
    * Expanding it there holds it open until the window crosses the breakpoint; the saved
    * choice is only changed on a big window, and comes back once the window grows again.
    */
-  const DOCK_FOLD_AT = 1400;
   const savedMode = () => store.get('se-fdock', 'open');
   const foldedMode = () => (live.fold.held ? 'open' : 'rail');
-  live.fold = SE.windowFold(DOCK_FOLD_AT, () => {
+  live.fold = SE.windowFold(SE.columns.dock.foldAt, () => {
     if (!state.destroyed) applyMode(live.fold.small ? foldedMode() : savedMode());
   });
   if (live.fold.small) state.mode = foldedMode();

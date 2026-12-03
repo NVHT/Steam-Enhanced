@@ -42,7 +42,7 @@
 
   // Game list header metrics and collapse toggle
   const LIST_SELECTOR = `.${C.GameListHomeAndSearch_Container}`;
-  const HIDE_KEY = 'se-list-hidden';
+  const HIDE_KEY = SE.columns.list.hiddenKey;
   const VIEW_COUNT_KEY = 'se-view-count';
   /* The game-type menu's last total, mirrored to storage for the next start */
   let lastViewCount = null;
@@ -71,8 +71,7 @@
    * toggle shows it there until the window crosses the breakpoint; the saved choice is only
    * changed on a big window, and comes back once the window grows again.
    */
-  const LIST_FOLD_AT = 1000;
-  const listFold = SE.windowFold(LIST_FOLD_AT, markGeometry);
+  const listFold = SE.windowFold(SE.columns.list.foldAt, markGeometry);
 
   const isListHidden = () => (listFold.small ? !listFold.held : listHidden);
 
@@ -98,13 +97,8 @@
       return;
     }
     listResize ??= SE.columnResize?.({
-      col: 'list',
-      side: 'right',
-      cssVar: '--se-list-w-user',
-      storageKey: 'se-list-w',
+      ...SE.columns.list,
       label: 'Resize game list',
-      min: 260,
-      max: { px: 560, share: 0.4 },
       // The host it sits on now: Steam remounts the list, and the handle moves with it
       measure: () => listResize.handle.parentElement?.getBoundingClientRect().width || 0,
     });

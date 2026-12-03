@@ -31,13 +31,8 @@
   /* The left-edge resize handle, shown by the "Friends dock width" setting's Adjustable file
      (client/shared/column-resize.js); the rail keeps its own width */
   const dockResize = SE.columnResize?.({
-    col: 'dock',
-    side: 'left',
-    cssVar: '--se-fd-w-user',
-    storageKey: 'se-fd-w',
+    ...SE.columns.dock,
     label: 'Resize Friends',
-    min: 280,
-    max: { px: 520, share: 0.4 },
     measure: () => dock.getBoundingClientRect().width,
   });
   if (dockResize) dock.appendChild(dockResize.handle);

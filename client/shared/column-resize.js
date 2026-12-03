@@ -14,9 +14,37 @@
  * goes back to the default width. Drawn as a seam along the edge and a grip bar with three
  * dots, plus a width chip while held or focused (client/shared/column-resize.css); the held
  * handle carries [data-dragging].
+ *
+ * SE.columns: the two columns themselves, what each is kept under, its limits and the window width
+ * it folds at (list, dock), and atStart(), how each opens: the splash draws them so before they
+ * exist (client/entrance/entrance.js).
  */
 ((SE) => {
   if (!SE || SE.columnResize) return;
+
+  const COLUMNS = {
+    list: {
+      col: 'list',
+      side: 'right',
+      cssVar: '--se-list-w-user',
+      storageKey: 'se-list-w',
+      hiddenKey: 'se-list-hidden',
+      min: 260,
+      max: { px: 560, share: 0.4 },
+      foldAt: 1000, // hides (client/navigation/title-bar.js)
+    },
+    dock: {
+      col: 'dock',
+      side: 'left',
+      cssVar: '--se-fd-w-user',
+      storageKey: 'se-fd-w',
+      hiddenKey: 'se-fdock-hidden',
+      modeKey: 'se-fdock', // open | rail
+      min: 280,
+      max: { px: 520, share: 0.4 },
+      foldAt: 1400, // folds to its rail (client/friends/dock/ui.js)
+    },
+  };
 
   const STEP = 16;
   const STEP_BIG = 64;
@@ -38,6 +66,39 @@
       else localStorage.setItem(key, String(value));
     } catch { /* storage refused (full or blocked): kept in memory only */ }
   };
+
+  // A share of the window's width as the column's width, held to its least and most
+  const widthCSS = ({ min, max }, share) =>
+    `clamp(${min}px, ${(share * 100).toFixed(3)}vw, min(${max.px}px, ${max.share * 100}vw))`;
+
+  // The dragged widths at once, before a column's handle is made: the splash reads them
+  for (const spec of Object.values(COLUMNS)) {
+    const stored = readStored(spec.storageKey);
+    if (stored) SE.cssVar(document.documentElement, spec.cssVar, widthCSS(spec, stored.share));
+  }
+
+  const kept = (key) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null; /* storage refused: as if nothing was kept */
+    }
+  };
+
+  /** How the columns open in a window this wide: list 'open' | 'hidden', dock 'open' | 'rail' | 'hidden'. */
+  function atStart() {
+    const { list, dock } = COLUMNS;
+    // Open or Folded (Dock at startup) stands over how it was left
+    const start = SE.settings?.get('dock-start');
+    const set = start === 'open' || start === 'folded';
+    const rail = innerWidth <= dock.foldAt || (set ? start === 'folded' : kept(dock.modeKey) === 'rail');
+    return {
+      list: innerWidth <= list.foldAt || kept(list.hiddenKey) === '1' ? 'hidden' : 'open',
+      dock: !set && kept(dock.hiddenKey) === '1' ? 'hidden' : rail ? 'rail' : 'open',
+    };
+  }
+
+  SE.columns = { ...COLUMNS, atStart };
 
   /**
    * @param {{
@@ -90,12 +151,7 @@
     const apply = (value) => {
       share = value;
       if (drag || handle.matches(':focus-visible')) showWidth(widthNow());
-      const vw = value == null ? null : (value * 100).toFixed(3);
-      SE.cssVar(
-        root,
-        spec.cssVar,
-        vw == null ? null : `clamp(${spec.min}px, ${vw}vw, min(${spec.max.px}px, ${spec.max.share * 100}vw))`
-      );
+      SE.cssVar(root, spec.cssVar, value == null ? null : widthCSS(spec, value));
       handle.setAttribute('aria-valuemin', String(spec.min));
       handle.setAttribute('aria-valuemax', String(Math.round(maxNow())));
       if (value == null) handle.removeAttribute('aria-valuenow');
