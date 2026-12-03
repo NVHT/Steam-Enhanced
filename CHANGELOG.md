@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.4**](#v1-7-4) | Dec 3, 2026 | Home as a board of panels, a floating play bar, Window backdrop, settings reset |
 | [**1.7.3**](#v1-7-3) | Dec 2, 2026 | Non-Steam game pages, Store notices back, fixes from your reports |
 | [**1.7.2**](#v1-7-2) | Dec 2, 2026 | Game pages on ultrawide screens show more than the art |
 | [**1.7.1**](#v1-7-1) | Dec 2, 2026 | Game pages that fit 1080p, ultrawide and narrow windows |
@@ -45,11 +46,47 @@
 
 <br>
 
+<a name="v1-7-4"></a>
+
+## 1.7.4 · Dec 3, 2026
+
+> Home's stage gets a board of panels you choose and arrange, game pages a floating play bar with a filled main button, and the game's art can fill the window behind both.
+
+**Home**
+- **Panels**: What's New, Favorites, Recent games, Recently added, Your games, Friend activity, and one for each collection. Add, order, drag and resize them by hand; a button in the board's header turns its pages.
+- **Games: Random**: other games from your library each time you come back to Home.
+- **Panel style**: Open or Cards (the default).
+- **Rest**: the art alone, once Home is left untouched for a while, 30 seconds included.
+- **The stage** wears the game page's filled main button, and the featured game's colours with Game colours on.
+
+**Game page**
+- **Play bar**: one floating row, its main button filled in its action's colour, the stats beside it and the links in its ⋯ menu.
+- **Friends who play** leads the side cards, above My review, and the achievements are wider.
+- **No hero art**: the game's cover stands in, large and blurred.
+- **Sooner**: the page no longer waits for art or text a game doesn't have.
+- **Collections**: a game in several lists them all from the play bar.
+
+**Theme settings**
+- **Window backdrop** (off by default): the game's art, blurred, behind the window on game pages and Home.
+- **Section style**: a game page's sections Open or in Cards (the default).
+- **Reset**: a page's settings, or all of them, back to their defaults.
+- **Menu windows**: Solid by default everywhere but Windows, where other systems could draw a black border round menus. Shadowed on Linux now asks Steam for see-through menu windows: an experiment, tell us how it looks on yours.
+
+**Plugins**
+- **[Game Theme Song](https://github.com/BambooFury/Game-Theme-Song)**: its play bar button and its window in the theme's look.
+
+**Fixes**
+- **Friends window**: it no longer opens by itself when Steam starts.
+- **Achievements**: the card no longer stays in Steam's plain look after one failed request.
+- **Pickers** list the whole library, where they stopped at 100 games.
+
+<br>
+
 <a name="v1-7-3"></a>
 
-## 1.7.3 · Dec 2, 2026
-
-> Non-Steam games' pages show sooner and lay out properly with the Steam Cartridges plugin, and Friends who play works while you're signed out of Friends. Fixes from your reports, too.
+<details>
+<summary><b>1.7.3</b> · Dec 2, 2026 · Non-Steam games' pages show sooner and lay out properly with the Steam Cartridges plugin, and Friends who play works while you're signed out of Friends. Fixes from your reports, too.</summary>
+<br>
 
 **Non-Steam games**
 - **Sooner**: the page no longer waits for art and details the game doesn't have.
@@ -63,7 +100,7 @@
 - **Store game pages**: third-party DRM, anti-cheat, account and EULA notices are back, at the top of Features.
 - **Featured badge** (Edit Profile): the badges line up, and long names wrap instead of overlapping.
 
-<br>
+</details>
 
 <a name="v1-7-2"></a>
 
