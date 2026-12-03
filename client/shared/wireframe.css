@@ -323,7 +323,7 @@
   box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--se-accent);
 }
 
-/* The board: its panels open under the stage, a hairline between them */
+/* The board: its panels open under the stage, a hairline between them; or cards (below) */
 .se-wf-board {
   display: grid;
   flex: none;
@@ -354,6 +354,18 @@
 
 .se-wf-panel + .se-wf-panel {
   box-shadow: inset calc(2 * var(--u)) 0 0 var(--se-wf-line-soft);
+}
+
+/* Panel style, Cards (options/home/panels-cards.css): 12 px apart, their outer edges where an open
+   panel's words start */
+.se-wf-board[data-cards] {
+  column-gap: calc(12 * var(--u));
+  margin-inline: calc(31 * var(--u));
+}
+
+.se-wf-board[data-cards] > .se-wf-panel {
+  border-radius: calc(14 * var(--u));
+  box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--se-wf-line-soft);
 }
 
 /* Friend activity: an avatar and what they did */

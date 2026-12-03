@@ -10,7 +10,8 @@
  * moves more of it, as if loading: the board's capsules shimmer, its activity lights up row by
  * row, the search field's caret blinks, the updating game's dot and the Library tab pulse.
  * SE.wireframe({ board }) draws Home's board as given: { folded, cols, cells: [[panel, columns, open columns before it]] }
- * (client/home/stage/board.js keepDrawn); without it, three panels.
+ * (client/home/stage/board.js keepDrawn); without it, three panels. Open or
+ * each in a card, as the Panel style setting has them.
  * SE.wireframe({ view }) draws another page in place of Home, beside the game list, the rail
  * lighting its tab: 'store' (the theme's front page: Cinema hero, deal tiles, the tabbed list),
  * 'activity' (the theme's Friend Activity: shortcuts, feed, friends in game), 'community'
@@ -88,8 +89,9 @@
     ].filter(Boolean).join(';');
     // No panels: the line's room, empty
     const line = board && (board.folded || !board.cells.length);
+    const cards = !line && SE.settings?.get('panel-style') === 'cards';
     const boardHTML =
-      `<span class="se-wf-board"${line ? ' data-folded' : ''}${boardStyle ? ` style="${boardStyle}"` : ''}>${panels}</span>`;
+      `<span class="se-wf-board"${line ? ' data-folded' : ''}${cards ? ' data-cards' : ''}${boardStyle ? ` style="${boardStyle}"` : ''}>${panels}</span>`;
     const home =
       '<div class="se-wf-home"><span class="se-wf-top"><i class="se-wf-search"></i></span>' +
       stage +
