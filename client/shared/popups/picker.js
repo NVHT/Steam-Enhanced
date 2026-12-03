@@ -97,6 +97,8 @@
     pickEdit = null;
     pickEl.remove();
     pickEl = null;
+    pickMore?.disconnect();
+    pickMore = null;
     const { onClose } = pickOpts || {};
     pickOpts = null;
     pickSide = null;
@@ -164,6 +166,51 @@
   // A row's mark: the picker's own state (`checked`, e.g. Steam's collections) or the saved choice
   const isOn = (id, chosen) => (pickOpts.checked ? Boolean(pickOpts.checked(String(id))) : chosen.has(String(id)));
 
+  // A list's entries (headings and rows) drawn at once, and again each time its end nears: a whole
+  // library drawn at each letter typed took a long task
+  const PICK_BATCH = 120;
+  let pickMore = null; // the observer of the list's end
+  let pickLeft = null; // the entries not drawn yet
+
+  function drawEntries(list, entries) {
+    pickMore?.disconnect();
+    pickMore = null;
+    pickLeft = entries;
+    const batch = entries.splice(0, PICK_BATCH);
+    const chosen = pickOpts.checked ? null : new Set(pickedNow());
+    const html = batch.map((entry) => (entry.heading ? pickHeading(entry.heading) : pickEntry(entry, chosen))).join('');
+    if (!entries.length) return html;
+    queueMicrotask(() => {
+      const end = list.querySelector('.se-pick-end');
+      if (!end || !pickEl || pickLeft !== entries) return; // closed, or drawn anew since
+      // Own observer on purpose: one list's end, gone with the list
+      pickMore = new pickWin.IntersectionObserver((seen) => {
+        if (!seen.at(-1).isIntersecting) return;
+        end.insertAdjacentHTML('beforebegin', drawEntries(list, entries));
+        if (!entries.length) end.remove();
+      }, { root: list, rootMargin: '400px 0px' });
+      pickMore.observe(end);
+    });
+    return html;
+  }
+
+  const pickHeading = (label) => `<div class="se-mn-group"><span>${SE.esc(label)}</span></div>`;
+
+  function pickEntry(r, chosen) {
+    const on = isOn(r.id, chosen);
+    const inner =
+      (r.img ? `<span class="se-pick-pic">${SE.art.tag(r.img, 'se-pick-img')}</span>` : '') +
+      (r.icon ? `<span class="se-mn-icon" style="--se-mn-icon: var(--se-icon-${r.icon})"></span>` : '') +
+      `<span class="se-mn-name">${SE.esc(r.name)}</span>` +
+      (r.sub ? `<span class="se-mn-value">${SE.esc(r.sub)}</span>` : '');
+    return pickOpts.single
+      ? `<button type="button" class="se-mn-row se-pick-row" role="radio" aria-checked="${on}" data-one="${SE.esc(r.id)}" data-pk-row="${SE.esc(r.id)}"${on ? ' data-on' : ''}>` +
+          `${inner}<span class="se-mn-mark" data-round></span></button>`
+      : `<label class="se-mn-row se-pick-row" data-pk-row="${SE.esc(r.id)}">` +
+          `<input type="checkbox" class="se-mn-input" data-id="${SE.esc(r.id)}"${on ? ' checked' : ''}>` +
+          `${inner}<span class="se-mn-mark"></span></label>`;
+  }
+
   /*
    * The rows, as the menu's: art or an icon (a row's `icon`, an --se-icon-* name), name, a quiet
    * line at the end (hours, games), the square mark;
@@ -175,32 +222,14 @@
     // The search as typed (a name to create keeps its case), and lowercased to match
     const typed = (pickEl.querySelector('.se-pick-search')?.value || '').trim();
     const q = typed.toLowerCase();
-    const chosen = pickOpts.checked ? null : new Set(pickedNow());
     const groups = pickOpts.items(q);
     const make = typed && pickOpts.create?.allowed(typed) ? typed : '';
-    pickEl.querySelector('.se-pick-list').innerHTML =
-      groups
-        .map(
-          (g) =>
-            (g.label && g.rows.length ? `<div class="se-mn-group"><span>${SE.esc(g.label)}</span></div>` : '') +
-            g.rows
-              .map((r) => {
-                const on = isOn(r.id, chosen);
-                const inner =
-                  (r.img ? `<span class="se-pick-pic">${SE.art.tag(r.img, 'se-pick-img')}</span>` : '') +
-                  (r.icon ? `<span class="se-mn-icon" style="--se-mn-icon: var(--se-icon-${r.icon})"></span>` : '') +
-                  `<span class="se-mn-name">${SE.esc(r.name)}</span>` +
-                  (r.sub ? `<span class="se-mn-value">${SE.esc(r.sub)}</span>` : '');
-                return pickOpts.single
-                  ? `<button type="button" class="se-mn-row se-pick-row" role="radio" aria-checked="${on}" data-one="${SE.esc(r.id)}" data-pk-row="${SE.esc(r.id)}"${on ? ' data-on' : ''}>` +
-                      `${inner}<span class="se-mn-mark" data-round></span></button>`
-                  : `<label class="se-mn-row se-pick-row" data-pk-row="${SE.esc(r.id)}">` +
-                      `<input type="checkbox" class="se-mn-input" data-id="${SE.esc(r.id)}"${on ? ' checked' : ''}>` +
-                      `${inner}<span class="se-mn-mark"></span></label>`;
-              })
-              .join('')
-        )
-        .join('') +
+    const list = pickEl.querySelector('.se-pick-list');
+    const entries = groups.flatMap((g) => (g.label && g.rows.length ? [{ heading: g.label }, ...g.rows] : g.rows));
+    const rows = drawEntries(list, entries);
+    list.innerHTML =
+      rows +
+      (entries.length ? '<span class="se-pick-end"></span>' : '') +
       (make
         ? `<button type="button" class="se-mn-row se-pick-row" data-pk-create="${SE.esc(make)}">` +
           '<span class="se-mn-icon" style="--se-mn-icon: var(--se-icon-folder-plus)"></span>' +

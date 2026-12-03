@@ -137,6 +137,12 @@
   object-fit: cover;
 }
 
+/* A long list's end: the next rows go before it (picker.js) */
+.se-pick-end {
+  flex: none;
+  height: 1px;
+}
+
 /* Nothing to list (nothing found, nothing made yet) */
 .se-pick-empty {
   padding: var(--se-space-3) var(--se-space-2);
