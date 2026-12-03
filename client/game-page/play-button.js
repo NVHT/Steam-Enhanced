@@ -1,6 +1,6 @@
 /*
- * Game page › the main button (Play, Install, Stop…) on a face of its own colour: a duotone icon in its
- * action's colour, Steam's word as a small label over a value, the game's state (play-button.css).
+ * Game page › the main button (Play, Install, Stop…), filled in its action's colour: an icon and
+ * Steam's word, over the game's state while there is one (play-button.css).
  * Steam's status line moves into the button: its detail becomes the value and its progress a ring
  * round the icon. Steam's button stays the button (its click, focus, words and right-click menu);
  * the theme marks it (data-se-pb-tone, -icon, -still) and adds the icon, label and value.
@@ -23,8 +23,6 @@
   const STATUS_EXTRA = `.${C.DetailsSectionExtra}`;
   const PROGRESS_FILL = `.${C.DetailsProgressBar}`;
   const SPACE = `[data-se-stat="space"] .${C.PlayBarDetailLabel}`;
-  const LAST = '[data-se-stat="last"]';
-  const STAT_ITEM = `.${C.GameStatsSection} > *`;
   const FACE = 'se-pb';
   // A launch Steam has just started (busy, the game's last played time within this): the play colour
   const LAUNCH_MS = 120000;
@@ -49,14 +47,6 @@
       detail: textOf(section.querySelector(STATUS_EXTRA)),
       at: Number.isFinite(at) ? Math.max(0, Math.min(1, at / 100)) : null,
     };
-  }
-
-  // "Last played today", "… yesterday", "… Nov 3"; a game never played says so
-  function lastPlayed(overview) {
-    const rt = overview?.rt_last_time_played;
-    if (!rt) return 'Never played';
-    const day = SE.day(rt);
-    return `Last played ${/^(Today|Yesterday)$/.test(day) ? day.toLowerCase() : day}`;
   }
 
   // The colour (tone) and glyph for the button's state, and whether there is anything to press
@@ -123,8 +113,7 @@
       const rt = overview?.rt_last_time_played;
       return rt ? `Playing since ${new Date(rt * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : '';
     }
-    if (tone === 'play') return lastPlayed(overview);
-    return textOf(container.closest(ROW)?.querySelector(SPACE));
+    return ''; // ready: the word alone (Last Played and Space Required are stats)
   }
 
   // The icon (a glyph, or the spinner) and, with progress, the ring round it
@@ -158,21 +147,6 @@
     const [tone, glyph, still] = lookOf(container, button, status, overview);
     const label = textOf(button.querySelector(TEXT)) || status?.word || '';
     const value = valueOf(container, label, status, overview, tone);
-
-    // A stat the button already says leaves the row: Last Played when ready to play, Space Required
-    // when the value is its size (Install)
-    const row = container.closest(ROW);
-    const last = row?.querySelector(LAST)?.closest(STAT_ITEM);
-    if (last) {
-      if (tone === 'play' && !status) mark(last, 'data-se-pb-moved');
-      else unmark(last, 'data-se-pb-moved');
-    }
-    const space = row?.querySelector(SPACE);
-    const spaceItem = space?.closest(STAT_ITEM);
-    if (spaceItem) {
-      if (value && value === textOf(space)) mark(spaceItem, 'data-se-pb-moved');
-      else unmark(spaceItem, 'data-se-pb-moved');
-    }
 
     mark(container, 'data-se-pb-tone', tone);
     mark(container, 'data-se-pb-icon', glyph);

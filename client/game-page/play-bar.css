@@ -1,82 +1,50 @@
 /*
- * Game page › play bar: the open bar (PLAY between its buttons, the links' "⋯", the stats under
- * it), PLAY's faces, the stats' icons and states, and the compact bar.
+ * Game page › play bar: the floating bar (PLAY, the stats, the buttons and the links' "⋯"), the
+ * stats' icons and states, and the compact bar. PLAY's faces: play-button.css.
  * Game page styles load in client/loader.js's order.
  */
 
 /*
- * The bar sits open on the page, no card: PLAY, the stats as icon + label + value and the
- * buttons straight on the banner's fade, sized to its contents.
+ * The bar floats under the logo: frosted glass, sized to its contents, the stats as icon + label +
+ * value with no tiles behind them.
  */
 ._3Yf8b2v5oOD8Wqsxu04ar._1U7LKpx70kEsz3jJwAFOi- ._3fLo166MlaNqP8r8tTyRz:not(#se-none) {
   /* In-page PlayBar; !important: Steam's PlayBar (sp.css) paints its own background and shadow */
   height: auto !important;
-  background: none !important;
-  box-shadow: none !important;
+  border-radius: var(--se-radius-lg);
+  background: var(--se-glass-bar) !important;
+  -webkit-backdrop-filter: var(--se-blur-bar);
+  backdrop-filter: var(--se-blur-bar);
+  box-shadow: inset 0 0 0 1px var(--se-hairline), var(--se-shadow-md) !important;
 }
 
 ._3Yf8b2v5oOD8Wqsxu04ar._1U7LKpx70kEsz3jJwAFOi- ._3Y87YQY56ZCOqhgcZFaDc5:not(#se-none) {
   padding: var(--se-space-3) var(--se-space-3) var(--se-space-3) var(--se-space-3) !important;
 }
 
-/*
- * Two rows, centred under the logo: Favorite and Manage, PLAY, then Controller (and any plugin's
- * buttons) and the links' "⋯" (play-bar-links.js) on the first, PLAY on its middle whatever the
- * game has; the stats centred under it. Steam's Row holds ActionSection, StatusAndStats and
- * RightControls > AppButtonsContainer; the two containers give their buttons to the Row
- * (display: contents) so one flex line orders them round PLAY.
- */
+/* One row: PLAY, the stats, then the buttons past a hairline (layout.css) and "⋯" */
 ._1U7LKpx70kEsz3jJwAFOi- ._9EHg918wH6CQCQlD5PWOO:not(#se-none) {
   /* Row */
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--se-space-4) var(--se-space-1);
-}
-
-/* !important: layout.css sets both containers' display: flex with !important */
-._1U7LKpx70kEsz3jJwAFOi- ._1EAxK56o5a9Nieu5HYkJ4k:not(#se-none),
-._1U7LKpx70kEsz3jJwAFOi- .lO1IF132jJ1gc9yz2HYvV:not(#se-none) {
-  /* RightControls, AppButtonsContainer */
-  display: contents !important;
-}
-
-/* Right of PLAY: Controller, a plugin's buttons; then "⋯" */
-._1U7LKpx70kEsz3jJwAFOi- ._1EAxK56o5a9Nieu5HYkJ4k > *:not(#se-none),
-._1U7LKpx70kEsz3jJwAFOi- .lO1IF132jJ1gc9yz2HYvV > *:not(#se-none) {
-  order: 4;
-}
-
-/* Left of PLAY: Favorite, then Manage */
-._1U7LKpx70kEsz3jJwAFOi- .lO1IF132jJ1gc9yz2HYvV > ._21hXW2oDD7zvNsoOaW7Yob:not(#se-none),
-._1U7LKpx70kEsz3jJwAFOi- .lO1IF132jJ1gc9yz2HYvV > :has(._21hXW2oDD7zvNsoOaW7Yob):not(#se-none) {
-  /* FavoriteButton */
-  order: 1;
-}
-
-._1U7LKpx70kEsz3jJwAFOi- .lO1IF132jJ1gc9yz2HYvV > ._3oddBTkj_FjknCgBnPqcmQ:not(#se-none) {
-  /* MenuButtonContainer (Manage) */
-  order: 2;
+  flex-wrap: nowrap;
+  gap: var(--se-space-5);
 }
 
 ._1U7LKpx70kEsz3jJwAFOi- ._1YbtIWcfkQJOysLXQbwzRf:not(#se-none) {
-  /* StatusAndStats: a line of its own; !important: layout.css sets flex: 1 1 auto with !important */
-  order: 6;
-  flex: 1 1 100% !important;
-  justify-content: center;
+  /* StatusAndStats; !important: layout.css sets flex: 1 1 auto with !important */
+  flex: 0 1 auto !important;
 }
 
-/* StatusNameContainer: Steam's box round the stats grows to the line (flex: 1, sp.css), packing
-   them at its start, off PLAY's middle, and a status before it (Launching, a download) a gap away:
-   sized to the stats, the status and the stats centre as one line */
+/* StatusNameContainer: sized to the stats (Steam's flex: 1, sp.css), shrinking so they wrap onto a
+   second line when the page is too narrow for them all */
 ._1U7LKpx70kEsz3jJwAFOi- ._1YbtIWcfkQJOysLXQbwzRf .zjtAIAWI6HE0oCtJzw6Qt:not(#se-none) {
   flex: 0 1 auto;
+  min-width: 0;
 }
 
-/* The links: a ghost button as the bar's own, opening them as a menu */
+/* The links: a tile as the bar's buttons, right beside them (4 px, not the Row's gap), opening them as a menu */
 .se-links-more {
-  order: 5;
+  flex: none;
+  margin-inline-start: calc(var(--se-space-1) - var(--se-space-5));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -86,7 +54,7 @@
   padding: 0;
   border: 0;
   border-radius: var(--se-radius-md);
-  background: none;
+  background: var(--se-surface-2);
   color: var(--se-text);
   cursor: pointer;
   transition: background-color var(--se-dur-fast) var(--se-ease-standard), color var(--se-dur-fast) var(--se-ease-standard);
@@ -250,7 +218,7 @@
 /* Even spacing: every stat the same 24 px apart, no extra margins or padding around the cloud tile */
 ._1U7LKpx70kEsz3jJwAFOi- ._1YbtIWcfkQJOysLXQbwzRf:not(#se-none),
 ._1U7LKpx70kEsz3jJwAFOi- ._1mDAVT4sTzFRwJtlKCw2Ws:not(#se-none) {
-  gap: var(--se-space-5) !important;
+  gap: var(--se-space-2) var(--se-space-5) !important; /* 8 px between two lines of stats */
   align-items: center !important;
 }
 
@@ -269,7 +237,7 @@
 
 /* Playtime */
 ._1U7LKpx70kEsz3jJwAFOi- ._1aKegVl9_lSdNAyWYZQlr9 {
-  --se-stat-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3.5h10M7 20.5h10M8 3.5c0 4 4 5 4 8.5s-4 4.5-4 8.5M16 3.5c0 4-4 5-4 8.5s4 4.5 4 8.5'/%3E%3C/svg%3E");
+  --se-stat-icon: var(--se-icon-hourglass);
 }
 
 /*
@@ -343,6 +311,11 @@
 ._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA.UAhWiMg9Q2VPsQQBj_ikT[data-se-ach-done]::before {
   /* Every achievement unlocked */
   background: var(--se-gold);
+}
+
+._1U7LKpx70kEsz3jJwAFOi- .UAhWiMg9Q2VPsQQBj_ikT[data-se-ach-done] ._2muiKHUkOiTvX-6arqnQUC:not(#se-none) {
+  /* AchievementCountLabel, the count; !important: layout.css's PlayBarDetailLabel colour */
+  color: var(--se-gold) !important;
 }
 
 /*
@@ -481,7 +454,7 @@
   display: none !important;
 }
 
-/* Every button: a 40 px ghost button with its icon in the middle (a tile on hover, layout.css) */
+/* Every button: a 40 px tile with its icon in the middle (layout.css) */
 .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-:not(#se-none),
 .lO1IF132jJ1gc9yz2HYvV ._21hXW2oDD7zvNsoOaW7Yob:not(#se-none) {
   align-items: center !important;
@@ -495,13 +468,12 @@
  * sits centered in the row like everything else.
  */
 ._1U7LKpx70kEsz3jJwAFOi- ._2zxzStp5qY5M1evOm8keES:not(#se-none) {
-  /* ActionSection: between Manage and Controller, a step clear of both */
-  order: 3;
+  /* ActionSection */
   height: auto !important;
   align-self: center !important;
   display: flex;
   align-items: center;
-  margin: 0 var(--se-space-3) !important;
+  margin: 0 !important;
 }
 
 /*
@@ -514,6 +486,15 @@
    the page (core/scrollbars.css), so that room was a strip of page showing through */
 ._2L3s2nzh7yCnNESfI5_dN1._39RheXihcN6H2k2muQTjkI:not(#se-none) {
   width: 100%;
+}
+
+/*
+ * The page's own bar, hidden meanwhile (opacity 0), gets StickyHeader too and turns compact: it keeps
+ * the height it had (layout.js). Its row shrinking moved the page under it, which brought Steam's
+ * scroll marker back in view and swapped the bars again, over and over.
+ */
+._1U7LKpx70kEsz3jJwAFOi-._39RheXihcN6H2k2muQTjkI {
+  height: var(--se-bar-h, auto);
 }
 
 /* Row: the game and its stats, then the button, then its buttons close by */

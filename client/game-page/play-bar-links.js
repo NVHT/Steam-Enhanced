@@ -1,6 +1,6 @@
 /*
  * Game page › play bar links: the game's links (Store page, DLC, Community hub…) in a "⋯" button
- * at the end of the bar's first row, opening the theme's action menu in groups: the Store's, the
+ * at the end of the bar, opening the theme's action menu in groups: the Store's, the
  * Community's, then the rest (Support, a plugin's). Steam's row under the bar (LinksSection)
  * stays, hidden (data-se-links, play-bar.css), as the source of truth: each row clicks Steam's own
  * link, so opening it and its parental lock stay Steam's. A link is told by its props: `link` (a
