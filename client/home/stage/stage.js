@@ -224,6 +224,12 @@
     });
   }
 
+  // Appearance › Window backdrop: the game whose art it draws while Home is the page
+  // (client/game-page/backdrop.js), 0 for Steam's own Home or a news post open over it
+  const newsOpen = () => Boolean(SE.run(() => SE.mainWindow().m_history.location.state.event_to_show));
+  const backdropApp = () => (ns.homeMode() === 'steam' || newsOpen() ? 0 : live.apps[live.selected]?.appid || 0);
+  const paintBackdrop = () => window.__seGamePageParts?.placeBackdrop?.();
+
   function select(i) {
     if (!live.stage || !live.apps.length) return;
     live.selected = Math.max(0, Math.min(live.apps.length - 1, i || 0));
@@ -248,6 +254,7 @@
     // Screenshots or the trailer behind the game now on show (stage-art.js)
     ns.paintArtMedia?.();
     ns.paintColour?.();
+    paintBackdrop();
     ns.paintRest?.();
   }
 
@@ -375,6 +382,7 @@
     pendingVh = 0;
     clearTimeout(settleTimer);
     if (!leaving) geo = null;
+    paintBackdrop();
   }
 
   function setOn(on) {
@@ -507,7 +515,7 @@
     clearMarks(new Set([live.scope]));
     mark(live.scope, 'data-se-hs');
     // A news post open over Home (Library route state event_to_show): Steam's Home shows it
-    const eventOpen = Boolean(SE.run(() => SE.mainWindow().m_history.location.state.event_to_show));
+    const eventOpen = newsOpen();
     if (eventOpen) mark(live.scope, 'data-se-hs-event');
     else SE.unmark(live.scope, 'data-se-hs-event');
     const key = `${folded}|${ns.boardGone()}|${eventOpen}|${stageSettings().nav}`;
@@ -550,6 +558,7 @@
     fitStrip();
     ns.keepDrawn(boardRoom, live.stage.style.getPropertyValue('--se-hs-hero-max'), ns.boardShare(dims.boardW));
     ns.paintColour?.();
+    paintBackdrop();
   }
 
   /** destroy(): let go of the stage element. */
@@ -558,6 +567,6 @@
   }
 
   Object.assign(ns, {
-    forgetStage, layout, paintGame, restartCycle, select, setOn, staleGeometry, teardown,
+    backdropApp, forgetStage, layout, paintGame, restartCycle, select, setOn, staleGeometry, teardown,
   });
 })(window.__se);

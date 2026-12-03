@@ -2,7 +2,7 @@
  * Theme setting (client/shared/settings/settings.js): Window backdrop, Game art. The layer behind
  * the window and the surfaces that let it through (client/game-page/backdrop.js draws it, marks
  * Steam's boxes in between data-se-through, and sets data-se-backdrop on <html> while it shows, on
- * a game's page).
+ * a game's page and Home).
  *
  * One seamless scene: the rail, the title bar, the game list, the page and the Friends dock have no
  * ground of their own, and the hero art fades into the same art, blurred, on every side. The art is
@@ -152,6 +152,11 @@ html[data-se-backdrop] ._2gZXhRmKUk68pA28-5ZmGQ .QlR9EFwTdUNm_J5vx54_Z > img.HNb
   mask-composite: intersect;
 }
 
+/* A cover in a missing hero's place (game-hero.css): the backdrop is that cover already */
+html[data-se-backdrop] .se-gp-hero {
+  display: none;
+}
+
 /* The compact bar, over the page as it scrolls: frosted, no slab. !important: layout.css's own */
 html[data-se-backdrop] ._2L3s2nzh7yCnNESfI5_dN1._39RheXihcN6H2k2muQTjkI ._3fLo166MlaNqP8r8tTyRz {
   background: color-mix(in srgb, var(--se-bg-ink) 40%, transparent) !important;
@@ -172,6 +177,72 @@ html[data-se-backdrop] ._27RcNu8aXKBpYkHcNNrt-X {
   --se-surface-2: color-mix(in srgb, var(--se-bg-ink) 24%, transparent);
   --se-glass-bar: var(--se-surface);
   --se-edge: var(--se-edge-soft);
+}
+
+/*
+ * Home (client/home/stage/): no ground of its own. The art melts into the backdrop on every side, as
+ * the hero does, in place of the stage's blurred fill; its darks stay off the page's edges, where
+ * they'd be cut. [data-se-hs] is Steam's Home container. The splash draws the same art outside the
+ * stage, untouched.
+ */
+html[data-se-backdrop] [data-se-hs]:not(#se-none) {
+  background: none !important; /* !important: artwork.css's ground for Home */
+}
+
+html[data-se-backdrop] .se-hs-stage .se-hs-art {
+  background: none;
+}
+
+html[data-se-backdrop] .se-hs-stage .se-hs-layer::before,
+html[data-se-backdrop] .se-hs-stage .se-hs-grade::before,
+html[data-se-backdrop] .se-hs-stage .se-hs-grade::after {
+  content: none;
+}
+
+/* The panels' cards (options/home/panels-cards.css): dark glass, as a game page's */
+html[data-se-backdrop] .se-hs-board {
+  --se-hs-card: color-mix(in srgb, var(--se-bg-ink) 28%, transparent);
+}
+
+/* Gone by the stage's foot, where the panels start; three masks, as the hero's */
+html[data-se-backdrop] .se-hs-stage .se-hs-layer {
+  --se-bd-foot: linear-gradient(#000 calc(var(--se-hs-h, 60%) - 320px), rgb(0 0 0 / .7) calc(var(--se-hs-h, 60%) - 200px), rgb(0 0 0 / .25) calc(var(--se-hs-h, 60%) - 80px), transparent calc(var(--se-hs-h, 60%) + 20px));
+  --se-bd-sides: linear-gradient(90deg, transparent, rgb(0 0 0 / .5) 1.5%, #000 4%, #000 96%, rgb(0 0 0 / .5) 98.5%, transparent);
+  --se-bd-top: linear-gradient(transparent, rgb(0 0 0 / .5) 4%, #000 10%);
+  -webkit-mask-image: var(--se-bd-foot), var(--se-bd-sides), var(--se-bd-top);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--se-bd-foot), var(--se-bd-sides), var(--se-bd-top);
+  mask-composite: intersect;
+}
+
+/* Art that ends above that (a tall stage): a longer fade than the stage's own */
+html[data-se-backdrop] .se-hs-stage .se-hs-hero {
+  -webkit-mask-image: linear-gradient(#000 60%, rgb(0 0 0 / .6) 78%, rgb(0 0 0 / .2) 91%, transparent);
+  mask-image: linear-gradient(#000 60%, rgb(0 0 0 / .6) 78%, rgb(0 0 0 / .2) 91%, transparent);
+}
+
+/* The grade: the dark round the game's block alone, eased in from the page's left edge and out above
+   the panels */
+html[data-se-backdrop] .se-hs-stage .se-hs-grade {
+  background: radial-gradient(ellipse 60% max(var(--se-hs-pool, var(--se-hs-h, 100%) * .8), 640px) at 0 var(--se-hs-h, 100%), var(--se-black-50) 0%, var(--se-black-30) 45%, transparent 100%);
+  --se-bd-foot: linear-gradient(#000 calc(var(--se-hs-h, 60%) - 220px), transparent var(--se-hs-h, 60%));
+  --se-bd-sides: linear-gradient(90deg, transparent, #000 12%);
+  -webkit-mask-image: var(--se-bd-foot), var(--se-bd-sides);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--se-bd-foot), var(--se-bd-sides);
+  mask-composite: intersect;
+}
+
+/* The pool under the game's facts starts 110 px left of them, the page's edge 86 px into it
+   (stage-hero.css); the dark under the logo at rest reaches the corner */
+html[data-se-backdrop] .se-hs-side::before {
+  -webkit-mask-image: linear-gradient(90deg, transparent 86px, #000 230px);
+  mask-image: linear-gradient(90deg, transparent 86px, #000 230px);
+}
+
+html[data-se-backdrop] .se-hs-stage .se-hs-art::after {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%);
+  mask-image: linear-gradient(90deg, transparent, #000 12%);
 }
 
 /* The feed's date lines scroll with it: pinned, they need a solid ground (activity.css) */

@@ -1,6 +1,6 @@
 /*
- * Window backdrop (Appearance › Window backdrop, Game art): on a game's page, its hero art, blurred,
- * behind the window: the page, the rail, the title bar, the game list and the Friends dock.
+ * Window backdrop (Appearance › Window backdrop, Game art): on a game's page its hero art, on Home the
+ * featured game's (client/home/stage/stage.js backdropApp), blurred, behind the window: the page, the rail, the title bar, the game list and the Friends dock.
  * options/appearance/backdrop-art.css lets it through; this draws it and says when.
  *
  * Blurred once, not by a CSS filter: the art is read small (readArt, play-bar.js), blurred here and
@@ -24,7 +24,7 @@
   const ON = 'data-se-backdrop';
   const MARK = 'data-se-through';
   // The last: Steam's friends list in the dock (its chat, beside it, stays solid)
-  const THROUGH = `.${C.TopBar}, .${C.GameListHomeAndSearch_Container}, .${C.AppDetailsTransitionGroup}, .se-fd-steam .friendlist`;
+  const THROUGH = `.${C.TopBar}, .${C.GameListHomeAndSearch_Container}, .${C.AppDetailsTransitionGroup}, [data-se-hs], .se-fd-steam .friendlist`;
   const SAMPLE = 192; // px wide: enough for the art's shapes
   const BLUR_R = 2; // px of the sample, three passes: about 1.3% of the art's width
   const DIM = 0.6;
@@ -93,7 +93,9 @@
   async function readPicture(appid) {
     if (reading === appid || missed.has(appid)) return;
     reading = appid;
-    for (const url of SE.heroURLs(appid).slice(0, 4)) {
+    const app = SE.run(() => SE.appStore().GetAppOverviewByAppID(appid));
+    // Without a hero, its cover, as its page has it (game-hero.js)
+    for (const url of [...SE.heroURLs(appid).slice(0, 4), ...SE.coverURLs(app, SE.appStore()).slice(0, 3)]) {
       const picture = await readArt(new Image(), new URL(url, location.href).href, SAMPLE, measurePicture, { idle: false });
       if (!alive || reading !== appid) return;
       if (!picture) continue;
@@ -143,10 +145,22 @@
     next.setAttribute('data-on', '');
   }
 
-  /** The backdrop for the page shown: a game page's pass, Steam's route, a setting. */
+  // Home's featured game, while the theme's Home is the page
+  const HOME = /^\/library(\/home)?\/?$/;
+  const homeApp = () =>
+    (HOME.test(SE.run(() => SE.mainWindow().m_history.location.pathname) || '') && window.__seHomeStageParts?.backdropApp?.()) || 0;
+
+  /** The backdrop for the page shown: a game page's pass, Home's, its next game, Steam's route, a setting. */
   function place() {
     if (!alive) return;
-    const appid = backdropOn() ? routeApp() : 0;
+    const home = backdropOn() ? homeApp() : 0;
+    const appid = home || (backdropOn() ? routeApp() : 0);
+    // On Home a game without art to read keeps the last one's: the window would restyle at its turn
+    if (home && missed.has(home) && layer?.isConnected && shown) {
+      markThrough();
+      SE.mark(document.documentElement, ON);
+      return;
+    }
     if (!appid || missed.has(appid)) {
       SE.unmark(document.documentElement, ON);
       if (!backdropOn()) layer?.remove();
