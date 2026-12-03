@@ -80,7 +80,7 @@
     ['content', 'client/shared/', ['open-page.js']],
     // Steam's own confirm dialog for a theme prompt (Reload UI during a call)
     ['main', 'client/shared/', ['steam-confirm.js']],
-    ['main', 'client/shared/', ['plugin-rpc.js', 'popups/popup-layer.js', 'popups/popup-layer-panel.js', 'popups/popup-layer-menu.js', 'popups/picker.js', 'popups/menu.js', 'popups/menu.css', 'popups/picker.css', 'news-feed.js', 'news-cards.js', 'column-resize.css', 'column-resize.js', 'window-fold.js']],
+    ['main', 'client/shared/', ['plugin-rpc.js', 'popups/popup-layer.js', 'popups/popup-layer-panel.js', 'popups/popup-layer-menu.js', 'popups/see-through.js', 'popups/picker.js', 'popups/menu.js', 'popups/menu.css', 'popups/picker.css', 'news-feed.js', 'news-cards.js', 'column-resize.css', 'column-resize.js', 'window-fold.js']],
     // Steam's live download feed: the rail's card and the Downloads page (main), Settings ›
     // Downloads (the settings window)
     ['desktop', 'client/shared/', ['download-feed.js']],
