@@ -25,17 +25,13 @@
 
   web.define(async (dom) => {
     await dom.ready();
-    const added = [];
-    const moves = [];
+    const $ = dom.scope();
 
     const line = document.querySelector('.current_phone_box .phone_header_description');
     if (line) {
       // The shared account icon (web/store/shared/account.css), core's mobile phone
-      const icon = dom.el('span', { class: 'se-account-icon', 'aria-hidden': 'true' });
-      icon.style.setProperty('--se-account-icon', 'var(--se-icon-mobile)');
-      const chip = dom.el('span', { class: 'se-phone-chip', 'data-se-phone': 'chip' }, icon);
-      line.prepend(chip);
-      added.push(chip);
+      const chip = dom.el('span', { class: 'se-phone-chip', 'data-se-phone': 'chip' }, web.parts.accountIcon('mobile'));
+      line.prepend($.owned(chip));
     }
 
     for (const box of document.querySelectorAll('.phone_left_col > .phone_box')) {
@@ -49,20 +45,12 @@
         note = dom.el('span');
         text.before(note);
         note.append(text);
-        added.push({ remove: () => note.replaceWith(text) });
+        $.add(() => note.replaceWith(text));
       }
-      moves.push([note, note.parentNode, note.nextSibling]);
-      dom.mark(note, 'data-se-phone-note');
-      question.after(note);
+      $.mark(note, 'data-se-phone-note');
+      $.move(note, question.parentNode, question.nextSibling);
     }
 
-    return () => {
-      while (moves.length) {
-        const [node, parent, next] = moves.pop();
-        dom.unmark(node, 'data-se-phone-note');
-        parent.insertBefore(node, next?.parentNode === parent ? next : null);
-      }
-      for (const node of added) node.remove();
-    };
+    return () => $.destroy();
   });
 })();

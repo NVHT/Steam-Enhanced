@@ -351,11 +351,6 @@ html.se-app-summary-on .queue_controls_description {
   background: var(--se-btn-primary-bg-hover);
 }
 
-.se-app-buy:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /* Only "Buy" or Steam's free label: even padding. */
 .se-app-buy:not(:has(.se-app-buy__price)) {
   padding: 0 var(--se-space-5);

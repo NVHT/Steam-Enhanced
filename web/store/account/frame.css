@@ -97,10 +97,6 @@ html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > 
   transition: box-shadow var(--se-dur);
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] textarea {
-  padding: var(--se-space-3) var(--se-space-3);
-}
-
 html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] input:focus-visible,
 html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] select:focus-visible,
 html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] textarea:focus-visible {

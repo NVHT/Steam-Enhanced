@@ -130,7 +130,6 @@ html.se-store-nextfest:not(#se-none) .text_section .SaleSectionForCustomCSS {
   overflow: hidden;
   border-radius: var(--se-radius-card) !important;
   background: var(--se-surface) !important;
-  background-image: none !important;
   box-shadow: var(--se-elevation-3) !important;
   filter: none !important;
   transform: none !important;
@@ -338,7 +337,6 @@ html.se-store-nextfest:not(#se-none) .RemindMeWidget {
   border: 0 !important;
   border-radius: var(--se-radius-control) !important;
   background: var(--se-btn-primary-bg) !important;
-  background-image: none !important;
   box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--se-btn-primary-bg) 60%, transparent) !important;
   color: var(--se-btn-primary-color) !important;
   font-family: inherit !important;
@@ -400,11 +398,6 @@ html.se-store-nextfest:not(#se-none) .RemindMeWidget path {
 html.se-store-nextfest:not(#se-none) .RemindMeWidget:hover {
   background: var(--se-btn-primary-bg-hover) !important;
   box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--se-btn-primary-bg) 75%, transparent) !important;
-}
-
-html.se-store-nextfest:not(#se-none) .RemindMeWidget:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: 3px;
 }
 
 html.se-store-nextfest:not(#se-none) .RemindMeWidget[aria-expanded="true"] {

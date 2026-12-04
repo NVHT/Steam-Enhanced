@@ -312,7 +312,7 @@ html.se-store-charts:not(#se-none) .NBN-f1mBrso- ._4IVE0bUT9m8- {
   display: flex !important;
   gap: var(--se-space-2);
   height: 40px;
-  margin-top: var(--se-space-2);
+  margin-top: var(--se-space-2) !important; /* !important: ui-buttons.css's margin: 0 !important on the store's pills */
   padding: 0 var(--se-space-4) !important;
 }
 
@@ -745,7 +745,7 @@ html.se-store-charts:not(#se-none) body.PjNfTdZzbec- .responsive_page_frame {
 
 /* shared/nav.js widens "the page column" it finds; here that is the app root, which then ran
    past the window. This app lays itself out inside #page_root. */
-html.se-store-charts:not(#se-none) #page_root [data-se-wide] {
+html.se-store-charts:not(#se-none) #page_root [data-se-column] {
   width: auto !important;
   margin-inline: 0 !important;
 }
@@ -942,9 +942,6 @@ html.se-store-charts:not(#se-none) .rdtPicker thead th {
   background: none !important;
   font-size: var(--se-fs-lg) !important;
   font-weight: 700 !important;
-}
-
-html.se-store-charts:not(#se-none) .rdtPicker thead th {
   padding: 0 !important;
   color: var(--se-text) !important;
   line-height: 34px !important;
@@ -957,7 +954,6 @@ html.se-store-charts:not(#se-none) .rdtPicker .rdtSwitch,
 html.se-store-charts:not(#se-none) .rdtPicker .rdtSwitch:hover {
   border-radius: var(--se-radius-md) !important;
   background: none !important;
-  background-image: none !important;
   color: var(--se-text) !important;
 }
 

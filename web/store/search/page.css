@@ -610,7 +610,8 @@ html.se-store-search:not(#se-none) #TagSuggest {
 }
 
 /* "See all", "Learn More": accent text links. */
-html.se-store-search:not(#se-none) #additional_search_options :is(.see_all_expander, #deck_compat_learn_more_btn) {
+:where(html.se-store-search:not(#se-none) #additional_search_options) .see_all_expander:not(#se-none):not(#se-none):not(#se-none):not(se-none),
+html.se-store-search:not(#se-none) #additional_search_options #deck_compat_learn_more_btn {
   display: inline-block;
   margin-top: var(--se-space-2);
   color: var(--se-accent);
@@ -618,11 +619,13 @@ html.se-store-search:not(#se-none) #additional_search_options :is(.see_all_expan
   text-decoration: none;
 }
 
-html.se-store-search:not(#se-none) #additional_search_options :is(.see_all_expander, #deck_compat_learn_more_btn):hover {
+:where(html.se-store-search:not(#se-none) #additional_search_options) .see_all_expander:not(#se-none):not(#se-none):not(#se-none):not(se-none):hover,
+html.se-store-search:not(#se-none) #additional_search_options #deck_compat_learn_more_btn:hover {
   color: var(--se-accent-hover);
 }
 
-html.se-store-search:not(#se-none) #additional_search_options :is(.see_all_expander, #deck_compat_learn_more_btn):active {
+:where(html.se-store-search:not(#se-none) #additional_search_options) .see_all_expander:not(#se-none):not(#se-none):not(#se-none):not(se-none):active,
+html.se-store-search:not(#se-none) #additional_search_options #deck_compat_learn_more_btn:active {
   transform: scale(var(--se-press-scale));
 }
 

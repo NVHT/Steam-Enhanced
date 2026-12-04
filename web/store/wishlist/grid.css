@@ -67,11 +67,6 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="own-layout-btn"][aria-pressed=
   color: var(--se-text-strong);
 }
 
-html.se-store-wishlist:not(#se-none) [data-se-wl="own-layout-btn"]:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /* ---------- Grid in place of the list ---------- */
 
 html.se-store-wishlist:not(#se-none) [data-se-wl-layout="grid"] [data-se-wl="list"],

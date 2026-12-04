@@ -30,6 +30,9 @@
     if (node.textContent !== text) node.textContent = text;
   };
 
+  // An address as a CSS url(), quoted and escaped: a fetched address can hold a quote
+  const cssURL = (url) => `url(${JSON.stringify(String(url))})`;
+
   const setVar = (node, name, value) => {
     if (node.style.getPropertyValue(name) !== value) node.style.setProperty(name, value);
   };
@@ -159,12 +162,6 @@
     }
   };
 
-  const untagPrices = () => {
-    for (const node of document.querySelectorAll(PRICE_SELECTOR)) {
-      for (const name of PRICE_PARTS) node.removeAttribute(name);
-    }
-  };
-
   /* ---------- Game art ---------- */
 
   const ART_CDN = 'https://shared.fastly.steamstatic.com/store_item_assets/';
@@ -260,17 +257,6 @@
   let observer = null;
   let frame = 0;
 
-  const relevant = (sub, record) => {
-    if (record.type === 'attributes') {
-      return sub.attributes.includes(record.attributeName) && !isOwn(record.target) && (!sub.filter || sub.filter(record));
-    }
-    if (isOwn(record.target)) return false;
-    const changed = [...record.addedNodes, ...record.removedNodes].some(
-      (node) => !(node.nodeType === 1 && node.hasAttribute(OWN)),
-    );
-    return changed && (!sub.filter || sub.filter(record));
-  };
-
   const flush = () => {
     frame = 0;
     for (const sub of subscribers) {
@@ -285,10 +271,16 @@
     }
   };
 
+  // A record of the theme's own nodes reaches no one: told once per record, then each subscriber's
+  // attributes and filter
   const onRecords = (records) => {
-    for (const sub of subscribers) {
-      for (const record of records) {
-        if (!relevant(sub, record)) continue;
+    for (const record of records) {
+      if (isOwn(record.target)) continue;
+      const attr = record.type === 'attributes';
+      if (!attr && ![...record.addedNodes, ...record.removedNodes].some((node) => !(node.nodeType === 1 && node.hasAttribute(OWN)))) continue;
+      for (const sub of subscribers) {
+        if (attr && !sub.attributes.includes(record.attributeName)) continue;
+        if (sub.filter && !sub.filter(record)) continue;
         (sub.records ??= []).push(record);
       }
     }
@@ -452,5 +444,5 @@
     };
   };
 
-  web.dom = { OWN, mark, unmark, setText, setVar, slidePill, squash, el, isOwn, ready, copy, tagPrice, untagPrice, untagPrices, artURLs, firstLoaded, observe, perFrame, afterLayout, scope };
+  web.dom = { OWN, mark, unmark, setText, setVar, cssURL, slidePill, squash, el, isOwn, ready, copy, tagPrice, untagPrice, artURLs, firstLoaded, observe, perFrame, afterLayout, scope };
 })();

@@ -123,8 +123,7 @@
     field.spellcheck = false; // el() skips false values
     const hint = el('kbd', { class: 'se-dsc-key', text: '/', 'aria-hidden': 'true' });
     const go = el('button', { type: 'submit', 'aria-label': 'Search' });
-    const search = el('form', { class: 'se-dsc-search', role: 'search' }, [field, hint, go]);
-    $.add(() => search.remove());
+    const search = $.owned(el('form', { class: 'se-dsc-search', role: 'search' }, [field, hint, go]));
     $.search(field, search, go);
 
     const steamForm = () => document.getElementById('GlobalDiscussionSearchForm');
@@ -172,8 +171,7 @@
 
     /* ---------- Tabs: a tablist with a sliding pill ---------- */
 
-    const pill = el('span', { class: 'se-dsc-tabs-pill', 'aria-hidden': 'true' });
-    $.add(() => pill.remove());
+    const pill = $.owned(el('span', { class: 'se-dsc-tabs-pill', 'aria-hidden': 'true' }));
 
     const tabs = () => [...document.querySelectorAll('.discussions_header > a.group_tab')];
 
@@ -280,13 +278,13 @@
             mark(card, 'data-se-dsc-art', 'none');
             return;
           }
-          setVar(card, '--se-dsc-art', `url("${url}")`);
+          setVar(card, '--se-dsc-art', dom.cssURL(url));
           mark(card, 'data-se-dsc-art', 'ready');
         });
         if (!covers.has(appid)) covers.set(appid, dom.firstLoaded(dom.artURLs(appid, 'cover')));
         covers.get(appid).then((url) => {
           if (!$.alive || !card.isConnected || !url) return;
-          setVar(card, '--se-dsc-cover', `url("${url}")`);
+          setVar(card, '--se-dsc-cover', dom.cssURL(url));
           mark(card, 'data-se-dsc-cover');
         });
       }
@@ -335,9 +333,8 @@
 
     const popular = el('div', { class: 'se-dsc-popular' });
     const stats = el('div', { class: 'se-dsc-stats' });
-    const extras = el('div', { class: 'se-dsc-hero-extras' }, [popular, stats]);
+    const extras = $.owned(el('div', { class: 'se-dsc-hero-extras' }, [popular, stats]));
     let extrasKey = '';
-    $.add(() => extras.remove());
 
     const stat = (value, label, title) =>
       el('div', { class: 'se-dsc-stat', title: title ?? null }, [

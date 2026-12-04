@@ -64,7 +64,7 @@
     const setView = (next) => {
       view = next;
       mark(document.getElementById('BG_bottom'), 'data-se-mkt-view', view);
-      requestAnimationFrame(() => placeBar());
+      requestAnimationFrame(() => $.alive && placeBar()); // a frame left after destroy places nothing
     };
 
     // Capture: the view is set before Steam's own handler runs, whatever it does with the event
@@ -169,7 +169,7 @@
     /* ---------- Hero stats ---------- */
 
     const STATS = ['my_market_selllistings_number', 'my_market_buylistings_number'];
-    const stats = el('div', { class: 'se-mkt-stats', 'data-se-mkt-stats': true });
+    const stats = el('div', { class: 'se-mkt-stats' });
     const chips = new Map(); // count id -> { chip, count, label }
     $.add(() => stats.remove());
 
@@ -203,8 +203,7 @@
         const value = squash(number.textContent) || '0';
         setText(entry.count, value);
         setText(entry.label, squash(section.querySelector('.my_market_header_active')?.textContent));
-        if (value === '0') mark(entry.chip, 'data-se-mkt-empty');
-        else unmark(entry.chip, 'data-se-mkt-empty');
+        entry.chip?.toggleAttribute('data-se-mkt-empty', value === '0');
       }
     };
 
@@ -242,8 +241,7 @@
       const history = document.getElementById('tabContentsMyMarketHistory');
       if (!history) return;
       const named = [...history.querySelectorAll('.market_listing_row .market_listing_whoactedwith')].some((cell) => squash(cell.textContent));
-      if (named) mark(history, 'data-se-mkt-partners');
-      else unmark(history, 'data-se-mkt-partners');
+      history?.toggleAttribute('data-se-mkt-partners', Boolean(named));
 
       // +/- as a badge (page.css): Steam's cell holds "+" (bought) or "-" (sold) as text
       for (const cell of history.querySelectorAll('.market_listing_row .market_listing_gainorloss')) {
@@ -283,7 +281,7 @@
       'data-se-search': true,
     });
     // The shared search field (web/shared/search-field.css), its magnifier drawn on the label
-    const filter = el('label', { class: 'se-mkt-filter', 'data-se-mkt-filter': true, 'data-se-search-box': true }, [field]);
+    const filter = el('label', { class: 'se-mkt-filter', 'data-se-search-box': true }, [field]);
     const none = el('p', { class: 'se-mkt-filter-none', text: 'No games match.', hidden: true });
     const names = new WeakMap(); // game button -> lower-case name
     let group = null;
@@ -300,8 +298,7 @@
     const runFilter = () => {
       if (!group) return;
       const query = squash(field.value).toLowerCase();
-      if (query) mark(group, 'data-se-mkt-filtering');
-      else unmark(group, 'data-se-mkt-filtering');
+      group?.toggleAttribute('data-se-mkt-filtering', Boolean(query));
       let shown = 0;
       for (const button of group.querySelectorAll('a.game_button')) {
         if (query && !nameOf(button).includes(query)) {

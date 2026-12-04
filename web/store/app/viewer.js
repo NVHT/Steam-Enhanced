@@ -31,13 +31,14 @@
 
     const image = el('img', { class: 'se-viewer__image', alt: '', decoding: 'async' });
     const counter = el('span', { class: 'se-viewer__count', 'aria-live': 'polite' });
-    const rail = el('div', { class: 'se-viewer__rail', role: 'list', 'aria-label': 'Screenshots' });
+    // The rail's, the dialog's and the arrows' labels name what it shows, set by open()
+    const rail = el('div', { class: 'se-viewer__rail', role: 'list' });
     const button = (mod, label) => el('button', { class: `se-viewer__btn se-viewer__btn--${mod}`, type: 'button', 'aria-label': label });
-    const prev = button('prev', 'Previous screenshot');
-    const next = button('next', 'Next screenshot');
+    const prev = button('prev');
+    const next = button('next');
     const close = button('close', 'Close');
 
-    const dialog = el('dialog', { class: 'se-viewer', 'aria-label': 'Screenshots' }, [
+    const dialog = el('dialog', { class: 'se-viewer' }, [
       el('div', { class: 'se-viewer__top' }, [counter, close]),
       el('div', { class: 'se-viewer__stage' }, [prev, image, next]),
       rail,

@@ -71,8 +71,3 @@ html:is(.se-store, .se-community) .se-top-face::after {
 html:is(.se-store, .se-community) .se-top:hover .se-top-face {
   background-color: var(--se-top-face-hover);
 }
-
-html:is(.se-store, .se-community) .se-top:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: 3px;
-}

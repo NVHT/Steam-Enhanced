@@ -231,11 +231,6 @@ html.se-store .se-nav-btn:focus-visible {
   color: var(--se-white);
 }
 
-html.se-store .se-nav-btn:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 html.se-store .se-nav-btn__icon {
   flex: none;
   width: 19px;

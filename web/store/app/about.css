@@ -216,7 +216,9 @@ html.se-app-about-on [data-se-about] .se-app-about__title {
 
 /* Steam's description markup (bbcode output), in theme type, on the page itself. Steam gives
    the block its own panel and, on some games, a height cap; neither applies here. */
-.se-app-about__body :is(.game_area_description, .game_page_autocollapse, #aboutThisGame) {
+:where(.se-app-about__body) .game_area_description:not(#se-none),
+:where(.se-app-about__body) .game_page_autocollapse:not(#se-none),
+.se-app-about__body #aboutThisGame {
   max-height: none !important;
   overflow: visible !important;
   background: none !important;
@@ -368,12 +370,6 @@ html.se-app-about-on [data-se-about] .se-app-about__title {
 /* Expand: the full-screen corners. */
 .se-app-about__body .bb_img_expand {
   --se-glyph: var(--se-icon-fullscreen);
-}
-
-.se-app-about__body .bb_img_play_pause:focus-visible,
-.se-app-about__body .bb_img_expand:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 .se-app-about__body .game_area_description > :first-child:is(img, video),

@@ -115,12 +115,6 @@ html.se-viewer-open {
   transform: scale(0.94);
 }
 
-.se-viewer__btn:focus-visible,
-.se-viewer__thumb:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 .se-viewer__btn--prev { grid-column: 1; }
 .se-viewer__btn--next { grid-column: 3; }
 /* The down chevron, turned to point back or on */

@@ -61,7 +61,6 @@
   const ART_VAR = '--se-profile-art';
 
   const cssUrl = (value) => value?.match(/url\((['"]?)(.*?)\1\)/)?.[2] || null;
-  const toCssUrl = (url) => `url(${JSON.stringify(url)})`;
   const count = (text) => Number(String(text).replace(/[^\d]/g, '')) || 0;
   const capitalize = (text) => text.charAt(0).toLocaleUpperCase() + text.slice(1);
 
@@ -126,7 +125,7 @@
 
       if (art === null) {
         art = findArt(host) ?? '';
-        if (art) setVar(root, ART_VAR, toCssUrl(art));
+        if (art) setVar(root, ART_VAR, web.dom.cssURL(art));
       }
 
       if (cover.parentElement !== header) header.prepend(cover);
@@ -428,7 +427,7 @@
       const img = game.querySelector('.game_info_cap img, .favorite_game_cap img');
       const src = img?.getAttribute('src');
       if (!src) return;
-      setVar(game, '--se-art', toCssUrl(src));
+      setVar(game, '--se-art', web.dom.cssURL(src));
       const candidates = await artCandidates(game, src);
       if (!$.alive || games.get(game) !== record || !candidates.length) return;
       record.img = img;
@@ -584,10 +583,19 @@
 
     /* ---------- Game Collector: stats sidebar ---------- */
 
+    // A node moved by place(node), a comment keeping where it was: back there on destroy (before
+    // what it moved into goes, registered earlier)
+    const moveOut = (node, place, tag) => {
+      const anchor = document.createComment(tag);
+      node.before(anchor);
+      place(node);
+      $.add(() => {
+        if (anchor.isConnected) anchor.replaceWith(node);
+      });
+    };
+
     // The stats, the "Featured Games" label and the grid move into one grid (.se-collector): stats
     // 2x2 on the left, the label and games on the right. Everything moves back on destroy.
-    const collectorMoves = []; // [node, comment holding its place]
-    const collectorShells = [];
 
     const arrangeCollectors = () => {
       for (const games of document.querySelectorAll('.showcase_gamecollector_games')) {
@@ -598,105 +606,58 @@
         const before = games.previousElementSibling;
         const label = before && !before.matches('.showcase_stats_row') && !before.children.length ? before : null;
 
-        const shell = el('div', { class: 'se-collector' });
+        const shell = $.owned(el('div', { class: 'se-collector' }));
         block.prepend(shell);
-        collectorShells.push(shell);
         for (const node of [stats, label, games]) {
-          if (!node) continue;
-          const anchor = document.createComment('se-profile-collector');
-          node.before(anchor);
-          collectorMoves.push([node, anchor]);
-          shell.append(node);
+          if (node) moveOut(node, (n) => shell.append(n), 'se-profile-collector');
         }
-        if (label) mark(label, 'data-se-collector-label');
+        if (label) $.mark(label, 'data-se-collector-label');
       }
     };
-
-    $.add(() => {
-      for (const [node, anchor] of collectorMoves.splice(0).reverse()) {
-        unmark(node, 'data-se-collector-label');
-        if (anchor.isConnected) anchor.replaceWith(node);
-      }
-      for (const shell of collectorShells.splice(0)) shell.remove();
-    });
 
     /* ---------- Completionist: summary first ---------- */
 
     // Steam puts the summary row (Completed Games, Sets, Avg. rate) after the games, at a depth CSS
     // order can't reach: it moves to the top of the showcase, and back on destroy
-    const summaryMoves = []; // [row, comment holding its place]
-
     const liftSummaries = () => {
       for (const slots of document.querySelectorAll('.showcase_achievementscompletionist_slots')) {
         const block = slots.closest('.profile_customization_block');
         const row = block?.querySelector('.showcase_stats_row');
         if (!row || block.firstElementChild === row) continue;
-        const anchor = document.createComment('se-profile-summary');
-        row.before(anchor);
-        summaryMoves.push([row, anchor]);
-        block.prepend(row);
-        mark(row, 'data-se-summary');
+        moveOut(row, (n) => block.prepend(n), 'se-profile-summary');
+        $.mark(row, 'data-se-summary');
       }
     };
-
-    $.add(() => {
-      for (const [row, anchor] of summaryMoves.splice(0)) {
-        unmark(row, 'data-se-summary');
-        if (anchor.isConnected) anchor.replaceWith(row);
-      }
-    });
 
     /* ---------- Favorite Game: achievements beside the stat tiles ---------- */
 
     // Steam puts the achievements row under the showcase's box; it moves into the box's grid, next to
     // the stat tiles, and back on destroy
-    const favoriteMoves = [];
-
     const liftFavoriteAchievements = () => {
       for (const showcase of document.querySelectorAll('.favoritegame_showcase')) {
         const grid = showcase.querySelector('.showcase_content_bg');
         const stats = showcase.querySelector('.game_info_stats');
         if (!grid || !stats || stats.parentElement === grid) continue;
-        const anchor = document.createComment('se-profile-favorite');
-        stats.before(anchor);
-        favoriteMoves.push([stats, anchor]);
-        grid.append(stats);
+        moveOut(stats, (n) => grid.append(n), 'se-profile-favorite');
       }
     };
-
-    $.add(() => {
-      for (const [stats, anchor] of favoriteMoves.splice(0)) {
-        if (anchor.isConnected) anchor.replaceWith(stats);
-      }
-    });
 
     /* ---------- Older markup: recent activity as loose siblings ---------- */
 
     const recent = el('div', { class: 'se-profile-recent' });
-    const looseMoves = [];
 
     const wrapLooseRecent = () => {
       if (recent.isConnected) return;
       const header = document.querySelector('.profile_leftcol > .profile_recentgame_header');
       if (!header) return;
-      header.before(recent);
+      header.before($.owned(recent));
       let node = header;
       while (node && !node.matches('.profile_comment_area, [data-se-own]')) {
         const next = node.nextElementSibling;
-        const anchor = document.createComment('se-profile-recent');
-        node.before(anchor);
-        looseMoves.push([node, anchor]);
-        recent.append(node);
+        moveOut(node, (n) => recent.append(n), 'se-profile-recent');
         node = next;
       }
     };
-
-    $.add(() => {
-      for (const [node, anchor] of looseMoves.splice(0)) {
-        if (anchor.isConnected) anchor.replaceWith(node);
-      }
-      recent.remove();
-    });
 
     /* ---------- Friend status on one line ---------- */
 

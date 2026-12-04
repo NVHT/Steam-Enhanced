@@ -123,15 +123,6 @@
       return items.filter((item) => item.querySelector('img'));
     };
 
-    // Classic prices moved into the art box, so destroy() can put them back.
-    const moved = [];
-    life.add(() => {
-      for (const { price, parent, next } of moved.reverse()) {
-        if (parent.isConnected) parent.insertBefore(price, next?.parentNode === parent ? next : null);
-      }
-      moved.length = 0;
-    });
-
     /*
      * Whether the tile is the slot's whole content (the slot wraps only it, through single-child
      * wrappers), so the slot can carry the tile's hover shadow as its own layer: the tile clips
@@ -171,8 +162,7 @@
         if (bar === tile && art !== img && !price.closest('[data-reactroot], .carousel__slide')) {
           // Classic capsule: the price sits in the link under the art. It moves into the art box
           // (server-rendered markup, not React's) so it rides the art's corner like the others.
-          moved.push({ price, parent: bar, next: price.nextSibling });
-          art.append(price);
+          life.move(price, art); // destroy() puts it back
         } else if (bar && bar !== tile && bar !== slot && !bar.contains(img)) {
           mark(bar, 'data-se-price-bar');
         }

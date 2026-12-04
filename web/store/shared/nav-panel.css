@@ -258,7 +258,6 @@ html.se-store [data-se-p="label"] * {
 /* Icon tiles (Ways to Play, Special Sections): dark, glyph in a neutral badge. */
 html.se-store:not(#se-none) [data-se-p="icon"] {
   background: var(--se-surface-2);
-  background-image: none;
   color: var(--se-text);
 }
 
@@ -370,7 +369,6 @@ html.se-store [data-se-p="chip"]:is(:hover, :focus-visible) {
 html.se-store [data-se-p="button"],
 html.se-store [data-se-p="mosaic"] {
   background: var(--se-surface-2) !important;
-  background-image: none;
   color: var(--se-text);
 }
 
@@ -418,7 +416,6 @@ html.se-store [data-se-p="mosaic"] img {
 html.se-store [data-se-p="cta"] {
   border-radius: var(--se-radius-md);
   background: var(--se-accent);
-  background-image: none;
   box-shadow: none;
   color: var(--se-on-accent);
 }

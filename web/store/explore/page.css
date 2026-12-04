@@ -391,7 +391,6 @@ html.se-store-explore:not(#se-none) [data-se-explore-queue] .discover_queue_empt
   border: 0 !important;
   border-radius: var(--se-radius-md) !important;
   background: var(--se-btn-primary-bg) !important;
-  background-image: none !important;
   color: var(--se-btn-primary-color) !important;
   font-family: inherit !important;
   font-size: var(--se-fs-md) !important;

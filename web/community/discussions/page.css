@@ -518,11 +518,6 @@ html.se-community-discussions .DiscussionSearchForm {
 
 /* Steam's box (forums.css) is sized for its old image: 46px tall, 40px short of the column, its
    end piece a ::before past it. The box hugs the field instead, full width. */
-html.se-community-discussions .discussionSearchTextContainer {
-  width: 100%;
-  height: auto;
-}
-
 html.se-community-discussions .discussionSearchTextContainer::before {
   content: none;
 }
@@ -659,7 +654,6 @@ html.se-community-discussions .forum_list .rightbox_list_header {
   display: flex !important;
   justify-content: space-between;
   flex-direction: row-reverse;
-  margin: 0 0 var(--se-space-2) !important;
   padding: 0 var(--se-space-3) !important;
 }
 

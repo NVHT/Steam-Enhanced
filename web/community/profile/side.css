@@ -405,7 +405,6 @@ html.se-community-profile .profile_comment_area .commentthread_entry_submitlink 
 
 html.se-community-profile .profile_comment_area .commentthread_entry:focus-within .commentthread_textarea,
 html.se-community-profile .profile_comment_area .commentthread_entry:focus-within .commentthread_entry_submitlink {
-  box-shadow: none !important;
   outline: var(--se-focus-outline) !important;
   outline-offset: var(--se-focus-offset) !important;
 }

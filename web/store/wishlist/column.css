@@ -341,11 +341,6 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="sort"][aria-expanded="true"] {
   box-shadow: var(--se-field-edge-focus);
 }
 
-html.se-store-wishlist:not(#se-none) [data-se-wl="sort"]:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: 0;
-}
-
 html.se-store-wishlist:not(#se-none) [data-se-wl="sort-value"] {
   font: var(--se-type-control);
   overflow: hidden;
@@ -411,7 +406,6 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="menu"] > button:is(:hover, :fo
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
   color: var(--se-white);
-  outline: 0;
 }
 
 /* The order in force (page.js marks it from the field's text): tinted, with a tick. */
@@ -484,11 +478,6 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="own-reset"]:hover {
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
   color: var(--se-accent-hover);
-}
-
-html.se-store-wishlist:not(#se-none) [data-se-wl="own-reset"]:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: 0;
 }
 
 html.se-store-wishlist:not(#se-none) [data-se-wl="own-reset"]:disabled {
@@ -662,11 +651,6 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="own-tag"][aria-pressed="true"]
   color: var(--se-text-strong);
 }
 
-html.se-store-wishlist:not(#se-none) [data-se-wl="own-tag"]:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 html.se-store-wishlist:not(#se-none) [data-se-wl="own-tag-count"] {
   color: var(--se-text-muted);
   font-variant-numeric: tabular-nums;
@@ -691,11 +675,6 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="own-tag-more"]:hover {
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
   color: var(--se-accent-hover);
-}
-
-html.se-store-wishlist:not(#se-none) [data-se-wl="own-tag-more"]:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: 0;
 }
 
 html.se-store-wishlist:not(#se-none) :is([data-se-wl="own-tag-more"], [data-se-wl="own-tag-field"], [data-se-wl="own-tag-list"], [data-se-wl="own-tag-error"])[hidden] {

@@ -15,16 +15,17 @@
 
 /* ---------- Page ---------- */
 
-/* !important: another rule in this file sets font-family with !important */
 html.se-checkout:not(#se-none),
 html.se-checkout:not(#se-none) body {
   background: var(--se-bg) !important; /* overrides Steam's navy body (shared_global.css) */
   color: var(--se-text-dim);
-  font-family: var(--se-font) !important;
 }
 
 /* Steam's blue art band behind the header and page */
-html.se-checkout:not(#se-none) :is(#main_content, .page_content_ctn, .page_header_ctn, #checkout_header) {
+html.se-checkout:not(#se-none) #main_content,
+:where(html.se-checkout:not(#se-none)) .page_content_ctn:not(#se-none):not(#se-none):not(se-none),
+:where(html.se-checkout:not(#se-none)) .page_header_ctn:not(#se-none):not(#se-none):not(se-none),
+html.se-checkout:not(#se-none) #checkout_header {
   background: none !important; /* overrides Steam's background images */
 }
 
@@ -78,14 +79,13 @@ html.se-checkout:not(#se-none) #checkout_steam_logo {
 
 /* ---------- Cards: items, totals, payment details, side notes ---------- */
 
-html.se-checkout:not(#se-none) :is(
-  .checkout_review_cart_item,
-  .checkout_content_box .checkout_content:is(.cart, .confirm),
-  .checkout_content_box.method,
-  #payment_info_tab .checkout_content .payment_info_form_area,
-  .checkout_total,
-  .rightcol .block
-) {
+html.se-checkout:not(#se-none) .checkout_review_cart_item:not(#se-none):not(.se-none),
+:where(html.se-checkout:not(#se-none)) .checkout_content_box .checkout_content.cart:not(#se-none):not(#se-none):not(se-none),
+:where(html.se-checkout:not(#se-none)) .checkout_content_box .checkout_content.confirm:not(#se-none):not(#se-none):not(se-none),
+html.se-checkout:not(#se-none) .checkout_content_box.method:not(#se-none),
+html.se-checkout:not(#se-none) #payment_info_tab .checkout_content .payment_info_form_area,
+html.se-checkout:not(#se-none) .checkout_total:not(#se-none):not(.se-none),
+html.se-checkout:not(#se-none) .rightcol .block:not(#se-none) {
   border-radius: var(--se-radius-card);
   background: var(--se-surface) !important; /* overrides Steam's black washes */
   box-shadow: var(--se-edge);
@@ -276,7 +276,8 @@ html.se-checkout:not(#se-none) #purchase_bottom {
   font: var(--se-type-body);
 }
 
-html.se-checkout:not(#se-none) :is(#accept_ssa, .checkout_checkbox) {
+html.se-checkout:not(#se-none) #accept_ssa,
+:where(html.se-checkout:not(#se-none)) .checkout_checkbox:not(#se-none):not(#se-none):not(se-none) {
   width: var(--se-icon-md);
   height: var(--se-icon-md);
   accent-color: var(--se-accent);
@@ -295,7 +296,9 @@ html.se-checkout:not(#se-none) label[for="accept_ssa"] {
 
 /* Purchase: the accent pill, Steam's green image layers cleared */
 /* !important: Steam's own rules (styles_storev5.css) set color at equal or higher weight */
-html.se-checkout:not(#se-none) :is(#purchase_button_bottom, .btn_checkout_green, .btn_checkout_blue) {
+html.se-checkout:not(#se-none) #purchase_button_bottom,
+:where(html.se-checkout:not(#se-none)) .btn_checkout_green:not(#se-none):not(#se-none):not(se-none),
+:where(html.se-checkout:not(#se-none)) .btn_checkout_blue:not(#se-none):not(#se-none):not(se-none) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -318,16 +321,21 @@ html.se-checkout:not(#se-none) :is(#purchase_button_bottom, .btn_checkout_green,
   text-shadow: none;
 }
 
-html.se-checkout:not(#se-none) :is(#purchase_button_bottom, .btn_checkout_green, .btn_checkout_blue):hover {
+html.se-checkout:not(#se-none) #purchase_button_bottom:hover,
+:where(html.se-checkout:not(#se-none)) .btn_checkout_green:not(#se-none):not(#se-none):not(se-none):hover,
+:where(html.se-checkout:not(#se-none)) .btn_checkout_blue:not(#se-none):not(#se-none):not(se-none):hover {
   background: var(--se-btn-primary-bg-hover) !important; /* overrides Steam's button gradient */
 }
 
-html.se-checkout:not(#se-none) :is(#purchase_button_bottom, .btn_checkout_green, .btn_checkout_blue):active {
+html.se-checkout:not(#se-none) #purchase_button_bottom:active,
+:where(html.se-checkout:not(#se-none)) .btn_checkout_green:not(#se-none):not(#se-none):not(se-none):active,
+:where(html.se-checkout:not(#se-none)) .btn_checkout_blue:not(#se-none):not(#se-none):not(se-none):active {
   transform: scale(var(--se-press-scale));
 }
 
 /* Disabled (agreement not accepted yet: Steam shows its own disabled copy of the button) */
-html.se-checkout:not(#se-none) :is(#purchase_button_disabled_bottom, .btn_disabled):is(#purchase_button_disabled_bottom, .btn_checkout_green, .btn_checkout_blue, .btn_disabled) {
+html.se-checkout:not(#se-none) #purchase_button_disabled_bottom:is(#purchase_button_disabled_bottom, .btn_checkout_green, .btn_checkout_blue, .btn_disabled),
+:where(html.se-checkout:not(#se-none)) .btn_disabled:not(#se-none):not(#se-none):not(se-none):is(#purchase_button_disabled_bottom, .btn_checkout_green, .btn_checkout_blue, .btn_disabled) {
   background: var(--se-surface-2) !important; /* overrides Steam's button gradient and the pill above */
   color: var(--se-text-faint);
   cursor: not-allowed;
@@ -363,7 +371,8 @@ html.se-checkout:not(#se-none) .block .block_header {
   padding: var(--se-space-4) var(--se-space-4) 0;
 }
 
-html.se-checkout:not(#se-none) :is(.block .block_content, #col_right_review .block_content_inner) {
+:where(html.se-checkout:not(#se-none)) .block .block_content:not(#se-none):not(#se-none):not(se-none),
+html.se-checkout:not(#se-none) #col_right_review .block_content_inner {
   padding: var(--se-space-2) var(--se-space-4) var(--se-space-4);
   color: var(--se-text-dim);
   font: var(--se-type-small);

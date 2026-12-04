@@ -60,7 +60,7 @@ html.se-store-account-licenses:not(#se-none) .license_paginator_ctn a[data-se-li
   display: none;
 }
 
-html.se-store-account-licenses:not(#se-none) .license_paginator_ctn a[data-se-licenses-page]::after,
+html.se-store-account-licenses:not(#se-none) .license_paginator_ctn a[data-se-licenses-page="next"]::after,
 html.se-store-account-licenses:not(#se-none) .license_paginator_ctn a[data-se-licenses-page="prev"]::before {
   content: "";
   width: 12px;
@@ -72,10 +72,6 @@ html.se-store-account-licenses:not(#se-none) .license_paginator_ctn a[data-se-li
 
 html.se-store-account-licenses:not(#se-none) .license_paginator_ctn a[data-se-licenses-page="prev"]::before {
   transform: rotate(90deg);
-}
-
-html.se-store-account-licenses:not(#se-none) .license_paginator_ctn a[data-se-licenses-page="prev"]::after {
-  content: none;
 }
 
 /* ---------- Columns ---------- */

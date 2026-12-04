@@ -33,13 +33,7 @@
     [/profile|info/i, 'profile'],
   ];
 
-  const icon = (name) => {
-    const node = document.createElement('span');
-    node.className = 'se-account-icon';
-    node.style.setProperty('--se-account-icon', `var(--se-icon-${ICONS[name] ?? ICONS.dot})`);
-    node.setAttribute('aria-hidden', 'true');
-    return node;
-  };
+  const icon = (name) => web.parts.accountIcon(ICONS[name] ?? ICONS.dot); // account/page.js
 
   web.define(async (dom) => {
     await dom.ready();
@@ -47,18 +41,14 @@
     if (!box) return () => {};
 
     const $ = dom.scope();
-    const added = [];
-    const rows = [];
 
     for (const row of box.querySelectorAll('.feature_row')) {
       const input = row.querySelector('input[type="checkbox"], input[type="radio"]');
       if (!input) continue;
       const kind = ICON_BY_ID.find(([test]) => test.test(input.id || input.name))?.[1] ?? 'dot';
       const chip = dom.el('span', { class: 'se-parental-chip', 'data-se-parental': 'chip' }, icon(kind));
-      row.prepend(chip);
-      added.push(chip);
-      dom.mark(row, 'data-se-parental-row', input.type);
-      rows.push(row);
+      row.prepend($.owned(chip));
+      $.mark(row, 'data-se-parental-row', input.type);
     }
 
     // The whole row toggles; the label and the input already do on their own
@@ -68,10 +58,6 @@
       row.querySelector('input')?.click();
     });
 
-    return () => {
-      $.destroy();
-      for (const row of rows) dom.unmark(row, 'data-se-parental-row');
-      for (const node of added) node.remove();
-    };
+    return () => $.destroy();
   });
 })();

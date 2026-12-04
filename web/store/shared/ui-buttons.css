@@ -15,7 +15,10 @@
    web/store/account/page.css) set background, background-image, border, border-radius, box-shadow,
    color, display, font-family, font-size, font-weight, letter-spacing, line-height, margin,
    padding, text-decoration, text-transform with !important */
-html.se-store-rows:not(#se-none) :is([data-se-shelf-more], .nHdn-Ea4zSg- ._37RLKwjtCwE- :is(a, button), .title_grid .see_more_link > a),
+html.se-store-rows:not(#se-none) [data-se-shelf-more]:not(.se-none):not(se-none),
+html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE- a,
+html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE- button,
+html.se-store-rows:not(#se-none) .title_grid .see_more_link > a,
 html.se-store-rows:not(#se-none) [data-se-tile] .creator_follow_btn,
 html.se-store-explore:not(#se-none) :is(.home_block_footer, .bucket > h2 .right, [data-se-explore-tabs] :is(.tab_see_more, .see_more_link)) a,
 html.se-store-front #module_discounts_and_events a.znS2DqGQQHM-,
@@ -42,7 +45,6 @@ html.se-store-phone:not(#se-none) .phone_box a[class*="btn"] {
   border: 0 !important;
   border-radius: var(--se-radius-control) !important;
   background: var(--se-btn-bg) !important;
-  background-image: none !important;
   box-shadow: var(--se-btn-edge) !important;
   color: var(--se-btn-color) !important;
   font: var(--se-btn-font) !important;
@@ -58,7 +60,10 @@ html.se-store-phone:not(#se-none) .phone_box a[class*="btn"] {
    background, color at equal or higher weight; the theme's shared rules
    (web/store/account/funds/page.css, web/store/account/licenses/page.css, web/store/account/page.css) set
    background, color with !important */
-html.se-store-rows:not(#se-none) :is([data-se-shelf-more], .nHdn-Ea4zSg- ._37RLKwjtCwE- :is(a, button), .title_grid .see_more_link > a):hover,
+html.se-store-rows:not(#se-none) [data-se-shelf-more]:not(.se-none):not(se-none):hover,
+html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE- a:hover,
+html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE- button:hover,
+html.se-store-rows:not(#se-none) .title_grid .see_more_link > a:hover,
 html.se-store-rows:not(#se-none) [data-se-tile] .creator_follow_btn:hover,
 html.se-store-explore:not(#se-none) :is(.home_block_footer, .bucket > h2 .right, [data-se-explore-tabs] :is(.tab_see_more, .see_more_link)) a:hover,
 html.se-store-front #module_discounts_and_events a.znS2DqGQQHM-:hover,

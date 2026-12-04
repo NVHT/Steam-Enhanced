@@ -339,7 +339,7 @@ html.se-community-edit-profile [data-se-edit="main"] .DialogDropDown {
   transition: box-shadow var(--se-dur);
 }
 
-html.se-community-edit-profile [data-se-edit="main"] textarea {
+html.se-community-edit-profile [data-se-edit="main"] textarea:not(.se-none) { /* the pad: the field rule above's weight */
   min-height: 120px;
   padding: var(--se-space-3) var(--se-space-4) !important;
   line-height: 1.6 !important;

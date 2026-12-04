@@ -11,7 +11,7 @@
  * awards/results.js marks the page (html.se-store-awards) and adds the chips and numbers.
  *
  * Steam's own class names (stable on this server-rendered page). Its elements carry
- * [data-se-wide] from shared/nav.js, which sizes them to the page width; the rules here
+ * [data-se-column] from shared/nav.js, which sizes them to the page width; the rules here
  * outrank that where the grid needs its own sizes. html.se-store-awards:not(#se-none) for
  * ID-level weight over steamawards.css.
  *
@@ -23,7 +23,6 @@
 
 html.se-store-awards:not(#se-none) body.steamawards {
   background: var(--se-bg) !important;
-  color: var(--se-text-dim) !important;
 }
 
 html.se-store-awards:not(#se-none) .steamaward_header_background {
@@ -62,7 +61,6 @@ html.se-store-awards:not(#se-none) #steamaward_years_pulldown {
   border: 0 !important;
   border-radius: var(--se-radius-control) !important;
   background: var(--se-btn-bg) !important;
-  background-image: none !important;
   box-shadow: var(--se-btn-edge) !important;
   color: var(--se-btn-color) !important;
   font: var(--se-btn-font) !important;
@@ -264,7 +262,6 @@ html.se-store-awards:not(#se-none) .results_list .vote_result_ctn {
   padding: var(--se-space-5) !important;
   border-radius: var(--se-radius-card);
   background: var(--se-surface) !important;
-  background-image: none !important;
   box-shadow: var(--se-elevation-2);
 }
 
@@ -290,7 +287,7 @@ html.se-store-awards:not(#se-none) .results_list .vote_result_ctn {
 }
 
 /* Inner parts lose nav.js's page width; the card sizes them. */
-html.se-store-awards:not(#se-none) .results_list .vote_result_ctn [data-se-wide] {
+html.se-store-awards:not(#se-none) .results_list .vote_result_ctn [data-se-column] {
   width: auto !important;
   margin-inline: 0 !important;
 }
@@ -531,7 +528,6 @@ html.se-store-awards:not(#se-none) .results_carousel .runnerup .your_vote {
   left: 6px;
   height: 20px !important;
   padding: 0 var(--se-space-2) !important;
-  font-size: var(--se-fs-xs) !important;
 }
 
 html.se-store-awards:not(#se-none) .vote_result_ctn .award_description {

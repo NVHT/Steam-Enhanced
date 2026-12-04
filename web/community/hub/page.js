@@ -77,7 +77,7 @@
     const apply = () => {
       const header = findHeader();
       if (!header || !art) return;
-      dom.setVar(header, '--se-hub-art', `url("${art}")`);
+      dom.setVar(header, '--se-hub-art', dom.cssURL(art));
       dom.mark(header, 'data-se-hub-art');
     };
 
@@ -323,8 +323,7 @@
         // storage blocked: nothing cached
       }
     };
-    document.addEventListener('click', drop, true);
-    $.add(() => document.removeEventListener('click', drop, true));
+    $.listen(document, 'click', drop, true);
   };
 
   // A clan's SteamID64 (the game's group): 103582791429521408 + its account id
@@ -366,8 +365,7 @@
       event.preventDefault();
       link.click();
     };
-    document.addEventListener('click', onClick, true);
-    $.add(() => document.removeEventListener('click', onClick, true));
+    $.listen(document, 'click', onClick, true);
   };
 
   /** The home tab's stats, friends and social strip on every other tab. */

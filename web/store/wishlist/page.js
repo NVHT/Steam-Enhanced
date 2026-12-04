@@ -350,7 +350,7 @@
       const current = dom.squash(searchBox()?.value).toLowerCase();
       for (const chip of tagList.children) {
         const on = chip.dataset.seWlTag.toLowerCase() === current;
-        if (chip.getAttribute('aria-pressed') !== String(on)) chip.setAttribute('aria-pressed', String(on));
+        dom.mark(chip, 'aria-pressed', String(on));
       }
     };
 
@@ -402,7 +402,7 @@
       if (page) dom.mark(page, LAYOUT, gridOn ? 'grid' : 'list');
       for (const button of [layoutList, layoutGrid]) {
         const on = button.dataset.seWlLayoutOption === (gridOn ? 'grid' : 'list');
-        if (button.getAttribute('aria-pressed') !== String(on)) button.setAttribute('aria-pressed', String(on));
+        dom.mark(button, 'aria-pressed', String(on));
       }
       if (grid) {
         grid.node.hidden = !gridOn;
@@ -659,13 +659,9 @@
         node.style.removeProperty('--se-wl-menu-w');
         node.style.removeProperty('--se-wl-menu-dx');
       }
-      for (const node of document.querySelectorAll(`[${ROLE}]`)) node.removeAttribute(ROLE);
-      for (const node of document.querySelectorAll(`[${OPT}]`)) node.removeAttribute(OPT);
-      for (const node of document.querySelectorAll(`[${VIEW}]`)) node.removeAttribute(VIEW);
-      page?.removeAttribute(LAYOUT);
-      for (const node of document.querySelectorAll(`[${DATE}]`)) node.removeAttribute(DATE);
-      for (const node of document.querySelectorAll(`[${ON}]`)) node.removeAttribute(ON);
-      for (const node of document.querySelectorAll(`[${REVIEW}]`)) node.removeAttribute(REVIEW);
+      for (const name of [ROLE, OPT, VIEW, LAYOUT, DATE, ON, REVIEW]) {
+        for (const node of document.querySelectorAll(`[${name}]`)) node.removeAttribute(name);
+      }
       for (const node of document.querySelectorAll('input[type="range"]')) node.style.removeProperty(FILL);
       for (const price of priced) dom.untagPrice(price);
       priced.clear();

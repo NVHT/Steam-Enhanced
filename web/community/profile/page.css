@@ -322,11 +322,6 @@ html.se-community-profile .namehistory_link > * {
   display: none !important;
 }
 
-html.se-community-profile .namehistory_link:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 html.se-community-profile .persona_name:not(.persona_level):has(> .namehistory_link)::after {
   content: "Name history";
   flex: none;
@@ -539,11 +534,6 @@ html.se-community-profile .se-profile-ids .se-profile-chip:hover .se-profile-chi
   color: var(--se-white);
 }
 
-html.se-community-profile .se-profile-chip:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 html.se-community-profile .se-profile-ids .se-profile-chip[data-se-copied] {
   box-shadow: none;
 }
@@ -754,12 +744,14 @@ html.se-community-profile .profile_header_actions #profile_action_dropdown_link 
 }
 
 /* On someone else's profile, Add Friend is the one primary action */
-html.se-community-profile .profile_header_actions :is(#btn_add_friend, .btn_profile_action[href*="AddFriend"]) {
+html.se-community-profile .profile_header_actions #btn_add_friend,
+:where(html.se-community-profile .profile_header_actions) .btn_profile_action[href*="AddFriend"]:not(#se-none):not(se-none) {
   background: var(--se-btn-primary-bg) !important;
   color: var(--se-btn-primary-color) !important;
 }
 
-html.se-community-profile .profile_header_actions :is(#btn_add_friend, .btn_profile_action[href*="AddFriend"]):hover {
+html.se-community-profile .profile_header_actions #btn_add_friend:hover,
+:where(html.se-community-profile .profile_header_actions) .btn_profile_action[href*="AddFriend"]:not(#se-none):not(se-none):hover {
   background: var(--se-btn-primary-bg-hover) !important;
 }
 
@@ -793,11 +785,6 @@ html.se-community-profile a[data-se-level] .friendPlayerLevel {
 /* Under 100 the badge is a ring with an open middle: filled so the number reads over the avatar */
 html.se-community-profile a[data-se-level] .friendPlayerLevel:not([class*="lvl_"][class*="00"]) {
   background-color: var(--se-profile-card-solid);
-}
-
-html.se-community-profile a[data-se-level]:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 html.se-community-profile a[data-se-level] .persona_level {

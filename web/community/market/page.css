@@ -41,7 +41,8 @@ html.se-community-market {
     padding-bottom: 4.5rem !important;
   }
 
-  html.se-community-market:not(#se-none) :is(.market_header_bg, #BG_bottom) {
+  :where(html.se-community-market:not(#se-none)) .market_header_bg:not(#se-none):not(#se-none):not(se-none),
+  html.se-community-market:not(#se-none) #BG_bottom {
     box-sizing: border-box;
     width: var(--se-community-width) !important;
     max-width: none !important;

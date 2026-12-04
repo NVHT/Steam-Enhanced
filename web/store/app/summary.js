@@ -433,17 +433,10 @@
       ? [...ownedHome.children].filter((child) => child !== actions && !child.matches('.game_background_lighten, script, style'))
       : [];
     const reviewsAnchor = document.getElementById('app_reviews_hash');
-    const ownedSlots = ownedParts.map((part) => ({ part, next: part.nextSibling }));
     for (const part of ownedParts) {
-      part.setAttribute('data-se-owned-part', '');
-      if (reviewsAnchor) reviewsAnchor.before(part);
+      life.mark(part, 'data-se-owned-part');
+      if (reviewsAnchor) life.move(part, reviewsAnchor.parentNode, reviewsAnchor);
     }
-    life.add(() => {
-      for (const { part, next } of ownedSlots.reverse()) {
-        part.removeAttribute('data-se-owned-part');
-        if (reviewsAnchor && ownedHome) ownedHome.insertBefore(part, next?.parentNode === ownedHome ? next : null);
-      }
-    });
 
     return () => {
       life.destroy();

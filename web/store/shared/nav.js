@@ -26,7 +26,7 @@
   web.parts.nav = { commonAncestor };
 
   web.define((dom) => {
-    const { mark, el, scope, perFrame } = dom;
+    const { mark, unmark, el, scope, perFrame } = dom;
     const life = scope();
 
     const ATTR = 'data-se-nav';
@@ -334,7 +334,7 @@
         mark(link, 'data-se-recent-art', 'none');
         return;
       }
-      dom.setVar(link, '--se-recent-art', `url("${art}")`);
+      dom.setVar(link, '--se-recent-art', dom.cssURL(art));
       mark(link, 'data-se-recent-art');
     };
     const tagRecentArt = (box) => {
@@ -369,7 +369,7 @@
       for (const line of box.querySelectorAll(SUGGESTION_PRICE)) {
         const text = !line.childElementCount && line.textContent.replace(/\s+/g, '');
         if (text) mark(line, 'data-se-price-text');
-        else if (line.hasAttribute('data-se-price-text')) line.removeAttribute('data-se-price-text');
+        else unmark(line, 'data-se-price-text');
       }
     };
 
@@ -378,7 +378,7 @@
     /*
      * Steam's store pages sit in a centred 940/1200px column, and not every page uses
      * .page_content (React pages have hashed wrappers). Any in-flow block at least 900px wide
-     * and centred in a much wider parent is widened to the page width (CSS: [data-se-wide]).
+     * and centred in a much wider parent is widened to the page width (CSS: [data-se-column]).
      * The walk skips subtrees too narrow to hold such a column, hidden ones, and the theme's
      * own parts, so it measures dozens of boxes, not the whole page. Reads first, then writes.
      */
@@ -391,7 +391,7 @@
           if (node.matches(`[${ATTR}="shell"], [${ATTR}="band"], [data-se-own], script, style, svg, img`)) return NodeFilter.FILTER_REJECT;
           const rect = node.getBoundingClientRect();
           if (!rect.width || !rect.height || rect.width < 900) return NodeFilter.FILTER_REJECT;
-          if (node.hasAttribute('data-se-wide') || rect.width >= target - 2) return NodeFilter.FILTER_SKIP;
+          if (node.hasAttribute('data-se-column') || rect.width >= target - 2) return NodeFilter.FILTER_SKIP;
           if (!node.matches('div, section, main, header, form, footer')) return NodeFilter.FILTER_SKIP;
           const parent = node.parentElement?.getBoundingClientRect();
           if (!parent || parent.width < rect.width + 80) return NodeFilter.FILTER_SKIP;
@@ -400,7 +400,7 @@
         },
       });
       while (walker.nextNode()) found.push(walker.currentNode);
-      for (const node of found) node.setAttribute('data-se-wide', '');
+      for (const node of found) node.setAttribute('data-se-column', '');
     };
     // Debounced, then walked right after the next layout (dom.afterLayout): walked when the
     // timer fired, its first read paid the style pass of a page still being drawn
@@ -413,7 +413,7 @@
     life.add(() => {
       clearTimeout(columnTimer);
       columnsAfterLayout.cancel();
-      document.querySelectorAll('[data-se-wide]').forEach((node) => node.removeAttribute('data-se-wide'));
+      document.querySelectorAll('[data-se-column]').forEach((node) => node.removeAttribute('data-se-column'));
     });
 
     /* ---------- Bar ---------- */
@@ -566,7 +566,9 @@
       document.querySelectorAll(`[${ATTR}="band"]`).forEach((node) => node.style.removeProperty('--se-nav-bar-x'));
       document.querySelectorAll(`[${ATTR}="panel"] > div`).forEach((node) => node.style.removeProperty('--se-nav-panel-w'));
       document.querySelectorAll('[data-se-recent-art]').forEach((node) => node.style.removeProperty('--se-recent-art'));
-      for (const name of [ATTR, PANEL_ATTR, INNER_ATTR, 'data-se-icon', 'data-se-price-text', 'data-se-recent-art']) {
+      // Its bar items' icons only: other features mark data-se-icon too (app/details.js)
+      document.querySelectorAll(`[${ATTR}="item"][data-se-icon]`).forEach((node) => node.removeAttribute('data-se-icon'));
+      for (const name of [ATTR, PANEL_ATTR, INNER_ATTR, 'data-se-price-text', 'data-se-recent-art']) {
         document.querySelectorAll(`[${name}]`).forEach((node) => node.removeAttribute(name));
       }
     };

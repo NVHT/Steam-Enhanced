@@ -529,8 +529,10 @@
       const nodes = found.map((tool) => tool.node);
       const row = nodes[0]?.parentElement;
       const alone = row && [...row.children].every((child) => nodes.includes(child) || !text(child) && !child.querySelector('img, svg'));
-      for (const node of document.querySelectorAll(`[${TOOLS_SOURCE}]`)) node.removeAttribute(TOOLS_SOURCE);
-      if (tools.isConnected) (alone && !row.matches('.game_meta_data, .rightcol') ? [row] : nodes).forEach((node) => mark(node, TOOLS_SOURCE));
+      // Only what changed: a pass that unmarked and marked again rewrote them every time
+      const hidden = new Set(tools.isConnected ? (alone && !row.matches('.game_meta_data, .rightcol') ? [row] : nodes) : []);
+      for (const node of document.querySelectorAll(`[${TOOLS_SOURCE}]`)) if (!hidden.has(node)) node.removeAttribute(TOOLS_SOURCE);
+      for (const node of hidden) mark(node, TOOLS_SOURCE);
     };
     life.add(() => document.querySelectorAll(`[${TOOLS_SOURCE}]`).forEach((node) => node.removeAttribute(TOOLS_SOURCE)));
 
@@ -540,15 +542,6 @@
     life.observe(sync);
 
     /* ---------- Art ---------- */
-
-    const probe = (src) =>
-      new Promise((resolve) => {
-        if (!src) return resolve(false);
-        const image = new Image();
-        image.onload = () => resolve(image.naturalWidth > 0);
-        image.onerror = () => resolve(false);
-        image.src = src;
-      });
 
     const inlineBackground = (node) => /url\(["']?([^"')]+)["']?\)/.exec(node?.style.backgroundImage ?? '')?.[1];
 
@@ -561,18 +554,14 @@
     // First source that loads wins; runs in the background so the hero is live at once. The
     // library hero first, its current art (dom.artURLs)
     (async () => {
-      const heroes = (await dom.artURLs(appId, 'hero')).map((src) => ({ src, soft: false }));
-      if (!life.alive) return;
-      for (const { src, soft } of [...heroes, ...pageSources]) {
-        if (!(await probe(src))) continue;
-        if (!life.alive) return;
-        art.style.backgroundImage = `url(${JSON.stringify(src)})`;
-        if (soft) mark(art, 'data-se-soft');
-        // Next frame, so the fade-in runs from the empty state.
-        const frame = requestAnimationFrame(() => mark(art, 'data-se-loaded'));
-        life.add(() => cancelAnimationFrame(frame));
-        return;
-      }
+      const heroes = await dom.artURLs(appId, 'hero');
+      const src = await dom.firstLoaded([...heroes, ...pageSources.map((source) => source.src).filter(Boolean)]);
+      if (!life.alive || !src) return;
+      art.style.backgroundImage = dom.cssURL(src);
+      if (pageSources.some((source) => source.soft && source.src === src && !heroes.includes(src))) mark(art, 'data-se-soft');
+      // Next frame, so the fade-in runs from the empty state.
+      const frame = requestAnimationFrame(() => mark(art, 'data-se-loaded'));
+      life.add(() => cancelAnimationFrame(frame));
     })();
 
     return () => {

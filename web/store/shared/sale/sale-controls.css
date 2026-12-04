@@ -128,7 +128,6 @@ html.se-store:not(#se-none) .SaleOuterContainer .footer_default_social_share > :
 html.se-store:not(#se-none) .SaleOuterContainer .footer_default_social_share > :first-child {
   padding: 0 !important;
   color: var(--se-text-muted);
-  font-family: inherit;
   font-size: var(--se-fs-md);
   font-weight: 600;
   letter-spacing: 0;
@@ -228,7 +227,6 @@ html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c- {
   padding: 0 var(--se-space-4) !important;
   border-radius: var(--se-radius-control);
   color: var(--se-text-dim) !important;
-  font-family: inherit;
   font-size: var(--se-fs-base);
   font-weight: 600 !important;
   letter-spacing: 0;
@@ -345,7 +343,6 @@ html.se-store:not(#se-none) .ContentHubSalePage .ContentHubTitle {
   margin: 0 !important;
   padding: 0 !important;
   color: var(--se-text);
-  font-family: inherit;
   font-size: var(--se-fs-display);
   font-weight: 800;
   letter-spacing: -.02em;

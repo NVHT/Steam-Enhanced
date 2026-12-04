@@ -31,19 +31,18 @@
    * Hero: art wash, a stats line under the title ("3 add-ons · 1,103,465 followers"; the
    * follower count is re-read whenever Steam rewrites it after Follow / Unfollow), and a Store
    * Page pill placed after Steam's Follow button so the two read as one action row. Steam's own
-   * nodes stay where they are. Returns its undo.
+   * nodes stay where they are. Undone with scope.
    */
   const buildHero = (dom, scope) => {
     const hero = document.querySelector(HERO);
     const capsule = hero?.querySelector('img.curator_avatar');
     const title = hero?.querySelector('.curator_name');
-    if (!hero || !capsule || !title) return () => {};
+    if (!hero || !capsule || !title) return;
 
-    dom.mark(hero, 'data-se-dlc-hero');
-    dom.setVar(hero, '--se-dlc-art', `url("${capsule.currentSrc || capsule.src}")`);
-    const art = dom.el('div', { class: 'se-dlc-hero__art', 'aria-hidden': 'true' });
-    hero.prepend(art);
-    const owned = [art];
+    scope.mark(hero, 'data-se-dlc-hero');
+    dom.setVar(hero, '--se-dlc-art', dom.cssURL(capsule.currentSrc || capsule.src));
+    scope.add(() => hero.style.removeProperty('--se-dlc-art'));
+    hero.prepend(scope.owned(dom.el('div', { class: 'se-dlc-hero__art', 'aria-hidden': 'true' })));
 
     // Stats line.
     const stats = dom.el('p', { class: 'se-dlc-hero__stats' });
@@ -58,8 +57,7 @@
     };
     syncFollowers();
     if (stats.childElementCount) {
-      title.after(stats);
-      owned.push(stats);
+      title.after(scope.owned(stats));
     }
     if (followers) scope.observe(syncFollowers, { filter: (record) => followers.contains(record.target) });
 
@@ -67,7 +65,7 @@
     // takes up space (its links can be present but hidden).
     const social = hero.querySelector('.socialmedia_accounts');
     if (social && ![...social.querySelectorAll('*')].some((node) => node.offsetWidth > 0 && node.offsetHeight > 0)) {
-      dom.mark(social, 'data-se-empty');
+      scope.mark(social, 'data-se-empty');
     }
 
     // Store Page, beside Follow.
@@ -75,16 +73,8 @@
     const anchor = hero.querySelector('.follow_controls') ?? stats;
     if (store && anchor.isConnected) {
       const link = dom.el('a', { class: 'se-dlc-hero__store', href: store.href, text: 'Store Page' });
-      anchor.after(link);
-      owned.push(link);
+      anchor.after(scope.owned(link));
     }
-
-    return () => {
-      for (const node of owned) node.remove();
-      dom.unmark(social, 'data-se-empty');
-      dom.unmark(hero, 'data-se-dlc-hero');
-      hero.style.removeProperty('--se-dlc-art');
-    };
   };
 
   /** Sliding pill behind the selected browse tab. Returns its undo. */
@@ -251,7 +241,7 @@
     const paint = (url) => {
       front = 1 - front;
       const layer = layers[front];
-      layer.style.backgroundImage = `url("${url}")`;
+      layer.style.backgroundImage = dom.cssURL(url);
       dom.mark(layer, 'data-on');
       dom.unmark(layers[1 - front], 'data-on');
     };
@@ -313,7 +303,7 @@
     if (!grid) return () => {};
 
     const scope = dom.scope();
-    scope.add(buildHero(dom, scope));
+    buildHero(dom, scope);
     scope.add(buildTabs(dom, scope));
 
     const tagged = new Set();

@@ -9,7 +9,7 @@
  *   - a "nothing matches" card in place of a table filtered away
  *
  * Rows Steam adds later (Load More) are read and filtered as they land. Nothing of Steam's
- * moves; destroy() takes the theme's parts and marks back off.
+ * moves; the caller's scope ($) takes the theme's parts and the table's marks back, destroy() the rows'.
  */
 (() => {
   'use strict';
@@ -34,15 +34,13 @@
    */
   const mountTable = (dom, $, opts) => {
     const { table, head, rows, typeOf, onRow, watch } = opts;
-    const added = [];
-    const add = (node) => (added.push(node), node);
     const tagged = new Set();
     const data = new WeakMap(); // row → { type, text }
     const types = new Map(); // type → chip
     const state = { query: '', type: null };
 
-    dom.mark(table, 'data-se-table');
-    if (head) dom.mark(head, 'data-se-table-head');
+    $.mark(table, 'data-se-table');
+    if (head) $.mark(head, 'data-se-table-head');
 
     /* ---------- Toolbar ---------- */
 
@@ -61,10 +59,10 @@
     const all = dom.el('button', { class: 'se-table-chip', type: 'button', text: 'All', 'aria-pressed': 'true' });
     const chips = dom.el('div', { class: 'se-table-chips', role: 'group', 'aria-label': opts.typesLabel }, all);
     const count = dom.el('span', { class: 'se-table-count', 'aria-live': 'polite' });
-    const toolbar = add(dom.el('div', { class: 'se-table-toolbar', 'data-se-table': 'toolbar' }, [search, chips, count]));
+    const toolbar = $.owned(dom.el('div', { class: 'se-table-toolbar', 'data-se-table': 'toolbar' }, [search, chips, count]));
     table.before(toolbar);
 
-    const empty = add(dom.el('div', { class: 'se-table-empty', 'data-se-table': 'empty', hidden: true, text: opts.emptyText }));
+    const empty = $.owned(dom.el('div', { class: 'se-table-empty', 'data-se-table': 'empty', hidden: true, text: opts.emptyText }));
     table.after(empty);
 
     /* ---------- Rows and filter ---------- */
@@ -173,9 +171,7 @@
           row.removeAttribute(ROW);
           row.removeAttribute(HIDDEN);
         }
-        for (const node of [table, head]) node?.removeAttribute('data-se-table-head');
-        for (const name of ['data-se-table', STUCK]) table.removeAttribute(name);
-        for (const node of added.reverse()) node.remove();
+        table.removeAttribute(STUCK);
       },
     };
   };

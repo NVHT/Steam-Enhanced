@@ -39,7 +39,8 @@ html.se-help input:is([type="checkbox"], [type="radio"]) {
 }
 
 /* Codes typed into big single-purpose boxes keep their size, on the theme's field */
-html.se-help :is(input.unlockcode_entry_input, #hardware_serial_entry) {
+:where(html.se-help) input.unlockcode_entry_input:not(#se-none),
+html.se-help #hardware_serial_entry {
   background: var(--se-field-bg) !important;
 }
 

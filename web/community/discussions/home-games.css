@@ -301,10 +301,6 @@ html.se-community-discussions-home .discussions_game_topics .forum_topic_icon {
   display: none !important;
 }
 
-html.se-community-discussions-home .discussions_game_topics .forum_topic_name.op_hidden {
-  grid-row: 1 / -1;
-}
-
 html.se-community-discussions-home .discussions_game_topics .forum_topic_reply_count,
 html.se-community-discussions-home .discussions_game_topics .forum_topic_award_count {
   padding: var(--se-space-1) var(--se-space-2) !important;

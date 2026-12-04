@@ -25,7 +25,8 @@
 /* ---------- Page ---------- */
 
 html.se-community-dmca body.Mp6FkxWGdWs-,
-html.se-community-dmca :is(#CommunityTemplate, .YhgFcZPycbw-) {
+html.se-community-dmca #CommunityTemplate,
+:where(html.se-community-dmca) .YhgFcZPycbw-:not(#se-none):not(se-none) {
   background: var(--se-bg) !important;
   color: var(--se-text-dim);
 }
@@ -355,12 +356,6 @@ html.se-community-dmca .LrqeL6o22aQ- {
 
 html.se-community-dmca .LrqeL6o22aQ-:hover {
   background: var(--se-btn-primary-bg-hover) !important;
-}
-
-html.se-community-dmca .at-NoHOQJvQ-:focus-visible,
-html.se-community-dmca .LrqeL6o22aQ-:focus-visible {
-  outline: var(--se-focus-outline) !important;
-  outline-offset: var(--se-focus-offset);
 }
 
 html.se-community-dmca .at-NoHOQJvQ-:disabled,

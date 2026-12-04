@@ -67,10 +67,6 @@ html.se-community-activity {
     margin: 0 !important;
   }
 
-  html.se-community-activity #blotter_page > :is(div:empty, #blotter_throbber) {
-    grid-column: 1;
-  }
-
   html.se-community-activity .blotter_day,
   html.se-community-activity .blotter_block,
   html.se-community-activity .blotter_status_entry {

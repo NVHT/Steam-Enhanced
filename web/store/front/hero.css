@@ -79,7 +79,12 @@ html.se-cinema-on #home_maincap_v7 {
  * paints and tagged [data-se-takeover-art] by front/hero-takeover.js.
  */
 /* !important: display can come inline from Steam's markup or scripts */
-html.se-cinema-on.se-takeover :is(.home_page_takeover_link, #page_background_holder, .page_background_holder, .fullscreen-bg, .menu_takeover_background, [data-se-takeover-art]) {
+:where(html.se-cinema-on.se-takeover) .home_page_takeover_link:not(#se-none):not(.se-none):not(se-none),
+html.se-cinema-on.se-takeover #page_background_holder,
+:where(html.se-cinema-on.se-takeover) .page_background_holder:not(#se-none):not(.se-none):not(se-none),
+:where(html.se-cinema-on.se-takeover) .fullscreen-bg:not(#se-none):not(.se-none):not(se-none),
+:where(html.se-cinema-on.se-takeover) .menu_takeover_background:not(#se-none):not(.se-none):not(se-none),
+:where(html.se-cinema-on.se-takeover) [data-se-takeover-art]:not(#se-none):not(.se-none):not(se-none) {
   display: none !important;
 }
 
@@ -128,8 +133,6 @@ html.se-cinema-on.se-takeover .has_takeover .home_page_gutter {
 
 .se-cinema:focus-visible {
   box-shadow: none;
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 .se-cinema__art {
@@ -265,10 +268,6 @@ html.se-cinema-on.se-takeover .has_takeover .home_page_gutter {
 .se-cinema__tab:hover .se-cinema__tab-name,
 .se-cinema__tab:focus-visible .se-cinema__tab-name {
   color: var(--se-text);
-}
-
-.se-cinema__tab:focus-visible {
-  outline: none;
 }
 
 .se-cinema__tab[aria-current] .se-cinema__tab-name {
@@ -587,11 +586,6 @@ html.se-cinema-on.se-takeover .has_takeover .home_page_gutter {
   opacity: 1;
   transform: translateY(-2px);
   box-shadow: none;
-}
-
-.se-cinema__shot:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 /* Price, call to action, wishlist */

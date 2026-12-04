@@ -80,11 +80,6 @@ html.se-community-profile [data-se-bar="links"] .se-profile-seg:hover {
   color: var(--se-text) !important;
 }
 
-html.se-community-profile .se-profile-seg:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 html.se-community-profile .se-profile-seg .se-duo {
   width: 16px;
   height: 16px;

@@ -261,7 +261,8 @@ html.se-store-reviews:not(#se-none) #container a:not([class*="btn_"]):hover {
 /* ---------- Narrow windows ---------- */
 
 @media (max-width: 1000px) {
-  html.se-store-reviews:not(#se-none) :is(#container, .image_block) {
+  html.se-store-reviews:not(#se-none) #container,
+  :where(html.se-store-reviews:not(#se-none)) .image_block:not(#se-none):not(#se-none):not(se-none) {
     grid-template-columns: minmax(0, 1fr);
   }
 

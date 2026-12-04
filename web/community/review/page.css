@@ -19,7 +19,8 @@
 
 /* !important: Steam's own rules (profilev2.css, profile_recommended.css) set background, margin,
    padding, width at equal or higher weight */
-html.se-community-review :is(#BG_bottom, .bluefade) {
+html.se-community-review #BG_bottom,
+:where(html.se-community-review) .bluefade:not(#se-none):not(se-none) {
   width: auto !important;
   min-height: 0 !important;
   margin: 0 !important;
@@ -624,11 +625,6 @@ html.se-community-review .review_app_actions a.general_btn:hover {
 
 html.se-community-review .review_app_actions a.general_btn:active {
   transform: scale(var(--se-press-scale));
-}
-
-html.se-community-review .review_app_actions a.general_btn:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 /* Steam's pixel icons give way to the theme's (::before, by the link's kind) */

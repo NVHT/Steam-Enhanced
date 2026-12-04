@@ -45,10 +45,10 @@
 
       for (const summary of rows.querySelectorAll(REVIEW)) {
         const html = summary.getAttribute('data-tooltip-html');
-        if (read.get(summary) === html && summary.querySelector(`:scope > .${WORDS}`)) continue;
+        const words = summary.querySelector(`:scope > .${WORDS}`);
+        if (read.get(summary) === html && words) continue;
         read.set(summary, html);
         const text = wordsOf(summary);
-        const words = summary.querySelector(`:scope > .${WORDS}`);
         if (words) dom.setText(words, text);
         else if (text) summary.append(dom.el('span', { class: WORDS, text }));
       }

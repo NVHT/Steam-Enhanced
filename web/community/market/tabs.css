@@ -216,7 +216,8 @@ html.se-community-market .market_tab_well_tab_active .my_market_header_count > s
  * open side's panel.
  */
 
-html.se-community-market #BG_bottom:has(> .se-mkt-tabs) :is(#myMarketTabs, .market_large_tab_well) {
+html.se-community-market #BG_bottom:has(> .se-mkt-tabs) #myMarketTabs,
+:where(html.se-community-market #BG_bottom:has(> .se-mkt-tabs)) .market_large_tab_well:not(#se-none):not(#se-none):not(.se-none):not(se-none) {
   display: none !important;
 }
 

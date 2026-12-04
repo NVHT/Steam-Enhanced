@@ -17,6 +17,9 @@
    * The store page's own settings (#application_config on most store pages; whichever element
    * carries them here): language, country, the signed-in user.
    */
+  // Not released yet: the newer field first, the older one for a game without it (grid.js too)
+  const comingSoon = (app) => Boolean(app.release?.is_coming_soon ?? app.is_coming_soon);
+
   const pageConfig = () => {
     const holder = (name) => document.getElementById('application_config') ?? document.querySelector(`[data-${name}]`);
     const read = (name) => {
@@ -210,7 +213,7 @@
       })),
       summary: `wishlist ${appids.length}, store items ${apps.length}, with tags ${tagged}, named ${names.size}, country ${country}`,
       onSale: apps.filter((app) => (app.best_purchase_option?.discount_pct ?? 0) > 0).length,
-      comingSoon: apps.filter((app) => app.release?.is_coming_soon || app.is_coming_soon).length,
+      comingSoon: apps.filter(comingSoon).length,
       tags: [...counts]
         .filter(([id]) => names.get(id))
         .map(([id, count]) => ({ name: names.get(id), count }))
@@ -218,5 +221,5 @@
     };
   };
 
-  web.parts.wishlistData = { load: loadWishlist };
+  web.parts.wishlistData = { load: loadWishlist, comingSoon };
 })();

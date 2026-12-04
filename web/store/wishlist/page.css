@@ -239,12 +239,6 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="own-notify"]:active {
   transform: scale(var(--se-press-scale));
 }
 
-html.se-store-wishlist:not(#se-none) [data-se-wl="own-share"]:focus-visible,
-html.se-store-wishlist:not(#se-none) [data-se-wl="own-notify"]:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 html.se-store-wishlist:not(#se-none) [data-se-wl="own-icon"] {
   flex: none;
   width: var(--se-icon-sm);

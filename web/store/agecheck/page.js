@@ -19,10 +19,7 @@
   'use strict';
   const web = window.__seWeb;
 
-  /*
-   * Every hashed class of the gate the page depends on, by part: this map is their only home.
-   * The page tags each part ([data-se-age~="<part>"]) and agecheck/page.css styles the parts.
-   */
+  // Every hashed class of the gate, by part (see the header): this map is their only home
   const ROLE = 'data-se-age';
   const PARTS = [
     ['stage', '.jGMVnjZbmZM-'],
@@ -42,7 +39,6 @@
   ];
   const SEL = Object.fromEntries(PARTS);
   const CAPSULE = `${SEL.stage} ${SEL.capsule} img`;
-  const DATE_ROW = SEL.dates;
   const LIST = ':scope > [role="listbox"]';
 
   /** The pill a list belongs to: the one that names it, else the open one, else the one before. */
@@ -63,7 +59,7 @@
       .then((urls) => dom.firstLoaded([...urls, capsule?.currentSrc || capsule?.src].filter(Boolean)))
       .then((url) => {
         if (!$.alive || !url) return;
-        dom.setVar(root, '--se-agecheck-art', `url("${url}")`);
+        dom.setVar(root, '--se-agecheck-art', dom.cssURL(url));
         $.mark(root, 'data-se-agecheck-art');
       });
 
@@ -91,7 +87,7 @@
 
     const sized = new Set();
     const sizeLists = () => {
-      for (const row of document.querySelectorAll(DATE_ROW)) {
+      for (const row of document.querySelectorAll(SEL.dates)) {
         for (const list of row.querySelectorAll(LIST)) {
           const pill = pillOf(list, row);
           if (!pill || pill.matches('[role="listbox"]')) continue;
@@ -102,7 +98,7 @@
       for (const list of sized) if (!list.isConnected) sized.delete(list);
     };
     sizeLists();
-    $.observe(sizeLists, { filter: (record) => Boolean(record.target.closest?.(DATE_ROW)) });
+    $.observe(sizeLists, { filter: (record) => Boolean(record.target.closest?.(SEL.dates)) });
     $.add(() => {
       for (const list of sized) list.style.removeProperty('--se-agecheck-drop-w');
       sized.clear();

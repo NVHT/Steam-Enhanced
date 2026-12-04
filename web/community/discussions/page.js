@@ -17,6 +17,7 @@
   const web = window.__seWeb;
 
   const profileKey = (href) => {
+    if (!href) return ''; // a link without an address: no profile, not this page's
     try {
       return new URL(href, location.href).pathname.replace(/\/+$/, '').toLowerCase();
     } catch {

@@ -334,7 +334,7 @@
   backdrop-filter: none !important;
 }
 
-.miniprofile_hover .miniprofile_detailssection:not(:has(.miniprofile_featuredcontainer)) {
+.miniprofile_hover .miniprofile_detailssection:not(#se-none):not(:has(.miniprofile_featuredcontainer)) {
   display: none;
 }
 

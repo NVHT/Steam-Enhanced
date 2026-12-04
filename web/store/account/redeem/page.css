@@ -264,7 +264,8 @@ html.se-store-redeem:not(#se-none) .wallet_card_image img {
 /* ---------- Narrow windows: one column ---------- */
 
 @media (max-width: 1000px) {
-  html.se-store-redeem:not(#se-none) :is(#main_content, .upsell_and_graphic) {
+  html.se-store-redeem:not(#se-none) #main_content,
+  :where(html.se-store-redeem:not(#se-none)) .upsell_and_graphic:not(#se-none):not(#se-none):not(se-none) {
     grid-template-columns: minmax(0, 1fr);
   }
 

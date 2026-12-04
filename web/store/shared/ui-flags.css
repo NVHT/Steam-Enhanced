@@ -46,7 +46,6 @@ html.se-store:not(#se-none) .ds_flag {
   height: auto !important;
   padding: var(--se-space-1) var(--se-space-3) !important;
   color: var(--se-white) !important;
-  font-family: inherit;
   font-size: var(--se-fs-xs) !important;
   font-weight: 700 !important;
   letter-spacing: .06em;
@@ -121,7 +120,9 @@ html.se-store:not(#se-none) .ds_flag.ds_owned_flag::before {
    higher weight; the theme's shared rules (web/store/account/page.css, web/store/agecheck/page.css,
    web/store/app/summary.css) set background, background-image, border, border-radius, box-shadow,
    display, height, padding, width with !important */
-html.se-store-rows:not(#se-none) :is([data-se-arrow], :is(.CarouselBtnLeft, .CarouselBtnRight)),
+html.se-store-rows:not(#se-none) [data-se-arrow],
+html.se-store-rows:not(#se-none) .CarouselBtnLeft,
+html.se-store-rows:not(#se-none) .CarouselBtnRight,
 html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .VideoRow > button,
 html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionCarousel .CarouselBtnLeft,
 html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionCarousel .CarouselBtnRight,
@@ -137,7 +138,6 @@ html.se-store-charts:not(#se-none) .YqWcdxOb1HQ- .lEUeKqj6qis- .V0nSJVwdJYU- {
   border: 0 !important;
   border-radius: 50% !important;
   background: var(--se-arrow-bg, var(--se-glass-btn)) !important;
-  background-image: none !important;
   backdrop-filter: var(--se-blur-chip);
   box-shadow: var(--se-arrow-ring, inset 0 0 0 1px var(--se-glass-btn-line), var(--se-glass-btn-shadow)) !important;
   cursor: pointer;
@@ -148,7 +148,9 @@ html.se-store-charts:not(#se-none) .YqWcdxOb1HQ- .lEUeKqj6qis- .V0nSJVwdJYU- {
 /* !important: Steam's own rules (salesectionfactory.css) set background at equal or higher weight;
    the theme's shared rules (web/store/account/page.css, web/store/agecheck/page.css,
    web/store/app/summary.css) set background with !important */
-html.se-store-rows:not(#se-none) :is([data-se-arrow], :is(.CarouselBtnLeft, .CarouselBtnRight)):hover,
+html.se-store-rows:not(#se-none) [data-se-arrow]:hover,
+html.se-store-rows:not(#se-none) .CarouselBtnLeft:hover,
+html.se-store-rows:not(#se-none) .CarouselBtnRight:hover,
 html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .VideoRow > button:not(:disabled):hover,
 html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionCarousel .CarouselBtnLeft:not(:disabled):hover,
 html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionCarousel .CarouselBtnRight:not(:disabled):hover,
@@ -167,7 +169,9 @@ html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionCarousel :is(.Carous
 }
 
 /* The chevron: a right-pointing corner, nudged to look centred. */
-html.se-store-rows:not(#se-none) :is([data-se-arrow], :is(.CarouselBtnLeft, .CarouselBtnRight))::before,
+html.se-store-rows:not(#se-none) [data-se-arrow]::before,
+html.se-store-rows:not(#se-none) .CarouselBtnLeft::before,
+html.se-store-rows:not(#se-none) .CarouselBtnRight::before,
 html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .VideoRow > button::before,
 html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionCarousel .CarouselBtnLeft::before,
 html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionCarousel .CarouselBtnRight::before,

@@ -403,11 +403,6 @@ html.se-community-sharedfile .guideTop .workshopItemControls .general_btn:active
   transform: scale(var(--se-press-scale));
 }
 
-html.se-community-sharedfile .guideTop .workshopItemControls .general_btn:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /* What Steam puts inside (spacers, its label wrappers) sits on the button's line: Steam sizes
    them on its own 30px line */
 /* !important: Steam's own rules (workshop_itemdetails.css) set height, line-height, margin,

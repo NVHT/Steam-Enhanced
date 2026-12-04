@@ -52,7 +52,7 @@
     const headIcon = el('img', { class: 'se-inv-head-icon', alt: '', 'aria-hidden': 'true' });
     const headName = el('h2', { class: 'se-inv-head-name' });
     const headCount = el('span', { class: 'se-inv-head-count' });
-    const head = el('div', { class: 'se-inv-head', 'data-se-inv-head': true }, [
+    const head = el('div', { class: 'se-inv-head' }, [
       headIcon,
       el('div', { class: 'se-inv-head-text' }, [headName, headCount]),
     ]);
@@ -76,6 +76,10 @@
 
     /* ---------- Tab counts ---------- */
 
+    // Marked again on each pass: one sweep on destroy, not an undo step per mark
+    $.add(() => {
+      for (const number of document.querySelectorAll('.games_list_tab_number[data-se-count]')) unmark(number, 'data-se-count');
+    });
     const tagCounts = () => {
       for (const number of document.querySelectorAll('.games_list_tab_number')) {
         const match = squash(number.textContent).match(COUNT);
@@ -166,7 +170,7 @@
       });
     }
 
-    const empty = el('div', { class: 'se-inv-empty', 'data-se-inv-empty': true }, [
+    const empty = el('div', { class: 'se-inv-empty' }, [
       el('span', { class: 'se-inv-empty-icon', 'aria-hidden': 'true' }),
       el('strong', { text: 'No item selected' }),
       el('span', { text: 'Pick an item to see its details, tags and actions.' }),

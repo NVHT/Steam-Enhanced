@@ -486,7 +486,7 @@ html.se-store-agecheck:not(#se-none) [data-se-age~="actions"] > button:hover {
 /* Disabled (no date picked yet): quiet, no press */
 html.se-store-agecheck:not(#se-none) [data-se-age~="actions"] > button:is(:disabled, [aria-disabled="true"]) {
   background: var(--se-surface-2) !important; /* beats the accent fill above */
-  color: var(--se-text-faint);
+  color: var(--se-text-faint) !important;
   cursor: not-allowed;
   transform: none;
 }

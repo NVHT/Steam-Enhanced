@@ -314,18 +314,6 @@ html.se-app-summary-on [data-se-owned-part] input[type="checkbox"] {
   display: none !important;
 }
 
-/* A section title in the strip or the features section: the strip's quieter heading size. */
-.se-app-summary__heading {
-  margin: 0;
-  color: var(--se-white);
-  font-family: inherit;
-  font-size: var(--se-fs-xl);
-  font-weight: 800;
-  letter-spacing: -.01em;
-  line-height: 1.25;
-  text-transform: none;
-}
-
 /* ---------- Highlights (left column, under the overview: app/highlights.js) ----------
  * The latest news and a curator you follow, side by side, flat on the strip (one alone takes
  * the row). Steam's own sections further down are hidden while their card shows.

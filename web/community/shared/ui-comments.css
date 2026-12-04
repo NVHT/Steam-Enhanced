@@ -4,7 +4,6 @@
 
 html.se-community-ui .commentthread_area {
   color: var(--se-text-dim);
-  font-family: var(--se-font);
 }
 
 /* !important: Steam's own rules (community_gamepad.css) set background, padding at equal or higher
@@ -309,11 +308,6 @@ html.se-community-ui .se-compose-tool:hover {
 
 html.se-community-ui .se-compose-tool:active {
   transform: scale(var(--se-press-scale));
-}
-
-html.se-community-ui .se-compose-tool:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 html.se-community-ui .se-compose-group {

@@ -211,7 +211,9 @@
       attributes: ['class', 'style'],
       filter: (record) => record.type !== 'attributes' || record.target.matches?.(MENU),
     });
-    life.listen(window, 'resize', dom.perFrame(alignMenu));
+    const align = dom.perFrame(alignMenu);
+    life.listen(window, 'resize', align);
+    life.add(align.cancel); // a resize's frame left over would put the menu's place back after destroy
     sync();
 
     return () => life.destroy();

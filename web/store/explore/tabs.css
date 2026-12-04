@@ -314,7 +314,6 @@ html.se-store-explore:not(#se-none) .bucket > h2 .right {
    above the card); the column stays clear. */
 html.se-store-explore:not(#se-none) .home_rightcol {
   background: none !important;
-  background-image: none !important;
 }
 
 /* ---------- Preview card (#tab_preview_container) ----------
@@ -457,7 +456,9 @@ html.se-store-explore:not(#se-none) #tab_preview_container .tags a {
  * buttons, sitting on the page under the block.
  */
 
-html.se-store-explore:not(#se-none) :is(.home_block_footer, [data-se-explore-tabs] :is(.tab_see_more, .see_more_link)) {
+html.se-store-explore:not(#se-none) .home_block_footer:not(.se-none),
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_see_more,
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .see_more_link {
   display: flex !important;
   flex-wrap: wrap;
   align-items: center;

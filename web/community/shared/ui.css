@@ -54,10 +54,11 @@ html.se-community-ui .responsive_page_content,
 html.se-community-ui .responsive_page_template_content {
   background-color: var(--se-bg) !important;
   color: var(--se-text-dim);
-  font-family: var(--se-font);
 }
 
-html.se-community-ui :is(.pagecontent, #BG_bottom, #mainContents) {
+:where(html.se-community-ui) .pagecontent:not(#se-none):not(se-none),
+html.se-community-ui #BG_bottom,
+html.se-community-ui #mainContents {
   background-color: transparent;
   background-image: none;
 }
@@ -385,7 +386,10 @@ html.se-community-ui .se-page-gap {
 
 /* !important: Steam's own rules (forums.css) set text-decoration at equal or higher weight;
    another rule in this file sets color with !important */
-html.se-community-ui :is(.commentthread_pagelink, .forum_paging_pagelink, .workshopBrowsePagingControls :is(.pagelink, .page_current)) {
+html.se-community-ui .commentthread_pagelink:not(.se-none),
+html.se-community-ui .forum_paging_pagelink:not(.se-none),
+html.se-community-ui .workshopBrowsePagingControls .pagelink,
+html.se-community-ui .workshopBrowsePagingControls .page_current {
   display: inline-flex;
   align-items: center;
   justify-content: center;

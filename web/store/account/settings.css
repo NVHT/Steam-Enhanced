@@ -18,14 +18,6 @@ html.se-store-account:not(#se-none) .se-account-card .account_settings_container
   font: var(--se-type-body-lg) !important;
 }
 
-html.se-store-account:not(#se-none) .se-account-card .account_settings_container .half,
-html.se-store-account:not(#se-none) .se-account-card .account_settings_container .content_two_column {
-  width: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  float: none !important;
-}
-
 html.se-store-account:not(#se-none) .se-account-card .account_settings_container h2 {
   display: flex;
   align-items: center;
@@ -207,6 +199,8 @@ html.se-store-account:not(#se-none) .se-account-card .account_settings_container
   box-shadow: none;
 }
 
+html.se-store-account:not(#se-none) .se-account-card .account_settings_container .half,
+html.se-store-account:not(#se-none) .se-account-card .account_settings_container .content_two_column,
 html.se-store-account:not(#se-none) .se-account-card .account_settings_container .preference_row > * {
   width: auto !important;
   margin: 0 !important;

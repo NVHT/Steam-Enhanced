@@ -124,6 +124,17 @@
       if (help) {
         $.mark(help, 'data-se-compose-help');
         $.mark(help, 'data-tooltip-text', dom.squash(help.textContent));
+        // Steam's own link: the tooltip bound here goes with the theme (tooltip.js binds under
+        // .tooltip and keeps its state in data), unless Steam had given it one first
+        if (!help.hasAttribute('title')) $.add(() => help.removeAttribute('title')); // tip()'s fallback
+        const $J = window.$J;
+        if ($J && !$J(help).data('tooltip.settings')) {
+          $.add(() => {
+            try {
+              $J(help).unbind('.tooltip').removeData(['tooltip.settings', 'tooltip.id', 'tooltip.element']);
+            } catch { /* Steam's jQuery gone or changed: the link keeps a tip with no text */ }
+          });
+        }
       }
       tip([...row.querySelectorAll('[data-tooltip-text]'), help].filter(Boolean));
 

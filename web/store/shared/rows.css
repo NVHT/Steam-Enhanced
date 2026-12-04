@@ -344,14 +344,11 @@ html.se-store-rows:not(#se-none) [data-se-price-bar] {
   background: none;
   box-shadow: none;
   pointer-events: none;
+  transition: translate var(--se-dur-slow) var(--se-ease);
 }
 
 html.se-store-rows:not(#se-none) [data-se-slot]:hover [data-se-price-bar] {
   translate: 0 -3px;
-}
-
-html.se-store-rows:not(#se-none) [data-se-price-bar] {
-  transition: translate var(--se-dur-slow) var(--se-ease);
 }
 
 /* A price moved into the art box rides its bottom-right corner. */
@@ -553,7 +550,6 @@ html.se-store-rows:not(#se-none) [data-se-tile] .prepurchase_tag {
   top: auto !important;
   z-index: var(--se-z-over-steam);
   height: 20px;
-  padding: 0 var(--se-space-2) 0 var(--se-space-5) !important;
   background-color: var(--se-glass-chip) !important;
   background-position: 8px center !important;
   backdrop-filter: var(--se-blur-chip);
@@ -672,6 +668,7 @@ html.se-store-rows:not(#se-none) .UcrgejVf5aA- > svg {
 
 html.se-store-rows:not(#se-none) .UcrgejVf5aA- ._3bO01VgrZH0- {
   margin: 0;
+  color: var(--se-white); /* the label keeps white text; only the icon takes the kind's colour */
 }
 
 html.se-store-rows:not(#se-none) .UcrgejVf5aA-.qKiMR-l-sSM- {
@@ -688,11 +685,6 @@ html.se-store-rows:not(#se-none) .UcrgejVf5aA-.Bwzkt-xJYHk- {
 
 html.se-store-rows:not(#se-none) .UcrgejVf5aA-:is(.hEMzwaA6L4s-, .ba1bCn8blyk-) {
   color: var(--se-text-muted);
-}
-
-/* The label keeps white text; only the icon takes the kind's colour. */
-html.se-store-rows:not(#se-none) .UcrgejVf5aA- ._3bO01VgrZH0- {
-  color: var(--se-white);
 }
 
 /* Classic flags (.ds_flag) in the rows and calendar (look: shared/ui.css). Discounts & Events places its own (front/sections.css). */
@@ -744,11 +736,4 @@ html.se-store-rows:not(#se-none) #content_none,
 html.se-store-rows:not(#se-none) #content_callout,
 html.se-store-rows:not(#se-none) #content_login {
   display: none !important;
-}
-
-/* Reduced motion: the pulse holds still */
-@media (prefers-reduced-motion: reduce) {
-  html.se-store-rows:not(#se-none) [data-se-tile] .broadcast_live_stream_icon::before {
-    animation: none;
-  }
 }

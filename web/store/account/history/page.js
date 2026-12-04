@@ -25,12 +25,6 @@
     if (!body) return () => {};
 
     const $ = dom.scope();
-    const added = [];
-    const marked = [];
-    const mark = (node, name, value = '') => {
-      dom.mark(node, name, value);
-      marked.push([node, name]);
-    };
 
     /* ---------- Rows ---------- */
 
@@ -39,24 +33,23 @@
       const lines = cell ? [...cell.children].filter((child) => child.matches('div') && !child.hasAttribute(dom.OWN)) : [];
       if (lines.length <= ITEMS_SHOWN + 1) return; // folding one line away saves nothing
       const rest = lines.length - ITEMS_SHOWN;
-      for (const line of lines.slice(ITEMS_SHOWN)) mark(line, 'data-se-history-extra');
+      for (const line of lines.slice(ITEMS_SHOWN)) $.mark(line, 'data-se-history-extra');
       const more = dom.el('button', { class: 'se-history-more', type: 'button', 'aria-expanded': 'false', text: `+${rest} more` });
       more.addEventListener('click', (event) => {
         event.stopPropagation(); // rows open Steam's help page on click
         const open = more.getAttribute('aria-expanded') !== 'true';
         more.setAttribute('aria-expanded', String(open));
         more.textContent = open ? 'Show less' : `+${rest} more`;
-        if (open) mark(cell, 'data-se-history-open');
+        if (open) $.mark(cell, 'data-se-history-open');
         else dom.unmark(cell, 'data-se-history-open');
       });
-      added.push(more);
-      cell.append(more);
+      cell.append($.owned(more));
     };
 
     const tagChange = (row) => {
       const cell = row.querySelector('td.wht_wallet_change');
       const text = dom.squash(cell?.textContent);
-      if (text) mark(cell, 'data-se-history-change', /^[+＋]/.test(text) ? 'up' : 'down');
+      if (text) $.mark(cell, 'data-se-history-change', /^[+＋]/.test(text) ? 'up' : 'down');
     };
 
     const view = mountTable(dom, $, {
@@ -79,13 +72,11 @@
       countText: (total) => `${total} transactions`,
     });
 
-    mark(document.documentElement, 'data-se-history-ready');
+    $.mark(document.documentElement, 'data-se-history-ready');
 
     return () => {
       $.destroy();
       view.destroy();
-      for (const [node, name] of marked.reverse()) dom.unmark(node, name);
-      for (const node of added.reverse()) node.remove();
     };
   });
 })();

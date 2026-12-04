@@ -383,11 +383,6 @@ a.se-app-purchase__set-more:hover {
   filter: brightness(1.1);
 }
 
-.se-app-purchase__button:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /* ---------- DLC capsules (left, under the rows) ---------- */
 
 .se-app-dlc {

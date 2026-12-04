@@ -386,7 +386,6 @@ html.se-store-awards:not(#se-none) .vote_category_ctn {
   outline: 0 !important;
   border-radius: var(--se-radius-card);
   background: var(--se-surface) !important;
-  background-image: none !important;
   box-shadow: var(--se-elevation-2);
 }
 

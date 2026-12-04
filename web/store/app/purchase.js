@@ -540,11 +540,9 @@
     };
     sync();
     life.observe(sync);
-    let alive = true;
-    ownedLoaded.then(() => alive && sync());
+    ownedLoaded.then(() => life.alive && sync());
 
     return () => {
-      alive = false;
       life.destroy();
       buy.remove();
       dlc.remove();

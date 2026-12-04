@@ -19,7 +19,6 @@ html.se-store-account:not(#se-none) .se-account-card .account_settings_container
 
 /* Steam backs the open dropdown with a dark box and a black rule under the trigger */
 html.se-store-account:not(#se-none) .se-account-card .account_settings_container .dselect_container:not(.se-none),
-html.se-store-account:not(#se-none) .se-account-card .account_settings_container .dselect_container.active,
 html.se-store-account:not(#se-none) .se-account-card .account_settings_container .dselect_container .dropcontainer {
   border: 0 !important;
   background: none !important;

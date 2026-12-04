@@ -105,12 +105,6 @@ html.se-store:not(#se-none) .game_hover_box .hover_tag_row {
   margin-top: var(--se-space-2);
 }
 
-/* !important: the theme's shared rules (web/store/shared/modals.css) set background with !important */
-html.se-store:not(#se-none) .game_hover_box .hover_tag_row .app_tag {
-  background: var(--se-chip-bg) !important;
-  line-height: 24px;
-}
-
 /* Friends who own it: rounded avatars. */
 html.se-store:not(#se-none) .game_hover_box .hover_friends_blocks img,
 html.se-store:not(#se-none) .game_hover_box .friend_blocks_row img {

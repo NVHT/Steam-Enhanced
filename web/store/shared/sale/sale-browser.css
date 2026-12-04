@@ -91,7 +91,6 @@ html.se-store:not(#se-none) .sale_item_browser .wvR9NvCjhik- {
   background: none !important;
   box-shadow: none !important;
   color: var(--se-text-dim) !important;
-  font-family: inherit;
   font-size: var(--se-fs-base);
   font-weight: 600 !important;
   letter-spacing: 0;
@@ -208,7 +207,6 @@ html.se-store:not(#se-none) .sale_item_browser .DUihfqC0e9s- .DialogInput {
   background: var(--se-field) !important;
   box-shadow: var(--se-edge) !important;
   color: var(--se-text) !important;
-  font-family: inherit;
   font-size: var(--se-fs-base) !important;
   outline: 0;
   transition: box-shadow var(--se-dur);
@@ -303,10 +301,8 @@ html.se-store:not(#se-none) .sale_item_browser button._1sCZkpPvEB8- {
   border: 0;
   border-radius: var(--se-radius-control);
   background: var(--se-surface-2) !important;
-  background-image: none;
   box-shadow: var(--se-edge);
   color: var(--se-text);
-  font-family: inherit;
   font-size: var(--se-fs-base);
   font-weight: 600;
   letter-spacing: 0;

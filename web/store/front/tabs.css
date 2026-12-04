@@ -78,7 +78,6 @@ html.se-store-front:not(#se-none) [data-se-tabs] .home_tab_button .tab_content {
 
 html.se-store-front:not(#se-none) [data-se-tabs] .home_tab_button:is(:hover, :focus-visible) {
   color: var(--se-text) !important;
-  outline: none;
 }
 
 html.se-store-front:not(#se-none) [data-se-tabs] .home_tab_button.active {
@@ -171,7 +170,6 @@ html.se-store-front:not(#se-none) .se-tabs__more:is(:hover, :focus-visible) {
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
   color: var(--se-white);
-  outline: none;
 }
 
 
@@ -622,11 +620,6 @@ html.se-store-front:not(#se-none) #tab_preview_container .tab_preview .tags:not(
   display: none;
 }
 
-html.se-store-front:not(#se-none) #tab_preview_container .tab_preview .tags > a {
-  color: var(--se-text-dim) !important;
-  transition: color var(--se-dur), background-color var(--se-dur);
-}
-
 html.se-store-front:not(#se-none) #tab_preview_container .tab_preview .tags > a:hover {
   background: var(--se-white-12) !important;
 }
@@ -681,7 +674,6 @@ html.se-store-front:not(#se-none) .se-tabs__view {
 
 html.se-store-front:not(#se-none) .se-tabs__view:is(:hover, :focus-visible) {
   filter: brightness(1.1);
-  outline: none;
 }
 
 

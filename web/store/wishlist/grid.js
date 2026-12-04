@@ -34,7 +34,7 @@
   const price = (app) => app.best_purchase_option ?? null;
   const cents = (app) => (app.is_free ? 0 : num(price(app)?.final_price_in_cents));
   const discount = (app) => num(price(app)?.discount_pct);
-  const comingSoon = (app) => Boolean(app.release?.is_coming_soon ?? app.is_coming_soon);
+  const { comingSoon } = web.parts.wishlistData; // data.js, listed before
   const released = (app) => num(app.release?.steam_release_date);
   const review = (app) => app.reviews?.summary_filtered ?? null;
 

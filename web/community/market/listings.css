@@ -402,12 +402,6 @@ html.se-community-market:not(#se-none) :is(.market_listing_their_price, .market_
   text-align: right !important;
 }
 
-html.se-community-market .market_listing_table_header .market_listing_num_listings,
-html.se-community-market .market_listing_table_header .market_listing_their_price {
-  color: inherit;
-  font: inherit;
-}
-
 /* "Starting at:" as a caption over the price */
 html.se-community-market:not(#se-none) .market_listing_row :is(.market_listing_their_price, .market_listing_my_price) .market_table_value {
   display: block;

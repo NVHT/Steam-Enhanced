@@ -33,7 +33,7 @@
   const web = window.__seWeb;
 
   web.define((dom) => {
-    const { scope, tagPrice, untagPrices, setVar } = dom;
+    const { scope, tagPrice, untagPrice, setVar } = dom;
     const life = scope();
 
     const PRICE = '.StoreSalePriceWidgetContainer';
@@ -98,7 +98,7 @@
      * never moves when the row slides (only the tray inside it does), so measuring it is stable.
      */
     const measurePull = (carousel, slide) => {
-      const column = carousel.closest('[data-se-wide]');
+      const column = carousel.closest('[data-se-column]');
       const wrapper = carousel.querySelector('.carousel__slider-tray-wrapper');
       // A slide can hold several cards (event rows: a grid of three): the gutters are the first
       // card's at the start and the last card's at the end.
@@ -120,7 +120,7 @@
 
     /** A section title's label box, moved so the title starts on the column's edge. */
     const measureTitle = (header) => {
-      const column = header.closest('[data-se-wide]');
+      const column = header.closest('[data-se-column]');
       const label = header.closest('.SaleSectionLabelCtn');
       if (!column || !label) return null;
       const dx = header.getBoundingClientRect().left - column.getBoundingClientRect().left;
@@ -204,7 +204,8 @@
 
     return () => {
       life.destroy();
-      untagPrices();
+      // Its own prices only: the nav's and other features' stay tagged
+      for (const price of document.querySelectorAll(PRICE)) if (!price.closest(NAV)) untagPrice(price);
       document.querySelectorAll('[data-se-dlc]').forEach((node) => node.removeAttribute('data-se-dlc'));
       document.querySelectorAll(`[${ACT}]`).forEach((node) => node.removeAttribute(ACT));
       for (const node of document.querySelectorAll('.CarouselBtnLeft, .CarouselBtnRight')) {

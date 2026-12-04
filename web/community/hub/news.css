@@ -229,10 +229,6 @@ html.se-community-hub .se-hub-reader {
     box-shadow: inset 0 0 0 1px var(--se-accent-line), var(--se-shadow-sm);
   }
 
-  html.se-community-hub #AppHubCards[data-se-hub-news] .Announcement_Card:focus-visible {
-    outline: var(--se-focus-outline);
-    outline-offset: var(--se-focus-offset);
-  }
 }
 
 /* ---------- Reader ---------- */
@@ -322,11 +318,6 @@ html.se-community-hub .se-hub-reader__open:hover {
 
 html.se-community-hub .se-hub-reader__open:active {
   transform: scale(var(--se-press-scale));
-}
-
-html.se-community-hub .se-hub-reader__open:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 /* The post: Steam's own markup, styled by hub/page.css's post rules, at reading size */

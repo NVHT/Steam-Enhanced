@@ -20,7 +20,7 @@
 
   const findCarousel = () => document.querySelector('.gamehighlight_desktopcarousel');
 
-  const squash = (text) => (text ?? '').replace(/\s+/g, ' ').trim();
+  const { squash } = web.dom; // web/shared/dom.js, loaded first
   const pickString = (object, keys) => keys.map((key) => object?.[key]).find((value) => typeof value === 'string' && value.trim()) ?? '';
 
   const propsTrailers = (carousel) => {

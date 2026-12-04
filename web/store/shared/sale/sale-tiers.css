@@ -38,7 +38,6 @@ html.se-store:not(#se-none) .PFP2RDjCi0w-,
 html.se-store:not(#se-none) [data-se-hcard] {
   overflow: hidden;
   color: var(--se-text-dim);
-  font-family: inherit;
 }
 
 /* Screenshot: the top of the card, its corners clipped by the card. */

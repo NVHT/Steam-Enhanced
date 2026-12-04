@@ -497,7 +497,6 @@ html.se-store-ssa:not(#se-none) .se-ssa-card > br + br {
 /* Bold run-in headings inside the text ("Right to Know.") */
 html.se-store-ssa:not(#se-none) .se-ssa-card > b,
 html.se-store-ssa:not(#se-none) .se-ssa-card > strong {
-  color: var(--se-text);
   font-weight: 700;
 }
 

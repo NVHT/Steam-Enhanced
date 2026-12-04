@@ -43,11 +43,14 @@ html.se-store #StoreTemplate {
 
 /* !important: Steam's own rules (home_gamepad.css, store.css) set max-width, width at equal or
    higher weight; the theme's shared rules (web/store/awards/results.css, web/store/dlc/page.css,
-   web/store/legal/legal.css) set margin-inline, max-width, width with !important */
+   web/store/legal/legal.css) set margin-inline, max-width, width with !important. With any other
+   centered page column shared/nav.js finds ([data-se-column]: React pages, hubs, sale pages), whose
+   max-width can also come inline (web/store/app/about.css, web/store/charts/page.css) */
 html.se-store body.v6 .page_content,
 html.se-store body.v6.narrowstore .page_content,
 html.se-store div#store_header .content,
-html.se-store .widestore div#store_header .content {
+html.se-store .widestore div#store_header .content,
+html.se-store [data-se-column] {
   box-sizing: border-box;
   width: var(--se-page-width) !important;
   max-width: none !important;
@@ -57,17 +60,6 @@ html.se-store .widestore div#store_header .content {
 /* !important: Steam's own rules (store.css) set min-width at equal or higher weight */
 html.se-store div#store_header {
   min-width: 0 !important;
-}
-
-/* Any other centered page column shared/nav.js finds (React pages, hubs, sale pages). */
-/* !important: the theme's shared rules (web/store/app/about.css, web/store/awards/results.css,
-   web/store/charts/page.css) set margin-inline, width with !important; max-width can come inline from
-   Steam's markup or scripts */
-html.se-store [data-se-wide] {
-  box-sizing: border-box;
-  width: var(--se-page-width) !important;
-  max-width: none !important;
-  margin-inline: auto !important;
 }
 
 /* Hub pages built from the front page's section blocks (sales, tags, genres...). */
@@ -99,17 +91,8 @@ html.se-store [data-se-nav="bar"] {
 }
 
 /* ---------- Tooltips ----------
- * Steam's store tooltips (store.css .store_tooltip: light grey box) as the theme's dark popover,
- * on every store page.
+ * Links in Steam's store tooltips; the box itself is ui.css's Tooltips.
  */
-html.se-store:not(#se-none) .store_tooltip {
-  max-width: 300px;
-  padding: var(--se-space-2) var(--se-space-3);
-  color: var(--se-text);
-  font-size: var(--se-fs-sm);
-  line-height: 1.45;
-}
-
 html.se-store:not(#se-none) .store_tooltip a {
   color: var(--se-accent);
 }

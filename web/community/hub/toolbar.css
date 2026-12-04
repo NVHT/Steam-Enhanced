@@ -168,11 +168,6 @@ html.se-community-hub:not(#se-none) .se-hub-toolbar [data-se-hub-help]:not(#se-n
   transform: scale(var(--se-press-scale));
 }
 
-html.se-community-hub:not(#se-none) .se-hub-toolbar [data-se-hub-help]:not(#se-none):focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /* One row height: the dropdowns match the chips' track and the help button */
 html.se-community-hub .se-hub-toolbar .se-select__button {
   height: var(--se-hub-toolbar-h);
@@ -182,11 +177,6 @@ html.se-community-hub .se-hub-toolbar .se-select__button {
 /* !important: display can come inline from Steam's markup or scripts */
 html.se-community-hub [data-se-hub-help] > * {
   display: contents !important;
-}
-
-html.se-community-hub .se-hub-sort__chip:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 html.se-community-hub .se-hub-sort__chip:active {

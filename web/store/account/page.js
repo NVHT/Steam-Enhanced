@@ -90,6 +90,8 @@
     setIcon(node, name);
     return node;
   };
+  // The phone and Family View pages' icons too (listed after this file, on account pages alone)
+  web.parts.accountIcon = icon;
 
   const pick = (table, text) => table.find(([test]) => test.test(text))?.[1];
 

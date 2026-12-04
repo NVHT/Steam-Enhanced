@@ -52,11 +52,6 @@ html:not(#se-none) [data-se-select-native]:not(#se-none) {
   transform: scale(var(--se-press-scale));
 }
 
-.se-select__button:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 .se-select__button:disabled {
   opacity: var(--se-btn-disabled-opacity);
   cursor: default;
@@ -333,15 +328,4 @@ html:is(.se-store, .se-community) :is(div.filterselect_options div.option, div.d
 :where(html:is(.se-store, .se-community) .dselect_container .dropcontainer li) a.highlighted_selection:not(#se-none):not(.se-none):not(.se-none) {
   background: var(--se-accent-surface) !important;
   color: var(--se-white) !important;
-}
-
-:where(html:is(.se-store, .se-community) div.filterselect_options) div.option:not(#se-none):not(.se-none):focus-visible,
-:where(html:is(.se-store, .se-community) div.dayselect_options) div.option:not(#se-none):not(.se-none):focus-visible,
-:where(html:is(.se-store, .se-community) #quicklistselect_options) .option:not(#se-none):not(.se-none):not(se-none):focus-visible,
-:where(html:is(.se-store, .se-community) #quicklistselect_options) .popup_menu_item:not(#se-none):not(.se-none):not(se-none):focus-visible,
-:where(html:is(.se-store, .se-community) #blotter_appselect_app_options) .option:not(#se-none):not(.se-none):not(se-none):focus-visible,
-:where(html:is(.se-store, .se-community) .dselect_container .dropcontainer li) a:not(#se-none):not(.se-none):not(.se-none):focus-visible,
-:where(html:is(.se-store, .se-community) #inventory_more_droplist) a:not(#se-none):not(.se-none):not(.se-none):focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: calc(-1 * var(--se-focus-offset));
 }
