@@ -126,7 +126,7 @@
       if (!box || box.nodeType !== 1) return;
       const state = bars.get(box) || start(box);
       // An outer box's scroll moves the inner boxes on screen
-      for (const other of bars.values()) if (other !== state && box.contains(other.box)) other.dirty = true;
+      for (const other of bars.values()) if (other !== state && !other.dirty && box.contains(other.box)) other.dirty = true;
       state.live = true;
       arm(state);
       schedule();
@@ -227,8 +227,8 @@
         ratio: total / Math.max(1, metrics.track - metrics.length),
       };
       el.addEventListener('pointermove', onMove);
-      el.addEventListener('pointerup', onUp);
-      el.addEventListener('pointercancel', onUp);
+      el.addEventListener('pointerup', endDrag);
+      el.addEventListener('pointercancel', endDrag);
     };
 
     const onMove = (event) => {
@@ -241,8 +241,8 @@
       if (!drag) return;
       const { el, state } = drag;
       el.removeEventListener('pointermove', onMove);
-      el.removeEventListener('pointerup', onUp);
-      el.removeEventListener('pointercancel', onUp);
+      el.removeEventListener('pointerup', endDrag);
+      el.removeEventListener('pointercancel', endDrag);
       el.removeAttribute('data-drag');
       state.drag = false;
       drag = null;
@@ -250,7 +250,6 @@
       arm(state);
     };
 
-    const onUp = () => endDrag();
 
     const onResize = () => {
       for (const state of bars.values()) state.dirty = true;
@@ -265,11 +264,9 @@
       win.removeEventListener('resize', onResize);
       endDrag();
       settle.disconnect();
-      frame = 0;
       for (const state of [...bars.values()]) drop(state);
       resized.disconnect();
       layer?.remove();
-      layer = null;
     };
   };
 

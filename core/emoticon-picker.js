@@ -124,11 +124,7 @@
     const r = root.getBoundingClientRect();
     for (let node = root.parentElement, i = 0; node && node !== document.body && i < FRAME_CLIMB; node = node.parentElement, i++) {
       const p = node.getBoundingClientRect();
-      const hugs =
-        Math.abs(p.left - r.left) <= FRAME_SLACK &&
-        Math.abs(p.right - r.right) <= FRAME_SLACK &&
-        Math.abs(p.top - r.top) <= FRAME_SLACK &&
-        Math.abs(p.bottom - r.bottom) <= FRAME_SLACK;
+      const hugs = ['left', 'right', 'top', 'bottom'].every((k) => Math.abs(p[k] - r[k]) <= FRAME_SLACK);
       if (!hugs) break;
       SE.mark(node, FRAME);
     }
@@ -258,7 +254,7 @@
     return src.replace(/\/economy\/emoticon\//, '/economy/emoticonlarge/');
   };
 
-  // A large copy that fails falls back to the small one
+  // A large copy that fails falls back to the small one (the preview's and the sharpened tiles')
   const onPreviewError = (event) => {
     const small = event.target.__seSmall;
     if (small && event.target.getAttribute('src') !== small) event.target.src = small;
@@ -402,16 +398,11 @@
         if (img.__seSmall) continue;
         img.__seSmall = img.getAttribute('src');
         sharpened.add(img);
-        img.addEventListener('error', onLargeError, { once: true });
+        img.addEventListener('error', onPreviewError, { once: true });
         img.loading = 'lazy';
         img.src = img.__seSmall.replace('/economy/emoticon/', '/economy/emoticonlarge/');
       }
     }
-  };
-
-  const onLargeError = (event) => {
-    const img = event.target;
-    if (img.__seSmall) img.src = img.__seSmall;
   };
 
   /*
@@ -491,7 +482,7 @@
     if (opening) markFrames(root);
     SE.mark(root, ROOT);
     addFoot(root);
-    if (opening) requestAnimationFrame(() => root.isConnected && place(root));
+    if (opening) requestAnimationFrame(() => !dead && root.isConnected && place(root));
 
     // Steam's emoticons only: the theme's pane and rail show emoticons too
     const arts = [...root.querySelectorAll(ART)].filter((img) => !img.closest(`.${FOOT}, .${RAIL}, .${GROUP}`)).slice(0, ART_LIMIT);
@@ -746,7 +737,7 @@
     const jump = known.labels.get(jumpTo.get(root));
     if (jump) {
       jumpTo.delete(root);
-      requestAnimationFrame(() => jump.isConnected && jump.scrollIntoView({ block: 'start' }));
+      requestAnimationFrame(() => !dead && jump.isConnected && jump.scrollIntoView({ block: 'start' }));
     }
     // Read after filing: the labels moved are part of the list's shape
     known.shape = `${list.childElementCount}|${namesVersion}`;
@@ -860,7 +851,7 @@
       grouped.clear();
       jumpTo.clear();
       for (const img of sharpened) {
-        img.removeEventListener('error', onLargeError);
+        img.removeEventListener('error', onPreviewError);
         img.src = img.__seSmall;
         delete img.__seSmall;
       }

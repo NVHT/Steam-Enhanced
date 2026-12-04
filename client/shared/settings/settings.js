@@ -53,9 +53,13 @@
   // A multi setting's choices on, in the schema's order
   const ordered = (item, value) => item.values.map((c) => c.v).filter((v) => value.includes(v));
 
+  // What's kept, parsed once and kept until a write here or another window's (the storage
+  // event): every get() reads it. Read-only: callers that change values take current()'s copy
+  let cached = null;
   const read = () => {
+    if (cached) return cached;
     const saved = run(() => JSON.parse(localStorage.getItem(KEY)));
-    return saved && typeof saved === 'object' ? saved : {};
+    return (cached = saved && typeof saved === 'object' ? saved : {});
   };
 
   const get = (key) => {
@@ -77,10 +81,20 @@
     const kept = {};
     const client = [];
     const web = [];
+    // A multi setting with `hide` (a selector, % for the choice; or a selector per choice): the
+    // choices off go, in client windows
+    const hide = [];
     for (const item of SCHEMA) {
       let value = values[item.key];
       if (!valid(item, value) || same(value, item.def)) value = item.def;
       else kept[item.key] = value;
+      if (item.type === 'multi' && item.hide && kept[item.key]) {
+        for (const choice of item.values) {
+          if (kept[item.key].includes(choice.v)) continue;
+          const selector = typeof item.hide === 'string' ? item.hide.replace('%', choice.v) : item.hide[choice.v];
+          if (selector) hide.push(selector);
+        }
+      }
       const file = item.values.find((choice) => choice.v === value)?.file;
       if (!file) continue;
       if (item.scope !== 'web') client.push(file);
@@ -94,17 +108,6 @@
     if (kept.palette) {
       const colors = paletteColors(kept);
       vars = Object.fromEntries(PALETTE_TOKENS.map(({ key, token }) => [token, colors[key]]));
-    }
-    // A multi setting with `hide` (a selector, % for the choice): the choices off go, in client windows
-    const hide = [];
-    for (const item of SCHEMA) {
-      if (item.type !== 'multi' || !item.hide || !kept[item.key]) continue;
-      for (const choice of item.values) {
-        if (kept[item.key].includes(choice.v)) continue;
-        // `hide`: a selector, % for the choice; or a selector per choice
-        const selector = typeof item.hide === 'string' ? item.hide.replace('%', choice.v) : item.hide[choice.v];
-        if (selector) hide.push(selector);
-      }
     }
     return { values: kept, client, web, vars, hide };
   };
@@ -121,16 +124,18 @@
     run(() => window.__seClient?.applyOptions?.());
     syncTiers();
     for (const fn of listeners) run(fn);
-    if (MAIN) sendToWeb();
+    if (MAIN) toPages(SEND, forWeb());
   }
 
   // unasked: only the defaults' stylesheets, kept before Millennium answered migrate() (below); the
   // next write, a user's change included, drops the mark
   const write = (values, unasked = false) => {
     run(() => localStorage.setItem(KEY, JSON.stringify({ ...pack(values), ...(unasked ? { unasked } : null) })));
+    cached = null;
     changed();
   };
 
+  // A copy of the values: callers may change it
   const current = () => ({ ...(read().values || {}) });
 
   const set = (key, value) => {
@@ -170,7 +175,9 @@
   };
 
   const onStorage = (event) => {
-    if (event.key === KEY) changed();
+    if (event.key !== KEY && event.key !== null) return; // null: storage cleared
+    cached = null;
+    changed();
   };
   addEventListener('storage', onStorage);
 
@@ -223,10 +230,6 @@
   function toPages(message, data) {
     listen();
     for (const browser of browsers()) run(() => browser.PostMessage(message, data));
-  }
-
-  function sendToWeb() {
-    toPages(SEND, forWeb());
   }
 
   /* ---------- First run: Millennium's old Conditions (main window) ---------- */

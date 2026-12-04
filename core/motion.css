@@ -20,7 +20,7 @@
   [data-se-ts-appear],
   [data-se-ts-leave],
   .V7RuDNUxhxoBRaiGWbk3B ._1IbFazcMmDTDEKFF0UG34d [role="row"] > *,
-  html[data-se-shelf-hot] ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d,
+  ._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot] ._2sGn0cBsD44TjnUIh-lx9d, /* shelf-hover.js marks the popover */
   .se-menu {
     animation: none !important;
   }
@@ -138,7 +138,8 @@
 /*
  * Keyboard focus on the theme's own controls in the client windows (the web's counterpart is
  * web/shared/base.css): one ring, from the focus tokens. A control that draws focus another way
- * (a field's edge) sets its own rule; this is the floor for every other one.
+ * (a field's edge) sets its own rule; this is the floor for every other one. One that wants the
+ * ring inside (in a clipped strip or a tight list) sets --se-ring-offset while focused.
  */
 button:not(.se-none):is([class^="se-"], [class*=" se-"], [data-se-own]):focus-visible,
 a:not(.se-none):is([class^="se-"], [class*=" se-"], [data-se-own]):focus-visible,
@@ -150,5 +151,5 @@ summary:not(.se-none):is([class^="se-"], [class*=" se-"], [data-se-own]):focus-v
 [role="option"]:is([class^="se-"], [class*=" se-"], [data-se-own]):focus-visible,
 [tabindex]:is([class^="se-"], [class*=" se-"], [data-se-own]):focus-visible {
   outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
+  outline-offset: var(--se-ring-offset, var(--se-focus-offset));
 }

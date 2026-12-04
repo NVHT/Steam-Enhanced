@@ -41,10 +41,7 @@
   color: var(--se-label-color);
 }
 
-.se-mn-head:empty {
-  display: none;
-}
-
+.se-mn-head:empty,
 .se-mn-body:empty {
   display: none;
 }
@@ -201,10 +198,6 @@
   color: var(--se-text-faint);
 }
 
-.se-mn-row:hover .se-mn-value {
-  color: var(--se-text-muted);
-}
-
 /* A label with its segmented control */
 .se-mn-field {
   display: flex;
@@ -237,9 +230,5 @@
   margin-top: var(--se-space-1);
   padding-top: var(--se-space-1);
   border-top: 1px solid var(--se-divider);
-}
-
-.se-mn-foot .se-mn-row {
-  width: 100%;
 }
 

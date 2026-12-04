@@ -89,13 +89,14 @@
     const walk = (value, depth) => {
       if (!value || typeof value !== 'object' || seen.has(value) || depth > 3) return;
       seen.add(value);
-      if (Number(value.appid) && 'completed' in value) {
-        if (!found.has(Number(value.appid))) found.set(Number(value.appid), value);
+      const id = Number(value.appid);
+      if (id && 'completed' in value) {
+        if (!found.has(id)) found.set(id, value);
         return;
       }
       const children = Array.isArray(value)
         ? value
-        : typeof value.values === 'function' && !(value instanceof String)
+        : typeof value.values === 'function'
           ? run(() => [...value.values()]) || Object.values(value)
           : Object.values(value);
       for (const child of children) walk(child, depth + 1);

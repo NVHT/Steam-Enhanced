@@ -67,15 +67,10 @@
   function repaintMenu() {
     if (!menu) return;
     const active = document.activeElement;
-    const key = active && menu.contains(active)
-      ? active.dataset.set
-        ? `[data-set="${active.dataset.set}"][data-val="${active.dataset.val}"]`
-        : active.dataset.act
-          ? `[data-act="${active.dataset.act}"]`
-          : active.dataset.panel
-            ? `[data-panel="${active.dataset.panel}"]`
-            : null
-      : null;
+    const d = active && menu.contains(active) ? active.dataset : {};
+    const key = d.set ? `[data-set="${d.set}"][data-val="${d.val}"]`
+      : d.act ? `[data-act="${d.act}"]`
+      : d.panel ? `[data-panel="${d.panel}"]` : null;
     menu.querySelector('.se-mn-body').innerHTML = opts.paint();
     menu.querySelector('.se-mn-head').innerHTML = opts.head?.() || '';
     placeMenu();

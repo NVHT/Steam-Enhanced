@@ -57,13 +57,24 @@
   const SETTINGS_KEY = 'se-settings';
   const VERSION_KEY = 'se-theme-version'; // the theme build last seen on this site
   const LIVE_KEY = 'se-live-reload'; // set while dev/live-reload.json is on (startLiveReload)
-  let fresh = false;
-  try {
-    fresh = localStorage.getItem(LIVE_KEY) === '1';
-  } catch { /* storage unreadable: the default stands */ }
+  // A stored value, or null when storage can't be read
+  const read = (key) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null; // storage unreadable: as if nothing was kept
+    }
+  };
+  const fresh = read(LIVE_KEY) === '1';
   const STAMP = Date.now().toString(36);
   /** The ?v= value for a build: its version, and this page load's stamp under live reload. */
   const tagOf = (version) => (version && fresh ? `${version}.${STAMP}` : version);
+  // A theme file's address from core/ (file relative to this script), its build tagged on
+  const versionedURL = (file, version) => {
+    const url = new URL(file, coreSrc);
+    if (version) url.searchParams.set('v', tagOf(version));
+    return url.href;
+  };
   const readSettings = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY));
@@ -75,10 +86,7 @@
   if (!window.__seWebSettings) {
     window.__seWebSettings = true;
     const OPTION_FILE = /^options\/[a-z-]+\/[a-z0-9-]+\.css$/;
-    let version = null;
-    try {
-      version = localStorage.getItem(VERSION_KEY);
-    } catch { /* storage unreadable: the default stands */ }
+    let version = read(VERSION_KEY);
     let current = null;
     const apply = (saved) => {
       const files = (Array.isArray(saved.web) ? saved.web : []).filter((file) => OPTION_FILE.test(file));
@@ -87,11 +95,7 @@
         /^--se-[a-z0-9-]+$/.test(name) &&
         /^(?:#[0-9a-f]{6}|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(?:0|1|0?\.\d+)\s*\))$/i.test(value));
       const palette = pairs.length ? `:root:root{${pairs.map(([name, value]) => `${name}:${value}`).join(';')}}` : '';
-      const imports = files.map((file) => {
-        const url = new URL(`../${file}`, coreSrc);
-        if (version) url.searchParams.set('v', tagOf(version));
-        return `@import url("${url.href}");`;
-      });
+      const imports = files.map((file) => `@import url("${versionedURL(`../${file}`, version)}");`);
       const css = [...imports, palette].join('\n');
       if (current?.textContent === css) return;
       const style = document.createElement('style');
@@ -195,16 +199,11 @@
   // The site loader, then the site's config: classic scripts, downloaded together and run in
   // that order (async = false); the config hands itself to the loader, which then starts.
   const load = (version) => {
-    const versioned = (file) => {
-      const url = new URL(file, coreSrc);
-      if (version) url.searchParams.set('v', tagOf(version));
-      return url.href;
-    };
     const head = document.head ?? document.documentElement;
     const add = (file) =>
       new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = versioned(file);
+        script.src = versionedURL(file, version);
         script.async = false;
         script.dataset.seFeature = 'loader';
         script.addEventListener('load', resolve, { once: true });
@@ -213,9 +212,7 @@
       });
     // The profiler, once armed on this site (Ctrl+Shift+P, dev/perf.js): first, so it times
     // everything the theme starts, as client/loader.js does in a client window
-    try {
-      if (localStorage.getItem('se-perf') === '1') add('../dev/perf.js').catch(() => {});
-    } catch { /* storage unreadable: the profiler stays off */ }
+    if (read('se-perf') === '1') add('../dev/perf.js').catch(() => {});
     Promise.all([add(SITE_LOADER), add(loader)])
       .then(() => window.__seWeb.start(site.global))
       .catch((error) => {
@@ -335,10 +332,7 @@
    * (the theme was updated), that build swaps in once the first one has started, as live reload
    * does. On a first visit, with no version seen yet, the load waits for skin.json.
    */
-  let seen = null;
-  try {
-    seen = localStorage.getItem(VERSION_KEY);
-  } catch { /* storage unreadable: the default stands */ }
+  let seen = read(VERSION_KEY);
   const remember = (version) => {
     try {
       if (version) localStorage.setItem(VERSION_KEY, version);

@@ -43,7 +43,7 @@
       ],
     },
     {
-      key: 'palette', tab: 'Appearance', label: 'Colours', type: 'palette',
+      key: 'palette', tab: 'Appearance', label: 'Colours',
       hint: 'A colour preset, or Custom to set each colour yourself. Client windows and web pages.',
       values: [...PRESETS.map((preset) => opt(preset.v, preset.label)), opt('custom', 'Custom')],
     },

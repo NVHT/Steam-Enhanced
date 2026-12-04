@@ -31,6 +31,7 @@
   const txt = (w, tone = '') => `<i class="se-wf-txt"${tone ? ` data-tone="${tone}"` : ''} style="width:calc(${w} * var(--u))"></i>`;
   const ico = () => '<b class="se-wf-ico"></b>';
   // A section's header: its chevron, label and count
+  const txts = (widths, tone) => widths.map((w) => txt(w, tone)).join('');
   const head = (w) => `<span class="se-wf-head">${txt(w)}<i class="se-wf-count"></i></span>`;
 
   // The rail's tabs, Library first as the theme's rail has it; the view's own is lit
@@ -79,7 +80,7 @@
     const grid = `<span class="se-wf-grid">${repeat(3, (i) => `<b${busy ? ` style="--se-wf-i:${i}"` : ''}></b>`)}</span>`;
     // The panels given, else the three; folded, a line of their names
     const panels = board?.folded
-      ? [60, 80, 70].map((w) => txt(w, 'strong')).join('')
+      ? txts([60, 80, 70], 'strong')
       : board
         ? board.cells.map(([, span, open]) => panel(90, grid, span, open)).join('')
         : `${panel(90, activity)}${panel(80, grid)}${panel(90, grid)}`;
@@ -136,7 +137,7 @@
       `<span class="se-wf-shots">${repeat(4, () => '<b></b>')}</span><b class="se-wf-buy"></b></span></span>`;
     const list = `<span class="se-wf-ranked">${repeat(4, () => `<span><b></b>${txt(110, 'strong')}</span>`)}</span>`;
     return (
-      `<div class="se-wf-page"><span class="se-wf-storebar">${[50, 60, 45, 70].map((w) => txt(w, 'strong')).join('')}<i class="se-wf-search"></i></span>` +
+      `<div class="se-wf-page"><span class="se-wf-storebar">${txts([50, 60, 45, 70], 'strong')}<i class="se-wf-search"></i></span>` +
       cinema +
       txt(120, 'strong') + `<span class="se-wf-caps">${repeat(4, () => '<b></b>')}</span>` +
       `<span class="se-wf-tabbed">${list}<b></b></span>` +
@@ -154,7 +155,7 @@
     return (
       `<div class="se-wf-page"><span class="se-wf-pagehead">${txt(160, 'strong')}<i class="se-wf-search"></i></span>` +
       '<span class="se-wf-activity">' +
-      `<span class="se-wf-shortcuts"><b></b>${[70, 50, 60, 55, 65].map((w) => txt(w)).join('')}</span>` +
+      `<span class="se-wf-shortcuts"><b></b>${txts([70, 50, 60, 55, 65])}</span>` +
       `<span class="se-wf-events"><span class="se-wf-compose"></span>${event}${event}</span>` +
       `<span class="se-wf-side"><b></b><span>${repeat(4, () => `<span><b></b>${txt(70, 'green')}</span>`)}</span><b></b></span>` +
       '</span></div>'
@@ -170,7 +171,7 @@
     const story = (w) => `<span><i></i><span>${txt(w, 'strong')}${txt(w * 1.5)}</span></span>`;
     return (
       '<div class="se-wf-page"><span class="se-wf-hub">' +
-      `<span class="se-wf-hub-side"><b></b>${[90, 70, 80, 60, 75].map((w) => txt(w)).join('')}</span>` +
+      `<span class="se-wf-hub-side"><b></b>${txts([90, 70, 80, 60, 75])}</span>` +
       `<span class="se-wf-hub-main">${txt(110, 'strong')}<span class="se-wf-hub-soon">${repeat(3, () => '<b></b>')}</span>` +
       `${txt(60, 'strong')}<span class="se-wf-hub-list">${[180, 150, 200, 160].map(story).join('')}</span></span>` +
       '</span></div>'

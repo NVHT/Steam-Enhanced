@@ -260,11 +260,6 @@ html.se-layer-document .se-layer-wrap[data-se-waiting] > * {
   white-space: nowrap;
 }
 
-.se-menu button:is(:hover, :focus-visible, [data-se-active]) .se-menu-hint,
-.se-menu button:is(:hover, :focus-visible, [data-se-active]) .se-menu-keys {
-  color: var(--se-text-muted);
-}
-
 /*
  * An on/off row (a menu item's checked): the client's switch (client/settings/dialog/controls.css) at
  * the row's end, its track on the field fill so it still reads on a lit row

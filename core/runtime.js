@@ -205,10 +205,11 @@
   /*
    * Scans webpack module sources once per key. `test(src, id, req)` returns the wanted value
    * (or anything falsy to keep looking). Hits are kept for good; misses are remembered for
-   * `retry` ms, so a hot path that asks every frame costs one scan per window, not one per call.
+   * MISS_MS, so a hot path that asks every frame costs one scan per window, not one per call.
    */
   const moduleCache = new Map();
-  const findModule = (key, test, { retry = 30000 } = {}) => {
+  const MISS_MS = 30000;
+  const findModule = (key, test) => {
     const cached = moduleCache.get(key);
     if (cached && (cached.hit || performance.now() < cached.until)) return cached.value;
     let value = null;
@@ -231,7 +232,7 @@
       }
     }
     // Nothing to scan yet (webpack not hooked): don't remember that as a miss.
-    if (scanned) moduleCache.set(key, { value, hit: !!value, until: performance.now() + retry });
+    if (scanned) moduleCache.set(key, { value, hit: !!value, until: performance.now() + MISS_MS });
     return value;
   };
 
@@ -363,10 +364,13 @@
     const local = document.querySelector(`.${C.LocalContentContainer}`);
     if (local?.hidden || local?.style.display === 'none') return true;
     if (path) return false;
+    // No path: the Library shows when its game list does (libraryShown, without asking for the
+    // main window again: it just said no path)
+    if (document.querySelector(`.${C.GameListHomeAndSearch_Container}`)) return false;
     for (const owner of owners()) {
       const manager = run(() => owner.MainWindowBrowserManager);
       const url = run(() => manager?.m_URLRequested || manager?.m_URL) || '';
-      if (/^https?:\/\//i.test(url) && !libraryShown()) return true;
+      if (/^https?:\/\//i.test(url)) return true;
     }
     return false;
   };
@@ -397,11 +401,8 @@
 
   const hasRecordChanged = (record) => {
     if (record.type === 'attributes') {
-      const target = record.target;
-      const current = target.getAttributeNS
-        ? target.getAttributeNS(record.attributeNamespace, record.attributeName)
-        : null;
-      return current !== record.oldValue;
+      // An attributes record's target is always an Element (DOM spec)
+      return record.target.getAttributeNS(record.attributeNamespace, record.attributeName) !== record.oldValue;
     }
     if (record.type === 'characterData') return record.target.data !== record.oldValue;
     return true;
@@ -419,10 +420,6 @@
     return result;
   };
 
-  const relevant = (sub, node) =>
-    (!sub.scope || verdict(sub.scope, node, inside(sub.scope))) &&
-    !(sub.ignore && verdict(sub.ignore, node, sub.ignore));
-
   /*
    * A scope root that mounts or unmounts is a change for that scope too: its parent, the
    * record's target, sits outside it. Each added or removed element is tested once against every
@@ -437,16 +434,24 @@
     const all = scopesList();
     return all ? verdict(' any', node, (el) => el.matches(all) || !!el.querySelector(all)) : false;
   };
-  const holdsScope = (scope) => (el) => el.matches(scope) || !!el.querySelector(scope);
+  const holders = new Map(); // scope → its "holds one" test, built once
+  const holdsScope = (scope) => {
+    let test = holders.get(scope);
+    if (!test) holders.set(scope, (test = (el) => el.matches(scope) || !!el.querySelector(scope)));
+    return test;
+  };
   const touchesScope = (scope, record) => {
+    const test = holdsScope(scope);
     for (const list of [record.addedNodes, record.removedNodes]) {
       for (const node of list) {
-        if (node.nodeType === 1 && holdsAnyScope(node) && verdict(` in ${scope}`, node, holdsScope(scope))) return true;
+        if (node.nodeType === 1 && holdsAnyScope(node) && verdict(` in ${scope}`, node, test)) return true;
       }
     }
     return false;
   };
 
+  // A record a subscriber hears: its kind, not in what it ignores, and in its scope (the target
+  // inside it, or a node holding it added or removed)
   const matchesSubscriber = (sub, record) => {
     const typeMatches =
       record.type === 'childList' ||
@@ -454,18 +459,24 @@
         ? sub.attributes.includes(record.attributeName)
         : sub.characterData);
     if (!typeMatches) return false;
-    if (relevant(sub, record.target)) return true;
-    return !!sub.scope && record.type === 'childList' && !(sub.ignore && verdict(sub.ignore, record.target, sub.ignore)) &&
-      touchesScope(sub.scope, record);
+    const node = record.target;
+    if (sub.ignore && verdict(sub.ignore, node, sub.ignore)) return false;
+    if (!sub.scope || verdict(sub.scope, node, inside(sub.scope))) return true;
+    return record.type === 'childList' && touchesScope(sub.scope, record);
+  };
+
+  // A subscriber's callback; one that throws is reported, the rest still run
+  const warnRun = (fn, arg) => {
+    try {
+      fn(arg);
+    } catch (err) {
+      console.warn('[Steam Enhanced]', err);
+    }
   };
 
   const invokeSubscriber = (sub) => {
     sub.last = performance.now();
-    try {
-      sub.fn();
-    } catch (err) {
-      console.warn('[Steam Enhanced]', err);
-    }
+    warnRun(sub.fn);
   };
 
   const flushFrame = () => {
@@ -525,15 +536,14 @@
       ) {
         continue;
       }
-      if (filtered && !activeRecords.some(record => matchesSubscriber(sub, record))) continue;
-
       if (sub.records) {
-        try {
-          sub.fn(activeRecords.filter(record => matchesSubscriber(sub, record)));
-        } catch (err) {
-          console.warn('[Steam Enhanced]', err);
-        }
-      } else if (sub.sync && !sub.throttle) {
+        // Its records, read once: a subscriber that takes them gets them filtered here
+        const matched = activeRecords.filter(record => matchesSubscriber(sub, record));
+        if (!filtered || matched.length) warnRun(sub.fn, matched);
+        continue;
+      }
+      if (filtered && !activeRecords.some(record => matchesSubscriber(sub, record))) continue;
+      if (sub.sync && !sub.throttle) {
         invokeSubscriber(sub);
       } else {
         enqueueSubscriber(sub);
@@ -604,26 +614,24 @@
     subscribers.push(sub);
     allScopes = null;
     syncObserver();
+    // Out of the queue, its throttle's timer cleared (clearTimeout(0) does nothing)
+    const unqueue = () => {
+      pendingSubs.delete(sub);
+      clearTimeout(sub.timer);
+      sub.timer = 0;
+    };
     return {
       disconnect() {
         const idx = subscribers.indexOf(sub);
         if (idx < 0) return;
         subscribers.splice(idx, 1);
         allScopes = null;
-        pendingSubs.delete(sub);
-        if (sub.timer) {
-          clearTimeout(sub.timer);
-          sub.timer = 0;
-        }
+        unqueue();
         syncObserver();
       },
       takeRecords() {
         if (observer) dispatchRecords(observer.takeRecords(), sub);
-        pendingSubs.delete(sub);
-        if (sub.timer) {
-          clearTimeout(sub.timer);
-          sub.timer = 0;
-        }
+        unqueue();
         return [];
       },
     };

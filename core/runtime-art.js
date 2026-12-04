@@ -98,14 +98,19 @@
     return found;
   };
 
+  // An app's overview and the store it came from (`store`: one already found, else looked up)
+  const overviewOf = (appid, store) => {
+    const appStore = store || resolveAppStore();
+    return { appStore, app: appStore && run(() => appStore.GetAppOverviewByAppID(Number(appid))) };
+  };
+
   const urlList = (list) => (Array.isArray(list) ? list.filter((url) => typeof url === 'string' && url) : []);
   const STORE_ART = 'https://shared.steamstatic.com/store_item_assets/steam/apps';
 
   // Hero art for an app: Steam's list, the user's custom hero, the local copy, then the CDN (header last).
   const heroURLs = (appid, store) => {
     if (!appid) return [];
-    const appStore = store || resolveAppStore();
-    const app = appStore && run(() => appStore.GetAppOverviewByAppID(Number(appid)));
+    const { appStore, app } = overviewOf(appid, store);
     refreshOnDetails(app);
     const urls = app ? urlList(run(() => libraryArt({ scan: false })?.GetHeroImages(app)?.rgHeroImages)) : [];
     if (app?.rt_custom_image_mtime) urls.push(...urlList(run(() => appStore.GetCustomHeroImageURLs(app))));
@@ -122,8 +127,7 @@
   // 2x header first, when Steam has its details (Steam's own wide card asks so)
   const headerURLs = (appid, store, { prefer2x = false } = {}) => {
     if (!appid) return [];
-    const appStore = store || resolveAppStore();
-    const app = appStore && run(() => appStore.GetAppOverviewByAppID(Number(appid)));
+    const { appStore, app } = overviewOf(appid, store);
     // A plain list (GetHeroImages and GetLogoImages hand back objects)
     const urls = app ? urlList(run(() => libraryArt({ scan: false })?.GetHeaderImages(app, prefer2x))) : [];
     // Steam's own spelling (Landcape)
@@ -147,8 +151,7 @@
   // Logo art for an app, in the same order as heroURLs.
   const logoURLs = (appid, store) => {
     if (!appid) return [];
-    const appStore = store || resolveAppStore();
-    const app = appStore && run(() => appStore.GetAppOverviewByAppID(Number(appid)));
+    const { appStore, app } = overviewOf(appid, store);
     refreshOnDetails(app);
     const urls = app ? urlList(run(() => libraryArt({ scan: false })?.GetLogoImages(app)?.rgLogoImages)) : [];
     if (app?.rt_custom_image_mtime) urls.push(...urlList(run(() => appStore.GetCustomLogoImageURLs(app))));
@@ -261,9 +264,12 @@
   const ART_DETAILS_MAX_MS = 3000;
   const withArtDetails = (appid, fn) => {
     let timer = 0;
-    const once = () => {
+    const stop = () => {
       clearTimeout(timer);
       wait.cancel();
+    };
+    const once = () => {
+      stop();
       fn();
     };
     const wait = whenArtDetails(appid, () => once());
@@ -272,12 +278,7 @@
       return NO_WAIT;
     }
     timer = setTimeout(once, ART_DETAILS_MAX_MS);
-    return {
-      cancel() {
-        clearTimeout(timer);
-        wait.cancel();
-      },
-    };
+    return { cancel: stop };
   };
 
   /*
@@ -468,8 +469,13 @@
   };
   const rarity = Object.freeze({ TIERS, tierOf, fmtPct, fx: tierFx, setTiers, progressTone });
 
+  // A game's name by appid ('' when Steam doesn't know it); store: an app store already found
+  const gameName = (appid, store) =>
+    (appid && overviewOf(appid, store).app?.display_name) || '';
+
   Object.assign(SE, {
     appStore: resolveAppStore,
+    gameName,
     isLibraryGame,
     isInstalled,
     isShortcut,

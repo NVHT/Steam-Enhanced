@@ -4,7 +4,7 @@
  * (client/home/stage/picks.js) and the game menu's Collections (client/library/game-menu.js)
  * open it. Drawn in the settings menu's classes (client/shared/popups/menu.css), placed and styled by
  * client/shared/popups/picker.css. It draws in its button's window (the theme's settings window too).
- *   SE.picker  { open(anchor, opts), close(), place(), read(key), write(key, ids) }
+ *   SE.picker  { open(anchor, opts), close(), read(key) }
  *   SE.placePop(el, button, side, opts)  places a popup by its button (the settings menu too);
  *                                        .gap, its distance from the button
  */
@@ -556,7 +556,7 @@
     pickDoc.body.appendChild(pickEl);
     pickDoc.addEventListener('pointerdown', onPickOutside, true);
     pickDoc.addEventListener('keydown', onPickKey, true);
-    // Follows the window's size wherever it opened (Home's layout pass also calls SE.picker.place)
+    // Follows the window's size wherever it opened
     pickWin.addEventListener('resize', onPickResize);
     paintPick();
     placePick();
@@ -567,9 +567,6 @@
   SE.picker = {
     open: openPick,
     close: closePick,
-    // Again by its button, after the page under it moved (the Home's layout pass)
-    place: () => pickEl && placePick(),
     read: readPick,
-    write: writePick,
   };
 })(window.__se);

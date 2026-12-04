@@ -66,7 +66,6 @@
       timer = 0;
       native = resolve();
       if (!native && ++tries < RETRIES) {
-        native = null;
         timer = setTimeout(look, RETRY_MS);
         return;
       }

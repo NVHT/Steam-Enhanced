@@ -22,12 +22,12 @@
 
   /*
    * Inline SVG icons from a name -> markup map (24-unit viewBox):
-   *   const { icon, setIcon } = SE.icons(ICONS, 'info');
-   * icon(name, className?) makes one; setIcon(svg, name) swaps an icon in place. `fallback`
-   * names the icon used for an unknown name.
+   *   const { icon, setIcon } = SE.icons(ICONS);
+   * icon(name, className?) makes one (empty for an unknown name); setIcon(svg, name) swaps an icon
+   * in place.
    */
-  const icons = (map, fallback) => {
-    const markup = (name) => map[name] ?? (fallback ? map[fallback] : '') ?? '';
+  const icons = (map) => {
+    const markup = (name) => map[name] ?? '';
     return {
       icon(name, className) {
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -125,5 +125,12 @@
 
   const esc = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => HTML_ENTITIES[ch]);
 
-  Object.assign(SE, { el, setText, icons, ago, day: dayLabel, bytes, amount, percent, initials, esc });
+  // "1 theme", "3 themes"; many for a plural that isn't one + s
+  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+  // Motion held still: the system's reduced motion or the theme's Motion setting
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = () => reducedMotion.matches || SE.settings?.get('motion') === 'reduced';
+
+  Object.assign(SE, { el, setText, icons, ago, day: dayLabel, bytes, amount, percent, initials, esc, plural, still });
 })();

@@ -49,15 +49,19 @@
   const STEP = 16;
   const STEP_BIG = 64;
 
+  const kept = (key) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null; /* storage refused: as if nothing was kept */
+    }
+  };
+
   // The saved share of the window's width; an older px width (over 1) becomes one ({ legacy })
   const readStored = (key) => {
-    try {
-      const value = Number(localStorage.getItem(key));
-      if (!Number.isFinite(value) || value <= 0) return null;
-      return value > 1 ? { share: value / innerWidth, legacy: true } : { share: value, legacy: false };
-    } catch {
-      return null;
-    }
+    const value = Number(kept(key));
+    if (!Number.isFinite(value) || value <= 0) return null;
+    return value > 1 ? { share: value / innerWidth, legacy: true } : { share: value, legacy: false };
   };
 
   const writeStored = (key, value) => {
@@ -77,14 +81,6 @@
     if (stored) SE.cssVar(document.documentElement, spec.cssVar, widthCSS(spec, stored.share));
   }
 
-  const kept = (key) => {
-    try {
-      return localStorage.getItem(key);
-    } catch {
-      return null; /* storage refused: as if nothing was kept */
-    }
-  };
-
   /** How the columns open in a window this wide: list 'open' | 'hidden', dock 'open' | 'rail' | 'hidden'. */
   function atStart() {
     const { list, dock } = COLUMNS;
@@ -99,6 +95,24 @@
   }
 
   SE.columns = { ...COLUMNS, atStart };
+
+  // A resize handle: the seam along the edge, the grip bar with its three dots, and the width chip
+  // shown while held (its last child). The columns' and Home's panel edges (board-resize.js)
+  SE.columnHandle = (col, side, label) => {
+    const handle = document.createElement('div');
+    handle.className = 'se-col-resize';
+    handle.dataset.col = col;
+    handle.dataset.side = side;
+    handle.tabIndex = 0;
+    handle.setAttribute('role', 'separator');
+    handle.setAttribute('aria-orientation', 'vertical');
+    handle.setAttribute('aria-label', label);
+    handle.innerHTML =
+      '<span class="se-col-seam"></span>' +
+      '<span class="se-col-grip"><i></i><i></i><i></i></span>' +
+      '<span class="se-col-chip" aria-hidden="true"></span>';
+    return handle;
+  };
 
   /**
    * @param {{
@@ -115,19 +129,7 @@
    */
   SE.columnResize = (spec) => {
     const root = document.documentElement;
-    const handle = document.createElement('div');
-    handle.className = 'se-col-resize';
-    handle.dataset.col = spec.col;
-    handle.dataset.side = spec.side;
-    handle.tabIndex = 0;
-    handle.setAttribute('role', 'separator');
-    handle.setAttribute('aria-orientation', 'vertical');
-    handle.setAttribute('aria-label', spec.label);
-    // Seam along the edge, the grip bar with its three dots, and the width chip shown while held
-    handle.innerHTML =
-      '<span class="se-col-seam"></span>' +
-      '<span class="se-col-grip"><i></i><i></i><i></i></span>' +
-      '<span class="se-col-chip" aria-hidden="true"></span>';
+    const handle = SE.columnHandle(spec.col, spec.side, spec.label);
     const chip = handle.lastElementChild;
 
     // The width set, as a share of the window's width (null: the column's default)
@@ -144,18 +146,15 @@
     const toShare = (px) => hold(px) / innerWidth;
     const SHARE_DIGITS = 5;
 
-    const showWidth = (px) => {
-      chip.textContent = `${Math.round(px)} px`;
-    };
+    const showWidth = (px) => SE.setText(chip, `${Math.round(px)} px`);
 
     const apply = (value) => {
       share = value;
       if (drag || handle.matches(':focus-visible')) showWidth(widthNow());
       SE.cssVar(root, spec.cssVar, value == null ? null : widthCSS(spec, value));
-      handle.setAttribute('aria-valuemin', String(spec.min));
-      handle.setAttribute('aria-valuemax', String(Math.round(maxNow())));
-      if (value == null) handle.removeAttribute('aria-valuenow');
-      else handle.setAttribute('aria-valuenow', String(Math.round(widthNow())));
+      SE.attr(handle, 'aria-valuemin', spec.min);
+      SE.attr(handle, 'aria-valuemax', Math.round(maxNow()));
+      SE.attr(handle, 'aria-valuenow', value == null ? null : Math.round(widthNow()));
     };
 
     // The width a queued frame will draw, kept so a release before that frame saves it

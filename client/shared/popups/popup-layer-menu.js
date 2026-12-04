@@ -297,12 +297,11 @@
    * bottom up with the button's, so it grows up. Kept inside the window. Steam's own rail menus
    * (the bell's, the avatar's) open the same way (client/header/menu/placement.js).
    */
-  const menuGap = () => SE.px('--se-space-3');
   function besideRail(button, { foot = false } = {}) {
     const rect = button.getBoundingClientRect();
     const edge = SE.px('--se-space-2');
     return (width, height) => ({
-      left: rect.right + menuGap(),
+      left: rect.right + SE.px('--se-space-3'),
       top: Math.max(edge, Math.min(foot ? rect.bottom - height : rect.top, innerHeight - height - edge)),
     });
   }

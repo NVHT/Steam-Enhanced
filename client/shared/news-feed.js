@@ -26,10 +26,11 @@
     return 0;
   }
 
+  // One textarea for every title and excerpt: its value is the text with entities decoded
+  const decoder = document.createElement('textarea');
   function decode(text) {
-    const el = document.createElement('textarea');
-    el.innerHTML = text;
-    return el.value;
+    decoder.innerHTML = text;
+    return decoder.value;
   }
 
   const KINDS = {
@@ -172,20 +173,22 @@
 
   function eventItem(ev, lang) {
     const appid = Number(ev.appid) || 0;
-    const source = steamSource(appid, clanOf(ev));
-    const app = appid ? run(() => appStore().GetAppOverviewByAppID(appid)) : null;
+    const clan = clanOf(ev);
+    const source = steamSource(appid, clan);
+    const apps = appid ? appStore() : null; // it walks every window: once a post
+    const app = appid ? run(() => apps.GetAppOverviewByAppID(appid)) : null;
     const game = source?.name || app?.display_name || '';
     const title = String(run(() => ev.GetNameWithFallback(lang)) || '').trim();
     return {
       key: keyOf(game, title),
-      clan: Number(clanOf(ev)) || 0,
+      clan: Number(clan) || 0,
       img:
         run(() => ev.GetImageURL('capsule', lang)) ||
         run(() => ev.GetImageURL('header', lang)) ||
         (appid ? SE.headerURLs(appid)[0] : ''),
       title,
       game,
-      icon: (app && run(() => appStore().GetIconURLForApp(app))) || '',
+      icon: (app && run(() => apps.GetIconURLForApp(app))) || '',
       kind: source ? 'steam' : eventKind(ev, title, game),
       excerpt: excerptFor(ev, lang, title, game),
       ev,
@@ -281,18 +284,19 @@
     );
   }
 
+  // A promise's answer, or fallback once ms pass first
+  async function within(promise, ms, fallback) {
+    let timer;
+    try {
+      return await Promise.race([promise, new Promise((resolve) => { timer = setTimeout(() => resolve(fallback), ms); })]);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async function loadOfficial() {
     const requests = [...STEAM_SOURCES.map(steamNativeNews), steamCollection(), steamLegacyNews()];
-    const results = await Promise.allSettled(requests.map(async (request) => {
-      let timer;
-      try {
-        return await Promise.race([request, new Promise((resolve) => {
-          timer = setTimeout(() => resolve([]), 8000);
-        })]);
-      } finally {
-        clearTimeout(timer);
-      }
-    }));
+    const results = await Promise.allSettled(requests.map((request) => within(request, 8000, [])));
     if (state.destroyed) return;
     const since = Date.now() / 1000 - STEAM_NEWS_DAYS * 86400;
     const items = new Map();
@@ -405,15 +409,7 @@
     const clanID = clan ? { GetAccountID: () => clan } : undefined;
     const load = store.LoadPartnerEventGeneric;
     if (typeof load !== 'function') return null;
-    let timer;
-    try {
-      return await Promise.race([
-        load.call(store, clanID, appid, eventid, announcement, 0),
-        new Promise((resolve) => { timer = setTimeout(resolve, 3500); }),
-      ]);
-    } finally {
-      clearTimeout(timer);
-    }
+    return within(load.call(store, clanID, appid, eventid, announcement, 0), 3500, undefined);
   }
 
   let openRequest = 0;
@@ -451,11 +447,6 @@
     if (it.url) openURL(it.url);
   }
 
-  /** A post opening now is dropped when its lookup returns. */
-  const cancelOpen = () => {
-    openRequest++;
-  };
-
   /**
    * fn runs whenever Steam's official news, a group's avatar or the News Hub feed (it calls
    * changed()) comes in; returns the unsubscribe.
@@ -468,11 +459,11 @@
   state.destroy = () => {
     state.destroyed = true;
     clearTimeout(reread);
-    cancelOpen();
+    openRequest++; // a post opening now is dropped when its lookup returns
     listeners.clear();
     delete SE.news;
   };
 
   // language, publishedAt, TYPE_KIND: for a game's own posts (client/game-page/news.js)
-  SE.news = { KINDS, TYPE_KIND, items, open, openHub, cancelOpen, onChange, changed: notify, priority, language, publishedAt };
+  SE.news = { KINDS, TYPE_KIND, items, open, openHub, onChange, changed: notify, priority, language, publishedAt };
 })(window.__se);

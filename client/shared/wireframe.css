@@ -6,7 +6,7 @@
  * Settings › Interface and Store (client/settings/dialog/), built by SE.wireframe()
  * (wireframe.js). Every size is a multiple of --u, 1 px of a 1920 x 1080 design scaled to the window (a caller may set its own);
  * the frame stands for the window at 0.88 of its size: the columns keep their widths, Home takes
- * the rest. The caller places the frame; --se-wf-bg is the ground its cut-outs show.
+ * the rest. The caller places the frame.
  */
 
 /* Every box sized border-box: the tags wireframe.js builds with */

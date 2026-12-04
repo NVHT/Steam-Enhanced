@@ -183,7 +183,7 @@
     ]],
     // A rebuilt dialog's tooltips and copied flash (About Steam, System Information, System Report)
     ['content', 'client/shared/', ['dialog-controls.css', 'dialog-controls.js']],
-    ['content', 'client/dialogs/', ['system/about-steam.css', 'system/about-steam.js', 'system/system-info.css', 'system/system-info.js', 'system/survey.css', 'system/survey.js', 'system/system-report.css']],
+    ['content', 'client/dialogs/', ['system/system-info.css', 'system/system-info.js', 'system/about-steam.css', 'system/about-steam.js', 'system/survey.css', 'system/survey.js', 'system/system-report.css']],
     ['content', 'client/dialogs/system/system-report/', ['shared.js', 'parse.js', 'view.js', 'main.js']],
     ['content', 'client/dialogs/', ['library/add-non-steam.css', 'library/add-non-steam.js']],
     ['desktop', 'client/dialogs/', [

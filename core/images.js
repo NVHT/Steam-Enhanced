@@ -19,6 +19,9 @@
 
   const BROKEN = 'data-se-img-broken';
   const watched = new WeakSet();
+  // Every image's listeners, let go of at once: detached images (Steam keeps some to put back) too
+  const listening = new AbortController();
+  const { signal } = listening;
 
   const onError = (event) => event.currentTarget.setAttribute(BROKEN, '');
   const onLoad = (event) => event.currentTarget.removeAttribute(BROKEN);
@@ -45,8 +48,8 @@
   const watch = (img) => {
     if (!watched.has(img)) {
       watched.add(img);
-      img.addEventListener('error', onError);
-      img.addEventListener('load', onLoad);
+      img.addEventListener('error', onError, { signal });
+      img.addEventListener('load', onLoad, { signal });
     }
     settle(img);
   };
@@ -80,11 +83,8 @@
   window.__seImages = {
     destroy() {
       watcher.disconnect();
-      for (const img of document.images) {
-        img.removeEventListener('error', onError);
-        img.removeEventListener('load', onLoad);
-        img.removeAttribute(BROKEN);
-      }
+      listening.abort();
+      for (const img of document.images) img.removeAttribute(BROKEN);
       delete window.__seImages;
     },
   };
