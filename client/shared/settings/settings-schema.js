@@ -284,6 +284,11 @@
       def: 'cards',
     },
     {
+      key: 'panels-hover', section: 'Panels', requires: [['home', 'theme']], tab: 'Home', label: 'Hidden panels',
+      hint: 'With the panels hidden: Show panels opens them, or pointing at their line raises them over the art until you move away.',
+      values: [opt('click', 'Click'), opt('hover', 'Hover', 'options/home/panels-hover.css')],
+    },
+    {
       key: 'stage-motion', section: 'Background art', visual: true, requires: [['home', 'theme']], tab: 'Home', label: 'Background',
       hint: 'The art behind the featured game; always still when motion is reduced.',
       values: [opt('zoom', 'Zoom'), opt('parallax', 'Parallax'), opt('shots', 'Screenshots'), opt('trailer', 'Trailer'), opt('still', 'Still')],

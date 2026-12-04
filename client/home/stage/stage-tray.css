@@ -220,6 +220,40 @@
   display: none;
 }
 
+/*
+ * Raised from its line (Hidden panels: Hover, board.js): over the stage's foot, on a ground of its
+ * own. Its place in the page stays the line's (a negative margin as tall as it reaches past it,
+ * stage.js), so the stage never moves.
+ */
+.se-hs-board[data-peek] {
+  margin-top: calc(-1 * var(--se-hs-peek-lift, 0px));
+  margin-bottom: var(--se-space-2);
+  border-radius: var(--se-radius-lg);
+  background: color-mix(in srgb, var(--se-bg) 88%, transparent);
+  box-shadow: var(--se-panel-shadow);
+  backdrop-filter: var(--se-blur-panel);
+  animation: se-hs-peek-in var(--se-dur-slow) var(--se-ease);
+}
+
+/* Lowering (board.js PEEK_DROP_MS: keep in step) */
+.se-hs-board[data-peek="out"] {
+  animation: se-hs-peek-out var(--se-dur-mid) var(--se-ease-in) forwards;
+}
+
+@keyframes se-hs-peek-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--se-space-6));
+  }
+}
+
+@keyframes se-hs-peek-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--se-space-6));
+  }
+}
+
 /* No panel on: the line holds Add panels alone */
 .se-hs-board[data-empty] .se-hs-folded {
   visibility: hidden;
@@ -286,7 +320,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .se-hs-cell,
-  .se-hs-folded {
+  .se-hs-folded,
+  .se-hs-board[data-peek] {
     animation: none;
   }
   .se-hs-cells[data-dragging] .se-hs-cell {

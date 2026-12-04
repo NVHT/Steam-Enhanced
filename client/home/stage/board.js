@@ -191,6 +191,7 @@
 
   /** The board folded to its line, or opened (at `type`'s page when given). */
   function setFolded(folded, type = null) {
+    setPeek(false);
     ns.closeMenu();
     follow = type;
     refocus = true;
@@ -202,6 +203,63 @@
 
   /** Nothing to show: no panel on, and the + hidden. */
   const boardGone = () => !boardLayout().panels.length && !boardLayout().add;
+
+  /*
+   * Raised (Hidden panels: Hover): folded, the board rises over the stage's foot while the pointer
+   * is on its line, and lowers a moment after it leaves; stage.js sizes it, the stage staying as
+   * folded, and stage-tray.css draws it. Not kept in the layout: the board is still folded.
+   */
+  const PEEK_IN_MS = 150; // a pointer passing over the line doesn't raise it
+  const PEEK_OUT_MS = 350;
+  const PEEK_DROP_MS = 200; // its lowering (stage-tray.css: --se-dur-mid)
+  let peek = false;
+  let peekTimer = 0;
+  const boardPeek = () => peek;
+
+  function clearPeekTimer() {
+    clearTimeout(peekTimer);
+    peekTimer = 0;
+  }
+
+  function setPeek(on) {
+    clearPeekTimer();
+    if (peek === on) return;
+    peek = on;
+    if (on) document.addEventListener('pointerdown', onPeekPress, true);
+    else document.removeEventListener('pointerdown', onPeekPress, true);
+    schedule();
+  }
+
+  function onBoardEnter() {
+    clearPeekTimer();
+    // Back on it while it lowers: up again
+    if (peek) return SE.attr(board, 'data-peek', '');
+    const { folded, panels } = boardLayout();
+    if (SE.settings?.get('panels-hover') !== 'hover' || !folded || !panels.length) return;
+    peekTimer = setTimeout(() => setPeek(true), PEEK_IN_MS);
+  }
+
+  // A menu the board opened (over the page: a panel's ⋯, the Panels menu, a picker, the pages
+  // menu) or a panel held by its heading keeps it up; a press outside them lowers it then
+  const holdsPeek = () => Boolean(document.querySelector('.se-mn')) || (pagesMenu && !pagesMenu.released) || ns.dragPanel.active();
+
+  function onBoardLeave() {
+    clearPeekTimer();
+    if (peek && !holdsPeek()) peekTimer = setTimeout(lowerPeek, PEEK_OUT_MS);
+  }
+
+  function onPeekPress(e) {
+    if (!board?.contains(e.target) && !e.target.closest?.('.se-mn')) lowerPeek();
+  }
+
+  // It fades down, then folds to its line (paintBoard)
+  function lowerPeek() {
+    clearPeekTimer();
+    if (!peek) return;
+    if (ns.reducedMotion.matches) return setPeek(false);
+    SE.attr(board, 'data-peek', 'out');
+    peekTimer = setTimeout(() => setPeek(false), PEEK_DROP_MS);
+  }
 
   // The folded line's names (a panel added, removed or moved) and their briefs
   function paintFolded() {
@@ -229,7 +287,10 @@
     // One button, folded or open: the menu it opened stays as a panel added opens the board
     const add = board.querySelector('.se-hs-add');
     add.addEventListener('click', () => ns.openPanelsMenu(add));
-    board.querySelector('.se-hs-hide').addEventListener('click', () => setFolded(true));
+    // Raised, it keeps the board open instead
+    board.querySelector('.se-hs-hide').addEventListener('click', () => setFolded(!peek));
+    board.addEventListener('pointerenter', onBoardEnter);
+    board.addEventListener('pointerleave', onBoardLeave);
     board.querySelector('.se-hs-folded').addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (b) setFolded(false, b.dataset.brief);
@@ -341,10 +402,12 @@
     } catch { /* storage refused: the splash draws its own board */ }
   }
 
-  function sizeBoard(px) {
+  // Its height; raised, how far over the stage it reaches past its line (stage-tray.css)
+  function sizeBoard(px, lift = 0) {
     if (!board) return;
     const h = px ? `${px}px` : '';
     if (board.style.height !== h) board.style.height = h;
+    SE.cssVar(board, '--se-hs-peek-lift', lift ? `${lift}px` : null);
   }
 
   // The columns open before the row's first panel, as drawn
@@ -426,7 +489,17 @@
    */
   function paintBoard(width) {
     boardEl();
-    const folded = boardLine();
+    const raised = peek && boardLayout().folded;
+    const folded = boardLine() && !raised;
+    if (!raised) SE.attr(board, 'data-peek', null);
+    else if (!board.hasAttribute('data-peek')) SE.attr(board, 'data-peek', '');
+    const hide = board.querySelector('.se-hs-hide');
+    const hideLabel = raised ? 'Keep panels open' : 'Hide panels';
+    if (hide.title !== hideLabel) {
+      hide.title = hideLabel;
+      hide.setAttribute('aria-label', hideLabel);
+      hide.innerHTML = raised ? ICON_UNFOLD : ICON_FOLD;
+    }
     SE.attr(board, 'data-folded', folded ? '' : null);
     SE.attr(board, 'data-empty', boardLayout().panels.length ? null : '');
     SE.attr(board, 'data-no-add', boardLayout().add ? null : '');
@@ -492,6 +565,9 @@
 
   /** teardown(): the board goes; a full teardown (not leaving Home) forgets its cells too. */
   function dropBoard(leaving) {
+    clearPeekTimer();
+    peek = false;
+    document.removeEventListener('pointerdown', onPeekPress, true);
     ns.dragPanel.cancel();
     ns.gameCard.leave();
     pagesMenu?.release();
@@ -704,6 +780,7 @@
     boardLayout,
     boardLine,
     boardIdeal,
+    boardPeek,
     boardShare,
     boardWidth,
     dropBoard,

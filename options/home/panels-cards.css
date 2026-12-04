@@ -60,3 +60,17 @@
 .se-hs-board[data-no-add]:not([data-folded]) .se-hs-pages {
   right: calc(var(--se-space-4) + 16px + var(--se-hit) + var(--se-space-1));
 }
+
+/* Raised over the art (Hidden panels: Hover, stage-tray.css): the cards alone, no ground behind
+   them, each solid enough to read over the art */
+.se-hs-board[data-peek] {
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Over Window backdrop's glass card too (backdrop-art.css) */
+.se-hs-board[data-peek] .se-hs-cell::before {
+  background: var(--se-panel-bg);
+  box-shadow: var(--se-panel-shadow);
+}

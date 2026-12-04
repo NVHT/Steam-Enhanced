@@ -453,8 +453,11 @@
      */
     const room = Math.round(vh * ns.boardShare(boardW));
     const want = Math.min(ns.boardIdeal(boardW, room), room);
-    const boardBox = ns.boardGone() ? 0 : folded ? ns.FOLD_H : Math.max(0, Math.min(Math.max(want, ns.ROW_LEAST), vh - 340 - BOARD_MARGIN));
-    ns.sizeBoard(boardBox);
+    const openBox = Math.max(0, Math.min(Math.max(want, ns.ROW_LEAST), vh - 340 - BOARD_MARGIN));
+    const boardBox = ns.boardGone() ? 0 : folded ? ns.FOLD_H : openBox;
+    // Raised over the stage from its line (board.js boardPeek): as tall as it opens, the stage as folded
+    if (folded && boardBox && ns.boardPeek()) ns.sizeBoard(openBox, Math.max(0, openBox - ns.FOLD_H));
+    else ns.sizeBoard(boardBox);
     const boardH = boardBox ? boardBox + (folded ? FOLDED_MARGIN : BOARD_MARGIN) : 0;
     const stageH = Math.max(340, Math.min(vh - boardH, stageMost(boardW)));
 
