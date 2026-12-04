@@ -34,6 +34,15 @@
   box-shadow: none;
 }
 
+/* Beside the achievements, which take the band's whole height again */
+._27RcNu8aXKBpYkHcNNrt-X[data-se-bare]:not([data-se-no-ach]) [data-se-sec="hltb"]:not(#se-none) {
+  grid-column: 2 / 4 !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-bare] [data-se-sec="achievements"]:not(#se-none) {
+  grid-row: 3 / 8 !important;
+}
+
 /*
  * Nothing beside the cover: no band. The cover leads the flow under it, Steam's note beside it, so
  * the side cards stack from the top; without art it steps out. !important: the band's places (layout.css).
