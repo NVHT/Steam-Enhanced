@@ -125,6 +125,18 @@
   color: var(--se-text-muted) !important;
 }
 
+/* The theme's grid in it, nothing unlocked beside (achievements.js): placed as the merged grid,
+   no label or divider. !important: the section's own above */
+[data-se-sec="achievements"] ._3ca11X3AK6npLS3emMa5Lr[data-se-ach-alone]:not(#se-none) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  box-shadow: none;
+}
+
+[data-se-sec="achievements"] ._3ca11X3AK6npLS3emMa5Lr[data-se-ach-alone] .uoFNFZ7Hs5cF1IjP2fvPw:not(#se-none) {
+  display: none !important;
+}
+
 /*
  * The icon rows. This Steam build draws them with its "additional items"
  * row (Additional > InnerContainer > ItemWrapper, the last one the "+N" remainder).
@@ -160,7 +172,7 @@
 }
 
 /*
- * A grid as wide as the card: the JS sets how many icons fit a row (--se-ach-cols, 48 px icons
+ * A grid as wide as the card: the JS sets how many icons fit a row (--se-ach-cols, 64 px icons
  * for every game) and how many rows to fill; the icons stretch to the columns.
  */
 .se-ach-row {
@@ -170,8 +182,9 @@
   /* Visible, so sparkles and auras can spill past the icons. */
   overflow: visible;
   min-height: 32px;
-  /* Room around the icons for a lifted icon and its sparkles. */
-  margin: calc(-1 * var(--se-space-1)) 0 0;
+  /* Room around the icons for a lifted icon and its sparkles; the gap under the recent unlocks
+     reads as the banner's over them once the sparkles poke into it. */
+  margin: var(--se-space-3) 0 0;
   padding: var(--se-space-1) 0;
 }
 
@@ -225,8 +238,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: none;
-  font: 700 var(--se-fs-sm) var(--se-font);
+  /* A tile as the icons are, so the count reads as the row's last cell */
+  box-shadow: var(--se-edge);
+  font: 700 var(--se-fs-md) var(--se-font);
   color: var(--se-text-dim);
 }
 
@@ -355,9 +369,8 @@
 }
 
 /*
- * In the band, the icons sit at its foot, level with How Long To Beat and the cover's: the card's
- * boxes down to its body fill the column, and the body's piece holding the grid
- * (data-se-ach-foot, achievements.js) takes the spare room above it.
+ * In the band, the card's boxes down to its body fill the column; the icons follow the recent
+ * unlocks, the spare room under them.
  */
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"]:not(#se-none),
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"] > ._2r4TK4BAuU-J4FuF_O7v_5:not(#se-none),
@@ -372,10 +385,6 @@
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"] ._31ptFGGMZrSQc5BCX1e5lm:not(#se-none),
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"] ._31ptFGGMZrSQc5BCX1e5lm > ._5uvIN6jXDXzzck59F-nhv:not(#se-none) {
   flex: 1 1 auto;
-}
-
-._27RcNu8aXKBpYkHcNNrt-X [data-se-ach-foot]:not(#se-none) {
-  margin-top: auto !important;
 }
 
 /* "View My Achievements" as a link on the heading's line (client/game-page/cards.js). */
@@ -578,6 +587,10 @@
 
 /* Tier initial and sparkles (.se-ach-fx, .se-ach-spark): client/shared/achievement-tiers.css. */
 
+/* Off screen, the card's sparkles stop (achievements.js watchAchSight) */
+[data-se-ach-off] .se-ach-spark {
+  animation-play-state: paused;
+}
 /*
  * Progress banner (client/game-page/achievements.js), in place of Steam's ring and bar, on the
  * page with no surface of its own. A rounded-square tile with an outlined trophy, in the theme's

@@ -172,9 +172,10 @@
     'data-se-tier',
     'data-se-tier-locked',
     'data-se-ach-merged',
-    'data-se-ach-foot',
+    'data-se-ach-alone',
     'data-se-ach-done',
     'data-se-ach-ready',
+    'data-se-ach-off',
     'data-se-no-ach',
     'data-se-bare',
     'data-se-no-cover',
@@ -277,6 +278,7 @@
       live.sizer?.disconnect();
       live.boxSight?.disconnect();
       live.achSizer?.disconnect();
+      live.achSight?.disconnect();
       live.topSizer?.disconnect();
       live.iconSizer?.disconnect();
       live.newsIOs?.forEach((io) => io.disconnect());

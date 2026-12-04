@@ -360,14 +360,14 @@
 
   const achRows = new Map();
   live.achSizer = undefined;
-  const ICON = 48; // every game's icons: as many 48 px columns as the card fits, stretched to it
+  const ICON = 64; // every game's icons: as many 64 px columns as the card fits, stretched to it
   const ICON_GAP = 8; // .se-ach-row gap, --se-space-2
-  const ICON_ROWS = 4; // at most: the card breathes rather than filling with icons
+  const ICON_ROWS = 1; // at most: the card breathes rather than filling with icons
 
   /*
    * One icon size for every game: as many columns as ICON-sized icons fit the card's width, as
    * many rows as fit the room it has (mine.__seRoom, px of height), up to ICON_ROWS and no more
-   * than the list needs; a list that runs over ends in "+N". No room known (no band): two rows.
+   * than the list needs; a list that runs over ends in "+N". No room known (no band): two rows at most.
    */
   function iconGrid(count, w, room) {
     const cols = Math.max(1, Math.floor((w + ICON_GAP) / (ICON + ICON_GAP)));
@@ -435,7 +435,7 @@
    * the banner and the recent unlocks, as tall as they are (in a narrow column, 1080p's, the
    * banner's tiers take a line of their own). 0 without a band.
    */
-  const ACH_FRAME = 80; // the heading, the banner's and the recent unlocks' margins, the grid's padding
+  const ACH_FRAME = 96; // the heading, the banner's and the recent unlocks' margins, the grid's padding
   const ACH_ABOVE = '.se-ach-banner, .se-ach-recent';
 
   function iconRoom(row) {
@@ -482,6 +482,18 @@
     live.achSizer.observe(el);
   }
 
+  /*
+   * The card's sparkles (grid, banner, recent unlocks) stop while it's off screen
+   * (data-se-ach-off, achievements.css): dozens of endless twinkles nobody sees.
+   */
+  live.achSight = undefined;
+  function watchAchSight(sec) {
+    live.achSight ??= new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) SE.attr(target, 'data-se-ach-off', isIntersecting ? null : '');
+    });
+    live.achSight.observe(sec);
+  }
+
   // Rarest first; no rate yet (it comes with the player's data) sorts last
   const rarity = (a) => (typeof a.flAchieved === 'number' ? a.flAchieved : 101);
 
@@ -506,6 +518,7 @@
       const lockedSec = sec.querySelector(ACH_LOCKED);
       if (!row) {
         if (lockedSec) unmark(lockedSec, 'data-se-ach-merged');
+        if (lockedSec) unmark(lockedSec, 'data-se-ach-alone');
         continue;
       }
       const locked = Boolean(row.closest(ACH_LOCKED));
@@ -520,6 +533,9 @@
         }
       }
       SE.attr(lockedSec, 'data-se-ach-merged', merged ? '' : null);
+      // The grid in the locked section itself (nothing unlocked in Steam's rows): it sits as the
+      // merged grid does, without the section's label and divider (achievements.css)
+      SE.attr(lockedSec, 'data-se-ach-alone', locked ? '' : null);
       const room = iconRoom(row);
       let mine = achRows.get(row);
       if (!list?.length) {
@@ -534,6 +550,7 @@
         achRows.set(row, mine);
         watchAchSize(mine);
         watchAchSize(sec);
+        watchAchSight(sec);
       }
       const rated = withRates(list, row);
       mine.__seList = list;
@@ -541,12 +558,6 @@
       mine.__seRoom = room;
       mine.__seSig = `${list.length}:${list[0]?.name || ''}:${list.filter((a) => a.locked).length}:${rated}:${Math.round(room)}:${tiersMode()}`;
       if (row.nextElementSibling !== mine) row.after(mine);
-      // The card body's piece holding the grid takes the room above it (the icons sit at the band's
-      // foot, achievements.css)
-      let foot = mine;
-      while (foot.parentElement && foot.parentElement !== sec && !foot.parentElement.matches(ns.BODY)) foot = foot.parentElement;
-      for (const f of sec.querySelectorAll('[data-se-ach-foot]')) if (f !== foot) unmark(f, 'data-se-ach-foot');
-      if (foot.parentElement?.matches(ns.BODY)) mark(foot, 'data-se-ach-foot');
       mark(row, 'data-se-replaced');
       fillAchRow(mine);
     }
