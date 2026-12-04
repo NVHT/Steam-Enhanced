@@ -88,7 +88,7 @@
     // In-game overlay
     ['overlay', 'client/overlay/', [
       'overlay.css', 'overlay-views.css', 'overlay-tools.css',
-      'context.js', 'data.js', 'sources.js', 'widgets.js', 'dom.js', 'render.js',
+      'context.js', 'data.js', 'sources.js', 'widgets.js', 'keys.js', 'dom.js', 'render.js',
       'friends.js', 'notes.js', 'browser.js', 'achievements.js', 'main.js',
     ]],
     ['all', 'client/overlay/', ['overlay-popups.css']],

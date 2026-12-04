@@ -138,6 +138,8 @@
     return SE.run(() => Array.from(list)) || [];
   };
 
+  const popupOf = (win) => managedPopups().find(popup => windowOf(popup) === win);
+
   // Every open widget window: by widget id (GetPopupForWindow returns the
   // Window itself), plus any visible overlay popup Steam's popup manager
   // knows (Settings, chat, ...).
@@ -238,5 +240,5 @@
     };
   };
 
-  Object.assign(ns, { WIDGET, WINDOW_TICK_MS, centerWidgets, openToolWidget, replacedButtons, syncToolbar, toolButtons, windowsDebug });
+  Object.assign(ns, { WIDGET, WINDOW_TICK_MS, centerWidgets, openToolWidget, popupOf, replacedButtons, syncToolbar, toolButtons, widgetWindows, windowsDebug });
 })(window.__se);

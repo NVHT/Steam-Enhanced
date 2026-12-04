@@ -28,6 +28,7 @@
  * - data.js          the async data cache and Steam's protobuf services
  * - sources.js       achievements, friends, screenshots, guides and news data
  * - widgets.js       the toolbar's widgets and their windows, centred at a fixed size
+ * - keys.js          typing in the column while a widget window has the keys
  * - dom.js           building the column: stats, sections, views, cards, the logo trim
  * - render.js        rendering the sections, the view tabs and the timer
  * - friends.js       the Friends, Remote Play and Controller views

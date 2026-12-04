@@ -117,6 +117,7 @@
   // Unlocks made while playing should show as soon as the overlay opens.
   const onVisibility = () => {
     if (document.visibilityState !== 'visible') {
+      ns.releaseKeys();
       flushSave();
       ns.listState.tab = null; // the achievements list opens on its setting's tab again
       const view = openingView();
@@ -232,6 +233,7 @@
       removeEventListener('resize', scheduleRender);
       offSettings?.();
       ns.stopRender();
+      ns.releaseKeys();
       teardown();
       applyBackdrops(true);
       for (const cache of caches) cache.clear();
