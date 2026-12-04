@@ -196,8 +196,12 @@
     // so it's found by its text.
     const MORE = /^\+\s?\d+$/;
 
+    // Nodes already read: the feed only grows, so each node's text is checked once.
+    const checked = new WeakSet();
     const tagMore = () => {
       for (const node of document.querySelectorAll('.blotter_gamepurchase_content :is(div, span, a):not([data-se-more])')) {
+        if (checked.has(node)) continue;
+        checked.add(node);
         if (node.childElementCount || !MORE.test(node.textContent.trim())) continue;
         mark(node, 'data-se-more');
       }

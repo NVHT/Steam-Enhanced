@@ -94,14 +94,16 @@
     /* ---------- Remote data, cached per app ---------- */
 
     /*
-     * Art is never guessed from file names: newer games keep theirs under per-file hashes, and
-     * the CDN answers some missing files with a 1×1 picture instead of an error. A slide starts
-     * from the images its own capsule shows, then takes what Steam lists for the game: logos and
-     * library heroes from the app's PICS info (common.library_assets_full; api.steamcmd.net
-     * serves it publicly with open CORS), and the header, capsule, background, short description
-     * and screenshots from the store's own /api/appdetails, and its type (a sale's advertising
-     * app is a promotion). Both are cached in localStorage: hits for a week, misses for a day.
-     * Fetched only for the slide on screen and the next one.
+     * Art is never guessed from file names alone: the CDN answers some missing files with a 1×1
+     * picture instead of an error, so each candidate is loaded first (dom.firstLoaded). A slide
+     * starts from the images its own capsule shows, then takes the game's library hero (the
+     * Store's own API, its current file first: dom.artURLs) and logo (from the app's PICS info,
+     * common.library_assets_full, which api.steamcmd.net serves publicly with open CORS: Steam's
+     * APIs list no logo, and the bare logo.png is missing or a past one for newer games), and
+     * the header, capsule, background, short description and screenshots
+     * from the store's own /api/appdetails, and its type (a sale's advertising app is a
+     * promotion). Both are cached in localStorage: hits for a week, the details' misses for a day. Fetched only
+     * for the slide on screen and the next one.
      */
     const APPINFO_URL = 'https://api.steamcmd.net/v1/info/';
     const ASSET_BASE = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/';
@@ -132,11 +134,6 @@
     /** Steam's language name for this page (e.g. "english"). */
     const pageLanguage = /(?:^|;\s*)Steam_Language=([a-z]+)/.exec(document.cookie)?.[1] ?? 'english';
 
-    const pickLocalized = (map) => {
-      if (!map || typeof map !== 'object') return null;
-      return map[pageLanguage] ?? map.english ?? Object.values(map).find((value) => typeof value === 'string') ?? null;
-    };
-
     const fetchJson = async (url, options) => {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -149,24 +146,37 @@
       }
     };
 
-    const artCache = createCache('se-store-library-art-v1', (entry) => Boolean(entry.logo || entry.hero));
+    const artCache = createCache('se-store-library-art-v2', (entry) => Boolean(entry.logo || entry.hero));
     const detailsCache = createCache(`se-store-details-v4-${pageLanguage}`, (entry) => Boolean(entry.description || entry.shots?.length || entry.header));
-    // Older versions' entries (v1, 1.5.0's; v2 had no type; v3 no game), unused: dropped from storage
+    // Older versions' entries (details v1, 1.5.0's; v2 had no type; v3 no game; art v1 could hold a
+    // bare logo name), unused: dropped from storage
     try {
       for (const v of [1, 2, 3]) localStorage.removeItem(`se-store-details-v${v}-${pageLanguage}`);
+      localStorage.removeItem('se-store-library-art-v1');
     } catch { /* storage refused: the old entries stay, unused */ }
 
-    const fetchLibraryArt = async (appid) => {
+    const pickLocalized = (map) => {
+      if (!map || typeof map !== 'object') return null;
+      return map[pageLanguage] ?? map.english ?? Object.values(map).find((value) => typeof value === 'string') ?? null;
+    };
+
+    // The game's logo in this page's language; undefined when the lookup failed (not a miss)
+    const fetchLogo = async (appid) => {
       try {
-        const assets = (await fetchJson(`${APPINFO_URL}${appid}`))?.data?.[appid]?.common?.library_assets_full;
-        const file = (asset) => pickLocalized(asset?.image2x) ?? pickLocalized(asset?.image);
-        const url = (name) => (name ? `${ASSET_BASE}${appid}/${name}` : null);
-        const art = { logo: url(file(assets?.library_logo)), hero: url(file(assets?.library_hero)) };
-        artCache.set(appid, art);
-        return art;
+        const asset = (await fetchJson(`${APPINFO_URL}${appid}`))?.data?.[appid]?.common?.library_assets_full?.library_logo;
+        const file = pickLocalized(asset?.image2x) ?? pickLocalized(asset?.image);
+        return file ? `${ASSET_BASE}${appid}/${file}` : null;
       } catch {
-        return {}; // network/CSP failure: not cached, so the next visit retries
+        return undefined; // network/CSP failure
       }
+    };
+
+    const fetchLibraryArt = async (appid) => {
+      const [hero, logo] = await Promise.all([dom.firstLoaded(dom.artURLs(appid, 'hero')), fetchLogo(appid)]);
+      const art = { logo, hero };
+      // A failed lookup or no art at all may be the network: not cached, so the next visit retries
+      if (logo !== undefined && (logo || hero)) artCache.set(appid, art);
+      return art;
     };
 
     const decodeHtml = (html) => new DOMParser().parseFromString(html ?? '', 'text/html').body.textContent.trim();

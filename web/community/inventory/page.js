@@ -87,17 +87,25 @@
 
     const upgraded = new Map(); // img -> original src
 
-    const tagItems = () => {
-      for (const item of document.querySelectorAll('.inventory_ctn .item')) {
-        const colour = item.style.borderColor;
-        if (colour) setVar(item, '--se-q', colour);
-        const img = item.querySelector(':scope > img');
-        if (!img || img.srcset || upgraded.has(img)) continue;
-        const src = img.getAttribute('src') ?? '';
-        if (!ART.test(src)) continue;
-        upgraded.set(img, src);
-        img.src = src.replace(ART, `/${ART_SIZE}`);
+    const ITEMS = '.inventory_ctn .item';
+    const tagItem = (item) => {
+      const colour = item.style.borderColor;
+      if (colour) setVar(item, '--se-q', colour);
+      const img = item.querySelector(':scope > img');
+      if (!img || img.srcset || upgraded.has(img)) return;
+      const src = img.getAttribute('src') ?? '';
+      if (!ART.test(src)) return;
+      upgraded.set(img, src);
+      img.src = src.replace(ART, `/${ART_SIZE}`);
+    };
+    // The items in (or holding) a changed node: a new item, its new art, a page of them shown
+    const tagItems = (node) => {
+      const item = node.closest('.item');
+      if (item) {
+        if (item.matches(ITEMS)) tagItem(item);
+        return;
       }
+      for (const each of node.querySelectorAll(ITEMS)) tagItem(each);
     };
     $.add(() => {
       for (const [img, src] of upgraded) if (img.isConnected) img.src = src;
@@ -172,17 +180,45 @@
 
     /* ---------- Run ---------- */
 
-    const scan = () => {
+    const scan = (records) => {
       placeHero();
       tagCounts();
       placeHead();
       placeEmpty();
-      tagItems();
-      tagPanels();
-      tagButtons();
+      if (!records) {
+        tagItems(document.body);
+        tagPanels();
+        tagButtons();
+        return;
+      }
+      let panelChanged = false;
+      for (const record of records) {
+        const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        if (!target) continue;
+        if (target.closest('.inventory_page_right')) panelChanged = true;
+        else if (record.type === 'attributes') tagItems(target);
+        else {
+          for (const node of record.addedNodes) {
+            if (node.nodeType !== 1) continue;
+            tagItems(node);
+            // A game tab's whole page arrives with its panels in it
+            if (node.querySelector('.inventory_page_right')) panelChanged = true;
+          }
+        }
+      }
+      // Panel reads (computed colour and padding) only when a panel changed
+      if (panelChanged) {
+        tagPanels();
+        tagButtons();
+      }
     };
 
-    $.observe(scan, { attributes: ['class', 'style'] });
+    // Class and style changes only where the theme reads them: the items, the item panels, the tabs
+    const WATCHED = '.inventory_ctn, .inventory_page_right, .games_list_tabs';
+    $.observe(scan, {
+      attributes: ['class', 'style'],
+      filter: (record) => record.type === 'childList' || !!record.target.closest(WATCHED),
+    });
     scan();
 
     return () => $.destroy();

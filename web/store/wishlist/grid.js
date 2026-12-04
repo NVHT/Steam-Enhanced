@@ -38,12 +38,15 @@
   const released = (app) => num(app.release?.steam_release_date);
   const review = (app) => app.reviews?.summary_filtered ?? null;
 
-  /** "Under $15.00" → 1500 (cents); the datalist's labels are in the store's currency. */
+  /**
+   * "Under $15.00" → 1500 (cents). A two-digit tail is the decimals; any other separator groups
+   * thousands ("Rp 150.000", "150.000₫") or ends whole euros ("15,--€"). A game's own price is no
+   * scale: Steam writes "19,99€" beside a label's "15,--€".
+   */
   const limitCents = (label) => {
-    const digits = (label ?? '').replace(/[^\d.,]/g, '');
+    const digits = Number(String(label ?? '').replace(/\D/g, ''));
     if (!digits) return Infinity;
-    const normal = /,\d{2}$/.test(digits) ? digits.replace(/\./g, '').replace(',', '.') : digits.replace(/,/g, '');
-    return Math.round(parseFloat(normal) * 100);
+    return /[.,]\d{2}\D*$/.test(label) ? digits : digits * 100;
   };
 
   /** What Steam's controls ask for, read from its inputs. */

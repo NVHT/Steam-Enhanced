@@ -58,13 +58,14 @@
 
     await dom.ready();
     const capsule = document.querySelector(CAPSULE);
-    const candidates = [...(appid ? await dom.artURLs(appid, 'hero') : []), capsule?.currentSrc || capsule?.src].filter(Boolean);
-
-    dom.firstLoaded(candidates).then((url) => {
-      if (!$.alive || !url) return;
-      dom.setVar(root, '--se-agecheck-art', `url("${url}")`);
-      $.mark(root, 'data-se-agecheck-art');
-    });
+    // Detached: the art lookup is a fetch with no timeout, and the tagging below mustn't wait on it.
+    Promise.resolve(appid ? dom.artURLs(appid, 'hero') : [])
+      .then((urls) => dom.firstLoaded([...urls, capsule?.currentSrc || capsule?.src].filter(Boolean)))
+      .then((url) => {
+        if (!$.alive || !url) return;
+        dom.setVar(root, '--se-agecheck-art', `url("${url}")`);
+        $.mark(root, 'data-se-agecheck-art');
+      });
 
     $.add(() => root.style.removeProperty('--se-agecheck-art'));
 

@@ -397,12 +397,14 @@
     if (actions) {
       actions.setAttribute('data-se-actions', '');
       life.add(() => actions.removeAttribute('data-se-actions'));
-      const root = document.documentElement;
-      const measure = new ResizeObserver(() => root.style.setProperty('--se-app-actions-h', `${Math.ceil(actions.offsetHeight)}px`));
+      // Set on the nearest box holding both readers (the hero in .page_top_area, the row), not
+      // <html>: an inherited var there restyles the whole page on every change.
+      const host = actions.closest('.page_content_ctn') ?? document.documentElement;
+      const measure = new ResizeObserver(() => dom.setVar(host, '--se-app-actions-h', `${Math.ceil(actions.offsetHeight)}px`));
       measure.observe(actions);
       life.add(() => {
         measure.disconnect();
-        root.style.removeProperty('--se-app-actions-h');
+        host.style.removeProperty('--se-app-actions-h');
       });
 
       // Steam spaces each label from its icon with &nbsp;s ("View Your Queue&nbsp;&nbsp;&nbsp;"),

@@ -16,7 +16,7 @@ html.se-store .se-web-backdrop,
 html.se-community .se-web-backdrop {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: var(--se-z-under);
   overflow: hidden;
   pointer-events: none;
   background: var(--se-bg);

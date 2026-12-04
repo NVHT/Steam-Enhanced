@@ -177,6 +177,8 @@
       },
       destroy() {
         if (dialog.open) dialog.close();
+        // close's listener goes with life before the event fires: the page scrolls again here
+        document.documentElement.classList.remove('se-viewer-open');
         player?.destroy();
         life.destroy();
         dialog.remove();

@@ -654,6 +654,11 @@
     $.observe(tag);
     $.add(() => {
       sync.cancel();
+      // Before the role sweep: the menus are found by their role.
+      for (const node of document.querySelectorAll(`[${ROLE}="menu"]`)) {
+        node.style.removeProperty('--se-wl-menu-w');
+        node.style.removeProperty('--se-wl-menu-dx');
+      }
       for (const node of document.querySelectorAll(`[${ROLE}]`)) node.removeAttribute(ROLE);
       for (const node of document.querySelectorAll(`[${OPT}]`)) node.removeAttribute(OPT);
       for (const node of document.querySelectorAll(`[${VIEW}]`)) node.removeAttribute(VIEW);
@@ -662,10 +667,6 @@
       for (const node of document.querySelectorAll(`[${ON}]`)) node.removeAttribute(ON);
       for (const node of document.querySelectorAll(`[${REVIEW}]`)) node.removeAttribute(REVIEW);
       for (const node of document.querySelectorAll('input[type="range"]')) node.style.removeProperty(FILL);
-      for (const node of document.querySelectorAll(`[${ROLE}="menu"]`)) {
-        node.style.removeProperty('--se-wl-menu-w');
-        node.style.removeProperty('--se-wl-menu-dx');
-      }
       for (const price of priced) dom.untagPrice(price);
       priced.clear();
       keyed.clear();

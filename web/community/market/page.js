@@ -111,12 +111,19 @@
       }
     };
 
-    const movePill = () => {
-      const active = [...buttons.values()].find(({ button }) => button.getAttribute('aria-selected') === 'true')?.button;
+    // Geometry is read only when the open tab or a label changes, or the ResizeObserver says the
+    // bar moved (`measure`), never on a plain observer pass
+    let pillOn = '';
+    const movePill = (measure = false) => {
+      const [id, { button: active } = {}] = [...buttons].find(([, { button }]) => button.getAttribute('aria-selected') === 'true') ?? [];
       if (!active) {
+        pillOn = '';
         pill.style.opacity = '0';
         return;
       }
+      const on = `${id}|${bar.textContent}`;
+      if (on === pillOn && !measure) return;
+      pillOn = on;
       dom.slidePill(pill, { x: active.offsetLeft, w: active.offsetWidth });
       pill.style.opacity = '1';
     };
@@ -155,7 +162,7 @@
     });
 
     // Labels load with the font and the window resizes: keep the pill on its tab
-    const resize = new ResizeObserver(() => movePill());
+    const resize = new ResizeObserver(() => movePill(true));
     resize.observe(bar);
     $.add(() => resize.disconnect());
 

@@ -16,6 +16,15 @@
   'use strict';
   const web = window.__seWeb;
 
+  /** Deepest element that contains every node in the list (also the cart's, cart/page.js). */
+  const commonAncestor = (nodes) => {
+    if (!nodes.length) return null;
+    let candidate = nodes[0].parentElement;
+    while (candidate && !nodes.every((node) => candidate.contains(node))) candidate = candidate.parentElement;
+    return candidate;
+  };
+  web.parts.nav = { commonAncestor };
+
   web.define((dom) => {
     const { mark, el, scope, perFrame } = dom;
     const life = scope();
@@ -27,14 +36,6 @@
     const PAGE_MAX = 1760; // shared/layout.css --se-page-max
 
     const tag = (node, role) => mark(node, ATTR, role);
-
-    /** Deepest element that contains every node in the list. */
-    const commonAncestor = (nodes) => {
-      if (!nodes.length) return null;
-      let candidate = nodes[0].parentElement;
-      while (candidate && !nodes.every((node) => candidate.contains(node))) candidate = candidate.parentElement;
-      return candidate;
-    };
 
     const rgbaOf = (value) => {
       const parts = value.match(/[\d.]+/g)?.map(Number) ?? [];
@@ -288,9 +289,10 @@
         '--se-sug-x': `${Math.round(rect.left)}px`,
         '--se-sug-w': `${Math.round(rect.width)}px`,
       };
-      // shared/nav.css pins Steam's positioner from these; a box found only by its shape gets
-      // the same placement inline.
-      for (const [name, value] of Object.entries(place)) dom.setVar(document.documentElement, name, value);
+      // shared/nav-suggest.css pins Steam's positioner (and sizes its list) from these, set on the
+      // box itself: on <html> each scroll's write restyled the whole page. A box found only by its
+      // shape gets the same placement inline.
+      forceStyles(box, place);
       if (!box.matches(SUGGESTIONS_POSITION)) {
         forceStyles(box, {
           position: 'fixed',
@@ -560,7 +562,6 @@
 
     return () => {
       life.destroy();
-      for (const name of ['--se-sug-x', '--se-sug-y', '--se-sug-w']) document.documentElement.style.removeProperty(name);
       document.querySelectorAll(`[data-se-own="wishlist"], [data-se-own="cart"]`).forEach((node) => node.remove());
       document.querySelectorAll(`[${ATTR}="band"]`).forEach((node) => node.style.removeProperty('--se-nav-bar-x'));
       document.querySelectorAll(`[${ATTR}="panel"] > div`).forEach((node) => node.style.removeProperty('--se-nav-panel-w'));

@@ -156,16 +156,22 @@
     };
 
     const wired = new WeakSet();
+    // Arrow state reads layout: only after a layout, never in the observer pass.
+    const syncAll = dom.afterLayout(() => document.querySelectorAll(BUCKET_ROW).forEach(syncArrows));
+    life.add(syncAll.cancel);
+    // One delegated (capture: scroll doesn't bubble) listener, so a row React replaces leaves nothing behind.
+    life.listen(document, 'scroll', (event) => {
+      if (wired.has(event.target)) syncArrows(event.target);
+    }, { capture: true, passive: true });
+
     const tagBuckets = () => {
       for (const scroller of document.querySelectorAll(BUCKET_ROW)) {
-        if (!scroller.parentElement) continue;
-        if (!wired.has(scroller)) {
-          wired.add(scroller);
-          scroller.parentElement.append(arrowFor(scroller, 'prev'), arrowFor(scroller, 'next'));
-          life.listen(scroller, 'scroll', () => syncArrows(scroller), { passive: true });
-        }
-        syncArrows(scroller);
+        if (!scroller.parentElement || wired.has(scroller)) continue;
+        wired.add(scroller);
+        scroller.parentElement.append(arrowFor(scroller, 'prev'), arrowFor(scroller, 'next'));
       }
+      // Every pass: a row filling in changes its extent too; read once after the next layout
+      syncAll();
     };
 
     const scan = () => {
@@ -177,7 +183,7 @@
     };
 
     life.observe(scan);
-    life.listen(window, 'resize', dom.perFrame(() => document.querySelectorAll(BUCKET_ROW).forEach(syncArrows)));
+    life.listen(window, 'resize', syncAll);
     dom.ready().then(() => life.alive && scan());
 
     return () => {

@@ -147,15 +147,25 @@
     return -1;
   };
 
+  /** Code with its strings' and comments' text blanked, same length: what's found in it is code,
+      never text a user wrote into a string the page prints. */
+  const blanked = (code) =>
+    code.replace(/(["'`])(?:\\[\s\S]|(?!\1)[^\\])*\1|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (match) => ' '.repeat(match.length));
+
   /** Each named function's declaration ({ name: source }) as the page's inline scripts define it. */
   const inlineDefinitions = (html, names) => {
     const scripts = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map((match) => match[1]);
+    const plain = scripts.map(blanked);
     const defs = {};
     for (const name of names) {
       const declaration = new RegExp(`\\bfunction\\s+${name.replace(/\$/g, '\\$')}\\s*\\(`);
-      for (const code of scripts) {
-        const start = code.search(declaration);
-        if (start < 0) continue;
+      // The code as blanked first; a quote in a regex literal (/"/g) can blank real code, so the
+      // raw scripts are searched when the blanked ones have none
+      for (const texts of [plain, scripts]) {
+        const index = texts.findIndex((text) => declaration.test(text));
+        if (index < 0) continue;
+        const code = scripts[index];
+        const start = texts[index].search(declaration);
         const end = blockEnd(code, code.indexOf('{', start));
         if (end > 0) defs[name] = code.slice(start, end);
         break;
@@ -366,6 +376,17 @@
     const appid = await appIdOf(dom);
     if (!appid || !$.alive) return;
     let parts = null;
+    // The copies in the page: each header re-render adds new ones, so those Steam dropped go
+    const copies = new Set();
+    const own = (node) => {
+      for (const copy of copies) if (!copy.isConnected) copies.delete(copy);
+      copies.add(node);
+      return node;
+    };
+    $.add(() => {
+      for (const copy of copies) copy.remove();
+      copies.clear();
+    });
 
     // Idempotent: adds only what the header lacks, so it can run on every header change
     const apply = () => {
@@ -377,12 +398,12 @@
         const node = partNode(parts[selector]);
         if (!node) continue;
         node.setAttribute(dom.OWN, ''); // Steam's own changes inside (the stats menu) wake no one
-        content.append($.owned(node));
+        content.append(own(node));
         if (node.matches('.apphub_recentFriendsArea')) fixMoreCount(node, originals);
       }
       // Steam's own strip, when this tab renders one, hides this copy (hub/page.css)
       const strip = savedSocial(appid);
-      if (strip && !header.querySelector(':scope > .se-hub-social')) header.append($.owned(buildSocial(dom, strip)));
+      if (strip && !header.querySelector(':scope > .se-hub-social')) header.append(own(buildSocial(dom, strip)));
     };
 
     homeParts(appid).then((found) => {
