@@ -134,14 +134,16 @@
     const alone = bare && c.hasAttribute('data-se-no-ach') && !c.querySelector(':scope > .se-hltb-card');
     SE.attr(c, 'data-se-bare', bare ? (alone ? 'alone' : '') : null);
     SE.attr(c, 'data-se-no-cover', alone && info.textContent.trim() ? '' : null);
-    // A short side card whose partner is missing takes the column's whole width (layout.css)
+    // A short side card whose partner is missing takes the column's whole width (layout.css); on a
+    // narrow page (layout-narrow.css), or with the side cards on the left
+    // (options/library/side-cards-left.css: a column too narrow for two), every card does
+    const whole = c.hasAttribute(NARROW) || SE.settings?.get('side-cards') === 'left';
     for (const [a, b] of PAIRS) {
       const one = cols.querySelector(`[data-se-sec="${a}"]`);
       const two = cols.querySelector(`[data-se-sec="${b}"]`);
       for (const el of [one, two]) {
         if (!el) continue;
-        // On a narrow page every card takes the whole width (layout-narrow.css)
-        if (one && two && !c.hasAttribute(NARROW)) unmark(el, 'data-se-solo');
+        if (one && two && !whole) unmark(el, 'data-se-solo');
         else mark(el, 'data-se-solo');
       }
     }

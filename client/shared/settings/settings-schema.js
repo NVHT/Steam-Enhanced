@@ -310,6 +310,12 @@
       def: 'cards',
     },
     {
+      key: 'side-cards', section: 'Game page', tab: 'Library', label: 'Side cards',
+      hint: 'Under the cover and description: Friends who play, your review, Notes and the other short cards on the right of News and Activity, or on the left.',
+      values: [opt('right', 'Right'), opt('left', 'Left', 'options/library/side-cards-left.css')],
+      def: 'left',
+    },
+    {
       key: 'rarity-tiers', section: 'Game page', tab: 'Library', label: 'Rarity tiers',
       hint: 'Achievements grouped by rarity (Legendary to Common). Still: no twinkling, in toasts too; Off shows the plain % of players.',
       values: [opt('on', 'On'), opt('still', 'Still', 'options/library/rarity-tiers-still.css'), opt('off', 'Off')],
