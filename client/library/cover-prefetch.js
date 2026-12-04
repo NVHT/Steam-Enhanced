@@ -14,7 +14,7 @@
 ((SE) => {
   window.__seCoverPrefetch?.destroy();
   const { C, run, appOf, global, coverURLs } = SE;
-  if (!C.LibraryItemBox || !coverURLs) return;
+  if (!C.LibraryItemBox) return;
 
   const BOX = `.${C.LibraryItemBox}`;
   // Steam's CSSGrid draws an empty measuring box right before its grid (a plain class)
@@ -88,6 +88,8 @@
     if (urls.length) queue.push(urls);
   }
 
+  const idsOf = new WeakMap(); // a grid's childElements → their appids
+
   // Each grid on screen: the covers past both ends of what it draws
   function plan() {
     idle = 0;
@@ -106,7 +108,8 @@
       if (!drawn.length || drawn.length >= kids.length) continue;
       const first = appOf(drawn[0])?.appid;
       const last = appOf(drawn[drawn.length - 1])?.appid;
-      const ids = kids.map(appidOf);
+      let ids = idsOf.get(kids); // the same list until Steam draws the grid anew
+      if (!ids) idsOf.set(kids, (ids = kids.map(appidOf)));
       const from = ids.indexOf(first);
       const to = ids.lastIndexOf(last);
       if (from < 0 || to < 0) continue;

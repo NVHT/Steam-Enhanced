@@ -61,7 +61,6 @@
    * move; a carousel item moves itself. Animated here (translate, held at its end), not by CSS
    * transitions, which would take over Steam's own on those elements.
    */
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const itemOf = (box) => {
     let item = box;
     while (item.parentElement && !item.matches('[role="listitem"]') && !item.parentElement.matches('[role="row"]')) {
@@ -83,7 +82,7 @@
         easing: style.getPropertyValue('--se-ease').trim() || 'ease-out',
       };
     }
-    const still = reduced.matches || SE.settings?.get('motion') === 'reduced';
+    const still = SE.still();
     return { duration: still ? 0 : tokens.duration, easing: tokens.easing };
   };
 
@@ -114,7 +113,7 @@
   const setPeek = (box) => {
     if (peek?.box === box) return;
     clearPeek();
-    const shelf = box.closest(`.${C.Showcase}`);
+    const shelf = box.closest(SHELF);
     const row = box === hot ? hotRow : null;
     let slid = [];
     if (row?.item.isConnected) {
@@ -169,7 +168,7 @@
     releaseHot();
     hot = cover;
     cover.setAttribute(STILL, '');
-    const shelf = cover.closest(`.${C.Showcase}`);
+    const shelf = cover.closest(SHELF);
     if (!shelf) return;
     placing = SE.rectsOf([cover, shelf], ([box, shelfBox]) => {
       placing = null;
@@ -204,6 +203,11 @@
   // The cover the pointer last came onto during a scroll (Steam's page moving under it fires the
   // pointer's events), taken up once the scroll ends
   let pending = null;
+  const takePending = () => {
+    const cover = pending?.isConnected ? pending : null;
+    pending = null;
+    enter(cover);
+  };
 
   const enter = (cover) => {
     if (cover === hot) return;
@@ -243,7 +247,7 @@
     banner.append(img);
   };
 
-  const shownCard = () => [...document.querySelectorAll(HOVER)].map((el) => el.querySelector(CARD)).find(Boolean);
+  const shownCard = () => document.querySelector(`${HOVER} ${CARD}`);
 
   /*
    * The shelf opens while the card is up for the cover under the pointer; the card keeps its place
@@ -306,9 +310,7 @@
       stamp();
       // The pointer stayed put while the page moved under it: the cover it came onto then
       // (its entering came during the spell, and comes no more; no hit test, which lays out)
-      const cover = pending?.isConnected ? pending : null;
-      pending = null;
-      enter(cover);
+      takePending();
     }, SCROLL_QUIET_MS);
     if (!peek && !hot) return;
     for (const card of gone) if (!card.isConnected) gone.delete(card); // Steam removed it
@@ -344,9 +346,7 @@
     held = null;
     heldNow = false;
     stamp();
-    const cover = pending?.isConnected ? pending : null;
-    pending = null;
-    enter(cover);
+    takePending();
   };
   document.addEventListener('click', onChoose, true);
   document.addEventListener('pointermove', onMove, { capture: true, passive: true });

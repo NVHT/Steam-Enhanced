@@ -199,7 +199,6 @@
     return TABS.filter(([key]) => tabs.has(key)).map(([key, name]) => ({ key, name, sections: tabs.get(key) }));
   };
 
-  const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
 
   // A tile's line: how many toasts a switch group has on, else how many of Steam's groups or rows
   const summaryOf = (group) => {
@@ -208,8 +207,8 @@
       const on = rows.filter((r) => r.firstElementChild?.classList.contains('On')).length;
       return `${on} of ${rows.length} toasts on`;
     }
-    if (group.key === 'store') return plural(group.sections.filter((s) => s.querySelector('.SettingsDialogSubHeader')).length, 'group');
-    return plural(group.sections.reduce((n, s) => n + s.querySelectorAll('.Field').length, 0), 'setting');
+    if (group.key === 'store') return SE.plural(group.sections.filter((s) => s.querySelector('.SettingsDialogSubHeader')).length, 'group');
+    return SE.plural(group.sections.reduce((n, s) => n + s.querySelectorAll('.Field').length, 0), 'setting');
   };
 
   // The tiles and the shown group, kept in step with Steam's sections (some load late) and switches
@@ -235,10 +234,8 @@
       );
     }
     for (const tab of view.tabs.children) {
-      tab.setAttribute('aria-selected', String(tab.dataset.key === shown));
-      const line = tab.lastElementChild;
-      const text = summaryOf(groups.find((g) => g.key === tab.dataset.key));
-      if (line.textContent !== text) line.textContent = text;
+      SE.mark(tab, 'aria-selected', String(tab.dataset.key === shown));
+      SE.setText(tab.lastElementChild, summaryOf(groups.find((g) => g.key === tab.dataset.key)));
     }
     for (const g of groups) for (const section of g.sections) SE.attr(section, HIDDEN, g.key === shown ? null : '');
     view.groups = groups;
@@ -284,7 +281,6 @@
       };
       return view;
     },
-    read: () => null,
     draw(view) {
       if (attach(view)) syncTabs(view);
     },

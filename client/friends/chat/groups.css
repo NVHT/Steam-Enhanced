@@ -71,10 +71,6 @@
   position: absolute !important;
   left: 14px;
   top: calc((var(--se-g-head) - 36px) / 2);
-  width: 36px !important;
-  height: 36px !important;
-  margin: 0 !important;
-  border-radius: var(--se-radius-md) !important;
   overflow: hidden;
   pointer-events: auto;
 }
@@ -91,9 +87,7 @@
 
 .multiChatDialog[data-se-chat] .chatWindow.MultiUserChat[data-se-grouplayout] > .chatHeader .chatRoomGroupHeaderName {
   display: block;
-  margin: 0 !important;
   font: 700 var(--se-fs-md)/20px var(--se-font), sans-serif !important;
-  color: var(--se-text) !important;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -106,7 +100,6 @@
   width: calc(var(--se-g-nav) - 58px - 6px - var(--se-tile-sm) - 2px);
   text-overflow: ellipsis;
   display: flex !important;
-  flex-direction: row !important;
   align-items: baseline;
   gap: 0;
   margin: 0 !important;
@@ -118,9 +111,7 @@
 .multiChatDialog[data-se-chat] .chatWindow.MultiUserChat[data-se-grouplayout] > .chatHeader .chatRoomGroupStats .statMemberStat {
   display: inline-flex !important;
   gap: 0;
-  margin: 0 !important;
   font: 600 var(--se-fs-sm)/18px var(--se-font), sans-serif !important;
-  letter-spacing: 0 !important;
   text-transform: lowercase !important;
   color: var(--se-online) !important;
 }
@@ -196,10 +187,7 @@
 
 .multiChatDialog[data-se-chat] .chatWindow.MultiUserChat[data-se-grouplayout] .chatRoomGroupNavCollapseExpand {
   position: absolute !important;
-  top: calc((var(--se-g-head) - var(--se-tile-sm)) / 2) !important;
-  right: 6px !important;
-  left: auto !important;
-  bottom: auto !important;
+  inset: calc((var(--se-g-head) - var(--se-tile-sm)) / 2) 6px auto auto !important;
   margin: 0 !important;
   z-index: calc(var(--se-z-over-steam) + 2);
 }
@@ -246,14 +234,8 @@
   box-shadow: var(--se-rule-bottom) !important;
 }
 
-/* The channel column: room for the card, a 1px divider under it */
-.multiChatDialog[data-se-chat] .chatWindow.MultiUserChat[data-se-grouplayout] .chatRoomGroupNavColumn {
-  box-sizing: border-box;
-  padding-top: var(--se-g-head) !important;
-  background-image: linear-gradient(to bottom, transparent calc(var(--se-g-head) - 1px), var(--se-hairline) calc(var(--se-g-head) - 1px), var(--se-hairline) var(--se-g-head), transparent var(--se-g-head)) !important;
-}
-
-/* The chat column: room for its header, a 1px divider under it */
+/* The channel and chat columns: room for their headers, a 1px divider under each */
+.multiChatDialog[data-se-chat] .chatWindow.MultiUserChat[data-se-grouplayout] .chatRoomGroupNavColumn,
 .multiChatDialog[data-se-chat] .chatWindow.MultiUserChat[data-se-grouplayout] .ChatRoomGroupDialog_history {
   box-sizing: border-box;
   padding-top: var(--se-g-head) !important;

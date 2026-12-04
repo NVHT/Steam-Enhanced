@@ -36,7 +36,6 @@ html[data-se-cpreview] ._3vg1vYU7iTWqONciv9cuJN {
 
 [data-se-cbanner] > .se-cpv {
   display: none;
-  order: 1;
   flex: 0 0 100%;
   min-width: 0;
   margin: var(--se-space-1) 0 var(--se-space-3);

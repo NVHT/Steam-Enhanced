@@ -147,11 +147,6 @@
   transform: scale(var(--se-press-scale));
 }
 
-.se-mgen-check:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /* Its strip: Millennium's Updates section, label over control, the build lines on the right */
 .MillenniumSettings [data-se-mgsec="upd"]:not(#se-none):not(#se-p2) {
   grid-area: upd;
@@ -264,10 +259,10 @@
 
 /* ---------- Panels: Checks & alerts, Themes, Network ---------- */
 
-.MillenniumSettings [data-se-mgsec="start"] { grid-area: start; }
+.MillenniumSettings [data-se-mgsec="start"] { grid-area: start; --se-mgen-i: var(--se-mgen-i-checks); }
 .MillenniumSettings [data-se-mgsec="notif"] { grid-area: notif; }
-.MillenniumSettings [data-se-mgsec="themes"] { grid-area: themes; }
-.MillenniumSettings [data-se-mgsec="net"] { grid-area: net; }
+.MillenniumSettings [data-se-mgsec="themes"] { grid-area: themes; --se-mgen-i: var(--se-mgen-i-themes); }
+.MillenniumSettings [data-se-mgsec="net"] { grid-area: net; --se-mgen-i: var(--se-mgen-i-net); }
 
 .MillenniumSettings [data-se-mgsec="start"]:not(#se-none):not(#se-p2),
 .MillenniumSettings [data-se-mgsec="notif"]:not(#se-none):not(#se-p2),
@@ -285,8 +280,8 @@
   border-radius: var(--se-radius-lg);
 }
 
-/* Notifications continues the Checks & alerts card */
-.MillenniumSettings [data-se-mgsec="start"]:has(~ [data-se-mgsec="notif"]) {
+/* Notifications continues the Checks & alerts card (the ids: the card rule above's weight) */
+.MillenniumSettings [data-se-mgsec="start"]:not(#se-none):not(#se-p2):has(~ [data-se-mgsec="notif"]) {
   border-radius: var(--se-radius-lg) var(--se-radius-lg) 0 0;
   box-shadow: inset 0 1px 0 var(--se-hairline), inset 1px 0 0 var(--se-hairline), inset -1px 0 0 var(--se-hairline);
 }
@@ -323,10 +318,6 @@
   -webkit-mask: var(--se-mgen-i) center / contain no-repeat;
   mask: var(--se-mgen-i) center / contain no-repeat;
 }
-
-.MillenniumSettings [data-se-mgsec="start"] { --se-mgen-i: var(--se-mgen-i-checks); }
-.MillenniumSettings [data-se-mgsec="themes"] { --se-mgen-i: var(--se-mgen-i-themes); }
-.MillenniumSettings [data-se-mgsec="net"] { --se-mgen-i: var(--se-mgen-i-net); }
 
 /* Millennium's section header, retitled: the panel's name and its line (its own text hidden) */
 .MillenniumSettings [data-se-mgen] [data-se-mgtitle]:not(#se-none):not(#se-p2) {

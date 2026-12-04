@@ -56,15 +56,11 @@
   }
 
   // The nearest props with an onSelected (a row's), never further: the menu's own come next
-  function kindOf(row) {
-    for (let f = SE.fiber(row), depth = 0; f && depth < 12; f = f.return, depth++) {
-      const props = f.memoizedProps;
-      if (props && typeof props === 'object' && 'onSelected' in props) {
-        return kindOfAction(props.onSelected, typeof props.children === 'string' ? props.children : row.textContent.trim());
-      }
-    }
-    return 'other';
-  }
+  const kindOf = (row) =>
+    SE.fromProps(row, 12, (props) =>
+      ('onSelected' in props
+        ? kindOfAction(props.onSelected, typeof props.children === 'string' ? props.children : row.textContent.trim())
+        : null)) || 'other';
 
   function layout(panel) {
     layoutRows(panel, {

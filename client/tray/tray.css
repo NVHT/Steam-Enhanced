@@ -158,11 +158,6 @@ html[data-se-tray] [data-se-tray-hide] {
   --se-offline: var(--se-text-muted);
 }
 
-.se-tray-dl:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 .se-tray-dl-top {
   display: flex;
   gap: var(--se-space-2);

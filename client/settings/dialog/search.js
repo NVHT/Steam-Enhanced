@@ -8,8 +8,7 @@
   const ns = window.__seSettingsParts;
   if (!ns) return;
   const { C, attr: setAttr } = SE;
-  const { ACTIVE, BY_NAME, FIELD, ITEM, LABEL, LIST, OPTIONS, PAGES, TEXT, text } = ns;
-  const { live } = ns;
+  const { ACTIVE, BY_NAME, FIELD, ITEM, LABEL, LIST, OPTIONS, PAGES, TEXT, text, live } = ns;
 
   const LEARNED_KEY = 'se-settings-index';
   let learned = {};
@@ -145,7 +144,7 @@
     }
     if (!best) {
       if (++hitTries > 40) pendingHit = null;
-      else setTimeout(ns.schedule, 50);
+      else live.hitTimer = setTimeout(ns.schedule, 50); // cleared by main.js's destroy
       return;
     }
     pendingHit = null;

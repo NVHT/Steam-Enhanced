@@ -301,11 +301,7 @@
     const storePage = SE.railMode() && onStore();
     document.body.toggleAttribute('data-se-store-list', storePage);
     const show = !state.dockHidden && SE.railMode() && (onLibrary() || storePage || dock.dataset.chat === '1' || !chatError.hidden);
-    const want = show ? state.mode : '';
-    if (document.body.dataset.seFdock !== want) {
-      if (want) document.body.dataset.seFdock = want;
-      else delete document.body.dataset.seFdock;
-    }
+    SE.attr(document.body, 'data-se-fdock', show ? state.mode : null);
     if (show) {
       if (dock.parentElement !== document.body) document.body.appendChild(dock);
       if (fly.parentElement !== document.body) document.body.appendChild(fly);

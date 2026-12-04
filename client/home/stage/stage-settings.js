@@ -16,7 +16,7 @@
 ((SE) => {
   const ns = window.__seHomeStageParts;
   if (!ns) return;
-  const { appStore, collectionApps, collectionStore, schedule, sorted, userCollections } = ns;
+  const { collectionApps, collectionStore, schedule, sorted, userCollections } = ns;
   const { live } = ns;
 
   const { run } = SE;
@@ -148,7 +148,7 @@
   function randomApps(n) {
     if (collectionApps('favorite') === null) return []; // Steam's collections not in: hidden games can't be told yet
     const playable = playableGames();
-    const list = randomIds.map((id) => run(() => appStore().GetAppOverviewByAppID(id))).filter(playable);
+    const list = randomIds.map(ns.appById).filter(playable);
     if (list.length < RANDOM_MOST) {
       const pool = ns.libraryGames().filter((app) => playable(app) && !list.includes(app));
       while (list.length < RANDOM_MOST && pool.length) list.push(...pool.splice(Math.floor(Math.random() * pool.length), 1));

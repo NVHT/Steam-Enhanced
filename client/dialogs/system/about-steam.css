@@ -105,7 +105,6 @@
   appearance: none;
   margin: 0;
   border: 0;
-  font-family: var(--se-font);
   color: inherit;
   cursor: pointer;
   transition:
@@ -541,7 +540,6 @@ button.se-about,
 .se-about-notes-body h4,
 .se-about-notes-body h5 {
   margin: var(--se-space-3) 0 var(--se-space-1);
-  font-family: var(--se-font);
   color: var(--se-text-strong);
 }
 
@@ -669,14 +667,8 @@ button.se-about,
   line-height: 32px !important;
 }
 
-.se-about-hero:focus-visible,
-.se-about-notes-back:focus-visible,
-.se-about-notes-body a:focus-visible,
-.se-about-refresh:focus-visible,
-.se-about-restart-chip:focus-visible,
-.se-about-tile:focus-visible,
-.se-about-tool:focus-visible,
-.se-about-copyall:focus-visible {
+/* The patch notes' links: the theme's buttons here get core/motion.css's ring */
+.se-about-notes-body a:focus-visible {
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);
 }

@@ -24,9 +24,10 @@
   const MAX_CAPSULES = 3;
   const { el } = SE;
 
-  // An image through its copies inside `box`, which is marked ready on load and dropped on failure
-  const fill = (box, urls) => {
-    const img = SE.art.img(urls, '', () => box.remove());
+  // An image through its copies inside `box`, which is marked ready on load; on failure onFail
+  // (by default, the box dropped)
+  const fill = (box, urls, onFail = () => box.remove()) => {
+    const img = SE.art.img(urls, '', onFail);
     img.addEventListener('load', () => SE.mark(box, 'data-ready'), { once: true });
     box.append(img);
   };
@@ -75,9 +76,7 @@
         video.addEventListener('error', blurred, { once: true });
         art.append(video);
       } else if (bg?.still) {
-        const img = SE.art.img([bg.still], '', blurred);
-        img.addEventListener('load', () => SE.mark(art, 'data-ready'), { once: true });
-        art.append(img);
+        fill(art, [bg.still], blurred);
       } else {
         blurred();
       }

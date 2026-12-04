@@ -71,7 +71,6 @@
   margin-bottom: var(--se-space-4);
   padding: var(--se-space-3) 52px var(--se-space-3) var(--se-space-4);
   border: 0;
-  border-image: none;
   border-radius: var(--se-radius-lg);
   background: var(--se-surface);
   box-shadow: var(--se-edge);
@@ -389,7 +388,6 @@
 ._2UySYiE8fUGGugkHVm1Qb ._2kqz-bSlDu-I49_cV_wicB:not(#se-none) {
   padding: 0;
   border: 0;
-  border-image: none;
   border-radius: 0;
   background: none;
   box-shadow: none;

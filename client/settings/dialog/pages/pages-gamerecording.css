@@ -408,8 +408,6 @@
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
   color: var(--se-text-strong);
-  opacity: 1;
-  transform: none;
 }
 
 .CFTLX2wIKOK3hNV-fS7_V ._15GEboHKZf01mzV0rQgP1p line {
@@ -457,7 +455,6 @@
 
 .CFTLX2wIKOK3hNV-fS7_V ._3WQNzDS4GjPSrni0X1Aq6a ._12cLzLcx6DHJs6OhIjX2YF {
   font: 500 var(--se-fs-base) var(--se-font);
-  font-style: normal;
   color: var(--se-text-muted);
 }
 
@@ -505,5 +502,4 @@
 .CFTLX2wIKOK3hNV-fS7_V ._1TV2TLk7RNa3PqD1_WKqfs button.DialogButton.Primary:not(#se-none):not(#se-dd):hover,
 .CFTLX2wIKOK3hNV-fS7_V ._1TV2TLk7RNa3PqD1_WKqfs button.DialogButton.Primary:not(#se-none):not(#se-dd):focus-visible {
   background: var(--se-btn-primary-bg-hover) !important;
-  color: var(--se-btn-primary-color) !important;
 }

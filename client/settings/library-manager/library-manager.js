@@ -83,9 +83,7 @@
     return el;
   };
   const { setText } = SE;
-  const toggleAttr = (el, name, on) => {
-    if (el.hasAttribute(name) !== on) el.toggleAttribute(name, on);
-  };
+  const toggleAttr = (el, name, on) => SE.attr(el, name, on ? '' : null);
 
 
   /* ---------- Small view helpers ---------- */
@@ -94,13 +92,12 @@
   const tile = (kind, { cls = '', state = '' } = {}) =>
     `<span class="se-lmx-tile${cls}"${state ? ` data-state="${state}"` : ''}>${kind === 'theme' ? ICON.theme : ICON.plugin}</span>`;
 
-  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
   function themeSummary(theme) {
     const conds = Object.values(conditionsOf(theme) || {});
     const tabs = new Set(conds.map((c) => c?.tab).filter(Boolean)).size;
     return [
-      conds.length && plural(conds.length, 'option') + (tabs > 1 ? ` in ${tabs} tabs` : ''),
+      conds.length && SE.plural(conds.length, 'option') + (tabs > 1 ? ` in ${tabs} tabs` : ''),
       theme?.data?.RootColors && 'colors',
     ]
       .filter(Boolean)
@@ -305,7 +302,7 @@
       }
     });
 
-    return { head, list, ph, tabs, overview, notice };
+    return { head, list, ph, tabs, overview, notice, find, results };
   }
 
   /* ---------- Find a setting ---------- */
@@ -327,8 +324,7 @@
     if (!parts) return;
     const v = context(bar);
     const theme = v?.focusedItemType === THEME ? v.focusedItem : null;
-    const input = parts.ph.querySelector('.se-lmx-find input');
-    const results = parts.ph.querySelector('.se-lmx-results');
+    const { find: input, results } = parts;
     const hits = findOpen ? searchConditions(theme) : [];
 
     const sig = hits.map((h) => h.name).join('|') + `#${findActive}`;
@@ -346,8 +342,7 @@
     if (empty && !results.querySelector('.se-lmx-note')) results.innerHTML = '<span class="se-lmx-note">No setting matches.</span>';
     results.hidden = !findOpen;
     input.setAttribute('aria-expanded', String(findOpen && hits.length > 0));
-    if (findOpen && hits.length) input.setAttribute('aria-activedescendant', `se-lmx-r${findActive}`);
-    else input.removeAttribute('aria-activedescendant');
+    SE.attr(input, 'aria-activedescendant', findOpen && hits.length ? `se-lmx-r${findActive}` : null);
   }
 
   function pick(bar, name) {
@@ -363,21 +358,18 @@
     reveal = name;
     findOpen = false;
     paintFind(bar);
-    parts.ph.querySelector('.se-lmx-find input').blur();
+    parts.find.blur();
     paint(bar);
   }
 
   /* ---------- Paint ---------- */
 
-  function paintHead(v) {
-    const T = themes(v);
-    const P = plugins(v);
-    setText(parts.head.querySelector('.se-lmx-titles span'), [plural(T.length, 'theme'), plural(P.length, 'plugin')].join(' · '));
+  // T, P: the themes and plugins, read once a paint
+  function paintHead(T, P) {
+    setText(parts.head.querySelector('.se-lmx-titles span'), [SE.plural(T.length, 'theme'), SE.plural(P.length, 'plugin')].join(' · '));
   }
 
-  function paintList(v, focused) {
-    const T = themes(v);
-    const P = plugins(v);
+  function paintList(T, P, focused) {
     const sig = [
       T.map(nameOf).join(','),
       P.map((p) => `${nameOf(p)}:${p.enabled ? 1 : 0}:${hasSettings(p) ? 1 : 0}`).join(','),
@@ -390,13 +382,12 @@
 
     const home = list.querySelector('[data-overview]');
     toggleAttr(home, 'data-on', !focused);
-    if (focused) home.removeAttribute('aria-current');
-    else home.setAttribute('aria-current', 'page');
+    SE.attr(home, 'aria-current', focused ? null : 'page');
 
     for (const b of list.querySelectorAll('[data-scope]')) {
       const on = b.dataset.scope === scope;
       toggleAttr(b, 'data-on', on);
-      b.setAttribute('aria-pressed', String(on));
+      SE.mark(b, 'aria-pressed', String(on));
     }
 
     const row = (item, i, kind) => {
@@ -425,11 +416,10 @@
       (!t.length && !p.length ? `<span class="se-lmx-note">No ${scope === 'theme' ? 'themes' : 'plugins'} installed.</span>` : '');
   }
 
-  function paintOverview(v) {
-    const self = themes(v).find(isSelf);
-    const P = plugins(v);
+  function paintOverview(T, P) {
+    const self = T.find(isSelf);
     const on = P.filter((p) => p.enabled).length;
-    const withSettings = P.filter((p) => p.enabled && hasSettings(p)).length + themes(v).filter(hasThemeSettings).length;
+    const withSettings = P.filter((p) => p.enabled && hasSettings(p)).length + T.filter(hasThemeSettings).length;
     const sig = [self && nameOf(self), self?.data?.version, on, P.length, withSettings].join('|');
     if (parts.overview.dataset.sig === sig) return;
     parts.overview.dataset.sig = sig;
@@ -461,8 +451,7 @@
         .filter(Boolean)
         .map((c, i) => `<span class="se-lmx-chip"${i ? '' : ' data-kind'}>${esc(c)}</span>`)
         .join('');
-      const input = ph.querySelector('.se-lmx-find input');
-      input.value = '';
+      parts.find.value = '';
       findQuery = '';
       findOpen = false;
       reveal = '';
@@ -594,14 +583,13 @@
       dropdown.after(el);
     }
     if (control.kind === 'switch') {
-      const on = String(menu.index === control.on);
-      if (el.getAttribute('aria-checked') !== on) el.setAttribute('aria-checked', on);
+      SE.mark(el, 'aria-checked', String(menu.index === control.on));
       return;
     }
     for (const b of el.children) {
       const on = Number(b.dataset.opt) === menu.index;
       toggleAttr(b, 'data-on', on);
-      if (b.getAttribute('aria-pressed') !== String(on)) b.setAttribute('aria-pressed', String(on));
+      SE.mark(b, 'aria-pressed', String(on));
     }
   }
 
@@ -633,7 +621,7 @@
     if (n < dismissedAt) dismissedAt = n; // a setting moved back: the next change shows again
     const show = open && n > dismissedAt;
     if (parts.notice.hidden === show) parts.notice.hidden = !show;
-    if (show) setText(parts.notice.querySelector('span'), `${plural(n, 'setting')} changed · some apply after Steam reloads`);
+    if (show) setText(parts.notice.querySelector('span'), `${SE.plural(n, 'setting')} changed · some apply after Steam reloads`);
   }
 
   function place(bar) {
@@ -659,14 +647,16 @@
 
     const focused = v.focusedItem ? nameOf(v.focusedItem) : '';
     if (!v.focusedItem) learn(bar);
-    paintHead(v);
-    paintList(v, focused);
+    const T = themes(v);
+    const P = plugins(v);
+    paintHead(T, P);
+    paintList(T, P, focused);
     if (v.focusedItem) {
       paintItem(v, bar);
       paintTabs(v, bar);
       paintRows(v, bar);
     } else {
-      paintOverview(v);
+      paintOverview(T, P);
       toggleAttr(bar, 'data-se-lmx-tabs', false);
     }
     const st = stateOf(bar);
@@ -700,9 +690,8 @@
       // Ctrl+F: Find a setting, while a theme with settings is open.
       if (!parts.ph.hasAttribute('data-find') || !drawer.hasAttribute('data-focused-item-type')) return;
       e.preventDefault();
-      const input = parts.ph.querySelector('.se-lmx-find input');
-      input.focus();
-      input.select();
+      parts.find.focus();
+      parts.find.select();
     }
   }
 

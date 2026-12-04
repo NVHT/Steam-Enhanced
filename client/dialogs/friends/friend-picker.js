@@ -70,6 +70,29 @@
   }
   SE.friendStatus = friendStatus;
 
+  // A face inside root that fails to load becomes its picture's initials (data-initials on the
+  // picture, matched by avSelector); a group's picture of faces (data-faces) drops them all.
+  // error doesn't bubble: heard in the capture phase. Returns the listener's removal.
+  function initialsOnError(root, avSelector) {
+    const onError = (event) => {
+      const img = event.target;
+      if (img?.tagName !== 'IMG') return;
+      const av = img.closest(avSelector);
+      if (!av) return;
+      const initials = root.ownerDocument.createElement('b');
+      initials.setAttribute('aria-hidden', 'true');
+      initials.textContent = av.dataset.initials || '?';
+      if (av.dataset.faces === undefined) img.replaceWith(initials);
+      else {
+        delete av.dataset.faces;
+        av.replaceChildren(initials);
+      }
+    };
+    root.addEventListener('error', onError, true);
+    return () => root.removeEventListener('error', onError, true);
+  }
+  SE.initialsOnError = initialsOnError;
+
   // A friend as a row shows them
   const describe = (player) => ({ id: player.accountid, player, ...friendStatus(player) });
 
@@ -262,18 +285,6 @@
       }
     };
 
-    // error doesn't bubble: a face that fails to load becomes the friend's initials
-    const onError = (event) => {
-      const img = event.target;
-      if (img?.tagName !== 'IMG') return;
-      const av = img.closest(`.${OURS}-av`);
-      if (!av) return;
-      const initials = picker.ownerDocument.createElement('b');
-      initials.setAttribute('aria-hidden', 'true');
-      initials.textContent = av.dataset.initials || '?';
-      img.replaceWith(initials);
-    };
-
     // Chosen from elsewhere (a friend dropped on the invite dialog): the picker redraws its chips
     const sync = () => {
       const chosen = pickerProps(picker)?.rgPickedFriends;
@@ -285,7 +296,7 @@
 
     block.addEventListener('click', onClick);
     block.addEventListener('keydown', onKeyDown);
-    list.addEventListener('error', onError, true);
+    const offError = initialsOnError(list, `.${OURS}-av`);
     input.addEventListener('input', renderSoon);
     picker.after(block);
     SE.attr(picker, ROOT, '');
@@ -306,7 +317,7 @@
         cancelAnimationFrame(fitFrame);
         block.removeEventListener('click', onClick);
         block.removeEventListener('keydown', onKeyDown);
-        list.removeEventListener('error', onError, true);
+        offError();
         input.removeEventListener('input', renderSoon);
         block.remove();
         SE.unmark(picker, ROOT);

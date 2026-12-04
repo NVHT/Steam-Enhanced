@@ -34,8 +34,8 @@
     return '';
   };
 
-  const resolveSelectedAppId = (target) => {
-    const route = routePath();
+  // route: the page's path, read once by a caller checking several rows (it walks every window)
+  const resolveSelectedAppId = (target, route = routePath()) => {
     if (route && resolved.target === target && resolved.route === route) return resolved.id;
 
     const fromRow = SE.fromProps(target, 80, (p) => {
@@ -242,18 +242,12 @@
   const renderBadge = (entry) => {
     if (!badge || !valueNode) return;
     const text = entry?.error ? 'Request failed' : entry ? numberFormat.format(entry.count) : 'Loading…';
-    if (valueNode.textContent !== text) valueNode.textContent = text;
-
-    const tip = entry?.error
+    SE.setText(valueNode, text);
+    SE.mark(badge, 'data-se-tip', entry?.error
       ? `Player count: ${entry.error}. Click to retry after one minute.`
-      : 'Players currently in game on Steam. Updates once per minute; click to refresh.';
-    if (badge.getAttribute('data-se-tip') !== tip) badge.setAttribute('data-se-tip', tip);
-
-    const ariaLabel = `Players: ${text}`;
-    if (badge.getAttribute('aria-label') !== ariaLabel) badge.setAttribute('aria-label', ariaLabel);
-
-    const state = entry?.error ? 'error' : entry ? 'ready' : 'loading';
-    if (badge.dataset.state !== state) badge.dataset.state = state;
+      : 'Players currently in game on Steam. Updates once per minute; click to refresh.');
+    SE.mark(badge, 'aria-label', `Players: ${text}`);
+    SE.mark(badge, 'data-state', entry?.error ? 'error' : entry ? 'ready' : 'loading');
   };
 
   const refreshBadge = async () => {
@@ -335,17 +329,9 @@
     badge.id = 'se-player-count';
     badge.className = `${C.GameStat} se-player-count`;
 
-    const textWrap = document.createElement('span');
-    textWrap.className = 'se-player-count-text';
-
-    const label = document.createElement('span');
-    label.className = C.PlayBarLabel;
-    label.textContent = 'Players';
-
-    valueNode = document.createElement('span');
-    valueNode.className = C.PlayBarDetailLabel;
-
-    textWrap.append(label, valueNode);
+    valueNode = SE.el('span', C.PlayBarDetailLabel);
+    const textWrap = SE.el('span', 'se-player-count-text');
+    textWrap.append(SE.el('span', C.PlayBarLabel, 'Players'), valueNode);
     badge.append(textWrap);
     badge.addEventListener('click', (event) => {
       event.preventDefault();
@@ -401,7 +387,7 @@
     const rows = [...document.querySelectorAll(`.${C.InPage} .${C.GameStatsSection}`)].filter(
       row => [...row.querySelectorAll(`.${C.GameStat}`)].some(node => node !== badge) &&
         !SE.isShortcut(SE.fromProps(row, 4, (p) => p.overview)) &&
-        resolveSelectedAppId(row)
+        resolveSelectedAppId(row, route)
     );
     if (rows.length > 1 && !settling) {
       if (!settleQueued) {
@@ -416,7 +402,7 @@
       return;
     }
     const target = rows.length > 1 ? rows.find((row) => SE.visible(row)) : rows[0];
-    const nextAppId = target && resolveSelectedAppId(target);
+    const nextAppId = target && resolveSelectedAppId(target, route);
 
     if (!target || !nextAppId) {
       unmountBadge();

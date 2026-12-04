@@ -275,12 +275,11 @@
 
   let picked; // the random pick, kept across the app list's checks
   const pickGame = (store) => {
-    const recent = played(store);
-    if (ART === 'none') return recent[0] || null; // only whether one was played: the greeting
+    if (ART === 'none') return played(store)[0] || null; // only whether one was played: the greeting
     if (ART !== 'random') return stageGame();
-    if (picked === undefined && recent.length) {
-      const pool = recent.slice(0, RANDOM_FROM);
-      picked = pool[Math.floor(Math.random() * pool.length)];
+    if (picked === undefined) {
+      const pool = played(store).slice(0, RANDOM_FROM);
+      if (pool.length) picked = pool[Math.floor(Math.random() * pool.length)];
     }
     return picked || null;
   };

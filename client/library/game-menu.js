@@ -172,6 +172,22 @@
     return null;
   }
 
+  // A row's kind by its words: Steam's localized text for one of names' tokens ({ token: kind })
+  function kindByName(text, names) {
+    if (typeof text !== 'string' || !text) return null;
+    for (const [token, kind] of Object.entries(names)) {
+      if (text === run(() => live.api?.localize(token))) return kind;
+    }
+    return null;
+  }
+
+  // Rows whose onSelected tells nothing (a shared closure, a bound method): told by their words
+  const NAMED = {
+    '#GameAction_BrowseLocalFiles': 'browse', // the main action's shared closure
+    '#GameAction_DismissPlayNext': 'dismiss',
+    '#GameAction_ViewCDKeys': 'cdkeys',
+  };
+
   /*
    * What a Steam row is, from the nearest props that say: a row's key or onSelected, or a
    * submenu's label and rows. Stops at the first such props, so it never reads the menu's own.
@@ -181,11 +197,8 @@
       const props = f.memoizedProps;
       if (!props || typeof props !== 'object') continue;
       if ('onSelected' in props) {
-        // Browse local files runs the same shared closure as the main action: told by Steam's own (localized) name
-        if (props.children && props.children === run(() => live.api?.localize('#GameAction_BrowseLocalFiles'))) return 'browse';
-        // Dismiss from Play Next and CD keys run bound methods (no source): told by their localized names
-        if (props.children && props.children === run(() => live.api?.localize('#GameAction_DismissPlayNext'))) return 'dismiss';
-        if (props.children && props.children === run(() => live.api?.localize('#GameAction_ViewCDKeys'))) return 'cdkeys';
+        const named = kindByName(props.children, NAMED);
+        if (named) return named;
         if (!props.onSelected) {
           const kind = disabledKind(f);
           if (kind) disabledRows.add(row);
@@ -341,9 +354,7 @@
       found[kind] ||= row;
     }
     // The bar's columns (the grid in game-menu.css)
-    if (container.style.getPropertyValue('--se-gm-bar') !== String(barCount || 1)) {
-      container.style.setProperty('--se-gm-bar', String(barCount || 1));
-    }
+    SE.cssVar(container, '--se-gm-bar', barCount || 1);
     const follows = rows.some((row) => {
       const kind = row.getAttribute('data-se-gm');
       return row.getAttribute('data-se-gm-place') !== 'bar' && !spec.skip?.includes(kind) && !row.hasAttribute('data-se-gm-off');
@@ -620,7 +631,7 @@
    */
   kinds.push({ name: 'game', test: isGameMenu, layout, patched: () => flattenManage(menuClass()?.prototype) });
   ns.libraryMenus = {
-    add: (kind) => kinds.push(kind), layoutRows, source, targetApps, patchLibraryMenu, own, ownRow, divider, keep,
+    add: (kind) => kinds.push(kind), layoutRows, source, kindByName, targetApps, patchLibraryMenu, own, ownRow, divider, keep,
   };
 
   ns.createHooks.push(patchLibraryMenu);

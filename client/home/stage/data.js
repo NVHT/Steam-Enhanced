@@ -5,7 +5,8 @@
 ((SE) => {
   const ns = window.__seHomeStageParts;
   if (!ns) return;
-  const { appStore, client, collectionStore, libraryArt, paintGame } = ns;
+  const { appStore, client, collectionStore, paintGame } = ns;
+  const { libraryArt } = SE;
   const { live } = ns;
 
   const { run } = SE;
@@ -43,14 +44,12 @@
    * Hero and logo art: Steam's own lists first, then the bare names (core/runtime-art.js). The Home
    * finds Steam's art module itself (libraryArt scans); the core lists only reuse it.
    */
-  const heroURLs = (app) => {
+  const withArt = (list) => (app) => {
     libraryArt();
-    return SE.heroURLs(app.appid, appStore());
+    return list(app.appid, appStore());
   };
-  const logoURLs = (app) => {
-    libraryArt();
-    return SE.logoURLs(app.appid, appStore());
-  };
+  const heroURLs = withArt(SE.heroURLs);
+  const logoURLs = withArt(SE.logoURLs);
 
   // fn once Steam has the game's details (SE.whenArtDetails), waited on until the Home goes
   const artWaits = new Set();
@@ -81,7 +80,7 @@
     if (had && (had.asking || performance.now() - had.at < ACH_AGAIN_MS)) return had.counts;
     const sc = client();
     if (typeof sc?.Apps?.GetMyAchievementsForApp !== 'function') return null;
-    if (SE.isShortcut(run(() => appStore().GetAppOverviewByAppID(id)))) return null;
+    if (SE.isShortcut(ns.appById(id))) return null;
     const entry = { counts: had?.counts || null, at: performance.now(), asking: true };
     achievements.set(id, entry);
     Promise.resolve(sc.Apps.GetMyAchievementsForApp(String(id)))

@@ -13,14 +13,14 @@
  * fading back to its oldest minute (Background), one clip in it (Manual).
  */
 ((SE) => {
-  window.__seSettingsRecording?.destroy();
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
   const { C, el, run } = SE;
   const MODES = ['off', 'background', 'manual'];
 
-  const view = ns.pageView({
+  ns.pageView({
+    name: '__seSettingsRecording',
     route: 'gamerecording',
     make() {
       const hero = ns.pageHero();
@@ -60,11 +60,4 @@
       }
     },
   });
-
-  window.__seSettingsRecording = {
-    destroy() {
-      view.destroy();
-      delete window.__seSettingsRecording;
-    },
-  };
 })(window.__se);

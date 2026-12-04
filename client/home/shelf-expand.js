@@ -18,11 +18,9 @@
   // Room the clip leaves around the grid: hover rings, shadows and the hover cards sideways
   const ROOM = '-48px';
   const SIDES = '-100vw';
-  const systemReduced = matchMedia('(prefers-reduced-motion: reduce)');
   let running = [];
   let frame = 0;
 
-  const reduced = () => systemReduced.matches || SE.settings?.get('motion') === 'reduced';
 
   const stop = () => {
     cancelAnimationFrame(frame);
@@ -57,7 +55,7 @@
     const button = event.target instanceof Element && event.target.closest(COLLAPSER);
     const outer = button?.closest(OUTER);
     const box = outer?.querySelector(GRID_BOX);
-    if (!box || reduced()) return;
+    if (!box || SE.still()) return;
     stop();
     const before = box.offsetHeight;
     // Steam redraws within the click; the frame after reads its new size, before it's painted

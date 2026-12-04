@@ -42,9 +42,7 @@
 
   const attempt = SE.attempt('Install');
 
-  const { el } = SE;
-
-  const { setText } = SE;
+  const { el, setText } = SE;
 
   const isOurs = SE.inside(`.${OURS}`);
 
@@ -119,7 +117,6 @@
   /* ---------- View ---------- */
 
   const createView = (root) => {
-    const cleanups = [];
     const drives = new Map();
     let art = null;
     let artApp = 0;
@@ -176,14 +173,12 @@
 
     /* Drive picks flip FolderOption's Active class; free space and notices are text */
     const change = SE.onChange(root, sync, { attributes: ['class'], characterData: true, ignore: isOurs });
-    cleanups.push(change.disconnect);
 
     sync();
 
     return {
-      root,
       destroy() {
-        for (const fn of cleanups.splice(0)) attempt(fn);
+        change.disconnect();
         for (const drive of drives.values()) attempt(drive.destroy);
         drives.clear();
         art?.remove();

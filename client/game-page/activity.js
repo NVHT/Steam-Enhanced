@@ -10,6 +10,7 @@
 
   const { C, esc, fromProps, mark, props: propsOf, unmark } = SE;
 
+  const EVENT = `:is(.${C.Event}, .Event)`;
   const EMO = `:is(.${C.EmoticonButton}, .EmoticonButton)`;
   const POST_BOX = `:is(.${C.PostTextEntry}, .PostTextEntry)`;
 
@@ -18,10 +19,8 @@
       for (const el of b.querySelectorAll('div, span')) {
         if (emptyOf(el)) mark(el, 'data-se-emo-dot');
       }
-      for (const el of [b, ...b.querySelectorAll('[title]')]) {
-        if (el.hasAttribute('title')) el.removeAttribute('title');
-      }
-      if (b.hasAttribute('disabled')) b.removeAttribute('disabled');
+      for (const el of [b, ...b.querySelectorAll('[title]')]) unmark(el, 'title');
+      unmark(b, 'disabled');
     }
   }
 
@@ -66,7 +65,7 @@
       v && typeof v === 'object' && typeof v.length === 'number' && v.length > 0 ? Array.from(v) : undefined;
     const list =
       fromProps(car, 14, (p) => listy(p.screenshots) || listy(p.event?.screenshots)) ||
-      fromProps(car.closest(`:is(.${C.Event}, .Event)`) || car, 14, (p) =>
+      fromProps(car.closest(EVENT) || car, 14, (p) =>
         listy(p.event?.screenshots) || listy(p.screenshots)
       );
     const drawn = [...car.querySelectorAll(`${SHOT_THUMB} img`)].map((i) => srcOf(i));
@@ -104,7 +103,8 @@
     const t = thumbs[i];
     if (t && !t.matches(SHOT_ON)) {
       t.click();
-      setTimeout(open, 80);
+      clearTimeout(live.shotOpen);
+      live.shotOpen = setTimeout(open, 80);
     } else {
       open();
     }
@@ -289,7 +289,7 @@
 
   function placeFeedEvents() {
     placeFeedAvatars();
-    for (const ev of document.querySelectorAll(`[data-se-sec="activity"] :is(.${C.Event}, .Event)`)) {
+    for (const ev of document.querySelectorAll(`[data-se-sec="activity"] ${EVENT}`)) {
       for (const ch of ev.children) {
         if (ch.matches(`:is(.${C.EventHeadline}, .EventHeadline, .${C.EventBody}, .EventBody)`)) continue;
         if (emptyOf(ch)) mark(ch, 'data-se-empty');
@@ -310,10 +310,7 @@
 
   const myPersona = () => SE.run(() => SE.global('g_FriendsUIApp', (a) => a.FriendStore).FriendStore.self.persona);
 
-  function setPostOpen(box, open) {
-    if (open) mark(box, 'data-se-post', 'open');
-    else mark(box, 'data-se-post');
-  }
+  const setPostOpen = (box, open) => mark(box, 'data-se-post', open ? 'open' : '');
 
   // Cancel: the text cleared through React's own input (a plain value write is undone on its next
   // render), the box closed
@@ -518,7 +515,7 @@
       markRateBar(bar, [...bar.children].filter((c) => rateParts(c)));
     }
     const bars = new Map();
-    for (const svg of document.querySelectorAll(`[data-se-sec="activity"] :is(.${C.Event}, .Event) svg`)) {
+    for (const svg of document.querySelectorAll(`[data-se-sec="activity"] ${EVENT} svg`)) {
       if (svg.closest(`[class^="se-"], [class*=" se-"], :is(.${C.ActiveScreenshot}, .ActiveScreenshot)`)) continue;
       const btn = (svg.parentElement === svg.closest('div') ? svg.parentElement : svg.closest('div'))?.parentElement;
       const bar = btn?.parentElement;
@@ -526,14 +523,7 @@
       if (!bars.has(bar)) bars.set(bar, new Set());
       bars.get(bar).add(btn);
     }
-    for (const [bar, set] of bars) {
-      if (set.size >= 2) {
-        markRateBar(
-          bar,
-          [...bar.children].filter((c) => set.has(c))
-        );
-      }
-    }
+    for (const [bar, set] of bars) if (set.size >= 2) markRateBar(bar, [...bar.children].filter((c) => set.has(c)));
   }
 
   Object.assign(ns, {

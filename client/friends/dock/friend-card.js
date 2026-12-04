@@ -101,18 +101,24 @@
     return (props && layer.react(findMiniProfile(), props)) || themeCard(friend);
   }
 
+  // Every card's hover: Steam's card, the theme's when Steam's can't draw; only its place differs.
   // Steam waits a moment before its hover too: a pointer passing over the list opens nothing
-  const card = layer?.hover({
+  const hover = (place, more) => layer?.hover({
     off: cardsOff,
     delay: CARD_DELAY,
     sheets: SHEETS,
     steam: true,
-    place: (avatar) => ({ right: dock.getBoundingClientRect().left - SE.px('--se-space-3'), top: avatar.getBoundingClientRect().top }),
+    place,
     draw,
-    fallback: (avatar, friend) => themeCard(friend),
-    // No window over a browser page: Steam's hover shows instead.
-    blocked: () => document.body.removeAttribute(ATTR),
+    fallback: (el, friend) => themeCard(friend),
+    ...more,
   });
+
+  const card = hover(
+    (avatar) => ({ right: dock.getBoundingClientRect().left - SE.px('--se-space-3'), top: avatar.getBoundingClientRect().top }),
+    // No window over a browser page: Steam's hover shows instead.
+    { blocked: () => document.body.removeAttribute(ATTR) },
+  );
 
   // A one-to-one chat's header face (client/friends/chat/chat.js): its friend is the chat's partner
   const CHAT_HEAD = '.se-chat-head .se-chat-avatar';
@@ -174,18 +180,10 @@
    */
   const FLY_ROW = '.se-fd-fly .se-fd-row[data-friend]';
 
-  const flyCard = layer?.hover({
-    off: cardsOff,
-    delay: CARD_DELAY,
-    sheets: SHEETS,
-    steam: true,
-    place: (row) => ({
-      right: row.closest('.se-fd-fly').getBoundingClientRect().left - SE.px('--se-space-3'),
-      top: row.getBoundingClientRect().top,
-    }),
-    draw,
-    fallback: (row, friend) => themeCard(friend),
-  });
+  const flyCard = hover((row) => ({
+    right: row.closest('.se-fd-fly').getBoundingClientRect().left - SE.px('--se-space-3'),
+    top: row.getBoundingClientRect().top,
+  }));
 
   function overFly(event) {
     const row = event.target.closest?.(FLY_ROW);
@@ -204,19 +202,11 @@
 
   // Your card, from the title bar's avatar
   const ACCOUNT = `.${C.FocusNavigationRoot_TitleBarControls} .${C.AccountMenu}`;
-  const selfCard = layer?.hover({
-    off: cardsOff,
-    delay: CARD_DELAY,
-    sheets: SHEETS,
-    steam: true,
-    // Beside the rail, its foot on the avatar's
-    place: (avatar) => {
-      const rect = avatar.getBoundingClientRect();
-      const gap = SE.px('--se-space-3');
-      return (width, height) => ({ left: rect.right + gap, top: rect.bottom - height });
-    },
-    draw,
-    fallback: (avatar, friend) => themeCard(friend),
+  // Beside the rail, its foot on the avatar's
+  const selfCard = hover((avatar) => {
+    const rect = avatar.getBoundingClientRect();
+    const gap = SE.px('--se-space-3');
+    return (width, height) => ({ left: rect.right + gap, top: rect.bottom - height });
   });
 
   function overAccount(event) {
@@ -238,17 +228,9 @@
   addEventListener('pointerdown', pressAccount, true);
 
   // A friend's card beside an avatar elsewhere in the main window, at its right
-  const besideCard = layer?.hover({
-    off: cardsOff,
-    delay: CARD_DELAY,
-    sheets: SHEETS,
-    steam: true,
-    place: (avatar) => {
-      const rect = avatar.getBoundingClientRect();
-      return { left: rect.right + SE.px('--se-space-3'), top: rect.top };
-    },
-    draw,
-    fallback: (avatar, friend) => themeCard(friend),
+  const besideCard = hover((avatar) => {
+    const rect = avatar.getBoundingClientRect();
+    return { left: rect.right + SE.px('--se-space-3'), top: rect.top };
   });
 
   function showFor(avatar, accountid) {

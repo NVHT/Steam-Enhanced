@@ -145,13 +145,7 @@
   }
 
   function openPrivateNativeRename() {
-    let app;
-    for (const owner of owners()) {
-      if (owner.g_FriendsUIApp?.GetDefaultBrowserContext) {
-        app = owner.g_FriendsUIApp;
-        break;
-      }
-    }
+    const app = SE.global('g_FriendsUIApp', (a) => a.GetDefaultBrowserContext);
     const nativeMenu = app && findNativeRenameMenu();
     if (!nativeMenu) return false;
 

@@ -54,12 +54,10 @@
   --se-ic: var(--se-ic-pcompat);
 }
 
-[data-se-icon="pbackup"],
 [data-se-row="pbackup"] {
   --se-ic: var(--se-icon-archive); /* a backup: the game boxed away */
 }
 
-[data-se-icon="pshield"],
 [data-se-row="pshield"] {
   --se-ic: var(--se-ic-pshield);
 }
@@ -292,10 +290,7 @@ html:is([data-se-settings], [data-se-props], [data-se-mill]) ._1-vlriAtKYDViAEun
  * A row whose control Steam puts under its label (Updates › Background Downloads): the
  * label and description text on the left, the control on the right, like every other row
  */
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c] ._2tALpM7z8naXJ35Pp5fNAG > ._1aw7cA3mAZfWt8idAlVJWi:has(> ._2o2fXzn99OddeqZMjbDuxQ > :nth-child(2)) {
-  display: contents !important;
-}
-
+.CFTLX2wIKOK3hNV-fS7_V [data-se-c] ._2tALpM7z8naXJ35Pp5fNAG > ._1aw7cA3mAZfWt8idAlVJWi:has(> ._2o2fXzn99OddeqZMjbDuxQ > :nth-child(2)),
 .CFTLX2wIKOK3hNV-fS7_V [data-se-c] ._2tALpM7z8naXJ35Pp5fNAG > ._1aw7cA3mAZfWt8idAlVJWi:has(> ._2o2fXzn99OddeqZMjbDuxQ > :nth-child(2)) > ._2o2fXzn99OddeqZMjbDuxQ {
   display: contents !important;
 }

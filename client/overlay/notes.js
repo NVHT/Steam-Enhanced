@@ -314,5 +314,5 @@
     setText(part.status, notes.status);
   };
 
-  Object.assign(ns, { FORMAT_TOOLS, askDeleteNote, deleteNote, flushSave, formatNote, newNote, noteEdited, notes, notesStore, pickNote, renderNotesView });
+  Object.assign(ns, { FORMAT_TOOLS, askDeleteNote, deleteNote, flushSave, formatNote, newNote, noteEdited, pickNote, renderNotesView });
 })(window.__se);

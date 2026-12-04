@@ -539,13 +539,6 @@
   filter: brightness(1.1);
 }
 
-.se-tst-btn:focus-visible,
-.se-tst-sweep:focus-visible,
-.se-tst-thumb:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 .se-tst-btn:disabled {
   opacity: .45;
   cursor: default;

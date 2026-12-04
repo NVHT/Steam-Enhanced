@@ -415,11 +415,6 @@
   background: color-mix(in srgb, var(--se-accent) 14%, transparent);
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .se-dl-grip:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 ._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-sorting] {
   user-select: none;
   cursor: grabbing;

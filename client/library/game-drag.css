@@ -216,12 +216,8 @@ html[data-se-gamedrag] [data-se-dragsource] {
   --se-gd-chip-line: var(--se-accent);
 }
 
-.se-gd-ghost[data-se-tone="remove"] .se-gd-chip {
-  background: color-mix(in srgb, var(--se-danger) 14%, var(--se-surface-2));
-}
-
-.se-gd-ghost[data-se-tone="add"] .se-gd-chip {
-  background: color-mix(in srgb, var(--se-accent) 14%, var(--se-surface-2));
+.se-gd-ghost[data-se-tone] .se-gd-chip {
+  background: color-mix(in srgb, var(--se-gd-chip-line) 14%, var(--se-surface-2));
 }
 
 @keyframes se-gd-chip-in {

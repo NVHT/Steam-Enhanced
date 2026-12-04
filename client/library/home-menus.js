@@ -22,7 +22,7 @@
   if (!ns?.libraryMenus) return;
   const { run } = SE;
   const { live } = ns;
-  const { add, layoutRows, source, own, ownRow, divider, keep } = ns.libraryMenus;
+  const { add, layoutRows, source, kindByName, own, ownRow, divider, keep } = ns.libraryMenus;
 
   // What a row runs -> its kind; first match wins (AllCollections before Collection)
   const ACTIONS = [
@@ -76,16 +76,7 @@
 
   const kindOfAction = (fn) => ACTIONS.find(([test]) => test.test(source(fn)))?.[1] || null;
 
-  // A row's kind by its name: Steam's localized words for one of NAMES
-  function kindOfName(text) {
-    if (typeof text !== 'string' || !text) return null;
-    for (const [token, kind] of Object.entries(NAMES)) {
-      if (text === run(() => live.api.localize(token))) return kind;
-    }
-    return null;
-  }
-
-  const kindOfRow = (props) => kindOfAction(props?.onSelected) || kindOfName(props?.children);
+  const kindOfRow = (props) => kindOfAction(props?.onSelected) || kindByName(props?.children, NAMES);
 
   // The menu element's rows (arrays and fragments opened, false left out)
   const rowsOf = (props) => run(() => live.api.React.Children.toArray(props.children)) || [];
@@ -101,13 +92,7 @@
   }
 
   // A row's kind: what the nearest onSelected above it runs
-  function kindOf(row) {
-    for (let f = SE.fiber(row), depth = 0; f && depth < 8; f = f.return, depth++) {
-      const props = f.memoizedProps;
-      if (props && typeof props === 'object' && 'onSelected' in props) return kindOfRow(props) || 'other';
-    }
-    return 'other';
-  }
+  const kindOf = (row) => SE.fromProps(row, 8, (props) => ('onSelected' in props ? kindOfRow(props) || 'other' : null)) || 'other';
 
   /*
    * Logo place: Free. The art's menu (it has the logo rows) gets the theme's Move the logo, and

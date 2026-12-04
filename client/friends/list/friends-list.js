@@ -51,13 +51,8 @@
 
   const lastSeenPlayers = new Map();
 
-  const resolveChatGroup = (el) => {
-    for (let f = SE.fiber(el), i = 0; f && i < 12; f = f.return, i++) {
-      const group = f.memoizedProps?.group;
-      if (group && typeof group === 'object' && 'voiceRoomList' in group) return group;
-    }
-    return null;
-  };
+  const resolveChatGroup = (el) =>
+    SE.fromProps(el, 12, ({ group }) => (group && typeof group === 'object' && 'voiceRoomList' in group ? group : null)) || null;
 
   const stripBBCode = (text) =>
     String(text || '')
@@ -65,13 +60,14 @@
       .replace(/\s+/g, ' ')
       .trim();
 
-  const formatLastMessage = (group) =>
+  // friendsApp: resolved once a pass by the caller (it walks every window)
+  const formatLastMessage = (group, friendsApp) =>
     run(() => {
       const room = group.room_with_last_message;
       const body = stripBBCode(room && room.GetLastMessage());
       if (!body) return '';
       const sender =
-        run(() => resolveFriendsApp().FriendStore.GetPlayer(room.accountid_last_message).display_name) ||
+        run(() => friendsApp.FriendStore.GetPlayer(room.accountid_last_message).display_name) ||
         '';
       return sender ? `${sender}: ${body}` : body;
     }) || '';
@@ -234,7 +230,7 @@
     setAttr(label, 'aria-expanded', folded ? 'false' : 'true');
     // The favorites' count at the bar's end, as Group Chats counts its chats
     const count = list.querySelectorAll('.quickAccessFriends .favoriteElement').length;
-    setAttr(label, 'data-se-count', count ? String(count) : '');
+    setAttr(label, 'data-se-count', count);
   };
 
   /*
@@ -262,22 +258,19 @@
   };
 
   // from / to: the height before and after (0 when folded)
+  // A height in px, or shut at 0
+  const sizeTo = (el, px) => {
+    if (!px) return shut(el);
+    el.style.setProperty('height', `${px}px`);
+    for (const name of FOLD_SIZES.slice(1)) el.style.removeProperty(name);
+  };
+
   const moveBox = (el, from, to, done = () => settleFold(el)) => {
     clearTimeout(foldTimers.get(el));
     el.setAttribute(FOLDING, '');
-    if (from) {
-      el.style.setProperty('height', `${from}px`);
-      for (const name of FOLD_SIZES.slice(1)) el.style.removeProperty(name);
-    } else {
-      shut(el);
-    }
+    sizeTo(el, from);
     void el.offsetHeight; // the start, laid out before the end is set
-    if (to) {
-      el.style.setProperty('height', `${to}px`);
-      for (const name of FOLD_SIZES.slice(1)) el.style.removeProperty(name);
-    } else {
-      shut(el);
-    }
+    sizeTo(el, to);
     const seconds = Math.max(...getComputedStyle(el).transitionDuration.split(',').map(parseFloat));
     if (!(seconds > 0.01)) done();
     else foldTimers.set(el, setTimeout(done, seconds * 1000 + 30));
@@ -450,18 +443,13 @@
       }
 
       for (const section of list.querySelectorAll('.FriendsListChatSection')) {
-        const dragBar = section.querySelector('.chatSectionTitle .voiceRoomDragBar');
-        if (dragBar) {
-          setAttr(
-            dragBar,
-            'data-se-count',
-            String(section.querySelectorAll('.ChatRoomListGroupItem').length || '')
-          );
-        }
-        for (const item of section.querySelectorAll('.ChatRoomListGroupItem')) {
+        const items = section.querySelectorAll('.ChatRoomListGroupItem');
+        setAttr(section.querySelector('.chatSectionTitle .voiceRoomDragBar'), 'data-se-count', items.length);
+        const friendsApp = items.length ? resolveFriendsApp() : null;
+        for (const item of items) {
           const group = resolveChatGroup(item);
           const statusBox = item.querySelector('.groupNameStatusContainer');
-          if (statusBox) setAttr(statusBox, 'data-se-sub', group ? formatLastMessage(group) : '');
+          if (statusBox) setAttr(statusBox, 'data-se-sub', group ? formatLastMessage(group, friendsApp) : '');
           // No picture of its own (its members'): no "?" faces
           SE.markGroupFaces?.(item.querySelector('.ChatRoomMultiFriendAvatar'));
           const voiceIndicator = item.querySelector('.membersInVoice');
@@ -505,7 +493,6 @@
     destroy() {
       for (const type of ['click', 'keydown']) document.removeEventListener(type, toggleFavorites, true);
       document.removeEventListener('click', onSection, true);
-      for (const el of document.querySelectorAll(`${LIST_SELECTOR} [data-se-fold]`)) el.removeAttribute('data-se-fold');
       gate.disconnect();
       watcher?.disconnect();
       bannerWatcher?.disconnect();
@@ -518,15 +505,12 @@
       lastSeenPlayers.clear();
       for (const el of document.querySelectorAll(`[${BANNER}]`)) el.removeAttribute(BANNER);
       for (const el of document.querySelectorAll(`[${STRAY}]`)) el.removeAttribute(STRAY);
-      for (const el of document.querySelectorAll(`${LIST_SELECTOR} [data-se-favorites]`)) {
-        el.removeAttribute('data-se-favorites');
-      }
       for (const el of document.querySelectorAll(`${LIST_SELECTOR} [${FOLDING}]`)) settleFold(el);
       for (const el of document.querySelectorAll(`${LIST_SELECTOR} .tabLabel[role="button"]`)) {
         for (const name of ['role', 'tabindex', 'aria-expanded']) el.removeAttribute(name);
       }
       // data-se-count: the group counts, the favorites' label and Group Chats' bar
-      for (const attrName of ['data-se-who', 'data-se-sub', 'data-se-voice', 'data-se-faces', 'data-se-bare', 'data-se-count']) {
+      for (const attrName of ['data-se-fold', 'data-se-favorites', 'data-se-who', 'data-se-sub', 'data-se-voice', 'data-se-faces', 'data-se-bare', 'data-se-count']) {
         for (const el of document.querySelectorAll(`${LIST_SELECTOR} [${attrName}]`)) {
           el.removeAttribute(attrName);
         }

@@ -12,7 +12,6 @@
  * the threshold are what Steam holds back; Off lets everything through.
  */
 ((SE) => {
-  window.__seSettingsVoice?.destroy();
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
@@ -33,7 +32,8 @@
     return i == null ? '' : ns.text(field.querySelectorAll('.Shared_Radio_Group [role="radio"]')[i]).replace(/(\S)\(/g, '$1 (');
   };
 
-  const view = ns.pageView({
+  ns.pageView({
+    name: '__seSettingsVoice',
     route: 'voice',
     make() {
       const hero = ns.pageHero();
@@ -77,11 +77,4 @@
       v.bars.forEach((bar, i) => SE.attr(bar, 'data-held', LEVELS[i] < level ? '' : null));
     },
   });
-
-  window.__seSettingsVoice = {
-    destroy() {
-      view.destroy();
-      delete window.__seSettingsVoice;
-    },
-  };
 })(window.__se);

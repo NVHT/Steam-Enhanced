@@ -169,12 +169,9 @@
     const dispose = managerEmbeds.get(doc);
     managerEmbeds.delete(doc);
     popupDocuments.delete(doc);
-    try {
-      dispose?.();
-    } catch { /* already gone with its window: nothing to undo */ }
-    try {
-      doc.removeEventListener('click', onPopupTabClick, true);
-    } catch { /* already gone with its window: nothing to undo */ }
+    // Either throws when its window is already gone: nothing to undo then
+    SE.run(() => dispose?.());
+    SE.run(() => doc.removeEventListener('click', onPopupTabClick, true));
   }
 
   // Walking the fibers for every realm is costly and ffi()/core() ask on each call, so the list
@@ -263,6 +260,14 @@
     return true;
   }
 
+  // The settings window `open` closed on its own: no popup now, if it was still ours
+  function releaseWindow(open) {
+    if (popup !== open) return;
+    popup = null;
+    popupMode = null;
+    stopPopupTracking();
+  }
+
   // Closes the window or overlay that's open; false when none was
   function closePopup() {
     if (!popup) return false;
@@ -271,22 +276,15 @@
     popupMode = null;
     stopPopupTracking();
     stopOverlay();
-    try {
-      open.Close();
-    } catch { /* Steam's window API refused (window closed or call missing): nothing to do */ }
+    SE.run(() => open.Close());
     return true;
   }
 
+  // Each can throw (a window closed, a call missing): the rest still run
   function raiseMain() {
-    try {
-      window.focus();
-    } catch { /* a field gone or not focusable: nothing to restore */ }
-    try {
-      SE.mainWindow()?.BringToFront?.();
-    } catch { /* Steam's window API refused (window closed or call missing): nothing to do */ }
-    try {
-      window.SteamClient?.Window?.BringToFront?.();
-    } catch { /* Steam's window API refused (window closed or call missing): nothing to do */ }
+    SE.run(() => window.focus());
+    SE.run(() => SE.mainWindow()?.BringToFront?.());
+    SE.run(() => window.SteamClient?.Window?.BringToFront?.());
   }
 
   function popupDialogParent() {
@@ -359,9 +357,7 @@
           if (!doc || doc === document || !doc.defaultView || doc.defaultView.closed || !doc.querySelector('.MillenniumSettings')) {
             continue;
           }
-          try {
-            doc.defaultView.__seMillBridge = millBridge;
-          } catch { /* a closed window throws when touched: skipped */ }
+          SE.run(() => { doc.defaultView.__seMillBridge = millBridge; });
           if (popupDocuments.has(doc)) continue;
           popupDocuments.add(doc);
           try {
@@ -455,15 +451,7 @@
         if (original === null) continue;
         const store =
           owner.settingsStore?.m_ClientSettings ||
-          owners
-            .map((candidate) => {
-              try {
-                return candidate.settingsStore?.m_ClientSettings;
-              } catch {
-                return null;
-              }
-            })
-            .find(Boolean);
+          owners.map((candidate) => SE.run(() => candidate.settingsStore?.m_ClientSettings)).find(Boolean);
         if (store) {
           store.start_page = original;
           storage.removeItem('millennium-original-start-page');
@@ -577,18 +565,16 @@
         () => owner.SteamUIStore,
         () => owner.SteamUIStore?.WindowStore?.MainWindowInstance,
       ]) {
-        try {
-          guardNavigation(getStore());
-        } catch { /* the store isn't there yet: guarded on the next pass */ }
+        SE.run(() => guardNavigation(getStore()));
       }
     }
   }
 
   function removeRouteGuards() {
     for (const [entry, component] of guardedRoutes) {
-      try {
+      SE.run(() => {
         if (entry.component === PopupOnlySettings) entry.component = component;
-      } catch { /* a frozen route keeps the guard: harmless once the theme is gone */ }
+      });
     }
     for (const [store, { wrapped, descriptor }] of guardedNavigation) {
       try {
@@ -895,15 +881,7 @@
 
     if (popup) {
       scanPopupDocuments();
-      if (!popupDocuments.size) {
-        const stale = popup;
-        popup = null;
-        popupMode = null;
-        stopPopupTracking();
-        try {
-          stale.Close();
-        } catch { /* Steam's window API refused (window closed or call missing): nothing to do */ }
-      }
+      if (!popupDocuments.size) closePopup(); // its window is gone: let go of it
     }
     if (popup) {
       beforeOpen?.();
@@ -936,12 +914,7 @@
         popupWidth: 1080,
         popupHeight: 800,
         strTitle: 'Millennium',
-        fnOnClose: () => {
-          if (popup !== result) return;
-          popup = null;
-          popupMode = null;
-          stopPopupTracking();
-        },
+        fnOnClose: () => releaseWindow(result),
       };
       beforeOpen?.();
       result = runtime.showModal(element, window, 'Millennium', options, undefined, { bHideActions: false });
@@ -953,14 +926,7 @@
       popupMode = 'window';
       popupModalManagers = runtime.modalManagers;
       if (typeof result.ClosedPromise?.then === 'function') {
-        const clearPopup = () => {
-          if (popup === result) {
-            popup = null;
-            popupMode = null;
-            stopPopupTracking();
-          }
-        };
-        result.ClosedPromise.then(clearPopup, clearPopup);
+        result.ClosedPromise.then(() => releaseWindow(result), () => releaseWindow(result));
       }
       scanPopupDocuments();
       startPopupTracking();
@@ -991,10 +957,22 @@
     return false;
   }
 
+  // A guard that can't go in (Millennium's route or Steam's Navigate not found) keeps the fast
+  // poll 10 s at most; after that it's tried about once a minute, as the idle checks come
+  let fastTries = 0;
+  const guardsWanted = () => {
+    if (!guardsNeeded()) {
+      fastTries = 0;
+      return false;
+    }
+    fastTries++;
+    return fastTries <= 20 || fastTries % 12 === 0;
+  };
+
   installRouteGuards();
   // Steam re-registers routes and Navigate without an event; 500 ms only while a guard is
-  // missing (guardsNeeded), otherwise one check every 5 s.
-  const routeGuardPoll = SE.poll(installRouteGuards, 500, { active: guardsNeeded, idle: 5000 });
+  // missing (guardsWanted), otherwise one check every 5 s.
+  const routeGuardPoll = SE.poll(installRouteGuards, 500, { active: guardsWanted, idle: 5000 });
 
   /*
    * A new place for Millennium Settings: what's open elsewhere closes, and the page in the main

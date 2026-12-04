@@ -12,7 +12,7 @@
  * it from its rAF pass (step, layout).
  */
 ((SE) => {
-  const { attr: setAttr, run, esc } = SE;
+  const { attr: setAttr, esc } = SE;
   const parts = (window.__seMillParts = window.__seMillParts || {});
   const icon = (name) => parts.icon?.(name) || '';
 
@@ -25,7 +25,6 @@
   let level = 'all';
   let query = '';
   let font = FONT.base;
-  let copiedUntil = 0;
 
   const decoder = new TextDecoder('utf-8');
   const ANSI = /\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])/g;
@@ -70,11 +69,24 @@
     return null;
   }
 
-  // A source's error and warning counts, from Millennium's levels (no decoding needed).
-  const counts = (log) => ({
-    error: (log?.logs || []).reduce((a, l) => a + (l.level === 2), 0),
-    warning: (log?.logs || []).reduce((a, l) => a + (l.level === 1), 0),
-  });
+  // A source's error and warning counts, from Millennium's levels (no decoding needed): one pass,
+  // kept while its lines are the same array, at the same length
+  const counted = new WeakMap();
+  const NONE = { error: 0, warning: 0 };
+  const counts = (log) => {
+    const lines = log?.logs;
+    if (!Array.isArray(lines)) return NONE;
+    let c = counted.get(lines);
+    if (c?.length !== lines.length) {
+      c = { error: 0, warning: 0, length: lines.length };
+      for (const l of lines) {
+        if (l.level === 2) c.error++;
+        else if (l.level === 1) c.warning++;
+      }
+      counted.set(lines, c);
+    }
+    return c;
+  };
 
   function rootOf(body) {
     let root = body.querySelector(':scope > .se-logv');
@@ -91,7 +103,6 @@
         '<span class="se-logv-icons">' +
         `<button type="button" class="se-mbtn" data-size="icon" data-tone="ghost" data-act="smaller" aria-label="Smaller text" title="Smaller text">${icon('minus')}</button>` +
         `<button type="button" class="se-mbtn" data-size="icon" data-tone="ghost" data-act="bigger" aria-label="Bigger text" title="Bigger text">${icon('plus')}</button>` +
-        `<button type="button" class="se-mbtn" data-size="icon" data-tone="ghost" data-act="copy" aria-label="Copy these lines" title="Copy these lines">${icon('copy')}</button>` +
         '</span></div>' +
         '<section class="se-logv-panel"><div class="se-logv-body" role="table" aria-label="Log"></div><footer class="se-logv-foot"></footer></section>'
     );
@@ -130,15 +141,14 @@
       if (act === 'smaller' || act === 'bigger') {
         font = Math.min(FONT.max, Math.max(FONT.min, font + (act === 'bigger' ? 1 : -1)));
         draw(body);
-      } else if (act === 'copy') {
-        const text = (root.__shown || []).map((l) => `${l.time ? `${l.time} ` : ''}${l.message}${l.where ? ` (${l.where})` : ''}`).join('\n');
-        Promise.resolve(run(() => SE.copy(text))).then(() => {
-          copiedUntil = Date.now() + 2000;
-          draw(body);
-          setTimeout(() => draw(body), 2050);
-        });
       }
     });
+    // The lines shown, through the theme's one copy button (SE.copyButton, client/shared/dialog-controls.js)
+    const copy = SE.copyButton?.({
+      text: () => (root.__shown || []).map((l) => `${l.time ? `${l.time} ` : ''}${l.message}${l.where ? ` (${l.where})` : ''}`).join('\n'),
+      label: 'Copy these lines',
+    });
+    if (copy) root.querySelector('.se-logv-icons').append(copy);
     body.prepend(root);
     return root;
   }
@@ -168,9 +178,7 @@
         );
       })
       .join('');
-    if (tabs.dataset.sig !== tabsHtml) {
-      tabs.dataset.sig = tabsHtml;
-      tabs.innerHTML = tabsHtml;
+    if (parts.html(tabs, tabsHtml)) {
       // Keep the open tab in view (scrollIntoView would also scroll the page).
       const on = tabs.querySelector('[data-on]');
       if (on && (on.offsetLeft < tabs.scrollLeft || on.offsetLeft + on.offsetWidth > tabs.scrollLeft + tabs.clientWidth)) {
@@ -184,19 +192,10 @@
       setAttr(b, 'data-on', sel ? '' : null);
       setAttr(b, 'aria-pressed', sel ? 'true' : 'false');
       const n = String(b.dataset.level === 'all' ? all.length : c[b.dataset.level]);
-      if (b.lastChild.textContent !== n) b.lastChild.textContent = n;
+      SE.setText(b.lastChild, n);
     }
     const input = root.querySelector('input');
     if (input.value !== query && document.activeElement !== input) input.value = query;
-
-    const copied = Date.now() < copiedUntil;
-    const copyBtn = root.querySelector('[data-act="copy"]');
-    const copyIcon = copied ? 'done' : 'copy';
-    if (copyBtn.dataset.icon !== copyIcon) {
-      copyBtn.dataset.icon = copyIcon;
-      copyBtn.innerHTML = icon(copyIcon);
-      copyBtn.title = copied ? 'Copied' : 'Copy these lines';
-    }
 
     // The lines
     const q = query.trim().toLowerCase();
@@ -231,7 +230,7 @@
         ? `${all.length.toLocaleString()} ${all.length === 1 ? 'line' : 'lines'}`
         : `${kept.length.toLocaleString()} of ${all.length.toLocaleString()} lines`;
     const footText = kept.length > MAX_ROWS ? `${words} · showing the newest ${MAX_ROWS.toLocaleString()}` : words;
-    if (foot.textContent !== footText) foot.textContent = footText;
+    SE.setText(foot, footText);
   }
 
   function step(content) {

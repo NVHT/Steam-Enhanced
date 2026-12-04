@@ -39,18 +39,8 @@
   font: 500 var(--se-fs-sm) / 1.4 var(--se-font);
 }
 
-/*
- * A run (chat.js data-se-run): the sender's next block within ten minutes, no speaker line of its
- * own, its lines spaced as one block's (the block before keeps no foot either)
- */
-.multiChatDialog[data-se-chat] .ChatMessageBlock[data-se-run] {
-  padding-top: 0 !important;
-}
-
-.multiChatDialog[data-se-chat] .ChatMessageBlock:has(+ .ChatMessageBlock[data-se-run]) {
-  padding-bottom: 0 !important;
-}
-
+/* A run (chat.js data-se-run): the sender's next block within ten minutes, no speaker line of its
+   own (its spacing: bubbles.css) */
 .multiChatDialog[data-se-chat] .ChatMessageBlock[data-se-run] .ChatSpeaker {
   display: none !important;
 }
@@ -86,8 +76,7 @@
   color: var(--se-chat-body) !important;
 }
 
-.multiChatDialog[data-se-chat] .msg .msgText > a,
-.multiChatDialog[data-se-chat] .msg .msgText > a:hover {
+.multiChatDialog[data-se-chat] .msg .msgText > a {
   border-bottom: 0 !important;
   color: var(--se-accent) !important;
 }
@@ -296,7 +285,7 @@
   color: var(--se-text-faint) !important;
 }
 
-/* The day line: thin rules with the label between them */
+/* The day line's type (bubbles.css draws it as a small pill, its rules hidden) */
 .multiChatDialog[data-se-chat] .msg.timeDivision {
   align-items: center;
   height: auto !important;
@@ -308,24 +297,7 @@
   color: var(--se-label-color) !important;
 }
 
-.multiChatDialog[data-se-chat] .msg.timeDivision .preHorizDivider,
-.multiChatDialog[data-se-chat] .msg.timeDivision .horizDivider {
-  flex: 1 !important;
-  width: auto !important;
-  height: 1px !important;
-  border: 0 !important;
-  background: var(--se-white-07) !important;
-}
-
-.multiChatDialog[data-se-chat] .msg.timeDivision .preHorizDivider {
-  margin: 0 var(--se-space-3) 0 0 !important;
-}
-
-.multiChatDialog[data-se-chat] .msg.timeDivision .horizDivider {
-  margin: 0 0 0 var(--se-space-3) !important;
-}
-
-/* The unread line: red, no rule after the label */
+/* The unread line: "New" in red */
 .multiChatDialog[data-se-chat] .msg.timeDivision.new_messages {
   font-size: 0 !important;
   color: var(--se-danger) !important;
@@ -338,24 +310,6 @@
   font: 800 var(--se-fs-xs)/14px var(--se-font), sans-serif;
   letter-spacing: var(--se-label-spacing);
   text-transform: uppercase;
-}
-
-.multiChatDialog[data-se-chat] .msg.timeDivision.new_messages .preHorizDivider {
-  margin: 0 !important;
-  background: color-mix(in srgb, var(--se-danger) 55%, transparent) !important;
-}
-
-.multiChatDialog[data-se-chat] .msg.timeDivision.new_messages .horizDivider {
-  flex: 0 0 0 !important;
-  margin: 0 !important;
-}
-
-/* "time passes" between runs: a quiet 1px divider */
-.multiChatDialog[data-se-chat] .timeDivision.time_passes .preHorizDivider,
-.multiChatDialog[data-se-chat] .timeDivision.time_passes .horizDivider {
-  border: 0 !important;
-  background: var(--se-hairline) !important;
-  margin-inline-start: 0 !important;
 }
 
 /* Native notices in the log ("115 people joined the chat…"): a quiet centered line */
@@ -371,10 +325,6 @@
 
 .multiChatDialog[data-se-chat] .ChatMessageBlock:has(> .msg.serverMsg:only-child) {
   padding-inline-start: var(--se-chat-gutter) !important;
-}
-
-.multiChatDialog[data-se-chat] .ChatMessageBlock:has(> .msg.serverMsg:only-child):hover {
-  background: none !important;
 }
 
 /* "invite another friend" over a one-to-one chat: the theme's tile */

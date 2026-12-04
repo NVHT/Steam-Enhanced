@@ -54,15 +54,9 @@
     if (el.__seTier === sig && Boolean(fx) === Boolean(t)) return;
     el.__seTier = sig;
     drop(fx);
-    if (!t) {
-      unmark(el, 'data-se-tier');
-      unmark(el, 'data-se-tier-locked');
-      return;
-    }
-    mark(el, 'data-se-tier', t.id);
-    if (a.locked) mark(el, 'data-se-tier-locked');
-    else unmark(el, 'data-se-tier-locked');
-    el.appendChild(tierFx(t, a.locked));
+    SE.attr(el, 'data-se-tier', t?.id);
+    SE.attr(el, 'data-se-tier-locked', t && a.locked ? '' : null);
+    if (t) el.appendChild(tierFx(t, a.locked));
   }
 
   function toAch(a, locked, prog) {
@@ -333,7 +327,9 @@
       ?.querySelector(`.${C.UnlockedLabel}`)
       ?.textContent.replace(/\s+/g, ' ') || '';
 
-  const clientLists = (row) => achData(appIdOf(row), `${unlockedKey(row)}|${tiersMode()}`);
+  // A card's data asked again when its unlocked count or the tiers setting changes
+  const achKey = (el) => `${unlockedKey(el)}|${tiersMode()}`;
+  const clientLists = (row) => achData(appIdOf(row), achKey(row));
 
   // The player's achievements for the page's game, for the feed: the same fetch the card's rows
   // use (the same key, read from its own page's Achievements card: Steam keeps the page you left
@@ -523,10 +519,7 @@
           merged = true;
         }
       }
-      if (lockedSec) {
-        if (merged) mark(lockedSec, 'data-se-ach-merged');
-        else unmark(lockedSec, 'data-se-ach-merged');
-      }
+      SE.attr(lockedSec, 'data-se-ach-merged', merged ? '' : null);
       const room = iconRoom(row);
       let mine = achRows.get(row);
       if (!list?.length) {
@@ -636,16 +629,13 @@
   function bannerTiers(s, sec) {
     const tiers = s.tiers.filter((t) => t.total);
     if (!tiers.length) return null;
-    const box = document.createElement('div');
-    box.className = 'se-ach-banner-tiers';
+    const box = SE.el('div', 'se-ach-banner-tiers');
     const open = opener(sec);
     for (const t of tiers) {
-      const tier = document.createElement('span');
-      tier.className = 'se-ach-banner-tier';
+      const tier = SE.el('span', 'se-ach-banner-tier');
       tier.dataset.seTier = t.id;
       tier.setAttribute('aria-label', `${t.name}: ${t.got} of ${t.total}`);
-      const count = document.createElement('span');
-      count.className = 'se-ach-banner-count';
+      const count = SE.el('span', 'se-ach-banner-count');
       count.innerHTML = t.got === t.total ? `${t.total}` : `${t.got}<small>/${t.total}</small>`;
       tier.append(tierTile(t, open), count);
       box.appendChild(tier);
@@ -665,19 +655,15 @@
     const box = own('div', 'se-ach-recent');
     const first = tierOf(s.recent[0].flAchieved);
     if (first) box.dataset.seTier = first.id;
-    const eyebrow = document.createElement('span');
-    eyebrow.className = 'se-ach-recent-eyebrow';
-    eyebrow.textContent = s.recent.length > 1 ? 'Recent unlocks' : 'Latest unlock';
+    const eyebrow = SE.el('span', 'se-ach-recent-eyebrow', s.recent.length > 1 ? 'Recent unlocks' : 'Latest unlock');
     box.appendChild(eyebrow);
     const open = opener(sec);
     for (const a of s.recent) {
       const t = tierOf(a.flAchieved);
       const rate = typeof a.flAchieved === 'number' ? `${fmtPct(a.flAchieved)}% of players` : '';
-      const row = document.createElement('div');
-      row.className = 'se-ach-recent-row';
+      const row = SE.el('div', 'se-ach-recent-row');
       if (t) row.dataset.seTier = t.id;
-      const text = document.createElement('div');
-      text.className = 'se-ach-recent-text';
+      const text = SE.el('div', 'se-ach-recent-text');
       text.innerHTML =
         `<span class="se-ach-recent-name">${esc(a.name)}</span>` +
         (a.rt ? `<span class="se-ach-recent-when">${esc(day(a.rt))}</span>` : '') +
@@ -709,6 +695,7 @@
         if (waited < READY_MS) continue;
         if (waited >= READY_MOST_MS || !asked.get(appIdOf(sec))?.waiting) mark(sec, 'data-se-ach-ready');
         else if (!wait[2]) {
+          clearTimeout(wait[1]);
           wait[1] = setTimeout(schedule, READY_MOST_MS - waited);
           wait[2] = true;
         }
@@ -730,7 +717,7 @@
   function placeAchBanner() {
     const seen = new Set();
     for (const hl of document.querySelectorAll(`[data-se-sec="achievements"] .${C.HighlightDiv}`)) {
-      const s = achData(appIdOf(hl), `${unlockedKey(hl)}|${tiersMode()}`)?.summary;
+      const s = achData(appIdOf(hl), achKey(hl))?.summary;
       let el = banners.get(hl);
       if (!s?.total) {
         if (el) {
@@ -933,5 +920,7 @@
     unbindTips,
     achRows, appIdOf, banners, myAchievements, placeAchBanner, placeAchFeatured, placeAchIcons, placeAchRings,
     placeFeedAchAll, tipHosts,
+    // The feed's achievement parts, for feed-groups.js
+    ACH_GRID, ACH_REST, ACH_TILE: FEED_ACH,
   });
 })(window.__se);

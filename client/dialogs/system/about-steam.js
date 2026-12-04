@@ -85,13 +85,15 @@
    * A Steam news post in the client's event overlay, else its page in the client's store view
    * (SE.openPage); the overlay is checked a moment later, as the navigator may have done nothing.
    */
+  let newsCheck = 0;
   const openNewsPost = (post) => {
     const nav = steamNavigator();
     const url = post?.url ?? LINKS.steamNews;
     if (post?.gid && typeof nav?.Home === 'function' &&
         attempt(() => (nav.Home({ partnerEvent: { appid: STEAM_NEWS_APP, gid: post.gid } }), true), false)) {
       bringMainToFront();
-      setTimeout(() => eventShown() || SE.openPage(url), SE.openPage.CHECK_MS);
+      clearTimeout(newsCheck);
+      newsCheck = setTimeout(() => eventShown() || SE.openPage(url), SE.openPage.CHECK_MS);
       return true;
     }
     SE.openPage(url);
@@ -107,10 +109,7 @@
     return true;
   };
 
-  const store = {
-    get: (key) => attempt(() => localStorage.getItem(key), null),
-    set: (key, value) => attempt(() => localStorage.setItem(key, value)),
-  };
+  const store = SE.survey.storage; // system-info.js, listed before
 
   /** Steam's updater store, built by the main window the first time anything asks for updates. */
   const updater = () => SE.global('UpdateStore', (s) => !!s?.m_updater)?.m_updater ?? null;
@@ -381,14 +380,7 @@
     return node;
   };
 
-  const button = (className, children, onClick, { label } = {}) => {
-    const node = el('button', className);
-    node.type = 'button';
-    node.append(...children);
-    if (label) node.setAttribute('aria-label', label);
-    node.addEventListener('click', onClick);
-    return node;
-  };
+  const { button } = SE.survey; // system-info.js, listed before
 
   /* ---------- View ---------- */
 
@@ -689,6 +681,7 @@
   window.__seAboutSteam = {
     destroy() {
       watcher.disconnect();
+      clearTimeout(newsCheck);
       for (const view of [...views]) view.destroy();
       for (const button of [...flashes.keys()]) restoreFlash(button);
       document.querySelectorAll('.se-about').forEach(node => node.remove());

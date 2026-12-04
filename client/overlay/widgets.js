@@ -205,40 +205,11 @@
     for (const win of placedWindows.keys()) if (!open.includes(win)) placedWindows.delete(win);
     for (const win of open) {
       let state = placedWindows.get(win);
-      if (!state) placedWindows.set(win, (state = { since: now, attempt: 0, done: false }));
+      if (!state) placedWindows.set(win, (state = { since: now, done: false }));
       if (state.done || now - state.since > WINDOW_SETTLE_MS) continue;
-      state.attempt++;
       state.done = placeWindow(win);
     }
   };
 
-  const windowsDebug = () => {
-    const overlay = desktopOverlay();
-    const visible = [...widgetIds()].filter(id => SE.run(() => overlay.BWindowVisible(id)));
-    return {
-      target: windowTarget(),
-      self: windowRect(window),
-      popupManager: popupManager() ? ns.namesOf(popupManager()).slice(0, 60) : null,
-      overlayNames: overlay ? ns.namesOf(overlay).filter(name => /window|popup|position|rect|size|pin/i.test(name)) : null,
-      visible: visible.map(id => {
-        const popup = SE.run(() => overlay.GetPopupForWindow(id));
-        const win = windowOf(popup);
-        return {
-          id,
-          popup: popup ? ns.namesOf(popup).slice(0, 60) : null,
-          window: !!win,
-          rect: win && windowRect(win),
-          steamWindowApi: win && ns.namesOf(SE.run(() => win.SteamClient?.Window)),
-          state: win && placedWindows.get(win),
-        };
-      }),
-      managed: managedPopups().map(popup => ({
-        names: ns.namesOf(popup).slice(0, 30),
-        widget: isWidgetWindow(windowOf(popup)),
-        title: SE.run(() => windowOf(popup)?.document.title),
-      })),
-    };
-  };
-
-  Object.assign(ns, { WIDGET, WINDOW_TICK_MS, centerWidgets, openToolWidget, popupOf, replacedButtons, syncToolbar, toolButtons, widgetWindows, windowsDebug });
+  Object.assign(ns, { WIDGET, WINDOW_TICK_MS, centerWidgets, openToolWidget, popupOf, replacedButtons, syncToolbar, widgetWindows });
 })(window.__se);

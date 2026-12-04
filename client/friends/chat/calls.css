@@ -136,7 +136,8 @@
   inset: calc((var(--se-tile-sm) - 32px) / 2);
 }
 
-.se-call-tool:hover {
+.se-call-tool:hover,
+.se-call-tool[aria-expanded="true"] {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -144,6 +145,7 @@
   color: var(--se-text-strong);
 }
 
+/* The dock's chat popup gets no core/motion.css: its ring is drawn here */
 .se-call-tool:focus-visible {
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);
@@ -192,14 +194,6 @@
 
 .se-call-tool[data-tool="members"] {
   --se-call-ico: var(--se-icon-friends);
-}
-
-.se-call-tool[aria-expanded="true"] {
-  background: var(--se-hover);
-  --se-text-faint: var(--se-text-muted);
-  --se-label-color: var(--se-text-muted);
-  --se-offline: var(--se-text-muted);
-  color: var(--se-text-strong);
 }
 
 .se-call-tool:disabled {

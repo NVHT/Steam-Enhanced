@@ -39,8 +39,6 @@
   // Installed themes (all but the one in use) show a page at a time, so the window never scrolls.
   const THEMES_PER_PAGE = 6;
   let themePage = 0;
-  const ICON_PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5"/></svg>';
-  const ICON_NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg>';
 
   const themeData = (field) =>
     SE.fromProps(field, 8, (p) => (p.theme && typeof p.theme === 'object' && 'activeTheme' in p ? p.theme : null));
@@ -55,10 +53,7 @@
       if (!bar) {
         bar = make('div', 'se-mtool');
         bar.dataset.for = 'themes';
-        bar.innerHTML =
-          '<span class="se-mtool-label"></span>' +
-          `<div class="se-mpager" role="group" aria-label="Pages"><button type="button" data-step="-1" aria-label="Previous page">${ICON_PREV}</button>` +
-          `<span aria-live="polite"></span><button type="button" data-step="1" aria-label="Next page">${ICON_NEXT}</button></div>`;
+        bar.innerHTML = '<span class="se-mtool-label"></span>' + parts.pager.html();
         bar.querySelector('.se-mpager').addEventListener('click', (e) => {
           const step = Number(e.target.closest('[data-step]')?.dataset.step);
           if (!step) return;
@@ -69,7 +64,7 @@
       if (bar.nextElementSibling !== rest[0]) rest[0].before(bar);
       const label = bar.querySelector('.se-mtool-label');
       const words = `Installed · ${rest.length}`;
-      if (label.textContent !== words) label.textContent = words;
+      SE.setText(label, words);
     }
 
     paginate(content);
@@ -82,10 +77,7 @@
           : null;
       setAttr(f, 'data-se-thumb', img ? '' : null);
       const want = img ? `url("${img.replace(/["\\]/g, '')}")` : '';
-      if (f.style.getPropertyValue('--se-thumb') !== want) {
-        if (want) f.style.setProperty('--se-thumb', want);
-        else f.style.removeProperty('--se-thumb');
-      }
+      SE.cssVar(f, '--se-thumb', want);
     }
   }
 
@@ -96,13 +88,7 @@
     themePage = Math.min(Math.max(themePage, 0), pages - 1);
     rest.forEach((f, i) => setAttr(f, 'data-se-hide', Math.floor(i / THEMES_PER_PAGE) === themePage ? null : ''));
     const pager = content.querySelector('.se-mtool[data-for="themes"] .se-mpager');
-    if (!pager) return;
-    setAttr(pager, 'hidden', pages > 1 ? null : '');
-    const words = `${themePage + 1} of ${pages}`;
-    const count = pager.querySelector('span');
-    if (count.textContent !== words) count.textContent = words;
-    pager.querySelector('[data-step="-1"]').disabled = themePage === 0;
-    pager.querySelector('[data-step="1"]').disabled = themePage === pages - 1;
+    if (pager) parts.pager.paint(pager, themePage, pages);
   }
 
   /*
@@ -336,7 +322,7 @@
     root.innerHTML =
       '<div class="se-qc-bar"><div class="se-qc-name"><span class="se-qc-file">quick.css</span><span class="se-qc-state" data-state="loading"><i></i><span>Loading…</span></span></div>' +
       '<span class="se-qc-tools"><span class="se-qc-watch">Watch the file<button type="button" class="se-msw" role="switch" aria-checked="false" aria-label="Watch the file for edits made in another editor"></button></span>' +
-      `<span class="se-qc-sep" aria-hidden="true"></span><button type="button" class="se-mbtn" data-size="icon" data-tone="ghost" data-act="copy" aria-label="Copy all" title="Copy all">${parts.icon?.('copy') || ''}</button></span></div>` +
+      '<span class="se-qc-sep" aria-hidden="true"></span></span></div>' +
       '<div class="se-qc-main"><div class="se-qc-cur" aria-hidden="true"></div>' +
       '<div class="se-qc-empty" aria-hidden="true" hidden><b>Nothing here yet</b>' +
       '<span>Type CSS and it applies to every Steam window as you go.</span></div>' +
@@ -476,17 +462,9 @@
 
     const sw = root.querySelector('.se-msw');
     sw.addEventListener('click', () => watchToggle()?.click());
-    const copy = root.querySelector('[data-act="copy"]');
-    copy.addEventListener('click', () => {
-      Promise.resolve(run(() => SE.copy(ta.value))).then(() => {
-        copy.innerHTML = parts.icon?.('done') || '';
-        copy.title = 'Copied';
-        setTimeout(() => {
-          copy.innerHTML = parts.icon?.('copy') || '';
-          copy.title = 'Copy all';
-        }, 2000);
-      });
-    });
+    // The theme's one copy button (SE.copyButton, client/shared/dialog-controls.js)
+    const copy = SE.copyButton?.({ text: () => ta.value, label: 'Copy all' });
+    if (copy) root.querySelector('.se-qc-tools').append(copy);
     // Edits made in another editor only apply while Millennium watches the file, so only then
     // is there anything new to read back.
     const poll = SE.poll(
@@ -670,8 +648,8 @@
     const title = hero.querySelector('.se-mgen-text b');
     const status = hero.querySelector('.se-mgen-text span');
     const line = [channel && `${channel} channel`, when].filter(Boolean).join(' · ');
-    if (title.textContent !== `Millennium ${version}`.trim()) title.textContent = `Millennium ${version}`.trim();
-    if (status.textContent !== line) status.textContent = line;
+    SE.setText(title, `Millennium ${version}`.trim());
+    SE.setText(status, line);
   }
 
   // What each page adds, removed when the window moves to another page (the parts say theirs).
@@ -786,6 +764,7 @@
       if (frame) cancelAnimationFrame(frame);
       qc?.destroy();
       qc = null;
+      for (const part of Object.values(parts)) run(() => part?.reset?.());
       document.querySelectorAll(`[${OWN}="mill"]`).forEach((el) => el.remove());
       const marks = allMarks();
       const vars = allVars();

@@ -52,22 +52,9 @@
     });
     SE.mark(filter.querySelector('input'), 'placeholder', COPY.filter);
 
-    const sort = own(ctrl, 'se-cb-sort', () => {
-      const s = el('div', 'se-seg se-cb-sort');
-      s.setAttribute('role', 'radiogroup');
-      for (const k of ['az', 'size', 'recent']) {
-        const b = el('button');
-        b.type = 'button';
-        b.dataset.sort = k;
-        b.setAttribute('role', 'radio');
-        b.addEventListener('click', (e) => {
-          e.stopPropagation();
-          allState.sort = k;
-          P.schedule();
-        });
-        s.appendChild(b);
-      }
-      return s;
+    const sort = P.radioSeg(ctrl, 'se-cb-sort', 'sort', ['az', 'size', 'recent'], (k) => {
+      allState.sort = k;
+      P.schedule();
     });
     for (const b of sort.children) {
       setText(b, { az: COPY.az, size: COPY.bySize, recent: COPY.recent }[b.dataset.sort]);
@@ -89,17 +76,23 @@
     setText(add.lastChild, COPY.newColl);
   }
 
+  // A collection's games installed, and when one was last played: one walk
+  function totals(apps) {
+    let installed = 0;
+    let last = 0;
+    for (const a of apps) {
+      if (isInstalled(a)) installed++;
+      last = Math.max(last, a.rt_last_time_played || 0);
+    }
+    return { installed, last };
+  }
+
   // A tile's totals under its name: "12 games · 9 installed · Yesterday"
   function tileLine(c) {
     const apps = c.visibleApps || [];
-    let inst = 0;
-    let last = 0;
-    for (const a of apps) {
-      if (isInstalled(a)) inst++;
-      last = Math.max(last, a.rt_last_time_played || 0);
-    }
+    const { installed, last } = totals(apps);
     const parts = [COPY.gamesSub(apps.length)];
-    if (inst) parts.push(COPY.installedSub(inst));
+    if (installed) parts.push(COPY.installedSub(installed));
     if (last) parts.push(SE.day(last, { recent: true }));
     return parts.join(' · ');
   }
@@ -121,13 +114,7 @@
       .filter((c) => !q || (c.displayName || '').toLowerCase().includes(q))
       .map((c) => {
         const list = c.visibleApps || [];
-        return {
-          c,
-          games: list.length,
-          installed: list.filter(isInstalled).length,
-          last: list.reduce((m, a) => Math.max(m, a.rt_last_time_played || 0), 0),
-          top: mostPlayed(list, 2),
-        };
+        return { c, games: list.length, ...totals(list), top: mostPlayed(list, 2) };
       });
 
     const cmp = {
@@ -140,7 +127,7 @@
   }
 
   function collectionSummaryRow({ c, games, installed, last, top }) {
-    const r = el('div', 'se-clist-row');
+    const r = P.list.row();
     r.dataset.coll = c.id;
     const stack = el('div', 'se-cl-stack');
     for (const app of top.slice().reverse()) {

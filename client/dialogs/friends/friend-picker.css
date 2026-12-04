@@ -67,7 +67,6 @@
   min-width: 0;
   height: 100%;
   font: var(--se-search-font);
-  font-style: normal;
   color: var(--se-search-text);
 }
 
@@ -110,8 +109,7 @@
 }
 
 .se-fpick-row:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: calc(-1 * var(--se-focus-offset));
+  --se-ring-offset: calc(-1 * var(--se-focus-offset)); /* the ring inside (core/motion.css) */
 }
 
 /* The face, ringed in its status colour; without a picture, the initials tile */

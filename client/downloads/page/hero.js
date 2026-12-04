@@ -68,7 +68,6 @@
       line: q('.se-dlh-line'),
       disk: q('.se-dlh-disk'),
       dot: q('.se-dlh-dot'),
-      plot: q('.se-dlh-plot'),
       links: q('.se-dlh-links'),
       source: null,
       linkSources: [],

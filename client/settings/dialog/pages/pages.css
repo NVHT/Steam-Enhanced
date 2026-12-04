@@ -96,11 +96,6 @@
   background: var(--se-glass-btn-hover);
 }
 
-.se-acct-wallet:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 .se-acct-wallet::before {
   content: "";
   width: 16px;
@@ -818,15 +813,10 @@
   border: 0 !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V ._18pPl6a2EhE7NRoba3yw7L:not(#se-none) {
-  margin-bottom: 0 !important;
-}
-
 .CFTLX2wIKOK3hNV-fS7_V ._1LvKJs5FKB30xbur_XL2DL > ._1rihlgVMF4Q_fFZDnXeVt5 {
   margin: 0 0 var(--se-space-3) !important;
   font: 500 var(--se-fs-sm) var(--se-font) !important;
   color: var(--se-text-muted) !important;
-  text-transform: none !important;
 }
 
 /* DriveUsageIndicator, then its bars */

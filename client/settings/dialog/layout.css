@@ -489,14 +489,8 @@
   color: var(--se-text-faint) !important;
 }
 
-/* FieldChildrenWithIcon */
-.CFTLX2wIKOK3hNV-fS7_V ._1aw7cA3mAZfWt8idAlVJWi {
-  display: flex;
-  align-items: center;
-  gap: var(--se-space-2);
-}
-
-/* FieldChildrenInner */
+/* FieldChildrenWithIcon, FieldChildrenInner */
+.CFTLX2wIKOK3hNV-fS7_V ._1aw7cA3mAZfWt8idAlVJWi,
 .CFTLX2wIKOK3hNV-fS7_V ._2o2fXzn99OddeqZMjbDuxQ {
   display: flex;
   align-items: center;

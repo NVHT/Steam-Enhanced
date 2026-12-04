@@ -132,8 +132,11 @@
       text
     );
 
+  // The rail's page buttons (Store, Library, Community, You), whose menus open beside the rail
+  const RAIL_ICONS = '.se-menu-icon:is([data-se-icon="store"], [data-se-icon="library"], [data-se-icon="community"], [data-se-icon="profile"])';
+
   Object.assign(ns, {
-    animateClose, cleanups, createHooks, heading, menuOptions, optionHooks,
+    RAIL_ICONS, animateClose, cleanups, createHooks, heading, menuOptions, optionHooks,
     ROOT_BTN_SELECTOR, SIDE_HOVER, SUBMENU_NAMES, avatarLayouts, hoverDocuments,
     patched, sideButtons, sidebarManagers,
   });

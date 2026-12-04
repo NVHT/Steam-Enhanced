@@ -354,16 +354,10 @@
   opacity: 1 !important;
   font-size: var(--se-fs-lg) !important;
   line-height: 0;
-}
-
-/* The hit area grows to --se-hit around the button (28 px on Sort by's bar) */
-._3uMa3icVa3JTCGQKPeUikO,
-._2kWWyBO7w_F76NB8sBw86c,
-._14b-hQsLwSwYcELtknxCUX,
-._3IIEUTw03Vm3Mk54jlnUaT {
   position: relative;
 }
 
+/* The hit area grows to --se-hit around the button (28 px on Sort by's bar) */
 ._3uMa3icVa3JTCGQKPeUikO::before,
 ._2kWWyBO7w_F76NB8sBw86c::before,
 ._14b-hQsLwSwYcELtknxCUX::before,

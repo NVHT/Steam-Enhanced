@@ -33,7 +33,7 @@
   gap: var(--se-space-3);
   height: 68px;
   padding: 0 var(--se-space-4) 0 var(--se-chat-gutter, 20px);
-  font-family: var(--se-font);
+  font-family: var(--se-font); /* the dock's chat popup gets no core/font.css */
   -webkit-app-region: drag;
 }
 
@@ -159,6 +159,7 @@
   color: var(--se-text-strong);
 }
 
+/* The dock's chat popup gets no core/motion.css: its ring is drawn here */
 .se-chat-head .se-chat-tile:focus-visible {
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);

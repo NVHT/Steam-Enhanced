@@ -9,7 +9,7 @@
 ((SE) => {
   const ns = window.__seHomeStageParts;
   if (!ns) return;
-  const { live, reducedMotion } = ns;
+  const { live } = ns;
 
   const REST_SECONDS = 30;
   // Blocked (a game running, a menu open): looked at again this often; at rest, so is whether it still may
@@ -24,7 +24,6 @@
   let pointer = ''; // where it last was: Chromium also fires a move when the page moves under it
   let swallow = false;
 
-  const still = () => reducedMotion.matches || SE.settings?.get('motion') === 'reduced';
 
   function mayRest() {
     return (
@@ -41,7 +40,7 @@
     const title = live.stage?.querySelector('.se-hs-title');
     const art = live.stage?.querySelector('.se-hs-art');
     if (!resting || !title || !art) return;
-    const down = still() ? 0 : Math.max(0, art.offsetHeight - EDGE - (title.offsetTop + title.offsetHeight));
+    const down = SE.still() ? 0 : Math.max(0, art.offsetHeight - EDGE - (title.offsetTop + title.offsetHeight));
     SE.cssVar(live.stage, '--se-hs-rest-y', `${down}px`);
   }
 

@@ -236,7 +236,7 @@
    * aria-hidden: a picture of the page's state; Steam's rows stay the controls.
    */
   const pageHero = () => {
-    const el = (tag, cls, text) => SE.el(tag, cls, text);
+    const { el, setText } = SE;
     const root = el('div', 'se-page-hero');
     root.setAttribute('aria-hidden', 'true');
     const title = el('div', 'se-page-hero-title');
@@ -249,15 +249,12 @@
     root.append(text, body, side);
     let art = null;
     let artKey = '';
-    const set = (node, value) => {
-      if (node.textContent !== value) node.textContent = value;
-    };
     return {
       root,
       body,
       side,
-      title: (value) => set(title, value),
-      line: (value) => set(line, value),
+      title: (value) => setText(title, value),
+      line: (value) => setText(line, value),
       setArt(urls) {
         const key = urls?.[0] || '';
         if (key === artKey) return;
@@ -281,13 +278,18 @@
    *   route       the page's route ("voice": its content's id ends "/settings/voice_Content");
    *               some carry parameters ("controller/:type/:controllerIndex")
    *   make(body)  → a view { root, destroy? }, put first in the page's body before its first paint
-   *   read(page)  → the page's state; draw(view, state) shows it (both after every change)
+   *   read(page)  → the page's state; draw(view, state) shows it (both after every change; a
+   *               view that never changes leaves them out)
    *   attributes  what to watch besides the rows Steam adds (class: switches and radios)
    *   characterData  watch text changes too (rows whose values Steam rewrites in place)
    *   header      a header of the page's own views to follow instead (Controller's sub-views)
+   *   name        the page's window global (`__seSettingsVoice`): its last run destroyed first, this
+   *               one kept there until its destroy()
+   *   destroy     the page's own teardown, run by destroy() after the views'
    * → { PAGE, views (the live ones), sync(), destroy() }
    */
-  const pageView = ({ route, make, read, draw, header: viewHeader, attributes = ['class'], characterData = false }) => {
+  const pageView = ({ route, make, read, draw, header: viewHeader, attributes = ['class'], characterData = false, name, destroy: teardown }) => {
+    if (name) window[name]?.destroy();
     const PAGE = `[id$="/settings/${route}_Content"]`;
     const views = new Set();
     const ignore = SE.inside('.se-page-view');
@@ -305,10 +307,10 @@
     const sync = () => {
       const page = document.querySelector(PAGE);
       if (!page) return;
-      const state = read(page);
+      const state = read?.(page);
       for (const v of views) {
         place(v);
-        draw(v, state);
+        draw?.(v, state);
       }
     };
     const mounted = SE.mount(
@@ -332,18 +334,43 @@
       { sync: true, scope: PAGE, ignore }
     );
     const watcher = SE.watch(sync, { scope: PAGE, attributes, characterData, throttle: 50, ignore });
-    return {
+    const api = {
       PAGE,
       views,
       sync,
       destroy() {
         mounted.destroy();
         watcher.disconnect();
+        teardown?.();
+        if (name && window[name] === api) delete window[name];
       },
     };
+    if (name) window[name] = api;
+    return api;
+  };
+
+  /*
+   * The hovered row's part lit in a page's preview (Library, In Game, Interface): keyAt(target)
+   * names the part under the pointer, null for none; a view's parts are the [data-part] inside
+   * partsOf(v), and focus also marks the view's root data-focus. Returns the listener's removal.
+   */
+  const lightParts = (page, keyAt, { partsOf = (v) => v.root, focus = false } = {}) => {
+    let hovered = null;
+    const onOver = (event) => {
+      const key = keyAt(event.target) ?? null;
+      if (key === hovered) return;
+      hovered = key;
+      for (const v of page.views) {
+        if (focus) SE.attr(v.root, 'data-focus', key);
+        for (const node of partsOf(v).querySelectorAll('[data-part]')) SE.attr(node, 'data-lit', node.dataset.part === key ? '' : null);
+      }
+    };
+    document.addEventListener('pointerover', onOver);
+    return () => document.removeEventListener('pointerover', onOver);
   };
 
   Object.assign(ns, {
+    lightParts,
     choiceAt, lastGame, pageHero, pageView, recentGames, rowsOf, switchOn,
     ACCOUNT_HEADER, ACTIVE, BODY_TEXT, BY_NAME, CONTENT, CONTROLLER_ICON, FIELD, FIELD_BG, GROUPS,
     ITEM, KEY_RE, LABEL, LIST, MILL_BY_KEY, MILL_BY_NAME, MILL_GROUPS, MILL_PAGES, PAGES,

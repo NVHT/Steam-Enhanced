@@ -23,8 +23,7 @@
   const COUNT_RE = /\(\s*([\d.,\s]+?(?:\s*\/\s*[\d.,\s]+?)?)\s*\)/;
   const LEAF_COUNT_RE = new RegExp(`^${COUNT_RE.source}$`);
 
-  const activeEntries = new Set();
-  const icons = new Set();
+  let activeEntries = new Set();
   const counted = new Set();
 
   /* "1% (310.2 Mbps)" → { value: 1, pct: "1%", rate: "310.2 Mbps" } */
@@ -56,11 +55,6 @@
     return null;
   };
 
-  const dropIcon = (icon) => {
-    icon.remove();
-    icons.delete(icon);
-  };
-
   /*
    * One icon per row, inside Steam's status column (after the friends icon). Rows are
    * recycled as the list scrolls, so each pass sets or removes it from the row's current state.
@@ -71,7 +65,7 @@
     const column = row.querySelector(STATUS_COLUMN) || entry;
     let icon = row.querySelector(`.${ICON_CLASS}`);
     if (icon && (!status || icon.parentElement !== column)) {
-      dropIcon(icon);
+      icon.remove();
       icon = null;
     }
     if (!status || !column) return null;
@@ -81,7 +75,6 @@
       icon.setAttribute('role', 'img');
       icon.setAttribute('data-se-tip-dir', 'top');
       column.appendChild(icon);
-      icons.add(icon);
     }
     SE.mark(icon, 'data-se-state', status.state);
     SE.mark(icon, 'data-se-tip', status.tip);
@@ -134,12 +127,7 @@
     for (const entry of activeEntries) {
       if (!currentEntries.has(entry)) SE.cssVar(entry, '--se-dl-pct', null);
     }
-    activeEntries.clear();
-    for (const entry of currentEntries) activeEntries.add(entry);
-
-    for (const icon of icons) {
-      if (!icon.isConnected) icons.delete(icon);
-    }
+    activeEntries = currentEntries;
   };
 
   /*
@@ -154,8 +142,7 @@
       watcher.disconnect();
       for (const entry of activeEntries) SE.cssVar(entry, '--se-dl-pct', null);
       activeEntries.clear();
-      for (const icon of icons) icon.remove();
-      icons.clear();
+      for (const icon of document.querySelectorAll(`.${ICON_CLASS}`)) icon.remove();
       for (const el of counted) SE.unmark(el, 'data-se-count');
       counted.clear();
       delete window.__seGameList;

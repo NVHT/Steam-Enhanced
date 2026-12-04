@@ -50,8 +50,8 @@
     for (const part of parts) {
       if (!part) continue;
       let node;
-      if (/^\*\*.+\*\*$/.test(part)) node = Object.assign(doc.createElement('b'), { textContent: part.slice(2, -2) });
-      else if (/^`.+`$/.test(part)) node = Object.assign(doc.createElement('code'), { textContent: part.slice(1, -1) });
+      if (/^\*\*.+\*\*$/.test(part)) node = SE.el('b', '', part.slice(2, -2));
+      else if (/^`.+`$/.test(part)) node = SE.el('code', '', part.slice(1, -1));
       else node = doc.createTextNode(part.replace(/^\[([^\]]+)\]\([^)]+\)$/, '$1'));
       frag.append(node);
     }
@@ -60,12 +60,8 @@
 
   function draw(box, entry, close) {
     const doc = box.ownerDocument;
-    const make = (tag, className, text) => {
-      const node = doc.createElement(tag);
-      if (className) node.className = className;
-      if (text) node.textContent = text;
-      return node;
-    };
+    // This window's document: themeDialog shows the box here (millennium-window.js)
+    const make = SE.el;
 
     const head = make('header', 'se-chlog-head');
     const mark = make('span', 'se-chlog-mark');

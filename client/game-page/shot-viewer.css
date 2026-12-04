@@ -21,12 +21,11 @@
   place-content: center;
   row-gap: var(--se-space-4);
   background: color-mix(in srgb, var(--se-bg-ink) 86%, transparent);
-  font-family: var(--se-font);
   animation: se-fade-in var(--se-dur) var(--se-ease);
 }
 
 /* Focused itself on open (shot-viewer.js) so Esc and Tab work; not a control, no ring */
-.se-sv:focus {
+.se-sv:focus:not(#se-none) { /* the id: past core/motion.css's [tabindex] ring */
   outline: none;
 }
 

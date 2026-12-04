@@ -50,16 +50,7 @@
     return VALID_BACKGROUNDS.includes(val) ? val : 'aurora';
   };
 
-  const resolveLoginStore = () => {
-    for (const win of SE.owners()) {
-      try {
-        if (win.loginStore && typeof win.loginStore.loginState === 'number') {
-          return win.loginStore;
-        }
-      } catch { /* a module or window that throws when read is skipped */ }
-    }
-    return null;
-  };
+  const resolveLoginStore = () => SE.global('loginStore', (s) => typeof s.loginState === 'number');
 
   const readPhase = (statusBox) => {
     const store = resolveLoginStore();
@@ -129,8 +120,8 @@
   const setHeading = (phase) => {
     const [title, sub] = HEADINGS[phase] || ['', ''];
     const heading = lockup.querySelector('.se-startup-heading');
-    if (heading.firstChild.textContent !== title) heading.firstChild.textContent = title;
-    if (heading.lastChild.textContent !== sub) heading.lastChild.textContent = sub;
+    SE.setText(heading.firstChild, title);
+    SE.setText(heading.lastChild, sub);
   };
 
   const updateSteps = (phase, account) => {
@@ -139,13 +130,12 @@
       const track = steps.querySelector(`.se-startup-track [data-step="${id}"]`);
       if (track.style.getPropertyValue('--se-fill') !== String(step.fill)) track.style.setProperty('--se-fill', step.fill);
       const text = steps.querySelector(`.se-startup-labels [data-step="${id}"] > span`);
-      if (text.textContent !== step.text) text.textContent = step.text;
+      SE.setText(text, step.text);
     }
     setHeading(phase);
     const avatar = steps.querySelector('.se-startup-avatar');
     const src = phase === 'net' || phase === 'server' || phase === 'lib' ? account?.avatar || '' : '';
-    if (src && avatar.getAttribute('src') !== src) avatar.src = src;
-    else if (!src && avatar.hasAttribute('src')) avatar.removeAttribute('src');
+    SE.attr(avatar, 'src', src || null);
   };
 
   // The lockup and the bar, kept in the login host of whichever screen is up.
@@ -261,9 +251,7 @@
   };
 
   // Tag sign-in form elements structurally so sign-in.css remains resilient to hash changes.
-  const tagNode = (el, role) => {
-    if (el) SE.mark(el, SIGNIN_ATTR, role);
-  };
+  const tagNode = (el, role) => SE.mark(el, SIGNIN_ATTR, role);
 
   const clearSigninTags = () => {
     for (const el of document.querySelectorAll(`[${SIGNIN_ATTR}]`)) {
@@ -340,11 +328,7 @@
         tagNode(qrTile, 'qr-tile');
         const relWrapper = [...qrTile.querySelectorAll('div')].find(d => d.style.position === 'relative');
         tagNode(relWrapper?.firstElementChild || qrTile.querySelector('canvas, svg, img'), 'qr-code');
-        if (relWrapper && relWrapper.children.length > 1) {
-          SE.mark(qrTile, 'data-se-si-busy');
-        } else {
-          SE.unmark(qrTile, 'data-se-si-busy');
-        }
+        SE.attr(qrTile, 'data-se-si-busy', relWrapper?.children.length > 1 ? '' : null);
       }
     }
 

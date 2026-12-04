@@ -86,12 +86,6 @@
   cursor: default;
 }
 
-.se-news-page:focus-visible,
-.se-news-card:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /* Four cards to a view, paged by the arrows (no bar: --se-bar) */
 .se-news-track {
   display: grid;

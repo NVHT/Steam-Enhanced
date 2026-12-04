@@ -104,7 +104,6 @@ html[data-se-ov] .se-ov-card {
   align-items: center;
   gap: var(--se-space-2) 0;
   margin: 0 0 var(--se-space-1);
-  font-family: var(--se-font);
   user-select: none;
 }
 
@@ -242,7 +241,6 @@ html[data-se-ov] .se-ov-overview {
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  font-family: var(--se-font);
   user-select: none;
 }
 
@@ -313,11 +311,6 @@ html[data-se-ov] .se-ov-sec-link:hover {
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
   color: var(--se-text-strong);
-}
-
-html[data-se-ov] .se-ov-sec-link:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 .se-ov-sec-link svg {
@@ -524,14 +517,6 @@ html[data-se-ov] .se-ov-news-row {
   font: inherit;
   text-align: start;
   cursor: pointer;
-}
-
-html[data-se-ov] .se-ov-shot:focus-visible,
-html[data-se-ov] .se-ov-guide:focus-visible,
-html[data-se-ov] .se-ov-news-lead:focus-visible,
-html[data-se-ov] .se-ov-news-row:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 /* Screenshots: the two newest, 16:9. */

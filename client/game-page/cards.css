@@ -387,10 +387,6 @@
   text-underline-offset: 3px;
 }
 
-[data-se-sec="controller"] .bG5F-o9ZUikaoNCIniMEa:not(#se-none) {
-  font-family: var(--se-font) !important;
-}
-
 [data-se-sec="controller"] .bG5F-o9ZUikaoNCIniMEa div:not(#se-none),
 [data-se-sec="controller"] .bG5F-o9ZUikaoNCIniMEa span:not(#se-none) {
   font-size: var(--se-fs-base);
@@ -588,7 +584,6 @@
 /* No patterned strip or padding around the left cards' buttons. */
 [data-se-btnwrap]:not(#se-none) {
   background: none !important;
-  background-image: none !important;
   padding: 0 !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -607,7 +602,6 @@
 [data-se-sec="workshop"] ._1zmwcbn8AgDTiWuHGyMD2w:not(#se-none),
 [data-se-sec="workshop"] .WorkshopHightlight:not(#se-none) {
   background: none !important;
-  background-image: none !important;
   padding: 0 !important;
   box-shadow: none !important;
 }
@@ -835,7 +829,6 @@
 [data-se-sec="activity"] :is(._37e7DrDNmf1FmsMGA5y0A0, .Controls) > :first-child *:not(#se-none) {
   border: 0 !important;
   background: transparent !important;
-  background-image: none !important;
   box-shadow: none !important;
   filter: none !important;
   text-shadow: none !important;
@@ -893,11 +886,6 @@
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
   color: var(--se-text-strong) !important;
-}
-
-.se-post-cancel:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 [data-se-sec="activity"] ._2JSyABqFEh-v_dwaTnBydR:not(#se-none),

@@ -31,7 +31,6 @@
     busy: false,
     loaded: false,
     stopped: false,
-    requests: 0,
     refills: 0,
     refilling: false,
     // To be asked again soon (retryLater): what's missing may only be late
@@ -49,6 +48,8 @@
   });
 
   const savedCaps = new Map();
+  // The event store's methods the hub stands in for, by its own names
+  const PATCHES = { news: 'GetLibraryHomeBestEventsForUser', takeovers: 'GetTakeOverEvents', status: 'GetWhatsNewEvents' };
   const originals = {};
   const wrappers = {};
   const emptySince = new WeakMap();
@@ -102,9 +103,10 @@
 
   function visibleModels() {
     const chosen = choiceFilter();
+    const more = new Set(appsShowing('More')); // read once a pass, not once a post
     return [...state.events.values()]
       .filter(entry => isWithinWindow(entry) && !skippedGids.has(String(entry.model.GID)) && chosen(entry))
-      .map(({ time, model }) => ({ model, rank: time + state.lead(model.appid) }))
+      .map(({ time, model }) => ({ model, rank: time + (more.has(Number(model.appid)) ? MORE_LEAD : 0) }))
       .sort((a, b) => b.rank - a.rank)
       .map(entry => entry.model);
   }
@@ -263,7 +265,6 @@
     });
     if (feed.key === 'steam') url.searchParams.set('collectionID', 'steam');
 
-    state.requests++;
     const response = await owner.fetch(url, {
       credentials: 'include',
       signal: AbortSignal.timeout(30000),
@@ -464,21 +465,14 @@
     state.loaded = false;
     state.refills = 0;
     state.activeUntil = 0;
-    state.feeds = [{ key: 'steam', cursor: state.end, pageSize: 50, done: false, ids: new Set() }];
-    if (ownedLibraryAppIds().size) {
-      state.feeds.push({
-        key: 'library',
-        cursor: state.end,
-        pageSize: 50,
-        done: false,
-        ids: new Set(),
-      });
-    }
+    const feed = (key) => ({ key, cursor: state.end, pageSize: 50, done: false, ids: new Set() });
+    state.feeds = [feed('steam')];
+    if (ownedLibraryAppIds().size) state.feeds.push(feed('library'));
     pumpFeed(true);
   }
 
   function tryInit() {
-    if (state.stopped || !document.body || !document.querySelector('.LibraryHome')) return;
+    if (state.stopped || !document.querySelector('.LibraryHome')) return;
     for (const candidate of SE.owners()) {
       try {
         if (candidate.appStore && candidate.libraryEventStore && candidate.partnerEventStore) {
@@ -501,9 +495,7 @@
     }
 
     initPoll?.disconnect();
-    originals.news = eventStore.GetLibraryHomeBestEventsForUser;
-    originals.takeovers = eventStore.GetTakeOverEvents;
-    originals.status = eventStore.GetWhatsNewEvents;
+    for (const [key, method] of Object.entries(PATCHES)) originals[key] = eventStore[method];
 
     wrappers.news = function () {
       originals.news.call(this);
@@ -522,9 +514,7 @@
       };
     };
 
-    eventStore.GetLibraryHomeBestEventsForUser = wrappers.news;
-    eventStore.GetTakeOverEvents = wrappers.takeovers;
-    eventStore.GetWhatsNewEvents = wrappers.status;
+    for (const [key, method] of Object.entries(PATCHES)) eventStore[method] = wrappers[key];
 
     observer = SE.watch(onMutate, { ignore: SE.inSide });
     for (const type of ['scroll', 'wheel', 'keydown']) {
@@ -566,15 +556,8 @@
       instance.k_MaxSmallCapsToShow = limit;
       instance.forceUpdate?.();
     }
-    const methods = [
-      ['GetLibraryHomeBestEventsForUser', 'news'],
-      ['GetTakeOverEvents', 'takeovers'],
-      ['GetWhatsNewEvents', 'status'],
-    ];
-    for (const [method, key] of methods) {
-      if (eventStore?.[method] === wrappers[key] && originals[key]) {
-        eventStore[method] = originals[key];
-      }
+    for (const [key, method] of Object.entries(PATCHES)) {
+      if (eventStore?.[method] === wrappers[key] && originals[key]) eventStore[method] = originals[key];
     }
     if (eventStore) notifyEventStore();
     delete window.__seNewsHub;

@@ -269,8 +269,7 @@
       live.trayH = h;
       const t = wanted(h);
       live.target = t;
-      const W = scWindow();
-      run(() => (typeof W?.MoveTo === 'function' ? W.MoveTo(t.x, t.y, DPI()) : window.moveTo(t.x, t.y)));
+      moveRaw(t);
       ensureSize(t);
     });
     live.trayFollow.observe(live.dock);
@@ -345,12 +344,16 @@
    * Steam's own moves already go to the spot (holdSpot); one more is sent and taken as landed.
    * Its size can be read, so the resize is still checked (ensureSize).
    */
+  // One move to t as asked, unscaled: Steam's MoveTo, else the window's own
+  function moveRaw(t) {
+    const W = scWindow();
+    run(() => (typeof W?.MoveTo === 'function' ? W.MoveTo(t.x, t.y, DPI()) : window.moveTo(t.x, t.y)));
+  }
+
   async function placeUnseen() {
     live.target = wanted();
     const t = live.target;
-    const W = scWindow();
-    if (typeof W?.MoveTo === 'function') run(() => W.MoveTo(t.x, t.y, DPI()));
-    else run(() => window.moveTo(t.x, t.y));
+    moveRaw(t);
     await sleep(120);
     live.mover = 0;
     note(`placing (position unreadable): sent to ${t.x},${t.y}, taken as landed`);

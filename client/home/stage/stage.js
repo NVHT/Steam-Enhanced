@@ -77,6 +77,8 @@
     const art = live.stage.querySelector('.se-hs-art');
     const grade = art.querySelector('.se-hs-grade');
     art.querySelectorAll('.se-hs-layer').forEach((l) => l.remove());
+    // Logos only for the games shown: Random picks new ones each visit
+    for (const id of logos.keys()) if (!live.apps.some((a) => a.appid === id)) logos.delete(id);
     const strip = live.stage.querySelector('.se-hs-strip');
     strip.textContent = '';
     // The thumbnails share the strip's width (stage-hero.css): more games, smaller thumbnails
@@ -156,7 +158,7 @@
     const { recent } = ns.playtimeOf(app);
     const parts = [];
     if (show.last && app.rt_last_time_played) {
-      parts.push(stat('last', 'Last played', SE.esc(ns.when(app.rt_last_time_played))));
+      parts.push(stat('last', 'Last played', SE.esc(SE.day(app.rt_last_time_played, { recent: true }))));
     }
     if (show.hours) {
       const lately = recent ? ` title="${SE.esc(hours(recent))} in the last two weeks"` : '';
@@ -272,13 +274,18 @@
     geo = null;
   };
 
-  // Cards the strip shows (set by stage-hero.css container queries), capped to the games. Kept
-  // in geo by measureStage; read here only without one (stale geometry, or no strip then).
+  // The strip's columns (set by stage-hero.css container queries); NaN without a strip
+  const stripCols = () => {
+    const strip = live.stage?.querySelector('.se-hs-strip');
+    return strip ? parseInt(getComputedStyle(strip).getPropertyValue('--se-hs-cols'), 10) : NaN;
+  };
+
+  // Cards the strip shows, capped to the games. Kept in geo by measureStage; read here only
+  // without one (stale geometry, or no strip then).
   function stripCount() {
     let cols = geo?.cols;
     if (!(cols > 0)) {
-      const strip = live.stage?.querySelector('.se-hs-strip');
-      cols = strip ? parseInt(getComputedStyle(strip).getPropertyValue('--se-hs-cols'), 10) : NaN;
+      cols = stripCols();
       if (geo) geo.cols = cols;
     }
     return Math.min(live.apps.length, cols > 0 ? cols : live.apps.length);
@@ -384,10 +391,7 @@
     paintBackdrop();
   }
 
-  function setOn(on) {
-    if (on) SE.mark(document.documentElement, 'data-se-hs-on');
-    else SE.unmark(document.documentElement, 'data-se-hs-on');
-  }
+  const setOn = (on) => SE.attr(document.documentElement, 'data-se-hs-on', on ? '' : null);
 
   const usable = () =>
     document.visibilityState !== 'hidden' &&
@@ -417,12 +421,11 @@
       live.scope.getBoundingClientRect().top -
       (live.scroller?.getBoundingClientRect?.().top || 0) +
       (live.scroller?.scrollTop || 0);
-    const strip = live.stage?.querySelector('.se-hs-strip');
     return {
       view,
       measured: Math.max(420, Math.round(view - Math.max(0, top)) - HEADROOM),
       boardW: ns.boardWidth(),
-      cols: strip ? parseInt(getComputedStyle(strip).getPropertyValue('--se-hs-cols'), 10) : NaN,
+      cols: stripCols(),
     };
   }
 
@@ -518,16 +521,14 @@
     mark(live.scope, 'data-se-hs');
     // A news post open over Home (Library route state event_to_show): Steam's Home shows it
     const eventOpen = newsOpen();
-    if (eventOpen) mark(live.scope, 'data-se-hs-event');
-    else SE.unmark(live.scope, 'data-se-hs-event');
+    SE.attr(live.scope, 'data-se-hs-event', eventOpen ? '' : null);
     const key = `${folded}|${ns.boardGone()}|${eventOpen}|${stageSettings().nav}`;
     if (key !== geoKey) {
       geoKey = key;
       geo = null;
     }
     if (!geo) isNarrow = (scopeW ?? live.scope.clientWidth) <= NARROW_AT;
-    if (isNarrow) mark(live.scope, 'data-se-hs-narrow');
-    else SE.unmark(live.scope, 'data-se-hs-narrow');
+    SE.attr(live.scope, 'data-se-hs-narrow', isNarrow ? '' : null);
 
     const sig = live.apps.map((a) => a.appid).join(',');
     if (sig !== appsSig) {

@@ -21,16 +21,11 @@
 ((SE) => {
   window.__seDownloads?.destroy();
   if (!document.body) return;
-  const ns = (window.__seDownloadsParts = { live: {} });
+  const ns = (window.__seDownloadsParts = {
+    live: { overviewSubscription: null, liveOverview: null, drag: null, matches: [], restoreLibraryRoute: undefined, frame: 0 },
+  });
   const { C } = SE;
   const { live } = ns;
-  live.overviewSubscription = null;
-  live.liveOverview = null;
-  live.drag = null;
-  live.matches = [];
-  live.restoreLibraryRoute = undefined;
-  live.frame = 0;
-
 
   const COPY = {
     title: 'Downloads',

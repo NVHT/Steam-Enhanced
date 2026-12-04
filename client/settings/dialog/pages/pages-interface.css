@@ -186,10 +186,7 @@
   transition: opacity var(--se-dur) var(--se-ease), box-shadow var(--se-dur) var(--se-ease);
 }
 
-.se-ifc-preview[data-focus] .se-ifc-chip:not([data-lit]) {
-  opacity: .5;
-}
-
+.se-ifc-preview[data-focus] .se-ifc-chip:not([data-lit]),
 .se-ifc-preview[data-focus] .se-ifc-title:not([data-lit]),
 .se-ifc-preview[data-focus] .se-ifc-line:not([data-lit]) {
   opacity: .5;

@@ -161,5 +161,13 @@
     dressCompact();
   }
 
-  Object.assign(ns, { COMPACT_ATTR, EYEBROW, startCompact, uninstallCentre });
+  // What startCompact put in, taken back (main.js destroy, and hub.js's minimal one)
+  function stopCompact() {
+    live.compactWatcher?.disconnect();
+    uninstallCentre();
+    root.removeAttribute(COMPACT_ATTR);
+    for (const el of document.querySelectorAll(`.${EYEBROW}`)) el.remove();
+  }
+
+  Object.assign(ns, { startCompact, stopCompact });
 })(window.__se);

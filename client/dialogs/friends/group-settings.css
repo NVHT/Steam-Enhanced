@@ -124,7 +124,6 @@
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
   color: var(--se-text-strong) !important;
-  font-weight: 600 !important;
 }
 
 [data-se-groupset] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV:focus-visible {
@@ -532,7 +531,6 @@
 [data-se-groupset] .ChatGroupSettingsChannels_Row ._DialogRowSecondaryLabel {
   flex: none;
   margin: 0;
-  line-height: 1.4;
   text-align: end;
   font: var(--se-type-small);
   color: var(--se-text-faint);

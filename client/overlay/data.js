@@ -29,7 +29,7 @@
       get(key) {
         let entry = entries.get(key);
         const now = Date.now();
-        if (!entry) entries.set(key, (entry = { value: null, due: 0, pending: false, error: null, at: 0 }));
+        if (!entry) entries.set(key, (entry = { value: null, due: 0, pending: false }));
         if (!entry.pending && now >= entry.due) {
           entry.pending = true;
           Promise.resolve()
@@ -37,17 +37,14 @@
             .then(
               value => {
                 entry.value = value;
-                entry.error = null;
                 entry.due = Date.now() + ttl;
               },
-              (err) => {
-                entry.error = String(err?.message || err);
+              () => {
                 entry.due = Date.now() + retry;
               }
             )
             .finally(() => {
               entry.pending = false;
-              entry.at = Date.now();
               onSettled();
             });
         }
@@ -58,17 +55,6 @@
       },
       clear() {
         entries.clear();
-      },
-      // For `__seOverlay.debug()`.
-      inspect(key) {
-        const entry = entries.get(key);
-        if (!entry) return { status: 'not requested' };
-        return {
-          status: entry.pending ? 'loading' : entry.error ? 'error' : 'ok',
-          error: entry.error,
-          value: entry.value,
-          settledSecondsAgo: entry.at ? Math.round((Date.now() - entry.at) / 1000) : null,
-        };
       },
     };
   };
@@ -95,11 +81,9 @@
       typeof value.prototype?.Hdr === 'function',
   ];
 
-  // The resolver also reports which parts it last failed to find (debug).
   const defineApi = (key, parts) => {
     const all = { ...parts, Message: MESSAGE_PART };
-    let missing = [];
-    const resolve = () => {
+    return () => {
       const found = {};
       const api = SE.findModule(key, (src, id, req) => {
         for (const [part, [markers, pick]] of Object.entries(all)) {
@@ -107,19 +91,14 @@
         }
         return Object.keys(all).every(part => found[part]) ? found : null;
       });
-      // A cached hit or miss skips the scan; only a fresh scan updates this.
-      if (Object.keys(found).length) missing = Object.keys(all).filter(part => !found[part]);
-      else if (api) missing = [];
       return api;
     };
-    resolve.missing = () => missing;
-    return resolve;
   };
 
   const callService = async (resolveApi, method, requestKey, fill) => {
     const api = resolveApi();
     const transport = SE.run(() => contextGlobal('g_FriendsUIApp').CMInterface.GetServiceTransport());
-    if (!api) throw new Error(`service not found (missing: ${resolveApi.missing().join(', ') || 'unknown'})`);
+    if (!api) throw new Error('service not found');
     if (!transport) throw new Error('no service transport');
     const msg = api.Message.Init(api[requestKey]);
     fill(msg.Body());

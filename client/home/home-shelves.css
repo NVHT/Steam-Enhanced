@@ -35,7 +35,9 @@
 
 /* Hovering the cover: the bar spans the cover, 10 px from each side */
 ._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none)[data-se-hot]:not(._1aml4h4CSJbtrNbX4brUYs),
-._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none):hover:not(._1aml4h4CSJbtrNbX4brUYs) {
+._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none):hover:not(._1aml4h4CSJbtrNbX4brUYs),
+._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none):is([data-se-hot], :hover),
+.WYgDg9NyCcMIVuMyZ_NBC:hover ._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none) {
   width: calc(var(--se-cw, 56px) - 20px) !important;
   height: 38px !important;
   background: var(--se-accent) !important;
@@ -126,16 +128,7 @@
   stroke: currentColor;
 }
 
-/* Hovering the cover */
-._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none):is([data-se-hot], :hover),
-.WYgDg9NyCcMIVuMyZ_NBC:hover ._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none) {
-  width: calc(var(--se-cw, 56px) - 20px) !important;
-  height: 38px !important;
-  background: var(--se-accent) !important;
-  box-shadow: 0 8px 20px -8px var(--se-accent-strong) !important;
-  color: var(--se-bg-ink) !important;
-}
-
+/* Hovering the cover: the hover rule with the play bar's, above */
 ._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none):is([data-se-hot], :hover)::after,
 .WYgDg9NyCcMIVuMyZ_NBC:hover ._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none)::after {
   content: "Install";

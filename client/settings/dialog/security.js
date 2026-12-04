@@ -14,7 +14,6 @@
  * animation starts over (no timer); with reduced motion the bar stands and the code stays.
  */
 ((SE) => {
-  window.__seSettingsSecurity?.destroy();
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
@@ -86,16 +85,12 @@
     },
     // Steam Guard's state lives in its icon's classes and its status text
     characterData: true,
-  });
-
-  window.__seSettingsSecurity = {
-    destroy() {
-      view.destroy();
+    name: '__seSettingsSecurity',
+    destroy: () => {
       for (const node of document.querySelectorAll(`${view.PAGE} [${PRIVATE}], ${view.PAGE} [${DANGER}]`)) {
         SE.unmark(node, PRIVATE);
         SE.unmark(node, DANGER);
       }
-      delete window.__seSettingsSecurity;
     },
-  };
+  });
 })(window.__se);

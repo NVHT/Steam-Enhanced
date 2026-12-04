@@ -11,9 +11,8 @@
     isDesktopContext, isInGame, isOverlayContext, openChosenChat, openFriendNotification,
     openRoutedChat, overlayChatContexts, pendingOverlayChats, queueOverlayChat, reportChatError,
     resetRouteState, revealDock, runBypassedChat, schedule, shouldBypassDock, state,
-    syncWithOverlay,
+    syncWithOverlay, live,
   } = ns;
-  const { live } = ns;
 
   const { mainWindow, run } = SE;
 
@@ -48,6 +47,9 @@
     } catch { /* a frozen or replaced object refuses the patch: Steam's own stays */ }
   }
 
+  // The dock opening, standing aside or syncing a chat itself: Steam's own call goes through
+  const busy = () => state.openingDockChat || live.bypassingDockChat || live.syncingChat;
+
   function navigateWithChat(original, args) {
     const kind = this === mainWindow() ? 'route' : 'url';
     ns.beginChatNavigation(kind, args[0]);
@@ -67,7 +69,7 @@
 
   function patchFriendAndGroupChats(a) {
     const routeFriend = function (original, args) {
-      if (state.openingDockChat || live.bypassingDockChat || live.syncingChat) return original.apply(this, args);
+      if (busy()) return original.apply(this, args);
       const [browser, id, show = true, activate = show] = args;
       const chat = run(() => a.ChatStore.GetFriendChat(Number(id)));
       const uid = run(() => chat?.unique_id) || (id != null ? `f${id}` : '');
@@ -83,7 +85,7 @@
     patch(a.UIStore, 'ShowFriendChatDialog', routeFriend);
 
     const routeGroup = function (original, args) {
-      if (state.openingDockChat || live.bypassingDockChat || live.syncingChat) return original.apply(this, args);
+      if (busy()) return original.apply(this, args);
       const [browser, groupArg, activate = true, roomArg] = args;
       const group = findGroup(groupArg);
       const uid = group && groupUniqueId(group);
@@ -99,7 +101,7 @@
 
     patch(a.UIStore, 'ShowAndOrActivateChatRoomGroup', routeGroup);
     patch(a.m_DesktopApp, 'ShowChatRoomGroupDialog', function (original, args) {
-      if (state.openingDockChat || live.bypassingDockChat || live.syncingChat) return original.apply(this, args);
+      if (busy()) return original.apply(this, args);
       const [browser, groupId, room] = args;
       const group = findGroup(groupId);
       const uid = groupUniqueId(group);
@@ -111,7 +113,7 @@
     });
 
     patch(a.UIStore, 'OpenChatRoomGroupTrial', function (original, args) {
-      if (state.openingDockChat || live.bypassingDockChat || live.syncingChat) return original.apply(this, args);
+      if (busy()) return original.apply(this, args);
       const [browser, groupID] = args;
       const group = findGroup(groupID);
       if (group && canRouteChat(browser, true)) {
@@ -124,7 +126,7 @@
   // Steam's generic openers: a chat object, or a tab's unique id ("f123", "cg…")
   function patchChatActivation(a) {
     patch(a.UIStore, 'ShowAndOrActivateChat', function (original, args) {
-      if (state.openingDockChat || live.bypassingDockChat || live.syncingChat) return original.apply(this, args);
+      if (busy()) return original.apply(this, args);
       const [browser, chat, activate] = args;
       const incoming = activate === false;
       const friendID = run(() => chat?.chat_partner?.accountid);
@@ -149,7 +151,7 @@
     });
 
     patch(a.UIStore, 'ShowAndOrActivateTabByID', function (original, args) {
-      if (state.openingDockChat || live.bypassingDockChat || live.syncingChat) return original.apply(this, args);
+      if (busy()) return original.apply(this, args);
       const [browser, id, activate = true] = args;
       const chatTab = typeof id === 'string' && /^(?:f\d+|cg.+)$/.test(id);
       if (activate && chatTab && canRouteChat(browser, true)) {
@@ -298,7 +300,7 @@
     patch(a.UIStore, 'ShowAndOrActivateChatForTabset', function (original, args) {
       const result = original.apply(this, args);
       const [tabs, chat, activate] = args;
-      if (!activate || state.openingDockChat || live.bypassingDockChat || live.syncingChat ||
+      if (!activate || busy() ||
           !isOverlayContext(run(() => tabs?.GetBrowserContext?.()))) return result;
       const tab = tabs.activeTab;
       const uid = run(() => tab?.GetUniqueID?.()) || run(() => chat?.unique_id);

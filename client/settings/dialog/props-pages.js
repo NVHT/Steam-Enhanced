@@ -199,7 +199,7 @@
     if (visit) setAttr(visit, 'data-se-paccent', '');
   }
   Object.assign(ns, {
-    OWN, P, PRE_FOR, PROPS_BLOCK, PROPS_NAMES, PROPS_ROOT, ROW_FOR, bytesOf,
+    OWN, P, PRE_FOR, PROPS_BLOCK, PROPS_NAMES, PROPS_ROOT, ROW_FOR,
     propsFilesPage, propsGeneralPage, propsUpdatesPage, propsWorkshopPage,
   });
 })(window.__se);

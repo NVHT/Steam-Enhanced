@@ -42,7 +42,6 @@
   const day = (rt) => formatTime(rt, DAY);
 
   // "3 clips"; "2 clips, 1 card and 4 screenshots"
-  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
   const listed = (parts) => (parts.length < 2 ? parts[0] || '' : `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`);
 
   // A 64-bit Steam ID less its account ID
@@ -133,9 +132,31 @@
   // Appearance › Window backdrop (backdrop.js), which glass effects off leaves out
   const backdropOn = () => SE.settings?.get('backdrop') === 'art' && SE.settings.get('glass') !== 'off';
 
+  // A game's hero copies, then its cover's for a game without one (as its page has it,
+  // game-hero.js): the art the backdrop and Game colours read
+  const heroArt = (appid) => {
+    const store = SE.appStore();
+    const app = SE.run(() => store.GetAppOverviewByAppID(appid));
+    return [...SE.heroURLs(appid).slice(0, 4), ...SE.coverURLs(app, store).slice(0, 3)];
+  };
+
+  // A menu its owner opens, and a press while it's open closes (the menu leaves its owner's
+  // presses to it): live[key] holds it, items() gives its rows (none: nothing opens)
+  const toggleMenu = (key, owner, items) => {
+    const { live } = ns;
+    if (live[key] && !live[key].released) {
+      live[key].release();
+      live[key] = undefined;
+      return;
+    }
+    const rows = items();
+    if (!rows.length || !SE.layer?.menu || !ns.placeBy) return;
+    live[key] = SE.layer.menu(rows, ns.placeBy(owner), { owner }) || undefined;
+  };
+
   Object.assign(ns, {
-    isWide, cardPad, backdropOn,
-    cancelPass, day, drop, formatTime, listed, own, ownClasses, parseCount, placePopup, plural, routeApp, schedule,
+    isWide, cardPad, backdropOn, toggleMenu, heroArt,
+    cancelPass, day, drop, formatTime, listed, own, ownClasses, parseCount, placePopup, routeApp, schedule,
     setPass, sharedParent, srcOf, STEAM_ID_BASE, steamClient, when,
   });
 })(window.__se);

@@ -46,11 +46,7 @@ html body.se-header-actions-ready[data-se-fdock="rail"] ._1rDh5rXSFZJOqCa4UpnI4z
   gap: var(--se-space-4);
   padding: var(--se-space-3) 0;
   overflow-y: auto;
-}
-
-/* No bar; the wheel still scrolls */
-.se-fdock[data-mode="rail"] {
-  --se-bar: none;
+  --se-bar: none; /* no bar; the wheel still scrolls */
 }
 
 .se-fdock button {
@@ -314,13 +310,6 @@ html .se-fd-me::before {
   inset: -1px 0;
 }
 
-.se-fd-head:hover {
-  background: var(--se-hover);
-  --se-text-faint: var(--se-text-muted);
-  --se-label-color: var(--se-text-muted);
-  --se-offline: var(--se-text-muted);
-}
-
 .se-fd-head .se-fd-chev {
   display: flex;
   transition: transform var(--se-dur) var(--se-ease);
@@ -351,6 +340,7 @@ html .se-fd-me::before {
   min-height: 38px;
 }
 
+.se-fd-head:hover,
 .se-fd-row:hover,
 .se-fd-game:hover {
   background: var(--se-hover);
@@ -407,19 +397,9 @@ html .se-fd-me::before {
   color: var(--se-text-faint);
 }
 
-/* Lit (hovered or selected): faint text steps up to muted, AA on --se-hover and --se-selected
-   (--se-text-faint is only 4.1 / 3.4 on them) */
-.se-fd-row:hover:has(.se-fd-av[data-state="offline"]) .se-fd-name,
-.se-fd-head:hover,
-.se-fd-head:hover .se-fd-label,
-.se-fd-head:hover .se-fd-count {
-  color: var(--se-text-muted);
-}
-
 /* A game's row, and the friends in it on a thread line */
 .se-fd-game {
   min-height: 52px;
-  gap: var(--se-space-3);
 }
 
 .se-fd-game .se-fd-name {
@@ -690,10 +670,7 @@ html .se-fd-me::before {
 }
 
 .se-fd-line .se-fd-name {
-  overflow: hidden;
   font-size: var(--se-fs-base);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .se-fd-flyempty {

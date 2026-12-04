@@ -114,7 +114,7 @@
 }
 
 .se-chlog-list code {
-  font: var(--se-fs-sm) var(--se-font-mono);
+  font: var(--se-fs-sm) var(--se-font-mono) !important; /* !important: the theme's face on every element (core/font.css) */
   color: var(--se-text-dim);
 }
 
@@ -162,10 +162,4 @@
 .se-chlog-full:active,
 .se-chlog-ok:active {
   transform: scale(var(--se-press-scale));
-}
-
-.se-chlog-full:focus-visible,
-.se-chlog-ok:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }

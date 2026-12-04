@@ -9,7 +9,6 @@
  * switches stay Steam's rows under it: the card doesn't repeat them.
  */
 ((SE) => {
-  window.__seSettingsMusic?.destroy();
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
@@ -24,7 +23,8 @@
     return { store, albums };
   };
 
-  const view = ns.pageView({
+  ns.pageView({
+    name: '__seSettingsMusic',
     route: 'music',
     make() {
       const hero = ns.pageHero();
@@ -44,14 +44,5 @@
       return { root: hero.root };
     },
     // Nothing of the page's rows: drawn once
-    read: () => null,
-    draw() {},
   });
-
-  window.__seSettingsMusic = {
-    destroy() {
-      view.destroy();
-      delete window.__seSettingsMusic;
-    },
-  };
 })(window.__se);

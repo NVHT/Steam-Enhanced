@@ -49,14 +49,14 @@
     const event = ev && ns.eventOf?.(ev);
     const rt = event?.rtEventTime || 0;
     const appid = event?.appid;
-    const game = appid ? SE.run(() => SE.appStore().GetAppOverviewByAppID(appid).display_name) : '';
+    const game = SE.gameName(appid);
     const pic = entry?.querySelector(AVATAR);
     return {
       // Their status ring, as the feed draws it on the same picture (activity.js)
       state: pic?.getAttribute('data-se-fr-state') || '',
       game: game || '',
       name: entry?.querySelector(NAME)?.textContent.trim() || '',
-      avatar: entry?.querySelector(AVATAR)?.currentSrc || entry?.querySelector(AVATAR)?.src || '',
+      avatar: pic?.currentSrc || pic?.src || '',
       when: rt ? formatTime(rt, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '',
     };
   }
@@ -121,6 +121,7 @@
     live.shotViewer = undefined;
     document.removeEventListener('keydown', v.onKey, true);
     clearTimeout(v.wait);
+    clearTimeout(v.likeTimer);
     v.root.remove();
     v.back?.focus?.();
   }
@@ -143,7 +144,8 @@
     } else if (b.matches(`.${ROOT}-like`)) {
       v.entry?.querySelector('[data-se-rate="like"]')?.click();
       // Steam updates the count a moment later
-      setTimeout(() => live.shotViewer === v && syncCounts(v), 400);
+      clearTimeout(v.likeTimer);
+      v.likeTimer = setTimeout(() => syncCounts(v), 400);
     } else if (b.matches(`.${ROOT}-comment`)) {
       v.root.querySelector(`.${ROOT}-field`)?.focus();
     } else if (b.matches(`.${ROOT}-send`)) {
@@ -266,7 +268,7 @@
 
   function viewerHtml(v) {
     const thumbs = v.shots
-      .map((s, k) => `<button type="button" class="${ROOT}-thumb" data-i="${k}" aria-label="Screenshot ${k + 1}"><img alt="" loading="lazy" src="${esc([...s.urls].reverse()[0] || '')}"></button>`)
+      .map((s, k) => `<button type="button" class="${ROOT}-thumb" data-i="${k}" aria-label="Screenshot ${k + 1}"><img alt="" loading="lazy" src="${esc(s.urls.at(-1) || '')}"></button>`)
       .join('');
     return (
       `<div class="${ROOT}-stage">` +

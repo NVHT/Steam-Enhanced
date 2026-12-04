@@ -50,9 +50,7 @@
 
   const attempt = SE.attempt('EULA');
 
-  const { el } = SE;
-
-  const { setText } = SE;
+  const { el, setText } = SE;
 
   const { icon, setIcon } = SE.icons(ICONS);
 
@@ -64,7 +62,6 @@
   const readAppId = (node) =>
     SE.fromProps(node, MAX_DEPTH, (p) => (p.eulaWorkflow && Number(p.appid) > 0 ? Number(p.appid) : undefined), { live: true }) ?? 0;
 
-  const appName = (appid) => attempt(() => SE.appStore?.()?.GetAppOverviewByAppID(appid)?.display_name, '') || '';
 
   const scrolls = (node) => {
     if (node.scrollHeight - node.clientHeight <= END_SLACK) return false;
@@ -104,7 +101,7 @@
 
   const buildGame = (body, appid) => {
     const game = el('div', `${OURS} ${OURS}-game`);
-    const name = el('div', `${OURS}-name se-dialog-name`, appName(appid));
+    const name = el('div', `${OURS}-name se-dialog-name`, SE.gameName(appid));
     game.append(SE.dialogArt.capsules([appid]), name);
     body.prepend(game);
     return { game, name };
@@ -312,7 +309,7 @@
       const body = box.querySelector(C.intro)?.parentElement;
       if (game && (!game.game.isConnected || game.game.parentElement !== body)) game = null;
       if (!game && appid && body) game = attempt(() => buildGame(body, appid), null);
-      if (game && !game.name.textContent) setText(game.name, appName(appid));
+      if (game && !game.name.textContent) setText(game.name, SE.gameName(appid));
       SE.attr(root, 'data-se-eula-game', game ? '' : null);
 
       /* Toolbar, once there's an agreement to read */
@@ -357,7 +354,6 @@
     sync();
 
     return {
-      root,
       destroy() {
         for (const fn of cleanups.splice(0)) attempt(fn);
         scrollCleanup?.();

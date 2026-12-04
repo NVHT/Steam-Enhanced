@@ -10,7 +10,7 @@
   const {
     BOOL_KEY, COPIED_MS, FLAG_KEY, FLAG_MIN, MODE_KEY, NAME_KEY, OPEN_MAX, PLACEHOLDER,
     PRIVATE_KEY, SHORT_TITLES, SPY_OFFSET, TEXT, TEXT_BOX, attempt,
-    button, bytes, clean, copyText, humanize, icon, indexValues, isBlock, kb, leafCount, parseKV,
+    button, clean, highlight, humanize, icon, indexValues, isBlock, kb, leafCount, parseKV,
     sectionText, singular, storage, summarise, toSections, views,
   } = ns;
 
@@ -63,7 +63,7 @@
     const copied = SE.copiedFlash(COPIED_MS);
     cleanups.push(() => copied.destroy());
     const copy = (text, node) => {
-      copyText(text, win);
+      SE.copy(text, win);
       copied.flash(node);
     };
 
@@ -75,20 +75,10 @@
     const chips = el('nav', 'se-sysreport-chips');
     chips.setAttribute('aria-label', 'Sections');
 
-    const field = el('label', 'se-sysreport-filter');
-    const input = el('input');
-    input.type = 'search';
-    input.placeholder = 'Filter';
-    input.spellcheck = false;
-    input.setAttribute('aria-label', 'Filter the report');
-    const clearFilter = button('se-sysreport-filter-clear', [icon('clear')], () => {
-      setFilter('');
-      input.focus();
-    }, 'Clear filter');
-    field.append(icon('search'), input, clearFilter);
+    const { field, input } = SE.survey.filterField('se-sysreport', 'Filter the report', () => setFilter(''));
 
     const toggleIcon = el('span', 'se-sysreport-tool-icon');
-    const toggleAll = button('se-sysreport-tool', [toggleIcon], () => setAllOpen(!allOpen()), 'Expand all');
+    const toggleAll = button('se-sysreport-tool', [toggleIcon], () => setAllOpen(!allOpen()), { label: 'Expand all' });
     tips.tip(toggleAll, 'Expand or collapse all groups');
 
     const modes = el('div', 'se-seg se-sysreport-modes');
@@ -147,19 +137,7 @@
 
     const renderSpecs = (tiles) => {
       dropTips(specTips);
-      specs.replaceChildren(
-        ...tiles.map(tile => {
-          const chip = el('span', 'se-sysreport-spec-icon');
-          chip.append(icon(tile.id));
-          const text = el('span', 'se-sysreport-spec-text');
-          text.append(el('span', 'se-sysreport-spec-label', tile.label), el('span', 'se-sysreport-spec-value', tile.value), el('span', 'se-sysreport-spec-sub', tile.sub));
-          const node = button('se-sysreport-spec', [chip, text, icon('check')], () => copy(tile.full || tile.value, node));
-          tip(specTips, node, tile.full && tile.full !== tile.value ? `${tile.full}. Click to copy` : 'Click to copy');
-          return node;
-        }),
-      );
-      specs.hidden = !tiles.length;
-      SE.attr?.(specs, 'data-count', tiles.length || null);
+      SE.survey.renderSpecs(specs, tiles, { prefix: 'se-sysreport', copy, tip: (node, label) => tip(specTips, node, label) });
     };
 
     /* ---------- Render: rows ---------- */
@@ -167,7 +145,7 @@
     const valueKind = (node) => {
       const value = clean(node.value);
       if (!value) return { text: 'Empty', kind: 'empty' };
-      if (/(?:Size|Space|Bytes|Capacity)$/i.test(node.key) && /^\d{7,}$/.test(value)) return { text: bytes(Number(value)), kind: '', exact: Number(value).toLocaleString() };
+      if (/(?:Size|Space|Bytes|Capacity)$/i.test(node.key) && /^\d{7,}$/.test(value)) return { text: SE.bytes(Number(value), { short: true }), kind: '', exact: Number(value).toLocaleString() };
       if (PLACEHOLDER.test(value)) return { text: value, kind: 'placeholder' };
       if (BOOL_KEY.test(node.key) && (value === '0' || value === '1')) return { text: value === '1' ? 'Yes' : 'No', kind: value === '1' ? 'yes' : 'no' };
       if (/^(?:0x[\da-f]+|[\da-f]{16,}|[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12})$/i.test(value)) return { text: value, kind: 'mono' };
@@ -271,7 +249,7 @@
       dropTips(contentTips);
       items = [];
       groups = [];
-      active = -1;
+      spy.relayout();
       cards = sections.map((section, index) => {
         const card = el('section', 'se-sysreport-card');
         const iconChip = el('span', 'se-sysreport-card-icon');
@@ -286,12 +264,12 @@
         head.append(iconChip, title, count, copyButton);
         const entry = { card, section, title, chip: null };
         card.append(head, ...renderEntries(section.entries, { groups: [], card: entry }, section.key));
-        entry.chip = button('se-sysreport-chip', [icon(section.icon), el('span', null, shortTitle(section.title))], () => scrollToCard(index));
+        entry.chip = button('se-sysreport-chip', [icon(section.icon), el('span', null, shortTitle(section.title))], () => spy.scrollToCard(index));
         return entry;
       });
       chips.replaceChildren(...cards.map(entry => entry.chip));
       list.replaceChildren(...cards.map(entry => entry.card), empty);
-      observeCards();
+      spy.observeCards();
       toggleAll.hidden = !groups.length;
       syncToggleAll();
     };
@@ -341,7 +319,7 @@
         cards = [];
         chips.replaceChildren();
         list.replaceChildren(empty);
-        observeCards();
+        spy.observeCards();
       }
       status.replaceChildren(...[maker, parsed && `${entries.toLocaleString()} entries`, kb(report)].filter(Boolean).map(text => el('span', null, text)));
       setMode(parsed ? mode : 'raw', false);
@@ -364,25 +342,6 @@
     };
 
     /* ---------- Filter ---------- */
-
-    /* Wraps each case-insensitive match of `query` in <mark>; plain text otherwise */
-    const highlight = (node, text, query) => {
-      if (!node) return;
-      if (!query) {
-        if (node.childElementCount || node.textContent !== text) node.textContent = text;
-        return;
-      }
-      const lower = text.toLowerCase();
-      const parts = [];
-      let from = 0;
-      for (let at = lower.indexOf(query); at >= 0; at = lower.indexOf(query, from)) {
-        if (at > from) parts.push(text.slice(from, at));
-        parts.push(el('mark', null, text.slice(at, at + query.length)));
-        from = at + query.length;
-      }
-      parts.push(text.slice(from));
-      node.replaceChildren(...parts);
-    };
 
     const filterDetails = (query) => {
       // Groups open to show matches, and go back to how they were once the filter is cleared
@@ -441,7 +400,7 @@
       empty.hidden = !query || shown > 0;
       empty.textContent = query ? `Nothing matches “${filter}”` : '';
       syncToggleAll();
-      relayout();
+      spy.relayout();
     };
 
     const filterRaw = (query) => {
@@ -490,81 +449,7 @@
 
     /* ---------- Scroll spy ---------- */
 
-    // The cards' tops and the list's size are read once and kept until a resize, filter, group
-    // toggle or redraw moves them: a scroll frame reads only scrollTop
-    let active = -1;
-    let spyFrame = 0;
-    let geometry = null;
-    const measure = () => {
-      const visible = cards.filter(entry => !entry.card.hidden);
-      return {
-        visible,
-        tops: visible.map(entry => entry.card.offsetTop),
-        view: list.clientHeight,
-        height: list.scrollHeight,
-      };
-    };
-    const spy = () => {
-      geometry ??= measure();
-      const { visible, tops, view, height } = geometry;
-      // A window that isn't laid out (hidden, minimised, Raw) has no scroll position to read
-      if (!visible.length || !view) return;
-      const scrolled = list.scrollTop;
-      const top = scrolled + SPY_OFFSET;
-      const atEnd = scrolled > 0 && scrolled + view >= height - 2;
-      let current = visible[0];
-      if (atEnd) current = visible[visible.length - 1];
-      else tops.forEach((cardTop, i) => { if (cardTop <= top) current = visible[i]; });
-      const index = cards.indexOf(current);
-      if (index === active) return;
-      active = index;
-      cards.forEach((entry, i) => entry.chip.toggleAttribute('data-active', i === index));
-      // Keep the active chip in view without scrolling the window
-      const chip = current.chip;
-      const left = chip.offsetLeft; // chips is the offset parent (system-report.css)
-      if (left < chips.scrollLeft) chips.scrollLeft = left - 8;
-      else if (left + chip.offsetWidth > chips.scrollLeft + chips.clientWidth) chips.scrollLeft = left + chip.offsetWidth - chips.clientWidth + 8;
-    };
-    const queueSpy = () => {
-      if (!spyFrame) spyFrame = win.requestAnimationFrame(() => {
-        spyFrame = 0;
-        spy();
-      });
-    };
-    listen(list, 'scroll', queueSpy, { passive: true });
-    cleanups.push(() => win.cancelAnimationFrame(spyFrame));
-
-    // The cards moved: measure again on the next frame, never inside an observer pass
-    const relayout = () => {
-      geometry = null;
-      active = -1;
-      queueSpy();
-    };
-
-    // A resize, a group opening or closing, or a window shown late: each card's size says so
-    const resize = win.ResizeObserver ? new win.ResizeObserver(relayout) : null;
-    const observeCards = () => {
-      if (!resize) return;
-      resize.disconnect();
-      resize.observe(list);
-      for (const entry of cards) resize.observe(entry.card);
-    };
-    observeCards();
-    cleanups.push(() => resize?.disconnect());
-
-    const reducedMotion = () => win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const scrollToCard = (index) => {
-      const card = cards[index]?.card;
-      if (!card) return;
-      list.scrollTo({ top: card.offsetTop, behavior: reducedMotion() ? 'auto' : 'smooth' }); // list is the offset parent
-    };
-
-    // Vertical wheel scrolls the chip strip sideways
-    listen(chips, 'wheel', (event) => {
-      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX) || chips.scrollWidth <= chips.clientWidth) return;
-      event.preventDefault();
-      chips.scrollLeft += event.deltaY;
-    }, { passive: false });
+    const spy = SE.survey.scrollSpy({ win, list, chips, cards: () => cards, listen, cleanups, offset: SPY_OFFSET });
 
     /* ---------- Keys ---------- */
 

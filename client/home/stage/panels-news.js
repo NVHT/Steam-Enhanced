@@ -10,8 +10,7 @@
 ((SE) => {
   const ns = window.__seHomeStageParts;
   if (!ns) return;
-  const { imgTag, ownPanel, paged } = ns;
-  const { live } = ns;
+  const { imgTag, live, ownPanel, paged } = ns;
 
   const KEEP_MS = 5000; // the board repaints on every Home change: the items are read at most this often
 
@@ -32,7 +31,7 @@
     const kind = SE.news.TYPE_KIND[type];
     return kind === 'streams' ? 'events' : KINDS[kind] ? kind : 'news';
   };
-  const panel = () => ns.boardLayout().panels.find((p) => p.type === 'whatsnew');
+  const panel = () => ns.panelOf('whatsnew');
   const kindsOff = () => Object.keys(KINDS).filter((kind) => panel()?.opts[kind] === 'off');
   const wants = (type) => panel()?.opts[kindOf(type)] !== 'off';
   const more = () => window.__seNewsHub?.more(wants);
@@ -70,7 +69,7 @@
     const appid = Number(it.ev?.appid) || 0;
     const own = /^https?:/.test(it.img || '') ? [it.img] : [];
     const urls = [...own, ...(appid ? SE.run(() => SE.headerURLs(appid, SE.appStore())) || [] : [])];
-    const app = appid ? SE.run(() => SE.appStore().GetAppOverviewByAppID(appid)) : null;
+    const app = appid ? ns.appById(appid) : null;
     const icons = (app && SE.run(() => SE.iconURLs(app))) || [];
     return (
       `<button type="button" class="se-news-card" data-key="${SE.esc(it.key)}">` +
@@ -83,20 +82,18 @@
   // fewer where a card would be narrower than CARD_W. A row is as tall as its picture (two fifths
   // of the card wide, 128 px at most); a shorter panel shrinks it to its words, then drops rows
   const CARD_W = 230;
-  const rowsMost = () => (innerHeight > innerWidth ? Math.max(8, Math.floor(innerHeight / 240)) : 4); // a portrait window has the height for more
+  const rowsMost = () => paged.rowsMost(4, 240);
   const GAP = 16; // stage-panels.css: the gap between columns (--se-space-4)
   const ROW_GAP = 12; // and between rows (--se-space-3)
   const WORDS = 58; // a card's kind and two lines of title
   const PICTURE = 72;
-  const across = (width) => {
-    return Math.max(1, Math.min(Math.floor((panel()?.span || 4) / 2), Math.floor((width + GAP) / (CARD_W + GAP))));
-  };
+  const across = (width) =>
+    Math.max(1, Math.min(Math.floor((panel()?.span || 4) / 2), Math.floor((width + GAP) / (CARD_W + GAP))));
   const rowH = (width) => {
     const cols = across(width);
     const picture = ((width - GAP * (cols - 1)) / cols) * 0.4 * (9 / 16);
     return Math.max(WORDS, Math.min(PICTURE, Math.floor(picture)));
   };
-  const cardsH = (row, rows) => rows * row + (rows - 1) * ROW_GAP;
   // The rows its items fill (all of them until the news is in)
   const rowsFilled = (width) => Math.min(rowsMost(), Math.ceil(read().items.length / across(width)) || rowsMost());
 
@@ -104,7 +101,7 @@
   function fitNews(entry, { W, H }) {
     if (!(W > 0 && H > 0)) return;
     let rows = rowsMost();
-    while (rows > 1 && cardsH(WORDS, rows) > H + 1) rows--;
+    while (rows > 1 && paged.height(rows, WORDS, ROW_GAP) > H + 1) rows--;
     const row = Math.min(rowH(W), Math.floor((H + 1 - (rows - 1) * ROW_GAP) / rows));
     paged.place(entry, { W, cols: across(W), rows, row, gap: GAP });
   }
@@ -184,8 +181,7 @@
     const track = entry.el.querySelector('.se-news-track');
     drawCards(entry, track, read());
     // Kinds turned on or off: from the first page again
-    if (entry.off !== undefined && entry.off !== cache.off) paged.toStart(entry);
-    entry.off = cache.off;
+    paged.restartOn(entry, cache.off);
     // The ages change by the minute: their words alone, so the cards keep their place and pictures.
     // Without "ago" ("9 h"): the tag covers less of the picture
     track.querySelectorAll('.se-news-tag').forEach((tag, i) => {
@@ -219,9 +215,6 @@
     };
   }
 
-  // How many there are, in the heading and the folded board (board.js)
-  const newsBrief = () => String(read().total || '');
-
   /* ---------- Its place on the board (board.js) ---------- */
 
   ns.NEWS_PANELS = {
@@ -229,13 +222,13 @@
       name: "What's New",
       desc: "Your games' news, as Steam's Home shows it",
       span: 4,
-      opts: Object.fromEntries(Object.keys(KINDS).map((kind) => [kind, [['on', 'On'], ['off', 'Off']]])),
+      opts: paged.switches(KINDS),
       labels: KINDS,
       icons: { updates: 'workshop', releases: 'games', sales: 'tag', events: 'calendar', news: 'news' },
-      brief: newsBrief,
+      brief: () => String(read().total || ''), // how many: the heading and the folded board
       link: settingsLink,
       // The height its cards take in a panel this wide, up to `most` (boardIdeal)
-      ideal: (width, most) => Math.min(most, cardsH(rowH(width), rowsFilled(width))),
+      ideal: (width, most) => Math.min(most, paged.height(rowsFilled(width), rowH(width), ROW_GAP)),
       share: 0.5, // of the room under the header: four rows need more than the board's own (boardShare)
       paint: paintNews,
     },

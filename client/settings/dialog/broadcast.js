@@ -13,7 +13,6 @@
  * status, size, bitrate and encoding stay Steam's rows under it: the card doesn't repeat them.
  */
 ((SE) => {
-  window.__seSettingsBroadcast?.destroy();
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
@@ -26,7 +25,8 @@
   ];
   const PLACES = ['', 'tl', 'tc', 'tr', 'br', 'bc', 'bl'];
 
-  const view = ns.pageView({
+  ns.pageView({
+    name: '__seSettingsBroadcast',
     route: 'broadcast',
     make() {
       const hero = ns.pageHero();
@@ -66,11 +66,4 @@
     },
     characterData: true,
   });
-
-  window.__seSettingsBroadcast = {
-    destroy() {
-      view.destroy();
-      delete window.__seSettingsBroadcast;
-    },
-  };
 })(window.__se);

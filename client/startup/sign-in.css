@@ -22,7 +22,6 @@ html[data-se-login="chooser"] .se-startup-bg::after {
   box-sizing: border-box;
   padding: 124px 64px 56px; /* the lockup's foot (startup.css: 40 + 64) + 20; the links' room */
   background: transparent;
-  font-family: var(--se-font);
 }
 
 /* Steam's logo row: the lockup stands in for it; only its back button stays. */
@@ -51,7 +50,7 @@ html[data-se-login="chooser"] .se-startup-bg::after {
   cursor: pointer;
 }
 
-[data-se-si="back"]:hover {
+[data-se-si="back"]:not(#se-none):hover {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -171,7 +170,7 @@ html[data-se-login="chooser"] .se-startup-bg::after {
   box-shadow: none !important;
 }
 
-[data-se-si="check"]:focus-visible {
+[data-se-si="check"]:not(#se-none):focus-visible {
   box-shadow: 0 0 0 3px var(--se-accent-tint);
 }
 
@@ -345,7 +344,7 @@ html[data-se-login="chooser"] .se-startup-bg::after {
   text-decoration: none;
 }
 
-[data-se-si="qr-help"] a:hover {
+[data-se-si="qr-help"] a:not(#se-none):hover {
   color: var(--se-accent-hover);
 }
 
@@ -373,7 +372,7 @@ html[data-se-login="chooser"] .se-startup-bg::after {
   cursor: pointer;
 }
 
-[data-se-si="help"]:hover {
+[data-se-si="help"]:not(#se-none):hover {
   color: var(--se-text-strong);
 }
 
@@ -402,7 +401,7 @@ html[data-se-login="chooser"] .se-startup-bg::after {
   cursor: pointer;
 }
 
-[data-se-si="create-link"]:hover {
+[data-se-si="create-link"]:not(#se-none):hover {
   color: var(--se-accent-hover);
 }
 
@@ -421,7 +420,6 @@ html:is([data-se-login="failure"], [data-se-login="guard"]) .yJskfS6UJMuhCvWheUj
   padding: 0;
   background: none;
   box-shadow: none;
-  font-family: var(--se-font);
   text-align: left;
 }
 
@@ -506,7 +504,7 @@ html[data-se-login="failure"] .LlCy5xHhJOBsK0dwvwFiZ:not(#se-none) {
   cursor: pointer;
 }
 
-html[data-se-login="failure"] .LlCy5xHhJOBsK0dwvwFiZ:hover {
+html[data-se-login="failure"] .LlCy5xHhJOBsK0dwvwFiZ:not(#se-none):hover {
   background: var(--se-btn-bg-hover);
   color: var(--se-btn-color-hover);
 }
@@ -668,7 +666,7 @@ html[data-se-login="guard"] ._2GmYiBCtWUCWZ0JLymkz-n:not(#se-none) {
   cursor: pointer;
 }
 
-html[data-se-login="guard"] ._2GmYiBCtWUCWZ0JLymkz-n:hover {
+html[data-se-login="guard"] ._2GmYiBCtWUCWZ0JLymkz-n:not(#se-none):hover {
   color: var(--se-accent-hover);
 }
 
@@ -686,7 +684,7 @@ html[data-se-login="guard"] a._2GmYiBCtWUCWZ0JLymkz-n:not(#se-none) {
   font-size: var(--se-fs-sm);
 }
 
-html[data-se-login="guard"] a._2GmYiBCtWUCWZ0JLymkz-n:hover {
+html[data-se-login="guard"] a._2GmYiBCtWUCWZ0JLymkz-n:not(#se-none):hover {
   color: var(--se-text-strong);
 }
 
@@ -699,7 +697,6 @@ html[data-se-login="chooser"] ._27A5ub1QLLIMmgywKVMg4z:not(#se-none) {
   gap: 0;
   padding-inline: var(--se-space-5);
   background: none;
-  font-family: var(--se-font);
 }
 
 html[data-se-login="chooser"] ._27A5ub1QLLIMmgywKVMg4z ._29VQq5eE-j95L-SafIOc1T:not(#se-none) {
@@ -747,7 +744,6 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
 ._1cpxSyGwDz13Qlo95Kbo5H:not(#se-none) {
   gap: var(--se-space-5);
   overflow: visible;
-  font-family: var(--se-font);
 }
 
 ._1cpxSyGwDz13Qlo95Kbo5H ._3_UJISaXYkHIzh4veFFlVT .MQo3fYnDGRxXsAJDgXZ_J:not(#se-none) {
@@ -879,7 +875,7 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
   padding: 34%;
 }
 
-._1rFuHnL8fa-9b2nm_ZMF4L .hPf0QcicQJpY6-6E43gi6._1vFy9XM83l2YQ2QjmWl1CK:hover ._1q5iGs9FEBhJcXc2mY3HPG {
+._1rFuHnL8fa-9b2nm_ZMF4L .hPf0QcicQJpY6-6E43gi6._1vFy9XM83l2YQ2QjmWl1CK:hover ._1q5iGs9FEBhJcXc2mY3HPG:not(#se-none) {
   color: var(--se-accent);
 }
 

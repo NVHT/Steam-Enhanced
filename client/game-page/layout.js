@@ -103,29 +103,21 @@
             : el.querySelector(CONTROLLER)
               ? 'controller'
               : 'mastersubincluded';
-        if (name) mark(el, 'data-se-sec', name);
-        else unmark(el, 'data-se-sec');
+        SE.attr(el, 'data-se-sec', name);
         // Some games get a card Steam renders with nothing in it: it steps out, hairline and all; so
         // does a note said already
         const text = el.textContent.trim();
-        if (name === 'notice' && text && said.has(text)) mark(el, 'data-se-blank');
-        else if (text || el.querySelector('img, video, svg, canvas')) unmark(el, 'data-se-blank');
-        else mark(el, 'data-se-blank');
+        const blank = (name === 'notice' && text && said.has(text)) || !(text || el.querySelector('img, video, svg, canvas'));
+        SE.attr(el, 'data-se-blank', blank ? '' : null);
       }
     }
     const feed = cols.querySelector('[data-se-sec="activity"]');
     const heading = ask && feed?.querySelector(HEADING)?.textContent.trim();
-    if (heading) {
-      mark(ask, 'data-se-heading', heading);
-      mark(c, 'data-se-rv-ask');
-    } else {
-      if (ask) unmark(ask, 'data-se-heading');
-      unmark(c, 'data-se-rv-ask');
-    }
+    SE.attr(ask, 'data-se-heading', heading || null);
+    SE.attr(c, 'data-se-rv-ask', heading ? '' : null);
     // A game without achievements (Steam keeps the section, empty): the band's middle takes the
     // room (layout-missing.css)
-    if (cols.querySelector('[data-se-sec="achievements"]')?.firstElementChild) unmark(c, 'data-se-no-ach');
-    else mark(c, 'data-se-no-ach');
+    SE.attr(c, 'data-se-no-ach', cols.querySelector('[data-se-sec="achievements"]')?.firstElementChild ? null : '');
     // A non-Steam game's info card (a plugin's, Steam Cartridges) can hold its cover alone
     // ("alone": nothing beside it in the band either); one without art is Steam's title on a
     // plain ground
@@ -141,11 +133,7 @@
     for (const [a, b] of PAIRS) {
       const one = cols.querySelector(`[data-se-sec="${a}"]`);
       const two = cols.querySelector(`[data-se-sec="${b}"]`);
-      for (const el of [one, two]) {
-        if (!el) continue;
-        if (one && two && !whole) unmark(el, 'data-se-solo');
-        else mark(el, 'data-se-solo');
-      }
+      for (const el of [one, two]) SE.attr(el, 'data-se-solo', one && two && !whole ? null : '');
     }
   }
 
@@ -238,10 +226,7 @@
       live.bandH.set(c, h);
       SE.attr(c, NARROW, narrow ? '' : null);
       c.__seBandGap = gap;
-      for (const [name, v] of [['--se-gp-band', h], ['--se-gp-gap', gap]]) {
-        if (!narrow) setVar(c, name, `${v}px`);
-        else c.style.removeProperty(name);
-      }
+      for (const [name, v] of [['--se-gp-band', h], ['--se-gp-gap', gap]]) setVar(c, name, narrow ? null : `${v}px`);
     }
     // The achievements' icons are sized to the band's height (achievements.js)
     if (changed) schedule();

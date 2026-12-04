@@ -114,10 +114,6 @@ html.Account_Menu ._2EstNjFIIZm_WUSKm5Wt7n[data-se-closing]:not(#se-none) {
   color: var(--se-text-faint) !important;
 }
 
-[data-se-acct-icon="details"]:hover [data-se-acct-sub] {
-  color: var(--se-text-muted) !important;
-}
-
 /*
  * Steam's rows with a hint (account.js ROW_HINTS): the icon over both lines, Steam's label, the
  * hint under it (a pseudo-element: React owns the row's children). !important: the row rule's
@@ -152,10 +148,6 @@ html.Account_Menu ._2EstNjFIIZm_WUSKm5Wt7n[data-se-closing]:not(#se-none) {
   color: var(--se-text-faint);
 }
 
-[data-se-avatar-menu] [data-se-acct-hint]:hover::after {
-  color: var(--se-text-muted);
-}
-
 [data-se-acct-icon="profile"] { --se-acct-mask: var(--se-icon-user); }
 [data-se-acct-icon="edit"] { --se-acct-mask: var(--se-icon-edit); }
 [data-se-acct-icon="details"] { --se-acct-mask: var(--se-icon-id-card); }
@@ -183,10 +175,6 @@ html.Account_Menu ._2EstNjFIIZm_WUSKm5Wt7n[data-se-closing]:not(#se-none) {
 .se-acct-hint {
   font: 500 var(--se-fs-xs) / 1.2 var(--se-font);
   color: var(--se-text-faint);
-}
-
-[data-se-acct-icon]:hover .se-acct-hint {
-  color: var(--se-text-muted);
 }
 
 /* Do Not Disturb's switch: accent when on */

@@ -19,11 +19,10 @@
  * (Toolbar Preferences) is shown as it opens, and when it folds away the tab before it is.
  */
 ((SE) => {
-  window.__seSettingsInGame?.destroy();
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
-  const { run, el } = SE;
+  const { run, el, setText } = SE;
   const TAB = 'data-se-ig-tab';
   const SECTION = '.DialogControlsSection';
   const HEAD = '.SettingsDialogSubHeader';
@@ -151,13 +150,9 @@
     return { root, screen, overlay, monitorKey, shot, destroy };
   }
 
-  const setText = (node, value) => {
-    if (node.textContent !== value) node.textContent = value;
-  };
-
   function draw(v, s) {
     SE.attr(v.screen, 'data-monitor', s.monitor || null);
-    v.screen.dataset.detail = String(s.detail ?? 0);
+    SE.attr(v.screen, 'data-detail', s.detail ?? 0);
     SE.attr(v.screen, 'data-fps-graph', s.fpsGraph ? '' : null);
     SE.attr(v.screen, 'data-core-graph', s.coreGraph ? '' : null);
     SE.attr(v.screen, 'data-temps', s.temps ? '' : null);
@@ -261,27 +256,16 @@
     // Rows Steam adds, its switches' On class, a key's or a dropdown's text, a slider's style
     attributes: ['class', 'style'],
     characterData: true,
+    name: '__seSettingsInGame',
+    destroy: () => {
+      ns.revealers.delete(reveal);
+      unlight();
+    },
   });
 
   // The hovered row's part lit
-  let hovered = null;
-  const onOver = (event) => {
-    const field = event.target.closest?.(`${view.PAGE} .Field`);
-    const key = field ? partOf(rowOf(field)?.[1]) : null;
-    if (key === hovered) return;
-    hovered = key;
-    for (const v of view.views) {
-      for (const node of v.preview.root.querySelectorAll('[data-part]')) SE.attr(node, 'data-lit', node.dataset.part === key ? '' : null);
-    }
-  };
-  document.addEventListener('pointerover', onOver);
-
-  window.__seSettingsInGame = {
-    destroy() {
-      view.destroy();
-      ns.revealers.delete(reveal);
-      document.removeEventListener('pointerover', onOver);
-      delete window.__seSettingsInGame;
-    },
-  };
+  const unlight = ns.lightParts(view, (target) => {
+    const field = target.closest?.(`${view.PAGE} .Field`);
+    return field ? partOf(rowOf(field)?.[1]) : null;
+  }, { partsOf: (v) => v.preview.root });
 })(window.__se);

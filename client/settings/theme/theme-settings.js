@@ -71,11 +71,11 @@
     '<i data-col="home"><b data-part="search"></b><b data-part="stage"></b><b data-part="board"></b></i>' +
     '<i data-col="friends"></i></span>';
   const STARTUP_SCENES = {
-    aurora: () => '<i class="se-ts-sb-glow"></i>'.repeat(3) + MINI_WIREFRAME,
-    library: () => MINI_WIREFRAME,
-    mosaic: () => '<span class="se-ts-sb-mosaic"></span>',
-    wall: () => '<span class="se-ts-sb-wall"></span>',
-    dots: () => '<span class="se-ts-sb-dots"></span>',
+    aurora: '<i class="se-ts-sb-glow"></i>'.repeat(3) + MINI_WIREFRAME,
+    library: MINI_WIREFRAME,
+    mosaic: '<span class="se-ts-sb-mosaic"></span>',
+    wall: '<span class="se-ts-sb-wall"></span>',
+    dots: '<span class="se-ts-sb-dots"></span>',
   };
 
   // A multi setting's choices' icons, by setting (Rail buttons: each rail button's own)
@@ -277,12 +277,25 @@
       return group;
     };
 
+    // A radio group's wiring: its role and label, a click on a choice (button[data-value]) runs
+    // onPick(value), and the choices' aria-checked follow setting key
+    const radios = (group, label, key, nodes, onPick) => {
+      group.setAttribute('role', 'radiogroup');
+      group.setAttribute('aria-label', label);
+      group.addEventListener('click', (event) => {
+        const node = event.target.closest('button[data-value]');
+        if (node) onPick(node.dataset.value);
+      });
+      updates.push(() => {
+        const value = settings.get(key);
+        for (const node of nodes) node.setAttribute('aria-checked', String(node.dataset.value === value));
+      });
+    };
+
     // A visual setting's choices as picture tiles: each a drawing of itself (data-setting,
     // data-value; theme-settings.css, the spinners from spinner-previews.css) over its name
     const pictures = (item) => {
       const group = make('div', 'se-ts-picks');
-      group.setAttribute('role', 'radiogroup');
-      group.setAttribute('aria-label', item.label);
       const tiles = item.values.map((choice) => {
         const tile = button('se-ts-pick');
         tile.setAttribute('role', 'radio');
@@ -293,28 +306,19 @@
         art.dataset.value = choice.v;
         if (item.key === 'startup-background') {
           art.style.setProperty('--se-ts-wall', STARTUP_WALL);
-          art.innerHTML = STARTUP_SCENES[choice.v]?.() || '';
+          art.innerHTML = STARTUP_SCENES[choice.v] || '';
         }
         tile.append(art, make('span', 'se-ts-pick-name', choice.label));
         group.append(tile);
         return tile;
       });
-      group.addEventListener('click', (event) => {
-        const tile = event.target.closest('button[data-value]');
-        if (tile) settings.set(item.key, tile.dataset.value);
-      });
-      updates.push(() => {
-        const value = settings.get(item.key);
-        for (const tile of tiles) tile.setAttribute('aria-checked', String(tile.dataset.value === value));
-      });
+      radios(group, item.label, item.key, tiles, (value) => settings.set(item.key, value));
       return group;
     };
 
     // A segmented control (client/shared/segmented.css) of the setting's choices
     const segmented = (item) => {
       const group = make('div', 'se-seg');
-      group.setAttribute('role', 'radiogroup');
-      group.setAttribute('aria-label', item.label);
       const buttons = item.values.map((choice) => {
         const node = button('', choice.label);
         node.setAttribute('role', 'radio');
@@ -322,14 +326,7 @@
         group.append(node);
         return node;
       });
-      group.addEventListener('click', (event) => {
-        const node = event.target.closest('button[data-value]');
-        if (node) pick(item, node.dataset.value);
-      });
-      updates.push(() => {
-        const value = settings.get(item.key);
-        for (const node of buttons) node.setAttribute('aria-checked', String(node.dataset.value === value));
-      });
+      radios(group, item.label, item.key, buttons, (value) => pick(item, value));
       return group;
     };
 
@@ -478,8 +475,6 @@
     const paletteCards = () => {
       const item = settings.schema.find((s) => s.key === 'palette');
       const box = make('div', 'se-ts-palettes');
-      box.setAttribute('role', 'radiogroup');
-      box.setAttribute('aria-label', 'Colours');
       const groups = new Map();
       const rowOf = (name) => {
         let row = groups.get(name);
@@ -499,7 +494,9 @@
         tile.dataset.value = choice.v;
         const swatch = make('span', 'se-ts-palette-art');
         swatch.setAttribute('aria-hidden', 'true');
+        // A preset's colours are fixed (settings-palette.js PRESETS): set once
         if (!preset) tile.classList.add('se-ts-palette-custom');
+        else for (const key of ['bg', 'surface2', 'text', 'accent']) tile.style.setProperty(`--se-ts-p-${key}`, preset.colors[key]);
         tile.append(swatch, make('span', 'se-ts-palette-name', choice.label));
         return { tile, preset };
       });
@@ -507,18 +504,7 @@
       for (const { tile, preset } of tiles) if (preset) rowOf(preset.group || 'Other').append(tile);
       const last = [...groups.values()].pop() || rowOf('Other');
       for (const { tile, preset } of tiles) if (!preset) last.append(tile);
-      box.addEventListener('click', (event) => {
-        const tile = event.target.closest('button[data-value]');
-        if (tile) pick(item, tile.dataset.value);
-      });
-      updates.push(() => {
-        const value = settings.get('palette');
-        for (const { tile, preset } of tiles) {
-          tile.setAttribute('aria-checked', String(tile.dataset.value === value));
-          if (!preset) continue;
-          for (const key of ['bg', 'surface2', 'text', 'accent']) tile.style.setProperty(`--se-ts-p-${key}`, preset.colors[key]);
-        }
-      });
+      radios(box, 'Colours', 'palette', tiles.map(({ tile }) => tile), (value) => pick(item, value));
       return box;
     };
 
@@ -689,7 +675,6 @@
       host.style.setProperty('--se-ts-top', `${Math.round(host.getBoundingClientRect().top)}px`);
     });
 
-    view = { doc, destroy: null };
     const destroy = () => {
       cancelAnimationFrame(frame);
       clearTimeout(searchTimer);
@@ -698,7 +683,7 @@
       host.replaceChildren();
       if (view?.doc === doc) view = null;
     };
-    view.destroy = destroy;
+    view = { doc, destroy };
     return destroy;
   }
 

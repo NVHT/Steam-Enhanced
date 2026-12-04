@@ -11,7 +11,6 @@
  * title (ns.pageView); Steam's sections stay as they are.
  */
 ((SE) => {
-  window.__seSettingsFriends?.destroy();
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
@@ -51,7 +50,8 @@
     return wall;
   };
 
-  const view = ns.pageView({
+  ns.pageView({
+    name: '__seSettingsFriends',
     route: 'friends',
     make() {
       const all = friends();
@@ -64,14 +64,5 @@
       return { root: head };
     },
     // Nothing of the page's rows: drawn once
-    read: () => null,
-    draw() {},
   });
-
-  window.__seSettingsFriends = {
-    destroy() {
-      view.destroy();
-      delete window.__seSettingsFriends;
-    },
-  };
 })(window.__se);

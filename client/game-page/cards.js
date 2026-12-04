@@ -46,7 +46,7 @@
       }
       link.__seBtn = btn;
       const text = btn.textContent.trim();
-      if (link.textContent !== text) link.textContent = text;
+      SE.setText(link, text);
       const atFoot = AT_FOOT.has(sec.dataset.seSec);
       link.classList.toggle('se-link-foot', atFoot);
       if (atFoot) {
@@ -222,16 +222,17 @@
       ),
     ];
 
+    const title = d.strName || '';
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'se-dlc-tile';
-    b.setAttribute('aria-label', d.strName || '');
-    b.__seName = d.strName || '';
+    b.setAttribute('aria-label', title);
+    b.__seName = title;
     b.toggleAttribute('data-owned', d.rtPurchaseDate > 0);
     const added =
       d.rtPurchaseDate > 0 ? `Added ${day(d.rtPurchaseDate)}` : '';
     b.addEventListener('mouseenter', () => {
-      if (!b.dataset.seDlcMore) showLabel(b, d.strName || '', added);
+      if (!b.dataset.seDlcMore) showLabel(b, title, added);
     });
     b.addEventListener('mouseleave', hideLabel);
 
@@ -251,7 +252,7 @@
 
     const name = document.createElement('span');
     name.className = 'se-dlc-name';
-    name.textContent = d.strName || '';
+    name.textContent = title;
     b.append(img, name);
 
     b.addEventListener('click', (e) => {

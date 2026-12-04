@@ -38,7 +38,6 @@
 
   const friends = () => SE.global('g_FriendsUIApp', (app) => app.FriendStore)?.FriendStore || null;
   const client = () => SE.global('SteamClient', (value) => value.Downloads);
-  const appName = (appid) => run(() => SE.global('appStore')?.GetAppOverviewByAppID(appid)?.display_name) || '';
 
   const optionOf = (row) => SE.fromProps(row, 6, (p) => (typeof p.option === 'string' ? p.option : undefined));
   const overviewOf = (row) => SE.fromProps(row, 6, (p) => (p.overview?.appid ? p.overview : undefined));
@@ -190,7 +189,7 @@
     if (!appid) return;
     const percent = Math.max(0, Math.min(100, Number(overview.overall_percent_complete) || 0));
     const paused = Boolean(overview.paused);
-    setText(box.querySelector('.se-tray-dl-game'), `${paused ? 'Paused' : 'Downloading'} ${appName(appid) || `App ${appid}`}`);
+    setText(box.querySelector('.se-tray-dl-game'), `${paused ? 'Paused' : 'Downloading'} ${SE.gameName(appid) || `App ${appid}`}`);
     setText(box.querySelector('.se-tray-dl-pct'), `${Math.floor(percent)}%`);
     attr(box, 'aria-label', `${box.querySelector('.se-tray-dl-game').textContent}, ${Math.floor(percent)}%. Open Downloads`);
     const bar = box.querySelector('.se-tray-dl-bar');
@@ -223,12 +222,16 @@
       renderDownload(download, overview);
     };
 
-    // Downloads, then the menu closed as Steam's own rows close it (its instance's Hide; the
-    // main window coming forward blurs it shut otherwise)
-    const openDownloads = () => {
-      run(() => client().URL.ExecuteSteamURL('steam://open/downloads'));
+    // The menu closed as Steam's own rows close it (its instance's Hide)
+    const hideMenu = () => {
       const menu = SE.fromProps(root, 20, (p) => (typeof p.instance?.Hide === 'function' ? p.instance : undefined));
       run(() => menu?.Hide());
+    };
+
+    // Downloads, then the menu closed (the main window coming forward blurs it shut otherwise)
+    const openDownloads = () => {
+      run(() => client().URL.ExecuteSteamURL('steam://open/downloads'));
+      hideMenu();
     };
     /*
      * Friends: the Friends window itself. Steam's row opens the friends list, which the Friends
@@ -249,8 +252,7 @@
       event.preventDefault();
       event.stopPropagation();
       run(() => dock.openWindow(() => client().URL.ExecuteSteamURL('steam://open/friends')));
-      const menu = SE.fromProps(root, 20, (p) => (typeof p.instance?.Hide === 'function' ? p.instance : undefined));
-      run(() => menu?.Hide());
+      hideMenu();
     };
     const onDownloadKey = (event) => {
       if (event.key !== 'Enter' && event.key !== ' ') return;

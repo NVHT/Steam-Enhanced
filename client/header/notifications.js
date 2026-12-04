@@ -42,25 +42,20 @@
 
     setKindAttrs(row, SUMMARY_KINDS[countItem]);
 
-    if (typeof count === 'number' && count > 0 && body) {
-      const countStr = String(count);
-      let label = body
-        .replace(new RegExp(`(^|\\s)${countStr}(?=\\s|$)`), ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-      if (!label || label === body) {
-        SE.unmark(row, 'data-se-label');
-        SE.unmark(row, 'data-se-count');
-        return;
-      }
-      label = label.charAt(0).toLocaleUpperCase() + label.slice(1);
-      SE.mark(row, 'data-se-count', count > 99 ? '99+' : countStr);
-      SE.mark(row, 'data-se-label', label);
-      SE.mark(row.querySelector(`.${C.PinnedBody}`), 'data-se-label', label);
-    } else {
+    // The body without its count ("3 new comments" → "New comments"), the count apart
+    const countStr = String(count);
+    let label = typeof count === 'number' && count > 0 && body
+      ? body.replace(new RegExp(`(^|\\s)${countStr}(?=\\s|$)`), ' ').replace(/\s+/g, ' ').trim()
+      : '';
+    if (!label || label === body) {
       SE.unmark(row, 'data-se-label');
       SE.unmark(row, 'data-se-count');
+      return;
     }
+    label = label.charAt(0).toLocaleUpperCase() + label.slice(1);
+    SE.mark(row, 'data-se-count', count > 99 ? '99+' : countStr);
+    SE.mark(row, 'data-se-label', label);
+    SE.mark(row.querySelector(`.${C.PinnedBody}`), 'data-se-label', label);
   };
 
   const computeDayKey = (date) => date.getFullYear() * 400 + date.getMonth() * 32 + date.getDate();
@@ -153,9 +148,7 @@
     }
   };
 
-  const watcher = SE.watch(() => {
-    if (document.querySelector(`.${MENU_CLS}`)) update();
-  });
+  const watcher = SE.watch(update);
   update();
 
   window.__seNotifications = {

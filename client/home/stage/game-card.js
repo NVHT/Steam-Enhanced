@@ -119,7 +119,7 @@
         failed = 0;
         const under = [...art.querySelectorAll('.se-hs-card-shot')].filter((other) => other !== img);
         img.setAttribute('data-on', '');
-        if (shots.length < 2 || ns.reducedMotion.matches || SE.settings?.get('motion') === 'reduced') return;
+        if (shots.length < 2 || SE.still()) return;
         turns = setTimeout(() => {
           under.forEach((other) => other.remove());
           next();

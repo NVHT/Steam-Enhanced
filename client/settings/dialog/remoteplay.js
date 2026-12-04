@@ -10,7 +10,6 @@
  * Steam's rows under it: the card doesn't repeat them.
  */
 ((SE) => {
-  window.__seSettingsRemotePlay?.destroy();
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
@@ -18,7 +17,8 @@
   const ROWS = [[/^enable remote play/i, 'enabled']];
   const DEVICES = ['tv', 'phone', 'pc'];
 
-  const view = ns.pageView({
+  ns.pageView({
+    name: '__seSettingsRemotePlay',
     route: 'remoteplay',
     make() {
       const hero = ns.pageHero();
@@ -45,11 +45,4 @@
       SE.attr(v.map, 'data-off', s.on ? null : '');
     },
   });
-
-  window.__seSettingsRemotePlay = {
-    destroy() {
-      view.destroy();
-      delete window.__seSettingsRemotePlay;
-    },
-  };
 })(window.__se);

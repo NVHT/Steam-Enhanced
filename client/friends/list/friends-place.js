@@ -20,7 +20,7 @@
   const steamWindow = () => SE.run(() => window.SteamClient.Window);
   const details = () => {
     const win = steamWindow();
-    return typeof win?.GetWindowRestoreDetails === 'function' ? Promise.resolve(win.GetWindowRestoreDetails()) : Promise.resolve('');
+    return Promise.resolve(typeof win?.GetWindowRestoreDetails === 'function' ? win.GetWindowRestoreDetails() : '');
   };
 
   let destroyed = false;

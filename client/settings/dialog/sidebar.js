@@ -10,9 +10,8 @@
   const { attr: setAttr } = SE;
   const {
     BY_NAME, GROUPS, ITEM, LIST, MILL_BY_KEY, MILL_BY_NAME, MILL_GROUPS, MILL_PAGES, PAGES, SEP, TITLE,
-    filter, pageNameOf, text,
+    filter, pageNameOf, text, live,
   } = ns;
-  const { live } = ns;
 
   /*
    * A Millennium sidebar item's route key: the last part of the route Millennium gives its page

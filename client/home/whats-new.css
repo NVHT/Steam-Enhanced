@@ -36,12 +36,6 @@
   margin-top: calc(-1 * var(--se-space-2));
 }
 
-@container (width < 2000px) {
-  ._3YO5BpDmZERh_G8kaWbaSJ {
-    --se-wn-cards: 6;
-  }
-}
-
 @container (width >= 2000px) {
   ._3YO5BpDmZERh_G8kaWbaSJ {
     --se-wn-cards: 8;

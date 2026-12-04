@@ -227,13 +227,6 @@
   stroke-linejoin: round;
 }
 
-/* Duotone: `d` is the soft fill layer under the stroke */
-.se-eula-tools svg .d {
-  fill: currentColor;
-  fill-opacity: var(--se-icon-duo);
-  stroke: none;
-}
-
 .se-eula-time {
   display: inline-flex;
   align-items: center;
@@ -306,11 +299,6 @@
   color: var(--se-text-strong);
 }
 
-.se-eula-jump:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 .se-eula-jump[hidden] {
   display: none;
 }
@@ -341,9 +329,7 @@
   overflow-x: hidden !important;
   overflow-y: auto !important;
   overscroll-behavior: contain;
-  border-radius: var(--se-radius-md);
   background: var(--se-field) !important;
-  box-shadow: var(--se-edge) !important;
 }
 
 
@@ -447,22 +433,11 @@
 
 [data-se-eula] .DialogFooter .DialogButton.Primary:is(:hover, :focus, .gpfocus):not(.Disabled):not(#se-none) {
   background: var(--se-white-25) !important;
-  color: var(--se-text-strong) !important;
 }
 
-/* Accept gets a check. Steam's own ::before (hidden theme-wide) is reused for it. */
-[data-se-eula] .DialogFooter .DialogButton.Primary:not(#se-none)::before {
-  content: "" !important;
-  position: static !important;
-  display: inline-block !important;
-  width: 16px !important;
-  height: 16px !important;
-  margin: calc(-1 * var(--se-space-half)) var(--se-space-2) 0 calc(-1 * var(--se-space-1)) !important;
-  vertical-align: middle;
-  opacity: 1 !important;
-  background: currentColor !important;
-  -webkit-mask: var(--eula-i-check) center / contain no-repeat;
-  mask: var(--eula-i-check) center / contain no-repeat;
+/* Accept gets a check (the glyph: dialogs-rebuilt.css) */
+[data-se-eula] .DialogFooter .DialogButton.Primary {
+  --se-primary-icon: var(--eula-i-check);
 }
 
 @media (prefers-reduced-motion: reduce) {

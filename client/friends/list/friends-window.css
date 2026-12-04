@@ -36,7 +36,6 @@
 :is(html, body).friendsui-container .friendlist:not(.GamepadMode) .friendListCollapse {
   position: absolute !important;
   top: 11px !important;
-  right: auto !important;
   inset-inline-start: calc(100% + 10px) !important;
   inset-inline-end: auto !important;
   width: var(--se-tile-sm) !important;
@@ -60,7 +59,6 @@
 .friendlist:not(.GamepadMode) .unreadMessageViolator {
   inset-inline: auto !important;
   left: 50% !important;
-  right: auto !important;
   width: auto !important;
   max-width: calc(100% - 24px);
   box-sizing: border-box;

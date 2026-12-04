@@ -149,10 +149,7 @@
   display: flex !important;
   align-items: center;
   justify-content: center;
-  width: var(--se-tile-sm) !important;
-  height: var(--se-tile-sm) !important;
   margin: 0 !important;
-  border-radius: var(--se-radius-sm);
   background: none !important;
   color: var(--se-text-muted);
   cursor: pointer;

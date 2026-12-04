@@ -32,11 +32,11 @@
   const REFETCH_MS = 5 * 60000;
   const ACTIVITY_URL = 'https://steamcommunity.com/my/home/';
 
-  const panel = () => ns.boardLayout().panels.find((p) => p.type === 'factivity');
+  const panel = () => ns.panelOf('factivity');
 
   /* ---------- Games ---------- */
 
-  const appOf = (appid) => run(() => SE.appStore().GetAppOverviewByAppID(appid)) || null;
+  const appOf = ns.appById;
 
   // A game you own opens in the library; any other on its store page
   function openGame(appid) {
@@ -185,7 +185,8 @@
 
   const cache = { at: -Infinity, off: '', rows: [], items: [], loading: true };
   function read() {
-    const off = kindsOff().join();
+    const offKinds = kindsOff();
+    const off = offKinds.join();
     if (cache.off === off && performance.now() - cache.at < KEEP_MS) return cache;
     const store = activityStore();
     if (store) fetchFeed(store);
@@ -197,7 +198,7 @@
     for (const day of (model && run(() => model.appActivityByDay)) || []) {
       for (const ev of run(() => day.events) || []) {
         const kind = KIND[ev.eEventType];
-        if (!kind || ev.bIsGameActivity || ev.rtEventTime < since || panel()?.opts[kind] === 'off') continue;
+        if (!kind || ev.bIsGameActivity || ev.rtEventTime < since || offKinds.includes(kind)) continue;
         const actor = run(() => ev.steamIDActor.GetAccountID());
         if ((self && actor === self) || hidden.has(actor)) continue;
         const apps = appsOf(ev);
@@ -342,7 +343,8 @@
   }
 
   const cards = SE.layer?.hover({
-    sheets: ['client/shared/achievement-tiers.css', 'client/home/stage/stage-panels.css'],
+    // motion.css: the tier sparkles' se-twinkle keyframes (and reduced motion) live there
+    sheets: ['core/motion.css', 'client/shared/achievement-tiers.css', 'client/home/stage/stage-panels.css'],
     place: (node) => cardSpot(node.getBoundingClientRect(), node.dataset.card === 'more'),
     draw: (node, row) => (container) => {
       const card = document.createElement('div');
@@ -424,13 +426,12 @@
   const GAP = 12; // stage-panels.css: between rows (--se-space-3)
   const COL_GAP = 24; // and between columns (--se-space-5)
   const ROW_W = 290; // a row at least this wide
-  const rowsMost = () => (innerHeight > innerWidth ? Math.max(10, Math.floor(innerHeight / 200)) : 5);
+  const rowsMost = () => paged.rowsMost(5, 200);
   const across = (W) => Math.max(1, Math.min(Math.ceil((panel()?.span || 4) / 2), Math.floor((W + COL_GAP) / (ROW_W + COL_GAP))));
-  const rowsH = (rows) => rows * ROW + (rows - 1) * GAP;
 
   function fitRows(entry, { W, H }) {
     if (!(W > 0 && H > 0)) return;
-    const rows = Math.max(1, Math.floor((H + 1 + GAP) / (ROW + GAP))); // whole rows only
+    const rows = paged.fits(H, ROW, GAP);
     paged.place(entry, { W, cols: across(W), rows, row: ROW, gap: COL_GAP });
   }
 
@@ -465,8 +466,7 @@
       onMove: dropCards,
     });
     // Kinds turned on or off: from the first page again
-    if (entry.off !== undefined && entry.off !== off) paged.toStart(entry);
-    entry.off = off;
+    paged.restartOn(entry, off);
     // What changes by the minute, written alone: the rows keep their place and pictures
     const seen = seenAt(rows);
     for (const { id, row, friend } of items) {
@@ -503,12 +503,12 @@
       name: 'Friend activity',
       desc: 'What your friends did this week',
       span: 4,
-      opts: Object.fromEntries(Object.keys(KINDS).map((kind) => [kind, [['on', 'On'], ['off', 'Off']]])),
+      opts: paged.switches(KINDS),
       labels: KINDS,
       icons: { achievements: 'trophy', firstplays: 'play', purchases: 'gift', wishlists: 'heart', recommended: 'thumb', shots: 'photo' },
       brief: () => String(read().rows.length || ''),
       link: links,
-      ideal: (width, most) => Math.min(most, rowsH(Math.min(rowsMost(), Math.ceil(read().rows.length / across(width)) || rowsMost()))),
+      ideal: (width, most) => Math.min(most, paged.height(Math.min(rowsMost(), Math.ceil(read().rows.length / across(width)) || rowsMost()), ROW, GAP)),
       share: 0.5, // of the room under the header, as the panels beside it (boardShare)
       paint: paintActivity,
     },

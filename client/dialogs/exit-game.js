@@ -30,7 +30,6 @@
   const readAppId = (node) =>
     SE.fromProps(node, MAX_DEPTH, (p) => ('gameid' in p && Number(p.appid) > 0 ? Number(p.appid) : undefined)) || 0;
 
-  const nameOf = (appid) => attempt(() => SE.appStore()?.GetAppOverviewByAppID(appid)?.display_name, '') || '';
 
   const createView = (marked) => {
     const root = marked.closest('.DialogContent') || marked.querySelector('.DialogContent');
@@ -39,7 +38,7 @@
 
     const nodes = [];
     const header = root.querySelector('.DialogHeader');
-    const name = SE.el('div', `${OURS} ${OURS}-name se-dialog-name`, nameOf(appid));
+    const name = SE.el('div', `${OURS} ${OURS}-name se-dialog-name`, SE.gameName(appid));
     if (header && name.textContent) {
       header.after(name);
       nodes.push(name);

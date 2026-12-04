@@ -92,15 +92,8 @@
         mark(img, 'data-se-fr-pic');
         mark(av, 'data-se-fr-av');
         for (const ch of av.querySelectorAll('*')) {
-          if (
-            ch !== img &&
-            !ch.contains(img) &&
-            ch.tagName !== 'IMG' &&
-            !ch.querySelector('img') &&
-            !ch.textContent.trim()
-          ) {
-            mark(ch, 'data-se-fr-status');
-          }
+          // Not the picture nor anything holding it, and empty: the status dot
+          if (ch.tagName !== 'IMG' && !ch.querySelector('img') && !ch.textContent.trim()) mark(ch, 'data-se-fr-status');
         }
       }
       const pr = personaOf(av, img);
@@ -163,7 +156,7 @@
         st.className = 'se-fr-stack';
         st.innerHTML = `<span class="se-fr-faces">${avatarSrcs(sub, 6)
           .map((u) => `<img src="${esc(u)}" alt="">`)
-          .join('')}</span><span>${n} ${words}</span>`;
+          .join('')}</span><span>${esc(n)} ${words}</span>`;
         st.addEventListener('click', (e) => {
           e.stopPropagation();
           // A stack opens the whole list, Steam's own; without it, its group here and back

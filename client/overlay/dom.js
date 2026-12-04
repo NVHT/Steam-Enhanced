@@ -25,11 +25,15 @@
     return node;
   };
 
+  // A stat cell; its number and unit kept on it (cell.__seStat) for setStat's ticks
   const buildStat = (label) => {
     const cell = el('div', 'se-ov-stat');
     const value = el('div', 'se-ov-stat-value');
-    value.append(el('b'), el('small'));
+    const number = el('b');
+    const unit = el('small');
+    value.append(number, unit);
     cell.append(el('div', 'se-ov-stat-label', label), value);
+    cell.__seStat = { number, unit };
     return cell;
   };
 

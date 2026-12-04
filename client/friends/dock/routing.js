@@ -8,8 +8,7 @@
 ((SE) => {
   const ns = window.__seFriendsDockParts;
   if (!ns) return;
-  const { app, ctx, flyoutOwnedTabs, friendsOf, groupsOf, schedule, state, store } = ns;
-  const { live } = ns;
+  const { app, ctx, flyoutOwnedTabs, friendsOf, groupsOf, live, schedule, state, store } = ns;
 
   const { mainWindow, run } = SE;
 
@@ -53,8 +52,8 @@
   chatError.addEventListener('pointerleave', releaseChatError);
   chatError.addEventListener('focusout', releaseChatError);
 
-  function reportChatError() {
-    chatErrorText.textContent = 'Unable to open chat here. Open its window from the Friends & Chat menu.';
+  function reportChatError(text = 'Unable to open chat here. Open its window from the Friends & Chat menu.') {
+    chatErrorText.textContent = text;
     chatError.hidden = false;
     revealDock();
     releaseChatError();
@@ -195,17 +194,16 @@
       for (const p of run(() => o.g_PopupManager?.m_mapPopups?.values?.()) || []) {
         const bi = run(() => p?.browser_info || p?.m_browserInfo || p?.params?.browser_info);
         const pid = Number(run(() => bi?.m_unPID ?? p?.m_unPID)) || 0;
-        const isOv =
-          pid > 0 ||
-          (bi && typeof a?.BIsOverlayBrowserContext === 'function' && run(() => a.BIsOverlayBrowserContext(bi))) ||
-          /^SP Overlay:/i.test(run(() => p?.strTitle || p?.window?.document?.title) || '');
+        // isOverlayContext(bi), with the friends app already found (it walks every window)
+        const ovBi = Boolean(bi && (Number(bi.m_unPID) > 0 || run(() => a?.BIsOverlayBrowserContext?.(bi))));
+        const isOv = pid > 0 || ovBi || /^SP Overlay:/i.test(run(() => p?.strTitle || p?.window?.document?.title) || '');
         if (!isOv) continue;
-        if (!fallbackBrowser && isOverlayContext(bi)) fallbackBrowser = bi;
+        if (!fallbackBrowser && ovBi) fallbackBrowser = bi;
         const focused =
           Boolean(run(() => p?.focused)) ||
           Boolean(run(() => p?.BIsFocused?.())) ||
           Boolean(run(() => p?.window?.document?.hasFocus?.()));
-        if (focused) return { active: true, focused: true, browser: isOverlayContext(bi) ? bi : fallbackBrowser };
+        if (focused) return { active: true, focused: true, browser: ovBi ? bi : fallbackBrowser };
       }
     }
     const preferred = a && ctx(a);
@@ -321,15 +319,18 @@
     return run(() => (open(), true)) === true;
   }
 
+  // Steam's main window to the front: its own BringToFront, else the client's
+  function frontMain() {
+    const main = mainWindow();
+    if (typeof main?.BringToFront === 'function') run(() => main.BringToFront());
+    else run(() => window.SteamClient?.Window?.BringToFront?.());
+    run(() => window.focus());
+  }
+
   function openRoutedChat(id, browser, chat, activate, room, mirror = activate) {
     if (activate) {
       state.chatNavigationUntil = performance.now() + 1500;
-      if (!desktopChatFocused()) {
-        const main = mainWindow();
-        if (typeof main?.BringToFront === 'function') run(() => main.BringToFront());
-        else run(() => window.SteamClient?.Window?.BringToFront?.());
-        run(() => window.focus());
-      }
+      if (!desktopChatFocused()) frontMain();
     }
     return openDockChat(id, browser, chat, room, mirror, activate);
   }
@@ -350,12 +351,10 @@
     const store = run(() => window.SteamUIStore?.WindowStore);
     if (typeof store?.EnsureMainWindowCreated === 'function') {
       run(() => store.EnsureMainWindowCreated(true));
-    } else if (typeof mainWindow()?.BringToFront === 'function') {
-      run(() => mainWindow().BringToFront());
+      run(() => window.focus());
     } else {
-      run(() => window.SteamClient?.Window?.BringToFront?.());
+      frontMain();
     }
-    run(() => window.focus());
     return openDockChat(id, undefined, chat);
   }
 
@@ -500,7 +499,7 @@
         ? String(id).replace(/^f/, '')
         : '';
     const chat = !group
-      ? (chatOverride?.unique_id && !group ? chatOverride : null) ||
+      ? (chatOverride?.unique_id ? chatOverride : null) ||
         (friendAccountId ? run(() => a.ChatStore.GetFriendChat(Number(friendAccountId))) : null)
       : null;
     const uniqueId = group
@@ -523,12 +522,16 @@
     );
   }
 
+  // The dock lets go of its chat context: Steam's single-window mode as it was
+  function releaseChatContext() {
+    if (!state.chatContext) return;
+    run(() => state.chatContext.data.SetFriendsListSingleWindowMode(state.chatContext.previous));
+    state.chatContext = null;
+  }
+
   // Single-window mode on in this context, the previous mode kept for when the dock lets go
   function claimChatContext(perContext) {
-    if (state.chatContext && state.chatContext.data !== perContext) {
-      run(() => state.chatContext.data.SetFriendsListSingleWindowMode(state.chatContext.previous));
-      state.chatContext = null;
-    }
+    if (state.chatContext?.data !== perContext) releaseChatContext();
     if (!state.chatContext) {
       state.chatContext = { data: perContext, previous: perContext.IsFriendsListSingleWindow() };
     }
@@ -607,10 +610,7 @@
     ns.chatBack.hidden = true;
     state.activeChatFriend = null;
     state.dockTabs = null;
-    if (state.chatContext) {
-      run(() => state.chatContext.data.SetFriendsListSingleWindowMode(state.chatContext.previous));
-      state.chatContext = null;
-    }
+    releaseChatContext();
   }
 
   function openDockChat(id, browserOverride, chatOverride, room, mirror = true, activate = true) {
@@ -651,7 +651,7 @@
     gameInForeground, groupUniqueId, interactionEvents, isDesktopContext, isInGame,
     isOverlayContext, markDesktopInteraction, markDockInteraction, onDesktopChatFocus,
     openChosenChat, openFriendNotification, openRoutedChat, overlayChatContexts, pendingOverlayChats,
-    queueOverlayChat, reportChatError, requestChatHandoff, resetRouteState, resolveGroupFromRow,
+    queueOverlayChat, releaseChatContext, reportChatError, requestChatHandoff, resetRouteState, resolveGroupFromRow,
     resumeOverlayChat, revealDock, runBypassedChat, shouldBypassDock, syncWithOverlay,
   });
 })(window.__se);

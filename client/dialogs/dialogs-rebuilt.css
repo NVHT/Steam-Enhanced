@@ -210,3 +210,36 @@ div.ModalPosition_TopBar:not(#se-none) {
 .se-dialog-capsule[data-ready] img {
   opacity: 1;
 }
+
+/* The library dialogs' duotone glyphs: a drawing's .d part, the soft fill under its outline */
+.se-ap svg .d,
+.se-ap.se-ap-glyph .d,
+button > svg.se-ns-btn-icon .d,
+.se-ns svg .d,
+.se-bk svg .d,
+.se-eula-tools svg .d,
+.se-uninst svg .d {
+  fill: currentColor;
+  fill-opacity: var(--se-icon-duo);
+  stroke: none;
+}
+
+/*
+ * A library dialog's Primary with a glyph before its word (Accept's check, Install's download,
+ * Uninstall's bin: --se-primary-icon, set by each dialog's file). Steam's own ::before (hidden
+ * theme-wide) is reused for it.
+ */
+[data-se-eula] .DialogFooter .DialogButton.Primary:not(#se-none)::before,
+[data-se-inst][data-se-inst-action="install"] .DialogFooter .DialogButton.Primary:not(#se-none)::before,
+[data-se-uninst] .DialogFooter .DialogButton.Primary:not(#se-none)::before {
+  content: "" !important;
+  position: static !important;
+  display: inline-block !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin: calc(-1 * var(--se-space-half)) var(--se-space-2) 0 calc(-1 * var(--se-space-1)) !important;
+  vertical-align: middle;
+  opacity: 1 !important;
+  background: currentColor !important;
+  mask: var(--se-primary-icon) center / contain no-repeat;
+}

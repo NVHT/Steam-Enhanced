@@ -177,11 +177,6 @@
   color: var(--se-text-strong);
 }
 
-.se-survey-more:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 [data-se-survey="review"] ._3f3VJUtyLXUf_JDFE-BaQ6:not(#se-none) {
   order: 3;
   height: 220px;

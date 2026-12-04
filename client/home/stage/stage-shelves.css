@@ -9,7 +9,6 @@
   flex-direction: column;
   min-height: 0;
   color: var(--se-text);
-  font-family: var(--se-font);
 }
 
 .se-hs-ohead {

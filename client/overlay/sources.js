@@ -207,7 +207,6 @@
       }
     }
     if (!list) throw new Error(errors.join('; ') || 'unavailable');
-    live.shotSample = list[0] || null;
     const shots = list
       .filter(shot => shotAppId(shot) === appid && shotUrl(shot))
       .sort((a, b) => shotTime(b) - shotTime(a));
@@ -326,10 +325,6 @@
     if (favorites.status === 'rejected' && top.status === 'rejected') throw top.reason;
     const listOf = (result, favorite) =>
       result.status === 'fulfilled' ? (result.value.publishedfiledetails || []).map(toGuide(favorite)) : [];
-    live.guidesRaw = {
-      favorites: favorites.status === 'fulfilled' ? (favorites.value.publishedfiledetails || []).length : String(favorites.reason?.message || favorites.reason),
-      top: top.status === 'fulfilled' ? (top.value.publishedfiledetails || []).length : String(top.reason?.message || top.reason),
-    };
     return [...listOf(favorites, true), ...listOf(top, false)];
   };
 
@@ -339,10 +334,7 @@
     let list = [];
     try {
       list = mergeGuides(await loadGuidesFromService(appid));
-      live.guidesServiceError = null;
-    } catch (err) {
-      live.guidesServiceError = String(err?.message || err);
-    }
+    } catch { /* the service failed: the web pages next */ }
     return list.length ? list : mergeGuides(await loadGuidesFromWeb(appid));
   };
 
@@ -390,15 +382,12 @@
   // The store's partner events feed, fetched from Steam's own context with the
   // user's store session, like the theme's News Hub.
   const loadNews = async (appid) => {
-    const win = contextWindows()[0];
     const url = new URL(NEWS_ENDPOINT);
     url.search = new URLSearchParams({ clan_accountid: 0, appid, offset: 0, count: NEWS_COUNT });
-    const res = await win.fetch(url, { credentials: 'include', signal: AbortSignal.timeout(LOAD_TIMEOUT_MS) });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const data = JSON.parse(await fetchText(url));
     if (Number(data.success) !== 1 || !Array.isArray(data.events)) throw new Error('bad response');
     return data.events.map(toNews(appid)).filter(Boolean).slice(0, NEWS_COUNT);
   };
 
-  Object.assign(ns, { ACH_TABS, GUIDES_URL, GUIDE_URL, HEADER_ART, NEWS_URL, achievementsFromStore, checkNewScreenshot, friendStore, friendsInGame, friendsPlayedRecently, loadAchievements, loadGuides, loadNews, loadRecentPlayers, loadScreenshots, resolveAchievementStore, resolveGameplayApi, resolveGuidesApi, screenshotsApi, shotAppId, shotUrl, toFriend });
+  Object.assign(ns, { ACH_TABS, GUIDES_URL, GUIDE_URL, HEADER_ART, NEWS_URL, achievementsFromStore, checkNewScreenshot, friendStore, friendsInGame, friendsPlayedRecently, loadAchievements, loadGuides, loadNews, loadRecentPlayers, loadScreenshots, resolveAchievementStore, toFriend });
 })(window.__se);

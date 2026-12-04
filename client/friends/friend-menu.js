@@ -194,10 +194,8 @@
   function place(instance, { left, up }) {
     const at = instance.m_position;
     const from = pointers.get(instance);
-    const clientX = from.clientX + (left ? SE.px('--se-pop-room-side') : -SE.px('--se-pop-room-side'));
-    const clientY = from.clientY + (up ? SE.px('--se-pop-room-bottom') : -SE.px('--se-pop-room-top'));
-    at.clientX = clientX;
-    at.clientY = clientY;
+    at.clientX = from.clientX + (left ? SE.px('--se-pop-room-side') : -SE.px('--se-pop-room-side'));
+    at.clientY = from.clientY + (up ? SE.px('--se-pop-room-bottom') : -SE.px('--se-pop-room-top'));
   }
 
   /*
@@ -240,12 +238,8 @@
     settling.add(panel);
     const frame = (fn) => win.requestAnimationFrame(() => panel.isConnected && run(fn));
     // Steam's positioner for the menu (the component that places its window)
-    const positioner = () => {
-      for (let f = SE.fiber(panel), depth = 0; f && depth < 6; f = f.return, depth++) {
-        if (typeof f.stateNode?.PositionPopupWindow === 'function') return f.stateNode;
-      }
-      return null;
-    };
+    const positioner = () =>
+      SE.fromProps(panel, 6, (p, f) => (typeof f.stateNode?.PositionPopupWindow === 'function' ? f.stateNode : null)) || null;
     const correct = () => {
       const from = pointers.get(instance);
       if (!from) return;

@@ -29,8 +29,7 @@
   const BAND_MIN = 6; // the Band's panels, repeated up to at least this many before doubling
   const TILES = 12; // the Spotlight's collage
 
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const still = () => reduced.matches || SE.settings?.get('motion') === 'reduced';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)'); // heard for its change
   const mode = () => {
     const m = SE.settings?.get('collection-art');
     return MODES.includes(m) ? m : 'reel';
@@ -134,7 +133,7 @@
   const run = () => {
     stop();
     const every = EVERY[mode()];
-    if (!step || !every || !onScreen || still()) return;
+    if (!step || !every || !onScreen || SE.still()) return;
     timer = setTimeout(() => {
       timer = 0;
       if (!layer?.isConnected) return;
@@ -169,7 +168,7 @@
     clear();
     key = next;
     header.setAttribute(MODE, m);
-    SE.attr(header, STILL, still() ? '' : null);
+    SE.attr(header, STILL, SE.still() ? '' : null);
     if (!apps.length) return;
     layer = el('div', 'se-cart');
     layer.dataset.mode = m;

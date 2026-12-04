@@ -108,9 +108,7 @@
       }
       watchSidebarManager(live.api.registry.m_mapManagers?.get(owner));
     }
-    for (const node of document.querySelectorAll(
-      '.se-menu-icon:is([data-se-icon="store"], [data-se-icon="library"], [data-se-icon="community"], [data-se-icon="profile"])'
-    )) {
+    for (const node of document.querySelectorAll(ns.RAIL_ICONS)) {
       for (let fiber = SE.fiber(node); fiber; fiber = fiber.return) {
         if (!fiber.memoizedProps?.bSuperNavBehavior) continue;
         const instance = retainedMenu(fiber);

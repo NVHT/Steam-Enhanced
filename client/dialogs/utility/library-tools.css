@@ -199,11 +199,12 @@
  * A generic confirmation whose title carries Steam's eye glyph in a 28 px box set inline
  * (style="width: 28px;... margin-inline-end: 12px"): left as a glyph, in the muted text color.
  */
-.DialogHeader > div[style*="margin-inline-end: var(--se-space-3)"][style*="var(--se-space-5)"] {
+/* Steam's own inline values (sp.js), not the theme's spacing: matched as written */
+.DialogHeader > div[style*="margin-inline-end: 12px"][style*="28px"] {
   color: var(--se-text-muted);
 }
 
-.DialogHeader > div[style*="margin-inline-end: var(--se-space-3)"][style*="var(--se-space-5)"] svg {
+.DialogHeader > div[style*="margin-inline-end: 12px"][style*="28px"] svg {
   color: currentColor;
 }
 

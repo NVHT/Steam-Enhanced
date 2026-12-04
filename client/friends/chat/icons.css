@@ -199,34 +199,21 @@
   cursor: pointer;
 }
 
-.multiChatDialog[data-se-chat] .ChatRoomAddRoomBtn:hover {
-  background: var(--se-hover) !important;
-  --se-text-faint: var(--se-text-muted);
-  --se-label-color: var(--se-text-muted);
-  --se-offline: var(--se-text-muted);
-  color: var(--se-text-strong);
-}
-
-.multiChatDialog[data-se-chat] .chatTabSelector,
-.multiChatDialog[data-se-chat] .chatRoomGroupNavCollapseExpand {
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-}
-
-.multiChatDialog[data-se-chat] .chatRoomGroupNavCollapseExpand {
-  width: var(--se-tile-sm) !important;
-  height: var(--se-tile-sm) !important;
-  border-radius: var(--se-radius-sm);
-  color: var(--se-text-muted);
-  background: none !important;
-  cursor: pointer;
-}
-
+.multiChatDialog[data-se-chat] .ChatRoomAddRoomBtn:hover,
 .multiChatDialog[data-se-chat] .chatRoomGroupNavCollapseExpand:hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
   color: var(--se-text-strong);
+}
+
+/* Its size and corners: members.css, with the member list's toggle */
+.multiChatDialog[data-se-chat] .chatRoomGroupNavCollapseExpand {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  color: var(--se-text-muted);
+  background: none !important;
+  cursor: pointer;
 }

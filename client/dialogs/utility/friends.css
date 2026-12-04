@@ -538,7 +538,6 @@
   top: 50% !important;
   bottom: auto !important;
   inset-inline-start: 12px !important;
-  left: 12px;
   width: 8px !important;
   height: 8px !important;
   margin: calc(-1 * var(--se-space-1)) 0 0 !important;
@@ -810,7 +809,6 @@ input.InviteFriendToChatDialog_LinkInput:not(#se-none) {
  */
 ._2VY6HOZXxO2AsBaLssl0Uy:not(.GamepadMode *) {
   max-width: 100%;
-  font-family: var(--se-font);
 }
 
 .xSTLmzylFJdIfak7ZdhuA:not(.GamepadMode *) {

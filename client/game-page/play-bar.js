@@ -66,8 +66,7 @@
   function markIcon(el) {
     const tile = el.matches(TILE) ? el : el.querySelector(`:scope > :is(${TILE})`) || el.querySelector(TILE) || el;
     const hit = ICONS.find(([, test]) => test(el));
-    if (hit) mark(tile, 'data-se-icon', hit[0]);
-    else unmark(tile, 'data-se-icon');
+    SE.attr(tile, 'data-se-icon', hit?.[0]);
   }
 
   function placePlayBarIcons() {
@@ -142,8 +141,7 @@
     for (const el of document.querySelectorAll(GAME_STAT)) {
       const size = isSize(el);
       const kind = size ? 'size' : statKind(el);
-      if (kind) mark(el, 'data-se-stat', kind);
-      else unmark(el, 'data-se-stat');
+      SE.attr(el, 'data-se-stat', kind || null);
       if (size && !el.hasAttribute('tabindex')) {
         el.tabIndex = 0;
         el.setAttribute('role', 'button');
@@ -215,21 +213,13 @@
       el.dataset.seSc = kind;
       // Inside our own stat, so plain elements: own() would list Steam's label classes for
       // destroy() to remove
-      const text = document.createElement('span');
-      text.className = `${SC_STAT}-text`;
-      for (const name of [C.PlayBarLabel, C.PlayBarDetailLabel]) {
-        const part = document.createElement('span');
-        part.className = name;
-        text.append(part);
-      }
+      const text = SE.el('span', `${SC_STAT}-text`);
+      text.append(SE.el('span', C.PlayBarLabel), SE.el('span', C.PlayBarDetailLabel));
       el.append(text);
     }
-    const labelEl = el.firstChild.firstChild;
-    if (labelEl.textContent !== label) labelEl.textContent = label;
-    const valueEl = el.firstChild.lastChild;
-    if (valueEl.textContent !== value) valueEl.textContent = value;
-    if (tip) mark(el, 'data-se-tip', tip);
-    else unmark(el, 'data-se-tip');
+    SE.setText(el.firstChild.firstChild, label);
+    SE.setText(el.firstChild.lastChild, value);
+    SE.attr(el, 'data-se-tip', tip || null);
     // After Steam's stats only: a badge with an id (the player count, a plugin's) that also keeps
     // itself last would trade places with ours on every pass, a flicker
     let next = el.nextElementSibling;
@@ -278,16 +268,7 @@
       if (list.length) open(list[0]);
       return;
     }
-    // A press while open closes (the menu leaves its owner's presses to it)
-    if (live.collMenu && !live.collMenu.released) {
-      live.collMenu.release();
-      return;
-    }
-    live.collMenu = SE.layer.menu(
-      list.map((c) => ({ label: c.name, icon: '--se-icon-folder', run: () => open(c) })),
-      ns.placeBy(el),
-      { owner: el }
-    );
+    ns.toggleMenu('collMenu', el, () => list.map((c) => ({ label: c.name, icon: '--se-icon-folder', run: () => open(c) })));
   };
   const linked = new WeakSet();
 
@@ -353,17 +334,11 @@
   function onMoreNames(event) {
     const link = event.currentTarget;
     event.stopPropagation();
-    if (live.namesMenu && !live.namesMenu.released) {
-      live.namesMenu.release();
-      live.namesMenu = undefined;
-      return;
-    }
-    const names = [...(link.parentElement?.querySelectorAll(`:scope > ${NAME}`) || [])].slice(SHOW_FIRST);
-    const items = names
-      .map((name) => ({ label: name.textContent.trim(), icon: '--se-icon-store', run: () => name.click() }))
-      .filter((item) => item.label);
-    if (!items.length || !SE.layer?.menu || !ns.placeBy) return;
-    live.namesMenu = SE.layer.menu(items, ns.placeBy(link), { owner: link }) || undefined;
+    ns.toggleMenu('namesMenu', link, () =>
+      [...(link.parentElement?.querySelectorAll(`:scope > ${NAME}`) || [])]
+        .slice(SHOW_FIRST)
+        .map((name) => ({ label: name.textContent.trim(), icon: '--se-icon-store', run: () => name.click() }))
+        .filter((item) => item.label));
   }
 
   function placeMoreNames() {
@@ -446,21 +421,11 @@
    * Pixel reads must stay on the CPU. A default 2D canvas is GPU-backed, and reading it back
    * (getImageData) stalls Steam's GPU process; at 4K the whole main window then repaints
    * black for about a second while every tile is rastered again. `willReadFrequently`
-   * keeps the canvas in software, and the read waits for an idle moment so it never lands
-   * in the frames that draw the page.
+   * keeps the canvas in software. Every sample is small enough to read in a millisecond or
+   * two, so it's read at once: an idle callback waited up to its 1 s timeout while Steam built
+   * the page.
    */
   const LOGO_SAMPLE = 512;
-  const whenIdle = (fn) => new Promise((resolve, reject) => {
-    const run = () => {
-      try {
-        resolve(fn());
-      } catch (error) {
-        reject(error);
-      }
-    };
-    if (typeof requestIdleCallback === 'function') requestIdleCallback(run, { timeout: 1000 });
-    else setTimeout(run, 200);
-  });
 
   /*
    * The art shrunk to `max` px on its long side, off the main thread: createImageBitmap decodes
@@ -517,18 +482,13 @@
   }
 
   /*
-   * measure(pixels) on the art shrunk to `max` px, in an idle callback (`idle: false`: at once, for
-   * a sample small enough to cost under a millisecond); null when the art can't be read. Steam may
+   * measure(pixels) on the art shrunk to `max` px; null when the art can't be read. Steam may
    * load remote artwork without CORS: an anonymous copy then gives pixel access.
    */
-  async function readArt(img, source, max, measure, { idle = true } = {}) {
+  async function readArt(img, source, max, measure) {
     const read = async (from) => {
-      const bitmap = await sampleOf(from, source, max);
-      const run = () => {
-        const pixels = pixelsOf(bitmap);
-        return pixels ? measure(pixels) : null;
-      };
-      return idle ? whenIdle(run) : run();
+      const pixels = pixelsOf(await sampleOf(from, source, max));
+      return pixels ? measure(pixels) : null;
     };
     try {
       return await read(img);
@@ -573,9 +533,7 @@
   }
 
   // The trim, '' when the logo has no clear edge, null when its pixels can't be read
-  // At once, not when idle: the page holds the logo for its trim, and while Steam builds the page an
-  // idle callback waited up to its 1 s timeout (a 512 px sample reads in a millisecond or two)
-  const readLogoCrop = (img, source) => readArt(img, source, LOGO_SAMPLE, measureLogoCrop, { idle: false });
+  const readLogoCrop = (img, source) => readArt(img, source, LOGO_SAMPLE, measureLogoCrop);
   // Its own address, also while it shows its untagged copy on an HDR screen (core/runtime-art.js)
   const logoSrc = (img) => SE.logoSource?.(img) ?? srcOf(img);
 

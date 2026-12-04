@@ -168,11 +168,6 @@
   background: var(--se-bg-ink);
 }
 
-.se-msw:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 .se-qc-main {
   position: relative;
   flex: 1;
@@ -305,7 +300,7 @@
 
 .se-qc-hl .c {
   color: #808a96;
-  font-style: italic;
+  font-style: italic !important; /* !important: .se-qc-hl *'s font: inherit !important */
 }
 
 .se-qc-hl .s {

@@ -179,16 +179,15 @@
     }
   };
 
-  let timer = null;
   scanOwners();
   // Never stops: new windows bring new owners and Steam can swap an app's UIStore later. The rate is
   // picked once: slower when everything is already patched as this runs.
-  timer = SE.poll(scanOwners, settled() ? 2000 : 1000);
+  const timer = SE.poll(scanOwners, settled() ? 2000 : 1000);
 
   window.__seFriendsBackground = {
     destroy() {
       destroyed = true;
-      timer?.disconnect();
+      timer.disconnect();
       clearTimeout(dockWait);
       for (const [owner, saved] of patchedOwners) {
         try {

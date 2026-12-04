@@ -9,6 +9,12 @@
 
   const { mainWindow, run } = SE;
 
+  // Steam's own click already routed this chat a moment ago (live.lastNativeRoute)
+  const justRouted = (id, uid) => {
+    const route = live.lastNativeRoute;
+    return Boolean(route) && (route.id === id || route.uid === uid) && performance.now() - route.at < 350;
+  };
+
   function onNativeFriendClick(event) {
     if (event.type === 'dblclick' || event.detail > 1) {
       if (
@@ -34,11 +40,7 @@
     ) {
       const group = ns.resolveGroupFromRow(groupHeader);
       const uid = group && ns.groupUniqueId(group);
-      const justRouted =
-        uid &&
-        (live.lastNativeRoute?.id === uid || live.lastNativeRoute?.uid === uid) &&
-        performance.now() - live.lastNativeRoute.at < 350;
-      if (group && uid && (justRouted || ns.openChosenChat(uid, group))) {
+      if (group && uid && (justRouted(uid, uid) || ns.openChosenChat(uid, group))) {
         event.preventDefault();
         event.stopImmediatePropagation();
       }
@@ -57,12 +59,7 @@
     }
     const friend = SE.fromProps?.(row, 20, (props) => (props.friend?.accountid != null ? props.friend : null));
     const fid = friend && String(friend.accountid);
-    const fuid = fid ? `f${fid}` : '';
-    const justRouted =
-      friend &&
-      (live.lastNativeRoute?.id === fid || live.lastNativeRoute?.uid === fuid) &&
-      performance.now() - live.lastNativeRoute.at < 350;
-    if (friend && ns.findFriend(friend.accountid) && (justRouted || ns.openChosenChat(friend.accountid))) {
+    if (friend && ns.findFriend(friend.accountid) && (justRouted(fid, `f${fid}`) || ns.openChosenChat(friend.accountid))) {
       event.preventDefault();
       event.stopImmediatePropagation();
     }
@@ -83,12 +80,7 @@
     const group = ns.resolveGroupFromRow(channel);
     const uid = group && ns.groupUniqueId(group);
     if (!group || !uid) return;
-    const justRouted =
-      (live.lastNativeRoute?.id === uid || live.lastNativeRoute?.uid === uid) &&
-      performance.now() - live.lastNativeRoute.at < 350;
-    if (!justRouted) {
-      ns.openChosenChat(uid, group);
-    }
+    if (!justRouted(uid, uid)) ns.openChosenChat(uid, group);
   }
 
   function openChat(id) {
@@ -177,22 +169,21 @@
 
   const sourceOf = (fn) => Function.prototype.toString.call(fn);
   // Steam's own friend menu (sp.js: show(browserContext, context, friend, event), a forced popup),
+  // A function a Steam module exports, found once (SE.findModule's key): the module's source holds
+  // every one of marks, the function's own source passes test
+  const exportBySource = (key, marks, test) =>
+    SE.findModule(key, (src, id, req) => {
+      if (!marks.every((mark) => src.includes(mark))) return null;
+      return Object.values(run(() => req(id)) || {}).find((v) => typeof v === 'function' && test(sourceOf(v))) || null;
+    });
+
   // found once by its source: the friend menu's props and bForcePopup
   const steamFriendMenuFn = () =>
-    SE.findModule('friends-dock:friend-menu', (src, id, req) => {
-      if (!src.includes('bForcePopup') || !src.includes('browserContext:')) return null;
-      return Object.values(run(() => req(id)) || {}).find(
-        (v) => typeof v === 'function' && sourceOf(v).includes('bForcePopup') && /browserContext:[\w$]+,context:[\w$]+,friend:[\w$]+,ownerWindow:/.test(sourceOf(v))
-      ) || null;
-    });
+    exportBySource('friends-dock:friend-menu', ['bForcePopup', 'browserContext:'], (s) =>
+      s.includes('bForcePopup') && /browserContext:[\w$]+,context:[\w$]+,friend:[\w$]+,ownerWindow:/.test(s));
   // The friends UI's browser context for a window (what Steam's rows hand the friend menu)
   const browserContextFn = () =>
-    SE.findModule('friends-dock:browser-context', (src, id, req) => {
-      if (!src.includes('__FriendsUIBrowserContext')) return null;
-      return Object.values(run(() => req(id)) || {}).find(
-        (v) => typeof v === 'function' && sourceOf(v).includes('__FriendsUIBrowserContext')
-      ) || null;
-    });
+    exportBySource('friends-dock:browser-context', ['__FriendsUIBrowserContext'], (s) => s.includes('__FriendsUIBrowserContext'));
 
   /*
    * A friend's menu: Steam's own (Voice, Favorite, Manage, Trading...; drawn in the theme's look by
@@ -243,12 +234,7 @@
 
   // Steam's leave-a-group function (asks first: "Leave … ?"), found once in its bundle by the confirm it shows
   const leaveGroupFn = () =>
-    SE.findModule('friends-dock:leave-group', (src, id, req) => {
-      if (!src.includes('#Chat_Actions_LeaveChatRoomGroup_Confirm')) return null;
-      return Object.values(run(() => req(id)) || {}).find(
-        (v) => typeof v === 'function' && Function.prototype.toString.call(v).includes('LeaveChatRoomGroup_Confirm')
-      ) || null;
-    });
+    exportBySource('friends-dock:leave-group', ['#Chat_Actions_LeaveChatRoomGroup_Confirm'], (s) => s.includes('LeaveChatRoomGroup_Confirm'));
 
   /*
    * A group chat's menu: Open, Favorite or Unfavorite (Steam's favorites, { chat }), Leave in red

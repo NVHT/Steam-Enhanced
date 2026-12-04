@@ -85,13 +85,161 @@
     return node;
   };
 
-  const button = (className, children, onClick, label) => {
+  const button = (className, children, onClick, { label } = {}) => {
     const node = el('button', className);
     node.type = 'button';
     node.append(...children);
     if (label) node.setAttribute('aria-label', label);
     node.addEventListener('click', onClick);
     return node;
+  };
+
+  // localStorage, quiet when the window refuses it (System Report's and About Steam's choices)
+  const storage = {
+    get: (key) => attempt(() => localStorage.getItem(key), null),
+    set: (key, value) => attempt(() => localStorage.setItem(key, value)),
+  };
+
+  // The filter field and spec tiles build their classes from a prefix: se-sysinfo-filter,
+  // se-sysinfo-filter-clear, se-sysinfo-spec, se-sysinfo-spec-icon, se-sysinfo-spec-text,
+  // se-sysinfo-spec-label, se-sysinfo-spec-value, se-sysinfo-spec-sub; System Report's the same with
+  // se-sysreport (se-sysreport-filter-clear, se-sysreport-spec-text, se-sysreport-spec-label,
+  // se-sysreport-spec-value…)
+
+  // The filter field (prefix names its classes): the magnifier, the input and its Clear button
+  const filterField = (prefix, label, onClear) => {
+    const field = el('label', `${prefix}-filter`);
+    const input = el('input');
+    input.type = 'search';
+    input.placeholder = 'Filter';
+    input.spellcheck = false;
+    input.setAttribute('aria-label', label);
+    const clear = button(`${prefix}-filter-clear`, [icon('clear')], () => {
+      onClear();
+      input.focus();
+    }, { label: 'Clear filter' });
+    field.append(icon('search'), input, clear);
+    return { field, input, clear };
+  };
+
+  // The spec tiles (prefix names their classes): each its icon, label, value and sub; a click
+  // copies its full value (copy(text, node)), tip(node, label) gives it its tip
+  const renderSpecTiles = (specs, tiles, { prefix, copy, tip }) => {
+    specs.replaceChildren(
+      ...tiles.map((tile) => {
+        const chip = el('span', `${prefix}-spec-icon`);
+        chip.append(icon(tile.id));
+        const text = el('span', `${prefix}-spec-text`);
+        text.append(el('span', `${prefix}-spec-label`, tile.label), el('span', `${prefix}-spec-value`, tile.value), el('span', `${prefix}-spec-sub`, tile.sub));
+        const node = button(`${prefix}-spec`, [chip, text, icon('check')], () => copy(tile.full || tile.value, node));
+        tip(node, tile.full && tile.full !== tile.value ? `${tile.full}. Click to copy` : 'Click to copy');
+        return node;
+      }),
+    );
+    specs.hidden = !tiles.length;
+    SE.attr?.(specs, 'data-count', tiles.length || null);
+  };
+
+  /* Wraps each case-insensitive match of `query` in <mark>; plain text otherwise */
+  const highlight = (node, text, query) => {
+    if (!node) return;
+    if (!query) {
+      if (node.childElementCount || node.textContent !== text) node.textContent = text;
+      return;
+    }
+    const lower = text.toLowerCase();
+    const parts = [];
+    let from = 0;
+    for (let at = lower.indexOf(query); at >= 0; at = lower.indexOf(query, from)) {
+      if (at > from) parts.push(text.slice(from, at));
+      parts.push(el('mark', null, text.slice(at, at + query.length)));
+      from = at + query.length;
+    }
+    parts.push(text.slice(from));
+    node.replaceChildren(...parts);
+  };
+
+  /*
+   * The chip strip follows the card list's scroll: the chip of the card at the top is marked
+   * data-active and kept in view; a chip's click scrolls to its card. The cards' tops and the
+   * list's size are read once and kept until relayout() (a resize, filter or redraw moved them):
+   * a scroll frame reads only scrollTop. cards() gives the current [{ card, chip }].
+   */
+  const scrollSpy = ({ win, list, chips, cards, listen, cleanups, offset }) => {
+    let active = -1;
+    let spyFrame = 0;
+    let geometry = null;
+    const measure = () => {
+      const visible = cards().filter(entry => !entry.card.hidden);
+      return {
+        visible,
+        tops: visible.map(entry => entry.card.offsetTop),
+        view: list.clientHeight,
+        height: list.scrollHeight,
+      };
+    };
+    const spy = () => {
+      geometry ??= measure();
+      const { visible, tops, view, height } = geometry;
+      // A window that isn't laid out (hidden, minimised, another mode) has no scroll position to read
+      if (!visible.length || !view) return;
+      const scrolled = list.scrollTop;
+      const top = scrolled + offset;
+      const atEnd = scrolled > 0 && scrolled + view >= height - 2;
+      let current = visible[0];
+      if (atEnd) current = visible[visible.length - 1];
+      else tops.forEach((cardTop, i) => { if (cardTop <= top) current = visible[i]; });
+      const index = cards().indexOf(current);
+      if (index === active) return;
+      active = index;
+      cards().forEach((entry, i) => entry.chip.toggleAttribute('data-active', i === index));
+      // Keep the active chip in view without scrolling the window
+      const chip = current.chip;
+      const left = chip.offsetLeft; // chips is the offset parent (each dialog's CSS)
+      if (left < chips.scrollLeft) chips.scrollLeft = left - 8;
+      else if (left + chip.offsetWidth > chips.scrollLeft + chips.clientWidth) chips.scrollLeft = left + chip.offsetWidth - chips.clientWidth + 8;
+    };
+    const queueSpy = () => {
+      if (!spyFrame) spyFrame = win.requestAnimationFrame(() => {
+        spyFrame = 0;
+        spy();
+      });
+    };
+    listen(list, 'scroll', queueSpy, { passive: true });
+    cleanups.push(() => win.cancelAnimationFrame(spyFrame));
+
+    // The cards moved: measure again on the next frame, never inside an observer pass
+    const relayout = () => {
+      geometry = null;
+      active = -1;
+      queueSpy();
+    };
+
+    // A resize, a group opening or closing, or a window shown late: each card's size says so
+    const resize = win.ResizeObserver ? new win.ResizeObserver(relayout) : null;
+    const observeCards = () => {
+      if (!resize) return;
+      resize.disconnect();
+      resize.observe(list);
+      for (const entry of cards()) resize.observe(entry.card);
+    };
+    observeCards();
+    cleanups.push(() => resize?.disconnect());
+
+    const reducedMotion = () => win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const scrollToCard = (index) => {
+      const card = cards()[index]?.card;
+      if (!card) return;
+      list.scrollTo({ top: card.offsetTop, behavior: reducedMotion() ? 'auto' : 'smooth' }); // list is the offset parent
+    };
+
+    // Vertical wheel scrolls the chip strip sideways
+    listen(chips, 'wheel', (event) => {
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX) || chips.scrollWidth <= chips.clientWidth) return;
+      event.preventDefault();
+      chips.scrollLeft += event.deltaY;
+    }, { passive: false });
+    return { relayout, observeCards, scrollToCard };
   };
 
   /* ---------- Reading Steam's sections ---------- */
@@ -228,8 +376,10 @@
     return !!before && !before.matches('.DialogBodyText, .DialogHeader');
   };
 
-  // Shared with the Hardware Survey's review step (client/dialogs/system/survey.js)
-  SE.survey = { readSections, summarise, isSystemInfo };
+  // Shared with the Hardware Survey's review step (client/dialogs/system/survey.js) and System Report
+  // (system-report/, listed after this file), and About Steam's buttons (listed after it): the same
+  // icons, buttons, filter marks, scroll spy and spec wording
+  SE.survey = { readSections, summarise, isSystemInfo, icon, button, storage, filterField, renderSpecs: renderSpecTiles, highlight, scrollSpy, gb, ghz, tidyCPU, join };
 
   /* ---------- Copy specs ---------- */
 
@@ -272,17 +422,7 @@
     /* Toolbar: section chips and the filter */
     const chips = el('nav', 'se-sysinfo-chips');
     chips.setAttribute('aria-label', 'Sections');
-    const field = el('label', 'se-sysinfo-filter');
-    const input = el('input');
-    input.type = 'search';
-    input.placeholder = 'Filter';
-    input.spellcheck = false;
-    input.setAttribute('aria-label', 'Filter hardware details');
-    const clear = button('se-sysinfo-filter-clear', [icon('clear')], () => {
-      setFilter('');
-      input.focus();
-    }, 'Clear filter');
-    field.append(icon('search'), input, clear);
+    const { field, input } = filterField('se-sysinfo', 'Filter hardware details', () => setFilter(''));
     const bar = el('div', 'se-sysinfo-bar');
     bar.append(chips, field);
 
@@ -334,26 +474,14 @@
 
     const renderSpecs = (tiles) => {
       dropTips(specTips);
-      specs.replaceChildren(
-        ...tiles.map(tile => {
-          const chip = el('span', 'se-sysinfo-spec-icon');
-          chip.append(icon(tile.id));
-          const text = el('span', 'se-sysinfo-spec-text');
-          text.append(
-            el('span', 'se-sysinfo-spec-label', tile.label),
-            el('span', 'se-sysinfo-spec-value', tile.value),
-            el('span', 'se-sysinfo-spec-sub', tile.sub),
-          );
-          const node = button('se-sysinfo-spec', [chip, text, icon('check')], () => {
-            SE.copy(tile.full || tile.value);
-            flash(node);
-          });
-          tip(specTips, node, tile.full && tile.full !== tile.value ? `${tile.full}. Click to copy` : 'Click to copy');
-          return node;
-        }),
-      );
-      specs.hidden = !tiles.length;
-      SE.attr?.(specs, 'data-count', tiles.length || null);
+      renderSpecTiles(specs, tiles, {
+        prefix: 'se-sysinfo',
+        copy: (text, node) => {
+          SE.copy(text);
+          flash(node);
+        },
+        tip: (node, label) => tip(specTips, node, label),
+      });
     };
 
     const renderRow = (row) => {
@@ -380,7 +508,7 @@
 
     const renderCards = () => {
       dropTips(cardTips);
-      active = -1;
+      spy.relayout();
       cards = sections.map((section, index) => {
         const kind = SECTION_ICONS[section.key] ?? 'info';
         const card = el('section', 'se-sysinfo-card');
@@ -403,12 +531,12 @@
         if (pills.childElementCount) card.append(pills);
         if (rows.childElementCount) card.append(rows);
 
-        const chip = button('se-sysinfo-chip', [icon(kind), el('span', null, shortTitle(section.title))], () => scrollToCard(index));
+        const chip = button('se-sysinfo-chip', [icon(kind), el('span', null, shortTitle(section.title))], () => spy.scrollToCard(index));
         return { card, chip, section, rows: rendered, title };
       });
       chips.replaceChildren(...cards.map(entry => entry.chip));
       list.replaceChildren(...cards.map(entry => entry.card), empty);
-      observeCards();
+      spy.observeCards();
       applyFilter();
     };
 
@@ -438,24 +566,6 @@
 
     /* ---------- Filter ---------- */
 
-    /* Wraps each case-insensitive match of `query` in <mark>; plain text otherwise */
-    const highlight = (node, text, query) => {
-      if (!query) {
-        node.textContent = text;
-        return;
-      }
-      const lower = text.toLowerCase();
-      const parts = [];
-      let from = 0;
-      for (let at = lower.indexOf(query); at >= 0; at = lower.indexOf(query, from)) {
-        if (at > from) parts.push(text.slice(from, at));
-        parts.push(el('mark', null, text.slice(at, at + query.length)));
-        from = at + query.length;
-      }
-      parts.push(text.slice(from));
-      node.replaceChildren(...parts);
-    };
-
     const applyFilter = () => {
       const query = filter.toLowerCase();
       let shown = 0;
@@ -480,7 +590,7 @@
       field.toggleAttribute('data-filled', !!filter);
       empty.hidden = !query || shown > 0;
       empty.textContent = query ? `Nothing matches “${filter}”` : '';
-      relayout();
+      spy.relayout();
     };
 
     const setFilter = (value) => {
@@ -493,81 +603,7 @@
 
     /* ---------- Scroll spy ---------- */
 
-    // The cards' tops and the list's size are read once and kept until a resize, filter or redraw
-    // moves them: a scroll frame reads only scrollTop
-    let active = -1;
-    let spyFrame = 0;
-    let geometry = null;
-    const measure = () => {
-      const visible = cards.filter(entry => !entry.card.hidden);
-      return {
-        visible,
-        tops: visible.map(entry => entry.card.offsetTop),
-        view: list.clientHeight,
-        height: list.scrollHeight,
-      };
-    };
-    const spy = () => {
-      geometry ??= measure();
-      const { visible, tops, view, height } = geometry;
-      // A window that isn't laid out (hidden, minimised) has no scroll position to read
-      if (!visible.length || !view) return;
-      const scrolled = list.scrollTop;
-      const top = scrolled + SPY_OFFSET;
-      const atEnd = scrolled > 0 && scrolled + view >= height - 2;
-      let current = visible[0];
-      if (atEnd) current = visible[visible.length - 1];
-      else tops.forEach((cardTop, i) => { if (cardTop <= top) current = visible[i]; });
-      const index = cards.indexOf(current);
-      if (index === active) return;
-      active = index;
-      cards.forEach((entry, i) => entry.chip.toggleAttribute('data-active', i === index));
-      // Keep the active chip in view without scrolling the window
-      const chip = current.chip;
-      const left = chip.offsetLeft; // chips is the offset parent (system-info.css)
-      if (left < chips.scrollLeft) chips.scrollLeft = left - 8;
-      else if (left + chip.offsetWidth > chips.scrollLeft + chips.clientWidth) chips.scrollLeft = left + chip.offsetWidth - chips.clientWidth + 8;
-    };
-    const queueSpy = () => {
-      if (!spyFrame) spyFrame = win.requestAnimationFrame(() => {
-        spyFrame = 0;
-        spy();
-      });
-    };
-    listen(list, 'scroll', queueSpy, { passive: true });
-    cleanups.push(() => win.cancelAnimationFrame(spyFrame));
-
-    // The cards moved: measure again on the next frame, never inside an observer pass
-    const relayout = () => {
-      geometry = null;
-      active = -1;
-      queueSpy();
-    };
-
-    // Resizing changes which card is at the top, and a window shown late gets its first layout here
-    const resize = win.ResizeObserver ? new win.ResizeObserver(relayout) : null;
-    const observeCards = () => {
-      if (!resize) return;
-      resize.disconnect();
-      resize.observe(list);
-      for (const entry of cards) resize.observe(entry.card);
-    };
-    observeCards();
-    cleanups.push(() => resize?.disconnect());
-
-    const reducedMotion = () => win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const scrollToCard = (index) => {
-      const card = cards[index]?.card;
-      if (!card) return;
-      list.scrollTo({ top: card.offsetTop, behavior: reducedMotion() ? 'auto' : 'smooth' }); // list is the offset parent
-    };
-
-    /* Vertical wheel scrolls the chip strip sideways */
-    listen(chips, 'wheel', (event) => {
-      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX) || chips.scrollWidth <= chips.clientWidth) return;
-      event.preventDefault();
-      chips.scrollLeft += event.deltaY;
-    }, { passive: false });
+    const spy = scrollSpy({ win, list, chips, cards: () => cards, listen, cleanups, offset: SPY_OFFSET });
 
     /* ---------- Keys ---------- */
 

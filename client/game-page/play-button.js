@@ -190,13 +190,9 @@
     else unmark(container, 'data-se-pb-still');
 
     const icon = iconOf(button);
-    if (status?.at != null && glyph !== 'spin') {
-      mark(container, 'data-se-pb-ring');
-      icon.style.setProperty('--se-pb-at', String(status.at));
-    } else {
-      unmark(container, 'data-se-pb-ring');
-      icon.style.removeProperty('--se-pb-at');
-    }
+    const ring = status?.at != null && glyph !== 'spin';
+    SE.attr(container, 'data-se-pb-ring', ring ? '' : null);
+    SE.cssVar(icon, '--se-pb-at', ring ? status.at : null);
     const box = textBox(button);
     SE.setText(box.firstChild, label);
     if (box.lastChild.textContent !== value) {

@@ -27,19 +27,15 @@
   const COMPACT = run(() => new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 }));
   const compactNum = (n) => run(() => COMPACT.format(n)) || String(n);
 
-  const ICONS = {
-    more:
-      '<circle class="dot" cx="6" cy="12" r="1.5"/>' +
-      '<circle class="dot" cx="12" cy="12" r="1.5"/>' +
-      '<circle class="dot" cx="18" cy="12" r="1.5"/>',
-  };
-
-  // Voice and invite are core masks (--se-icon-phone / -invite, header.css); the dots stay drawn
+  // Voice and invite are core masks (--se-icon-phone / -invite, header.css); More's dots stay drawn
+  const MORE_DOTS =
+    '<circle class="dot" cx="6" cy="12" r="1.5"/>' +
+    '<circle class="dot" cx="12" cy="12" r="1.5"/>' +
+    '<circle class="dot" cx="18" cy="12" r="1.5"/>';
   const MASK_ICONS = new Set(['voice', 'invite']);
   const createIcon = (name) => {
     if (MASK_ICONS.has(name)) {
-      const mask = document.createElement('span');
-      mask.className = 'se-chat-tile-mask';
+      const mask = SE.el('span', 'se-chat-tile-mask');
       mask.dataset.icon = name;
       mask.setAttribute('aria-hidden', 'true');
       return mask;
@@ -47,7 +43,7 @@
     const svg = document.createElementNS(SVG_NS, 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = ICONS[name];
+    svg.innerHTML = MORE_DOTS;
     return svg;
   };
 
@@ -168,30 +164,23 @@
   };
 
   const buildDirectChatHeader = (win) => {
-    const head = document.createElement('div');
-    head.className = 'se-chat-head';
+    const head = SE.el('div', 'se-chat-head');
 
-    const avatarBox = document.createElement('div');
-    avatarBox.className = 'se-chat-avatar';
+    const avatarBox = SE.el('div', 'se-chat-avatar');
     const img = document.createElement('img');
     img.alt = '';
     img.draggable = false;
     // Shown instead of the picture when the friend has none of their own (data-se-initials)
-    const initials = document.createElement('span');
-    initials.className = 'se-chat-initials';
+    const initials = SE.el('span', 'se-chat-initials');
     initials.setAttribute('aria-hidden', 'true');
     avatarBox.append(img, initials);
 
-    const whoBox = document.createElement('div');
-    whoBox.className = 'se-chat-who';
-    const nameEl = document.createElement('div');
-    nameEl.className = 'se-chat-name';
-    const statusEl = document.createElement('div');
-    statusEl.className = 'se-chat-status';
+    const whoBox = SE.el('div', 'se-chat-who');
+    const nameEl = SE.el('div', 'se-chat-name');
+    const statusEl = SE.el('div', 'se-chat-status');
     whoBox.append(nameEl, statusEl);
 
-    const actions = document.createElement('div');
-    actions.className = 'se-chat-actions';
+    const actions = SE.el('div', 'se-chat-actions');
     actions.append(
       createHeaderTile('voice', 'Start voice chat', () => toggleVoiceCall(win)),
       createHeaderTile('invite', 'Invite to a group chat', () =>
@@ -226,8 +215,7 @@
     const picture = avatarUrl && !SE.isDefaultAvatar?.(avatarUrl) ? avatarUrl : '';
     const avatarBox = head.querySelector('.se-chat-avatar');
     const img = avatarBox.querySelector('img');
-    if (!picture) img.removeAttribute('src');
-    else if (img.getAttribute('src') !== picture) img.setAttribute('src', picture);
+    SE.attr(img, 'src', picture || null);
     SE.attr(avatarBox, 'data-se-initials', picture ? null : '');
     setText(avatarBox.querySelector('.se-chat-initials'), picture ? '' : SE.initials(displayName) || '?');
 
@@ -236,15 +224,12 @@
     SE.mark(head, 'data-se-status', status.cls);
 
     const isVoiceActive = !!run(() => chat.BVoiceActive?.());
-    if (isVoiceActive) SE.mark(head, 'data-se-voice');
-    else SE.unmark(head, 'data-se-voice');
+    SE.attr(head, 'data-se-voice', isVoiceActive ? '' : null);
 
     const voiceBtn = head.querySelector('.se-chat-voice');
     const voiceLabel = isVoiceActive ? 'End voice chat' : 'Start voice chat';
-    if (voiceBtn.getAttribute('data-se-chat-tip') !== voiceLabel) {
-      voiceBtn.setAttribute('data-se-chat-tip', voiceLabel);
-      voiceBtn.setAttribute('aria-label', voiceLabel);
-    }
+    SE.mark(voiceBtn, 'data-se-chat-tip', voiceLabel);
+    SE.mark(voiceBtn, 'aria-label', voiceLabel);
     return displayName;
   };
 
@@ -281,11 +266,7 @@
     }
 
     SE.mark(win, 'data-se-grouplayout');
-    if (navColumn.classList.contains('chatRoomGroupNavCollapsed')) {
-      SE.mark(win, 'data-se-navcollapsed');
-    } else {
-      SE.unmark(win, 'data-se-navcollapsed');
-    }
+    SE.attr(win, 'data-se-navcollapsed', navColumn.classList.contains('chatRoomGroupNavCollapsed') ? '' : null);
 
     const memberColumn = win.querySelector('.MemberListColumn');
     SE.mark(
@@ -300,8 +281,7 @@
 
     let channelBadge = header.querySelector(':scope > .se-group-channel');
     if (!channelBadge) {
-      channelBadge = document.createElement('div');
-      channelBadge.className = 'se-group-channel';
+      channelBadge = SE.el('div', 'se-group-channel');
       channelBadge.append(document.createElement('span'));
       header.append(channelBadge);
     }
@@ -319,8 +299,7 @@
       const parts = [];
       if (onlineCount != null) parts.push(`${compactNum(onlineCount)} online`);
       if (totalCount != null) parts.push(`${compactNum(totalCount)} members`);
-      if (parts.length) SE.mark(stats, 'data-se-stats', parts.join(' · '));
-      else SE.unmark(stats, 'data-se-stats');
+      SE.attr(stats, 'data-se-stats', parts.join(' · ') || null);
     }
   };
 
@@ -404,10 +383,8 @@
     const img = face.querySelector('img');
     if (src && img.getAttribute('src') !== src) img.setAttribute('src', src);
     SE.attr(img, 'hidden', src ? null : '');
-    if (face.title !== name && face.getAttribute('aria-label') !== name) {
-      face.title = name;
-      face.setAttribute('aria-label', name);
-    }
+    SE.mark(face, 'title', name);
+    SE.mark(face, 'aria-label', name);
     SE.mark(face, 'data-state', (friend && STATES.find((s) => friend.classList.contains(s))) || 'none');
     const open = tab.classList.contains(TAB_ACTIVE_CLS) || tab.classList.contains('Active');
     SE.attr(face, 'aria-current', open ? 'true' : null);
@@ -476,13 +453,12 @@
           !win.querySelector(':scope > .chatHeader.titleBarContainer');
 
         syncLog(win);
+        SE.attr(win, 'data-se-friendchat', isDirectChat ? '' : null);
         if (isDirectChat) {
-          SE.mark(win, 'data-se-friendchat');
           syncCallTools(win);
           const partnerName = syncDirectChatHeader(win);
           syncComposerPlaceholder(win, partnerName ? `Message ${partnerName}` : '');
         } else {
-          SE.unmark(win, 'data-se-friendchat');
           markGroupPicture(win);
           const channelName = win
             .querySelector('.ActiveTextChannel .chatRoomTextChannelName')
@@ -562,10 +538,10 @@
 
       for (const doc of docs) {
         for (const el of doc.querySelectorAll('.se-chat-head, .se-group-channel, .se-chat-rail, .se-call-tools')) el.remove();
-        for (const el of doc.querySelectorAll('[data-se-rail]')) el.removeAttribute('data-se-rail');
-        for (const el of doc.querySelectorAll('[data-se-stats]')) el.removeAttribute('data-se-stats');
-        for (const el of doc.querySelectorAll('[data-se-run], [data-se-streak], [data-se-time], [data-se-trailing], [data-se-pos]')) {
-          for (const name of ['data-se-run', 'data-se-streak', 'data-se-time', 'data-se-trailing', 'data-se-pos']) el.removeAttribute(name);
+        // Only in the chat dialogs: the game page marks data-se-run, -pos and -rail too
+        for (const el of doc.querySelectorAll('.multiChatDialog[data-se-rail]')) el.removeAttribute('data-se-rail');
+        for (const name of ['data-se-stats', 'data-se-run', 'data-se-streak', 'data-se-time', 'data-se-trailing', 'data-se-pos']) {
+          for (const el of doc.querySelectorAll(`.multiChatDialog [${name}]`)) el.removeAttribute(name);
         }
         // Only the group headers' pictures (markGroupPicture): the Friends list and mini-profiles
         // mark their own with SE.markGroupFaces

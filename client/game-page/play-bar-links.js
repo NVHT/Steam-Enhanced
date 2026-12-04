@@ -121,14 +121,7 @@
   function onMoreClick(event) {
     const button = event.currentTarget;
     event.stopPropagation();
-    if (live.linksMenu && !live.linksMenu.released) {
-      live.linksMenu.release();
-      live.linksMenu = undefined;
-      return;
-    }
-    const items = itemsOf(linksIn(sectionOf(button)));
-    if (!items.length || !SE.layer?.menu) return;
-    live.linksMenu = SE.layer.menu(items, placeBy(button), { owner: button }) || undefined;
+    ns.toggleMenu('linksMenu', button, () => itemsOf(linksIn(sectionOf(button))));
   }
 
   function placeLinks() {

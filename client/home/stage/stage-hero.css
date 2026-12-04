@@ -39,15 +39,12 @@
    */
   padding: var(--se-space-5) var(--se-space-5) clamp(14px, 1cqw, 24px);
   color: var(--se-text);
-  font-family: var(--se-font);
 }
 
 /* The art: the whole first view, running on behind the tray, fading into the page */
 .se-hs-art {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
+  inset: 0 0 auto;
   height: var(--se-hs-vh, 100%);
   overflow: hidden;
   z-index: var(--se-z-under);
@@ -110,7 +107,8 @@
   animation: se-hs-push 26s var(--se-ease-inout) infinite alternate;
 }
 
-.se-hs-stage[data-se-hs-idle] .se-hs-hero {
+.se-hs-stage[data-se-hs-idle] .se-hs-hero,
+.se-hs-stage[data-se-hs-idle] .se-ach-shine i {
   animation-play-state: paused;
 }
 
@@ -434,10 +432,6 @@
   height: var(--se-hs-stat-icon);
 }
 
-.se-hs-stage[data-se-hs-idle] .se-ach-shine i {
-  animation-play-state: paused;
-}
-
 /* The button: PLAY (or INSTALL) as on the game page */
 .se-hs-actions {
   display: flex;
@@ -448,7 +442,6 @@
   height: clamp(52px, calc(4 * var(--se-hs-u)), 84px);
   border: 0;
   border-radius: clamp(var(--se-radius-md), calc(.67 * var(--se-hs-u)), 16px);
-  font-family: var(--se-font);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -589,7 +582,6 @@
   border-radius: clamp(var(--se-radius-sm), calc(.5 * var(--se-hs-u)), var(--se-radius-md));
   background: none;
   text-align: start;
-  font-family: var(--se-font);
   cursor: pointer;
 }
 
@@ -872,18 +864,16 @@
   .se-hs-grade,
   .se-hs-art::after,
   .se-hs-board,
-  .se-hs-title {
-    transition: none;
-  }
-  .se-hs-layer[data-on] .se-hs-hero,
-  .se-hs-shot[data-on] {
-    animation: none;
-  }
+  .se-hs-title,
   .se-hs-hero,
   .se-hs-layer::before,
   .se-hs-shot,
   .se-hs-video {
     transition: none;
+  }
+  .se-hs-layer[data-on] .se-hs-hero,
+  .se-hs-shot[data-on] {
+    animation: none;
   }
   .se-hs-prog {
     display: none;

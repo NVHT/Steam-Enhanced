@@ -198,13 +198,8 @@
     return Array.isArray(shown) && !shown.includes(name);
   };
 
-  const detailsOf = (app) => {
-    try {
-      return app ? SE.libraryArt?.()?.GetAppDetails?.(app) || null : null;
-    } catch {
-      return null; /* Steam's store changed: the band waits for the cap */
-    }
-  };
+  // null when Steam's store changed: the band waits for the cap
+  const detailsOf = (app) => (app && SE.run(() => SE.libraryArt?.()?.GetAppDetails?.(app))) || null;
 
   // What this session knows of a game's page, while the window is as wide as it was then
   function seenNow(app) {

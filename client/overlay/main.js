@@ -1,12 +1,12 @@
 /*
- * Overlay: fitting to the screen, start, `debug()` and the API (`destroy()`).
+ * Overlay: fitting to the screen, start and the API (`destroy()`).
  *
  * Part of client/overlay/ (see context.js).
  */
 ((SE) => {
   const ns = window.__seOverlayParts;
   if (!ns) return;
-  const { ATTR, LOGO_ATTR, SCROLL_ATTR, SEL, TICK_MS, VIEW_ATTR, WINDOW_TICK_MS, achievementsCache, applyBackdrops, applyTrim, buildCard, caches, centerWidgets, checkNewScreenshot, contextWindows, enabled, flushSave, friendStore, friendsInGame, guidesCache, newsCache, notes, notesStore, readStats, recentCache, renderOverview, renderTabs, renderTime, replacedButtons, resolveAchievementStore, resolveGameplayApi, resolveGuidesApi, root, scheduleRender, screenshotsApi, screenshotsCache, setStat, setText, setView, shotAppId, shotUrl, syncToolbar, toolButtons, windowsDebug } = ns;
+  const { ATTR, LOGO_ATTR, SCROLL_ATTR, SEL, TICK_MS, VIEW_ATTR, WINDOW_TICK_MS, achievementsCache, applyBackdrops, applyTrim, buildCard, caches, centerWidgets, checkNewScreenshot, enabled, flushSave, friendStore, friendsInGame, guidesCache, newsCache, readStats, recentCache, renderOverview, renderTabs, renderTime, replacedButtons, root, scheduleRender, screenshotsCache, setStat, setText, setView, syncToolbar } = ns;
   const { live } = ns;
 
   /* ---------- Fit to the screen ---------- */
@@ -137,89 +137,7 @@
   const windowLoop = SE.poll(() => enabled() && centerWidgets(), WINDOW_TICK_MS);
   SE.run(prefetch);
 
-  // Method and field names of the stores the next views would use.
-  const namesOf = (obj) => {
-    const names = new Set();
-    for (let p = obj, depth = 0; p && p !== Object.prototype && depth < 4; p = Object.getPrototypeOf(p), depth++) {
-      for (const name of Object.getOwnPropertyNames(p)) names.add(name);
-    }
-    return [...names].filter(name => name !== 'constructor').slice(0, 150);
-  };
-  // An object's names plus, for each array field, the fields of its first item
-  // (e.g. a chat's message list).
-  const shapeOf = (obj) => {
-    if (!obj) return null;
-    const arrays = {};
-    for (const name of namesOf(obj)) {
-      const value = SE.run(() => obj[name]);
-      const first = Array.isArray(value) ? value[0] : null;
-      if (first && typeof first === 'object') arrays[name] = namesOf(first).slice(0, 40);
-    }
-    return { names: namesOf(obj), arrays };
-  };
-
-  // Identifiers mentioning notes in Steam's code: method and store names survive minifying.
-  const noteNames = () => {
-    const found = new Set();
-    for (const req of SE.requires()) {
-      for (const id of Object.keys(req.m || {})) {
-        const src = SE.run(() => Function.prototype.toString.call(req.m[id])) || '';
-        if (!/Notes?/.test(src)) continue;
-        for (const [name] of src.matchAll(/\b[A-Za-z_]*Notes?[A-Za-z_]*\b/g)) {
-          if (name.length > 5 && found.size < 120) found.add(name);
-        }
-      }
-    }
-    return [...found];
-  };
-
-  const discover = () => {
-    const win = contextWindows()[0];
-    return {
-      remotePlay: shapeOf(SE.run(() => win.RemotePlayStore_SteamUI)),
-      controllerConfigurator: namesOf(SE.run(() => win.controllerConfiguratorStore)),
-      controller: namesOf(SE.run(() => win.ControllerStore)),
-      notes: noteNames(),
-    };
-  };
-
-  // `__seOverlay.debug()` in the SP Overlay DevTools: what each section has
-  // and why a hidden one is empty.
-  const debug = () => {
-    const appid = readStats().appid;
-    const report = {
-      appid,
-      achievements: resolveAchievementStore() ? 'AchievementStore' : achievementsCache.inspect(appid),
-      friendsInGame: appid ? friendsInGame(appid).length : 0,
-      recentPlayers: { ...recentCache.inspect(appid), missingParts: resolveGameplayApi.missing() },
-      screenshots: {
-        ...screenshotsCache.inspect(appid),
-        methods: Object.keys(screenshotsApi() || {}),
-        sampleFields: live.shotSample ? Object.keys(live.shotSample) : null,
-        sampleAppId: live.shotSample ? shotAppId(live.shotSample) : null,
-        sampleUrl: live.shotSample ? shotUrl(live.shotSample) : null,
-      },
-      guides: {
-        ...guidesCache.inspect(appid),
-        serviceError: live.guidesServiceError,
-        serviceResults: live.guidesRaw,
-        missingParts: resolveGuidesApi.missing(),
-      },
-      news: newsCache.inspect(appid),
-      // For the Remote Play, Notes and Controller views.
-      toolbar: [...document.querySelectorAll(SEL.toolbarButton)].map(b => [...b.classList].filter(c => /^[A-Z]/.test(c) && c !== 'ToolbarButton' && c !== 'DialogButton')),
-      toolButtons: Object.fromEntries(Object.entries(toolButtons).map(([id, t]) => [id, !!t.current()])),
-      discovery: discover(),
-      notes: { store: !!notesStore(), state: { ...notes, list: notes.list?.length ?? null } },
-      controllerSample: live.controllerSample && namesOf(live.controllerSample),
-      windows: windowsDebug(),
-    };
-    return report; // the caller logs or copies it
-
-  };
-
   window.__seOverlay = {
-    debug,
     destroy() {
       loop.disconnect();
       windowLoop.disconnect();
@@ -240,5 +158,5 @@
     },
   };
 
-  Object.assign(ns, { namesOf, sync, updateScrollHint });
+  Object.assign(ns, { sync, updateScrollHint });
 })(window.__se);

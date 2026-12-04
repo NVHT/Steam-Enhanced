@@ -297,7 +297,6 @@
   border-radius: var(--se-radius-menu) !important;
   background: var(--se-surface) !important;
   box-shadow: var(--se-shadow-pop) !important;
-  font-family: var(--se-font);
 }
 
 /* Summary: what the list shows, then the menu's divider */

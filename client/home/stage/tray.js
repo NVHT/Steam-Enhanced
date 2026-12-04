@@ -6,7 +6,7 @@
 ((SE) => {
   const ns = window.__seHomeStageParts;
   if (!ns) return;
-  const { collectionStore, onImgError, onImgLoad } = ns;
+  const { collectionStore } = ns;
   const { run } = SE;
 
   const own = new Map();
@@ -25,32 +25,21 @@
       el.className = `se-hs-own ${cls}`;
       entry = { el, sig: '', key, apps: [] };
       build(el, entry);
-      el.addEventListener('error', onImgError, true);
-      el.addEventListener('load', onImgLoad, true);
+      el.addEventListener('error', SE.art.onError, true);
+      el.addEventListener('load', SE.art.onLoad, true);
       own.set(row, entry);
     }
     if (entry.el.parentElement !== row) row.appendChild(entry.el);
     return entry;
   }
 
-  function dropOwn(row) {
-    const e = own.get(row);
-    if (e) forgetGrids(e.el);
-    e?.el.remove();
-    own.delete(row);
-  }
-
   function dropAllOwn(keep) {
-    for (const [row, e] of [...own]) {
+    for (const e of own.values()) {
       forgetGrids(e.el);
-      if (keep) {
-        e.el.remove();
-        own.delete(row);
-        spare.set(e.key, e);
-      } else {
-        dropOwn(row);
-      }
+      e.el.remove();
+      if (keep) spare.set(e.key, e);
     }
+    own.clear();
     if (!keep) spare.clear();
   }
 
@@ -64,25 +53,20 @@
    * never by the tiles a fit writes, so a fit can't feed back into the observer.
    */
   const fitted = new Map(); // grid → { box, f }; box null until its first entry
-  const readBox = (grid) => ({ W: grid.clientWidth, H: grid.clientHeight });
-  const gridSizes = typeof ResizeObserver === 'function'
-    ? new ResizeObserver((entries) => {
-      for (const { target, contentRect } of entries) {
-        const kept = fitted.get(target);
-        if (!kept) continue;
-        const box = { W: Math.round(contentRect.width), H: Math.round(contentRect.height) };
-        if (box.W === kept.box?.W && box.H === kept.box?.H) continue;
-        kept.box = box;
-        kept.f.fit(kept.f.entry, box);
-      }
-    })
-    : null;
+  const gridSizes = new ResizeObserver((entries) => {
+    for (const { target, contentRect } of entries) {
+      const kept = fitted.get(target);
+      if (!kept) continue;
+      const box = { W: Math.round(contentRect.width), H: Math.round(contentRect.height) };
+      if (box.W === kept.box?.W && box.H === kept.box?.H) continue;
+      kept.box = box;
+      kept.f.fit(kept.f.entry, box);
+    }
+  });
   function fitGrids(fits) {
     for (const f of fits) {
       if (!f.grid) {
         f.fit(f.entry, { W: 0, H: 0 });
-      } else if (!gridSizes) {
-        f.fit(f.entry, readBox(f.grid));
       } else {
         const kept = fitted.get(f.grid);
         if (!kept) gridSizes.observe(f.grid); // its first entry fits it
@@ -94,7 +78,7 @@
   // A panel leaves the board: stop observing its grid (a spare one is read afresh when back)
   function forgetGrids(el) {
     for (const grid of el.querySelectorAll('.se-news-track')) {
-      gridSizes?.unobserve(grid);
+      gridSizes.unobserve(grid);
       fitted.delete(grid);
     }
   }
@@ -133,6 +117,6 @@
   }
 
   Object.assign(ns, {
-    clearMarks, dropAllOwn, dropOwn, fitGrids, mark, ownPanel, scrollerOf, userCollections,
+    clearMarks, dropAllOwn, fitGrids, mark, ownPanel, scrollerOf, userCollections,
   });
 })(window.__se);

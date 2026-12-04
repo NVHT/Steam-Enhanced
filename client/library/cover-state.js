@@ -29,7 +29,6 @@
   const PRELOAD = 10;
   const COMING_SOON = 13;
   const covers = new Map(); // a cover → { app, chip, release: the top chip, banner: Steam's }
-  const chipCover = new WeakMap(); // a status chip → its cover's entry
   const TIPS = { ready: 'Play', install: 'Install' };
   // A cover's tips open off its top or bottom edge, whichever their chip sits on: its hover card
   // opens beside it at its height (on the rail's side for tips, client/header/header-tooltips.js,
@@ -62,11 +61,6 @@
     if (active) queued.add(active);
     const percent = Number(feed?.overview?.overall_percent_complete);
     return { queued, active, percent: Number.isFinite(percent) ? percent : null };
-  };
-
-  const stateOf = (app, queue) => {
-    if (queue.queued.has(app.appid)) return 'update';
-    return SE.isInstalled(app) ? 'ready' : 'install';
   };
 
   const chipFor = (box) => {
@@ -119,9 +113,9 @@
       cover.release = null;
     }
     const banner = release ? bannerOf(box) : null;
-    if (cover.banner && cover.banner !== banner) cover.banner.removeAttribute(HIDDEN);
+    if (cover.banner !== banner) SE.unmark(cover.banner, HIDDEN);
     cover.banner = banner;
-    banner?.setAttribute(HIDDEN, '');
+    SE.mark(banner, HIDDEN);
   };
 
   // The Status chips and Release chips settings (client/shared/settings/settings.js); off: no mark of the
@@ -144,24 +138,20 @@
     const releases = showRelease();
     const dim = dimUninstalled();
     for (const [box, cover] of covers) {
-      SE.attr(box, UNINSTALLED, dim && cover.app && !SE.isInstalled(cover.app) ? '' : null);
+      const installed = cover.app && SE.isInstalled(cover.app); // read once a pass: it copies Steam's per-client data
+      SE.attr(box, UNINSTALLED, dim && cover.app && !installed ? '' : null);
       if (!cover.app) continue;
       const release = releaseOf(cover.app);
       // A game still to come has nothing to play or install yet: no status chip
       if (status && release?.kind !== 'soon') {
-        if (!cover.chip?.isConnected) {
-          cover.chip = chipFor(box);
-          chipCover.set(cover.chip, cover);
-        }
-        const state = stateOf(cover.app, queue);
+        if (!cover.chip?.isConnected) cover.chip = chipFor(box);
+        const state = queue.queued.has(cover.app.appid) ? 'update' : installed ? 'ready' : 'install';
         SE.attr(cover.chip, 'data-state', state);
         SE.attr(cover.chip, 'data-se-tip', TIPS[state] || null);
         // The game downloading now (data-active): with chips on hover, its chip alone stays at rest
         const active = cover.app.appid === queue.active;
         SE.attr(cover.chip, 'data-active', active ? '' : null);
-        const progress = active && queue.percent != null ? `${queue.percent}%` : null;
-        if (progress) cover.chip.style.setProperty('--se-chip-progress', progress);
-        else cover.chip.style.removeProperty('--se-chip-progress');
+        SE.cssVar(cover.chip, '--se-chip-progress', active && queue.percent != null ? `${queue.percent}%` : null);
       } else if (cover.chip) {
         cover.chip.remove();
         cover.chip = null;
@@ -184,7 +174,7 @@
    */
   const onClick = (event) => {
     const chip = event.target.closest?.(`.${CHIP}`);
-    const app = chip && chipCover.get(chip)?.app;
+    const app = chip && covers.get(chip.parentElement)?.app; // a chip sits in its cover's box
     if (!app) return;
     const state = chip.getAttribute('data-state');
     if (state !== 'ready' && state !== 'install') return;

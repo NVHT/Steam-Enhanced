@@ -84,7 +84,8 @@
     SE.attr(root, ROOT, named ? 'saved' : 'unsaved');
     // A saved group's Leave shows as its icon alone (group-settings.css): its name on hover
     const leave = named ? nav.querySelector('.SVGIcon_ExitIcon')?.parentElement : null;
-    if (leave && !leave.title) leave.title = leave.textContent.trim();
+    const titled = Boolean(leave && !leave.title); // its title is ours to take back
+    if (titled) leave.title = leave.textContent.trim();
 
     // Pages swap and rows load: the rows get theirs. The window keeps Steam's size; the page
     // scrolls under the head (group-settings.css)
@@ -101,7 +102,7 @@
           delete cell.dataset.seLeft;
           cell.removeAttribute('title');
         }
-        if (leave) leave.removeAttribute('title');
+        if (titled) leave.removeAttribute('title');
         unhead();
         art?.remove();
         SE.unmark(root, ROOT);

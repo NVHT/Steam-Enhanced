@@ -16,7 +16,7 @@
   --se-chat-avatar: 36px;
   --se-chat-row-hover: color-mix(in srgb, var(--se-hover) 40%, var(--se-sidebar));
   --se-chat-body: color-mix(in srgb, var(--se-text) 80%, var(--se-text-dim));
-  font-family: var(--se-font);
+  font-family: var(--se-font); /* the dock's chat popup gets no core/font.css */
 }
 
 .multiChatDialog[data-se-chat] .chatDialogs,
@@ -334,9 +334,6 @@
 }
 
 /* Status rings: blue online, faded blue away, green in game, gray offline (the friends list's) */
-.multiChatDialog[data-se-chat] .online,
-.multiChatDialog[data-se-chat] .awayOrSnooze,
-.multiChatDialog[data-se-chat] .ingame,
 .multiChatDialog[data-se-chat] .offline {
   --se-chat-ring: var(--se-border-strong);
 }

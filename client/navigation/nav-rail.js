@@ -139,45 +139,24 @@
     },
   };
 
-
-  function currentRoutePath() {
-    try {
-      return mainWindow()?.LocationPathName || '';
-    } catch {
-      return '';
-    }
-  }
+  const currentRoutePath = () => SE.run(() => mainWindow()?.LocationPathName) || '';
 
   const browserManager = () => SE.global('MainWindowBrowserManager');
 
-  function currentBrowserURL() {
+  const currentBrowserURL = () => SE.run(() => {
     const manager = browserManager();
-    try {
-      return manager?.m_URLRequested || manager?.m_URL || '';
-    } catch {
-      return '';
-    }
-  }
+    return manager?.m_URLRequested || manager?.m_URL;
+  }) || '';
 
   function navigateToLibraryRoute(route) {
     if (goLibrary(route)) return true;
-    try {
-      window.SteamClient?.URL?.ExecuteSteamURL('steam://nav/library');
-    } catch { /* Steam's window API refused (window closed or call missing): nothing to do */ }
+    SE.run(() => window.SteamClient?.URL?.ExecuteSteamURL('steam://nav/library')); // a refusal: nothing to do
     return false;
   }
 
   function activateTarget(target) {
     if (target.route) navigateToLibraryRoute(target.route);
     else if (target.url) SE.openPage(target.url); // client/shared/open-page.js
-  }
-
-  function findRetainedPopupMenu(fiber) {
-    for (let hook = fiber?.memoizedState; hook; hook = hook.next) {
-      const value = hook.memoizedState?.current;
-      if (value?.Show && value?.Hide && 'ReactElement' in value) return value;
-    }
-    return undefined;
   }
 
   function suppressShow(menu) {
@@ -220,13 +199,14 @@
     createWraps.set(manager, { original, wrapped });
   }
 
+  // The page icon's SuperNav component, which renders its menu
+  const superNavFiber = (node) => SE.fromProps(node, 15, (p, f) => (p.bSuperNavBehavior ? f : null));
+
   function suppressSuperNavDropdown(node) {
-    for (let fiber = SE.fiber(node), depth = 0; fiber && depth < 15; fiber = fiber.return, depth++) {
-      if (!fiber.memoizedProps?.bSuperNavBehavior) continue;
-      watchMenuCreation(fiber);
-      suppressShow(findRetainedPopupMenu(fiber) || fiber.memoizedProps?.refPopupMenu?.current);
-      return;
-    }
+    const fiber = superNavFiber(node);
+    if (!fiber) return;
+    watchMenuCreation(fiber);
+    suppressShow(window.__seSteamMenuParts?.retainedMenu?.(fiber) || fiber.memoizedProps?.refPopupMenu?.current);
   }
 
   /*
@@ -249,12 +229,7 @@
   }
 
   /* The props Steam renders a page icon's SuperNav menu from (its menuItems among them) */
-  function superNavProps(node) {
-    for (let fiber = SE.fiber(node), depth = 0; fiber && depth < 15; fiber = fiber.return, depth++) {
-      if (fiber.memoizedProps?.bSuperNavBehavior) return fiber.memoizedProps;
-    }
-    return null;
-  }
+  const superNavProps = (node) => superNavFiber(node)?.memoizedProps || null;
 
   /*
    * Steam's Restore Game Backup dialog (what the Steam menu's row opened): the backup module's
@@ -271,11 +246,7 @@
   /* Steam's Games menu items, read off its (hidden) menu-bar button */
   function gamesMenuItems() {
     const button = document.querySelector(`.${C.RootMenuBar} .${C.RootMenuButton}[data-se-icon="games"]`);
-    for (let fiber = SE.fiber(button), depth = 0; fiber && depth < 15; fiber = fiber.return, depth++) {
-      const props = fiber.memoizedProps;
-      if (props?.title === 'Games Root Menu' && Array.isArray(props.menuItems)) return props.menuItems;
-    }
-    return null;
+    return SE.fromProps(button, 15, (p) => (p.title === 'Games Root Menu' && Array.isArray(p.menuItems) ? p.menuItems : null)) || null;
   }
 
   // What a Steam menu item does: a route (the library's pages), a steamURL (a Store or Community
@@ -432,16 +403,20 @@
   }
   const onNavLeave = () => menuHover.cancel();
 
+  const unbindNav = (node) => {
+    node.removeEventListener('click', onNavClick, true);
+    node.removeEventListener('contextmenu', onNavContext, true);
+    node.removeEventListener('pointerenter', onNavEnter);
+    node.removeEventListener('pointerleave', onNavLeave);
+  };
+
   function bindNavItems() {
     for (const key of Object.keys(NAV_ITEMS)) {
       if (NAV_ITEMS[key].items) continue; // Games: a button at the rail's foot (header-actions.js)
       const node = document.querySelector(`.${C.SuperNavBar} .se-menu-icon[data-se-icon="${key}"]`);
       const prev = navNodes.get(key);
       if (node !== prev) {
-        prev?.removeEventListener('click', onNavClick, true);
-        prev?.removeEventListener('contextmenu', onNavContext, true);
-        prev?.removeEventListener('pointerenter', onNavEnter);
-        prev?.removeEventListener('pointerleave', onNavLeave);
+        if (prev) unbindNav(prev);
         if (node) {
           node.addEventListener('click', onNavClick, true);
           node.addEventListener('contextmenu', onNavContext, true);
@@ -495,10 +470,7 @@
     closeNavMenu();
     menuHover.cancel();
     for (const node of navNodes.values()) {
-      node.removeEventListener('click', onNavClick, true);
-      node.removeEventListener('contextmenu', onNavContext, true);
-      node.removeEventListener('pointerenter', onNavEnter);
-      node.removeEventListener('pointerleave', onNavLeave);
+      unbindNav(node);
       node.removeAttribute('aria-haspopup');
     }
     navNodes.clear();

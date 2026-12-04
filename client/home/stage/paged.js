@@ -14,6 +14,10 @@
  *                                       its addresses (item.art) are; onMove() before any is moved
  *   ns.paged.toStart(entry)             back to page 1, at once
  *   ns.paged.drop()                     destroy(): every observer let go
+ *   ns.paged.restartOn(entry, key)      back to page 1 when key (the panel's settings) changed since last
+ * And the sizes the panels share: rowsMost(rows, px) (rows down, more in a portrait window: one per
+ * px of its height, twice rows at least), height(rows, row, gap) (rows' block), fits(H, row, gap)
+ * (the whole rows H holds), and ON_OFF / switches(kinds): a panel setting's On and Off choices.
  */
 ((SE) => {
   const ns = window.__seHomeStageParts;
@@ -29,10 +33,12 @@
     `<button type="button" class="se-news-page" data-dir="1" aria-label="${SE.esc(next)}" hidden></button>${ns.panelMenuButton(title)}</div>` +
     '<div class="se-news-track"></div>';
 
+  const pagesOf = (entry) => Math.ceil((entry.total || 0) / (entry.perPage || 1));
+
   // The count, and the page showing; none for a single page
   function paint(entry) {
     SE.setText(entry.el.querySelector('.se-hs-ncount'), String(entry.total || ''));
-    const pages = Math.ceil((entry.total || 0) / (entry.perPage || 1));
+    const pages = pagesOf(entry);
     const page = Math.min(entry.page || 1, Math.max(1, pages));
     const at = entry.el.querySelector('.se-hs-nat');
     at.hidden = pages < 2;
@@ -52,7 +58,7 @@
     return (e) => {
       // A sideways wheel scrolls the track itself; with Ctrl it's the window's zoom
       if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-      const pages = Math.ceil((entry.total || 0) / (entry.perPage || 1));
+      const pages = pagesOf(entry);
       if (pages < 2 || !entry.pitch) return;
       e.preventDefault();
       const { timeStamp: now } = e;
@@ -198,5 +204,16 @@
 
   const drop = () => [...watched.keys()].forEach(unwatch);
 
-  ns.paged = { html, wire, onClick, place, drawn, fill, toStart, drop };
+  function restartOn(entry, key) {
+    if (entry.restartKey !== undefined && entry.restartKey !== key) toStart(entry);
+    entry.restartKey = key;
+  }
+
+  const rowsMost = (rows, px) => (innerHeight > innerWidth ? Math.max(rows * 2, Math.floor(innerHeight / px)) : rows);
+  const height = (rows, row, gap) => rows * row + (rows - 1) * gap;
+  const fits = (H, row, gap) => Math.max(1, Math.floor((H + 1 + gap) / (row + gap)));
+  const ON_OFF = [['on', 'On'], ['off', 'Off']];
+  const switches = (kinds) => Object.fromEntries(Object.keys(kinds).map((kind) => [kind, ON_OFF]));
+
+  ns.paged = { html, wire, onClick, place, drawn, fill, toStart, drop, restartOn, rowsMost, height, fits, ON_OFF, switches };
 })(window.__se);

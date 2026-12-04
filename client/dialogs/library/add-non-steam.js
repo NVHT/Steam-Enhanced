@@ -77,9 +77,7 @@
 
   const clean = (text) => String(text ?? '').replace(/\s+/g, ' ').trim();
 
-  const { el } = SE;
-
-  const { setText } = SE;
+  const { el, setText } = SE;
 
   const { icon } = SE.icons(ICONS);
 
@@ -574,7 +572,7 @@
           continue;
         }
         visible.push(row);
-        const letter = sort.key === 'name' ? groupOf(appOf(row)?.strAppName ?? row.querySelector(`:scope > ${C.name}`)?.textContent) : null;
+        const letter = sort.key === 'name' ? groupOf(rowInfo.get(row)?.name ?? row.querySelector(`:scope > ${C.name}`)?.textContent) : null;
         SE.attr?.(row, 'data-se-letter', letter && letter !== previous ? letter : null);
         previous = letter;
       }
@@ -684,8 +682,6 @@
 
     const nodes = [tools, empty, summary];
     return {
-      root,
-      update,
       destroy() {
         for (const fn of cleanups.splice(0)) attempt(fn);
         for (const node of nodes) node.remove();

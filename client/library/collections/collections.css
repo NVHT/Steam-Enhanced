@@ -145,11 +145,6 @@
   color: var(--se-text-strong);
 }
 
-.se-cb-back:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /* The name: Steam's CollectionName / Your collections' Label */
 [data-se-cbanner] ._2oJt3qYLAqr6xMjnpmBFLN:not(#se-none),
 [data-se-cbanner] ._3ONu7-h8EhRcUI72YoSVbD:not(#se-none) {
@@ -404,11 +399,6 @@
   cursor: default;
 }
 
-.se-cb-chip:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /* Controls on the right: the theme's (view switch …) and Steam's sort bar beside them */
 .se-cb-ctrl {
   position: absolute;
@@ -442,6 +432,7 @@
 
 [data-se-cpage="collection"] .rz1mrOnj9WN6UErES7qsq {
   position: static !important;
+  padding-top: var(--se-space-3);
 }
 
 [data-se-cpage="collection"] .rz1mrOnj9WN6UErES7qsq > .BpxCzVzPf5Y8EFlz5bZrP:not(#se-none) {
@@ -472,10 +463,6 @@
 [data-se-cpage="all"] > :not([data-se-cbanner]):not(.se-clist) {
   margin-left: var(--se-cb-pad);
   margin-right: var(--se-cb-pad);
-}
-
-[data-se-cpage="collection"] .rz1mrOnj9WN6UErES7qsq {
-  padding-top: var(--se-space-3);
 }
 
 /*
@@ -520,13 +507,8 @@
   margin-inline-end: calc(-1 * var(--se-space-5));
 }
 
-/* Segmented controls (.se-seg: view switch, Your collections' sort): client/shared/segmented.css */
-.se-cb-new:focus-visible,
-.se-cl-btn:focus-visible,
-.se-clist-row:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
+/* Segmented controls (.se-seg: view switch, Your collections' sort): client/shared/segmented.css.
+   Focus rings on the theme's controls: core/motion.css */
 
 .se-cb-filter {
   box-sizing: border-box;
@@ -654,8 +636,6 @@
 }
 
 .se-cc-label:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
   border-radius: var(--se-radius-xs);
 }
 
@@ -867,8 +847,6 @@
 /* A soft blur of the collection's most-played game behind the covers */
 ._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5 .akZKnBQkmOCFmiD2JWwfo:not(#se-none) {
   inset: 0;
-  top: 0;
-  left: 0;
   width: 100%;
   height: 100%;
   filter: blur(24px) saturate(1.3);
@@ -886,10 +864,6 @@
 /* Three of its covers, fanned */
 ._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5 ._3n796D6GS1fdlXhRnRUfRv:not(#se-none) {
   inset: 0;
-  left: 0;
-  right: 0;
-  top: 0;
-  bottom: 0;
   display: block;
   -webkit-mask-image: none;
   mask-image: none;
@@ -937,7 +911,6 @@
 }
 
 ._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5 ._2zbkblS0wKex2zlrf1kmkQ:nth-child(2):not(#se-none) {
-  left: 33.5%;
   transform: none;
   z-index: var(--se-z-raised-3);
 }

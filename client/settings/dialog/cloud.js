@@ -9,7 +9,6 @@
  * says saves stay on this PC.
  */
 ((SE) => {
-  window.__seSettingsCloud?.destroy();
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
@@ -35,6 +34,7 @@
   const resync = () => view?.sync();
 
   view = ns.pageView({
+    name: '__seSettingsCloud',
     route: 'cloud',
     make() {
       const hero = ns.pageHero();
@@ -90,11 +90,4 @@
       SE.attr(v.strip, 'data-empty', shown ? null : '');
     },
   });
-
-  window.__seSettingsCloud = {
-    destroy() {
-      view.destroy();
-      delete window.__seSettingsCloud;
-    },
-  };
 })(window.__se);

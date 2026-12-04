@@ -57,7 +57,6 @@
     const unfit = SE.dialogArt.fitWindow(root);
 
     return {
-      root,
       destroy() {
         unfit();
         for (const node of nodes) node?.remove();

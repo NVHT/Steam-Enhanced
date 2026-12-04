@@ -24,13 +24,9 @@
   const EMPTY = 'data-se-acct-empty';
 
   // Your account id, from the friends app of whichever window has it
-  const selfId = () => {
-    for (const owner of SE.owners()) {
-      const id = SE.run(() => owner.g_FriendsUIApp?.FriendStore?.self?.accountid);
-      if (id) return id;
-    }
-    return 0;
-  };
+  // Yours, looked up until Steam has it (each lookup walks every window), then kept
+  let ownId = 0;
+  const selfId = () => (ownId ||= SE.global('g_FriendsUIApp', (a) => a.FriendStore?.self?.accountid)?.FriendStore.self.accountid || 0);
 
   /*
    * Steam prices each Store country in one currency; a country with none of its own pays in USD.
@@ -110,9 +106,7 @@
     SE.attr(funds, EMPTY, line ? null : '');
     // The balance is the line's highlighted span ("Wallet balance: <span>$12.40</span>")
     const balance = line ? (details.querySelector('span')?.textContent || '').trim() || line : zero();
-    for (const amount of wallets.values()) {
-      if (amount.textContent !== balance) amount.textContent = balance;
-    }
+    for (const amount of wallets.values()) SE.setText(amount, balance);
     const self = String(selfId() || '');
     for (const field of page.querySelectorAll('.Field')) {
       const value = (field.querySelector('.EntryValue')?.textContent || '').trim();

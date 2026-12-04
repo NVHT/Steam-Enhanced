@@ -244,7 +244,6 @@
     sync();
 
     return {
-      root,
       destroy() {
         change.disconnect();
         for (const node of nodes) node?.remove();

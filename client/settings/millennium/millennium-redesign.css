@@ -80,11 +80,6 @@
   transform: scale(var(--se-press-scale));
 }
 
-.MillenniumSettings .se-mbtn:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 .MillenniumSettings .se-mbtn:disabled {
   opacity: .55;
   cursor: default;
@@ -123,6 +118,14 @@
   height: var(--se-hit);
   padding: 0;
   border-radius: var(--se-radius-sm);
+}
+
+/* The theme's copy button (SE.copyButton) beside the icon buttons: their size, icon and tone
+   (its hover and copied tick stay its own) */
+.MillenniumSettings .se-copy {
+  --se-copy-size: var(--se-hit);
+  --se-copy-icon: var(--se-icon-md);
+  --se-text-faint: var(--se-text-muted);
 }
 
 /* A status chip: Up to date, Update available, Errors in log … */
@@ -278,8 +281,8 @@
   transform: scale(var(--se-press-scale));
 }
 
-.MillenniumSettings .se-mpager button:focus-visible,
-.MillenniumSettings .se-bh-refresh:not(se-none):focus-visible {
+/* The pager's classless buttons: core/motion.css rings the theme's own */
+.MillenniumSettings .se-mpager button:focus-visible {
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);
 }

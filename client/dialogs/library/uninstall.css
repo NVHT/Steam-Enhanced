@@ -108,12 +108,6 @@
   stroke-linejoin: round;
 }
 
-.se-uninst svg .d {
-  fill: currentColor;
-  fill-opacity: var(--se-icon-duo);
-  stroke: none;
-}
-
 .se-uninst-disk-head {
   display: flex;
   align-items: baseline;
@@ -194,17 +188,7 @@
   margin-top: var(--se-space-5) !important;
 }
 
-/* Uninstall gets a bin. Steam's own ::before (hidden theme-wide) is reused for it. */
-[data-se-uninst] .DialogFooter .DialogButton.Primary:not(#se-none)::before {
-  content: "" !important;
-  position: static !important;
-  display: inline-block !important;
-  width: 16px !important;
-  height: 16px !important;
-  margin: calc(-1 * var(--se-space-half)) var(--se-space-2) 0 calc(-1 * var(--se-space-1)) !important;
-  vertical-align: middle;
-  opacity: 1 !important;
-  background: currentColor !important;
-  -webkit-mask: var(--se-icon-trash) center / contain no-repeat;
-  mask: var(--se-icon-trash) center / contain no-repeat;
+/* Uninstall gets a bin (drawn by dialogs-rebuilt.css) */
+[data-se-uninst] .DialogFooter .DialogButton.Primary {
+  --se-primary-icon: var(--se-icon-trash);
 }

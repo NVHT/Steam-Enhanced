@@ -42,7 +42,8 @@
   function tagAction(el, icon) {
     setAttr(el, 'data-se-dl-action', icon);
     let label = el.querySelector(':scope > .se-dl-label');
-    if (icon === 'download' && !textOf(el)) {
+    const text = textOf(el);
+    if (icon === 'download' && !text) {
       if (!label) {
         label = document.createElement('span');
         label.className = 'se-dl-label';
@@ -53,7 +54,7 @@
     } else {
       label?.remove();
     }
-    setAttr(el, 'data-se-dl-text', textOf(el) || el.querySelector(':scope > .se-dl-label') ? '1' : null);
+    setAttr(el, 'data-se-dl-text', text || label?.isConnected ? '1' : null);
     let svg = el.querySelector(':scope > svg.se-dl-icon');
     if (icon === 'clear') {
       svg?.remove();

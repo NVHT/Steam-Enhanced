@@ -442,6 +442,7 @@
   /* 32 px before the next hairline with the grid's 16 px foot margin, twice the heading's gap: a
      section reads as one block. Padding, inside the box: its span (layout.js) counts it */
   padding-bottom: var(--se-space-4);
+  position: relative; /* for the divider, below */
 }
 
 /*
@@ -449,19 +450,6 @@
  * last line, clear of the hairlines between cards (as the pairs' divider, below). The right half
  * of a pair draws the pair's own divider instead.
  */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="review"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="controller"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="mastersubincluded"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="dlc"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="additionalcontent"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="cards"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="screenshots"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"] {
-  position: relative;
-}
-
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"]::after,
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="review"]::after,
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="controller"]::after,
@@ -676,7 +664,8 @@
   order: 18;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="additionalcontent"] {
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="additionalcontent"],
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"] {
   order: 19;
 }
 
@@ -686,14 +675,6 @@
 
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="screenshots"] {
   order: 21;
-}
-
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"] {
-  order: 19;
-}
-
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="community"] {
-  order: 40;
 }
 
 ._1sZgBDTw5NH-yuVDZK1SUU ._3yTl3RiWfo-Itg-xp967wP {
@@ -707,10 +688,9 @@
   margin: 0 !important;
 }
 
-/* The feed, its summary and community are not boxed: open on the page, like the band */
+/* The feed and its summary are not boxed: open on the page, like the band */
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="activity"] > ._2r4TK4BAuU-J4FuF_O7v_5 > ._31ptFGGMZrSQc5BCX1e5lm:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="activityrollup"] > ._2r4TK4BAuU-J4FuF_O7v_5 > ._31ptFGGMZrSQc5BCX1e5lm:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="community"] > ._2r4TK4BAuU-J4FuF_O7v_5 > ._31ptFGGMZrSQc5BCX1e5lm:not(#se-none) {
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="activityrollup"] > ._2r4TK4BAuU-J4FuF_O7v_5 > ._31ptFGGMZrSQc5BCX1e5lm:not(#se-none) {
   background: none !important;
   box-shadow: none !important;
   border-radius: 0 !important;
@@ -718,8 +698,7 @@
 }
 
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="activity"] > ._2r4TK4BAuU-J4FuF_O7v_5 > ._31ptFGGMZrSQc5BCX1e5lm > ._5uvIN6jXDXzzck59F-nhv:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="activityrollup"] > ._2r4TK4BAuU-J4FuF_O7v_5 > ._31ptFGGMZrSQc5BCX1e5lm > ._5uvIN6jXDXzzck59F-nhv:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="community"] > ._2r4TK4BAuU-J4FuF_O7v_5 > ._31ptFGGMZrSQc5BCX1e5lm > ._5uvIN6jXDXzzck59F-nhv:not(#se-none) {
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="activityrollup"] > ._2r4TK4BAuU-J4FuF_O7v_5 > ._31ptFGGMZrSQc5BCX1e5lm > ._5uvIN6jXDXzzck59F-nhv:not(#se-none) {
   padding: 0 !important;
 }
 

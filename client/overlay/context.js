@@ -17,7 +17,7 @@
  * Steam draws Game Overview in a separate popup window,
  * so its DOM is never moved here. The sections read the same Steam data
  * instead. Every section hides itself when its data is missing or Steam does
- * not answer; `__seOverlay.debug()` in the overlay's DevTools says why.
+ * not answer.
  * Everything re-syncs on a slow poll, so React re-renders and token edits are
  * picked up. Data also loads in the background while the overlay is hidden,
  * so the column is filled the moment it opens.
@@ -35,7 +35,7 @@
  * - notes.js         the Notes view
  * - browser.js       the Browser and Settings views
  * - achievements.js  the full achievements list
- * - main.js          fitting to the screen, start, debug() and the API (destroy())
+ * - main.js          fitting to the screen, start and the API (destroy())
  */
 ((SE) => {
   const ns = (window.__seOverlayParts = { live: {} });
@@ -45,10 +45,6 @@
   live.ui = null;
   live.view = 'overview'; // main.js sets the "Opens on" view as the overlay opens
   live.instance = null;
-  live.shotSample = null;
-  live.guidesServiceError = null;
-  live.guidesRaw = null;
-  live.controllerSample = null;
 
   window.__seOverlay?.destroy();
 

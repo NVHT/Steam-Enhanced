@@ -71,7 +71,6 @@
     const h = hub();
     return h.entries.find(e => e.id === h.active && !e.done) || null;
   };
-  const openEntries = () => hub().entries.filter(e => !e.done);
   const isStage = () => hub().stage === window;
   const elapsed = (h) => Math.max(0, (h.pausedAt || Date.now()) - h.startedAt);
 
@@ -313,10 +312,7 @@
     // startCompact installed (main.js destroy()'s compact lines)
     window.__seToasts = {
       destroy() {
-        live.compactWatcher?.disconnect();
-        ns.uninstallCentre();
-        ns.root.removeAttribute(ns.COMPACT_ATTR);
-        for (const el of document.querySelectorAll(`.${ns.EYEBROW}`)) el.remove();
+        ns.stopCompact();
         delete window.__seToasts;
       },
     };
@@ -348,5 +344,5 @@
     }
   }
 
-  Object.assign(ns, { activeEntry, add, alive, byKey, closed, elapsed, entryById, finish, history, hub, isStage, notify, openEntries, pendingKeys, play, register, skipped, slotFor, sync, wake });
+  Object.assign(ns, { activeEntry, add, advance, alive, byKey, closed, elapsed, entryById, finish, history, hub, isStage, notify, pendingKeys, play, register, skipped, sync, wake });
 })(window.__se);

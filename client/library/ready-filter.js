@@ -36,19 +36,19 @@
   // A shelf header's play icon: Steam's tooltip box (tool-tip-source) around its plain-class icon
   const shelfIcon = (header) => header.querySelector(':scope > * > svg.SVGIcon_ReadyToPlay')?.parentElement || null;
 
+  // true when el was marked just now
   const mark = (el) => {
-    if (!el || el.hasAttribute(MARK)) return;
+    if (!el || el.hasAttribute(MARK)) return false;
     el.setAttribute(MARK, '');
     el.setAttribute('role', 'button');
     el.setAttribute('tabindex', '0');
     el.setAttribute('aria-label', LABEL);
+    return true;
   };
 
   const update = () => {
     for (const el of document.querySelectorAll(PAGE_LINE)) {
-      if (el.hasAttribute(MARK)) continue;
-      mark(el);
-      el.setAttribute(TIP_ATTR, TIP);
+      if (mark(el)) el.setAttribute(TIP_ATTR, TIP);
     }
     for (const header of document.querySelectorAll(SHELF_HEADER)) mark(shelfIcon(header));
   };

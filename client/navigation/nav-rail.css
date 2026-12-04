@@ -169,18 +169,6 @@ html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo .RtSv39ZoBOySnb8XQ5hJ
   display: none !important;
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC {
-  background-color: var(--se-surface-2);
-  border-radius: var(--se-radius-sm);
-}
-
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC:hover {
-  background-color: var(--se-hover);
-  --se-text-faint: var(--se-text-muted);
-  --se-label-color: var(--se-text-muted);
-  --se-offline: var(--se-text-muted);
-}
-
 html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC > :first-child {
   box-sizing: border-box;
   min-width: 0;
@@ -194,37 +182,6 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs
   width: 100% !important;
   height: 100% !important;
   object-fit: cover;
-}
-
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > .se-header-actions {
-  order: 0;
-}
-
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > ._3LKQ3S_yqrebeNLF6aeiog,
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > :has(._3LKQ3S_yqrebeNLF6aeiog) {
-  order: 1;
-}
-
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > :is(._5wILZhsLODVwGfcJ0hKmJ, :has(._5wILZhsLODVwGfcJ0hKmJ:not(.se-header-action))):not(.se-header-actions):not(.se-header-action):not(._3LKQ3S_yqrebeNLF6aeiog):not(:has(._3LKQ3S_yqrebeNLF6aeiog)) {
-  order: 2;
-}
-
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > ._3mGEzzp18imtSzGPkduedi,
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > :has(.RtSv39ZoBOySnb8XQ5hJf) {
-  order: 3;
-}
-
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > .se-header-action[data-se-action="settings"] {
-  order: 4;
-}
-
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > .se-header-action[data-se-action="games"] {
-  order: 3;
-}
-
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > ._3yD46y5pd3zOGR7CzKs0mC,
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > :has(._3yD46y5pd3zOGR7CzKs0mC) {
-  order: 5;
 }
 
 /*
@@ -511,16 +468,8 @@ html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo .se-native-header-but
 html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo ._2Szzh5sKyGgnLUR870zbDE:is([data-se-menu-open], [aria-expanded="true"]):not(#se-none),
 html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo .RtSv39ZoBOySnb8XQ5hJf:is([data-se-menu-open], [aria-expanded="true"]):not(#se-none),
 html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo ._5wILZhsLODVwGfcJ0hKmJ:not(.se-header-action):not(.se-native-header-button)[aria-expanded="true"]:not(#se-none),
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo [data-se-menu-open] > .se-native-header-button:not(#se-none) {
-  background: var(--se-hover) !important;
-  --se-text-faint: var(--se-text-muted);
-  --se-label-color: var(--se-text-muted);
-  --se-offline: var(--se-text-muted);
-  color: var(--se-text-strong);
-}
-
-/* A page icon's section menu (client/navigation/nav-rail.js) lights it the same way; the
-   current page keeps its accent tint. */
+html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo [data-se-menu-open] > .se-native-header-button:not(#se-none),
+/* a page icon's section menu (nav-rail.js) the same way; the current page keeps its accent tint */
 html body.se-header-actions-ready .se-menu-icon[aria-expanded="true"]:not(#se-none) {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);

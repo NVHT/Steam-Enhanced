@@ -24,9 +24,6 @@
   /* ---------- Steam's download state ---------- */
 
   const store = () => SE.global('downloadsStore', (value) => value.m_DownloadOverview !== undefined);
-  const steamDownloads = () => SE.global('SteamClient', (client) => client.Downloads)?.Downloads || null;
-  const appName = (appid) =>
-    run(() => SE.global('appStore')?.GetAppOverviewByAppID(Number(appid))?.display_name) || '';
 
   // The queue's games still to come, in queue order (SE.downloadFeed.queue; the download store
   // as a fallback)
@@ -47,7 +44,7 @@
     const appid = active || Number(items[0]?.appid) || 0;
     const queued = items.filter((item) => Number(item.appid) !== appid).length;
     if (!appid) return { appid: 0, queued: 0 };
-    const base = { appid, queued, name: appName(appid), paused: Boolean(overview?.paused) };
+    const base = { appid, queued, name: SE.gameName(appid), paused: Boolean(overview?.paused) };
     if (active) {
       return {
         ...base,
@@ -167,9 +164,8 @@
   }
 
   function togglePause() {
-    const api = steamDownloads();
     const resume = Boolean(lastState?.appid) && lastState.state !== 'downloading';
-    run(() => api?.EnableAllDownloads(resume));
+    SE.steamCall('Downloads', 'EnableAllDownloads', resume);
   }
 
   function build(container) {

@@ -15,7 +15,6 @@
  * checked button's place (ns.choiceAt).
  */
 ((SE) => {
-  window.__seSettingsLibrary?.destroy();
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
@@ -120,29 +119,17 @@
     draw,
     // Steam's switches move their On class; Display size its chosen button
     attributes: ['class', 'aria-checked'],
+    name: '__seSettingsLibrary',
+    destroy: () => unlight(),
   });
 
   // The hovered row's part lit
-  let hovered = null;
-  const onOver = (event) => {
-    const field = event.target.closest?.(`${view.PAGE} .Field`);
-    const inSize = event.target.closest?.(`${view.PAGE} .DialogControlsSection`)?.querySelector(SIZE_GROUP);
-    let key = field ? keyOf(field) : inSize ? 'size' : null;
-    if (key === 'bandwidth') key = 'community'; // both quiet the activity
-    if (key === 'performance') key = 'size'; // the covers' effects
-    if (key === hovered) return;
-    hovered = key;
-    for (const v of view.views) {
-      for (const node of v.root.querySelectorAll('[data-part]')) SE.attr(node, 'data-lit', node.dataset.part === key ? '' : null);
-    }
-  };
-  document.addEventListener('pointerover', onOver);
-
-  window.__seSettingsLibrary = {
-    destroy() {
-      view.destroy();
-      document.removeEventListener('pointerover', onOver);
-      delete window.__seSettingsLibrary;
-    },
-  };
+  const unlight = ns.lightParts(view, (target) => {
+    const field = target.closest?.(`${view.PAGE} .Field`);
+    const inSize = target.closest?.(`${view.PAGE} .DialogControlsSection`)?.querySelector(SIZE_GROUP);
+    const key = field ? keyOf(field) : inSize ? 'size' : null;
+    if (key === 'bandwidth') return 'community'; // both quiet the activity
+    if (key === 'performance') return 'size'; // the covers' effects
+    return key;
+  });
 })(window.__se);

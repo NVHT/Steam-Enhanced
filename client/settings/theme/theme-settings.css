@@ -80,8 +80,6 @@
 }
 
 .se-ts-version:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
   border-radius: var(--se-radius-xs);
 }
 
@@ -182,8 +180,7 @@
 /* The current tab's accent bar: game-properties.css, with Settings' pages' */
 
 .se-ts-tab:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: calc(-1 * var(--se-focus-offset));
+  --se-ring-offset: calc(-1 * var(--se-focus-offset)); /* the ring inside (core/motion.css) */
 }
 
 /* ---------- Page ---------- */
@@ -275,8 +272,7 @@
 }
 
 .se-ts-reset:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: calc(-1 * var(--se-focus-offset));
+  --se-ring-offset: calc(-1 * var(--se-focus-offset)); /* the ring inside (core/motion.css) */
 }
 
 /* The page's: under Steam's title bar, as the version (.se-ts-version) */
@@ -481,11 +477,6 @@
   transform: scale(var(--se-press-scale));
 }
 
-.se-ts-chip:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 .se-ts-empty {
   margin: 0;
   padding: var(--se-space-4) 0;
@@ -657,11 +648,6 @@
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
   color: var(--se-text-strong);
-}
-
-.se-ts-start:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 .se-ts-custom-groups {

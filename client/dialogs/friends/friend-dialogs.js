@@ -152,6 +152,20 @@
     return parts.join(' · ');
   }
 
+  // The window fits the rebuilt dialog now, and again on each change under node (SE.onChange's
+  // options; none watched without a node). Returns its undo
+  function fitOn(root, node, options) {
+    let unfit = SE.dialogArt.fitWindow(root, { shrink: true });
+    const change = node && SE.onChange(node, () => {
+      unfit();
+      unfit = SE.dialogArt.fitWindow(root, { shrink: true });
+    }, options);
+    return () => {
+      change?.disconnect();
+      unfit();
+    };
+  }
+
   // A group chat under a dialog's eyebrow: its face, name and line. destroy() removes it
   function chatHead(doc, group, name) {
     const head = doc.createElement('div');
@@ -161,21 +175,12 @@
     text.className = `${OURS}-text`;
     text.innerHTML = `<span class="se-dialog-name">${esc(name)}</span><span class="${OURS}-line">${esc(chatLine(group))}</span>`;
     head.append(av, text);
-    // A picture that fails to load: the initials
-    const onError = (event) => {
-      if (event.target?.tagName !== 'IMG') return;
-      const b = doc.createElement('b');
-      b.setAttribute('aria-hidden', 'true');
-      b.textContent = av.dataset.initials;
-      delete av.dataset.faces;
-      av.replaceChildren(b);
-    };
-    head.addEventListener('error', onError, true);
+    const offError = SE.initialsOnError(head, `.${OURS}-av`);
     return {
       head,
       picture,
       destroy() {
-        head.removeEventListener('error', onError, true);
+        offError();
         head.remove();
       },
     };
@@ -228,16 +233,11 @@
     SE.attr(root, ROOT, 'chat');
 
     // The window fits the rebuilt dialog, and again as the unread switch shows or hides
-    let unfit = SE.dialogArt.fitWindow(root, { shrink: true });
-    const refit = SE.onChange(root.querySelector('.DialogBody') ?? root, () => {
-      unfit();
-      unfit = SE.dialogArt.fitWindow(root, { shrink: true });
-    }, { ignore: isOurs });
+    const unfit = fitOn(root, root.querySelector('.DialogBody') ?? root, { ignore: isOurs });
 
     return {
       root,
       destroy() {
-        refit.disconnect();
         unfit();
         list.removeEventListener('change', onPick);
         unhead();
@@ -265,17 +265,7 @@
     const art = attempt(() => SE.dialogArt.friend(root.closest('.DialogContent') ?? root, player.accountid, avatar), null);
     if (art) nodes.push(art);
 
-    // A picture that fails to load: their initials
-    const onError = (event) => {
-      if (event.target?.tagName !== 'IMG') return;
-      const av = event.target.closest(`.${OURS}-av`);
-      if (!av) return;
-      const b = doc.createElement('b');
-      b.setAttribute('aria-hidden', 'true');
-      b.textContent = av.dataset.initials || '?';
-      event.target.replaceWith(b);
-    };
-    head.addEventListener('error', onError, true);
+    const offError = SE.initialsOnError(head, `.${OURS}-av`);
 
     const titled = []; // Steam's checkboxes given a title and aria-label, cleared on destroy
     if (!nickname) {
@@ -307,20 +297,14 @@
 
     // Steam sizes both windows for its own, longer dialogs: the window fits the rebuilt one, and
     // again each time the defaults switch shows or hides the events (the body's useDefaults class)
-    let unfit = SE.dialogArt.fitWindow(root, { shrink: true });
     const body = root.querySelector('.DialogBody');
-    const refit = () => {
-      unfit();
-      unfit = SE.dialogArt.fitWindow(root, { shrink: true });
-    };
-    const switched = !nickname && body ? SE.onChange(body, refit, { attributes: ['class'], ignore: isOurs }) : null;
+    const unfit = fitOn(root, !nickname && body, { attributes: ['class'], ignore: isOurs });
 
     return {
       root,
       destroy() {
-        switched?.disconnect();
         unfit();
-        head.removeEventListener('error', onError, true);
+        offError();
         // A moving background stops with the dialog
         for (const video of art?.querySelectorAll('video') || []) video.pause();
         for (const node of nodes) node.remove();

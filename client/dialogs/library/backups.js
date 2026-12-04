@@ -57,9 +57,7 @@
 
   const attempt = SE.attempt('Backups');
 
-  const { el } = SE;
-
-  const { setText } = SE;
+  const { el, setText } = SE;
 
   const { icon, setIcon } = SE.icons(ICONS);
 
@@ -181,14 +179,12 @@
   /* ---------- Views ---------- */
 
   const createView = (root, kind) => {
-    const cleanups = [];
     const nodes = [];
     let card = null;
 
     // Steps swap child lists; progress moves the bar's inline width; names change as text
     const change = SE.onChange(root, update, { attributes: ['style'], characterData: true, ignore: isOurs });
     const { schedule } = change;
-    cleanups.push(change.disconnect);
 
     const syncCard = (hint, folder) => {
       const content = root.querySelector(C.content);
@@ -284,9 +280,8 @@
     update();
 
     return {
-      root,
       destroy() {
-        for (const fn of cleanups.splice(0)) attempt(fn);
+        change.disconnect();
         card?.destroy();
         for (const node of nodes) node.remove();
         for (const name of [KIND, STEP, PICKED]) SE.unmark(root, name);

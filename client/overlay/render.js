@@ -41,8 +41,8 @@
 
   const setStat = (cell, minutes) => {
     const { value, unit } = duration(minutes);
-    const [b, small] = cell.querySelector('.se-ov-stat-value').children;
-    if (b.textContent !== value) b.textContent = value;
+    const { number, unit: small } = cell.__seStat;
+    if (number.textContent !== value) number.textContent = value;
     if (small.textContent !== unit) small.textContent = unit;
   };
 
@@ -204,8 +204,9 @@
 
   const renderTabs = (tabs, notes) => {
     for (const [id, { tab }] of tabs.tabs) {
-      tab.setAttribute('aria-pressed', String(id === live.view));
-      tab.hidden = id === 'achievements' && !live.achData?.total;
+      // Every tick: written only when changed
+      SE.attr(tab, 'aria-pressed', String(id === live.view));
+      SE.attr(tab, 'hidden', id === 'achievements' && !live.achData?.total ? '' : null);
     }
     const current = VIEWS.find(({ id }) => id === live.view);
     setText(tabs.title, current.label);

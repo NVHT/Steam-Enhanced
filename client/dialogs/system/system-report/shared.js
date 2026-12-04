@@ -20,14 +20,13 @@
  *
  * Plain scripts, listed part by part in client/loader.js and run in this order, sharing
  * window.__seSystemReportParts:
- * - shared.js  selectors, icons, categories, small helpers (copy, storage, bytes)
+ * - shared.js  selectors, categories, small helpers; icons, buttons and storage from SE.survey
  * - parse.js   reading the KeyValues report into sections, values and the spec summary
  * - view.js    the rebuilt view: highlighting, tooltips, and createView
  * - main.js    finding the dialog, building the view, the watcher and destroy()
  */
 ((SE) => {
   const ns = (window.__seSystemReportParts = {});
-  const { el } = SE;
 
   window.__seSystemReport?.destroy();
 
@@ -87,31 +86,8 @@
 
   const clean = (text) => String(text ?? '').replace(/\s+/g, ' ').trim();
 
-  // Core masks (core/icons-*.css), drawn by system-info.css (.se-sysinfo-icon) as in System Information
-  const icon = (name) => {
-    const node = el('span', 'se-sysinfo-icon');
-    node.dataset.icon = name;
-    node.setAttribute('aria-hidden', 'true');
-    return node;
-  };
-
-  const button = (className, children, onClick, label) => {
-    const node = el('button', className);
-    node.type = 'button';
-    node.append(...children);
-    if (label) node.setAttribute('aria-label', label);
-    node.addEventListener('click', onClick);
-    return node;
-  };
-
-  const copyText = (text, win) => SE.copy(text, win);
-
-  const storage = {
-    get: (key) => attempt(() => localStorage.getItem(key), null),
-    set: (key, value) => attempt(() => localStorage.setItem(key, value)),
-  };
-
-  const bytes = (count) => SE.bytes(count, { short: true });
+  // System Information's (system-info.js, listed before): the same core masks, buttons and filter marks
+  const { icon, button, highlight, storage } = SE.survey || {};
 
   /* "AudioDevices" -> "Audio device", for naming the entries of a list block */
   const singular = (key) => ns.humanize(key).replace(/ies$/, 'y').replace(/(?<!s)s$/, '');
@@ -123,7 +99,7 @@
   Object.assign(ns, {
     ACRONYM, BOOL_KEY, BUILT, CATEGORIES, CHAIN, CONTAINER, COPIED_MS, FLAG_KEY, FLAG_MIN,
     MODE_KEY, NAME_KEY, OPEN_MAX, OTHER, PLACEHOLDER, PRIVATE_KEY, ROOT, SHORT_TITLES, SPY_OFFSET,
-    TEXT, TEXT_BOX, attempt, button, bytes, clean, copyText, icon, kb,
+    TEXT, TEXT_BOX, attempt, button, clean, highlight, icon, kb,
     singular, storage, views,
   });
 })(window.__se);

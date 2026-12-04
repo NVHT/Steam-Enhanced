@@ -55,16 +55,9 @@
   let listRight = 410;
   /* The game list's header lockup (the Steam button's face while the list shows) */
   let listBrand;
-  let listBrandWidth = -1;
 
   /* The saved choice. Read once; updates go to memory and storage together */
-  let listHidden = (() => {
-    try {
-      return localStorage.getItem(HIDE_KEY) === '1';
-    } catch {
-      return false;
-    }
-  })();
+  let listHidden = SE.run(() => localStorage.getItem(HIDE_KEY)) === '1'; // unreadable storage: shown
 
   /*
    * Small windows (1000 px and under) hide the list (client/shared/window-fold.js). The
@@ -145,8 +138,7 @@
       return;
     }
     if (!listBrand) {
-      listBrand = document.createElement('span');
-      listBrand.className = 'se-list-brand';
+      listBrand = SE.el('span', 'se-list-brand');
       listBrand.setAttribute('aria-hidden', 'true');
       listBrand.innerHTML =
         '<span class="se-list-brand-mark"></span>' +
@@ -170,9 +162,9 @@
     return changed;
   }
 
+  // SE.chromeVars skips a value it already holds
   function writeListBrandWidth(width) {
-    if (!width || width === listBrandWidth) return;
-    listBrandWidth = width;
+    if (!width) return;
     SE.chromeVars.set('--se-list-brand-w', `${width}px`);
   }
 
@@ -288,10 +280,8 @@
       const viewLabel = (picker.querySelector(`.${C.ViewName}`)?.firstChild?.textContent || '').trim();
 
       if (count === null && lastViewCount === null) {
-        try {
-          const cached = localStorage.getItem(VIEW_COUNT_KEY);
-          if (cached) lastViewCount = Number(cached);
-        } catch { /* storage unreadable: the default stands */ }
+        const cached = SE.run(() => localStorage.getItem(VIEW_COUNT_KEY)); // unreadable: the default stands
+        if (cached) lastViewCount = Number(cached);
       }
       if (count === null) count = lastViewCount;
       if (count === null && viewLabel && viewLabel === gamesViewName()) {
@@ -394,7 +384,6 @@
   const TITLE_GAP = 12;
   const SEARCH_MIN = 240;
   const SEARCH_MAX = 600;
-  let titleKey = '';
 
   /*
    * The title bar's measures, from the lockup's, Steam's button's and the status buttons' rects
@@ -412,11 +401,8 @@
 
   function syncTitleBar(metrics, listVisible) {
     if (!metrics) {
-      if (titleKey) {
-        titleKey = '';
-        SE.chromeVars.set('--se-title-search-x', null);
-        SE.chromeVars.set('--se-title-search-w', null);
-      }
+      SE.chromeVars.set('--se-title-search-x', null);
+      SE.chromeVars.set('--se-title-search-w', null);
       return;
     }
     const start = listVisible ? listRight : metrics.left;
@@ -427,9 +413,6 @@
       Math.max(start + TITLE_GAP, Math.min((innerWidth - width) / 2, end - TITLE_GAP - width))
     );
 
-    const key = `${x}|${width}`;
-    if (key === titleKey) return;
-    titleKey = key;
     SE.chromeVars.set('--se-title-search-x', `${x}px`);
     SE.chromeVars.set('--se-title-search-w', `${width}px`);
   }
@@ -450,7 +433,6 @@
     geometryRead = null;
     syncTitleBar(null, false);
     placeListBrand(null);
-    listBrandWidth = -1;
     SE.chromeVars.set('--se-list-brand-w', null);
     listToggleBtn?.remove();
     topBtn?.remove();
@@ -458,9 +440,7 @@
     topScroller = null;
     SE.cssVar(document.querySelector('.se-sidebar-icons'), '--se-list-right', null);
     const account = document.querySelector(`.${C.FocusNavigationRoot_TitleBarControls} .${C.AccountMenu}`);
-    SE.attr(account, 'data-se-status', null);
-    SE.attr(account, 'data-se-name', null);
-    SE.attr(account, 'data-se-wallet', null);
+    for (const name of ['data-se-status', 'data-se-name', 'data-se-wallet']) SE.attr(account, name, null);
     SE.attr(document.querySelector(`${LIST_SELECTOR} .${C.MenuHeader}`), 'data-se-count', null);
     document.body?.classList.remove('se-list-hidden');
     document.body?.removeAttribute('data-se-list');
@@ -474,7 +454,6 @@
     },
     setViewCount,
     cleanup,
-    markGeometry,
     start() {
       addEventListener('resize', markGeometry);
       document.addEventListener('scroll', onListScroll, { capture: true, passive: true });

@@ -23,7 +23,6 @@ html[data-se-ov] .se-ov-body {
   gap: var(--se-space-3) var(--se-space-4);
   padding-top: var(--se-space-4);
   box-shadow: inset 0 1px 0 var(--se-divider);
-  font-family: var(--se-font);
 }
 
 .se-ov-drawer {
@@ -105,7 +104,6 @@ html[data-se-ov] .se-ov-exit:not(#se-none) {
   margin: 0;
   border: 0;
   border-radius: var(--se-radius-md);
-  font-family: var(--se-font);
   text-shadow: none;
   cursor: pointer;
   transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease), box-shadow var(--se-dur) var(--se-ease);
@@ -174,12 +172,6 @@ html[data-se-ov] .se-ov-exit:not(#se-none):active {
   height: 16px;
 }
 
-html[data-se-ov] .se-ov-back:focus-visible,
-html[data-se-ov] .se-ov-exit:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /* Flyout labels: each icon-only button names itself on hover or keyboard
    focus, beside the rail. */
 html[data-se-ov] :is(.se-ov-rail, .se-ov-body) > [data-tip]::before {
@@ -214,11 +206,6 @@ html[data-se-ov] :is(.se-ov-rail, .se-ov-body) > [data-tip]:is(:hover, :focus-vi
   opacity: 1;
   transform: translate(0, -50%);
   transition-delay: var(--se-dur-slow);
-}
-
-html[data-se-ov] .se-ov-tab:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 .se-ov-tab-icon {
@@ -510,11 +497,6 @@ html[data-se-ov] .se-ov-field-go:hover {
   height: 14px;
 }
 
-html[data-se-ov] .se-ov-field-go:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /* ---------- Shared controls for the tool views ---------- */
 
 .se-ov-card-row {
@@ -567,11 +549,6 @@ html[data-se-ov] .se-ov-btn:hover {
 html[data-se-ov] .se-ov-btn:disabled {
   opacity: 0.45;
   cursor: default;
-}
-
-html[data-se-ov] .se-ov-btn:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 .se-ov-btn svg {
@@ -656,11 +633,6 @@ html[data-se-ov] .se-ov-switch-row:hover {
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
-}
-
-html[data-se-ov] .se-ov-switch-row:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 .se-ov-switch-desc {

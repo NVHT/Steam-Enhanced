@@ -122,7 +122,7 @@
 
 
   function start() {
-    addEventListener('se-hltb-ready', attachHltb);
+    addEventListener('se-hltb-ready', attachHltb, { signal: listening.signal });
     attachHltb();
     // Our own popups live in <body>: showing one must not trigger a pass.
     observer = SE.watch(update, {
@@ -142,25 +142,28 @@
       placeGameName();
       placeReveal();
     }, { sync: true, scope: `.${C.AppDetailsTransitionGroup}` });
-    document.addEventListener('load', onLogoLoad, true);
-    document.addEventListener('error', onLogoLoad, true);
-    document.addEventListener('load', onRevealLoad, true);
-    document.addEventListener('error', onRevealLoad, true);
-    document.addEventListener('click', onEmoClick, true);
-    document.addEventListener('focusin', onPostFocus, true);
-    document.addEventListener('pointerdown', onPostPress, true);
-    document.addEventListener('keydown', onPostKey, true);
-    document.addEventListener('click', onCommentPill, true);
-    document.addEventListener('click', onRowPage, true);
-    document.addEventListener('click', onFriendsSignIn, true);
-    document.addEventListener('contextmenu', onFeedMenu, true);
-    document.addEventListener('click', sizeStatOpen, true);
-    document.addEventListener('keydown', sizeStatOpen, true);
-    document.addEventListener('scroll', onAnyScroll, { capture: true, passive: true });
-    addEventListener('resize', onResizeTop);
+    // The page's listeners, as [type, handler] on the document (in the capture phase), let go of
+    // at once by destroy()
+    const { signal } = listening;
+    for (const [type, fn] of [
+      ['load', onLogoLoad], ['error', onLogoLoad], ['load', onRevealLoad], ['error', onRevealLoad],
+      ['click', onEmoClick], ['focusin', onPostFocus], ['pointerdown', onPostPress], ['keydown', onPostKey],
+      ['click', onCommentPill], ['click', onRowPage], ['click', onFriendsSignIn], ['contextmenu', onFeedMenu],
+      ['click', sizeStatOpen], ['keydown', sizeStatOpen],
+    ]) document.addEventListener(type, fn, { capture: true, signal });
+    document.addEventListener('scroll', onAnyScroll, { capture: true, passive: true, signal });
+    addEventListener('resize', onResizeTop, { signal });
     offSettings = SE.settings?.on(schedule);
     schedule();
   }
+
+  const listening = new AbortController();
+
+  // The inline properties the page writes: each list's first finds the elements, all go
+  const PROPS = [
+    [LOGO_CROP], ['--se-pb-at'], ['--se-scroll', '--se-top-x', '--se-top-y'], ['--se-span'], ['--se-bar-h'],
+    ['--se-pair-h'], ['--se-row-w', '--se-row-zoom'], ['--se-gp-band', '--se-gp-gap'], ['--se-pct'],
+  ];
 
   const ATTRS = [
     'data-se-sec',
@@ -262,16 +265,11 @@
 
   window.__seGamePage = {
     destroy() {
+      listening.abort();
       stopLogos();
       clearFreeLogos();
-      document.removeEventListener('load', onLogoLoad, true);
-      document.removeEventListener('error', onLogoLoad, true);
-      document.removeEventListener('load', onRevealLoad, true);
-      document.removeEventListener('error', onRevealLoad, true);
       stopReveal();
       clearSummary();
-      document.querySelectorAll(`[style*="${LOGO_CROP}"]`).forEach(img => img.style.removeProperty(LOGO_CROP));
-      removeEventListener('se-hltb-ready', attachHltb);
       live.hltb?.destroy();
       observer?.disconnect();
       placer?.disconnect();
@@ -298,7 +296,6 @@
       live.namesMenu = undefined;
       live.pbTips?.destroy();
       live.pbTips = undefined;
-      document.querySelectorAll('[style*="--se-pb-at"]').forEach((el) => el.style.removeProperty('--se-pb-at'));
       live.gameColour?.stop();
       live.backdrop?.stop();
       live.frShapes = new WeakMap(); // the marks go below: friends.js marks every avatar again
@@ -311,16 +308,7 @@
       live.achRun = null;
       cancelAnimationFrame(live.resizeFrame);
       clearTimeout(live.shotRetry);
-      document.removeEventListener('click', onEmoClick, true);
-      document.removeEventListener('focusin', onPostFocus, true);
-      document.removeEventListener('pointerdown', onPostPress, true);
-      document.removeEventListener('keydown', onPostKey, true);
-      document.removeEventListener('click', onCommentPill, true);
-      document.removeEventListener('click', onRowPage, true);
-      document.removeEventListener('click', onFriendsSignIn, true);
-      document.removeEventListener('contextmenu', onFeedMenu, true);
-      document.removeEventListener('click', sizeStatOpen, true);
-      document.removeEventListener('keydown', sizeStatOpen, true);
+      clearTimeout(live.shotOpen);
       document.querySelectorAll('[data-se-stat="size"]').forEach((el) => {
         el.removeAttribute('tabindex');
         el.removeAttribute('role');
@@ -329,13 +317,6 @@
       ns.closeShotViewer?.();
       live.feedTips?.destroy();
       live.feedTips = undefined;
-      document.removeEventListener('scroll', onAnyScroll, { capture: true });
-      removeEventListener('resize', onResizeTop);
-      document.querySelectorAll('[style*="--se-scroll"]').forEach((el) => {
-        el.style.removeProperty('--se-scroll');
-        el.style.removeProperty('--se-top-x');
-        el.style.removeProperty('--se-top-y');
-      });
       document.querySelectorAll([...ownClasses].map((c) => `.${c}`).join(', ')).forEach((el) => el.remove());
       // Only the game page's own marks: several names (data-se-icon, data-se-action, data-se-label…)
       // are other features' too, the rail's and the title bar's among them
@@ -346,20 +327,14 @@
         }
       }
       document.querySelectorAll('.se-assoc-collapsed').forEach((el) => el.classList.remove('se-assoc-collapsed'));
-      document.querySelectorAll('[style*="--se-span"]').forEach((el) => el.style.removeProperty('--se-span'));
-      document.querySelectorAll('[style*="--se-bar-h"]').forEach((el) => el.style.removeProperty('--se-bar-h'));
-      document.querySelectorAll('[style*="--se-pair-h"]').forEach((el) => el.style.removeProperty('--se-pair-h'));
-      document.querySelectorAll('[style*="--se-row-w"]').forEach((el) => {
-        el.style.removeProperty('--se-row-w');
-        el.style.removeProperty('--se-row-zoom');
-      });
+      for (const [first, ...rest] of PROPS) {
+        document.querySelectorAll(`[style*="${first}"]`).forEach((el) => {
+          el.style.removeProperty(first);
+          for (const name of rest) el.style.removeProperty(name);
+        });
+      }
       sized.clear();
       clearFold();
-      document.querySelectorAll('[style*="--se-gp-band"]').forEach((el) => {
-        el.style.removeProperty('--se-gp-band');
-        el.style.removeProperty('--se-gp-gap');
-      });
-      document.querySelectorAll('[style*="--se-pct"]').forEach((el) => el.style.removeProperty('--se-pct'));
       // A shared video's preview back to Steam's picture alone (activity.js placeFeedVideos)
       document.querySelectorAll('[style*="i.ytimg.com"]').forEach((el) => {
         if (el.__seSteamBg !== undefined) el.style.backgroundImage = el.__seSteamBg;

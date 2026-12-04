@@ -23,7 +23,6 @@
  * title (ns.pageView); Steam's rows stay as they are.
  */
 ((SE) => {
-  window.__seSettingsInterface?.destroy();
   const ns = window.__seSettingsParts;
   if (!ns || !SE.wireframe) return;
 
@@ -138,58 +137,44 @@
       v.screen.innerHTML = SE.wireframe({ view });
     }
     v.clock24 = !!s.clock;
-    const time = timeText(v);
-    if (v.clock.textContent !== time) v.clock.textContent = time;
+    SE.setText(v.clock, timeText(v));
     SE.attr(v.beta, 'data-on', s.betaData !== null && s.betaData !== NO_BETA ? '' : null);
     SE.attr(v.bell, 'data-on', s.notify ? '' : null);
     SE.attr(v.account, 'data-on', s.account ? '' : null);
     SE.attr(v.win, 'data-scaled', s.scale ? '' : null);
     const name = s.lang || '';
     const hello = HELLO.find(([re]) => re.test(name))?.[1];
-    const langText = [name, hello].filter(Boolean).join(' · ');
-    if (v.lang.textContent !== langText) v.lang.textContent = langText;
-    const where = s.bigpicture ? 'Opens in Big Picture' : `Opens on ${s.start || 'the Library'}`;
-    if (v.title.textContent !== where) v.title.textContent = where;
-    const bootText = [s.boot ? 'When your computer starts' : 'When you start it', s.account ? 'asks which account' : '']
+    SE.setText(v.lang, [name, hello].filter(Boolean).join(' · '));
+    SE.setText(v.title, s.bigpicture ? 'Opens in Big Picture' : `Opens on ${s.start || 'the Library'}`);
+    SE.setText(v.boot, [s.boot ? 'When your computer starts' : 'When you start it', s.account ? 'asks which account' : '']
       .filter(Boolean)
-      .join(', ');
-    if (v.boot.textContent !== bootText) v.boot.textContent = bootText;
-    const scaleText = `Drawn at ${s.scale ? Math.round((window.devicePixelRatio || 1) * 100) : 100}%`;
-    if (v.scale.textContent !== scaleText) v.scale.textContent = scaleText;
+      .join(', '));
+    SE.setText(v.scale, `Drawn at ${s.scale ? Math.round((window.devicePixelRatio || 1) * 100) : 100}%`);
   }
 
   // Before the page's first paint, so the rows never jump down; redrawn as Steam's switches move
   // their On class and its dropdowns change their text
-  const page = ns.pageView({ route: 'interface', make: makePreview, read, draw, characterData: true });
+  const page = ns.pageView({
+    route: 'interface',
+    make: makePreview,
+    read,
+    draw,
+    characterData: true,
+    name: '__seSettingsInterface',
+    destroy: () => {
+      clock.disconnect();
+      unlight();
+    },
+  });
 
   // The hovered row's part lit, the rest of the preview dimmed
-  let hovered = null;
-  const onOver = (event) => {
-    const field = event.target.closest?.(`${page.PAGE} .Field`);
-    const key = field ? keyOf(field) : null;
-    if (key === hovered) return;
-    hovered = key;
-    for (const v of page.views) {
-      SE.attr(v.root, 'data-focus', key);
-      for (const node of v.root.querySelectorAll('[data-part]')) SE.attr(node, 'data-lit', node.dataset.part === key ? '' : null);
-    }
-  };
+  const unlight = ns.lightParts(page, (target) => {
+    const field = target.closest?.(`${page.PAGE} .Field`);
+    return field ? keyOf(field) : null;
+  }, { focus: true });
 
   // The preview's clock: no event says the minute turned, so it's checked while the page is open
   const clock = SE.poll(() => {
-    for (const v of page.views) {
-      const time = timeText(v);
-      if (v.clock.textContent !== time) v.clock.textContent = time;
-    }
+    for (const v of page.views) SE.setText(v.clock, timeText(v));
   }, 15000, { active: () => page.views.size > 0 });
-  document.addEventListener('pointerover', onOver);
-
-  window.__seSettingsInterface = {
-    destroy() {
-      page.destroy();
-      clock.disconnect();
-      document.removeEventListener('pointerover', onOver);
-      delete window.__seSettingsInterface;
-    },
-  };
 })(window.__se);

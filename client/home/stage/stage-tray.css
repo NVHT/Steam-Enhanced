@@ -37,12 +37,9 @@
   animation: se-fade-in var(--se-dur-slow) var(--se-ease) both;
 }
 
-.se-hs-cell:not([data-first]) {
+.se-hs-cell:not([data-first]),
+.se-hs-cells[data-wide] .se-hs-cell[data-open] {
   border-inline-start: 1px solid var(--se-divider);
-}
-
-.se-hs-cell[data-below] {
-  border-top: 1px solid var(--se-divider);
 }
 
 /* The divider's handle (board-resize.js; its look: client/shared/column-resize.css) */
@@ -56,10 +53,6 @@
 .se-hs-cell > .se-col-resize[data-col="panel-start"] {
   right: auto;
   left: 0;
-}
-
-.se-hs-cells[data-wide] .se-hs-cell[data-open] {
-  border-inline-start: 1px solid var(--se-divider);
 }
 
 .se-hs-cell > .se-col-resize[data-col="panel-end"] {
@@ -98,7 +91,8 @@
 /* Add panels and Hide panels: at the board's end, past the buttons of a panel that reaches it, which
    make room */
 .se-hs-add,
-.se-hs-hide {
+.se-hs-hide,
+.se-hs-board .se-hs-pages {
   position: absolute;
   top: var(--se-space-4);
   right: var(--se-space-4);
@@ -112,10 +106,7 @@
 /* More panels than fit: the pages button before them, with the page showing, of how many (board.js).
    Two classes: .se-hs-pickbtn's width, in stage-shelves.css, comes after */
 .se-hs-board .se-hs-pages {
-  position: absolute;
-  top: var(--se-space-4);
   right: calc(var(--se-space-4) + 2 * (var(--se-hit) + var(--se-space-1)));
-  z-index: var(--se-z-raised);
   gap: var(--se-space-1);
   width: 68px;
   font: 600 var(--se-fs-sm)/1 var(--se-font);
@@ -206,7 +197,6 @@
   margin: 0 var(--se-space-4);
   padding-right: calc(var(--se-hit) + var(--se-space-1));
   border-top: 1px solid var(--se-divider);
-  font-family: var(--se-font);
   animation: se-fade-in var(--se-dur-slow) var(--se-ease) both;
 }
 
@@ -314,8 +304,7 @@
 
 .se-hs-brief:focus-visible,
 .se-hs-show:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: -2px; /* inside the board, which clips */
+  --se-ring-offset: -2px; /* inside the board, which clips (core/motion.css) */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -329,8 +318,10 @@
   }
 }
 
-/* A panel's heading, as the game page's sections (news.css .se-news-label) */
-.se-hs-nh {
+/* A panel's heading, as the game page's sections (news.css .se-news-label); its count runs on
+   from it, a dot between them, as the stage's developer · year (stage-panels.css) */
+.se-hs-nh,
+.se-hs-paged .se-hs-ncount {
   font: var(--se-label-font);
   letter-spacing: var(--se-label-spacing);
   text-transform: uppercase;

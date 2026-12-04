@@ -9,7 +9,6 @@
  * download rates in bits per second" is on.
  */
 ((SE) => {
-  window.__seSettingsDownloads?.destroy();
   const ns = window.__seSettingsParts;
   if (!ns || !SE.downloadFeed) return;
 
@@ -98,14 +97,10 @@
       );
       v.fill.style.transform = `scaleX(${dl ? Math.max(0, Math.min(1, dl.percent / 100)) : 0})`;
     },
-  });
-
-  window.__seSettingsDownloads = {
-    destroy() {
-      view.destroy();
+    name: '__seSettingsDownloads',
+    destroy: () => {
       unsubscribe?.();
       unsubscribe = null;
-      delete window.__seSettingsDownloads;
     },
-  };
+  });
 })(window.__se);

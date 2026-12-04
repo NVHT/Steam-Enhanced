@@ -75,9 +75,7 @@
 
   const clean = (text) => String(text ?? '').replace(/\s+/g, ' ').trim();
 
-  const { el } = SE;
-
-  const { setText } = SE;
+  const { el, setText } = SE;
 
   const { icon, setIcon } = SE.icons(ICONS);
 
@@ -340,7 +338,6 @@
     sync();
 
     return {
-      root,
       destroy() {
         teardownCode();
         for (const fn of cleanups.splice(0)) attempt(fn);

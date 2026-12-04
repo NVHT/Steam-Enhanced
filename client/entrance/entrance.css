@@ -30,7 +30,6 @@
   z-index: 2147483647; /* over the loader's cover (2147483646) */
   overflow: hidden;
   color: var(--se-text);
-  font-family: var(--se-font);
   opacity: 0;
   /* se-ent-strand: gone without JS. After Reload UI during a voice call, the window kept the
      splash while its script's timers never ran. 9.5s outlasts entrance.js's longest run (SAFETY_MS,
@@ -124,7 +123,6 @@ html[data-se-ent-hold] .BrowserWrapper {
 
 /* The wireframe, a little under its own tones; its motion is wireframe.css's (alive, busy) */
 #se-entrance .se-wf {
-  --se-wf-bg: var(--ent-bg);
   --se-wf-line: color-mix(in srgb, var(--se-accent) 24%, transparent);
   --se-wf-line-soft: color-mix(in srgb, var(--se-accent) 15%, transparent);
   --se-wf-line-strong: color-mix(in srgb, var(--se-accent) 42%, transparent);

@@ -66,11 +66,6 @@
   color: var(--se-text-strong);
 }
 
-.se-nc-type:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 .se-nc-icon {
   flex: none;
   width: var(--se-icon-glyph);

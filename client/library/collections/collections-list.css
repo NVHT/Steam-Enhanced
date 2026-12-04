@@ -179,7 +179,9 @@
   }
 }
 
-.se-clist-row .se-cl-val {
+.se-clist-row .se-cl-val,
+.se-clist-row .se-cl-date,
+.se-clist-row .se-cl-inst {
   font: 500 var(--se-fs-base) var(--se-font), sans-serif;
   color: var(--se-text-muted);
 }
@@ -279,8 +281,6 @@
 }
 
 .se-cl-sorthead:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
   border-radius: var(--se-radius-xs);
 }
 
@@ -301,12 +301,6 @@
 .se-clist-row .se-cl-games {
   font: 600 var(--se-fs-base) var(--se-font), sans-serif;
   color: var(--se-text-dim);
-}
-
-.se-clist-row .se-cl-date,
-.se-clist-row .se-cl-inst {
-  font: 500 var(--se-fs-base) var(--se-font), sans-serif;
-  color: var(--se-text-muted);
 }
 
 .se-cl-name {

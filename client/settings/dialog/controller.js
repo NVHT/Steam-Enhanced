@@ -116,17 +116,25 @@
       .filter((field) => field.querySelector(`.${C.ControllerLabel}, .FieldIcon`))
       .map(nameOf);
   const disconnected = (page) => page.querySelectorAll(`.${C.DisconnectedControllerLabel}`).length;
-  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
   // ---------- Steam's rows, by what built them ----------
 
   const propsOf = (field, pick) => SE.run(() => SE.fromProps(field, 10, pick, { live: true }));
   const fieldsOf = (page) => [...page.querySelectorAll(ns.FIELD)];
-  // A switch row by what its onChange runs (its source names Steam's call)
-  const switchRunning = (fields, call) =>
-    fields.find((field) =>
-      propsOf(field, (p) => (typeof p.onChange === 'function' && String(p.onChange).includes(call)) || undefined)
-    );
+  // The switch rows by what their onChange runs (its source names Steam's call): { call: row },
+  // one walk a row for all of calls
+  const switchesRunning = (fields, calls) => {
+    const found = {};
+    for (const field of fields) {
+      const call = propsOf(field, (p) => {
+        if (typeof p.onChange !== 'function') return undefined;
+        const src = String(p.onChange);
+        return calls.find((c) => !found[c] && src.includes(c));
+      });
+      if (call) found[call] = field;
+    }
+    return found;
+  };
 
   // ---------- A controller's Details ----------
 
@@ -146,14 +154,15 @@
   const SWAPPED = { xbox: 'A and B, X and Y swapped', ps: 'Cross and circle, square and triangle swapped', nintendo: 'A and B, X and Y swapped' };
 
   const readDetails = (page, fields) => {
-    const rumble = switchRunning(fields, 'SetControllerRumbleSetting');
+    const rows = switchesRunning(fields, ['SetControllerRumbleSetting', 'SetUseNintendoButtonLayout', 'SetUseUniversalFaceButtonGlyphs']);
+    const rumble = rows.SetControllerRumbleSetting;
     const type = rumble && propsOf(rumble, (p) => p.icon?.props?.controllerType);
     const name = ns.text(page.querySelector(`.${C.ControllerSettingsHeader}`));
     const kind = TYPE_KIND[type] || NAME_KIND.find(([re]) => re.test(name))?.[1] || 'xbox';
     return {
       kind,
-      swapped: ns.switchOn(switchRunning(fields, 'SetUseNintendoButtonLayout')),
-      universal: ns.switchOn(switchRunning(fields, 'SetUseUniversalFaceButtonGlyphs')),
+      swapped: ns.switchOn(rows.SetUseNintendoButtonLayout),
+      universal: ns.switchOn(rows.SetUseUniversalFaceButtonGlyphs),
       rumble: rumble ? ns.switchOn(rumble) : null,
     };
   };
@@ -383,7 +392,7 @@
       }
       if (mode === 'list') {
         const { on, off } = state;
-        v.hero.title(on.length ? `${plural(on.length, 'controller', 'controllers')} connected` : 'No controller connected');
+        v.hero.title(on.length ? `${SE.plural(on.length, 'controller')} connected` : 'No controller connected');
         v.hero.line(off ? `${off} disconnected` : on.length ? '' : 'Plug one in, or pair one over Bluetooth');
         for (const [name, , re] of PIECES) {
           v.art.querySelector(`[data-piece="${name}"]`)?.toggleAttribute('data-lit', on.some((n) => re.test(n)));

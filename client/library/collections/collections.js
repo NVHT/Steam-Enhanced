@@ -12,7 +12,7 @@
  * (schedule, getView, forcedView, viewSwitch) off the shared object when they run.
  */
 ((SE) => {
-  const { C, run, isInstalled, navigate, findDown, coverURLs } = SE;
+  const { C, run, isInstalled, navigate, findDown, coverURLs, el, setText } = SE;
   /* A grid's games are re-read at most this often (friends playing, install state) */
   const GAMES_TTL = 3500;
   window.__seCollections?.destroy();
@@ -64,7 +64,6 @@
     wide: 'Wide',
     list: 'List',
     none: 'Nothing here yet',
-    min: 'min',
     sAch: 'Achievements',
     sRelease: 'Released',
     sAdded: 'Added',
@@ -140,8 +139,6 @@
   // A cover working through its copies, local first (core/runtime-art.js SE.art)
   const coverImg = (app, cls) => SE.art.img(coverURLs(app), cls, null, { lazy: true });
 
-  const { appOf } = SE;
-
   const mostPlayed = (apps, n) =>
     apps
       .slice()
@@ -149,29 +146,7 @@
       .slice(0, n);
 
   const num = (n) => Number(n || 0).toLocaleString();
-  const hoursOf = (app) => Math.round((app.minutes_playtime_forever || 0) / 60);
-
-  function hoursText(app) {
-    const m = app.minutes_playtime_forever || 0;
-    if (m === 0) return '—';
-    if (m < 60) return `${m} ${COPY.min}`;
-    return `${num(hoursOf(app))} h`;
-  }
-
-  function dateText(t) {
-    return SE.day(t) || '—';
-  }
-
-  function el(tag, cls, text) {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
-
-  function setText(e, t) {
-    SE.setText(e, t);
-  }
+  const dateText = (t) => SE.day(t) || '—';
 
   function own(parent, cls, make, before) {
     let e = parent.querySelector(`:scope > .${cls}`);
@@ -437,7 +412,7 @@
 
   // When the lead game was last played and for how long ("Yesterday · 493 h"); '' for neither
   const lastLine = (app) =>
-    [SE.day(app.rt_last_time_played, { recent: true }), app.minutes_playtime_forever ? hoursText(app) : '']
+    [SE.day(app.rt_last_time_played, { recent: true }), app.minutes_playtime_forever ? SE.sortLabel.of(SE.sortLabel.SORT.hours, app).text : '']
       .filter(Boolean)
       .join(' · ');
 
@@ -476,24 +451,30 @@
     return own(header, 'se-cb-ctrl', () => el('div', 'se-cb-ctrl'));
   }
 
-  function viewSwitch(ctrl, kind) {
-    const seg = own(ctrl, 'se-cb-view', () => {
-      const s = el('div', 'se-seg se-cb-view');
+  // A segmented radiogroup (.se-seg) in parent: a button per value (data-<key>, its markup from
+  // face), pick(value) on a click. The caller marks which is checked
+  function radioSeg(parent, cls, key, values, pick, face) {
+    return own(parent, cls, () => {
+      const s = el('div', `se-seg ${cls}`);
       s.setAttribute('role', 'radiogroup');
-      for (const v of VIEWS[kind]) {
+      for (const v of values) {
         const b = el('button');
         b.type = 'button';
-        b.dataset.view = v;
-        b.innerHTML = icon(v);
+        b.dataset[key] = v;
+        if (face) b.innerHTML = face(v);
         b.setAttribute('role', 'radio');
         b.addEventListener('click', (e) => {
           e.stopPropagation();
-          setView(kind, v);
+          pick(v);
         });
         s.appendChild(b);
       }
       return s;
     });
+  }
+
+  function viewSwitch(ctrl, kind) {
+    const seg = radioSeg(ctrl, 'se-cb-view', 'view', VIEWS[kind], (v) => setView(kind, v), icon);
 
     const now = getView(kind);
     for (const b of seg.children) {
@@ -675,7 +656,7 @@
   // The shared helpers the parts use (stateful ones read off P when they run)
   Object.assign(P, {
     COPY, el, own, setText, num, icon, coverImg, mostPlayed, dateText, lastLine,
-    collectionStore, getView, forcedView, schedule, viewSwitch,
+    collectionStore, getView, forcedView, schedule, viewSwitch, radioSeg,
   });
 
   window.__seCollections = {

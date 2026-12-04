@@ -217,7 +217,6 @@ html[data-se-mill] body,
   content: 'In use';
   display: inline-flex;
   align-items: center;
-  gap: var(--se-space-1);
   height: 20px;
   padding: 0 var(--se-space-2) 0 var(--se-space-4);
   border-radius: var(--se-radius-sm);

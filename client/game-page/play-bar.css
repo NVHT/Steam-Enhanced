@@ -81,11 +81,6 @@
   transform: scale(var(--se-press-scale));
 }
 
-.se-links-more:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /*
  * Steam's links row, once the bar holds the links: kept laid out (out of flow, as wide as the
  * page) so Steam still counts every link as shown and its handlers stay live, but not drawn.
@@ -105,12 +100,8 @@
 /* GameStat: no tile, an even 24 px apart (see below) */
 ._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA:not(#se-none) {
   display: flex;
-  align-items: center;
   background: none !important;
   border-radius: var(--se-radius-sm) !important;
-}
-
-._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA:not(#se-none) {
   align-items: center !important;
   gap: var(--se-space-2) !important;
   margin: 0 !important;
@@ -134,17 +125,6 @@
 
 ._1U7LKpx70kEsz3jJwAFOi- :is(._1qG6xUlNu-qvdhpSxwed5, #se-player-count):active {
   transform: scale(var(--se-press-scale));
-}
-
-._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA ._1tIg-QIrwMNtCm7NcYADyi,
-._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA ._3bkqc-SsCg0b3FTEuewlK8 {
-  /* GameStatIcon */
-  flex: none;
-  width: 18px !important;
-  height: 18px !important;
-  margin: 0 !important;
-  color: var(--se-text-muted);
-  fill: currentColor;
 }
 
 ._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA ._2TYVGoD27ZMfjRirKQNLfk:not(#se-none) {

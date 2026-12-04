@@ -92,10 +92,6 @@
     }
   }
 
-  function onResize() {
-    scheduleSize(null);
-  }
-
   function onMutate() {
     const home = document.querySelector('.LibraryHome')?.parentElement;
     if (home && (home !== live.scope || !live.stage?.isConnected)) {
@@ -126,8 +122,8 @@
         return Boolean(el?.closest(`.se-hs-stage, .se-hs-board, .se-placed, ${SE.SIDE}`));
       },
     });
-    sizes = typeof ResizeObserver === 'function' ? new ResizeObserver(scheduleSize) : null;
-    addEventListener('resize', onResize);
+    sizes = new ResizeObserver(scheduleSize);
+    addEventListener('resize', scheduleSize); // an Event, not entries: always a change
     document.addEventListener('visibilitychange', onVisibility);
     reducedMotion.addEventListener?.('change', onMotion);
     ns.startParallax();
@@ -138,7 +134,7 @@
     destroy() {
       watcher?.disconnect();
       sizes?.disconnect();
-      removeEventListener('resize', onResize);
+      removeEventListener('resize', scheduleSize);
       document.removeEventListener('visibilitychange', onVisibility);
       reducedMotion.removeEventListener?.('change', onMotion);
       cancelPass();

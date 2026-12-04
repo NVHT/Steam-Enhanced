@@ -20,7 +20,6 @@
     scheduleRender();
   };
 
-  const gameName = (appid) => (appid ? SE.run(() => SE.appStore().GetAppOverviewByAppID(appid).display_name) || '' : '');
 
   // Every friend with what the list shows: status, and what they're playing.
   const allFriends = () =>
@@ -30,7 +29,7 @@
         const persona = SE.run(() => state.persona) || {};
         const friend = toFriend(state);
         const appid = Number(persona.m_unGamePlayedAppID) || 0;
-        return { ...friend, appid, game: gameName(appid) || persona.m_strGameExtraInfo || '' };
+        return { ...friend, appid, game: SE.gameName(appid) || persona.m_strGameExtraInfo || '' };
       });
 
   const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
@@ -124,7 +123,6 @@
   const connectedControllers = () => {
     const store = contextGlobal('ControllerStore');
     const list = SE.run(() => Array.from(store.GetControllersSorted() || store.GetControllers() || [])) || [];
-    live.controllerSample = list[0] || null;
     return {
       steamInput: !!SE.run(() => store.BSteamInputEnabledForAnyConnectedController()),
       list: list.map(c => ({

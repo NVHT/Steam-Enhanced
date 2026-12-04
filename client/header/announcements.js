@@ -177,13 +177,9 @@
     toggle(button);
   }
 
+  // Enter or Space on the button: as a click
   function onKey(event) {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    const button = railUp() && event.target.closest?.(BUTTON);
-    if (!button) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    toggle(button);
+    if (event.key === 'Enter' || event.key === ' ') onClick(event);
   }
 
   addEventListener('click', onClick, true);

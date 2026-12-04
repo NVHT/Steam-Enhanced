@@ -18,8 +18,7 @@
   ];
 
   const preview = () => {
-    const card = document.createElement('div');
-    card.className = 'se-wns-preview';
+    const card = SE.el('div', 'se-wns-preview');
     card.setAttribute('aria-hidden', 'true');
     for (const [kind, update] of CARDS) {
       const news = card.appendChild(document.createElement('div'));

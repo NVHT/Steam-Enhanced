@@ -18,14 +18,11 @@
   box-shadow: var(--se-edge);
   max-height: 340px;
   overflow-y: auto;
+  --se-bar: none;
 }
 
 .se-settings-results[hidden] {
   display: none;
-}
-
-.se-settings-results {
-  --se-bar: none;
 }
 
 .se-settings-results-head {
@@ -64,12 +61,6 @@
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
-}
-
-/* Keyboard focus on a result */
-.se-settings-result:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 .se-settings-result[data-se-cur] .se-settings-result-page {

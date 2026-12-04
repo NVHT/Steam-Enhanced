@@ -53,7 +53,7 @@
         : undefined
     ) || [];
 
-  const nameOf = (appid) => attempt(() => SE.appStore()?.GetAppOverviewByAppID(appid)?.display_name, '') || '';
+  // store: SE.appStore(), found once by the caller (it walks every window)
 
   /*
    * The menu lists the chosen games in selection order, then every DLC of each (module 75799's
@@ -62,8 +62,9 @@
    */
   const splitApps = (appids) => {
     const games = [];
+    const store = SE.appStore();
     for (const appid of appids) {
-      const name = nameOf(appid);
+      const name = SE.gameName(appid, store);
       if (name) games.push({ appid, name });
     }
     if (!games.length) games.push({ appid: appids[0], name: '' });
@@ -122,7 +123,6 @@
     const unfit = SE.dialogArt.fitWindow(root);
 
     return {
-      root,
       destroy() {
         unfit();
         for (const node of nodes) node?.remove();

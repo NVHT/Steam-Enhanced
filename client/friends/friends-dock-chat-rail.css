@@ -129,7 +129,8 @@ html:not(.se-layer-document) body[data-se-friend-card] ._2QPdq7GZ_03AD1ioPixVXW:
 }
 
 .se-chat-rail-face:focus-visible {
-  outline: var(--se-focus-outline);
+  --se-ring-offset: calc(var(--se-focus-offset) + 2px); /* core/motion.css's ring, in the main window */
+  outline: var(--se-focus-outline); /* the chat popup has no core/motion.css */
   outline-offset: calc(var(--se-focus-offset) + 2px);
 }
 

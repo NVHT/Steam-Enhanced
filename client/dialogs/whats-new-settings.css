@@ -146,11 +146,6 @@
   transition: opacity var(--se-dur) var(--se-ease);
 }
 
-.se-wns-info:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /* The card: What's New's row as a wireframe, five news cards in the theme's wireframe lines */
 .se-wns-preview {
   display: grid;

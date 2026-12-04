@@ -36,8 +36,7 @@
       return;
     }
     mark(el, 'data-se-tier', tier.id);
-    if (locked) mark(el, 'data-se-tier-locked');
-    else unmark(el, 'data-se-tier-locked');
+    SE.attr(el, 'data-se-tier-locked', locked ? '' : null);
     el.append(fx(tier, locked));
   }
 
@@ -66,6 +65,7 @@
         unmark(el, 'data-se-tier-locked');
         el.__seTier = undefined;
       }
+      delete window.__seAchievementsPage;
     },
   };
 })(window.__se);

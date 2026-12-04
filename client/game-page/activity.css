@@ -29,13 +29,13 @@
   top: calc(40px + 2 * var(--se-space-2));
   z-index: var(--se-z-raised);
   margin: 0 !important;
-  padding: var(--se-space-3) var(--se-space-half);
+  padding: var(--se-space-4) var(--se-space-half) var(--se-space-3);
   background: var(--se-bg);
-  text-transform: uppercase;
   white-space: nowrap;
-  font: var(--se-label-font) !important;
-  letter-spacing: var(--se-label-spacing) !important;
-  color: var(--se-label-color) !important;
+  /* the day in the text's weight and case, as the entries read */
+  font: 700 var(--se-fs-md)/1.3 var(--se-font) !important; /* !important: core/font.css's face */
+  letter-spacing: 0;
+  color: var(--se-text);
 }
 
 [data-se-sec="activity"] ._3pcPRPvuGH7hEM33zLknZO:not(#se-none),
@@ -226,18 +226,6 @@
   text-overflow: ellipsis;
   font: 500 var(--se-fs-sm)/1.4 var(--se-font);
   color: var(--se-text-muted);
-}
-
-/* Keyboard focus on the theme's own controls on this page: one ring everywhere */
-.se-shot:focus-visible,
-.se-fr-stack:focus-visible,
-.se-fr-all:focus-visible,
-.se-dlc-tile:focus-visible,
-.se-assoc-more:focus-visible,
-.se-feed-more:focus-visible,
-.se-feed-read:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 /* Achievements in the feed: one row each, rounded icons, the theme's text (the theme's copies of Steam's tile look the same) */

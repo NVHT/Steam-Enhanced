@@ -228,11 +228,6 @@
   text-underline-offset: 3px;
 }
 
-.se-gp-fact-link:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 .se-gp-fact[data-tone="positive"] .se-gp-fact-value {
   color: var(--se-review-positive);
 }
@@ -268,7 +263,6 @@
   padding: var(--se-space-4) var(--se-space-4) 0 !important;
   text-transform: uppercase;
   color: var(--se-accent) !important;
-  line-height: 1.2 !important;
   font: var(--se-label-font) !important;
   letter-spacing: var(--se-label-spacing) !important;
 }

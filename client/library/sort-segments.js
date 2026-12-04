@@ -42,8 +42,8 @@
 
   const mounted = new Map(); // host → its button
 
-  const mount = (host) => {
-    const state = readSortState(host);
+  // state: the bar as just read (readSortState), the pass's one read of it
+  const mount = (host, state) => {
     if (!state) return;
     const button = document.createElement('button');
     button.type = 'button';
@@ -71,19 +71,13 @@
   };
 
   // The button shows the current order: its icon and name (the word "Sort" only for screen readers)
-  const sync = (host, button) => {
-    const state = readSortState(host);
+  const sync = (host, button, state = readSortState(host)) => {
     const option = state?.options[currentIndex(state)];
     const name = option?.label || '';
     const value = button.querySelector('.se-pick-btn-value');
     if (value.textContent !== name) value.textContent = name;
-    const icon = ICONS[option?.data] || 'sort-az';
-    if (button.dataset.icon !== icon) {
-      button.dataset.icon = icon;
-      button.style.setProperty('--se-pick-btn-icon', `var(--se-icon-${icon})`);
-    }
-    const label = `Sort by ${name}`;
-    if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
+    SE.cssVar(button, '--se-pick-btn-icon', `var(--se-icon-${ICONS[option?.data] || 'sort-az'})`);
+    SE.mark(button, 'aria-label', `Sort by ${name}`);
   };
 
   // Steam's ten orders as its sort menu lists them, for a list of the theme's own (Home's Favorites):
@@ -127,39 +121,37 @@
     },
   });
 
-  let observer;
-
   const update = () => {
     for (const [host, button] of mounted) {
       if (host.isConnected && button.isConnected) continue;
       button.remove();
       mounted.delete(host);
     }
+    const read = new Map(); // a bar mounted this pass: its state, read once for mount and sync
     for (const host of document.querySelectorAll(SORT_HOST_SELECTOR)) {
-      if (!mounted.has(host)) mount(host);
+      if (mounted.has(host)) continue;
+      const state = readSortState(host);
+      read.set(host, state);
+      mount(host, state);
     }
-    for (const [host, button] of mounted) sync(host, button);
-  };
-
-  const start = () => {
-    observer = SE.watch(update, { characterData: true });
-    update();
+    for (const [host, button] of mounted) sync(host, button, read.has(host) ? read.get(host) : readSortState(host));
   };
 
   window.__seSortSegments = {
     destroy() {
-      observer?.disconnect();
+      observer.disconnect();
       for (const [host, button] of mounted) {
         button.remove();
         delete host.dataset.seSortseg;
       }
       mounted.clear();
       delete SE.sortOrder;
-      removeEventListener('DOMContentLoaded', start);
       delete window.__seSortSegments;
     },
   };
 
-  if (document.body) start();
-  else addEventListener('DOMContentLoaded', start, { once: true });
+  // SE.watch waits for <body> itself; before it there's no sort bar to find
+  // Throttled: Steam's renders anywhere in the window land here (the label lags a pick by 50 ms at most)
+  const observer = SE.watch(update, { characterData: true, throttle: 50 });
+  update();
 })(window.__se);

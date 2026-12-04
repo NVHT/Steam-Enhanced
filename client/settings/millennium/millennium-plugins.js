@@ -97,10 +97,7 @@
     if (field.lastElementChild !== foot || foot.previousElementSibling !== tile) field.append(tile, foot);
 
     const html = i ? footHtml(i) : '';
-    if (foot.dataset.sig !== html) {
-      foot.dataset.sig = html;
-      foot.innerHTML = html;
-    }
+    parts.html(foot, html);
     const pend = i?.change ? (i.change.enabled ? 'on' : 'off') : null;
     setAttr(field, 'data-se-pend', pend);
     setAttr(field, 'data-se-on', i ? (i.on ? 'yes' : 'no') : null);
@@ -130,7 +127,7 @@
       cpu: known.some((i) => i.measured) ? `${known.reduce((a, i) => a + i.cpu, 0).toFixed(1)}%` : '—',
     };
     for (const b of strip.querySelectorAll('b[data-k]')) {
-      if (b.textContent !== values[b.dataset.k]) b.textContent = values[b.dataset.k];
+      SE.setText(b, values[b.dataset.k]);
     }
     return strip;
   }
@@ -146,8 +143,7 @@
           .map((m) => `<button type="button" data-mode="${m}">${m === 'all' ? 'All' : m === 'on' ? 'On' : 'Off'} <b></b></button>`)
           .join('') +
         '</span>' +
-        `<div class="se-mpager" role="group" aria-label="Pages"><button type="button" data-step="-1" aria-label="Previous page">${icon('prev')}</button>` +
-        `<span aria-live="polite"></span><button type="button" data-step="1" aria-label="Next page">${icon('next')}</button></div>`
+        parts.pager.html()
     );
     bar.dataset.for = 'plugins';
     bar.addEventListener('click', (e) => {
@@ -185,15 +181,9 @@
       setAttr(b, 'data-on', sel ? '' : null);
       setAttr(b, 'aria-pressed', sel ? 'true' : 'false');
       const n = String(counts[b.dataset.mode]);
-      if (b.lastChild.textContent !== n) b.lastChild.textContent = n;
+      SE.setText(b.lastChild, n);
     }
-    const pager = bar.querySelector('.se-mpager');
-    setAttr(pager, 'hidden', pages > 1 ? null : '');
-    const words = `${page + 1} of ${pages}`;
-    const count = pager.querySelector('span');
-    if (count.textContent !== words) count.textContent = words;
-    pager.querySelector('[data-step="-1"]').disabled = page === 0;
-    pager.querySelector('[data-step="1"]').disabled = page === pages - 1;
+    parts.pager.paint(bar.querySelector('.se-mpager'), page, pages);
   }
 
   // Millennium's Save stays hidden; this bar asks for the reload while a change waits.
@@ -231,8 +221,8 @@
     const line = n ? 'Plugins switch on or off after Steam reloads.' : 'Switching a plugin on or off takes effect after you save and reload Steam.';
     setAttr(bar, 'data-quiet', n ? null : '');
     const [b, span] = bar.querySelector('.se-mill-save-text').children;
-    if (b.textContent !== title) b.textContent = title;
-    if (span.textContent !== line) span.textContent = line;
+    SE.setText(b, title);
+    SE.setText(span, line);
   }
 
   function after(content) {

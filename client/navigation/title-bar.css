@@ -8,12 +8,6 @@
  * The list toolbar keeps only Game type, Recent and Ready to play; Search and Filters live in
  * the title bar (which also takes Game type and the toggles while the list shows). None of the rail's page icons opens a dropdown (client/navigation/nav-rail.js).
  */
-html body.se-header-actions-ready .se-list-toggle:focus-visible,
-.se-title-search .se-title-filters:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /* List toolbar: three slots (Game type, Recent, Ready to play). */
 html body.se-header-actions-ready .se-sidebar-icons ._2TKEazUUS3TlniZfpc8OOe,
 html body.se-header-actions-ready .se-sidebar-icons .se-sidebar-search {

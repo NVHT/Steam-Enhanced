@@ -186,7 +186,6 @@
   padding: 0;
   overflow: hidden;
   font: 400 var(--se-fs-sm)/16px var(--se-font);
-  font-style: normal;
   opacity: 1;
   color: var(--se-text-faint);
   white-space: nowrap;
@@ -258,15 +257,7 @@
 }
 
 /* Browse… and Add carry a duotone glyph (inline SVG, added by the script) */
-.zhaKeChn9HPNSMtk0ami_ .kOsdHFGVApmVzmcTgOixo > button._3XOLUJOxOIjqw9EpFcBr0z:not(#se-none) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--se-space-2);
-  padding-inline: var(--se-space-3) var(--se-space-4) !important;
-}
-
-
+.zhaKeChn9HPNSMtk0ami_ .kOsdHFGVApmVzmcTgOixo > button._3XOLUJOxOIjqw9EpFcBr0z:not(#se-none),
 .zhaKeChn9HPNSMtk0ami_ .kOsdHFGVApmVzmcTgOixo > button.DialogButton.Primary:not(#se-none) {
   display: inline-flex;
   align-items: center;
@@ -285,12 +276,6 @@ button > svg.se-ns-btn-icon {
   stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-button > svg.se-ns-btn-icon .d {
-  fill: currentColor;
-  fill-opacity: var(--se-icon-duo);
-  stroke: none;
 }
 
 /* The selected count on Add Selected Programs */
@@ -533,27 +518,15 @@ button > svg.se-ns-btn-icon .d {
   stroke-linejoin: round;
 }
 
-.se-ns svg .d {
-  fill: currentColor;
-  fill-opacity: var(--se-icon-duo);
-  stroke: none;
-}
-
 :where(.se-ns) button {
   appearance: none;
   margin: 0;
   border: 0;
   background: none;
-  font-family: var(--se-font);
   color: inherit;
   cursor: pointer;
   -webkit-app-region: no-drag;
   transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease), box-shadow var(--se-dur) var(--se-ease);
-}
-
-.se-ns button:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 .se-ns-tools {

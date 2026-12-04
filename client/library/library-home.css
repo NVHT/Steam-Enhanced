@@ -193,8 +193,6 @@
 /* All achieved: gold beside Steam's medal, as the label's own rule */
 .V7RuDNUxhxoBRaiGWbk3B ._1LJqx_qFOC8199RBQO5kU8:has(svg, img):not(#se-none) {
   display: flex !important;
-  align-items: center;
-  gap: var(--se-space-1) !important;
   color: var(--se-gold-text) !important;
 }
 
@@ -355,7 +353,6 @@
 
 .bsNegRKT1Hbv4tqHrOk9- ._14b-hQsLwSwYcELtknxCUX,
 .bsNegRKT1Hbv4tqHrOk9- ._3IIEUTw03Vm3Mk54jlnUaT {
-  display: flex !important;
   margin-inline-end: 0 !important;
 }
 
@@ -687,10 +684,6 @@
   display: none !important;
 }
 
-.se-shelf-arrange {
-  order: 2;
-}
-
 ._3SkuN_ykQuWGF94fclHdhJ ._2aw5aUUo3lrK6wxJb4_ms5 {
   /* AddShowcase */
   display: inline-flex !important;
@@ -745,6 +738,7 @@
 
 .se-shelf-arrange {
   /* an icon button, as What's New's settings button (its name in the theme's tip) */
+  order: 2;
   display: inline-flex;
   flex: none;
   align-items: center;

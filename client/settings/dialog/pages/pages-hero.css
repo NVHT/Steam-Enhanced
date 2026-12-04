@@ -101,11 +101,15 @@
   z-index: var(--se-z-under);
 }
 
-.se-page-hero-art img {
+.se-page-hero-art img,
+.se-page-hero-cover img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.se-page-hero-art img {
   object-position: center 30%;
   opacity: 0;
   transition: opacity var(--se-dur-slow) var(--se-ease);
@@ -140,13 +144,6 @@
 
 .se-page-hero-cover[hidden] {
   display: none;
-}
-
-.se-page-hero-cover img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 @media (prefers-reduced-motion: reduce) {

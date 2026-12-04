@@ -12,7 +12,6 @@
  * move; the headings are the theme's own. A click anywhere on a tile runs its Manage button.
  */
 ((SE) => {
-  window.__seSettingsStorePage?.destroy();
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
@@ -66,7 +65,6 @@
         },
       };
     },
-    read: () => null,
     // Each row's group and its place in it (CSS order), kept as Steam redraws
     draw(v) {
       for (const field of v.body.querySelectorAll(`:scope > ${ns.FIELD}`)) {
@@ -76,6 +74,8 @@
         SE.cssVar(field, '--se-store-i', String(index < 0 ? ROWS.length : index));
       }
     },
+    name: '__seSettingsStorePage',
+    destroy: () => document.removeEventListener('click', onClick),
   });
 
   // A click on a tile, off its button: the tile's Manage runs
@@ -85,12 +85,4 @@
     field.querySelector('button.DialogButton')?.click();
   };
   document.addEventListener('click', onClick);
-
-  window.__seSettingsStorePage = {
-    destroy() {
-      view.destroy();
-      document.removeEventListener('click', onClick);
-      delete window.__seSettingsStorePage;
-    },
-  };
 })(window.__se);

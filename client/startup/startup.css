@@ -173,7 +173,6 @@ html[data-se-startup] .se-startup-bg[data-kind="dots"]::before {
  * in the splash, drawn alive and busy (wireframe.css).
  */
 html[data-se-startup] .se-startup-bg .se-wf {
-  --se-wf-bg: var(--se-bg);
   position: absolute;
   inset: calc(70 * var(--u)) calc(80 * var(--u));
   opacity: .6;
@@ -198,7 +197,6 @@ html[data-se-startup] .se-startup-lockup {
   left: 64px;
   top: 40px;
   z-index: var(--se-z-raised-3);
-  font-family: var(--se-font);
   pointer-events: none;
 }
 
@@ -255,11 +253,6 @@ html[data-se-startup] .se-startup-word b {
   color: var(--se-text-strong);
   font: 400 36px/.92 var(--se-font);
   letter-spacing: -.02em;
-}
-
-/* The status screen: Steam's column on the left under the lockup (anything it adds, e.g. a button). */
-html[data-se-startup] ._1TR3CCCdSmI-0MXucYBuP2 {
-  font-family: var(--se-font);
 }
 
 html[data-se-startup] ._1TR3CCCdSmI-0MXucYBuP2._2ngG3CCc-g0zyXymxnDnM0,

@@ -232,8 +232,7 @@
     node.style.setProperty('--se-chat-host-height', `${entry.height}px`);
     node.style.setProperty('--se-chat-height', `${entry.height}px`);
 
-    if (minimized) node.dataset.chatMinimized = '1';
-    else delete node.dataset.chatMinimized;
+    SE.attr(node, 'data-chat-minimized', minimized ? '1' : null);
 
     const left = Math.max(geometry.edge, dock.getBoundingClientRect().left - geometry.edge - entry.width);
     const top = Math.max(0, innerHeight - geometry.bottom - entry.height);
@@ -301,12 +300,7 @@
         resetMinimized();
         chatBack.hidden = false;
       }
-      restoringChat = true;
-      try {
-        place();
-      } finally {
-        restoringChat = false;
-      }
+      placeRestoring();
     };
     navigationFrame = requestAnimationFrame(settle);
   }
@@ -366,9 +360,7 @@
         queueMicrotask(() => {
           if (live.chatPopup !== entry) return;
           closeChatPopup();
-          popupFailure = true;
-          chatErrorText.textContent = `Unable to separate chat: ${error.message}.`;
-          chatError.hidden = false;
+          failPopup(`Unable to separate chat: ${error.message}.`);
           console.warn('[Steam Enhanced] chat portal', error);
         });
       }
@@ -423,9 +415,7 @@
     keepLibraryManagers();
     const runtime = layer?.runtime();
     if (!runtime) {
-      popupFailure = true;
-      chatErrorText.textContent = `Steam chat popup unavailable (${layer?.missing() || 'popup layer'}). Return to Library to use the flyout.`;
-      chatError.hidden = false;
+      failPopup(`Steam chat popup unavailable (${layer?.missing() || 'popup layer'}). Return to Library to use the flyout.`);
       return;
     }
     if (layer.menuOpen()) return;
@@ -454,9 +444,7 @@
       lost: onClose,
     });
     if (!entry) {
-      popupFailure = true;
-      chatErrorText.textContent = 'Unable to create the Steam chat popup. Return to Library to use the flyout.';
-      chatError.hidden = false;
+      failPopup('Unable to create the Steam chat popup. Return to Library to use the flyout.');
       return;
     }
     Object.assign(entry, {
@@ -524,16 +512,28 @@
     chatChip.setAttribute('aria-label', `Restore ${name}, ${chipCount.textContent}`);
   }
 
-  function restoreChat() {
-    if (dock.dataset.chat !== '1' || !state.dockTabs?.tabCount) return;
-    resetMinimized();
-    chatBack.hidden = false;
+  // place() while restoring a chat (restoringChat tells the placing it's no new open)
+  function placeRestoring() {
     restoringChat = true;
     try {
       place();
     } finally {
       restoringChat = false;
     }
+  }
+
+  // The popup can't be had: its error shows, and the dock stops trying (popupFailure)
+  function failPopup(text) {
+    popupFailure = true;
+    chatErrorText.textContent = text;
+    chatError.hidden = false;
+  }
+
+  function restoreChat() {
+    if (dock.dataset.chat !== '1' || !state.dockTabs?.tabCount) return;
+    resetMinimized();
+    chatBack.hidden = false;
+    placeRestoring();
     run(() => state.dockTabs.FocusTextInput?.());
   }
 

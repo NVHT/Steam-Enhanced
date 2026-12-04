@@ -296,12 +296,6 @@
   stroke-linejoin: round;
 }
 
-.se-bk svg .d {
-  fill: currentColor;
-  fill-opacity: var(--se-icon-duo);
-  stroke: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .YmQ9vcw08n7STkTEQLiYW[data-se-backup] .cBVQzUqhygc4rrsrAVaAf,
   .YmQ9vcw08n7STkTEQLiYW[data-se-backup] ._1cpd2EVhu3enwXF7ZaEIuE,

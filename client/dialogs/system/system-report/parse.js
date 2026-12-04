@@ -186,28 +186,8 @@
     return map;
   };
 
-  const gb = (mb) => {
-    const value = Number(mb) / 1024;
-    if (!Number.isFinite(value) || value <= 0) return '';
-    return `${value >= 10 ? Math.round(value) : Number(value.toFixed(1))} GB`;
-  };
-
-  const ghz = (mhz) => {
-    const value = Number(mhz) / 1000;
-    return Number.isFinite(value) && value > 0 ? `${value.toFixed(2)} GHz` : '';
-  };
-
-  /* "AMD Ryzen 7 9800X3D 8-Core Processor" -> "AMD Ryzen 7 9800X3D"; trademarks and clocks go */
-  const tidyCPU = (name) =>
-    clean(
-      name
-        .replace(/\((?:R|TM|C)\)|[®™]/gi, '')
-        .replace(/\b\d+-Core\b/i, '')
-        .replace(/\b(?:CPU|Processor)\b/gi, '')
-        .replace(/@\s*[\d.]+\s*GHz/i, ''),
-    );
-
-  const join = (...parts) => parts.filter(Boolean).join(' · ');
+  // System Information's spec wording (system-info.js, listed before)
+  const { gb, ghz, tidyCPU, join } = SE.survey || {};
 
   /* Headline facts by well-known keys; a tile whose value isn't in the report is left out */
   const summarise = (values) => {

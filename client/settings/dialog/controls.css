@@ -210,8 +210,7 @@
   color: var(--se-text-strong) !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V button.DialogButton.Primary:not(#se-none),
-.CFTLX2wIKOK3hNV-fS7_V button.DialogButton.Primary:not(#se-none):hover {
+.CFTLX2wIKOK3hNV-fS7_V button.DialogButton.Primary:not(#se-none) {
   filter: brightness(1.08);
 }
 
@@ -675,6 +674,7 @@
 .CFTLX2wIKOK3hNV-fS7_V ._2w3bWoo3w9AQyfG_olmXLM,
 .CFTLX2wIKOK3hNV-fS7_V .dbACWBb8zr4cf4u05jQ4x {
   /* Notch labels */
+  white-space: nowrap !important;
   font: var(--se-label-font) !important;
   letter-spacing: var(--se-label-spacing) !important;
   text-transform: uppercase !important;
@@ -745,11 +745,6 @@
 .CFTLX2wIKOK3hNV-fS7_V [data-se-c] ._1aw7cA3mAZfWt8idAlVJWi:has(.SliderControlPanelGroup) > ._2o2fXzn99OddeqZMjbDuxQ {
   width: 100% !important;
   min-width: 0 !important;
-}
-
-.CFTLX2wIKOK3hNV-fS7_V ._2w3bWoo3w9AQyfG_olmXLM,
-.CFTLX2wIKOK3hNV-fS7_V .dbACWBb8zr4cf4u05jQ4x {
-  white-space: nowrap !important;
 }
 
 /* FieldIcon BeforeChildren */

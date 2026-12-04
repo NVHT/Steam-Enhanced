@@ -238,12 +238,6 @@
   color: var(--se-text-strong);
 }
 
-.se-ach-ico:focus-visible,
-.se-ach-more:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /*
  * Achievement icons, in the card and in the feed. Steam's rare-achievement glow is gone (the
  * rotating gold light behind the icons, which showed as gold slivers beside each one); Steam's
@@ -442,7 +436,6 @@
   --se-offline: var(--se-text-muted);
   color: var(--se-text);
   box-shadow: var(--se-shadow-pop);
-  font-family: var(--se-font);
   opacity: 0;
   transform: translateY(4px);
   transition: opacity var(--se-dur) var(--se-ease), transform var(--se-dur) var(--se-ease);
@@ -603,7 +596,6 @@
   align-items: center;
   gap: var(--se-space-4);
   margin: var(--se-space-2) 0 var(--se-space-5);
-  font-family: var(--se-font);
   /* Its width decides where the tiers go (below) */
   container-type: inline-size;
 }
@@ -794,7 +786,6 @@
   flex-direction: column;
   gap: var(--se-space-2);
   margin: 0 0 var(--se-space-4);
-  font-family: var(--se-font);
 }
 
 .se-ach-recent-eyebrow {
@@ -845,11 +836,4 @@
 .se-ach-recent-meta b {
   font-weight: 700;
   color: var(--se-tier, var(--se-text));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .se-ach-spark {
-    animation: none;
-    opacity: .8;
-  }
 }

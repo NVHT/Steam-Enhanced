@@ -151,8 +151,3 @@
 .se-logo-edit-btn:active {
   transform: scale(var(--se-press-scale));
 }
-
-.se-logo-edit-btn:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}

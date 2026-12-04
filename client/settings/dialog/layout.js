@@ -10,9 +10,8 @@
   const { C, attr: setAttr } = SE;
   const {
     ACCOUNT_HEADER, BODY_TEXT, CONTENT, CONTROLLER_ICON, FIELD, FIELD_BG, KEY_RE, LABEL,
-    PRE_LABELS, ROW_ICONS, SECTION, TILE_SUBS, UPDATE_TIMING, activeContent, adjacent, fieldLabel, text,
+    PRE_LABELS, ROW_ICONS, SECTION, TILE_SUBS, UPDATE_TIMING, activeContent, adjacent, fieldLabel, text, live,
   } = ns;
-  const { live } = ns;
 
   function sections(content) {
     for (const el of content.querySelectorAll(SECTION)) {

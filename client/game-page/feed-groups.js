@@ -17,7 +17,8 @@
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { drop, formatTime, listed, live, myAchievements, own, plural, STEAM_ID_BASE } = ns;
+  const { drop, formatTime, listed, live, myAchievements, own, STEAM_ID_BASE } = ns;
+  const { plural } = SE;
   const { C, fromProps, mark, unmark } = SE;
 
   const SEC = '[data-se-sec="activity"]';
@@ -26,9 +27,7 @@
   const EVENT = `:is(.${C.Event}, .Event)`;
   const HEAD = `:is(.${C.EventHeadline}, .EventHeadline)`;
   const GAME_NAME = `:is(.${C.HeadlineGameName}, .HeadlineGameName)`;
-  const ACH_GRID = `:is(.${C.ActivityAchievementUnlocked}, .ActivityAchievementUnlocked)`;
-  const ACH_TILE = `:is(.${C.PrimaryAchievement}, .PrimaryAchievement)`;
-  const ACH_REST = `:is(.${C.AppActivityDay_RemainderContainer}, .RemainderContainer)`;
+  const { ACH_GRID, ACH_TILE, ACH_REST } = ns; // achievements.js
   const ACH_DESC = `:is(.${C.Desc}, .Desc)`;
   const HIDDEN_ICON = `.${C.HiddenLabel}`;
   const REVIEW_TEXT = `:is(.${C.ReviewText}, .ReviewText)`;
@@ -85,8 +84,6 @@
     return myId || 0;
   }
 
-  const overviewOf = (appid) => SE.run(() => SE.appStore()?.GetAppOverviewByAppID(appid)) || null;
-
   const startOfDay = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
   const daysAgo = (rt) => Math.round((startOfDay(new Date()) - startOfDay(new Date(rt * 1000))) / 86400000);
   const clock = (rt) => formatTime(rt, { hour: 'numeric', minute: '2-digit' });
@@ -118,7 +115,7 @@
   }
 
   // The page's own game in a headline reads "it" (English only: the verb around it is Steam's)
-  function placeGameName(head, event) {
+  function placeGameName(head, event, store) {
     const name = head.querySelector(GAME_NAME);
     if (!name) return;
     // A wishlist or new-game entry keeps its games in a list (GetAppIds), its appid NaN
@@ -129,7 +126,7 @@
     const same =
       ENGLISH.test(head.textContent) &&
       ids.some((id) => {
-        const game = overviewOf(id)?.display_name;
+        const game = SE.gameName(id, store);
         return game && flat(game) === text;
       });
     if (same) mark(name, 'data-se-this-game');
@@ -220,8 +217,8 @@
     }
     more.__seHead = run[0].el;
     const label = open ? 'Show fewer' : `${extra} more`;
-    if (more.textContent !== label) more.textContent = label;
-    more.setAttribute('aria-expanded', String(Boolean(open)));
+    SE.setText(more, label);
+    mark(more, 'aria-expanded', String(Boolean(open)));
     if (more.parentElement !== lastGrid || more.nextElementSibling) lastGrid.appendChild(more);
   }
 
@@ -281,7 +278,7 @@
     const rt = event.rtEventTime || 0;
     const head = ev.querySelector(`:scope > ${HEAD}`);
     if (head) {
-      if (kind !== 'news') placeGameName(head, event);
+      if (kind !== 'news') placeGameName(head, event, ctx.store);
       const time = span || (rt ? (rt * 1000 >= ctx.todayStart ? SE.ago(rt) : clock(rt)) : '');
       placeTime(head, time, rt ? fullDate(rt) : '');
     }
@@ -314,8 +311,8 @@
     if (!el.hasAttribute('data-se-comments')) mark(el, 'data-se-comments');
     const open = el.getAttribute('data-se-comments') === 'open';
     const text = open ? 'Hide comments' : `Show ${count === '1' ? '1 comment' : `${count} comments`}`;
-    if (link.textContent !== text) link.textContent = text;
-    link.setAttribute('aria-expanded', String(open));
+    SE.setText(link, text);
+    mark(link, 'aria-expanded', String(open));
     if (link.parentElement !== bar || link.nextElementSibling) bar.appendChild(link);
   }
 
@@ -499,6 +496,7 @@
     const ctx = {
       me: myAccountId(),
       todayStart: startOfDay(new Date()),
+      store: SE.appStore(), // once a pass: each lookup walks every window
     };
     for (const day of document.querySelectorAll(DAY)) {
       try {

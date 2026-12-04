@@ -187,14 +187,16 @@
     const i = waiting.indexOf(cur);
     SE.attr(live.tray, 'data-queue', waiting.length > 1 && !h.closing ? '' : null);
     const where = i >= 0 && waiting.length > 1 ? `${i + 1} of ${waiting.length}` : '';
-    if (pos.textContent !== where) pos.textContent = where;
-    return undefined;
+    SE.setText(pos, where);
   }
 
   // This window stops drawing the stage (another took over, or the queue is empty).
   function teardown() {
     live.placeGuard?.disconnect();
     live.placeGuard = null;
+    // Linux: it follows this dock's height; a rebuilt dock is followed afresh (placement.js)
+    live.trayFollow?.disconnect();
+    live.trayFollow = null;
     for (const t of timers) clearTimeout(t);
     timers.clear();
     if (!live.dock) return;

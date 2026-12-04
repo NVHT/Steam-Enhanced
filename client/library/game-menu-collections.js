@@ -34,7 +34,8 @@
       .sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
   }
 
-  const findCollection = (id) => collections().find((c) => String(c.id) === String(id));
+  // Ids come only from collections()'s rows, so Steam's own lookup needs no filter or sort
+  const findCollection = (id) => run(() => store()?.GetCollection(id));
 
   // In it: every game the menu acts on is
   function holds(c, apps) {
@@ -76,7 +77,7 @@
   const manageCollections = {
     canRename: (id) => Boolean(findCollection(id)?.bIsEditable),
     canDelete: (id) => Boolean(findCollection(id)?.bIsDeletable),
-    allowed: (name, id) => canCreate(name, id),
+    allowed: canCreate,
     async rename(id, name) {
       const c = findCollection(id);
       if (!c) return;

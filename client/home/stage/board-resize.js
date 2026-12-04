@@ -39,17 +39,8 @@
 
   function panelEdge(cell, edge, { own, row, set }) {
     const root = document.documentElement;
-    const handle = document.createElement('div');
-    handle.className = 'se-col-resize';
-    handle.dataset.col = `panel-${edge}`;
-    handle.dataset.side = edge === 'start' ? 'right' : 'left'; // its chip's side (placed by stage-tray.css)
-    handle.tabIndex = 0;
-    handle.setAttribute('role', 'separator');
-    handle.setAttribute('aria-orientation', 'vertical');
-    handle.setAttribute('aria-label', edge === 'between' ? 'Panel widths' : 'Panel width');
-    handle.innerHTML =
-      '<span class="se-col-seam"></span><span class="se-col-grip"><i></i><i></i><i></i></span>' +
-      '<span class="se-col-chip" aria-hidden="true"></span>';
+    // side: its chip's (placed by stage-tray.css)
+    const handle = SE.columnHandle(`panel-${edge}`, edge === 'start' ? 'right' : 'left', edge === 'between' ? 'Panel widths' : 'Panel width');
     const chip = handle.lastElementChild;
     let drag = null; // { x, from: the row as it was, column: px, by: the columns moved so far }
 

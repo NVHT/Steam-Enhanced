@@ -110,8 +110,8 @@
       const tab = part.tabButtons.get(id);
       const count = counts[id];
       setText(tab, count === undefined ? label : `${label} · ${count}`);
-      tab.hidden = id === 'progress' && !counts.progress;
-      tab.setAttribute('aria-selected', String(listState.tab === id));
+      SE.attr(tab, 'hidden', id === 'progress' && !counts.progress ? '' : null);
+      SE.attr(tab, 'aria-selected', String(listState.tab === id));
     }
 
     const tiers = tierCounts(items);

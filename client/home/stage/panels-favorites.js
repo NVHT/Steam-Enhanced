@@ -19,7 +19,7 @@
 
   const GAP = 8; // stage-panels.css: between capsules (--se-space-2)
   // A portrait window has the height for more
-  const rowsMost = () => (innerHeight > innerWidth ? Math.max(6, Math.floor(innerHeight / 320)) : 3);
+  const rowsMost = () => paged.rowsMost(3, 320);
   const CAPSULE_W = 150; // at least this wide
   const CAPSULE_MOST = 260; // and about this at most: a bigger screen gets more across, not bigger ones
   const SHAPE = 215 / 460; // Steam's wide capsule
@@ -67,8 +67,10 @@
     const progress = SE.global('appAchievementProgressCache', (c) => typeof c.GetAchievementProgress === 'function');
     return SE.run(() => (progress.BGameHasAchievements(app.appid) ? Math.floor(progress.GetAchievementProgress(app.appid)) : -1));
   };
-  const friendsIn = (app) =>
-    SE.run(() => SE.global('friendStore', (f) => typeof f.GetCountFriendsInGame === 'function').GetCountFriendsInGame(app.appid)) || 0;
+  // Found once (the 2 s poll asks per game in Friends playing order), as util.js's appStore
+  let friendStoreFound = null;
+  const friendStore = () => (friendStoreFound ||= SE.global('friendStore', (f) => typeof f.GetCountFriendsInGame === 'function'));
+  const friendsIn = (app) => SE.run(() => friendStore().GetCountFriendsInGame(app.appid)) || 0;
   const DATE = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
   const dated = (time) => (time > 0 ? { text: DATE.format(time * 1000) } : null);
   const scored = (score) => (score > 0 ? { text: String(score), tone: score >= 70 ? 'good' : score >= 50 ? 'mixed' : 'bad' } : null);
@@ -78,13 +80,19 @@
   const worded = (order, extra) => (app) => SE.sortLabel.of(order, app, null, extra?.(app));
   const VALUES = {
     2: worded(2, (app) => ({ ach: achievementsOf(app) })),
-    4: (app) => (minutes(app) ? { text: ns.hours(minutes(app)) } : null),
+    4: (app) => {
+      const played = minutes(app);
+      return played ? { text: ns.hours(played) } : null;
+    },
     5: (app) => (app.rt_last_time_played ? { text: SE.day(app.rt_last_time_played) } : null),
     6: (app) => dated(SE.run(() => app.GetCanonicalReleaseDate())),
     7: (app) => dated(app.rt_purchased_time),
     8: (app, drives) => (SE.isInstalled(app) ? SE.sortLabel.of(8, app, null, { drives }) : null),
     9: (app) => scored(app.metacritic_score),
-    10: (app) => (friendsIn(app) ? { text: `${friendsIn(app)} playing` } : null),
+    10: (app) => {
+      const count = friendsIn(app);
+      return count ? { text: `${count} playing` } : null;
+    },
     11: worded(11),
   };
 
@@ -109,7 +117,6 @@
   };
 
   const capsuleH = (W, cols) => Math.floor(((W - GAP * (cols - 1)) / cols) * SHAPE);
-  const rowsH = (rows, row) => rows * row + (rows - 1) * GAP;
   const acrossMost = (W) => Math.max(1, Math.floor((W + GAP) / (CAPSULE_W + GAP)));
 
   const CHECK_MS = 2000;
@@ -120,7 +127,7 @@
    * link({ button(), refresh }) for the board's menus, words for an empty one, order its own sort.
    */
   function gamesPanel(type, { id, source = () => ns.collectionApps(id), title, desc, words, link, order: own = ALPHABETICAL }) {
-    const panel = () => ns.boardLayout().panels.find((p) => p.type === type);
+    const panel = () => ns.panelOf(type);
 
     // capsules: a game's { id, html, art } (art: its picture's addresses)
     const cache = { at: 0, sig: '', apps: null, capsules: [], drawn: 0 };
@@ -205,10 +212,10 @@
       if (!(W > 0 && H > 0)) return;
       let cols = across(W);
       // A shorter panel: smaller capsules, more across, before fewer rows
-      while (cols < acrossMost(W) && rowsH(rowsFor(cols), capsuleH(W, cols)) > H + 1) cols++;
+      while (cols < acrossMost(W) && paged.height(rowsFor(cols), capsuleH(W, cols), GAP) > H + 1) cols++;
       const row = Math.min(capsuleH(W, cols), H);
       // As many rows as fit: more than rowsMost beside a taller panel
-      const rows = Math.max(1, Math.floor((H + 1 + GAP) / (row + GAP)));
+      const rows = paged.fits(H, row, GAP);
       paged.place(entry, { W, cols, rows, row, gap: GAP });
     }
 
@@ -279,8 +286,7 @@
       });
       follow(entry);
       // Another order: from the first page again
-      if (entry.order && entry.order !== sig) paged.toStart(entry);
-      entry.order = sig;
+      paged.restartOn(entry, sig);
       return { entry, grid: entry.el.querySelector('.se-news-track'), fit: fitGames };
     }
 
@@ -295,7 +301,7 @@
       opts: {
         // The first is the default (board.js panelOpts)
         sort: [own, ...SE.sortOrder.ids.filter((order) => order !== own)].map((order) => [order]),
-        hours: [['on', 'On'], ['off', 'Off']],
+        hours: paged.ON_OFF,
         installed: [['off', 'Off'], ['on', 'On']],
       },
       labels: { sort: 'Sort by', hours: 'Sort value', installed: 'Installed only' },
@@ -306,7 +312,7 @@
       brief: () => String(read().apps?.length || ''),
       ideal: (width, most) => {
         const cols = across(width);
-        return Math.min(most, rowsH(rowsFor(cols), capsuleH(width, cols)));
+        return Math.min(most, paged.height(rowsFor(cols), capsuleH(width, cols), GAP));
       },
       share: 0.5, // of the room under the header, as What's New beside it (boardShare)
       paint: paintGames,
@@ -319,8 +325,7 @@
 
   const PICKS_KEY = 'se-home-fav-pick';
   const libraryIn = () => Boolean(SE.run(() => SE.appStore().allApps.length));
-  const appById = (id) => SE.run(() => SE.appStore().GetAppOverviewByAppID(Number(id)));
-  const chosenGames = () => (libraryIn() ? (SE.picker.read(PICKS_KEY) || []).map(appById).filter(Boolean) : null);
+  const chosenGames = () => (libraryIn() ? (SE.picker.read(PICKS_KEY) || []).map(ns.appById).filter(Boolean) : null);
 
   // The whole library to tick, what's chosen first
   function chooseGames(button, refresh) {

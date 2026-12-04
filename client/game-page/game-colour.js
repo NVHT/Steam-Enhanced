@@ -308,7 +308,7 @@
   function read(appid, source, img) {
     reading.set(appid, source);
     const loaded = img.complete && img.naturalWidth > 0;
-    readArt(img, source, SAMPLE, measureColour, { idle: false }).then((colour) => {
+    readArt(img, source, SAMPLE, measureColour).then((colour) => {
       if (reading.get(appid) === source) reading.delete(appid);
       if (!alive) return;
       if (colour) {
@@ -326,19 +326,26 @@
    * game's details its first address can be a bare name that 404s (core/runtime-art.js): the
    * next copy (the local one, the CDN's) is tried in turn.
    */
+  const detailWaits = new Set(); // readAhead's waits for a game's details, cancelled by stop()
   async function readAhead(appid) {
     if (!appid || known.has(appid) || reading.has(appid) || missed.has(appid)) return;
     reading.set(appid, '');
     // Once Steam has the game's details (3 s at most): before, its first addresses are the bare
     // names, which can be a past season's art; the hero drawn then read again, its colours snapped
     // in over the window seconds after the page showed (seen in Steam)
-    await new Promise((resolve) => SE.withArtDetails(appid, resolve));
+    await new Promise((resolve) => {
+      let settled = false;
+      const wait = SE.withArtDetails(appid, () => {
+        settled = true;
+        detailWaits.delete(wait);
+        resolve();
+      });
+      if (!settled) detailWaits.add(wait);
+    });
     if (!alive || reading.get(appid) !== '') return;
-    // Without a hero, its cover's, as its page has it (game-hero.js)
-    const app = SE.run(() => SE.appStore().GetAppOverviewByAppID(appid));
-    for (const source of [...SE.heroURLs(appid).slice(0, 4), ...SE.coverURLs(app, SE.appStore()).slice(0, 3)].map(absolute)) {
+    for (const source of ns.heroArt(appid).map(absolute)) {
       if (failed.has(source)) continue;
-      const colour = await readArt(new Image(), source, SAMPLE, measureColour, { idle: false });
+      const colour = await readArt(new Image(), source, SAMPLE, measureColour);
       if (!alive || reading.get(appid) !== '') return;
       if (!colour) continue;
       reading.delete(appid);
@@ -411,6 +418,8 @@
   live.gameColour = {
     stop() {
       alive = false;
+      for (const wait of detailWaits) wait.cancel();
+      detailWaits.clear();
       clearTimeout(dwell);
       document.removeEventListener('pointerover', onOver, { capture: true });
       if (typeof unlisten === 'function') unlisten();

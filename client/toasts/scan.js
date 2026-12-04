@@ -7,7 +7,7 @@
   const ns = window.__seToastsParts;
   if (!ns) return;
   const { mark, run, unmark } = SE;
-  const { ADOPT_TIMEOUT_MS, ON_ATTR, SRC_ATTR, WAIT_ATTR, activeEntry, add, alive, byKey, closed, describe, entryById, finish, fit, held, hoverSteam, hub, inDock, isStage, keyOf, letGo, notify, openEntries, pendingKeys, play, root, skipped, slotFor, sync, templateOf, watchPlace } = ns;
+  const { ADOPT_TIMEOUT_MS, ON_ATTR, SRC_ATTR, WAIT_ATTR, activeEntry, add, advance, alive, byKey, closed, describe, entryById, finish, fit, held, hoverSteam, hub, inDock, isStage, keyOf, letGo, notify, pendingKeys, play, root, skipped, sync, templateOf, watchPlace } = ns;
   const { live } = ns;
 
   /* ---------- Events (stage window) ---------- */
@@ -51,19 +51,24 @@
     }
   }
 
-  // Hovering the tray pauses the countdown (CSS); the hub keeps the time so a new stage agrees.
+  // The countdown paused (the hub keeps when, so a new stage agrees) and resumed, Steam's with it
+  function pause(h) {
+    h.pausedAt = Date.now();
+    hoverSteam(true);
+  }
+  function resume(h) {
+    h.startedAt += Date.now() - h.pausedAt;
+    h.pausedAt = 0;
+    hoverSteam(false);
+  }
+
+  // Hovering the tray pauses the countdown (CSS)
   function onTrayHover(e) {
     const h = hub();
     if (h.held || !e.target.closest?.('.se-tst-tray')) return; // held: the pointer leaving lets nothing go
     if (!h.pausedAt && SE.settings?.get('toast-hover') === 'off') return; // "Pause on hover: Off"
-    if (e.type === 'pointerover' && !h.pausedAt && h.active) {
-      h.pausedAt = Date.now();
-      hoverSteam(true);
-    } else if (e.type === 'pointerout' && h.pausedAt && !live.tray?.contains(e.relatedTarget)) {
-      h.startedAt += Date.now() - h.pausedAt;
-      h.pausedAt = 0;
-      hoverSteam(false);
-    }
+    if (e.type === 'pointerover' && !h.pausedAt && h.active) pause(h);
+    else if (e.type === 'pointerout' && h.pausedAt && !live.tray?.contains(e.relatedTarget)) resume(h);
   }
 
   /*
@@ -77,14 +82,8 @@
     const h = hub();
     if (Boolean(h.held) === on) return;
     h.held = on;
-    if (on && !h.pausedAt) {
-      h.pausedAt = Date.now();
-      hoverSteam(true);
-    } else if (!on && h.pausedAt) {
-      h.startedAt += Date.now() - h.pausedAt;
-      h.pausedAt = 0;
-      hoverSteam(false);
-    }
+    if (on && !h.pausedAt) pause(h);
+    else if (!on && h.pausedAt) resume(h);
     for (const w of new Set([...h.wins, window])) {
       if (alive(w)) run(() => w.document.documentElement.toggleAttribute(HOLD_ATTR, on));
     }
@@ -95,7 +94,8 @@
   function scan() {
     if (!document.body) return;
     const found = new Map();
-    for (const el of document.body.querySelectorAll('*')) {
+    const nodes = document.body.querySelectorAll('*');
+    for (const el of nodes) {
       if (inDock(el)) continue;
       const key = keyOf(el);
       if (key !== null && !found.has(key)) found.set(key, el); // document order: the first hit is the toast's root
@@ -104,7 +104,7 @@
       fit();
       watchPlace();
     }
-    live.lastScan = { at: new Date().toISOString(), elements: document.body.getElementsByTagName('*').length, toasts: found.size, read: [] };
+    live.lastScan = { at: new Date().toISOString(), elements: nodes.length, toasts: found.size, read: [] };
 
     const now = Date.now();
     noteUnreadable(found, now);
@@ -186,12 +186,7 @@
     // New content: Steam restarts its timer, and so does the stage if it's playing this one.
     if (info.ms) m.deadline = Date.now() + (info.steamMs || info.ms);
     const h = hub();
-    if (m.id === h.active) {
-      h.startedAt = Date.now();
-      h.pausedAt = 0;
-      h.slot = slotFor(m, h, openEntries().length);
-      h.playRev++;
-    }
+    if (m.id === h.active) advance(h, m.id);
     notify();
   }
 

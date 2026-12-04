@@ -53,11 +53,12 @@
   function readGames(root) {
     const list = SE.fromProps(root, 12, (p) => (Array.isArray(p.rgManuallyAddedApps) ? p.rgManuallyAddedApps : undefined)) || [];
     const games = [];
+    const store = list.length ? SE.appStore() : null; // it walks every window: once, not per game
     for (const item of list) {
       const appid = Number(typeof item === 'object' ? item?.appid : item);
       if (!(appid > 0)) continue;
       const name = (typeof item === 'object' && item.display_name) ||
-        attempt(() => SE.appStore()?.GetAppOverviewByAppID(appid)?.display_name, '') || '';
+        SE.gameName(appid, store);
       games.push({ appid, name });
     }
     return SE.leadApp(games, (game) => game.appid);
@@ -199,7 +200,6 @@
     sync();
 
     return {
-      root,
       destroy() {
         change.disconnect();
         cancelAnimationFrame(frame);

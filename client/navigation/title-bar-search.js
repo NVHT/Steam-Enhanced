@@ -98,6 +98,8 @@
   let forwardFrame = 0;
   let forwardedAt = -Infinity;
   let forwardFn = null;
+  let focusFrame = 0; // the search box kept focused while Steam's Library mounts its own
+  let focusTimer = 0;
 
   function cancelForward() {
     cancelAnimationFrame(forwardFrame);
@@ -199,8 +201,10 @@
         whenLibraryMounted(() => {
           setNativeSearchValue(searchInput.value);
           retainSearchFocus();
-          requestAnimationFrame(retainSearchFocus);
-          setTimeout(retainSearchFocus, 120);
+          cancelAnimationFrame(focusFrame);
+          clearTimeout(focusTimer);
+          focusFrame = requestAnimationFrame(retainSearchFocus);
+          focusTimer = setTimeout(retainSearchFocus, 120);
         })
       );
     });
@@ -337,6 +341,8 @@
     destroy() {
       cancelMountWait();
       cancelForward();
+      cancelAnimationFrame(focusFrame);
+      clearTimeout(focusTimer);
       viewsResizeObserver?.disconnect();
       removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('keydown', onGlobalKeyDown, true);

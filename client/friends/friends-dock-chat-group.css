@@ -169,7 +169,6 @@
  * thinner gap and ring), the name in the menu's weight, the game line under it. The rows keep
  * Steam's 36 px slots (its list is virtualized).
  */
-.se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group][data-se-group-panel="members"] .MemberListColumn .friend .avatarHolder img.avatar,
 .se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group][data-se-group-panel="members"] .MemberListColumn .friend .avatarHolder .avatar:not(se-none) {
   box-shadow: 0 0 0 1.5px var(--se-panel-bg), 0 0 0 3px var(--se-chat-ring, var(--se-border-strong)) !important;
 }
@@ -400,13 +399,6 @@
   opacity: 1 !important;
 }
 
-.se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group][data-se-group-panel="channels"] .chatRoomTextChannel.ActiveTextChannel {
-  background: var(--se-hover) !important;
-  --se-text-faint: var(--se-text-muted);
-  --se-label-color: var(--se-text-muted);
-  --se-offline: var(--se-text-muted);
-}
-
 .se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group][data-se-group-panel="channels"] .chatRoomTextChannel.ActiveTextChannel .chatRoomTextChannelName {
   color: var(--se-text-strong) !important;
 }
@@ -417,7 +409,8 @@
 }
 
 .se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group][data-se-group-panel="channels"] .chatRoomTextChannel:hover,
-.se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group][data-se-group-panel="channels"] .chatRoomVoiceChannel:hover {
+.se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group][data-se-group-panel="channels"] .chatRoomVoiceChannel:hover,
+.se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group][data-se-group-panel="channels"] .chatRoomTextChannel.ActiveTextChannel {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -430,10 +423,7 @@
   min-width: 0;
 }
 
-.se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group] .chatRoomGroupStats {
-  display: none !important;
-}
-
+.se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group] .chatRoomGroupStats,
 .se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group] .statMembersInGame {
   display: none !important;
 }

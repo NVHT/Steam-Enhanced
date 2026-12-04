@@ -58,8 +58,7 @@
   }
 
   function makeActionButton(key, label, onActivate) {
-    const button = document.createElement('div');
-    button.className = `${C.Button} ${C.AnnouncementsButton} se-header-action`;
+    const button = SE.el('div', `${C.Button} ${C.AnnouncementsButton} se-header-action`);
     button.setAttribute('role', 'button');
     button.tabIndex = 0;
     button.setAttribute('data-se-action', key);
@@ -156,8 +155,7 @@
 
   /* The bar (header) and the ring (rail) share one element; CSS shows the one that fits */
   function createProgressIndicator() {
-    const bar = document.createElement('span');
-    bar.className = 'se-download-progress';
+    const bar = SE.el('span', 'se-download-progress');
     bar.setAttribute('role', 'progressbar');
     bar.setAttribute('aria-label', 'Download progress');
     bar.setAttribute('aria-valuemin', '0');
@@ -411,17 +409,11 @@
   }
 
   function createFallbackIcon(isDownloads) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 16 16');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('class', C.Icon);
-    svg.setAttribute('aria-hidden', 'true');
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', isDownloads ? 'M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4' : 'M8 2v12M2 8h12');
-    path.setAttribute('stroke', 'currentColor');
-    path.setAttribute('stroke-width', '1.5');
-    svg.appendChild(path);
-    return svg;
+    const holder = document.createElement('template');
+    holder.innerHTML =
+      `<svg viewBox="0 0 16 16" fill="none" class="${C.Icon}" aria-hidden="true">` +
+      `<path d="${isDownloads ? 'M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4' : 'M8 2v12M2 8h12'}" stroke="currentColor" stroke-width="1.5"/></svg>`;
+    return holder.content.firstElementChild;
   }
 
   function createProxyEntry(action) {
@@ -529,15 +521,8 @@
   const dockState = (dock) => (dock.hidden ? 'hidden' : dock.mode === 'rail' ? 'rail' : 'open');
 
   function syncFriendsButton() {
-    const button = proxies.get('friends')?.button;
     const dock = window.__seFriendsDock;
-    if (!button) return;
-    if (!dock) {
-      SE.attr(button, 'data-se-dock', null);
-      return;
-    }
-    const current = dockState(dock);
-    SE.attr(button, 'data-se-dock', current);
+    SE.attr(proxies.get('friends')?.button, 'data-se-dock', dock ? dockState(dock) : null);
   }
 
   state.syncFriendsButton = syncFriendsButton;
@@ -758,8 +743,7 @@
     }
 
     if (!group) {
-      group = document.createElement('div');
-      group.className = 'se-header-actions';
+      group = SE.el('div', 'se-header-actions');
       group.setAttribute('role', 'group');
       group.setAttribute('aria-label', 'Steam actions');
     }
@@ -797,8 +781,7 @@
     if (!button || !name) return;
     let label = button.querySelector(':scope > .se-rail-label');
     if (!label) {
-      label = document.createElement('span');
-      label.className = 'se-rail-label';
+      label = SE.el('span', 'se-rail-label');
       label.setAttribute('aria-hidden', 'true');
       button.append(label);
       railLabels.add(label);
@@ -920,13 +903,8 @@
     for (const [element, saved] of decorated) {
       element.classList.remove('se-menu-icon');
       element.removeAttribute('data-se-icon');
-      for (const [attribute, value] of [
-        ['title', saved.title],
-        ['aria-label', saved.aria],
-      ]) {
-        if (value === null) element.removeAttribute(attribute);
-        else element.setAttribute(attribute, value);
-      }
+      SE.attr(element, 'title', saved.title);
+      SE.attr(element, 'aria-label', saved.aria);
     }
     for (const [element, classes] of styled) {
       element.classList.remove('se-native-header-button', ...classes);

@@ -140,13 +140,11 @@
   async function readCopies(appid, id, drawn = null) {
     const current = () => alive && reading === appid && readId === id;
     if (!current()) return;
-    const app = SE.run(() => SE.appStore().GetAppOverviewByAppID(appid));
-    // Without a hero, its cover, as its page has it (game-hero.js)
-    const urls = [...(pageArt.get(appid) || []), ...SE.heroURLs(appid).slice(0, 4), ...SE.coverURLs(app, SE.appStore()).slice(0, 3)];
+    const urls = [...(pageArt.get(appid) || []), ...ns.heroArt(appid)];
     // The drawn hero first, read from the image itself where its address can't be fetched
     const sources = [...(drawn ? [[drawn, drawn.currentSrc || drawn.src]] : []), ...[...new Set(urls)].map((url) => [new Image(), url])];
     for (const [img, url] of sources) {
-      const picture = await readArt(img, new URL(url, location.href).href, SAMPLE, measurePicture, { idle: false });
+      const picture = await readArt(img, new URL(url, location.href).href, SAMPLE, measurePicture);
       if (!current()) return;
       if (!picture) continue;
       reading = 0;

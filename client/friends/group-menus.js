@@ -179,7 +179,7 @@
   // Under the banner: the game's name, and how many friends play it
   function gameHead(doc, props) {
     const game = run(dockGame, props.appid);
-    const name = game?.name || run(() => window.appStore.GetAppOverviewByAppID(props.appid).display_name) || '';
+    const name = game?.name || SE.gameName(props.appid);
     const count = game?.friends.length || 0;
     const head = doc.createElement('div');
     head.setAttribute('data-se-grm-head', 'game');

@@ -269,7 +269,6 @@
 [data-se-gm-own] {
   appearance: none;
   border: 0;
-  font-family: inherit;
 }
 
 /* Keyboard focus (the arrow keys, game-menu.js menuKeys) is the hover highlight, as in the account

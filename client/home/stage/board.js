@@ -18,8 +18,7 @@
 ((SE) => {
   const ns = window.__seHomeStageParts;
   if (!ns) return;
-  const { dropOwn, menuSegment, schedule } = ns;
-  const { live } = ns;
+  const { live, menuSegment, schedule } = ns;
 
 
   /* ---------- The layout ---------- */
@@ -134,33 +133,33 @@
   // Columns for the board's width: a panel never narrower than ~300 px
   const columnsFor = (width) => (width >= 1300 ? 12 : width >= 860 ? 8 : 4);
 
+  // A panel's span of `cols` for its span of 12, never under the least
+  const spanOn = (span, cols) => Math.min(cols, Math.max(cols === 12 ? ns.PANEL_LEAST : 4, Math.round((span * cols) / 12)));
+
   /** The layout on this width: rows of { type, span } in order, each row a page, no panel past its set width. */
   function pack(layout, width) {
     const cols = columnsFor(width);
-    const least = cols === 12 ? ns.PANEL_LEAST : 4;
     const rows = [];
     let row = null;
     for (const p of layout.panels) {
-      const span = Math.min(cols, Math.max(least, Math.round((p.span * cols) / 12)));
+      const span = spanOn(p.span, cols);
       // A row gives up its open columns before a panel goes to the next page
       const over = row ? row.used + span - cols : 0;
       if (over > 0 && over <= row.cells[0].open) {
         row.cells[0].open -= over;
         row.used -= over;
       }
+      let open = 0;
       if (!row || row.used + span > cols) {
         // Open columns only on the whole board: a narrower one needs them all
-        const open = cols === 12 ? Math.min(p.open || 0, cols - span) : 0;
+        open = cols === 12 ? Math.min(p.open || 0, cols - span) : 0;
         row = { cells: [], used: open };
         rows.push(row);
-        row.cells.push({ type: p.type, span, open });
-        row.used += span;
-        continue;
       }
-      row.cells.push({ type: p.type, span, open: 0 });
+      row.cells.push({ type: p.type, span, open });
       row.used += span;
     }
-    return { cols, pages: rows.map((r) => [r]) };
+    return { cols, pages: rows };
   }
 
   /* ---------- The board ---------- */
@@ -352,7 +351,7 @@
   // The columns and the cells of the page showing
   function showingCells(width) {
     const { cols, pages } = pack(boardLayout(), width);
-    return { cols, cells: (pages[Math.min(page, pages.length - 1)] || []).flatMap((row) => row.cells) };
+    return { cols, cells: pages[Math.min(page, pages.length - 1)]?.cells || [] };
   }
 
   // The most of the room under the header the board takes (the stage keeps at least the rest),
@@ -365,7 +364,7 @@
   function boardIdeal(width, room) {
     if (!(width > 0)) return ROW_LEAST;
     const { cols, cells } = showingCells(width);
-    const span4 = Math.min(cols, Math.max(cols === 12 ? ns.PANEL_LEAST : 4, Math.round((4 * cols) / 12)));
+    const span4 = spanOn(4, cols);
     const { bottom, sides, margins } = cardSizes();
     const rowW = width - margins;
     const around = CELL_TOP + HEAD_H + bottom + 2;
@@ -452,7 +451,7 @@
     const hide = !pages || pageCount < 2;
     SE.attr(board, 'data-pages', hide ? null : '');
     if (hide) return;
-    pageNames = pages.map((rows) => rows.flatMap((row) => row.cells).map(({ type }) => PANELS[type].name).join(', '));
+    pageNames = pages.map((row) => row.cells.map(({ type }) => PANELS[type].name).join(', '));
     const next = `Next page: ${pageNames[(page + 1) % pageCount]}`;
     SE.setText(pager.firstElementChild, `${page + 1} / ${pageCount}`);
     SE.attr(pager, 'title', next);
@@ -518,29 +517,26 @@
     const { cols, pages } = pack(boardLayout(), width);
     pageCount = Math.max(1, pages.length);
     if (follow) {
-      const at = pages.findIndex((rows) => rows.some((row) => row.cells.some((c) => c.type === follow)));
+      const at = pages.findIndex((row) => row.cells.some((c) => c.type === follow));
       if (at >= 0) page = at;
       follow = null;
     }
     if (page >= pageCount) page = pageCount - 1;
     SE.cssVar(cellsEl, '--se-hs-cols', String(cols));
 
-    const showing = pages[page] || [];
+    const showing = pages[page]?.cells || [];
     const order = [];
-    showing.forEach((row, r) => {
-      let at = row.cells[0].open; // the columns taken so far
-      row.cells.forEach(({ type, span, open }, i) => {
-        const cell = cellFor(type);
-        const column = open ? `${open + 1} / span ${span}` : `span ${span}`;
-        SE.attr(cell, 'data-open', open ? String(open) : null);
-        if (cell.style.gridColumn !== column) cell.style.gridColumn = column;
-        SE.attr(cell, 'data-first', i === 0 ? '' : null);
-        // At the board's end, under its Add and Hide panels buttons (stage-tray.css)
-        at += span;
-        SE.attr(cell, 'data-end', at === cols ? '' : null);
-        SE.attr(cell, 'data-below', r > 0 ? '' : null);
-        order.push(cell);
-      });
+    let at = showing[0]?.open || 0; // the columns taken so far
+    showing.forEach(({ type, span, open }, i) => {
+      const cell = cellFor(type);
+      const column = open ? `${open + 1} / span ${span}` : `span ${span}`;
+      SE.attr(cell, 'data-open', open ? String(open) : null);
+      if (cell.style.gridColumn !== column) cell.style.gridColumn = column;
+      SE.attr(cell, 'data-first', i === 0 ? '' : null);
+      // At the board's end, under its Add and Hide panels buttons (stage-tray.css)
+      at += span;
+      SE.attr(cell, 'data-end', at === cols ? '' : null);
+      order.push(cell);
     });
     // Cells leave and come in only when the page changes, in order
     for (const cell of [...cellsEl.children]) {
@@ -571,7 +567,6 @@
     ns.dragPanel.cancel();
     ns.gameCard.leave();
     pagesMenu?.release();
-    for (const cell of cells.values()) dropOwn(cell);
     board?.remove();
     if (!leaving) {
       refresh?.disconnect();
@@ -623,7 +618,7 @@
   // The body: a row per setting, its icon and name (the panel's `icons`), a segmented control, a
   // mark or a list
   function paintPanelMenu() {
-    const p = boardLayout().panels.find((x) => x.type === menuType);
+    const p = panelOf(menuType);
     if (!p) return '<span class="se-hs-empty">This panel isn’t on the board</span>';
     const { opts, icons, lists } = PANELS[menuType];
     return Object.entries(opts)
@@ -642,7 +637,7 @@
    * (a third, two thirds, all of it filled), the one set lit
    */
   function panelWidthControl() {
-    const p = boardLayout().panels.find((x) => x.type === menuType);
+    const p = panelOf(menuType);
     if (!p) return '';
     return `<div class="se-seg se-hs-mn-widths" role="group" aria-label="Width">${WIDTHS.map((n) => {
       const on = p.span === n;
@@ -666,15 +661,11 @@
     return linksOf(type).map((link, i) => footRow(`link-${i}`, link.icon, link.name)).join('') + footRow('remove', 'eye-off', 'Remove from Home');
   }
 
-  // A copy of the layout to change, and the open menu's panel in it
-  function editable() {
+  function onPanelMenuClick(e) {
+    // A copy of the layout to change, and the open menu's panel in it
     const layout = boardLayout();
     const panels = layout.panels.map((p) => ({ ...p, opts: { ...p.opts } }));
-    return { layout, panels, i: panels.findIndex((p) => p.type === menuType) };
-  }
-
-  function onPanelMenuClick(e) {
-    const { layout, panels, i } = editable();
+    const i = panels.findIndex((p) => p.type === menuType);
     if (i < 0) return;
     if (e.target.closest('[data-act="remove"]')) {
       const type = menuType;
@@ -786,6 +777,7 @@
     dropBoard,
     keepDrawn,
     openHomeMenu,
+    panelOf,
     paintBoard,
     setPanelOn,
     setPanelOrder,

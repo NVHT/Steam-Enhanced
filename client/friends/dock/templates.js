@@ -100,8 +100,11 @@
    * (onAvatarError, dock.js). The glyph sits under it, so a game none of whose copies load (or
    * a card in another window, with no error listener) shows the glyph, not an empty square.
    */
+  // Steam's app store lives as long as the window (Home's util.js keeps it too): found once, not
+  // per icon (each lookup walks every window)
+  let appStore = null;
   const iconSources = (g) => {
-    const store = SE.appStore();
+    const store = (appStore ||= SE.appStore());
     const app = g.appid && SE.run(() => store?.GetAppOverviewByAppID(Number(g.appid)));
     const urls = app ? SE.iconURLs(app, store) : [];
     if (g.icon) urls.push(g.icon);

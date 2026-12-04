@@ -33,10 +33,7 @@
     SE.attr(el, 'data-se-tag', label.text);
     SE.attr(el, 'data-se-tone', label.tone);
     // set only when it changes: a write inside the shelf would run the pass again
-    if ((el.style.getPropertyValue('--se-tag-fill') || null) !== (label.fill || null)) {
-      if (label.fill) el.style.setProperty('--se-tag-fill', label.fill);
-      else el.style.removeProperty('--se-tag-fill');
-    }
+    SE.cssVar(el, '--se-tag-fill', label.fill);
   };
 
   const clear = (el) => {
@@ -52,8 +49,7 @@
     const drives = sort === SE.sortLabel.SORT.size ? SE.sortLabel.drives(items.map((item) => appOf(item.querySelector(BOX)))) : 0;
     for (const item of items) {
       const steamTag = item.querySelector(STEAM_TAG);
-      const app = appOf(item.querySelector(BOX));
-      const label = ours ? SE.sortLabel.of(sort, app, steamTag, { drives }) : null;
+      const label = ours ? SE.sortLabel.of(sort, appOf(item.querySelector(BOX)), steamTag, { drives }) : null;
       let own = item.querySelector(`:scope > .${OWN}`);
       if (label && !steamTag) {
         if (!own) {

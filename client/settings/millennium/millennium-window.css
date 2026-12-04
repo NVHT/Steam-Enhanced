@@ -309,10 +309,7 @@ html[data-se-qce] .DialogHeader::after {
 }
 
 .MillenniumQuickCss_CodeEditor .cm-selectionBackground:not(.se-none),
-.MillenniumQuickCss_CodeEditor .cm-focused .cm-selectionBackground {
-  background: color-mix(in srgb, var(--se-accent) 22%, transparent) !important;
-}
-
+.MillenniumQuickCss_CodeEditor .cm-focused .cm-selectionBackground,
 .MillenniumQuickCss_CodeEditor .cm-content ::selection {
   background: color-mix(in srgb, var(--se-accent) 22%, transparent) !important;
 }
@@ -489,9 +486,4 @@ html[data-se-qce] .DialogHeader::after {
 
 .se-mill-overlay-close:active {
   transform: scale(var(--se-press-scale));
-}
-
-.se-mill-overlay-close:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }

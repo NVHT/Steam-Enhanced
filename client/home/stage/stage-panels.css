@@ -15,15 +15,6 @@
   gap: var(--se-space-1);
 }
 
-/* The count runs on from the heading, a dot between them, as the stage's developer · year */
-.se-hs-paged .se-hs-ncount {
-  font: var(--se-label-font);
-  letter-spacing: var(--se-label-spacing);
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--se-text-dim);
-}
-
 .se-hs-paged .se-hs-ncount:not(:empty)::before {
   content: "· ";
 }
@@ -137,11 +128,10 @@
   align-content: center;
   align-items: stretch; /* Chromium's buttons start theirs: a long kind line ran past the card */
   gap: var(--se-space-half) var(--se-space-3);
-  font-family: var(--se-font);
 }
 
 .se-hs-news .se-news-card:focus-visible {
-  outline-offset: -2px; /* inside the track, which clips */
+  --se-ring-offset: -2px; /* inside the track, which clips (core/motion.css) */
 }
 
 .se-hs-news .se-news-art {
@@ -261,8 +251,7 @@
 
 .se-hs-cap-open:focus-visible,
 .se-hs-cap .se-cover-chip:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: -2px; /* inside the capsule, which clips */
+  --se-ring-offset: -2px; /* inside the capsule, which clips (core/motion.css) */
 }
 
 .se-hs-cap-open:focus-visible {
@@ -352,7 +341,6 @@
   border-radius: var(--se-radius-lg);
   background: var(--se-surface);
   box-shadow: var(--se-shadow-pop);
-  font-family: var(--se-font);
   pointer-events: none;
   animation: se-fade-in var(--se-dur) var(--se-ease) both;
 }
@@ -491,8 +479,7 @@
 }
 
 .se-hs-start:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: -2px; /* inside the track, which clips */
+  --se-ring-offset: -2px; /* inside the track, which clips (core/motion.css) */
 }
 
 /*
@@ -510,7 +497,6 @@
   gap: var(--se-space-3);
   min-width: 0;
   padding-inline-start: var(--se-space-1); /* the ring's room: the track clips */
-  font-family: var(--se-font);
 }
 
 .se-hs-item button {
@@ -524,8 +510,7 @@
 }
 
 .se-hs-item button:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: -2px;
+  --se-ring-offset: -2px; /* inside (core/motion.css) */
 }
 
 /* 2 px gap, then a 2 px line, as every avatar (core/tokens.css --se-avatar-radius) */
@@ -703,7 +688,6 @@
   border-radius: var(--se-radius-menu);
   background: var(--se-surface);
   box-shadow: var(--se-shadow-pop);
-  font-family: var(--se-font);
   color: var(--se-text);
   animation: se-menu-in var(--se-dur) var(--se-ease);
 }

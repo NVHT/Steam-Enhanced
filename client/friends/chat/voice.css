@@ -208,8 +208,9 @@ a.connectionStatus:not(.GamepadMode *) {
   color: var(--se-running) !important;
 }
 
-/* The leave-voice dialog only shows the bar as an example: it isn't clickable there */
-.CloseActiveVoiceWindowConfirmation .activeVoiceControls {
+/* The leave-voice dialog only shows the bar as an example: it isn't clickable there (the :not():
+   the bar rule above's weight; Big Picture keeps Steam's) */
+.CloseActiveVoiceWindowConfirmation:not(.GamepadMode *) .activeVoiceControls {
   margin: var(--se-space-2) 0 !important;
 }
 
@@ -436,7 +437,6 @@ a.connectionStatus:not(.GamepadMode *) {
 }
 
 /* The friend who hasn't joined yet: an empty, dashed ring */
-.multiChatDialog[data-se-chat] .OneOnOneVoiceMembers .friend.emptyFriend .avatarHolder img.avatar,
 .multiChatDialog[data-se-chat] .OneOnOneVoiceMembers .friend.emptyFriend .avatarHolder .avatar:not(se-none) {
   opacity: 0;
   box-shadow: none !important;
@@ -648,10 +648,6 @@ a.connectionStatus:not(.GamepadMode *) {
 /* The notice sits in a wrapper .msg, beside an empty .voiceChannelInviteClear */
 .multiChatDialog[data-se-chat] .ChatMessageBlock:has(.msg.voiceChannelInvite) {
   padding-inline-start: var(--se-chat-gutter) !important;
-}
-
-.multiChatDialog[data-se-chat] .ChatMessageBlock:has(.msg.voiceChannelInvite):hover {
-  background: none !important;
 }
 
 /* The call's mic and headphones beside the message input: together, not spread apart */
@@ -894,7 +890,6 @@ a.connectionStatus:not(.GamepadMode *) {
   overflow: visible !important;
 }
 
-.multiChatDialog[data-se-chat] .chatRoomVoiceChannel .friend .avatarHolder img.avatar,
 .multiChatDialog[data-se-chat] .chatRoomVoiceChannel .friend .avatarHolder .avatar:not(se-none) {
   border-radius: var(--se-avatar-radius) !important;
   box-shadow: 0 0 0 2px var(--se-sidebar), 0 0 0 4px var(--se-running) !important;

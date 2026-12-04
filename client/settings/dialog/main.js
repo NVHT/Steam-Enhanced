@@ -12,9 +12,8 @@
     ACTIVE, BY_NAME, CONTENT, ITEM, LIST, MILL_BY_KEY, OWN, PRE_FOR, PROPS_ROOT, PROPS_SIZE, SIZE,
     TITLE, cards, isSteamSettings, learn, millPageOf, norm, pageNameOf, pickers,
     preLabels, propsPage, propsSidebar, resetProps, revealHit, rows, scheduleScan, sections,
-    sidebar, sizeWindow, activeContent,
+    sidebar, sizeWindow, activeContent, live,
   } = ns;
-  const { live } = ns;
 
   /*
    * millennium-pages.js decorates Millennium's pages from inside this pass (hooks.before runs
@@ -162,10 +161,6 @@
     }
   }
 
-  function onResize() {
-    schedule();
-  }
-
   function onVisibility() {
     if (document.visibilityState !== 'visible') live.sizedFor = null;
     else schedule();
@@ -182,7 +177,7 @@
       ignore: SE.inSide,
     });
     document.addEventListener('visibilitychange', onVisibility);
-    addEventListener('resize', onResize);
+    addEventListener('resize', schedule);
     schedule();
   }
 
@@ -215,6 +210,7 @@
       if (live.frame) cancelAnimationFrame(live.frame);
       if (syncReset) cancelAnimationFrame(syncReset);
       clearTimeout(live.scanTimer);
+      clearTimeout(live.hitTimer);
       ns.stopSizers();
       live.search?.remove();
       live.results?.remove();
@@ -222,7 +218,7 @@
       document.querySelectorAll(`[${OWN}="settings"]`).forEach((el) => el.remove());
       unmarkAll();
       document.removeEventListener('visibilitychange', onVisibility);
-      removeEventListener('resize', onResize);
+      removeEventListener('resize', schedule);
       delete window.__seSettings;
     },
   };

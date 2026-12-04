@@ -93,7 +93,6 @@
   appearance: none;
   margin: 0;
   border: 0;
-  font-family: var(--se-font);
   color: inherit;
   text-align: left;
   cursor: pointer;
@@ -105,14 +104,8 @@
     opacity var(--se-dur) var(--se-ease);
 }
 
-:is(.se-sysinfo, .se-sysreport) button:focus-visible,
-:is(.se-sysinfo, .se-sysreport) input:focus-visible,
-:is(.se-sysinfo, .se-sysreport) summary:focus-visible,
-button.se-sysinfo:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
+/* Focus rings: core/motion.css's on every control here (each has its se- class); the filter's
+   field draws none (its box's edge shows focus) */
 /* The copied check (an eye on a hidden identifier): hidden until [data-copied] */
 :is(.se-sysinfo, .se-sysreport) :is(.se-sysinfo-spec, .se-sysinfo-row, .se-sysinfo-pill, .se-sysreport-spec, .se-sysreport-row) > [data-icon="check"],
 :is(.se-sysinfo, .se-sysreport) :is(.se-sysinfo-spec, .se-sysinfo-row, .se-sysinfo-pill, .se-sysreport-spec, .se-sysreport-row) > [data-icon="eye"] {
@@ -307,10 +300,6 @@ button.se-sysinfo:focus-visible {
   padding-block: calc((var(--se-hit) - 26px) / 2);
   overflow-x: auto;
   mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
-}
-
-.se-sysinfo-chips,
-.se-sysreport-chips {
   --se-bar: none;
 }
 
@@ -408,10 +397,6 @@ button.se-sysinfo:focus-visible {
 
 :is(.se-sysinfo-filter, .se-sysreport-filter) input::-webkit-search-cancel-button {
   display: none;
-}
-
-:is(.se-sysinfo, .se-sysreport) :is(.se-sysinfo-filter, .se-sysreport-filter) input:focus-visible {
-  outline: 0;
 }
 
 .se-sysinfo-filter-clear,
@@ -652,7 +637,7 @@ button.se-sysinfo:focus-visible {
 }
 
 .se-sysinfo-mono {
-  font-family: var(--se-font-mono);
+  font-family: var(--se-font-mono) !important; /* !important: the theme's face on every element (core/font.css) */
   font-size: var(--se-fs-sm);
   font-weight: 500;
   letter-spacing: .01em;

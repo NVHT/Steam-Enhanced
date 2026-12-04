@@ -216,34 +216,28 @@
       mark.innerHTML = icon(markIcon);
     }
     const [t, s, small] = hero.querySelector('.se-upd-hero-text').children;
-    if (t.textContent !== words[0]) t.textContent = words[0];
-    if (s.textContent !== words[1]) s.textContent = words[1];
+    SE.setText(t, words[0]);
+    SE.setText(s, words[1]);
     const when = checkedAt
       ? `Last checked ${new Date(checkedAt).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}`
       : '';
-    if (small.textContent !== when) small.textContent = when;
+    SE.setText(small, when);
 
     const btn = hero.querySelector('[data-act="check"]');
     const btnHtml = waiting
       ? `<span class="se-mspin se-spin-arc" aria-hidden="true"></span>Checking`
       : `${icon('refresh')}${state === 'error' ? 'Try again' : state === 'available' ? 'Check again' : 'Check for updates'}`;
-    if (btn.dataset.sig !== btnHtml) {
-      btn.dataset.sig = btnHtml;
-      btn.innerHTML = btnHtml;
-    }
+    parts.html(btn, btnHtml);
     btn.disabled = waiting;
     setAttr(btn, 'data-tone', state === 'current' ? 'primary' : null);
 
     const countText = waiting ? '' : `${rows.length} ${rows.length === 1 ? 'item' : 'items'} · ${count ? `${count} to update` : 'all current'}`;
     const countEl = root.querySelector('.se-upd-count');
-    if (countEl.textContent !== countText) countEl.textContent = countText;
+    SE.setText(countEl, countText);
 
     const list = root.querySelector('.se-upd-rows');
     const html = rows.map((r) => rowHtml(r, waiting)).join('');
-    if (list.dataset.sig !== html) {
-      list.dataset.sig = html;
-      list.innerHTML = html;
-    }
+    parts.html(list, html);
     return true;
   }
 

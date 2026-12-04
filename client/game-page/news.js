@@ -11,8 +11,8 @@
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { appIdOf, drop, live, own, schedule } = ns;
-  const { C, esc, mark, run, unmark } = SE;
+  const { appIdOf, drop, formatTime, live, own, schedule } = ns;
+  const { C, esc, run } = SE;
 
   const CONTAINER = `.${C.ColumnContainer_Container}`;
   const SEC = '[data-se-sec="activity"]';
@@ -37,7 +37,7 @@
     const title = String(run(() => ev.GetNameWithFallback(lang)) || '').trim();
     if (!title) return null;
     const t = SE.news.publishedAt(ev);
-    const date = t ? new Date(t * 1000).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '';
+    const date = t ? formatTime(t, { month: 'short', day: 'numeric' }) : '';
     return {
       ev,
       title,
@@ -132,14 +132,12 @@
   // carousel shows; a day left with only news goes with them
   function hideFeedNews(container, on) {
     for (const el of container.querySelectorAll(`${FEATURED}, ${FEED_NEWS}`)) {
-      if (on) mark(el, 'data-se-in-news');
-      else unmark(el, 'data-se-in-news');
+      SE.attr(el, 'data-se-in-news', on ? '' : null);
     }
     for (const day of container.querySelectorAll(DAY)) {
       const entries = day.querySelectorAll('[data-se-feed-list] > [data-se-kind]');
       const onlyNews = on && entries.length > 0 && [...entries].every((el) => el.hasAttribute('data-se-in-news'));
-      if (onlyNews) mark(day, 'data-se-news-day');
-      else unmark(day, 'data-se-news-day');
+      SE.attr(day, 'data-se-news-day', onlyNews ? '' : null);
     }
   }
 

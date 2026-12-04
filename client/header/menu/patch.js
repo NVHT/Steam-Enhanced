@@ -243,22 +243,19 @@
     });
   }
 
+  // A property back as the instance had it: its own descriptor, or gone (back to its prototype's)
+  const restoreOwn = (instance, name, own) => {
+    if (own) Object.defineProperty(instance, name, own);
+    else delete instance[name];
+  };
+
   // Puts back what patchInstance() changed (when its button is gone, or on destroy).
   function unpatchInstance(instance, saved) {
     patched.delete(instance);
     if (Object.getOwnPropertyDescriptor(instance, 'ReactElement')?.get !== saved.getter) return;
-    if (instance.TakeFocus === saved.takeFocus) {
-      if (saved.ownTakeFocus) Object.defineProperty(instance, 'TakeFocus', saved.ownTakeFocus);
-      else delete instance.TakeFocus;
-    }
-    if (instance.Show === saved.show) {
-      if (saved.ownShow) Object.defineProperty(instance, 'Show', saved.ownShow);
-      else delete instance.Show;
-    }
-    if (instance.OnCancel === saved.cancel) {
-      if (saved.ownCancel) Object.defineProperty(instance, 'OnCancel', saved.ownCancel);
-      else delete instance.OnCancel;
-    }
+    if (instance.TakeFocus === saved.takeFocus) restoreOwn(instance, 'TakeFocus', saved.ownTakeFocus);
+    if (instance.Show === saved.show) restoreOwn(instance, 'Show', saved.ownShow);
+    if (instance.OnCancel === saved.cancel) restoreOwn(instance, 'OnCancel', saved.ownCancel);
     saved.closer.restore();
     if (saved.position?.element === saved.anchor) {
       saved.position.element = saved.originalAnchor;
@@ -268,8 +265,7 @@
       if (original.present) instance.options[key] = original.value;
       else delete instance.options[key];
     }
-    if (saved.own) Object.defineProperty(instance, 'ReactElement', saved.own);
-    else delete instance.ReactElement;
+    restoreOwn(instance, 'ReactElement', saved.own);
   }
 
   // Menus whose button Steam has re-rendered away: unpatched (update() patches the live ones

@@ -326,11 +326,6 @@
     paint(edit.box, save ? edit.place : edit.before);
   }
 
-  const shownApp = () => {
-    const header = shownHeader();
-    return header ? SE.appOf(header)?.appid : null;
-  };
-
   /*
    * The art's menu: whether Move the logo can open (Free, a logo on the shown page) and whether the
    * shown game has a place of its own (Back to the default place). One look for the shown page: each
@@ -345,7 +340,8 @@
   }
 
   function resetLogo() {
-    const appid = shownApp();
+    const header = shownHeader();
+    const appid = header ? SE.appOf(header)?.appid : null;
     if (!appid) return;
     setPlace(appid, null);
     placeFreeLogos();

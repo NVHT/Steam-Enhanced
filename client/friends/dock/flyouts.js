@@ -20,12 +20,6 @@
   const RESULT_OK = 1;
   const RESULT_ACCESS_DENIED = 15;
 
-  /** The dock's chat error, with this reason in place of the generic text. */
-  function groupChatError(reason) {
-    ns.reportChatError();
-    ns.chatErrorText.textContent = reason;
-  }
-
   /**
    * A Community hub's Group Chat (web/community/hub/page.js sends the game group's SteamID64).
    * Steam's own link (steam://friends/joinchat) never reaches the client from the Store/Community
@@ -42,7 +36,7 @@
     const clan = run(() => a.FriendStore.ClanStore.GetOrCreateClan(Number(accountId)));
     const chats = run(() => a.ChatStore);
     if (typeof clan?.GetChatRoomGroupID !== 'function' || !chats) {
-      groupChatError("Unable to open this group chat: Steam's chat isn't ready.");
+      ns.reportChatError("Unable to open this group chat: Steam's chat isn't ready.");
       return;
     }
     const browser = run(() => a.UIStore.GetRootChatPerContextData().browser_context) || run(() => a.GetDefaultBrowserContext());
@@ -61,13 +55,13 @@
         if (!joined || joined.result === RESULT_OK || state.destroyed) return;
         // A game's group chat takes its group's members, and following the game is how you join
         // that group: Steam refuses anyone else
-        groupChatError(joined.result === RESULT_ACCESS_DENIED
+        ns.reportChatError(joined.result === RESULT_ACCESS_DENIED
           ? 'Only followers can join this game\'s group chat. Follow it, then open Group Chat again.'
           : `Steam couldn't join this group chat (error ${joined.result}).`);
       })
       .catch((error) => {
         console.warn('[Steam Enhanced] group chat', error);
-        if (!state.destroyed) groupChatError(`Unable to open this group chat: ${error?.message || error}`);
+        if (!state.destroyed) ns.reportChatError(`Unable to open this group chat: ${error?.message || error}`);
       });
   }
 
@@ -121,9 +115,7 @@
   }
 
   function disposeGroupFlyouts() {
-    for (const dispose of [...groupFlyouts.values()].map((entry) => entry.dispose)) {
-      dispose();
-    }
+    for (const entry of [...groupFlyouts.values()]) entry.dispose();
   }
 
   /*
@@ -268,17 +260,15 @@
       }
 
       const membersLabel = headerEl.querySelector('.statMembersTotal')?.textContent.trim() || 'Members';
-      if (entry.members.title !== membersLabel) {
-        entry.members.title = membersLabel;
-        entry.members.setAttribute('aria-label', membersLabel);
-      }
+      SE.mark(entry.members, 'title', membersLabel);
+      SE.mark(entry.members, 'aria-label', membersLabel);
       syncCallBar(win, entry.callBar);
       // Its members menu: the online ones, or everyone (Offline group members; member-list.js)
       ns.syncOfflineMembers?.(win);
       // ...as tall as its rows: Steam's list is virtualized (no height of its own), and its inner
       // box's inline height is the rows' total, read with no layout
       const rows = win.querySelector('.MemberListColumn > .Panel [style*="will-change"] > div')?.style.height || '';
-      if (win.style.getPropertyValue('--se-members-rows') !== rows) win.style.setProperty('--se-members-rows', rows || null);
+      SE.cssVar(win, '--se-members-rows', rows);
 
       // A group with only its default chat has an empty list (no channels, no "Add voice channel"):
       // no # then, rather than an empty menu; a call still starts from the message box
@@ -321,12 +311,7 @@
       }
     }
     if (!tabs || tabs.tabCount === 0) flyoutOwnedTabs.clear();
-    if (state.chatContext) {
-      try {
-        state.chatContext.data.SetFriendsListSingleWindowMode(state.chatContext.previous);
-      } catch { /* Steam's friends app gone or changed: nothing to put back */ }
-      state.chatContext = null;
-    }
+    ns.releaseChatContext();
     ns.place();
   }
 

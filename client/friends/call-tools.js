@@ -21,9 +21,9 @@
       if (!original) continue;
       SE.attr(button, 'data-off', off(original, button.dataset.tool) ? '' : null);
       const label = original.getAttribute('title') || '';
-      if (label && button.getAttribute('aria-label') !== label) {
-        button.title = label;
-        button.setAttribute('aria-label', label);
+      if (label) {
+        SE.mark(button, 'title', label);
+        SE.mark(button, 'aria-label', label);
       }
     }
   };

@@ -7,7 +7,7 @@
   const { C } = SE;
   const { patched } = ns;
 
-  const SIDEBAR_BUTTONS = `.se-menu-icon:is([data-se-icon="store"], [data-se-icon="library"], [data-se-icon="community"], [data-se-icon="profile"]), [data-se-action="add"], .${C.FocusNavigationRoot_TitleBarControls} .${C.NotificationsButton}, .${C.FocusNavigationRoot_TitleBarControls} .${C.AccountMenu}`;
+  const SIDEBAR_BUTTONS = `${ns.RAIL_ICONS}, [data-se-action="add"], .${C.FocusNavigationRoot_TitleBarControls} .${C.NotificationsButton}, .${C.FocusNavigationRoot_TitleBarControls} .${C.AccountMenu}`;
 
   /*
    * The buttons a sidebar menu opens from, queried once per task (an update asks for every menu

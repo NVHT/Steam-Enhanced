@@ -204,12 +204,7 @@
     } finally {
       state.steamRoot = null;
       state.steamMounted = false;
-      if (state.chatContext) {
-        try {
-          state.chatContext.data.SetFriendsListSingleWindowMode(state.chatContext.previous);
-        } catch { /* Steam's friends app gone or changed: nothing to put back */ }
-        state.chatContext = null;
-      }
+      ns.releaseChatContext();
       delete ns.dock.dataset.chat;
       ns.resetMinimized();
       ns.chatBack.hidden = true;

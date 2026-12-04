@@ -117,12 +117,6 @@
     list.dataset.sig = sig;
     const head = el('div', 'se-clist-head');
     for (const c of cols) head.appendChild(headCell(c));
-    for (const r of rows) {
-      if (r.classList.contains('se-clist-row')) {
-        r.tabIndex = 0;
-        r.setAttribute('role', 'button');
-      }
-    }
     // One write: kept rows move rather than being made again
     list.replaceChildren(head, ...(rows.length ? rows : [el('div', 'se-clist-empty', COPY.none)]));
     return list;
@@ -135,9 +129,17 @@
     return c;
   }
 
-  function nameCell(name, sub, subCls) {
+  // A row, a button to the keyboard (onListKey); made once, kept rows keep it
+  function row() {
+    const r = el('div', 'se-clist-row');
+    r.tabIndex = 0;
+    r.setAttribute('role', 'button');
+    return r;
+  }
+
+  function nameCell(name, sub) {
     const c = el('div', 'se-cl-main');
-    c.append(el('div', 'se-cl-name', name), el('div', `se-cl-sub${subCls ? ` ${subCls}` : ''}`, sub));
+    c.append(el('div', 'se-cl-name', name), el('div', 'se-cl-sub', sub));
     return c;
   }
 
@@ -258,7 +260,7 @@
     const name = app.display_name || '';
     const sub = subLine(g, ctx);
     const vals = COL_KEYS.map((k) => valueOf(k, g, ctx.drives));
-    const r = el('div', 'se-clist-row');
+    const r = row();
     r.dataset.app = app.appid;
     r.append(thumb(app), nameCell(name, sub));
     COL_KEYS.forEach((k, i) => r.appendChild(valueCell(k, vals[i], ctx)));
@@ -352,12 +354,6 @@
     const more = () => {
       if (!list.isConnected || list.dataset.sig !== sig) return;
       const chunk = take(rows, CHUNK_ROWS);
-      for (const r of chunk.out) {
-        if (r.classList.contains('se-clist-row')) {
-          r.tabIndex = 0;
-          r.setAttribute('role', 'button');
-        }
-      }
       list.append(...chunk.out);
       if (!chunk.done) moreRows = setTimeout(more, 0);
     };
@@ -373,6 +369,7 @@
     table,
     cell,
     nameCell,
+    row,
     button,
     // The part's marks and state; it stays registered (the base's destroy() runs this)
     reset() {

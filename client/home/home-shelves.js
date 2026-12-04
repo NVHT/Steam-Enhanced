@@ -53,20 +53,16 @@
   // Covers on screen (IntersectionObserver), so a long grid isn't measured off-screen.
   const onScreen = new Set();
   const seenButtons = new WeakSet();
-  const io =
-    typeof IntersectionObserver === 'function'
-      ? new IntersectionObserver(entries => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) onScreen.add(entry.target);
-            else onScreen.delete(entry.target);
-          }
-          schedule();
-        })
-      : null;
+  const io = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) onScreen.add(entry.target);
+      else onScreen.delete(entry.target);
+    }
+    schedule();
+  });
 
   const visibleButtons = () => {
     const all = document.querySelectorAll(`${ACTION_BTN_SELECTOR}, ${UNINSTALLED_ICON_SELECTOR}`);
-    if (!io) return [...all];
     for (const btn of all) {
       if (seenButtons.has(btn)) continue;
       seenButtons.add(btn);
@@ -87,9 +83,7 @@
       for (const dateEl of news.querySelectorAll(DATE_SELECTOR)) {
         const text = dateEl.textContent.trim();
         const isRepeat = text !== '' && text === prevDateText;
-        if (isRepeat !== dateEl.hasAttribute('data-se-repeat')) {
-          dateEl.toggleAttribute('data-se-repeat', isRepeat);
-        }
+        SE.attr(dateEl, 'data-se-repeat', isRepeat ? '' : null);
         prevDateText = text;
       }
     }
@@ -195,13 +189,8 @@
   const applyShelfShifts = (measurements) => {
     for (const [shelf, container, appliedShift, targetShift] of measurements) {
       knownShift.set(shiftKey(shelf, container), targetShift);
-      if (targetShift !== appliedShift) {
-        if (targetShift) container.style.setProperty('--se-cover-shift', `${targetShift}px`);
-        else container.style.removeProperty('--se-cover-shift');
-      }
-      if (container.hasAttribute('data-se-shifted') !== !!targetShift) {
-        container.toggleAttribute('data-se-shifted', !!targetShift);
-      }
+      if (targetShift !== appliedShift) SE.cssVar(container, '--se-cover-shift', targetShift ? `${targetShift}px` : null);
+      SE.attr(container, 'data-se-shifted', targetShift ? '' : null);
     }
   };
 
@@ -282,14 +271,11 @@
     return plan;
   };
 
+  const CSS_VARS = ['--se-cl', '--se-cb', '--se-cw'];
   const placeCoverButtons = (plan) => {
-    const CSS_VARS = ['--se-cl', '--se-cb', '--se-cw'];
     for (const { btn, isUninstalledIcon, context, coords } of plan) {
       const { item } = context;
-      CSS_VARS.forEach((prop, idx) => {
-        const px = `${Math.round(coords[idx])}px`;
-        if (btn.style.getPropertyValue(prop) !== px) btn.style.setProperty(prop, px);
-      });
+      CSS_VARS.forEach((prop, idx) => SE.cssVar(btn, prop, `${Math.round(coords[idx])}px`));
 
       SE.mark(btn, 'data-se-cover-btn');
       if (isUninstalledIcon) {
@@ -446,19 +432,15 @@
   // scrolling)
   const inView = new Set();
   const watchedItems = new WeakSet();
-  const itemsIO =
-    typeof IntersectionObserver === 'function'
-      ? new IntersectionObserver(entries => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) inView.add(entry.target);
-            else inView.delete(entry.target);
-          }
-          schedule();
-        }, { threshold: 0.5 })
-      : null;
+  const itemsIO = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) inView.add(entry.target);
+      else inView.delete(entry.target);
+    }
+    schedule();
+  }, { threshold: 0.5 });
 
   const leadDates = () => {
-    if (!itemsIO) return;
     const rows = new Set();
     for (const item of document.querySelectorAll(DATED_ITEMS)) {
       if (!watchedItems.has(item)) {
@@ -547,13 +529,11 @@
       shiftReads.clear();
       observer?.disconnect();
       earlyObserver?.disconnect();
-      io?.disconnect();
-      itemsIO?.disconnect();
+      io.disconnect();
+      itemsIO.disconnect();
       inView.clear();
       noCover.clear();
-      for (const el of document.querySelectorAll(`.${C.PartnerEventRowCapsule} > [data-se-lead]`)) {
-        el.removeAttribute('data-se-lead');
-      }
+      for (const el of document.querySelectorAll(`.${C.PartnerEventRowCapsule} > [data-se-lead]`)) el.removeAttribute('data-se-lead');
       for (const el of document.querySelectorAll(`.${C.RecentGame} [data-se-date]`)) el.removeAttribute('data-se-date');
       onScreen.clear();
       listeners.abort();
@@ -561,32 +541,22 @@
       document.removeEventListener('load', onImageLoad, true);
       if (frame) cancelAnimationFrame(frame);
 
-      for (const el of document.querySelectorAll('[data-se-repeat]')) {
-        el.removeAttribute('data-se-repeat');
-      }
-      for (const el of document.querySelectorAll(`${KIND_SELECTOR}[data-se-short]`)) {
-        el.removeAttribute('data-se-short');
-      }
+      for (const el of document.querySelectorAll('[data-se-repeat]')) el.removeAttribute('data-se-repeat');
+      for (const el of document.querySelectorAll(`${KIND_SELECTOR}[data-se-short]`)) el.removeAttribute('data-se-short');
       for (const el of document.querySelectorAll(`${SHELF_SELECTOR} :is(.${SUBTITLE}, .${COUNT})`)) el.remove();
       for (const el of document.querySelectorAll(`${LEAD_BOX} > .${LEAD_COVER}`)) el.remove();
       for (const el of document.querySelectorAll(`${LEAD_BOX}[data-se-portrait]`)) el.removeAttribute('data-se-portrait');
-      for (const el of document.querySelectorAll(`${SUBHEAD_SELECTOR}[data-se-moved]`)) {
-        el.removeAttribute('data-se-moved');
-      }
+      for (const el of document.querySelectorAll(`${SUBHEAD_SELECTOR}[data-se-moved]`)) el.removeAttribute('data-se-moved');
       for (const el of document.querySelectorAll('[data-se-shifted]')) {
         el.style.removeProperty('--se-cover-shift');
         el.removeAttribute('data-se-shifted');
       }
-      for (const el of document.querySelectorAll('[data-se-btnbox]')) {
-        el.removeAttribute('data-se-btnbox');
-      }
+      for (const el of document.querySelectorAll('[data-se-btnbox]')) el.removeAttribute('data-se-btnbox');
       for (const el of document.querySelectorAll('[data-se-cover-btn]')) {
         el.removeAttribute('data-se-cover-btn');
         el.removeAttribute('data-se-hot');
         el.removeAttribute('data-se-act');
-        for (const prop of ['--se-cl', '--se-cb', '--se-cw']) {
-          el.style.removeProperty(prop);
-        }
+        for (const prop of CSS_VARS) el.style.removeProperty(prop);
       }
       removeEventListener('DOMContentLoaded', start);
       delete window.__seHomePolish;

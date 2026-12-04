@@ -61,8 +61,7 @@
       const grid = measureGrid.get(target);
       if (!grid || measured.get(grid) === contentRect.width) continue;
       measured.set(grid, contentRect.width);
-      const g = wide && run(() => grid.m_elGrid.current);
-      if (g) relayout(grid, g);
+      if (wide) redraw(grid);
     }
   });
 
@@ -111,8 +110,7 @@
   // A new filter: every grown grid drawn again with its games
   function refilter() {
     for (const grid of grownGrids) {
-      const g = run(() => grid.m_elGrid.current);
-      if (g) relayout(grid, g);
+      redraw(grid);
     }
   }
 
@@ -121,6 +119,12 @@
     SE.fromProps(el, 40, (_, f) =>
       f.stateNode?.m_elGrid && typeof f.stateNode.ComputeLayout === 'function' ? f.stateNode : null
     );
+
+  // Its grid drawn again, when Steam has one
+  function redraw(grid) {
+    const g = run(() => grid.m_elGrid.current);
+    if (g) relayout(grid, g);
+  }
 
   // Drawn again at its row height, then laid out once that has landed
   function relayout(grid, el) {
@@ -340,8 +344,7 @@
         const real = realProps.get(grid)?.();
         delete grid.props;
         if (real) grid.props = real;
-        const g = run(() => grid.m_elGrid.current);
-        if (g) relayout(grid, g);
+        redraw(grid);
       }
       grownGrids.clear();
       wide = false;

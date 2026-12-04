@@ -335,7 +335,6 @@
 
 .friendlist:not(.GamepadMode) .gameGroup:not(.OtherGamesGroup) .friend {
   min-height: 38px;
-  padding-inline-start: var(--se-space-2) !important;
 }
 
 .friendlist:not(.GamepadMode) .SteamPlayerGroupLines {
@@ -393,28 +392,17 @@
   --se-offline: var(--se-text-muted);
 }
 
-.friendlist:not(.GamepadMode) .friend {
-  --se-fd-ring: var(--se-border-strong);
-}
-
-.friendlist:not(.GamepadMode) .friend.online,
-.friendlist:not(.GamepadMode) .currentUserContainer.online {
-  --se-fd-ring: var(--se-online);
-}
-
-.friendlist:not(.GamepadMode) .friend.ingame,
-.friendlist:not(.GamepadMode) .currentUserContainer.ingame {
-  --se-fd-ring: var(--se-running);
-}
-
+.friendlist:not(.GamepadMode) .friend,
 .friendlist:not(.GamepadMode) .currentUserContainer {
   --se-fd-ring: var(--se-border-strong);
 }
 
-.friendlist:not(.GamepadMode) .currentUserContainer:is(.online, .awayOrSnooze, .ingame) {
+.friendlist:not(.GamepadMode) .friend.online,
+.friendlist:not(.GamepadMode) .currentUserContainer:is(.online, .awayOrSnooze) {
   --se-fd-ring: var(--se-online);
 }
 
+.friendlist:not(.GamepadMode) .friend.ingame,
 .friendlist:not(.GamepadMode) .currentUserContainer.ingame {
   --se-fd-ring: var(--se-running);
 }
@@ -586,10 +574,6 @@
   padding-block: var(--se-space-half) !important;
 }
 
-.friendlist:not(.GamepadMode) .CompactFriendsList .gameGroup:not(.OtherGamesGroup) .friend {
-  min-height: 32px;
-}
-
 .friendlist:not(.GamepadMode) .CompactFriendsList .friend .avatarHolder,
 .friendlist:not(.GamepadMode) .CompactFriendsList .gameGroup:not(.OtherGamesGroup) .friend .avatarHolder {
   width: 24px !important;
@@ -654,14 +638,6 @@
 
 .friendlist:not(.GamepadMode) .CompactFriendsList .SteamPlayerGroupFooterCount {
   height: auto !important;
-}
-
-.friendlist:not(.GamepadMode) .CompactFriendsList .SteamPlayerGroupFooterCount .count {
-  font: 700 var(--se-fs-xs)/14px var(--se-font), sans-serif !important;
-}
-
-.friendlist:not(.GamepadMode) .CompactFriendsList .SteamPlayerGroupFooterLabel {
-  font: 500 var(--se-fs-sm)/14px var(--se-font), sans-serif !important;
 }
 
 .friendlist:not(.GamepadMode) .CompactFriendsList .unreadFriend .FriendMessageCount {

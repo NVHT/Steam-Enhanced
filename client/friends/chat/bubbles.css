@@ -260,8 +260,6 @@
 
 .multiChatDialog[data-se-chat] .chatWindow .msg.isCurrentUser .FriendChatTimeStamp {
   inset-inline: auto calc(100% + 2 * var(--se-chat-bubble-h)) !important;
-  width: auto !important;
-  white-space: nowrap;
 }
 
 /* ---------- Day lines: small centred pills ---------- */

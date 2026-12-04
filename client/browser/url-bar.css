@@ -136,8 +136,6 @@
 
 .se-urlbar-btn:focus-visible {
   box-shadow: none;
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
 }
 
 .se-urlbar-btn:disabled {

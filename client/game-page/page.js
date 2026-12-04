@@ -7,7 +7,7 @@
   const { own } = ns;
   const { live } = ns;
 
-  const { C, mark, cssVar: setVar, unmark } = SE;
+  const { C, mark, cssVar: setVar } = SE;
 
   const TOP_BTN = `:is(.${C.ScrollToTopButton}, .ScrollToTopButton)`;
 
@@ -210,8 +210,7 @@
     for (const sec of document.querySelectorAll('[data-se-sec="review"]')) {
       for (const b of sec.querySelectorAll('button, .DialogButton')) {
         const write = !b.matches(`.se-ach-view, [data-se-replaced], ${RV_BTN}`) && !b.closest(RV_BOX) && !b.querySelector('svg, img');
-        if (write) mark(b, 'data-se-rv-write');
-        else unmark(b, 'data-se-rv-write');
+        SE.attr(b, 'data-se-rv-write', write ? '' : null);
       }
     }
   }
@@ -239,8 +238,7 @@
       if (box.firstElementChild !== pic) box.prepend(pic);
       const said = time.textContent.trim();
       const m = said.match(/^You['’]ve played for ([\d.,]+)\s+(\S+)$/i);
-      if (m) mark(time, 'data-se-rv-text', `played it for ${m[1]} ${m[2]}`);
-      else unmark(time, 'data-se-rv-text');
+      SE.attr(time, 'data-se-rv-text', m ? `played it for ${m[1]} ${m[2]}` : null);
       const btns = [...box.querySelectorAll(RV_BTN)];
       const pics = btns.filter((b) => b.querySelector('svg, img'));
       btns.forEach((b, n) => {
@@ -259,11 +257,8 @@
       });
       const ask = box.querySelector(RV_ASK);
       if (ask) {
-        if (/^Would you recommend this game to other players\?$/i.test(ask.textContent.trim())) {
-          mark(ask, 'data-se-rv-text', 'Would you recommend it? Your review helps other players decide.');
-        } else {
-          unmark(ask, 'data-se-rv-text');
-        }
+        const recommend = /^Would you recommend this game to other players\?$/i.test(ask.textContent.trim());
+        SE.attr(ask, 'data-se-rv-text', recommend ? 'Would you recommend it? Your review helps other players decide.' : null);
       }
     }
   }

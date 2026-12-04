@@ -12,7 +12,8 @@
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { frState, listed, own, plural } = ns;
+  const { frState, listed, own } = ns;
+  const { plural } = SE;
   const { C, mark, run, unmark } = SE;
 
   const SUMMARY = `.${C.GamePlaySummaryContainer}`;

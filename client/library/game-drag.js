@@ -124,7 +124,7 @@
   const onMutations = (records) => {
     if (!session) return;
     for (const record of records) {
-      const zone = record.target.nodeType === 1 ? record.target.closest(`[${ZONE}]`) : record.target.parentElement?.closest(`[${ZONE}]`);
+      const zone = (record.target.nodeType === 1 ? record.target : record.target.parentElement)?.closest(`[${ZONE}]`);
       if (zone && session.zones.has(zone)) {
         session.stale.add(zone);
         continue;
@@ -169,7 +169,7 @@
     card.dataset.kind = kind;
     card.innerHTML = '<i class="se-gd-icon" aria-hidden="true"></i><div class="se-gd-words"></div>';
     fillCard(card, zone);
-    for (const [type, handler] of CARD_EVENTS) card.addEventListener(type, (event) => handler(event, zone, card));
+    for (const [type, handler] of Object.entries(CARD_EVENTS)) card.addEventListener(type, (event) => handler(event, zone, card));
     return card;
   };
 
@@ -205,38 +205,26 @@
     SE.attr(session.ghost, 'data-se-tone', card?.dataset.kind);
   };
 
-  const CARD_EVENTS = [
-    [
-      'dragenter',
-      (event, zone, card) => {
-        event.preventDefault();
-        forward('dragenter', event, zone);
-        setOver(card);
-      },
-    ],
-    [
-      'dragover',
-      (event, zone) => {
-        /* Only what Steam accepts can be dropped here */
-        if (forward('dragover', event, zone)) event.preventDefault();
-      },
-    ],
-    [
-      'dragleave',
-      (event, zone, card) => {
-        forward('dragleave', event, zone);
-        if (session?.over === card) setOver(null);
-      },
-    ],
-    [
-      'drop',
-      (event, zone) => {
-        event.preventDefault();
-        forward('drop', event, zone);
-        end();
-      },
-    ],
-  ];
+  const CARD_EVENTS = {
+    dragenter(event, zone, card) {
+      event.preventDefault();
+      forward('dragenter', event, zone);
+      setOver(card);
+    },
+    dragover(event, zone) {
+      /* Only what Steam accepts can be dropped here */
+      if (forward('dragover', event, zone)) event.preventDefault();
+    },
+    dragleave(event, zone, card) {
+      forward('dragleave', event, zone);
+      if (session?.over === card) setOver(null);
+    },
+    drop(event, zone) {
+      event.preventDefault();
+      forward('drop', event, zone);
+      end();
+    },
+  };
 
   /* ---------- Tray layout ---------- */
 
@@ -320,7 +308,7 @@
   const IMAGE_SCAN_MS = 120;
 
   const isSelected = (entry) =>
-    Boolean(entry.matches(SELECTED) || entry.closest(SELECTED) || entry.querySelector(SELECTED));
+    Boolean(entry.closest(SELECTED) || entry.querySelector(SELECTED));
 
   /* Rows are virtualized: only drawn rows can be counted, so the count is a floor */
   const selectionSize = (entry, root) =>
