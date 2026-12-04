@@ -62,7 +62,7 @@
 
       if (!appid) return;
       const backdrop = card ?? hero;
-      dom.firstLoaded(dom.heroURLs(appid)).then((url) => {
+      dom.firstLoaded(dom.artURLs(appid, 'hero')).then((url) => {
         if (!$.alive || !url) return;
         dom.setVar(backdrop, '--se-review-art', `url("${url}")`);
         $.mark(backdrop, 'data-se-review-art');

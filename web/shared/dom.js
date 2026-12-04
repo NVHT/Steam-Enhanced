@@ -167,11 +167,72 @@
 
   /* ---------- Game art ---------- */
 
-  /** A game's library hero on Steam's CDN, in the order to try the hosts. */
-  const heroURLs = (appid) => [
-    `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appid}/library_hero.jpg`,
-    `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/library_hero.jpg`,
-  ];
+  const ART_CDN = 'https://shared.fastly.steamstatic.com/store_item_assets/';
+  const assets = new Map(); // appid → the promise of its art's names from the Store, or null
+  const ASSET_BATCH = 100; // apps per request
+  let asking = null; // appid → resolve, for the request the current task's asks go into
+
+  // The asks of one task go out together, a request per ASSET_BATCH apps
+  const askStore = (ids) => {
+    // It answers nothing without a country and the Steam realm; any country has the same art
+    const input = {
+      ids: ids.map((appid) => ({ appid: Number(appid) })),
+      context: { country_code: 'US', steam_realm: 1 },
+      data_request: { include_assets: true },
+    };
+    const url = `https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=${encodeURIComponent(JSON.stringify(input))}`;
+    return fetch(url, { credentials: 'omit' })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => new Map((data?.response?.store_items ?? []).map((item) => [String(item.appid), item.assets || null])))
+      .catch(() => new Map());
+  };
+
+  // A game's art by the hashed names the Store's API gives (every Steam site may ask it): the bare
+  // names are frozen at whatever art a game had when Steam moved to hashed names, a live-service
+  // game's past season
+  const storeAssets = (appid) => {
+    if (!assets.has(appid)) {
+      if (!asking) {
+        const batch = (asking = new Map());
+        setTimeout(() => {
+          asking = null;
+          const ids = [...batch.keys()];
+          for (let i = 0; i < ids.length; i += ASSET_BATCH) {
+            const part = ids.slice(i, i + ASSET_BATCH);
+            askStore(part).then((found) => {
+              for (const id of part) batch.get(id)(found.get(id) ?? null);
+            });
+          }
+        });
+      }
+      assets.set(appid, new Promise((resolve) => asking.set(appid, resolve)));
+    }
+    return assets.get(appid);
+  };
+
+  // Each kind of art: its key in the Store's answer, its bare file name
+  const ART_KINDS = {
+    hero: ['library_hero', 'library_hero.jpg'],
+    header: ['header', 'header.jpg'],
+    cover: ['library_capsule', 'library_600x900.jpg'],
+    capsule: ['main_capsule', 'capsule_616x353.jpg'],
+    small: ['small_capsule', 'capsule_231x87.jpg'],
+  };
+
+  /**
+   * A promise of a game's art of one kind (ART_KINDS) on Steam's CDN: the current file first, then
+   * the bare name on each host (a game the Store doesn't answer for).
+   */
+  const artURLs = async (appid, kind) => {
+    const [key, bare] = ART_KINDS[kind];
+    const found = await storeAssets(String(appid));
+    const file = found?.[key];
+    return [...new Set([
+      file && found.asset_url_format ? ART_CDN + found.asset_url_format.replace('${FILENAME}', file) : null,
+      `${ART_CDN}steam/apps/${appid}/${bare}`,
+      `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/${bare}`,
+    ].filter(Boolean))];
+  };
 
   const preload = (url) =>
     new Promise((resolve, reject) => {
@@ -181,9 +242,9 @@
       img.src = url;
     });
 
-  /** The first of `urls` that loads as a real image (not Steam's 1×1 placeholder), else null. */
+  /** The first of `urls` (or their promise) that loads as a real image (not Steam's 1×1 placeholder), else null. */
   const firstLoaded = async (urls) => {
-    for (const url of urls) {
+    for (const url of await urls) {
       try {
         return await preload(url);
       } catch {
@@ -391,5 +452,5 @@
     };
   };
 
-  web.dom = { OWN, mark, unmark, setText, setVar, slidePill, squash, el, isOwn, ready, copy, tagPrice, untagPrice, untagPrices, heroURLs, firstLoaded, observe, perFrame, afterLayout, scope };
+  web.dom = { OWN, mark, unmark, setText, setVar, slidePill, squash, el, isOwn, ready, copy, tagPrice, untagPrice, untagPrices, artURLs, firstLoaded, observe, perFrame, afterLayout, scope };
 })();

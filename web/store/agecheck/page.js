@@ -58,7 +58,7 @@
 
     await dom.ready();
     const capsule = document.querySelector(CAPSULE);
-    const candidates = [...(appid ? dom.heroURLs(appid) : []), capsule?.currentSrc || capsule?.src].filter(Boolean);
+    const candidates = [...(appid ? await dom.artURLs(appid, 'hero') : []), capsule?.currentSrc || capsule?.src].filter(Boolean);
 
     dom.firstLoaded(candidates).then((url) => {
       if (!$.alive || !url) return;

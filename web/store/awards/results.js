@@ -81,7 +81,6 @@
 
     /* ---------- Sharper art, loaded as it nears the viewport ---------- */
 
-    const capsule = (appid) => `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appid}/capsule_616x353.jpg`;
     const APP_ART = [
       '.category_nominations_ctn img.category_nomination',
       '.category_winner_ctn > a > img:not(.category_winner_trophy)',
@@ -91,10 +90,11 @@
       /\/app\/(\d+)/.exec(img.closest('a')?.href ?? '')?.[1] ?? /\/apps\/(\d+)\//.exec(img.currentSrc || img.src)?.[1];
 
     const upgraded = [];
-    const sharpen = (img) => {
+    // The game's main capsule, its current file (dom.artURLs)
+    const sharpen = async (img) => {
       const appid = appId(img);
-      const sharp = appid && capsule(appid);
-      if (!sharp || img.getAttribute('src') === sharp) return;
+      const sharp = appid && (await dom.artURLs(appid, 'capsule'))[0];
+      if (!life.alive || !sharp || img.getAttribute('src') === sharp) return;
       const probe = new Image();
       probe.onload = () => {
         if (!life.alive || !probe.naturalWidth) return;

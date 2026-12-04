@@ -319,13 +319,12 @@
 
     /*
      * Recently viewed: Steam lists the games as text links joined by ", " (main.js Hie/Uie). Each
-     * app link gets its small capsule as --se-recent-art, once the image has loaded, so the CSS can
+     * app link gets its small capsule (its current file, dom.artURLs) as --se-recent-art, once loaded, so the CSS can
      * lay them out as a strip of art tiles ([data-se-recent-art]); the name moves to the tooltip.
      * A link with no app id, or whose art fails, stays a text tile ([data-se-recent-art="none"]).
      */
     const RECENT_LINK = '.YmtQkHMBLzw- a.KKRHY2AccFo-';
     const recentArt = new Map(); // appid -> 'loading' | 'none' | url
-    const capsuleURL = (appid) => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appid}/capsule_231x87.jpg`;
     const applyRecentArt = (link, appid) => {
       const art = recentArt.get(appid);
       if (!art || art === 'loading') return;
@@ -347,17 +346,11 @@
         }
         if (!recentArt.has(appid)) {
           recentArt.set(appid, 'loading');
-          const url = capsuleURL(appid);
-          const img = new Image();
-          img.onload = () => {
-            recentArt.set(appid, url);
+          dom.firstLoaded(dom.artURLs(appid, 'small')).then((url) => {
+            if (!life.alive) return;
+            recentArt.set(appid, url || 'none');
             scheduleSuggestions();
-          };
-          img.onerror = () => {
-            recentArt.set(appid, 'none');
-            scheduleSuggestions();
-          };
-          img.src = url;
+          });
         }
         applyRecentArt(link, appid);
       }

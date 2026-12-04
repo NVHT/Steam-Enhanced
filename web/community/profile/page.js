@@ -45,13 +45,18 @@
   const COPIED_TEXT = 'Copied';
   // Any of Steam's store art files (capsule_184x69.jpg, capsule_231x87.jpg, header.jpg...)
   const STORE_ART = /\/(?:capsule_[\w]+|header(?:_alt_assets_\d+)?)(\.(?:jpg|png|webp))/i;
-  // Steam's unhashed store art path, by app ID: newer art lives in per-file hashed folders, where
-  // a sibling file name 404s, but this path still serves each app's current art
+  // Steam's unhashed store art path, by app ID. Newer art lives in per-file hashed folders, where
+  // a sibling file name 404s, and once a game has moved there this path keeps its art from before
+  // (a past season): it's tried only while Steam's own file is unhashed too
   const STORE_CDN = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps';
+  const HASHED = /\/[0-9a-f]{40}\//;
+  // The names the Store's API gives the current file of (dom.artURLs)
+  const STORE_KIND = { capsule_616x353: 'capsule', header: 'header' };
   // Larger art to try, largest first
   const ART_RECENT = ['header'];
   const ART_FAVORITE = ['capsule_616x353', 'header'];
   const ART_COLLECTOR = ['capsule_467x181', 'header'];
+  const ART_HEADER = ['header'];
   const FRACTION = /(\d[\d.,\s]*)\/\s*(\d[\d.,\s]*)/;
   const ART_VAR = '--se-profile-art';
 
@@ -405,23 +410,27 @@
     const appIdOf = (game, src) =>
       src.match(/\/apps\/(\d+)\//)?.[1] ?? game.querySelector('a[href*="/app/"]')?.getAttribute('href').match(/\/app\/(\d+)/)?.[1];
 
-    // Each name tried as a sibling of Steam's file, then at the app's unhashed path
-    const artCandidates = (game, src, names = game.matches('.favoritegame_showcase') ? ART_FAVORITE : ART_RECENT) => {
+    // Each name: its current file from the Store, then a sibling of Steam's file and the app's
+    // unhashed path while Steam's file is unhashed
+    const artCandidates = async (game, src, names = game.matches('.favoritegame_showcase') ? ART_FAVORITE : ART_RECENT) => {
       const id = appIdOf(game, src);
-      const urls = names.flatMap((name) => [
-        STORE_ART.test(src) ? src.replace(STORE_ART, `/${name}$1`) : null,
-        id ? `${STORE_CDN}/${id}/${name}.jpg` : null,
-      ]);
+      const bare = !HASHED.test(src);
+      const urls = [];
+      for (const name of names) {
+        if (id && STORE_KIND[name]) urls.push((await dom.artURLs(id, STORE_KIND[name]))[0]);
+        if (bare && STORE_ART.test(src)) urls.push(src.replace(STORE_ART, `/${name}$1`));
+        if (bare && id) urls.push(`${STORE_CDN}/${id}/${name}.jpg`);
+      }
       return [...new Set(urls.filter((url) => url && url !== src))];
     };
 
-    const upgradeArt = (game, record) => {
+    const upgradeArt = async (game, record) => {
       const img = game.querySelector('.game_info_cap img, .favorite_game_cap img');
       const src = img?.getAttribute('src');
       if (!src) return;
       setVar(game, '--se-art', toCssUrl(src));
-      const candidates = artCandidates(game, src);
-      if (!candidates.length) return;
+      const candidates = await artCandidates(game, src);
+      if (!$.alive || games.get(game) !== record || !candidates.length) return;
       record.img = img;
       record.src = src;
       // A failure moves to the next candidate; past the last, back to Steam's own
@@ -530,29 +539,43 @@
 
     /* ---------- Showcase capsules ---------- */
 
-    // Game Collector tiles are drawn wider than Steam's 184x69 capsule: the 467x181 capsule (then
-    // the header) through the same sibling / app-ID fallbacks as the recent games
+    // Showcase tiles drawn larger than Steam's 184x69 capsule, by tile: the art tried for it, through
+    // the same candidates as the recent games. Game Collector's are wider (the 467x181 capsule, then
+    // the header); the Achievement Showcase's header-shaped (showcases.css)
+    const CAPSULE_SLOTS = [
+      ['.showcase_gamecollector_game', ART_COLLECTOR],
+      ['.showcase_achievementscompletionist_game', ART_HEADER],
+    ];
     const sharpened = new Map(); // img -> { src, onError }
 
+    const sharpen = async (img, slot, names, record) => {
+      const candidates = await artCandidates(slot, record.src, names);
+      if (!$.alive || sharpened.get(img) !== record || !candidates.length) return;
+      record.onError = () => {
+        const at = candidates.indexOf(img.getAttribute('src'));
+        if (at !== -1) img.setAttribute('src', candidates[at + 1] ?? record.src);
+      };
+      img.addEventListener('error', record.onError);
+      img.setAttribute('src', candidates[0]);
+    };
+
     const sharpenCapsules = () => {
-      for (const img of document.querySelectorAll('.showcase_gamecollector_game img.game_capsule')) {
-        if (sharpened.has(img)) continue;
-        const src = img.getAttribute('src') ?? '';
-        const slot = img.closest('.showcase_gamecollector_game');
-        const candidates = src && slot ? artCandidates(slot, src, ART_COLLECTOR) : [];
-        if (!candidates.length) continue;
-        const onError = () => {
-          const at = candidates.indexOf(img.getAttribute('src'));
-          if (at !== -1) img.setAttribute('src', candidates[at + 1] ?? src);
-        };
-        sharpened.set(img, { src, onError });
-        img.addEventListener('error', onError);
-        img.setAttribute('src', candidates[0]);
+      for (const [tile, names] of CAPSULE_SLOTS) {
+        for (const img of document.querySelectorAll(`${tile} img.game_capsule`)) {
+          if (sharpened.has(img)) continue;
+          const src = img.getAttribute('src') ?? '';
+          const slot = img.closest(tile);
+          if (!src || !slot) continue;
+          const record = { src, onError: null };
+          sharpened.set(img, record);
+          sharpen(img, slot, names, record);
+        }
       }
     };
 
     $.add(() => {
       for (const [img, { src, onError }] of sharpened) {
+        if (!onError) continue;
         img.removeEventListener('error', onError);
         img.setAttribute('src', src);
       }

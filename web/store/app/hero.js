@@ -31,7 +31,7 @@
  * (age rating, Metacritic, achievements, Points Shop, Early Access, disclosures) and opens the
  * dialogs; this file builds the hero, the chips, the tools and the art.
  *
- * Art: the library hero image (store CDN), else Steam's generated page background, else the
+ * Art: the library hero image, its current one (dom.artURLs), else Steam's generated page background, else the
  * header capsule blurred. Steam's title row stays in the DOM: html.se-app-hero-on hides its
  * name and floats its breadcrumbs and Community Hub button over the art (app/hero.css).
  */
@@ -39,7 +39,6 @@
   'use strict';
   const web = window.__seWeb;
 
-  const CDN = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps';
   const ROOT_FLAG = 'se-app-hero-on';
   const MAX_TAGS = 3;
 
@@ -553,16 +552,18 @@
 
     const inlineBackground = (node) => /url\(["']?([^"')]+)["']?\)/.exec(node?.style.backgroundImage ?? '')?.[1];
 
-    const sources = [
-      { src: `${CDN}/${appId}/library_hero.jpg`, soft: false },
+    const pageSources = [
       { src: top.querySelector('.game_page_background_ctn img.gameColor')?.src, soft: false },
       { src: inlineBackground(document.querySelector('.game_page_background')), soft: false },
       { src: document.querySelector('meta[property="og:image"]')?.content, soft: true },
     ];
 
-    // First source that loads wins; runs in the background so the hero is live at once.
+    // First source that loads wins; runs in the background so the hero is live at once. The
+    // library hero first, its current art (dom.artURLs)
     (async () => {
-      for (const { src, soft } of sources) {
+      const heroes = (await dom.artURLs(appId, 'hero')).map((src) => ({ src, soft: false }));
+      if (!life.alive) return;
+      for (const { src, soft } of [...heroes, ...pageSources]) {
         if (!(await probe(src))) continue;
         if (!life.alive) return;
         art.style.backgroundImage = `url(${JSON.stringify(src)})`;

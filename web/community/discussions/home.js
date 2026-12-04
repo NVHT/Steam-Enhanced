@@ -25,7 +25,7 @@
  *     Each tab is still Steam's own link, so Steam's code switches the panels.
  *   - Recent games: each card gets the game's store header art (--se-dsc-art) and, in place of
  *     Steam's 32px app icon, its tall library cover (--se-dsc-cover, [data-se-dsc-cover]), each
- *     preloaded from Steam's CDN and only set once it has loaded, so a game without one keeps
+ *     its current file first (dom.artURLs), only set once it has loaded, so a game without one keeps
  *     what it had. The Game Forums tab's Games You've Recently Played rows get the same. Each panel gets its card count
  *     (--se-dsc-recent, at most 4) for its columns. Steam renders the unread indicator on every
  *     card; a card is tagged unread ([data-se-dsc-unread]) only when the indicator holds a real
@@ -45,35 +45,6 @@
 
   // Elements whose `title` moves to the theme's tooltip
   const TIP_TARGETS = '#discussions_tab_contents [title]:not(input, textarea, select, iframe)';
-  const ART_URLS = (appid) => [
-    `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appid}/header.jpg`,
-    `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`,
-  ];
-
-  const COVER_URLS = (appid) => [
-    `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appid}/library_600x900.jpg`,
-    `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/library_600x900.jpg`,
-  ];
-
-  const preload = (url) =>
-    new Promise((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => (img.naturalWidth > 1 ? resolve(url) : reject(new Error('empty')));
-      img.onerror = reject;
-      img.src = url;
-    });
-
-  const firstLoaded = async (urls) => {
-    for (const url of urls) {
-      try {
-        return await preload(url);
-      } catch {
-        // next host
-      }
-    }
-    return null;
-  };
-
   const appidOf = (href) => {
     try {
       return new URL(href, location.href).pathname.match(/^\/app\/(\d+)/)?.[1] ?? null;
@@ -302,7 +273,7 @@
         const appid = appidOf(href ?? '');
         if (!appid) continue;
         mark(card, 'data-se-dsc-art', 'loading');
-        if (!art.has(appid)) art.set(appid, firstLoaded(ART_URLS(appid)));
+        if (!art.has(appid)) art.set(appid, dom.firstLoaded(dom.artURLs(appid, 'header')));
         art.get(appid).then((url) => {
           if (!$.alive || !card.isConnected) return;
           if (!url) {
@@ -312,7 +283,7 @@
           setVar(card, '--se-dsc-art', `url("${url}")`);
           mark(card, 'data-se-dsc-art', 'ready');
         });
-        if (!covers.has(appid)) covers.set(appid, firstLoaded(COVER_URLS(appid)));
+        if (!covers.has(appid)) covers.set(appid, dom.firstLoaded(dom.artURLs(appid, 'cover')));
         covers.get(appid).then((url) => {
           if (!$.alive || !card.isConnected || !url) return;
           setVar(card, '--se-dsc-cover', `url("${url}")`);

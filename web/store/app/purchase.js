@@ -38,7 +38,6 @@
   const ROOT_FLAG = 'se-app-purchase-on';
   const SOURCE = 'data-se-buy-source';
   const GRID = 'data-se-buy-grid';
-  const CDN = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps';
   /** Capsules shown before "Browse all": two rows of three. */
   const DLC_SHOWN = 6;
   const BUTTONS = '.game_purchase_action a[class*="btn_"][class*="steamui"]';
@@ -76,7 +75,7 @@
 
     const pageApp = /\/app\/(\d+)/.exec(location.pathname)?.[1] ?? '';
 
-    /** Store app details (name, real header URL), one request per app, remembered for the page. */
+    /** Store app details (the name), one request per app, remembered for the page. */
     const details = new Map();
     const appDetails = (appid) => {
       if (!details.has(appid)) {
@@ -88,22 +87,23 @@
       return details.get(appid);
     };
 
-    /*
-     * Header art: the CDN's plain header path first; newer apps keep theirs under a hashed
-     * folder, so on a miss the app details give the real URL.
-     */
+    /** Header art, its current file first (dom.artURLs); each miss tries the next, lazily. */
     const headerArt = (appid, className) => {
       const art = el('img', { class: className, alt: '', loading: 'lazy' });
       if (!appid) {
         art.toggleAttribute('data-se-missing', true);
         return art;
       }
-      art.addEventListener('error', async () => {
-        const url = (await appDetails(appid))?.header_image ?? '';
-        if (url && art.src !== url) art.src = url;
-        else art.toggleAttribute('data-se-missing', true);
+      dom.artURLs(appid, 'header').then((urls) => {
+        if (!life.alive) return;
+        const next = () => {
+          const url = urls.shift();
+          if (url) art.src = url;
+          else art.toggleAttribute('data-se-missing', true);
+        };
+        art.addEventListener('error', next);
+        next();
       });
-      art.src = `${CDN}/${appid}/header.jpg`;
       return art;
     };
 

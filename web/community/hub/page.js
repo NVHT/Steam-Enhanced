@@ -81,7 +81,7 @@
       dom.mark(header, 'data-se-hub-art');
     };
 
-    dom.firstLoaded(dom.heroURLs(appid)).then((url) => {
+    dom.firstLoaded(dom.artURLs(appid, 'hero')).then((url) => {
       if (!$.alive || !url) return;
       art = url;
       apply();
