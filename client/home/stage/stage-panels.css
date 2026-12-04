@@ -115,6 +115,16 @@
   grid-area: 1 / 1;
 }
 
+/* A page's first item is its one snap point (paged.js place): What's New's cards have their own
+   (client/game-page/news.css) */
+.se-hs-paged .se-news-card {
+  scroll-snap-align: none;
+}
+
+.se-hs-paged .se-news-track > [data-se-page-start] {
+  scroll-snap-align: start;
+}
+
 /*
  * ---------- What's New (stage/panels-news.js) ----------
  * The game page's news cards (client/game-page/news.css) made small, the picture beside the words
@@ -211,7 +221,6 @@
   overflow: hidden;
   border-radius: var(--se-radius-md);
   background: var(--se-surface-2);
-  scroll-snap-align: start;
 }
 
 .se-hs-cap-open {
@@ -501,7 +510,6 @@
   gap: var(--se-space-3);
   min-width: 0;
   padding-inline-start: var(--se-space-1); /* the ring's room: the track clips */
-  scroll-snap-align: start;
   font-family: var(--se-font);
 }
 

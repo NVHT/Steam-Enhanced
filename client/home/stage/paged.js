@@ -94,10 +94,14 @@
   function place(entry, { W, cols, rows, row, gap }) {
     const track = trackOf(entry);
     const perPage = rows * cols;
-    // The track itself flows by column, which is what pages it
+    // The track itself flows by column, which is what pages it. Only a page's first item snaps
+    // (data-se-page-start, stage-panels.css): with every column a snap point, Chromium's re-snap
+    // after an item was drawn anew (a game launched, its chip) could land the track a column into
+    // a page, the first column out of view
     const items = [...track.children].filter((item) => !item.classList.contains('se-hs-empty'));
     items.forEach((item, i) => {
       const at = i % perPage;
+      SE.attr(item, 'data-se-page-start', at === 0);
       const column = Math.floor(i / perPage) * cols + (at % cols) + 1;
       const area = `${Math.floor(at / cols) + 1} / ${column}`;
       if (item.dataset.at === area) return;

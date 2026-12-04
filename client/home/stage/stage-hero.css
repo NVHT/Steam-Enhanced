@@ -799,6 +799,28 @@
 .se-hs-layer[data-media] .se-hs-hero {
   opacity: 0;
 }
+/*
+ * Game colours (stage-colour.js): each colour eases from one game's to the next with the art,
+ * registered so it interpolates; the stage and the board point the palette's tokens at them.
+ * [data-se-tinted]: from a box's second colours on, its first set at once.
+ */
+@property --se-hs-tint-color-accent { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --se-hs-tint-bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --se-hs-tint-sidebar { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --se-hs-tint-surface { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --se-hs-tint-surface-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --se-hs-tint-hover { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --se-hs-tint-selected { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --se-hs-tint-field { syntax: "<color>"; inherits: true; initial-value: transparent; }
+
+.se-hs-stage[data-se-tinted],
+.se-hs-board[data-se-tinted] {
+  transition-property: opacity, --se-hs-tint-color-accent, --se-hs-tint-bg, --se-hs-tint-sidebar, --se-hs-tint-surface,
+    --se-hs-tint-surface-2, --se-hs-tint-hover, --se-hs-tint-selected, --se-hs-tint-field;
+  transition-duration: var(--se-dur-ambient);
+  transition-timing-function: var(--se-ease-standard);
+}
+
 
 /*
  * At rest (stage-rest.js): the game's facts, buttons, thumbnails and the grade fade, the logo goes
