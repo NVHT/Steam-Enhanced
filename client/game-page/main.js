@@ -216,6 +216,8 @@
     'data-se-pb-still',
     'data-se-pb-ring',
     'data-se-pb-said',
+    'data-se-info-room',
+    'data-se-info-late',
     'data-se-art-wait',
     'data-se-logo-wait',
     'data-se-gp-wait',

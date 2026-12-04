@@ -17,6 +17,12 @@
  * description and achievements (Steam Cartridges); Steam has none for it, and each of those waited
  * out the cap on an empty page.
  *
+ * A game seen before this session, at this window's width: its band needn't wait for Steam's info
+ * card (~1 s on every visit, revisits too). The card's box keeps the height it had last time
+ * (data-se-info-room, layout.css) and its text fades in there once Steam has it; the details it
+ * remembers (achievements or none) stand in until Steam's come. warm.js asks for a game's details
+ * before its page opens, so a first visit's holds end sooner too.
+ *
  * Nothing to wait for, no wait: art, a logo or a description Steam's data says the game hasn't got
  * ends its hold at once, and the steps' delays go (data-se-quick) after a short wait, or when the hero
  * was shown a while before. A part that never comes (Steam's data late or missing) waits WAIT_MS at most. Each wait is per
@@ -30,6 +36,7 @@
   const { C, mark, run, unmark } = SE;
 
   const WAIT_MS = 1500;
+  const LATE_MS = 600; // a remembered card's text fading in: the mark kept this long (layout.css)
   const LOOK_MS = 150; // between two looks while something is held
   const STAGGER_MS = 250; // the hero shown this long ago: what follows needs no step of its own after it
   const QUICK_MS = 300; // a wait this short: everything shows together
@@ -45,6 +52,10 @@
   // Each held box → its holds by mark → [the game it waits for, since, the timer that looks again
   // at the cap, what it waited for at the last look (the profiler's Game pages scenario reads it)]
   live.revealWaits = new Map();
+  // A game seen this session → { w: the window's width, infoH: its info card's height, ach: has achievements }
+  const seen = new Map();
+  const measuring = new Set(); // appids whose card is being measured
+  const lateTimers = new Set();
   const shownAt = new WeakMap(); // header → when its hero was let go
 
   // Held from the first pass that sees `el` for this game; released once `waitsFor()` names
@@ -77,17 +88,6 @@
 
   const loaded = (img) => Boolean(img?.complete && img.naturalWidth);
 
-  const libraryArt = () => run(() => SE.libraryArt());
-  const overviewOf = (app) => run(() => SE.appStore().GetAppOverviewByAppID(app));
-
-  /*
-   * Steam's top capsule component (sp.js), above the banner's TopCapsule, once what it says is final:
-   * its state's bHasHeaderImage / bHasLogoImage are false for a game without that art, or once every
-   * source failed, but also until it has the game's images, which come with the game's details (a
-   * non-Steam game's are known at once). Null until then, or while it still shows the last game.
-   */
-  function bannerOf(header) {
-    const app = appIdOf(header);
   /*
    * Loaded and decoded: a big hero loaded but not decoded yet paints nothing, so its fade ran over
    * an empty box and the art popped in a moment later (seen in Steam). Decoded once per address.
@@ -107,6 +107,17 @@
     return false;
   }
 
+  const libraryArt = () => run(() => SE.libraryArt());
+  const overviewOf = (app) => run(() => SE.appStore().GetAppOverviewByAppID(app));
+
+  /*
+   * Steam's top capsule component (sp.js), above the banner's TopCapsule, once what it says is final:
+   * its state's bHasHeaderImage / bHasLogoImage are false for a game without that art, or once every
+   * source failed, but also until it has the game's images, which come with the game's details (a
+   * non-Steam game's are known at once). Null until then, or while it still shows the last game.
+   */
+  function bannerOf(header) {
+    const app = appIdOf(header);
     if (!ownApp(header) && !run(() => libraryArt().GetAppDetails(app))) return null;
     const banner = SE.fromProps(header.querySelector(`.${C.TopCapsule}`), 24, (p, fiber) => {
       const node = fiber.stateNode;
@@ -114,6 +125,15 @@
     });
     return banner && Number(banner.props.appid) === Number(app) ? banner : null;
   }
+
+  /*
+   * A bare hero or logo name drawn before Steam has the game's details: once they come the current
+   * file takes its place at once (Steam, and core/runtime-art.js's refresher), a changed game's art
+   * snapping to other art after it showed (seen in Steam). Held for them; the cap still holds.
+   */
+  const BARE = /\/\d+\/(?:library_hero\.jpg|logo\.png)(?:[?#]|$)/;
+  const bareEarly = (header, img) =>
+    BARE.test(img?.getAttribute('src') || '') && !ownApp(header) && !run(() => libraryArt().GetAppDetails(appIdOf(header)));
 
   // No art of a kind: none listed, or all tried. Details just in, React can still hold the empty list
   const noArt = (has, given, listed) => has === false && (given?.length > 0 || !(listed?.length > 0));
@@ -126,15 +146,6 @@
       const banner = bannerOf(header);
       if (!banner) return 'no logo';
       const { bHasLogoImage: has } = banner.state;
-  /*
-   * A bare hero or logo name drawn before Steam has the game's details: once they come the current
-   * file takes its place at once (Steam, and core/runtime-art.js's refresher), a changed game's art
-   * snapping to other art after it showed (seen in Steam). Held for them; the cap still holds.
-   */
-  const BARE = /\/\d+\/(?:library_hero\.jpg|logo\.png)(?:[?#]|$)/;
-  const bareEarly = (header, img) =>
-    BARE.test(img?.getAttribute('src') || '') && !ownApp(header) && !run(() => libraryArt().GetAppDetails(appIdOf(header)));
-
       // It has one, and none is drawn: the logo is set to Hidden
       if (has) return '';
       const listed = run(() => libraryArt().GetLogoImages(overviewOf(appIdOf(header))).rgLogoImages);
@@ -187,19 +198,70 @@
     return Array.isArray(shown) && !shown.includes(name);
   };
 
+  const detailsOf = (app) => {
+    try {
+      return app ? SE.libraryArt?.()?.GetAppDetails?.(app) || null : null;
+    } catch {
+      return null; /* Steam's store changed: the band waits for the cap */
+    }
+  };
+
+  // What this session knows of a game's page, while the window is as wide as it was then
+  function seenNow(app) {
+    const memo = seen.get(app);
+    return memo && memo.w === window.innerWidth ? memo : null;
+  }
+
   function bandWaitsFor(c) {
     if (!heroShown(c)) return 'hero';
     if (ownApp(c)) return ownBandWaitsFor(c);
     const app = appIdOf(c);
-    if (!(c.querySelector(INNER)?.childElementCount > 1) && textComing(app)) return 'description';
+    const memo = seenNow(app);
+    const inner = c.querySelector(INNER);
+    if (!(inner?.childElementCount > 1) && textComing(app)) {
+      if (!memo || !inner) return 'description';
+      keepRoom(inner, memo.infoH);
+    }
     if (!live.bandH.has(c)) return 'band size';
-    let details = null;
-    try {
-      details = app ? SE.libraryArt?.()?.GetAppDetails?.(app) : null;
-    } catch { /* Steam's store changed: the band waits for the cap */ }
-    if (!details) return 'details';
-    if (!(details?.achievements?.nTotal > 0) || sectionOff('achievements')) return '';
+    const details = detailsOf(app);
+    if (!details && !memo) return 'details';
+    if (!(details ? details.achievements?.nTotal > 0 : memo.ach) || sectionOff('achievements')) return '';
     return c.querySelector(ACH_SHOWN) ? '' : 'achievements';
+  }
+
+  // The card's box holds its remembered height while Steam loads its text
+  function keepRoom(inner, h) {
+    if (inner.hasAttribute('data-se-info-room')) return;
+    SE.cssVar(inner, '--se-gp-info-h', `${h}px`);
+    mark(inner, 'data-se-info-room');
+  }
+
+  /*
+   * Once the band shows with the card's text: the kept room let go (the text fading in, LATE_MS),
+   * and the card measured for a later visit at the next rendering (no layout of its own)
+   */
+  function settleRoom(c) {
+    const inner = c.querySelector(INNER);
+    if (!inner || !(inner.childElementCount > 1) || c.hasAttribute('data-se-gp-wait')) return;
+    if (inner.hasAttribute('data-se-info-room')) {
+      unmark(inner, 'data-se-info-room');
+      SE.cssVar(inner, '--se-gp-info-h', null);
+      mark(inner, 'data-se-info-late');
+      const timer = setTimeout(() => {
+        lateTimers.delete(timer);
+        unmark(inner, 'data-se-info-late');
+      }, LATE_MS);
+      lateTimers.add(timer);
+    }
+    const app = appIdOf(c);
+    const details = detailsOf(app);
+    if (!details || seenNow(app) || measuring.has(app)) return;
+    measuring.add(app);
+    const w = window.innerWidth;
+    SE.rectsOf([inner], ([rect]) => {
+      measuring.delete(app);
+      if (rect?.height) seen.set(app, { w, infoH: Math.round(rect.height), ach: details.achievements?.nTotal > 0 });
+    });
   }
 
   function placeReveal() {
@@ -218,7 +280,10 @@
       else if (!shownAt.has(header)) shownAt.set(header, performance.now());
     }
     for (const bar of document.querySelectorAll(BAR)) hold(bar, 'data-se-bar-wait', () => (heroShown(bar) ? '' : 'hero'));
-    for (const c of document.querySelectorAll(CONTAINER)) hold(c, 'data-se-gp-wait', () => bandWaitsFor(c));
+    for (const c of document.querySelectorAll(CONTAINER)) {
+      hold(c, 'data-se-gp-wait', () => bandWaitsFor(c));
+      if (!ownApp(c)) settleRoom(c);
+    }
     lookAgain();
   }
 
@@ -243,9 +308,12 @@
     if (event.target.matches?.(`${HEADER} ${ART}, ${LOGO}`)) schedule();
   }
 
-  /** destroy(): the looks at the cap stop. */
+  /** destroy(): the looks at the cap stop, the kept rooms go. */
   function stopReveal() {
     clearTimeout(look);
+    lateTimers.forEach(clearTimeout);
+    lateTimers.clear();
+    for (const inner of document.querySelectorAll('[data-se-info-room]')) SE.cssVar(inner, '--se-gp-info-h', null);
     for (const [, holds] of live.revealWaits) for (const [, wait] of holds) clearTimeout(wait[2]);
     live.revealWaits.clear();
   }

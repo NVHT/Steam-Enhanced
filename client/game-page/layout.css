@@ -131,6 +131,18 @@
 }
 
 /*
+ * A game seen before (page-reveal.js): the info card's box keeps last visit's height while Steam
+ * loads its text, which fades in there (the cover, its first piece, already shows)
+ */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-info-room] {
+  min-height: var(--se-gp-info-h);
+}
+
+._27RcNu8aXKBpYkHcNNrt-X [data-se-info-late] > div:not(:first-child) {
+  animation: se-fade-in var(--se-dur-mid) var(--se-ease-standard);
+}
+
+/*
  * Steam's blurred copies of the art (ImgBlur, an img or a canvas: the one behind it, 130% tall,
  * and the flipped reflection, ImgBlurBackdrop) hang below the art into the page. The art fills
  * its box and fades out itself (below), so they only drew a band under it, kept from the game

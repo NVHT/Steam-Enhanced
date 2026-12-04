@@ -266,7 +266,7 @@
     ['desktop', 'client/settings/theme/', ['theme-settings.css', 'theme-settings-pictures.css', 'spinner-previews.css']],
     ['main', 'client/settings/theme/', ['theme-settings.js']],
     ['main', 'client/settings/library-manager/', ['library-manager.css', 'library-manager-data.js', 'library-manager.js']],
-    ['main', 'client/game-page/', ['player-count.js']],
+    ['main', 'client/game-page/', ['player-count.js', 'warm.js']],
   ];
   /** [group, file] in list order */
   const FILES = FEATURES.flatMap(([group, folder, files]) => files.map((file) => [group, folder + file]));
