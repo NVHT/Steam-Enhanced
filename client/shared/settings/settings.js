@@ -191,14 +191,17 @@
       .map((owner) => run(() => owner.MainWindowBrowserManager?.m_browser))
       .filter((browser) => typeof browser?.PostMessage === 'function');
 
-  // Pages ask as they load: each browser view gets one listener, added once it exists
+  // Pages ask as they load: each browser view gets one listener, added once it exists, which also
+  // hands other features' messages on (SE.settings.pages.on)
   const asking = new Map();
+  const pageListeners = new Map(); // message → Set of fn(args)
   let browserWatch = null;
   const listen = () => {
     for (const browser of browsers()) {
       if (asking.has(browser) || typeof browser.on !== 'function') continue;
-      const listener = (message) => {
+      const listener = (message, args) => {
         if (message === ASK) run(() => browser.PostMessage(SEND, forWeb()));
+        for (const fn of pageListeners.get(message) || []) run(() => fn(args));
       };
       run(() => browser.on('message', listener));
       asking.set(browser, listener);
@@ -209,10 +212,14 @@
     }
   };
 
-  function sendToWeb() {
+  /** A message to the page in the main window's browser view (core/core.js and web/ listen). */
+  function toPages(message, data) {
     listen();
-    const data = forWeb();
-    for (const browser of browsers()) run(() => browser.PostMessage(SEND, data));
+    for (const browser of browsers()) run(() => browser.PostMessage(message, data));
+  }
+
+  function sendToWeb() {
+    toPages(SEND, forWeb());
   }
 
   /* ---------- First run: Millennium's old Conditions (main window) ---------- */
@@ -328,6 +335,15 @@
       listeners.add(fn);
       return () => listeners.delete(fn);
     },
+    /** The main window's browser view: `send(message, data)`; `on(message, fn(args))` → unsubscribe. */
+    pages: {
+      send: toPages,
+      on(message, fn) {
+        if (!pageListeners.has(message)) pageListeners.set(message, new Set());
+        pageListeners.get(message).add(fn);
+        return () => pageListeners.get(message)?.delete(fn);
+      },
+    },
   };
 
   window.__seSettingsStore = {
@@ -338,6 +354,7 @@
       rpcWait?.done();
       for (const [browser, listener] of asking) run(() => browser.off?.('message', listener));
       asking.clear();
+      pageListeners.clear();
       listeners.clear();
       delete SE.settings;
       delete window.__seSettingsStore;

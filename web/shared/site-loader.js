@@ -6,7 +6,7 @@
  *
  *   - puts the common files first (COMMON): every site gets the runtime (dom.js), the tokens,
  *     the web base, the search field and the spinner; `common: 'full'` adds what the redesigned sites share
- *     (level badges, the switch, the friend card, Steam's dialogs, the dropdown, scroll to top)
+ *     (level badges, the switch, the friend card, Steam's dialogs, the dropdown, scroll to top, the window backdrop)
  *   - puts the site class and one class per matched page on <html> before any stylesheet, so
  *     the CSS applies from the first paint
  *   - adds each matched stylesheet in list order (the cascade), a pass's new ones @imported by
@@ -53,6 +53,7 @@
       { css: 'modals.css', js: 'modals.js' },
       { css: 'select.css' },
       { css: 'scroll-top.css', js: 'scroll-top.js' },
+      { css: 'backdrop.css', js: 'backdrop.js' },
       { css: '../../core/spinner.css' },
     ],
   };

@@ -115,8 +115,13 @@
       if (event.key === SETTINGS_KEY) apply(readSettings());
     });
     try {
+      // The one registration (another may replace it): the client's other messages go on to the
+      // page's scripts as an se-client-message event (web/shared/backdrop.js)
       window.SteamClient?.BrowserView?.RegisterForMessageFromParent?.((message, args) => {
-        if (message !== 'SteamEnhanced.Settings') return;
+        if (message !== 'SteamEnhanced.Settings') {
+          window.dispatchEvent(new CustomEvent('se-client-message', { detail: { message, args } }));
+          return;
+        }
         let saved = null;
         try {
           saved = JSON.parse(args);

@@ -2,36 +2,31 @@
  * Theme setting (client/shared/settings/settings.js): Window backdrop, Game art. The layer behind
  * the window and the surfaces that let it through (client/game-page/backdrop.js draws it, marks
  * Steam's boxes in between data-se-through, and sets data-se-backdrop on <html> while it shows, on
- * a game's page and Home).
+ * a game's page, Home, and around a Store or Community page, which draws its own:
+ * web/shared/backdrop.css).
  *
  * One seamless scene: the rail, the title bar, the game list, the page and the Friends dock have no
  * ground of their own, and the hero art fades into the same art, blurred, on every side. The art is
  * dimmed for text (backdrop.js DIM, LIGHT). No backdrop-filter but the play bar's, over the hero's
  * foot, and the compact bar's: it is blurred already.
  */
-/*
- * Text over the art: the quieter tones step up to the palette's text, the accent and the status
- * colours (core/tokens.css --se-running, --se-online) toward white, as the art is far lighter than
- * the grounds they were picked for. Four deep: over Contrast, High and Game colours (:root:root:root).
- */
-:root:root:root[data-se-backdrop] {
-  --se-text-dim: color-mix(in srgb, var(--se-text) 98%, var(--se-surface));
-  --se-text-muted: color-mix(in srgb, var(--se-text) 96%, var(--se-surface));
-  --se-text-faint: color-mix(in srgb, var(--se-text) 93%, var(--se-surface));
-  --se-offline: var(--se-text-muted);
-  --se-accent: color-mix(in srgb, var(--se-color-accent, #7cc4ff), #fff 40%);
-  --se-running: color-mix(in srgb, #6cc24a, #fff 45%);
-  --se-online: color-mix(in srgb, #4cb4ff, #fff 45%);
-}
+/* Text over the art: core/tokens.css, the end (web pages share it) */
 
 /* The layer's own floor: over the body's colour, under everything in it (placed inline, backdrop.js) */
 html body.se-header-actions-ready {
   isolation: isolate;
 }
 
+/* It fades in each time it shows (from display: none) and out before it hides (backdrop.js hide) */
 .se-backdrop {
   overflow: hidden;
   background: var(--se-sidebar);
+  animation: se-fade-in var(--se-dur-long) var(--se-ease-standard);
+  transition: opacity var(--se-dur-long) var(--se-ease-standard);
+}
+
+.se-backdrop[data-leaving] {
+  opacity: 0;
 }
 
 html:not([data-se-backdrop]) .se-backdrop {
@@ -57,7 +52,7 @@ html:not([data-se-backdrop]) .se-backdrop {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px 180px;
+  background: var(--se-backdrop-grain) 0 0 / 180px 180px;
 }
 
 /* Steam's boxes in between. !important: the theme's grounds on some of them (nav-rail.css,
@@ -253,7 +248,9 @@ html[data-se-backdrop] [data-se-sec="activity"] .AppActivityDate:not(#se-none) {
 }
 
 /* Steam keeps the page it leaves drawn under the next one for 0.8 s (AppDetailsTransitionExit):
-   it would show through */
+   it would show through. It fades out while the next one's hero is still held (page-reveal.js);
+   hidden at once, the page cut out in a frame */
 html[data-se-backdrop] ._2Nq6ov7A1hGcHXVOXNt_OE._3bkBJzcCjCELn8Prxy5Mkm {
-  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--se-dur-mid) var(--se-ease-standard);
 }

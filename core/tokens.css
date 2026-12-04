@@ -294,7 +294,10 @@
   --se-art-scrim: color-mix(in srgb, var(--se-bg-ink) 55%, transparent); /* the dark end of a scrim over art */
   --se-media-bg: #000; /* behind video and screenshots (letterbox) */
 
-  /* Page art: drawn illustration, not UI. The store front's event dots. */
+  /* Page art: drawn illustration, not UI. The store front's event dots; the Window
+     backdrop's fine grain, still, so the stretched art doesn't band in its long blends
+     (options/appearance/backdrop-art.css, web/shared/backdrop.css). */
+  --se-backdrop-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   --se-event-pink: #ff5fa2;
   --se-event-teal: #3ddbd0;
   /* Steam's in-game performance monitor's labels, as it draws them (Settings › In Game's preview) */
@@ -547,6 +550,22 @@
   /*
    * Theme branding (sources in assets/) lives with the only files that use it, so menus and
    * toasts don't carry ~20 KB of base64: --se-brand-logo in about-steam.css, --se-brand-mark in
+
+/*
+ * Window backdrop (options/appearance/backdrop-art.css, web/shared/backdrop.css), text over the
+ * art: the quieter tones step up to the palette's text, the accent and the status colours
+ * (--se-running, --se-online) toward white, as the art is far lighter than the grounds they were
+ * picked for. Four deep: over Contrast, High and Game colours (:root:root:root).
+ */
+:root:root:root[data-se-backdrop] {
+  --se-text-dim: color-mix(in srgb, var(--se-text) 98%, var(--se-surface));
+  --se-text-muted: color-mix(in srgb, var(--se-text) 96%, var(--se-surface));
+  --se-text-faint: color-mix(in srgb, var(--se-text) 93%, var(--se-surface));
+  --se-offline: var(--se-text-muted);
+  --se-accent: color-mix(in srgb, var(--se-color-accent, #7cc4ff), #fff 40%);
+  --se-running: color-mix(in srgb, #6cc24a, #fff 45%);
+  --se-online: color-mix(in srgb, #4cb4ff, #fff 45%);
+}
    * core/spinner.css (shared by startup.css and sign-in.css), --se-brand-icon in nav-rail.css.
    */
 

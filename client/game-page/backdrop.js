@@ -3,6 +3,11 @@
  * featured game's (client/home/stage/stage.js backdropApp), blurred, behind the window: the page, the rail, the title bar, the game list and the Friends dock.
  * options/appearance/backdrop-art.css lets it through; this draws it and says when.
  *
+ * Over a Store or Community page (Steam's browser view, which can't be see-through): the page's game,
+ * as the page names it with its current art (SteamEnhanced.BackdropFor), else the last game shown.
+ * The picture drawn goes to the page as a small JPEG (SteamEnhanced.Backdrop), which draws it behind
+ * itself (web/shared/backdrop.js).
+ *
  * Blurred once, not by a CSS filter: the art is read small (readArt, play-bar.js), blurred here and
  * stretched over the window, its shapes still told apart. Two canvases take turns, so a switch is a
  * fade of opacity alone, on the compositor (a fade of the palette's tokens restyled the window:
@@ -37,6 +42,10 @@
   const LIGHT = 79;
   const GAMMA = 2.2;
   const KEEP = 12; // games whose picture is kept, the last shown
+  const LEAVE_MS = 600; // a fade out's end at the latest: its transitionend unheard (an occluded window draws none)
+  const BROWSER = /^\/browser\//; // Steam's route while its browser view shows a page
+  const TO_PAGE = 'SteamEnhanced.Backdrop'; // { appid, image }: appid 0, none
+  const FROM_PAGE = 'SteamEnhanced.BackdropFor'; // { appid, urls }: a page loaded, its game (0: none)
 
   const pictures = new Map(); // appid → ImageData, oldest first
   const missed = new Set(); // games none of whose art could be read
@@ -44,7 +53,11 @@
   let layer = null;
   let shown = 0; // the game on the layer
   let reading = 0;
-  let details = null; // SE.whenArtDetails' wait
+  let details = null; // SE.withArtDetails' wait
+  let pageApp = 0; // the game of the page in the browser view
+  const pageArt = new Map(); // appid → its art's addresses, current first, as a page gave them
+  let sent = null; // the game last sent to the page
+  let leaving = null; // while the layer fades out: cancels the fade
 
   // One pass of a box blur along a row or column, as a running sum; the ends repeat
   function blurLine(from, to, start, step, count) {
@@ -90,14 +103,51 @@
     while (pictures.size > KEEP) pictures.delete(pictures.keys().next().value);
   }
 
-  async function readPicture(appid) {
-    if (reading === appid || missed.has(appid)) return;
+  // The game page's hero as Steam draws it, loaded (null for none): its address is current
+  const HEADER = `.${C.AppDetailsOverviewPanel_Header}`;
+  const HERO = `img.${C.ImgSrc}:not(.${C.ImgBlur})`;
+  function drawnHero(appid) {
+    const headers = document.querySelectorAll(HEADER);
+    const header = headers[headers.length - 1];
+    const img = header && SE.appOf(header)?.appid === appid ? header.querySelector(HERO) : null;
+    return img?.complete && img.naturalWidth ? img : null;
+  }
+
+  /*
+   * Once Steam has the game's details: kept once read, a picture read from the bare names before
+   * could be a past season's art (core/runtime-art.js). A page's addresses and the hero Steam has
+   * drawn are current already: read at once, and the wait for the details (up to 3 s, the window
+   * then snapping to the new art long after its page showed) stops when the hero comes.
+   */
+  let fromDrawn = false; // the read under way starts from the drawn hero
+  let readId = 0; // the read under way: one it replaced stops at its next step
+  function readPicture(appid) {
+    if (missed.has(appid)) return;
+    const drawn = drawnHero(appid);
+    // A read from the network addresses gives way once the hero is drawn (it's in Steam's cache)
+    if (reading === appid && (fromDrawn || !drawn)) return;
     reading = appid;
+    fromDrawn = Boolean(drawn);
+    details?.cancel();
+    const id = ++readId;
+    if (drawn || pageArt.has(appid)) {
+      readCopies(appid, id, drawn);
+      return;
+    }
+    details = SE.withArtDetails(appid, () => readCopies(appid, id));
+  }
+
+  async function readCopies(appid, id, drawn = null) {
+    const current = () => alive && reading === appid && readId === id;
+    if (!current()) return;
     const app = SE.run(() => SE.appStore().GetAppOverviewByAppID(appid));
     // Without a hero, its cover, as its page has it (game-hero.js)
-    for (const url of [...SE.heroURLs(appid).slice(0, 4), ...SE.coverURLs(app, SE.appStore()).slice(0, 3)]) {
-      const picture = await readArt(new Image(), new URL(url, location.href).href, SAMPLE, measurePicture, { idle: false });
-      if (!alive || reading !== appid) return;
+    const urls = [...(pageArt.get(appid) || []), ...SE.heroURLs(appid).slice(0, 4), ...SE.coverURLs(app, SE.appStore()).slice(0, 3)];
+    // The drawn hero first, read from the image itself where its address can't be fetched
+    const sources = [...(drawn ? [[drawn, drawn.currentSrc || drawn.src]] : []), ...[...new Set(urls)].map((url) => [new Image(), url])];
+    for (const [img, url] of sources) {
+      const picture = await readArt(img, new URL(url, location.href).href, SAMPLE, measurePicture, { idle: false });
+      if (!current()) return;
       if (!picture) continue;
       reading = 0;
       keep(appid, picture);
@@ -106,12 +156,6 @@
     }
     reading = 0;
     missed.add(appid);
-    // A newer game's addresses come with its details: tried again then
-    details?.cancel();
-    details = SE.whenArtDetails(appid, () => {
-      missed.delete(appid);
-      if (alive) place();
-    });
     place();
   }
 
@@ -147,23 +191,81 @@
 
   // Home's featured game, while the theme's Home is the page
   const HOME = /^\/library(\/home)?\/?$/;
-  const homeApp = () =>
-    (HOME.test(SE.run(() => SE.mainWindow().m_history.location.pathname) || '') && window.__seHomeStageParts?.backdropApp?.()) || 0;
+  const path = () => SE.run(() => SE.mainWindow().m_history.location.pathname) || '';
+  const homeApp = () => (HOME.test(path()) && window.__seHomeStageParts?.backdropApp?.()) || 0;
+  // Over a web page: its game, else the last one shown
+  const browserApp = () => (BROWSER.test(path()) ? (pageApp && !missed.has(pageApp) ? pageApp : shown) : 0);
 
-  /** The backdrop for the page shown: a game page's pass, Home's, its next game, Steam's route, a setting. */
+  // The picture shown, to the page in the browser view, once per game (and again for a page that asks)
+  function sendToPage() {
+    const canvas = !leaving && layer?.isConnected && document.documentElement.hasAttribute(ON) && layer.querySelector('[data-on]');
+    const appid = canvas && BROWSER.test(path()) ? shown : 0;
+    if (appid === sent) return;
+    sent = appid;
+    const image = appid ? SE.run(() => canvas.toDataURL('image/jpeg', 0.92)) || '' : '';
+    SE.settings?.pages?.send(TO_PAGE, JSON.stringify({ appid: image ? appid : 0, image }));
+  }
+
+  function onPage(args) {
+    let asked = null;
+    try {
+      asked = JSON.parse(args);
+    } catch { /* not the page's JSON: taken as a page without a game */ }
+    pageApp = Number(asked?.appid) || 0;
+    const urls = Array.isArray(asked?.urls) ? asked.urls.filter((url) => typeof url === 'string' && /^https:\/\//.test(url)) : [];
+    if (pageApp && urls.length) pageArt.set(pageApp, urls);
+    sent = null;
+    place();
+  }
+
+  // Shown: in at once, or back from a fade out (backdrop-art.css fades it in as it shows)
+  function show() {
+    leaving?.();
+    markThrough();
+    SE.mark(document.documentElement, ON);
+  }
+
+  // Hidden: the layer fades out over the surfaces still let through, then they take their grounds back
+  function hide() {
+    const root = document.documentElement;
+    if (leaving) return;
+    const done = () => {
+      leaving?.();
+      SE.unmark(root, ON);
+      if (!backdropOn()) layer?.remove();
+    };
+    if (!root.hasAttribute(ON) || !layer?.isConnected) {
+      done();
+      return;
+    }
+    const fading = layer;
+    const onEnd = (e) => {
+      if (e.target === fading && e.propertyName === 'opacity') done();
+    };
+    const timer = setTimeout(done, LEAVE_MS);
+    fading.addEventListener('transitionend', onEnd);
+    SE.mark(fading, 'data-leaving');
+    leaving = () => {
+      clearTimeout(timer);
+      fading.removeEventListener('transitionend', onEnd);
+      SE.unmark(fading, 'data-leaving');
+      leaving = null;
+    };
+  }
+
+  /** The backdrop for the page shown: a game page's pass, Home's, its next game, Steam's route, a web page, a setting. */
   function place() {
     if (!alive) return;
     const home = backdropOn() ? homeApp() : 0;
-    const appid = home || (backdropOn() ? routeApp() : 0);
+    const appid = home || (backdropOn() ? routeApp() || browserApp() : 0);
     // On Home a game without art to read keeps the last one's: the window would restyle at its turn
     if (home && missed.has(home) && layer?.isConnected && shown) {
-      markThrough();
-      SE.mark(document.documentElement, ON);
+      show();
       return;
     }
     if (!appid || missed.has(appid)) {
-      SE.unmark(document.documentElement, ON);
-      if (!backdropOn()) layer?.remove();
+      hide();
+      sendToPage();
       return;
     }
     const picture = pictures.get(appid);
@@ -171,12 +273,13 @@
     else readPicture(appid);
     // Not read yet: the last game's stays until it is
     if (!layer?.isConnected || !shown) return;
-    markThrough();
-    SE.mark(document.documentElement, ON);
+    show();
+    sendToPage();
   }
 
   const unlisten = SE.run(() => SE.mainWindow().m_history.listen(place));
   const offSettings = SE.settings?.on(place);
+  const offPage = SE.settings?.pages?.on(FROM_PAGE, onPage);
 
   live.backdrop = {
     stop() {
@@ -184,6 +287,8 @@
       details?.cancel();
       if (typeof unlisten === 'function') unlisten();
       offSettings?.();
+      offPage?.();
+      leaving?.();
       layer?.remove();
       SE.unmark(document.documentElement, ON);
       document.querySelectorAll(`[${MARK}]`).forEach((el) => SE.unmark(el, MARK));

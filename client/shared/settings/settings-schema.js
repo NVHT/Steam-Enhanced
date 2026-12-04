@@ -79,7 +79,7 @@
     },
     {
       key: 'backdrop', requires: [['glass', 'on']], tab: 'Appearance', label: 'Window backdrop',
-      hint: "Game art: on a game's page and Home, the game's art, blurred, fills the window, with the page, game list and Friends dock straight on it.",
+      hint: "Game art: on a game's page, Home and Store or Community pages, the game's art, blurred, fills the window, with the page, game list and Friends dock straight on it.",
       values: [opt('off', 'Off'), opt('art', 'Game art', 'options/appearance/backdrop-art.css')], // client/game-page/backdrop.js
     },
     {
