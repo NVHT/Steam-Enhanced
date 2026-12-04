@@ -184,11 +184,14 @@
           fromProps(c, 120, (p) => p.overview?.display_name || p.appOverview?.display_name);
         loadHltb(appid, name);
       }
+      // Each stage builds on the one before: a time not above it (HLTB's averages can dip) would
+      // draw a negative stage, so it goes
+      let floor = 0;
       const times = [
         [cached?.data?.comp_main, 'Main Story'],
         [cached?.data?.comp_plus, 'Main + Extras'],
         [cached?.data?.comp_100, 'Completionist'],
-      ].filter(([value]) => typeof value === 'number' && isFinite(value) && value > 0);
+      ].filter(([value]) => typeof value === 'number' && isFinite(value) && value > floor && (floor = value));
       if (!times.length) {
         drop(card);
         restoreWidget();

@@ -79,8 +79,17 @@
   // A group header's picture made of its members' (a group without its own): no "?" faces
   const markGroupPicture = (win) => SE.markGroupFaces?.(win.querySelector(':scope > .chatHeader .ChatRoomMultiFriendAvatar'));
 
+  // Each chat's log as last marked (item count, last item, its line count in all): unchanged, no
+  // pass re-walks React's tree for every block; a line removed from an earlier block changes the count
+  const logSeen = new WeakMap();
+
   const syncLog = (win) => {
     const items = win.querySelectorAll(LOG_ITEMS);
+    const tail = items[items.length - 1];
+    const seen = logSeen.get(win);
+    const lineCount = win.getElementsByClassName('msg').length;
+    if (seen && seen.count === items.length && seen.tail === tail && seen.lines === lineCount) return;
+    logSeen.set(win, { count: items.length, tail, lines: lineCount });
     let prev = null;
     // The current run's lines, marked with their place once the run ends
     let lines = [];
@@ -167,7 +176,11 @@
     const img = document.createElement('img');
     img.alt = '';
     img.draggable = false;
-    avatarBox.append(img);
+    // Shown instead of the picture when the friend has none of their own (data-se-initials)
+    const initials = document.createElement('span');
+    initials.className = 'se-chat-initials';
+    initials.setAttribute('aria-hidden', 'true');
+    avatarBox.append(img, initials);
 
     const whoBox = document.createElement('div');
     whoBox.className = 'se-chat-who';
@@ -209,10 +222,14 @@
     const displayName = run(() => partner.display_name) || run(() => persona.m_strPlayerName) || '';
     const avatarUrl = run(() => persona.avatar_url_medium) || run(() => persona.avatar_url) || '';
 
-    const img = head.querySelector('.se-chat-avatar img');
-    if (avatarUrl && img.getAttribute('src') !== avatarUrl) {
-      img.setAttribute('src', avatarUrl);
-    }
+    // No address, or Steam's "?" picture: the name's initials instead
+    const picture = avatarUrl && !SE.isDefaultAvatar?.(avatarUrl) ? avatarUrl : '';
+    const avatarBox = head.querySelector('.se-chat-avatar');
+    const img = avatarBox.querySelector('img');
+    if (!picture) img.removeAttribute('src');
+    else if (img.getAttribute('src') !== picture) img.setAttribute('src', picture);
+    SE.attr(avatarBox, 'data-se-initials', picture ? null : '');
+    setText(avatarBox.querySelector('.se-chat-initials'), picture ? '' : SE.initials(displayName) || '?');
 
     setText(head.querySelector('.se-chat-name'), displayName);
     setText(head.querySelector('.se-chat-status'), status.text);

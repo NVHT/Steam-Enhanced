@@ -165,6 +165,12 @@
 
   // A grouped toast (more messages from one friend) changes in place: follow it.
   function refresh(m, key, src) {
+    // Read again only when its text or pictures changed (a read measures and walks React, per poll)
+    let sig = src.textContent;
+    for (const img of src.getElementsByTagName('img')) sig += `|${img.getAttribute('src')}`;
+    const kept = (!m.click || m.click.isConnected) && m.buttons.every(b => !b.el || b.el.isConnected);
+    if (src === m.src && sig === m.sig && kept) return;
+    m.sig = sig;
     if (src !== m.src) {
       unmark(m.src, SRC_ATTR);
       m.src = src;

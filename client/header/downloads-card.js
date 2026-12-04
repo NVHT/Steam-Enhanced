@@ -56,8 +56,7 @@
         // then the overview's bytes, downloaded or processed
         percent: numberOrNull(overview.overall_percent_complete) ??
           run(() => window.__seHeaderActions?.downloadPercent?.()) ??
-          percentOf(Number(overview.update_bytes_downloaded) || 0, Number(overview.update_bytes_to_download) || 0) ??
-          percentOf(Number(overview.update_bytes_processed) || 0, Number(overview.update_bytes_to_process) || 0),
+          run(() => window.__seHeaderActions?.overviewPercent?.(overview)),
         speed: Number(overview.update_network_bytes_per_second) || 0,
         seconds: Number(overview.overall_estimated_time_remaining_sec ?? overview.update_seconds_remaining) || 0,
       };

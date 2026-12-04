@@ -99,37 +99,21 @@
     }
   }
 
-  // Sizes change without DOM changes (window resize, fonts, the ring's head): measure again
+  // Sizes change without DOM changes (window resize, fonts, the ring's head): place again
   let observed = null;
-  const sizes = new ResizeObserver(() => update());
+  const sizes = new ResizeObserver(() => place());
 
-  function update() {
+  // The icon layers of the last pass ([item, icon, fx]), placed after layout, where reads are free
+  let placed = [];
+  let pending = null;
+  function place() {
+    pending?.cancel();
+    pending = null;
     const root = document.querySelector(ROOT);
     if (!root) return;
-    if (observed !== root) {
-      sizes.disconnect();
-      sizes.observe(root);
-      for (const wrap of root.querySelectorAll('.amx-wrap')) sizes.observe(wrap);
-      observed = root;
-    }
-    placeRing(root);
     placeTabs(root);
-    readRates(root);
-    for (const item of root.querySelectorAll('.amw-nav-item')) {
-      const label = item.querySelector('.amw-label')?.textContent.trim() || '';
-      SE.attr(item, 'data-se-am-nav', NAV.find(([re]) => re.test(label))?.[1] ?? null);
-    }
-    // Writes first (tags, layers), then every icon box read in one go, then the layers placed:
-    // reading a box after a write forces a layout, once per achievement in a long list.
-    const placed = [];
-    for (const item of root.querySelectorAll(ITEM)) {
-      const tier = SE.rarity.tierOf(rateOf(item));
-      SE.attr(item, 'data-se-tier', tier?.id ?? null);
-      const label = item.querySelector(':scope .amx-tier');
-      SE.attr(label, 'data-se-tier-name', tier?.name ?? null);
-      const fx = iconFx(item, tier);
-      if (fx) placed.push(fx);
-    }
+    placed = placed.filter(([item, icon, fx]) => item.isConnected && icon.isConnected && fx.isConnected);
+    // Every icon box read in one go, then the layers placed
     const boxes = placed.map(([item, icon]) => {
       const a = icon.getBoundingClientRect();
       const b = item.getBoundingClientRect();
@@ -142,6 +126,38 @@
         if (fx.style[k] !== boxes[i][j]) fx.style[k] = boxes[i][j];
       });
     });
+  }
+  const schedulePlace = () => {
+    const root = document.querySelector(ROOT);
+    if (root && !pending) pending = SE.afterLayout(root, place);
+  };
+
+  // The watcher's pass: marks and layers only (no layout reads), placing left to after layout
+  function update() {
+    const root = document.querySelector(ROOT);
+    if (!root) return;
+    if (observed !== root) {
+      sizes.disconnect();
+      sizes.observe(root);
+      for (const wrap of root.querySelectorAll('.amx-wrap')) sizes.observe(wrap);
+      observed = root;
+    }
+    placeRing(root);
+    readRates(root);
+    for (const item of root.querySelectorAll('.amw-nav-item')) {
+      const label = item.querySelector('.amw-label')?.textContent.trim() || '';
+      SE.attr(item, 'data-se-am-nav', NAV.find(([re]) => re.test(label))?.[1] ?? null);
+    }
+    placed = [];
+    for (const item of root.querySelectorAll(ITEM)) {
+      const tier = SE.rarity.tierOf(rateOf(item));
+      SE.attr(item, 'data-se-tier', tier?.id ?? null);
+      const label = item.querySelector(':scope .amx-tier');
+      SE.attr(label, 'data-se-tier-name', tier?.name ?? null);
+      const fx = iconFx(item, tier);
+      if (fx) placed.push(fx);
+    }
+    schedulePlace();
   }
 
   /*
@@ -189,15 +205,16 @@
   }
 
   const watcher = SE.watch(update, { scope: ROOT, attributes: ['title'], characterData: true, throttle: 50 });
-  addEventListener('resize', update);
+  addEventListener('resize', schedulePlace);
   update();
 
   window[KEY] = {
     destroy() {
       watcher.disconnect();
       sizes.disconnect();
+      pending?.cancel();
       onScreen.disconnect();
-      removeEventListener('resize', update);
+      removeEventListener('resize', schedulePlace);
       document.querySelectorAll('.se-am-fx').forEach((el) => el.remove());
       for (const el of document.querySelectorAll('[data-se-tier], [data-se-tier-name], [data-se-tier-locked], [data-se-am-nav], [data-se-am-pct], [data-se-am-tabs], [data-se-am-on]')) {
         for (const a of ['data-se-tier', 'data-se-tier-name', 'data-se-tier-locked', 'data-se-am-nav', 'data-se-am-pct', 'data-se-am-tabs', 'data-se-am-on']) SE.unmark(el, a);

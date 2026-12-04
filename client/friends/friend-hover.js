@@ -93,10 +93,21 @@
    * The popup has a window to itself when nothing else of the client is drawn in it. A popup
    * layer window (client/shared/popups/popup-layer.js) holds a copy at its own size: the card keeps its look.
    */
+  // Each popup measured once it has a width, not on every observer pass; again once Steam sizes
+  // its window (innerWidth changed since)
+  const wide = new WeakMap(); // hover → { at: innerWidth when measured, wide: fills most of it }
+  const isWide = (hover) => {
+    const known = wide.get(hover);
+    if (known?.at === innerWidth) return known.wide;
+    const width = hover.getBoundingClientRect().width;
+    if (!width) return false;
+    wide.set(hover, { at: innerWidth, wide: width >= innerWidth * 0.6 });
+    return wide.get(hover).wide;
+  };
   const ownsWindow = (hover) =>
     !document.documentElement.classList.contains('se-layer-document') &&
     !document.querySelector(CLIENT_CHROME) &&
-    hover.getBoundingClientRect().width >= innerWidth * 0.6;
+    isWide(hover);
 
   const findHovers = () => {
     const found = [...document.querySelectorAll(GLOBAL_HOVER)];

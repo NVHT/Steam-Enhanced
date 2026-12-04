@@ -236,6 +236,8 @@
 
   function detailHTML(m) {
     if (m.kind === 'ach' && m.mastered) {
+      // With Rarity tiers off no achievement has a tier: the count alone
+      if (!m.mastered.counts.length) return `<div class="se-tst-ds">${m.mastered.total} achievements</div>`;
       const chips = m.mastered.counts
         .map(c => `<i data-se-tier="${c.t.id}">${c.t.name[0]} ${c.n}</i>`)
         .join('');

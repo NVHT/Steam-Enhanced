@@ -193,6 +193,8 @@
         nativeHost = element;
         nativeComponent = instance;
         if (!savedCaps.has(instance)) {
+          // A past Home's carousel needs no restore, and kept it would hold that whole Home
+          savedCaps.clear();
           savedCaps.set(instance, instance.k_MaxSmallCapsToShow);
           instance.k_MaxSmallCapsToShow = Infinity;
           instance.forceUpdate?.();

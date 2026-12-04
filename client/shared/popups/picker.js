@@ -406,7 +406,7 @@
     if (e.key !== 'Enter' || !e.target.matches('.se-pick-search')) return;
     // A search typed this frame: its rows first, so Create reads what was typed
     if (pickRepaint) {
-      cancelAnimationFrame(pickFrame);
+      pickWin.cancelAnimationFrame(pickFrame);
       pickFrame = 0;
       pickRepaint = false;
       paintPick();

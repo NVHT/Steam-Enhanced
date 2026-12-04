@@ -409,12 +409,13 @@
     if (SE.browserShown() && showFlyPanel(key, html, tile)) return undefined;
     live.flyPanel?.panel.release();
     live.flyPanel = null;
-    if (!keep || ns.fly.dataset.key !== key || ns.fly.dataset.html !== html) {
+    if (!keep || ns.fly.dataset.key !== key || ns.fly.__seHtml !== html) {
       const refocus = flySearchFocused();
       ns.friendCard?.leaveFly();
       ns.fly.innerHTML = html;
       ns.fly.dataset.key = key;
-      ns.fly.dataset.html = html;
+      // A property, not an attribute: a long "+N" list's markup would wake every attribute observer
+      ns.fly.__seHtml = html;
       restoreFlySearch(ns.fly, refocus);
     }
     // Reads first (the tile, the card's height, the tokens), then the one write.

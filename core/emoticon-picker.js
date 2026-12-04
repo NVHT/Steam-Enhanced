@@ -575,7 +575,8 @@
     const v = gameInfo[appid];
     return typeof v === 'string' ? { name: v } : v || null;
   };
-  const asked = new Set();
+  const asked = new Map(); // appid → when it may be asked again (never once asked, unless the ask failed)
+  const ASK_RETRY_MS = 60000;
   const toAsk = new Set();
   let askTimer = 0;
   let namesVersion = 0; // a game's details arrived: every list is filed again
@@ -598,11 +599,16 @@
     for (let at = 0; at < ids.length && !dead; at += GAMES_PER_ASK) {
       const part = ids.slice(at, at + GAMES_PER_ASK);
       const query = part.map((id, n) => `appids%5B${n}%5D=${id}`).join('&');
+      // A failed ask lets its games be asked again a minute on (not every pass while offline)
+      const forget = () => {
+        for (const id of part) asked.set(id, Date.now() + ASK_RETRY_MS);
+      };
       fetch(`${GAMES_API}?${query}`)
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           const apps = data?.response?.apps;
-          if (dead || !Array.isArray(apps)) return;
+          if (dead) return;
+          if (!Array.isArray(apps)) return forget();
           for (const app of apps) {
             if (!app?.appid || typeof app.name !== 'string') continue;
             gameInfo[app.appid] = { name: app.name, icon: /^[0-9a-f]{40}$/.test(app.icon) ? app.icon : '' };
@@ -613,13 +619,14 @@
           } catch { /* storage refused: the games are asked again next session */ }
           refresh();
         })
-        .catch(() => { /* offline or refused: the games stay unnamed, their first emoticon drawn */ });
+        // Offline or refused: the games stay unnamed (their first emoticon drawn) until asked again
+        .catch(forget);
     }
   };
 
   const ask = (appid) => {
-    if (asked.has(appid) || dead) return;
-    asked.add(appid);
+    if ((asked.get(appid) ?? 0) > Date.now() || dead) return;
+    asked.set(appid, Infinity);
     toAsk.add(appid);
     askTimer ||= setTimeout(askGames);
   };
@@ -806,9 +813,14 @@
       rails.delete(root);
     }
     const roots = new Set(document.querySelectorAll(`[${ROOT}]`));
-    for (const img of document.querySelectorAll(ART)) {
-      if (elsewhere.has(img) || img.closest(`[${ROOT}], .GamepadMode`)) continue;
+    for (const img of fresh) {
+      if (!img.isConnected || elsewhere.has(img) || img.closest(`[${ROOT}], .GamepadMode`)) {
+        fresh.delete(img);
+        continue;
+      }
       const root = pickerOf(img);
+      // Kept only while not laid out yet (no width): pickerOf settles every other image
+      if (root || elsewhere.has(img)) fresh.delete(img);
       if (root) roots.add(root);
     }
     for (const root of roots) {
@@ -817,6 +829,19 @@
     markCards([...roots].some((root) => root.isConnected));
   };
 
+  // Emoticon images added since the last pass: only these are measured (the whole window's were, per change)
+  const fresh = new Set(document.querySelectorAll(ART));
+  const collect = (records) => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (node.nodeType !== 1) continue;
+        if (node.matches(ART)) fresh.add(node);
+        else if (node.firstElementChild) for (const img of node.querySelectorAll(ART)) fresh.add(img);
+      }
+    }
+  };
+  // Runs in the observer's callback, before the throttled update it feeds
+  const collector = SE.watch(collect, { records: true });
   /* 50 ms keeps an opening picker styled within a few frames while typing in chat stays cheap */
   const watcher = SE.watch(update, { throttle: 50 });
   update();
@@ -824,6 +849,8 @@
   window.__seEmoticonPicker = {
     destroy() {
       watcher.disconnect();
+      collector.disconnect();
+      fresh.clear();
       dead = true;
       cancelAnimationFrame(refreshFrame);
       clearTimeout(askTimer);

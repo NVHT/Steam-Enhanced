@@ -158,11 +158,13 @@
       else handle.setAttribute('aria-valuenow', String(Math.round(widthNow())));
     };
 
+    // The width a queued frame will draw, kept so a release before that frame saves it
+    let pending = null;
     const applySoon = (value) => {
-      if (frame) cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
+      pending = value;
+      if (!frame) frame = requestAnimationFrame(() => {
         frame = 0;
-        apply(value);
+        apply(pending);
       });
     };
 
@@ -191,6 +193,11 @@
       drag = null;
       handle.removeAttribute('data-dragging');
       root.removeAttribute('data-se-col-resizing');
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        apply(pending);
+      }
       commit();
     };
 

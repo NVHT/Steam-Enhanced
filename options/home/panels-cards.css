@@ -6,8 +6,8 @@
  * with the stage's sides (24 px). board.js counts these sizes (cardSizes: keep in step).
  */
 .se-hs-cells {
-  /* 24 px from the sides: the board's 8, this 10 and the card's 6 */
-  margin-inline: 10px;
+  /* 24 px from the sides with the board's 8 and the card's 6: the rest here */
+  margin-inline: calc(24px - 8px - 6px);
 }
 
 .se-hs-cells .se-hs-cell {

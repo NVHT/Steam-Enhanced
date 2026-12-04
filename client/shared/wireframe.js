@@ -162,10 +162,6 @@
   }
 
   /*
-   * Community Home and News, Steam's own pages (the theme leaves them as they are): a title over
-   * the content tabs, then a masonry of cards (pictures and text)
-   */
-  /*
    * News, Steam's own News Hub (the theme leaves it as it is): its navigation column, then
    * Coming soon's three cards and Today's list of stories, each a wide picture beside its title
    * and summary
@@ -181,6 +177,10 @@
     );
   }
 
+  /*
+   * Community Home, Steam's own page (the theme leaves it as it is): a title over the content
+   * tabs, then a masonry of cards (pictures and text)
+   */
   function communityPage() {
     const HEIGHTS = [[220, 140], [150, 240], [260, 120], [170, 200]];
     const columns = HEIGHTS.map((col) => `<span>${col.map((h) => `<b style="height:calc(${h} * var(--u))"></b>`).join('')}</span>`).join('');

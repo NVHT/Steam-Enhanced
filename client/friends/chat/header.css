@@ -53,6 +53,29 @@
   object-fit: cover;
 }
 
+/* No picture of their own (chat.js data-se-initials): the name's initials */
+.se-chat-head .se-chat-avatar[data-se-initials] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--se-initials-bg);
+}
+
+.se-chat-head .se-chat-avatar[data-se-initials] img {
+  display: none;
+}
+
+.se-chat-head .se-chat-avatar:not([data-se-initials]) .se-chat-initials {
+  display: none;
+}
+
+.se-chat-head .se-chat-initials {
+  font: var(--se-initials-weight) var(--se-fs-md) / 1 var(--se-font);
+  letter-spacing: var(--se-initials-spacing);
+  color: var(--se-initials-ink);
+  user-select: none;
+}
+
 .se-chat-head .se-chat-who {
   flex: 1;
   min-width: 0;

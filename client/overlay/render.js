@@ -32,7 +32,9 @@
 
   const achievementsCache = createCache({ ttl: 60_000, retry: 15_000, load: loadAchievements, onSettled: scheduleRender });
   const recentCache = createCache({ ttl: 10 * 60_000, retry: 60_000, load: loadRecentPlayers, onSettled: scheduleRender });
-  const screenshotsCache = createCache({ ttl: 60_000, retry: 30_000, load: loadScreenshots, onSettled: scheduleRender });
+  // The load lists the whole library (no per-game call): a long ttl, as checkNewScreenshot (each
+  // opening) expires it when a new shot was taken
+  const screenshotsCache = createCache({ ttl: 10 * 60_000, retry: 30_000, load: loadScreenshots, onSettled: scheduleRender });
   const guidesCache = createCache({ ttl: 30 * 60_000, retry: 2 * 60_000, load: loadGuides, onSettled: scheduleRender });
   const newsCache = createCache({ ttl: 30 * 60_000, retry: 2 * 60_000, load: loadNews, onSettled: scheduleRender });
   const caches = [achievementsCache, recentCache, screenshotsCache, guidesCache, newsCache];

@@ -65,9 +65,10 @@ html[data-se-hs-scroll-lock] > body[data-se-hs-scroll-lock] {
  * Never Steam's Home under the stage: a Library Home Steam has just drawn stays out of sight
  * until stage/stage.js has placed the stage (normally before the frame is painted, so this
  * only covers a frame the script misses). [data-se-hs-on] is set on the window while the
- * stage is in use; a new Home is caught from .LibraryHome and what follows it, which needs no
- * document-wide :has().
+ * stage is in use; a new Home is caught from .LibraryHome, which needs no document-wide :has().
+ * It is its container's last child (steamui/sp.js: What's New and the spotlight come first), so
+ * nothing follows it to hide.
  */
-html[data-se-hs-on] :not([data-se-hs]) > :is(.LibraryHome, .LibraryHome ~ *) {
+html[data-se-hs-on] :not([data-se-hs]) > .LibraryHome {
   visibility: hidden !important;
 }

@@ -290,16 +290,37 @@
     const clamp = (v, size, room) => Math.round(Math.max(TIP_EDGE, Math.min(room - size - TIP_EDGE, v)));
     return { left: clamp(at[0], w, vw), top: clamp(at[1], h, vh), side };
   };
+  // Duration tokens read in ms, kept per name (each read restyles <html>); a theme setting can
+  // re-point one (options/navigation/hover-*.css), so the settings store's changes clear them
+  const delays = new Map();
+  let delaysFor = null;
   const ms = (name) => {
+    const settings = window.__se?.settings;
+    if (settings !== delaysFor) {
+      // A new store (first use, or settings.js reloaded): its listeners start empty
+      delaysFor = settings;
+      delays.clear();
+      settings?.on(() => {
+        delays.clear();
+        // The new options sheet loads after this (client/loader.js applyOptions): again once it has
+        const latest = [...document.querySelectorAll('style#se-options')].pop();
+        latest?.addEventListener('load', () => delays.clear(), { once: true });
+      });
+    }
+    if (delays.has(name)) return delays.get(name);
     const value = token(name);
     const n = parseFloat(value) || 0;
-    return /ms$/.test(value) ? n : n * 1000;
+    const out = /ms$/.test(value) ? n : n * 1000;
+    // Empty: the stylesheet isn't in yet, so read again next time
+    if (value) delays.set(name, out);
+    return out;
   };
 
   /*
    * Hover intent: a popup that opens after the pointer rests on its trigger, so a pointer
-   * passing over a list opens nothing. delay: a duration token's name (read at each wait, so the
-   * stylesheet needn't be in yet when a feature starts) or ms; --se-hover-delay by default. enter(node, ...args) starts
+   * passing over a list opens nothing. delay: a duration token's name (read at the first wait
+   * that finds it, so the stylesheet needn't be in yet when a feature starts) or ms;
+   * --se-hover-delay by default. enter(node, ...args) starts
    * the wait for node; show(node, ...args) runs once it ends. left(event) is true when a
    * mouseout takes the pointer out of the current node.
    */

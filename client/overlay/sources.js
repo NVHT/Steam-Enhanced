@@ -143,9 +143,21 @@
 
   // Friends who played lately but aren't in this game right now (those show
   // first), in Steam's order: most recent playtime first.
+  // The entries' friend states, looked up once per list (recentCache's value, kept 10 min) rather
+  // than on each 1 s tick; the states are Steam's live ones, so persona changes still show.
+  let recentStates = { entries: null, byId: null };
   const friendsPlayedRecently = (appid, entries) => {
     if (!entries?.length) return [];
-    const byId = new Map((SE.run(() => friendStore().allFriends) || []).map(state => [String(state.steamid64), state]));
+    if (recentStates.entries !== entries) {
+      const ids = new Set(entries.map(entry => entry.steamid));
+      const byId = new Map();
+      for (const state of SE.run(() => friendStore().allFriends) || []) {
+        const id = String(state.steamid64);
+        if (ids.has(id)) byId.set(id, state);
+      }
+      recentStates = { entries: byId.size ? entries : null, byId }; // none found: the friend list may still be loading
+    }
+    const { byId } = recentStates;
     const seen = new Set();
     const list = [];
     for (const { steamid } of entries) {

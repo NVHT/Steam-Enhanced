@@ -309,6 +309,17 @@
     }
     window.__seToasts?.destroy();
     run(ns.startCompact);
+    // destroy() above dropped the API: a minimal one, so a script run again releases what
+    // startCompact installed (main.js destroy()'s compact lines)
+    window.__seToasts = {
+      destroy() {
+        live.compactWatcher?.disconnect();
+        ns.uninstallCentre();
+        ns.root.removeAttribute(ns.COMPACT_ATTR);
+        for (const el of document.querySelectorAll(`.${ns.EYEBROW}`)) el.remove();
+        delete window.__seToasts;
+      },
+    };
   }
 
   const byKeyHasLive = () => [...byKey.values()].some(e => !e.done);

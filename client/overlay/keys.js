@@ -115,7 +115,8 @@
     const win = owner.open(url, `seOverlayKeys${Date.now()}`, 'width=1,height=1,left=0,top=0,status=0,toolbar=0,menubar=0,location=0');
     if (!win) return;
     const timer = setTimeout(() => {
-      const steam = win.SteamClient.Window;
+      const steam = SE.run(() => win.SteamClient.Window);
+      if (!steam) return;
       for (const step of [() => steam.ShowWindow(), () => steam.BringToFront(), () => steam.SetKeyFocus(true)]) SE.run(step);
     }, CATCHER_READY_MS);
     signal.addEventListener('abort', () => {

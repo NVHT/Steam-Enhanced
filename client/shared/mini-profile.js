@@ -24,12 +24,15 @@
     const cache = (rt && run(() => (rt.miniProfiles ||= new host.Map()))) || (local ||= new Map());
     if (!cache.has(accountId)) {
       if (cache.size >= KEEP) cache.delete(cache.keys().next().value);
-      cache.set(
-        accountId,
-        fetch(`https://steamcommunity.com/miniprofile/${accountId}/json`, { credentials: 'include' })
-          .then((r) => (r.ok ? r.json() : null))
-          .catch(() => null)
-      );
+      const asked = fetch(`https://steamcommunity.com/miniprofile/${accountId}/json`, { credentials: 'include' })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+        .then((profile) => {
+          // A failure isn't kept: the next ask tries again
+          if (!profile && cache.get(accountId) === asked) cache.delete(accountId);
+          return profile;
+        });
+      cache.set(accountId, asked);
     }
     return cache.get(accountId);
   };

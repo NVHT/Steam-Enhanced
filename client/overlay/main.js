@@ -93,12 +93,8 @@
     else teardown();
   }
 
-  // The overlay window exists (hidden) from game launch, but SE.poll pauses
-  // while it's hidden. Warm every cache on a slow timer meanwhile, so the
-  // column is filled the moment the overlay opens. Hidden-tab timers are
-  // throttled by the browser; this only needs to run now and then.
-  const PREFETCH_MS = 20_000;
-
+  // The overlay window exists (hidden) from game launch: warm every cache once at load, so the
+  // column is filled the first time it opens; while it's open, sync keeps them fresh
   const prefetch = () => {
     if (!enabled()) return;
     const appid = readStats().appid;
@@ -136,10 +132,9 @@
   sync();
   // No Steam event covers the overlay's game stats, play time or toolbar state: 1 s while it's
   // shown, paused when hidden. Window centring needs 100 ms (the overlay can move its widgets
-  // without a resize), and the prefetch is a 20 s cache refresh, none while the overlay is shut.
+  // without a resize).
   const loop = SE.poll(sync, TICK_MS);
   const windowLoop = SE.poll(() => enabled() && centerWidgets(), WINDOW_TICK_MS);
-  const prefetchLoop = SE.poll(prefetch, PREFETCH_MS);
   SE.run(prefetch);
 
   // Method and field names of the stores the next views would use.
@@ -228,7 +223,6 @@
     destroy() {
       loop.disconnect();
       windowLoop.disconnect();
-      prefetchLoop.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
       removeEventListener('resize', scheduleRender);
       offSettings?.();
@@ -237,6 +231,9 @@
       teardown();
       applyBackdrops(true);
       for (const cache of caches) cache.clear();
+      live.wrapObserver?.disconnect();
+      live.wrapObserver = live.wrapObserved = null;
+      live.wrapWidth = 0;
       live.ui = null;
       live.instance = null;
       SE.attr(root, ATTR, null);

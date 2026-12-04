@@ -322,6 +322,11 @@
         mine = own('div', 'se-dlc-grid');
         live.dlcSizer ??= new ResizeObserver((entries) => {
           for (const entry of entries) {
+            // Removed (a removed box reports one last resize): let go
+            if (!entry.target.isConnected) {
+              live.dlcSizer.unobserve(entry.target);
+              continue;
+            }
             entry.target.__seW = entry.contentRect.width;
             fitDlc(entry.target);
           }

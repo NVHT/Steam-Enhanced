@@ -89,7 +89,7 @@
       clansAsked.add(clan);
       Promise.resolve(run(() => store.LoadClanInfoForClanAccountID(clan)))
         .then(() => !state.destroyed && notify())
-        .catch(() => {});
+        .catch(() => clansAsked.delete(clan)); // refused: the next ask tries again
     }
     return '';
   }

@@ -98,19 +98,26 @@
     return null;
   }
 
+  // A download overview's bytes as a percentage, downloaded else processed; the Downloads card
+  // reads it of the live feed's overview (client/header/downloads-card.js)
+  state.overviewPercent = (overview) => {
+    const stages = [
+      [overview.update_bytes_downloaded, overview.update_bytes_to_download],
+      [overview.update_bytes_processed, overview.update_bytes_to_process],
+    ];
+    for (const [done, total] of stages) {
+      const doneN = Number(done);
+      const totalN = Number(total);
+      if (totalN > 0 && Number.isFinite(doneN)) return clampPercent((doneN / totalN) * 100);
+    }
+    return null;
+  };
+
   function overviewDownloadPercent() {
     for (const win of SE.owners()) {
       const overview = SE.run(() => win.downloadsStore?.m_DownloadOverview);
-      if (!overview) continue;
-      const stages = [
-        [overview.update_bytes_downloaded, overview.update_bytes_to_download],
-        [overview.update_bytes_processed, overview.update_bytes_to_process],
-      ];
-      for (const [done, total] of stages) {
-        const doneN = Number(done);
-        const totalN = Number(total);
-        if (totalN > 0 && Number.isFinite(doneN)) return clampPercent((doneN / totalN) * 100);
-      }
+      const percent = overview ? state.overviewPercent(overview) : null;
+      if (percent !== null) return percent;
     }
     return null;
   }

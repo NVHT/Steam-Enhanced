@@ -145,10 +145,21 @@
     setText(part.empty, query || listState.tier ? 'No achievements match.' : 'Nothing here yet.');
   };
 
-  // A box's width inside its padding (the wrap pads for clipped effects).
-  const contentWidth = (node) => {
-    const style = getComputedStyle(node);
-    return node.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+  // The wrap's width inside its padding (it pads for clipped effects), kept from a ResizeObserver:
+  // a read on each 1 s tick, right after the tick's writes, forced a layout. 0 until the first
+  // entry, which renders again (released by main.js destroy()).
+  const wrapWidth = (wrap) => {
+    if (live.wrapObserved !== wrap) {
+      live.wrapObserver?.disconnect();
+      live.wrapObserved = wrap;
+      live.wrapObserver = new ResizeObserver(([entry]) => {
+        if (entry.contentRect.width === live.wrapWidth) return;
+        live.wrapWidth = entry.contentRect.width;
+        scheduleRender();
+      });
+      live.wrapObserver.observe(wrap);
+    }
+    return live.wrapWidth || 0;
   };
 
   const renderOverview = (overview, appid) => {
@@ -162,7 +173,7 @@
       overview.friends,
       appid ? friendsInGame(appid) : [],
       appid ? friendsPlayedRecently(appid, recentCache.get(appid)) : [],
-      contentWidth(overview.wrap)
+      wrapWidth(overview.wrap)
     );
     renderScreenshots(overview.screenshots, appid ? screenshotsCache.get(appid) : null);
     renderGuides(overview.guides, appid, appid ? guidesCache.get(appid) : null);
