@@ -560,10 +560,11 @@
         hex.type = 'text';
         hex.spellcheck = false;
         hex.setAttribute('aria-label', token.label);
-        // A valid colour applies as typed; anything else waits, and goes back when left
+        // A colour the palette keeps (its own check, settings-palette.js) applies as typed; anything
+        // else waits, and goes back when left
         hex.addEventListener('input', () => {
           const value = hex.value.trim();
-          if (/^#[0-9a-f]{6}$/i.test(value) || /^rgba\([^)]*\)$/i.test(value)) settings.setCustom({ [token.key]: value });
+          if (window.__seSettingsPaletteParts?.COLOUR.test(value)) settings.setCustom({ [token.key]: value });
         });
         hex.addEventListener('blur', () => {
           hex.value = settings.palette()[token.key];

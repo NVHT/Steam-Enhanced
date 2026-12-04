@@ -738,6 +738,7 @@
   };
 
   // The colour palette's base tokens, when not the default: one rule, each name and colour checked
+  // (the colour pattern is a copy of settings-palette.js's COLOUR, the original: keep them alike)
   const paletteCSS = (vars) => {
     const pairs = Object.entries(vars && typeof vars === 'object' ? vars : {}).filter(([name, value]) =>
       /^--se-[a-z0-9-]+$/.test(name) &&

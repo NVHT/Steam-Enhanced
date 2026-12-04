@@ -66,11 +66,14 @@
     ['code', 'Code', '<span class="se-ov-format-code">&lt;/&gt;</span>'],
   ]);
 
-  const unsupportedTags = (bbcode) =>
-    [...String(bbcode).matchAll(/\[\/?([a-z0-9*]+)/gi)].map(m => m[1].toLowerCase()).filter(tag => !(tag in NOTE_TAGS));
-
   // A note's links: web addresses only (a javascript: or steam: one stays plain text in its link)
   const WEB_LINK = /^https?:\/\//i;
+
+  // A link to anything but a web address (or a bare [url]) would save without it: Steam's editor only
+  const unsupportedTags = (bbcode) => [
+    ...[...String(bbcode).matchAll(/\[\/?([a-z0-9*]+)/gi)].map(m => m[1].toLowerCase()).filter(tag => !(tag in NOTE_TAGS)),
+    ...[...String(bbcode).matchAll(/\[url(?:=([^\]]*))?\]/gi)].filter(m => !WEB_LINK.test(m[1] || '')).map(() => 'url'),
+  ];
 
   const bbToHtml = (bbcode) => {
     const html = SE.esc(String(bbcode || ''))

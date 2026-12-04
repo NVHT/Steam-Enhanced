@@ -57,36 +57,43 @@
     setTimeout(check, 150);
   }
 
+  // Steam's confirm dialog, else the action menu in the middle of the window, a third of the way
+  // down (no button opened it)
+  const ask = (text, buttons, rows) => {
+    if (SE.steamConfirm?.({ ...text, ...buttons }) || !SE.layer?.menu) return;
+    SE.layer.menu([{ heading: text.title }, { note: text.description }, ...rows], (width, height) => ({
+      left: Math.max(0, (innerWidth - width) / 2),
+      top: Math.max(0, (innerHeight - height) / 3),
+    }));
+  };
+
   const reloadUI = (SE.reloadUI = () => {
     if (!inCall()) return reloadNow();
-    const asked = SE.steamConfirm?.({
-      ...ASK,
+    ask(
+      ASK,
       // Short: Steam's buttons share one width, and a longer label wrapped
-      ok: 'Leave and reload',
-      middle: 'Restart Steam',
-      cancel: 'Cancel',
-      onOK: leaveThenReload,
-      onMiddle: restartSteam,
-    });
-    if (asked || !SE.layer?.menu) return;
-    SE.layer.menu(
+      { ok: 'Leave and reload', middle: 'Restart Steam', cancel: 'Cancel', onOK: leaveThenReload, onMiddle: restartSteam },
       [
-        { heading: ASK.title },
-        { note: ASK.description },
         { label: 'Leave the call and reload', icon: '--se-icon-refresh', run: leaveThenReload },
         { label: 'Restart Steam', hint: 'The call ends', icon: '--se-icon-restart', run: restartSteam },
         { label: 'Cancel', icon: '--se-icon-close-sm', run: () => {} },
-      ],
-      // In the middle of the window, a third of the way down: no button opened it
-      (width, height) => ({ left: Math.max(0, (innerWidth - width) / 2), top: Math.max(0, (innerHeight - height) / 3) })
+      ]
     );
   });
+
+  // From the keys Restart Steam asks first: Ctrl+Shift+R is a browser's hard reload, pressed out of habit
+  const RESTART = { title: 'Restart Steam?', description: 'Steam closes and opens again: a call ends and downloads pause until it is back.' };
+  const askRestart = () =>
+    ask(RESTART, { ok: 'Restart', cancel: 'Cancel', onOK: restartSteam }, [
+      { label: 'Restart Steam', icon: '--se-icon-restart', run: restartSteam },
+      { label: 'Cancel', icon: '--se-icon-close-sm', run: () => {} },
+    ]);
 
   /*
    * Keyboard shortcuts, in the main window: Ctrl+` Steam Settings, Ctrl+Shift+` the theme's
    * settings (client/settings/theme/), Ctrl+1 Millennium (beside
    * Millennium's own Ctrl+2, the Library Manager), Ctrl+R Reload UI, Ctrl+Shift+R Restart Steam
-   * (shown on the Settings menu's and the Steam menu's rows). By the key's place (event.code),
+   * once confirmed (shown on the Settings menu's and the Steam menu's rows). By the key's place (event.code),
    * so they work on any keyboard layout.
    */
   const SHORTCUTS = {
@@ -94,7 +101,7 @@
     'Shift+Backquote': () => window.__seThemeSettings?.open(),
     Digit1: openMillennium,
     KeyR: reloadUI,
-    'Shift+KeyR': restartSteam,
+    'Shift+KeyR': askRestart,
   };
 
   function onShortcut(event) {

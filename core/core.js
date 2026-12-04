@@ -384,6 +384,11 @@
  */
 (() => {
   if (window.__seDevHotkeys) return;
+  // Client windows (client/loader.js's onWeb: steamloopback.host or its about:blank popups; its
+  // __seClient isn't set yet, it loads after this file) and the sites the web boot above themes
+  // (its SITES): any other page in the in-app browser could arm the storage keys below
+  const onWeb = /^https?:$/.test(location.protocol) && location.hostname !== 'steamloopback.host';
+  if (onWeb && !/^(?:(?:store|help|checkout)\.steampowered\.com|steamcommunity\.com)$/.test(location.hostname)) return;
   window.__seDevHotkeys = true;
   const coreSrc = document.currentScript?.src ||
     [...document.scripts].find((script) => /\/core\/core\.js(?:[?#]|$)/.test(script.src))?.src;

@@ -186,10 +186,13 @@
     });
   };
 
-  const browsers = () =>
+  const managers = () =>
     [...SE.owners()]
-      .map((owner) => run(() => owner.MainWindowBrowserManager?.m_browser))
-      .filter((browser) => typeof browser?.PostMessage === 'function');
+      .map((owner) => run(() => owner.MainWindowBrowserManager))
+      .filter((manager) => typeof manager?.m_browser?.PostMessage === 'function');
+  const browsers = () => managers().map((manager) => manager.m_browser);
+  // The sites core/core.js themes (its SITES): any other page in the view is never heard
+  const THEMED_PAGE = /^https:\/\/(?:(?:store|help|checkout)\.steampowered\.com|steamcommunity\.com)(?:\/|$)/i;
 
   // Pages ask as they load: each browser view gets one listener, added once it exists, which also
   // hands other features' messages on (SE.settings.pages.on)
@@ -197,9 +200,13 @@
   const pageListeners = new Map(); // message → Set of fn(args)
   let browserWatch = null;
   const listen = () => {
-    for (const browser of browsers()) {
+    for (const manager of managers()) {
+      const browser = manager.m_browser;
       if (asking.has(browser) || typeof browser.on !== 'function') continue;
-      const listener = (message, args) => {
+      const listener = (message, args, requestingURL) => {
+        // As the Friends dock's flyouts check it (client/friends/dock/flyouts.js)
+        const source = requestingURL || manager.m_URL || manager.m_URLRequested || '';
+        if (!THEMED_PAGE.test(source)) return;
         if (message === ASK) run(() => browser.PostMessage(SEND, forWeb()));
         for (const fn of pageListeners.get(message) || []) run(() => fn(args));
       };

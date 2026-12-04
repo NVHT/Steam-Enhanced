@@ -1,7 +1,8 @@
 /*
  * The theme's settings, part 1 of 3 (client/shared/settings/settings.js names what they do), listed first:
  * the colour palette's base tokens, the presets that set them, and a Custom palette filled from a
- * base. Shared with settings-schema.js and settings.js on window.__seSettingsPaletteParts.
+ * base. Shared with settings-schema.js, settings.js and the Custom editor (theme-settings.js) on
+ * window.__seSettingsPaletteParts.
  */
 (() => {
   const COLOUR = /^(?:#[0-9a-f]{6}|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(?:0|1|0?\.\d+)\s*\))$/i;
@@ -146,5 +147,5 @@
     return out;
   };
 
-  window.__seSettingsPaletteParts = { PALETTE_TOKENS, PRESETS, READ_ON, fillPalette, presetOf };
+  window.__seSettingsPaletteParts = { COLOUR, PALETTE_TOKENS, PRESETS, READ_ON, fillPalette, presetOf };
 })();

@@ -14,10 +14,13 @@
   const LEARNED_KEY = 'se-settings-index';
   let learned = {};
   try {
-    learned = JSON.parse(localStorage.getItem(LEARNED_KEY) || '{}') || {};
+    const saved = JSON.parse(localStorage.getItem(LEARNED_KEY) || '{}');
+    // Only a plain object of page → labels; anything else (an edited or older value) starts over
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) learned = saved;
   } catch {
     learned = {};
   }
+  const learnedOf = (name) => (Array.isArray(learned[name]) ? learned[name] : []);
   let pendingHit = null;
   let hitTries = 0;
 
@@ -39,7 +42,7 @@
     items.forEach((item, i) => {
       const name = pageNameOf(item);
       const en = BY_NAME.get(name.toLowerCase())?.[0] || (items.length === PAGES.length ? PAGES[i][0] : null);
-      const labels = [...((en && OPTIONS[en]) || []), ...(learned[name] || [])];
+      const labels = [...((en && OPTIONS[en]) || []), ...learnedOf(name)];
       const mine = [];
       for (const label of labels) {
         const n = norm(label);
@@ -185,7 +188,7 @@
       ),
     ];
     if (!labels.length) return;
-    const prev = learned[name] || [];
+    const prev = learnedOf(name);
     if (labels.length === prev.length && labels.every((l, i) => l === prev[i])) return;
     learned[name] = labels;
     try {
