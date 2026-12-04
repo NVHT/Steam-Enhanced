@@ -182,7 +182,7 @@
       img:
         run(() => ev.GetImageURL('capsule', lang)) ||
         run(() => ev.GetImageURL('header', lang)) ||
-        (appid ? `/assets/${appid}/header.jpg` : ''),
+        (appid ? SE.headerURLs(appid)[0] : ''),
       title,
       game,
       icon: (app && run(() => appStore().GetIconURLForApp(app))) || '',

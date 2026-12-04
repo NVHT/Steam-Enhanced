@@ -470,6 +470,14 @@
    * long task. A file the fetch can't have (no CORS) is shrunk from the image itself. An image
    * still loading (its size unknown) is fetched at `max` px wide, its height kept in proportion.
    */
+  const sameOrigin = (url) => {
+    try {
+      return new URL(url, location.href).origin === location.origin;
+    } catch {
+      return false; /* not a URL: fetched */
+    }
+  };
+
   async function sampleOf(img, source, max) {
     const scale = img.naturalWidth ? Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)) : 0;
     const size = scale
@@ -479,6 +487,13 @@
         resizeQuality: 'low',
       }
       : { resizeWidth: max, resizeQuality: 'low' };
+    // A drawn image of this window's own origin is read as it is: a fetch of its address isn't
+    // served from the image's copy, and a big hero downloaded again took seconds
+    if (scale && sameOrigin(img.currentSrc || img.src)) {
+      try {
+        return await createImageBitmap(img, size);
+      } catch { /* not readable as drawn: fetched below */ }
+    }
     try {
       const response = await fetch(source);
       if (response.ok) return await createImageBitmap(await response.blob(), size);
@@ -559,10 +574,14 @@
   }
 
   // The trim, '' when the logo has no clear edge, null when its pixels can't be read
-  const readLogoCrop = (img, source) => readArt(img, source, LOGO_SAMPLE, measureLogoCrop);
+  // At once, not when idle: the page holds the logo for its trim, and while Steam builds the page an
+  // idle callback waited up to its 1 s timeout (a 512 px sample reads in a millisecond or two)
+  const readLogoCrop = (img, source) => readArt(img, source, LOGO_SAMPLE, measureLogoCrop, { idle: false });
+  // Its own address, also while it shows its untagged copy on an HDR screen (core/runtime-art.js)
+  const logoSrc = (img) => SE.logoSource?.(img) ?? srcOf(img);
 
   function sizeLogo(img) {
-    const source = srcOf(img);
+    const source = logoSrc(img);
     if (logoSources.get(img) === source) return;
     img.style.removeProperty(LOGO_CROP);
     // A logo trimmed before: its trim at once, before it has even loaded
@@ -580,7 +599,7 @@
       logoCrops.set(source, readLogoCrop(img, source));
     }
     logoCrops.get(source).then(crop => {
-      if (crop && logoSizingActive && img.isConnected && img.matches(LOGO) && srcOf(img) === source) {
+      if (crop && logoSizingActive && img.isConnected && img.matches(LOGO) && logoSrc(img) === source) {
         setVar(img, LOGO_CROP, crop);
       }
       // Trimmed (or nothing to trim): the logo may show now (page-reveal.js); kept for next time
@@ -592,7 +611,7 @@
 
   // The logo at its final size: loaded, and trimmed when trimming is on
   const logoSettled = (img) =>
-    !logoSizingActive || !centredLogo() || (img.complete && img.__seLogoDone === srcOf(img));
+    !logoSizingActive || !centredLogo() || (img.complete && img.__seLogoDone === logoSrc(img));
 
   // The centred and free logos are trimmed (options/library/logo-centred.css, logo-free.css): Steam's
   // place draws it whole

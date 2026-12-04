@@ -210,14 +210,13 @@
     const img = heroImg(layer, urls);
     layer.appendChild(img);
     /*
-     * Once Steam has the game's details its fuller list may hold the hero the bare names
-     * missed: an image that fell back to the header (or failed) gets it, the old one kept
-     * until the new one has loaded
+     * Once Steam has the game's details its fuller list leads with the current hero: the bare
+     * names before it can miss, or load a past season's art (core/runtime-art.js). The image
+     * gets it, the old one kept until the new one has loaded
      */
     ns.whenArtDetails(app.appid, () => {
       const fresh = ns.heroURLs(app);
-      const fellBack = img.hidden || /\/header\.jpg$/.test(img.currentSrc);
-      if (!layer.isConnected || fresh[0] === urls[0] || !fellBack) return;
+      if (!layer.isConnected || fresh[0] === urls[0]) return;
       const next = heroImg(layer, fresh);
       next.addEventListener('load', () => img.remove(), { once: true });
       layer.appendChild(next);

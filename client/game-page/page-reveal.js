@@ -1,9 +1,11 @@
 /*
  * Game page › the page shown in two steps instead of as Steam builds it (layout.css):
  *
- *   the hero  the art held (data-se-art-wait) until it's loaded, the logo (data-se-logo-wait)
- *             until it's loaded and trimmed (play-bar.js; a game opened before keeps its trim, so
- *             it's at once); each fades in: the logo used to change size as its trim landed
+ *   the hero  the art (data-se-art-wait) and the logo (data-se-logo-wait) held until both are
+ *             loaded and decoded, a bare name until Steam has the game's details (its current
+ *             art replaces it then), the logo trimmed (play-bar.js; a game opened before keeps its
+ *             trim, so it's at once) and, on an HDR screen, known untagged (core/runtime-art.js);
+ *             they fade in together: the logo used to change size as its trim landed
  *   the bar   the play bar held (data-se-bar-wait) until the hero shows
  *   the band  the band and everything under it held (data-se-gp-wait) until the hero shows and
  *             the band can be laid out whole (its fade starts a step after the bar's): the description in, the band measured (layout.js) and, for a game with
@@ -86,6 +88,25 @@
    */
   function bannerOf(header) {
     const app = appIdOf(header);
+  /*
+   * Loaded and decoded: a big hero loaded but not decoded yet paints nothing, so its fade ran over
+   * an empty box and the art popped in a moment later (seen in Steam). Decoded once per address.
+   */
+  const decodes = new WeakMap(); // img → { src, done }
+  function ready(img) {
+    if (!loaded(img)) return false;
+    const src = img.currentSrc || img.src;
+    const last = decodes.get(img);
+    if (last?.src === src) return last.done;
+    const entry = { src, done: false };
+    decodes.set(img, entry);
+    img.decode().catch(() => { /* not decodable: shown as it is */ }).then(() => {
+      entry.done = true;
+      schedule();
+    });
+    return false;
+  }
+
     if (!ownApp(header) && !run(() => libraryArt().GetAppDetails(app))) return null;
     const banner = SE.fromProps(header.querySelector(`.${C.TopCapsule}`), 24, (p, fiber) => {
       const node = fiber.stateNode;
@@ -105,17 +126,30 @@
       const banner = bannerOf(header);
       if (!banner) return 'no logo';
       const { bHasLogoImage: has } = banner.state;
+  /*
+   * A bare hero or logo name drawn before Steam has the game's details: once they come the current
+   * file takes its place at once (Steam, and core/runtime-art.js's refresher), a changed game's art
+   * snapping to other art after it showed (seen in Steam). Held for them; the cap still holds.
+   */
+  const BARE = /\/\d+\/(?:library_hero\.jpg|logo\.png)(?:[?#]|$)/;
+  const bareEarly = (header, img) =>
+    BARE.test(img?.getAttribute('src') || '') && !ownApp(header) && !run(() => libraryArt().GetAppDetails(appIdOf(header)));
+
       // It has one, and none is drawn: the logo is set to Hidden
       if (has) return '';
       const listed = run(() => libraryArt().GetLogoImages(overviewOf(appIdOf(header))).rgLogoImages);
       return noArt(has, banner.props.rgLogoImages, listed) ? '' : 'no logo';
     }
-    if (!logo.classList.contains(C.Loaded) || !loaded(logo)) return 'logo loading';
+    if (!logo.classList.contains(C.Loaded) || !ready(logo)) return 'logo loading';
+    if (bareEarly(header, logo)) return 'details';
+    if (logo.hasAttribute('data-se-hdr-wait')) return 'logo colours';
     return logoSettled(logo) ? '' : 'logo trim';
   }
 
   function artWaitsFor(header) {
-    if (loaded(header.querySelector(ART))) return '';
+    const art = header.querySelector(ART);
+    if (bareEarly(header, art)) return 'details';
+    if (ready(art)) return '';
     const banner = bannerOf(header);
     if (!banner) return 'art loading';
     const listed = run(() => libraryArt().GetHeroImages(overviewOf(appIdOf(header))).rgHeroImages);
@@ -175,8 +209,11 @@
       live.revealWaits.delete(el);
     }
     for (const header of document.querySelectorAll(HEADER)) {
-      hold(header, 'data-se-art-wait', () => artWaitsFor(header));
-      hold(header, 'data-se-logo-wait', () => logoWaitsFor(header));
+      // The art and the logo let go together: one came a moment after the other (the logo over an
+      // empty banner, or the art over a missing logo while its colours were looked at)
+      const logoLeft = logoWaitsFor(header);
+      hold(header, 'data-se-art-wait', () => artWaitsFor(header) || logoLeft);
+      hold(header, 'data-se-logo-wait', () => (header.hasAttribute('data-se-art-wait') ? 'art' : logoLeft));
       if (header.matches(HERO_HELD)) shownAt.delete(header);
       else if (!shownAt.has(header)) shownAt.set(header, performance.now());
     }

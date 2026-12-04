@@ -9,17 +9,10 @@
 
   const { run } = SE;
 
-  /**
-   * A game's wide capsule: its header copies (SE.headerURLs: Steam's own list first), then the
-   * file Steam names for it (newer games keep theirs under a hashed path, so a bare header.jpg
-   * can miss), then its hero art.
-   */
+  /** A game's wide capsule: its header copies (SE.headerURLs: Steam's own list first), then its hero art. */
   function wideURLs(app) {
     const s = appStore();
-    const list = SE.headerURLs(app.appid, s);
-    if (app.header_filename) list.push(`/assets/${app.appid}/${app.header_filename}`, `${ns.CDN(app.appid)}/${app.header_filename}`);
-    list.push(...SE.heroURLs(app.appid, s));
-    return [...new Set(list)];
+    return [...new Set([...SE.headerURLs(app.appid, s), ...SE.heroURLs(app.appid, s)])];
   }
 
   // Steam's collection. Falls back to the user collection list if the lookup comes back empty.

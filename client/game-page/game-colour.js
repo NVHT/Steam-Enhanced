@@ -329,6 +329,11 @@
   async function readAhead(appid) {
     if (!appid || known.has(appid) || reading.has(appid) || missed.has(appid)) return;
     reading.set(appid, '');
+    // Once Steam has the game's details (3 s at most): before, its first addresses are the bare
+    // names, which can be a past season's art; the hero drawn then read again, its colours snapped
+    // in over the window seconds after the page showed (seen in Steam)
+    await new Promise((resolve) => SE.withArtDetails(appid, resolve));
+    if (!alive || reading.get(appid) !== '') return;
     // Without a hero, its cover's, as its page has it (game-hero.js)
     const app = SE.run(() => SE.appStore().GetAppOverviewByAppID(appid));
     for (const source of [...SE.heroURLs(appid).slice(0, 4), ...SE.coverURLs(app, SE.appStore()).slice(0, 3)].map(absolute)) {

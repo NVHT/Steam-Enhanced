@@ -339,8 +339,9 @@
   const NEWS_COUNT = 3;
   const NEWS_ENDPOINT = 'https://store.steampowered.com/events/ajaxgetpartnereventspageable/';
   const CLAN_IMAGES = 'https://clan.akamai.steamstatic.com/images/';
-  // Posts without a capsule (most patch notes) show the game's store header.
-  const HEADER_ART = (appid) => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appid}/header.jpg`;
+  // Posts without a capsule (most patch notes) show the game's store header, its current file
+  // first (SE.headerURLs; never empty)
+  const HEADER_ART = (appid) => SE.headerURLs(appid)[0];
   // The community announcement pages, not the store's News Hub: the News Hub
   // never finishes loading in the overlay's browser. `/ogg/<appid>` addresses
   // the game's official group by app id (`/games/` wants the group's vanity name).

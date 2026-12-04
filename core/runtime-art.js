@@ -63,7 +63,8 @@
    * Steam's own source for a game's library art (GetHeaderImages, GetHeroImages, GetLogoImages:
    * the custom art, the cached copy, then the CDN, by the file names Steam keeps for the game),
    * found once by its methods. Newer games keep their art under hashed paths, so the bare names
-   * in heroURLs, headerURLs and logoURLs can 404; they stay as the last copies.
+   * in heroURLs, headerURLs and logoURLs can 404, and for a game that changed its art since
+   * (a live-service game's season) they hold the old one; they stay as the last copies.
    * Finding it scans every module (a long task), so `scan: false` only takes a copy this or
    * another window already found: heroURLs, headerURLs and logoURLs ask that way.
    */
@@ -94,6 +95,7 @@
     if (!appid) return [];
     const appStore = store || resolveAppStore();
     const app = appStore && run(() => appStore.GetAppOverviewByAppID(Number(appid)));
+    refreshOnDetails(app);
     const urls = app ? urlList(run(() => libraryArt({ scan: false })?.GetHeroImages(app)?.rgHeroImages)) : [];
     if (app?.rt_custom_image_mtime) urls.push(...urlList(run(() => appStore.GetCustomHeroImageURLs(app))));
     urls.push(
@@ -115,6 +117,8 @@
     const urls = app ? urlList(run(() => libraryArt({ scan: false })?.GetHeaderImages(app, prefer2x))) : [];
     // Steam's own spelling (Landcape)
     if (app?.rt_custom_image_mtime) urls.push(...urlList(run(() => appStore.GetCustomLandcapeImageURLs(app))));
+    // The file the overview names (current) before the bare name, which may be a past season's
+    if (app?.header_filename) urls.push(`/assets/${appid}/${app.header_filename}`, `${STORE_ART}/${appid}/${app.header_filename}`);
     urls.push(`/assets/${appid}/header.jpg`, `${STORE_ART}/${appid}/header.jpg`);
     return [...new Set(urls)];
   };
@@ -134,6 +138,7 @@
     if (!appid) return [];
     const appStore = store || resolveAppStore();
     const app = appStore && run(() => appStore.GetAppOverviewByAppID(Number(appid)));
+    refreshOnDetails(app);
     const urls = app ? urlList(run(() => libraryArt({ scan: false })?.GetLogoImages(app)?.rgLogoImages)) : [];
     if (app?.rt_custom_image_mtime) urls.push(...urlList(run(() => appStore.GetCustomLogoImageURLs(app))));
     urls.push(`/assets/${appid}/logo.png`, `${STORE_ART}/${appid}/logo.png`);
@@ -178,6 +183,80 @@
         if (!wait.fns.delete(own) || wait.fns.size || artWaits.get(appid) !== wait) return;
         artWaits.delete(appid);
         run(() => wait.handle?.unregister());
+      },
+    };
+  };
+
+  /*
+   * Art drawn before Steam had a game's details came from the bare names: a newer game's miss, a
+   * changed game's are a past season's (the hero and logo: Steam's header list has the current
+   * name without them). Once they arrive, every image in this window still on a bare hero or logo
+   * of the game moves to Steam's current copy, loaded first so nothing blinks; one wait per game,
+   * started by the first heroURLs or logoURLs that found them missing. Non-Steam games have none.
+   */
+  const BARE_ART = /\/(\d+)\/(library_hero\.jpg|logo\.png)$/;
+  const SHORTCUT = 1073741824; // app_type of a non-Steam game
+  const refreshing = new Set(); // appids waited on
+
+  // The first of urls that loads, to fn; none: nothing
+  const firstLoading = (urls, fn) => {
+    const [url, ...rest] = urls;
+    if (!url) return;
+    const probe = new Image();
+    probe.onload = () => fn(url, rest);
+    probe.onerror = () => firstLoading(rest, fn);
+    probe.src = url;
+  };
+
+  const refreshArt = (appid) => {
+    for (const img of document.querySelectorAll(`img[src*="/${appid}/"]`)) {
+      const src = img.getAttribute('src');
+      const bare = BARE_ART.exec(src);
+      // A hidden one failed, and its caller has drawn something else in its place
+      if (!bare || Number(bare[1]) !== appid || img.hidden) continue;
+      const list = bare[2] === 'logo.png' ? logoURLs(appid) : heroURLs(appid);
+      const at = list.indexOf(src);
+      // Only copies ahead of the one shown: Steam's own, current ones
+      const better = at < 0 ? list.filter((url) => !BARE_ART.test(url)) : list.slice(0, at);
+      firstLoading(better, (url, rest) => {
+        if (img.getAttribute('src') !== src) return; // moved on meanwhile
+        if (img.dataset.urls !== undefined) img.dataset.urls = JSON.stringify(rest);
+        img.src = url;
+      });
+    }
+  };
+
+  function refreshOnDetails(app) {
+    const appid = Number(app?.appid);
+    if (!appid || app.app_type === SHORTCUT || refreshing.has(appid)) return;
+    const wait = whenArtDetails(appid, () => {
+      refreshing.delete(appid);
+      refreshArt(appid);
+    });
+    if (wait !== NO_WAIT) refreshing.add(appid);
+  }
+
+  // fn once Steam's art lists are whole: now when the details are in (or can't be waited for),
+  // else when they arrive, so art read once and kept is never the bare names' old copy. A game
+  // whose details never come (a non-Steam game) gets the bare names after ART_DETAILS_MAX_MS
+  const ART_DETAILS_MAX_MS = 3000;
+  const withArtDetails = (appid, fn) => {
+    let timer = 0;
+    const once = () => {
+      clearTimeout(timer);
+      wait.cancel();
+      fn();
+    };
+    const wait = whenArtDetails(appid, () => once());
+    if (wait === NO_WAIT) {
+      fn();
+      return NO_WAIT;
+    }
+    timer = setTimeout(once, ART_DETAILS_MAX_MS);
+    return {
+      cancel() {
+        clearTimeout(timer);
+        wait.cancel();
       },
     };
   };
@@ -234,6 +313,98 @@
 
   const art = { img: artImg, tag: imgTag, onLoad: onImgLoad, onError: onImgError };
 
+  /*
+   * Logos on an HDR screen: a PNG tagged with its own gamma or primaries (gAMA, cHRM, iCCP, cICP;
+   * ImageMagick writes them) isn't plain sRGB to Chromium, and with Windows HDR on, such an image
+   * on screen switches the window's output: the whole window turns brighter (STEAM-NOTES.md). Once
+   * one has loaded it's shown from a copy without those chunks, its colours as they are.
+   * Logos only (every image of the window is heard, the rest let be): Steam's other art comes
+   * untagged. An image with a srcset keeps it (its src isn't what shows).
+   */
+  const LOGO = /(?:\/|_)logo(?:_2x)?\.png(?:[?#]|$)/i;
+  const COLOUR_TAGS = new Set(['gAMA', 'cHRM', 'iCCP', 'cICP']);
+  const PLAIN_KEEP = 40; // logos whose untagged copy is kept
+  const plainLogos = new Map(); // a logo's address → the promise of its untagged copy's, or null
+  const plainOf = new Map(); // a copy's address → its logo's own
+  const hdrScreen = matchMedia('(dynamic-range: high)');
+  const HDR_WAIT = 'data-se-hdr-wait'; // a logo being looked at (core/images.css hides it)
+
+  /*
+   * The PNG without its colour chunks (null when it has none): every other chunk copied whole, its
+   * pixels untouched, so it reads as plain sRGB. Cut from the file's bytes, not redrawn: a decode
+   * and a PNG encode of a big logo took longer than the page's hold.
+   */
+  const withoutColourTags = (bytes) => {
+    const view = new DataView(bytes);
+    const kept = [bytes.slice(0, 8)];
+    let tagged = false;
+    for (let at = 8; at + 8 <= bytes.byteLength;) {
+      const end = at + 12 + view.getUint32(at);
+      const type = String.fromCharCode(...new Uint8Array(bytes, at + 4, 4));
+      if (COLOUR_TAGS.has(type)) tagged = true;
+      else kept.push(bytes.slice(at, end));
+      if (type === 'IDAT') {
+        kept.push(bytes.slice(end));
+        break;
+      }
+      at = end;
+    }
+    return tagged ? new Blob(kept, { type: 'image/png' }) : null;
+  };
+
+  // The image's own fetch is cached: this one reads it again from there
+  const plainCopy = async (url) => {
+    const response = await fetch(url);
+    if (!response.ok) return null;
+    const plain = withoutColourTags(await response.arrayBuffer());
+    if (!plain) return null;
+    const copy = URL.createObjectURL(plain);
+    plainOf.set(copy, url);
+    return copy;
+  };
+
+  // A logo's own address, also while it shows its untagged copy (a trim kept by address finds it)
+  const logoSource = (img) => {
+    const src = img.currentSrc || img.getAttribute('src') || '';
+    return plainOf.get(src) || src;
+  };
+
+  const plainLogo = (url) => {
+    if (!plainLogos.has(url)) {
+      plainLogos.set(url, plainCopy(url).catch(() => null));
+      if (plainLogos.size > PLAIN_KEEP) {
+        // The oldest goes: an image already showing its copy keeps its pixels
+        const [oldest, copy] = plainLogos.entries().next().value;
+        plainLogos.delete(oldest);
+        copy.then((made) => {
+          if (!made) return;
+          plainOf.delete(made);
+          URL.revokeObjectURL(made);
+        });
+      }
+    }
+    return plainLogos.get(url);
+  };
+
+  function onLogoLoad(event) {
+    const img = event.target;
+    if (!hdrScreen.matches || !(img instanceof HTMLImageElement) || img.srcset) return;
+    const src = img.currentSrc || img.src;
+    if (!LOGO.test(src)) return;
+    // Not painted until it's known untagged: drawn tagged even for a moment, the window brightened
+    // (seen in Steam: half a second, the copy's making). core/images.css; page-reveal.js waits too
+    img.setAttribute(HDR_WAIT, '');
+    plainLogo(src).then((copy) => {
+      if (copy && (img.currentSrc || img.src) === src) img.src = copy;
+      img.removeAttribute(HDR_WAIT);
+    });
+  }
+  // Load doesn't bubble: heard on its way down. Once per window (a dev reload keeps the runtime)
+  if (!window.__seHdrLogos) {
+    window.__seHdrLogos = true;
+    document.addEventListener('load', onLogoLoad, true);
+  }
+
   // Achievement rarity tiers by global unlock rate (% of players). Colors: --se-tier-* in tokens.css.
   const TIERS = Object.freeze([
     Object.freeze({ id: 'legendary', name: 'Legendary', max: 5, rank: 5 }),
@@ -284,7 +455,9 @@
     iconURLs,
     logoURLs,
     libraryArt,
+    logoSource,
     whenArtDetails,
+    withArtDetails,
     art,
     rarity,
   });
