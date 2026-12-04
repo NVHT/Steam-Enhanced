@@ -47,7 +47,6 @@ html[data-se-gts] .DialogContent_InnerWidth {
 
 [data-se-gts-root] {
   color: var(--se-text-dim);
-  font-family: var(--se-font);
 }
 
 /* Steam's title bar lies over the top 64 px and takes the clicks there: the window's name goes there */

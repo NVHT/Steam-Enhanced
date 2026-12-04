@@ -36,7 +36,6 @@
   gap: var(--se-space-3);
   padding: 0;
   color: var(--se-text);
-  font-family: var(--se-font);
 }
 
 .MillenniumSettings .bh-root[data-se-bh] {
@@ -649,7 +648,6 @@
 
 .MillenniumSettings .bh-root .bh-dactions .bh-act .bh-btn:hover:not(:disabled):not(#se-none):not(#se-p2):not(#se-p3) {
   background: var(--se-accent-hover) !important;
-  color: var(--se-on-accent) !important;
 }
 
 /* Install progress and errors */

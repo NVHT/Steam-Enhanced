@@ -31,7 +31,6 @@
   --se-cb-pick-up: calc(var(--se-space-3) + var(--se-space-1) + var(--se-cb-ctrl-b));
   position: sticky;
   z-index: calc(var(--se-z-sticky) + 1);
-  top: calc(var(--se-cb-h) - var(--se-cb-ctrl-b) - var(--se-cb-ctrl-h));
   width: max-content;
   margin: calc(-1 * (var(--se-cb-pick-up) + var(--se-cb-ctrl-h) + var(--se-cb-below, 0px))) calc(var(--se-cb-ctrl-w, 76px) + 10px) calc(var(--se-cb-pick-up) + var(--se-cb-below, 0px)) auto;
 }

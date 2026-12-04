@@ -39,7 +39,6 @@
   margin: var(--se-space-6) auto 0;
   padding: var(--se-space-1) var(--se-space-1) var(--se-space-6);
   color: var(--se-text-dim);
-  font-family: var(--se-font);
 }
 
 .extension-manager-popup .secondary-text:not(#se-none) {

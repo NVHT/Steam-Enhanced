@@ -178,31 +178,14 @@
       const list = options();
       const at = list.indexOf(doc.activeElement);
       const go = (i) => list[(i + list.length) % list.length]?.focus();
-      switch (e.key) {
-        case 'ArrowDown':
-          go(at + 1);
-          break;
-        case 'ArrowUp':
-          go(at - 1);
-          break;
-        case 'Home':
-          go(0);
-          break;
-        case 'End':
-          go(list.length - 1);
-          break;
-        case 'Enter':
-        case ' ':
-          if (at >= 0) choose(at);
-          break;
-        case 'Escape':
-          setOpen(false, true);
-          break;
-        case 'Tab':
-          setOpen(false);
-          return;
-        default:
-          return;
+      const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: list.length - 1 }[e.key];
+      if (to !== undefined) go(to);
+      else if (e.key === 'Enter' || e.key === ' ') {
+        if (at >= 0) choose(at);
+      } else if (e.key === 'Escape') setOpen(false, true);
+      else {
+        if (e.key === 'Tab') setOpen(false); // Tab and other keys: the browser's own
+        return;
       }
       e.preventDefault();
     }
@@ -330,12 +313,7 @@
         setOpen(false);
         win.removeEventListener('resize', relayout);
         if (frame) win.cancelAnimationFrame(frame);
-        sortBtn.removeEventListener('click', onSortClick);
-        sortBtn.removeEventListener('keydown', onSortKey);
-        menu.removeEventListener('click', onMenuClick);
-        menu.removeEventListener('keydown', onMenuKey);
-        bar.removeEventListener('click', onBarClick);
-        for (const el of [head, track, sort, bar]) el.remove();
+        for (const el of [head, track, sort, bar]) el.remove(); // their listeners go with them
         for (const c of root.querySelectorAll(`.bh-card[${HIDE}]`)) c.removeAttribute(HIDE);
         for (const t of root.querySelectorAll('.bh-tab[data-se-name]')) {
           t.removeAttribute('data-se-name');

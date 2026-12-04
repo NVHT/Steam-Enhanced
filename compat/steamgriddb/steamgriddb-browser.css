@@ -73,7 +73,6 @@
     margin: 0 !important;
     padding: 0 var(--se-space-half) !important;
     transform: none !important;
-    overflow: visible !important;
   }
 
   /* Nothing in the header clips or fades the strip (Steam fades a scrolling strip's edges) */
@@ -519,16 +518,9 @@
 
   .sgdbDesktopPage #sgdb-wrap #local-images-container .asset-wrap-icon .action-overlay:not(#se-none) {
     position: static !important;
-    padding: var(--se-space-1) !important;
     opacity: 1;
     transform: none;
     pointer-events: auto;
-  }
-
-  .sgdbDesktopPage #sgdb-wrap #local-images-container .asset-wrap-icon .action-button:not(#se-none) {
-    width: 32px !important;
-    height: 32px !important;
-    padding: var(--se-space-2) !important;
   }
 
   /* Logo position: two glass pills, sized to their text */

@@ -11,10 +11,7 @@
   transition: opacity var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease), transform var(--se-dur) var(--se-ease);
 }
 
-.WYgDg9NyCcMIVuMyZ_NBC:not(:hover, [data-se-still], :focus-within) > .se-cover-chip:not([data-active]) {
-  opacity: 0;
-}
-
+.WYgDg9NyCcMIVuMyZ_NBC:not(:hover, [data-se-still], :focus-within) > .se-cover-chip:not([data-active]),
 .se-hs-cap:not(:hover, :focus-within) > .se-cover-chip:not([data-active]) {
   opacity: 0;
 }

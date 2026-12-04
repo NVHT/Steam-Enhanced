@@ -120,7 +120,6 @@
       summary,
       cards.length ? `${cards.length} installed · ${on} on` : 'Chrome extensions, running inside Steam'
     );
-    SE.attr(root, 'data-se-ext-count', cards.length);
 
     let shown = 0;
     for (const card of cards) {
@@ -146,7 +145,6 @@
       removeEventListener('keydown', onKey, true);
       detach();
       for (const card of document.querySelectorAll(`[${HIDDEN}]`)) SE.unmark(card, HIDDEN);
-      SE.unmark(document.querySelector(ROOT), 'data-se-ext-count');
       delete window[KEY];
     },
   };

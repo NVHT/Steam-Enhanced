@@ -60,11 +60,6 @@
   text-underline-offset: 3px;
 }
 
-.se-hltb-link:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
 /* The big line, then the stages; the stages go under it when the row can't hold their labels */
 .se-hltb-row {
   display: flex;

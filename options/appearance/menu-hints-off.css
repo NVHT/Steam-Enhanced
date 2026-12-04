@@ -6,9 +6,12 @@
  * the settings menus (client/shared/popups/menu.css). Each rule outranks the one it undoes (named
  * beside it), whose !important it keeps.
  */
+/* account-menu.css's hint on ::after, game-menu.css's too */
 .se-menu-hint,
 .se-sm-hint,
-.se-mn-sub {
+.se-mn-sub,
+[data-se-avatar-menu] [data-se-acct-hint]::after,
+[data-se-lib-menu] [data-se-gm]::after {
   display: none;
 }
 
@@ -24,16 +27,8 @@
   min-height: var(--se-hit);
 }
 
-[data-se-avatar-menu] [data-se-acct-hint]::after {
-  display: none;
-}
-
 /* game-menu.css: [data-se-gm-hint] rows take the hintless rows' areas and height */
 :root:root [data-se-lib-menu] [data-se-gm][data-se-gm-hint]:not([data-se-gm-place='bar']):not(#se-none) {
   grid-template-areas: 'icon label value';
   min-height: var(--se-hit);
-}
-
-[data-se-lib-menu] [data-se-gm]::after {
-  display: none;
 }

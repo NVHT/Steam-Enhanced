@@ -52,7 +52,6 @@
 
   background: var(--se-bg);
   color: var(--se-text-dim);
-  font-family: var(--se-font);
 }
 
 /* Loading and error screens */
@@ -418,10 +417,6 @@
   color: var(--se-text-muted);
   font: 500 var(--se-fs-sm)/1.4 var(--se-font);
   opacity: 1;
-}
-
-.amw-root .amw-bar:not(#se-none) {
-  padding: 0 var(--se-space-5) var(--se-space-3);
 }
 
 .amw-root .amw-tools:not(#se-none) {
@@ -819,7 +814,6 @@
 }
 
 .amw-root .amx-pane .amw-rowicon:not(#se-none) {
-  border-radius: var(--se-radius-md);
   box-shadow: 0 0 0 1px var(--se-hairline);
 }
 

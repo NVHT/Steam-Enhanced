@@ -135,14 +135,12 @@ html[data-se-backdrop] ._2Dd4T78PcCTUVgOtDGFY5j:not(.se-none) {
 
 /*
  * The hero art: layout.css's fade to its foot, and one to the top and each side too. Three masks,
- * each cutting the last (-webkit-mask-composite: an older Chromium's name for it).
+ * each cutting the last.
  */
 html[data-se-backdrop] ._2gZXhRmKUk68pA28-5ZmGQ .QlR9EFwTdUNm_J5vx54_Z > img.HNbe3eZf6H7dtJ042x1vM {
   --se-bd-foot: linear-gradient(#000 34%, rgb(0 0 0 / .86) 46%, rgb(0 0 0 / .66) 57%, rgb(0 0 0 / .45) 67%, rgb(0 0 0 / .27) 76%, rgb(0 0 0 / .13) 84%, rgb(0 0 0 / .05) 91%, rgb(0 0 0 / .01) 96%, transparent);
   --se-bd-sides: linear-gradient(90deg, transparent, rgb(0 0 0 / .1) .15%, rgb(0 0 0 / .5) .45%, rgb(0 0 0 / .9) .8%, #000 1%, #000 99%, rgb(0 0 0 / .9) 99.2%, rgb(0 0 0 / .5) 99.55%, rgb(0 0 0 / .1) 99.85%, transparent);
   --se-bd-top: linear-gradient(transparent, rgb(0 0 0 / .1) 2%, rgb(0 0 0 / .5) 7%, rgb(0 0 0 / .9) 12%, #000 16%);
-  -webkit-mask-image: var(--se-bd-foot), var(--se-bd-sides), var(--se-bd-top);
-  -webkit-mask-composite: source-in;
   mask-image: var(--se-bd-foot), var(--se-bd-sides), var(--se-bd-top);
   mask-composite: intersect;
 }
@@ -155,7 +153,6 @@ html[data-se-backdrop] .se-gp-hero {
 /* The compact bar, over the page as it scrolls: frosted, no slab. !important: layout.css's own */
 html[data-se-backdrop] ._2L3s2nzh7yCnNESfI5_dN1._39RheXihcN6H2k2muQTjkI ._3fLo166MlaNqP8r8tTyRz {
   background: color-mix(in srgb, var(--se-bg-ink) 40%, transparent) !important;
-  -webkit-backdrop-filter: var(--se-blur-bar);
   backdrop-filter: var(--se-blur-bar);
   box-shadow: none !important;
 }
@@ -204,15 +201,12 @@ html[data-se-backdrop] .se-hs-stage .se-hs-layer {
   --se-bd-foot: linear-gradient(#000 calc(var(--se-hs-h, 60%) - 320px), rgb(0 0 0 / .7) calc(var(--se-hs-h, 60%) - 200px), rgb(0 0 0 / .25) calc(var(--se-hs-h, 60%) - 80px), transparent calc(var(--se-hs-h, 60%) + 20px));
   --se-bd-sides: linear-gradient(90deg, transparent, rgb(0 0 0 / .5) 1.5%, #000 4%, #000 96%, rgb(0 0 0 / .5) 98.5%, transparent);
   --se-bd-top: linear-gradient(transparent, rgb(0 0 0 / .5) 4%, #000 10%);
-  -webkit-mask-image: var(--se-bd-foot), var(--se-bd-sides), var(--se-bd-top);
-  -webkit-mask-composite: source-in;
   mask-image: var(--se-bd-foot), var(--se-bd-sides), var(--se-bd-top);
   mask-composite: intersect;
 }
 
 /* Art that ends above that (a tall stage): a longer fade than the stage's own */
 html[data-se-backdrop] .se-hs-stage .se-hs-hero {
-  -webkit-mask-image: linear-gradient(#000 60%, rgb(0 0 0 / .6) 78%, rgb(0 0 0 / .2) 91%, transparent);
   mask-image: linear-gradient(#000 60%, rgb(0 0 0 / .6) 78%, rgb(0 0 0 / .2) 91%, transparent);
 }
 
@@ -222,8 +216,6 @@ html[data-se-backdrop] .se-hs-stage .se-hs-grade {
   background: radial-gradient(ellipse 60% max(var(--se-hs-pool, var(--se-hs-h, 100%) * .8), 640px) at 0 var(--se-hs-h, 100%), var(--se-black-50) 0%, var(--se-black-30) 45%, transparent 100%);
   --se-bd-foot: linear-gradient(#000 calc(var(--se-hs-h, 60%) - 220px), transparent var(--se-hs-h, 60%));
   --se-bd-sides: linear-gradient(90deg, transparent, #000 12%);
-  -webkit-mask-image: var(--se-bd-foot), var(--se-bd-sides);
-  -webkit-mask-composite: source-in;
   mask-image: var(--se-bd-foot), var(--se-bd-sides);
   mask-composite: intersect;
 }
@@ -231,12 +223,10 @@ html[data-se-backdrop] .se-hs-stage .se-hs-grade {
 /* The pool under the game's facts starts 110 px left of them, the page's edge 86 px into it
    (stage-hero.css); the dark under the logo at rest reaches the corner */
 html[data-se-backdrop] .se-hs-side::before {
-  -webkit-mask-image: linear-gradient(90deg, transparent 86px, #000 230px);
   mask-image: linear-gradient(90deg, transparent 86px, #000 230px);
 }
 
 html[data-se-backdrop] .se-hs-stage .se-hs-art::after {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%);
   mask-image: linear-gradient(90deg, transparent, #000 12%);
 }
 

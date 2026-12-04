@@ -175,7 +175,6 @@
   const onScreen = new IntersectionObserver((entries) => {
     for (const e of entries) SE.attr(e.target, 'data-se-am-on', e.isIntersecting ? '' : null);
   });
-  const watched = new WeakSet();
 
   // The layer for one icon (made or kept), with what placing it needs; null when it has none
   function iconFx(item, tier) {
@@ -197,10 +196,7 @@
       fx.append(SE.rarity.fx(tier, locked));
       item.append(fx);
     }
-    if (!watched.has(item)) {
-      watched.add(item);
-      onScreen.observe(item);
-    }
+    onScreen.observe(item); // again for one it watches: nothing
     return [item, icon, fx];
   }
 
@@ -215,9 +211,12 @@
       pending?.cancel();
       onScreen.disconnect();
       removeEventListener('resize', schedulePlace);
-      document.querySelectorAll('.se-am-fx').forEach((el) => el.remove());
-      for (const el of document.querySelectorAll('[data-se-tier], [data-se-tier-name], [data-se-tier-locked], [data-se-am-nav], [data-se-am-pct], [data-se-am-tabs], [data-se-am-on]')) {
-        for (const a of ['data-se-tier', 'data-se-tier-name', 'data-se-tier-locked', 'data-se-am-nav', 'data-se-am-pct', 'data-se-am-tabs', 'data-se-am-on']) SE.unmark(el, a);
+      // In the plugin's window only: data-se-tier is the game page's and the toasts' too
+      const root = document.querySelector(ROOT);
+      const MARKS = ['data-se-tier', 'data-se-tier-name', 'data-se-tier-locked', 'data-se-am-nav', 'data-se-am-pct', 'data-se-am-tabs', 'data-se-am-on'];
+      root?.querySelectorAll('.se-am-fx').forEach((el) => el.remove());
+      for (const el of root?.querySelectorAll(MARKS.map((a) => `[${a}]`).join()) ?? []) {
+        for (const a of MARKS) SE.unmark(el, a);
         SE.cssVar(el, '--se-am-pct', null);
         SE.cssVar(el, '--se-am-tabs-top', null);
         SE.cssVar(el, '--se-am-tabs-left', null);

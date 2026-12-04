@@ -107,7 +107,7 @@
     }
 
     const hltbResults = new Map();
-    const hltbRequests = new Map();
+    const hltbRequests = new Set(); // appids asked for, until their answer
     let destroyed = false;
     let activePlugin;
 
@@ -137,7 +137,8 @@
 
     function loadHltb(appid, name) {
       if (hltbRequests.has(appid)) return;
-      const request = (async () => {
+      hltbRequests.add(appid);
+      (async () => {
         try {
           const backend = await findHltbBackend(appid, name);
           if (destroyed || !backend) return;
@@ -162,7 +163,6 @@
           if (!destroyed) schedule();
         }
       })();
-      hltbRequests.set(appid, request);
     }
 
     function restoreWidget() {

@@ -66,6 +66,7 @@
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="additionalcontent"]:not([data-se-solo]):not(#se-none):not(#se-none),
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"]:not([data-se-solo]):not(#se-none):not(#se-none) {
   isolation: isolate;
+  margin-inline: 0 !important; /* over layout.css's own */
   overflow: visible; /* cards.css clips the add-ons and Workshop, and the shorter one's card with them */
   background: none;
   box-shadow: none;
@@ -101,13 +102,6 @@
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"]:not(#se-none):not(#se-none) {
   /* Portrait: the cover, and the cards beside it */
   margin-bottom: var(--se-space-4) !important;
-}
-
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="controller"]:not([data-se-solo]):not(#se-none):not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"]:not([data-se-solo]):not(#se-none):not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="additionalcontent"]:not([data-se-solo]):not(#se-none):not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"]:not([data-se-solo]):not(#se-none):not(#se-none) {
-  margin-inline: 0 !important;
 }
 
 /* The review prompt, over the feed's card under Activity's heading: a card of its own.
