@@ -372,11 +372,10 @@
 /*
  * Dev hotkeys, theming and performance aids: Ctrl+Shift+<key> loads a dev/ script on its first
  * press, so each costs nothing until then. One listener for all; a key whose `ready` fails
- * passes through to Steam untouched. A `dev` key runs only while dev/live-reload.json says
- * {"enabled": true} (excluded from git, so never in a released build), read at each press. That read
- * ends after the key event, so the last answer (localStorage "se-live-reload") says whether the
- * press is kept from the page: in a released build it never is. The element picker is for
- * everyone: bug reports use it.
+ * passes through to Steam untouched. Every key runs only while dev/live-reload.json says
+ * {"enabled": true} (dev/ is excluded from git, so never in a released build), read at each press.
+ * That read ends after the key event, so the last answer (localStorage "se-live-reload") says
+ * whether the press is kept from the page: in a released build it never is.
  */
 (() => {
   if (window.__seDevHotkeys) return;
@@ -420,18 +419,17 @@
       });
   };
 
-  // event.code → { dev: only with dev/live-reload.json on, open: a dev key's way in without it,
-  // alt: Alt allowed, ready: client-only gate, run }
+  // event.code → { open: a way in without dev/live-reload.json on, alt: Alt allowed, ready:
+  // client-only gate, run }
   const HOTKEYS = new Map([
     // Element picker (inspector.js): any Steam window or web page; later presses toggle it
     ['KeyE', { run: () => (window.__seInspector ? window.__seInspector.toggle() : loadInspector()) }],
     // Startup preview (startup-preview.js): draws the startup window's screens; runs client/startup/
-    ['KeyL', { dev: true, ready: inClient, run: () => load('startup-preview.js') }],
+    ['KeyL', { ready: inClient, run: () => load('startup-preview.js') }],
     // Dialog launcher (dialog-launcher.js): opens Steam's own dialogs; later presses toggle it
     [
       'KeyD',
       {
-        dev: true,
         ready: inClient,
         run: () => (window.__seDialogLauncher ? window.__seDialogLauncher.toggle() : load('dialog-launcher.js')),
       },
@@ -440,11 +438,12 @@
     [
       'KeyT',
       {
-        dev: true,
         ready: inClient,
         run: () => (window.__seToastPreview ? window.__seToastPreview.toggle() : load('toast-preview.js')),
       },
     ],
+    // Key trace (key-trace.js): which window gets the keys; a later press closes it
+    ['KeyK', { ready: inClient, run: () => load('key-trace.js') }],
     // Profiler (perf.js): arms it in every client window, or on a web page its site (localStorage
     // "se-perf"; client/loader.js, or the web boot above, then loads it before the theme's
     // scripts) and opens its panel here. Already loaded or armed, it opens in any build: its panel's
@@ -452,7 +451,6 @@
     [
       'KeyP',
       {
-        dev: true,
         open: () => Boolean(window.__sePerf) || stored('se-perf'),
         run: () => {
           if (window.__sePerf) return window.__sePerf.toggle();
@@ -469,7 +467,6 @@
     [
       'KeyU',
       {
-        dev: true,
         alt: true,
         ready: () => Boolean(window.__seClient?.devReload && coreSrc),
         run: (event) => window.__seClient.devReload(event.altKey),
@@ -480,7 +477,6 @@
     [
       'KeyY',
       {
-        dev: true,
         ready: () => Boolean(window.__seClient?.devPick && coreSrc),
         run: () => window.__seClient.devPick(),
       },
@@ -493,7 +489,7 @@
       const hotkey = HOTKEYS.get(event.code);
       if (!hotkey || !event.ctrlKey || !event.shiftKey || event.metaKey || (event.altKey && !hotkey.alt)) return;
       if (hotkey.ready && !hotkey.ready()) return;
-      const gated = hotkey.dev && !hotkey.open?.();
+      const gated = !hotkey.open?.();
       if (!gated || stored(DEV_KEY)) {
         event.preventDefault();
         event.stopPropagation();
