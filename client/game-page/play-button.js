@@ -1,6 +1,6 @@
 /*
- * Game page › the main button (Play, Install, Stop…), filled in its action's colour: an icon and
- * Steam's word, over the game's state while there is one (play-button.css).
+ * Game page › the main button (Play, Install, Stop…), on a tint of its action's colour: an icon and
+ * Steam's word, over the game's state (ready: when it was last played) (play-button.css).
  * Steam's status line moves into the button: its detail becomes the value and its progress a ring
  * round the icon. Steam's button stays the button (its click, focus, words and right-click menu);
  * the theme marks it (data-se-pb-tone, -icon, -still) and adds the icon, label and value.
@@ -16,6 +16,7 @@
   const BUTTON = `.${C.ButtonChild_PlayButton}`;
   const THROBBER = `.${C.ThrobberContainer}`;
   const ROW = `.${C.AchievementCountLabel_Row}`;
+  const IN_PAGE = `.${C.InPage}`; // the page's play bar; the compact bar is outside it
   const STATUS = `.${C.StatusAndStats} > .${C.DetailsSection}`;
   // Steam's word in the button, and the status line's parts
   const TEXT = `.${C.ButtonText}`;
@@ -23,6 +24,7 @@
   const STATUS_EXTRA = `.${C.DetailsSectionExtra}`;
   const PROGRESS_FILL = `.${C.DetailsProgressBar}`;
   const SPACE = `[data-se-stat="space"] .${C.PlayBarDetailLabel}`;
+  const STAT_ITEM = `.${C.GameStatsSection} > *`;
   const FACE = 'se-pb';
   // A launch Steam has just started (busy, the game's last played time within this): the play colour
   const LAUNCH_MS = 120000;
@@ -113,7 +115,37 @@
       const rt = overview?.rt_last_time_played;
       return rt ? `Playing since ${new Date(rt * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : '';
     }
-    return ''; // ready: the word alone (Last Played and Space Required are stats)
+    return '';
+  }
+
+  // With no state from Steam: a ready game's last play, a game to install its size (Steam's Space
+  // Required, also a stat), so the small word never stands alone
+  function restingValue(container, overview, tone, glyph, still) {
+    if (still) return '';
+    if (tone === 'play' && glyph === 'play') return lastPlayedValue(overview);
+    // Not while Steam still says "Loading…" (held by play-bar.js)
+    if (glyph === 'install') return textOf(container.closest(ROW)?.querySelector(`${SPACE}:not([data-se-loading])`));
+    return '';
+  }
+
+  // The stat the button's value repeats (Last Played, Space Required: play-bar.js's kinds) out of
+  // the page's play bar while the button says it (play-button.css): its item in the stats row (a
+  // clickable one's button, else the stat), so no empty wrapper keeps its gap; the other one back
+  function sayInButton(container, kind) {
+    const row = container.closest(ROW);
+    if (!row) return;
+    const stat = kind ? row.querySelector(`[data-se-stat="${kind}"]`) : null;
+    const item = stat?.closest(STAT_ITEM) || stat;
+    for (const el of row.querySelectorAll('[data-se-pb-said]')) if (el !== item) unmark(el, 'data-se-pb-said');
+    if (item) mark(item, 'data-se-pb-said');
+  }
+
+  // A ready game's value: "Last played today", "Last played 3 days ago", "Never played" (also Home's)
+  function lastPlayedValue(overview) {
+    const rt = Number(overview?.rt_last_time_played) || 0;
+    if (!rt) return 'Never played';
+    const day = SE.day(rt, { recent: true });
+    return `Last played ${/^(Today|Yesterday)$/.test(day) ? day.toLowerCase() : day}`;
   }
 
   // The icon (a glyph, or the spinner) and, with progress, the ring round it
@@ -146,7 +178,11 @@
     const status = statusOf(container);
     const [tone, glyph, still] = lookOf(container, button, status, overview);
     const label = textOf(button.querySelector(TEXT)) || status?.word || '';
-    const value = valueOf(container, label, status, overview, tone);
+    const steamValue = valueOf(container, label, status, overview, tone);
+    const resting = steamValue ? '' : restingValue(container, overview, tone, glyph, still);
+    const value = steamValue || resting;
+    // The compact bar shows the word alone: its stats keep theirs
+    if (container.closest(IN_PAGE)) sayInButton(container, resting ? (glyph === 'install' ? 'space' : 'last') : '');
 
     mark(container, 'data-se-pb-tone', tone);
     mark(container, 'data-se-pb-icon', glyph);
@@ -165,21 +201,22 @@
     SE.setText(box.firstChild, label);
     if (box.lastChild.textContent !== value) {
       box.lastChild.textContent = value;
-      tipLong(box, value);
+      tipLong(box, value, !container.closest(IN_PAGE));
     }
     // Appended last: React inserts its own children before ours
     if (button.lastElementChild !== box || box.previousElementSibling !== icon) button.append(icon, box);
   }
 
   // Steam's own tip with the whole value, on the text (not the button: the tip's host would
-  // follow ours there and the order check above would move them every pass)
-  function tipLong(box, value) {
+  // follow ours there and the order check above would move them every pass): a long one, and the
+  // compact bar's, which shows the word alone
+  function tipLong(box, value, compact) {
     for (const [el, bucket] of tipped) {
       if (el !== box && el.isConnected) continue;
       live.pbTips?.drop(bucket);
       tipped.delete(el);
     }
-    if (value.length <= LONG) return;
+    if (!value || (!compact && value.length <= LONG)) return;
     live.pbTips ??= SE.nativeTips({ direction: 'top' });
     const bucket = [];
     tipped.set(box, bucket);
@@ -190,5 +227,5 @@
     for (const container of document.querySelectorAll(CONTAINER)) placeFace(container);
   }
 
-  Object.assign(ns, { placePlayButton });
+  Object.assign(ns, { placePlayButton, lastPlayedValue });
 })(window.__se);

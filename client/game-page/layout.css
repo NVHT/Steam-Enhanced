@@ -942,10 +942,10 @@
 }
 
 .lO1IF132jJ1gc9yz2HYvV {
-  /* AppButtonsContainer */
+  /* AppButtonsContainer: the faceless buttons side by side, their 40 px boxes the spacing */
   display: flex !important;
   align-items: center;
-  gap: var(--se-space-1) !important;
+  gap: 0 !important;
   padding-left: var(--se-space-2);
   border-left: 1px solid var(--se-hairline);
 }
@@ -972,7 +972,7 @@
 
 .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-,
 .lO1IF132jJ1gc9yz2HYvV ._21hXW2oDD7zvNsoOaW7Yob {
-  /* MenuButton, FavoriteButton */
+  /* MenuButton, FavoriteButton: no face until hovered, so the main button is the bar's one tinted face */
   box-sizing: border-box !important;
   width: 40px !important;
   height: 40px !important;
@@ -982,8 +982,8 @@
   /* Steam adds 10px after each MenuButton */
   border: 0 !important;
   border-radius: var(--se-radius-md) !important;
-  background: var(--se-surface-2) !important;
-  color: var(--se-text) !important;
+  background: none !important;
+  color: var(--se-text-muted) !important;
   display: flex !important;
   align-items: center;
   justify-content: center;
@@ -999,8 +999,7 @@
 }
 
 .lO1IF132jJ1gc9yz2HYvV ._21hXW2oDD7zvNsoOaW7Yob._2WaHZuAetbqENmqDthu3nl {
-  /* Favorited */
-  background: var(--se-accent-surface) !important;
+  /* Favorited: the heart alone in the accent */
   color: var(--se-accent) !important;
 }
 

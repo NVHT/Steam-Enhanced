@@ -267,13 +267,8 @@
   /* Install (and Update, Resume) button face: Play's recipe in the accent, deepened so white reads */
   --se-install: color-mix(in srgb, var(--se-accent) 62%, var(--se-bg-ink));
   --se-install-fill: linear-gradient(180deg, color-mix(in srgb, var(--se-install) 72%, var(--se-accent) 28%), var(--se-install));
-  /* Stop (the game running) and a problem to look at: the same recipe in red and in amber */
+  /* Stop (the game running): the same recipe in red */
   --se-stop: color-mix(in srgb, var(--se-danger) 58%, var(--se-bg-ink));
-  --se-stop-fill: linear-gradient(180deg, color-mix(in srgb, var(--se-stop) 72%, var(--se-danger) 28%), var(--se-stop));
-  --se-stop-glow: color-mix(in srgb, var(--se-danger) 55%, transparent);
-  --se-warn: color-mix(in srgb, var(--se-warning) 42%, var(--se-bg-ink));
-  --se-warn-fill: linear-gradient(180deg, color-mix(in srgb, var(--se-warn) 72%, var(--se-warning) 28%), var(--se-warn));
-  --se-warn-glow: color-mix(in srgb, var(--se-warning) 55%, transparent);
   /* The same faces as row tints: the games' right-click menu's main row (client/library/game-menu.css) */
   --se-play-tint: color-mix(in srgb, var(--se-play) 30%, transparent);
   --se-play-tint-hover: color-mix(in srgb, var(--se-play) 45%, transparent);
@@ -281,8 +276,9 @@
   --se-install-tint-hover: color-mix(in srgb, var(--se-install) 65%, transparent);
   --se-stop-tint: color-mix(in srgb, var(--se-stop) 45%, transparent);
   --se-stop-tint-hover: color-mix(in srgb, var(--se-stop) 65%, transparent);
-  /* The main button while there's nothing to press (client/game-page/play-button.css): each action's
-     colour as a light tone for its icon */
+  /* The main button (client/game-page/play-button.css, Home's stage): each action's colour as a light
+     tone, for its icon, its ring and, mixed over --se-surface-2 at --se-pb-tint, its face */
+  --se-pb-tint: 24%;
   --se-play-ink: oklch(.80 .2 140);
   --se-install-ink: oklch(from var(--se-accent) .80 calc(c * 1.4) h);
   --se-stop-ink: oklch(from var(--se-danger) .76 calc(c * 1.15) h);
@@ -550,6 +546,10 @@
   /*
    * Theme branding (sources in assets/) lives with the only files that use it, so menus and
    * toasts don't carry ~20 KB of base64: --se-brand-logo in about-steam.css, --se-brand-mark in
+   * core/spinner.css (shared by startup.css and sign-in.css), --se-brand-icon in nav-rail.css.
+   */
+
+}
 
 /*
  * Window backdrop (options/appearance/backdrop-art.css, web/shared/backdrop.css), text over the
@@ -565,8 +565,4 @@
   --se-accent: color-mix(in srgb, var(--se-color-accent, #7cc4ff), #fff 40%);
   --se-running: color-mix(in srgb, #6cc24a, #fff 45%);
   --se-online: color-mix(in srgb, #4cb4ff, #fff 45%);
-}
-   * core/spinner.css (shared by startup.css and sign-in.css), --se-brand-icon in nav-rail.css.
-   */
-
 }

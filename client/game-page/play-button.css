@@ -1,9 +1,10 @@
 /*
- * Game page › the main button (Play, Install, Stop…), filled in its action's colour (play-button.js):
- * an icon and Steam's word, and under it the game's state while there is one (Steam's status line,
- * hidden from the stats); progress as a ring round the icon. Nothing to press (launching,
- * validating): a quiet face, the icon alone in the colour. The compact bar's is the same, smaller:
- * the icon and the word. Home's stage wears the same faces and states (.se-hs-play:
+ * Game page › the main button (Play, Install, Stop…), on a faint tint of its action's colour
+ * (play-button.js): its icon in the colour, Steam's word small over the game's state (Steam's status
+ * line, hidden from the stats; when ready, when it was last played); progress as a ring round the
+ * icon. Hover, focus and a press light the icon. Nothing to press (launching, validating): the value
+ * muted, the icon never lit. The compact bar's is the same, smaller: the icon and the word, the
+ * state in a tip. Home's stage wears the same faces and states (.se-hs-play:
  * client/home/stage/play-state.js; its sizes: stage-hero.css).
  */
 
@@ -41,7 +42,7 @@
 
 ._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-icon="play"],
 .se-hs-play[data-se-pb-icon="play"] {
-  --se-pb-glyph: var(--se-icon-play-solid);
+  --se-pb-glyph: var(--se-icon-play);
 }
 
 ._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-icon="install"],
@@ -85,37 +86,10 @@
   opacity: 0;
 }
 
-/* The faces, each with its glow */
-._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone="play"],
-.se-hs-play[data-se-pb-tone="play"] {
-  --se-pb-fill: var(--se-play-fill);
-  --se-pb-glow: var(--se-play-glow);
-}
-
-._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone="install"],
-.se-hs-play[data-se-pb-tone="install"] {
-  --se-pb-fill: var(--se-install-fill);
-  --se-pb-glow: var(--se-accent-strong);
-}
-
-._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone="stop"],
-._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone="error"],
-.se-hs-play[data-se-pb-tone="stop"],
-.se-hs-play[data-se-pb-tone="error"] {
-  --se-pb-fill: var(--se-stop-fill);
-  --se-pb-glow: var(--se-stop-glow);
-}
-
-._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone="warn"],
-.se-hs-play[data-se-pb-tone="warn"] {
-  --se-pb-fill: var(--se-warn-fill);
-  --se-pb-glow: var(--se-warn-glow);
-}
-
-/* Home's Unavailable still opens the game's page: a grey face to press */
-.se-hs-play[data-se-pb-tone="neutral"] {
-  --se-pb-fill: var(--se-surface-2);
-  --se-pb-glow: transparent;
+/* The face: the action's colour, faint, over the surface (a quiet one too, its value muted) */
+._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone],
+.se-hs-play[data-se-pb-tone] {
+  --se-pb-face: color-mix(in srgb, var(--se-pb-tone) var(--se-pb-tint), var(--se-surface-2));
 }
 
 /*
@@ -139,41 +113,38 @@
   box-sizing: border-box;
   margin: 0 !important;
   border-radius: var(--se-radius-lg) !important;
-  background: var(--se-pb-fill) !important;
-  box-shadow: inset 0 1px 0 var(--se-white-25), 0 8px 24px -10px var(--se-pb-glow) !important;
+  background: var(--se-pb-face) !important;
+  box-shadow: none !important;
   color: var(--se-text-strong) !important;
   text-align: start;
   cursor: pointer;
-  transition:
-    transform var(--se-dur-fast) var(--se-ease-standard),
-    filter var(--se-dur-fast) var(--se-ease-standard);
+  transition: transform var(--se-dur-fast) var(--se-ease-standard);
 }
 
-/* Nothing to press: no colour, no glow */
-._1U7LKpx70kEsz3jJwAFOi- ._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone][data-se-pb-still] ._3ydigb6zZAjJ0JCDgHwSYA:not(#se-none),
-._39RheXihcN6H2k2muQTjkI ._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone][data-se-pb-still] ._3ydigb6zZAjJ0JCDgHwSYA:not(#se-none) {
-  background: var(--se-surface-2) !important;
-  box-shadow: inset 0 0 0 1px var(--se-hairline) !important;
-  color: var(--se-text-muted) !important;
+/* Nothing to press (launching, validating, unavailable): the same face, the value muted */
+._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-still] .se-pb-value,
+.se-hs-play[data-se-pb-still] .se-pb-value {
+  color: var(--se-text-muted);
 }
 
-/* Hover lifts the face */
-._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone]:not([data-se-pb-still]) ._3ydigb6zZAjJ0JCDgHwSYA:hover,
-._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone]:not([data-se-pb-still]) ._3ydigb6zZAjJ0JCDgHwSYA.gpfocus {
-  filter: brightness(1.08);
+/* Hover, keyboard or controller focus and a press light the icon: its full colour and a glow */
+._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone]:not([data-se-pb-still]) ._3ydigb6zZAjJ0JCDgHwSYA:is(:hover, :focus-visible, :active, .gpfocus) .se-pb-icon,
+.se-hs-play[data-se-pb-tone]:not([data-se-pb-still]):is(:hover, :focus-visible, :active) .se-pb-icon {
+  --se-pb-ink: var(--se-pb-tone);
+  --se-pb-lit: 1;
 }
 
 ._1U7LKpx70kEsz3jJwAFOi- ._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone] ._3ydigb6zZAjJ0JCDgHwSYA:not(#se-none) {
   height: 52px;
   min-width: 120px;
-  padding: 0 var(--se-space-5) !important;
+  padding: 0 var(--se-space-5) 0 var(--se-space-3) !important;
   gap: var(--se-space-3) !important;
 }
 
 ._39RheXihcN6H2k2muQTjkI ._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone] ._3ydigb6zZAjJ0JCDgHwSYA:not(#se-none) {
   height: 40px;
   min-width: 0;
-  padding: 0 var(--se-space-4) !important;
+  padding: 0 var(--se-space-4) 0 var(--se-space-2) !important;
   gap: var(--se-space-2) !important;
 }
 
@@ -201,19 +172,26 @@
   outline-offset: var(--se-focus-offset);
 }
 
-/* The icon: its action's colour on a quiet face, white on a filled one (sizes: below, stage-hero.css) */
+/* The icon: its action's colour, a touch dimmed until lit (above; sizes: below, stage-hero.css) */
 .se-pb-icon {
   position: relative;
   flex: none;
   /* The icon's ink, also the ring's (below): a variable, since a rule of Steam's turns the ring
      svg's own colour white, so currentColor there isn't the icon's */
-  --se-pb-ink: var(--se-pb-tone);
+  --se-pb-ink: color-mix(in srgb, var(--se-pb-tone) 85%, var(--se-surface-2));
   color: var(--se-pb-ink);
 }
 
-._1FnJ6dPuknQFQ2RTpKTI16:not([data-se-pb-still]) .se-pb-icon,
-.se-hs-play:not([data-se-pb-still]) .se-pb-icon {
-  --se-pb-ink: var(--se-text-strong);
+/* The glow, under the glyph and ring (first in paint order), faded in as the icon lights */
+.se-pb-icon::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--se-pb-tone) 40%, transparent), transparent);
+  opacity: var(--se-pb-lit, 0);
+  pointer-events: none;
+  transition: opacity var(--se-dur-fast) var(--se-ease-standard);
 }
 
 .se-pb-glyph {
@@ -248,9 +226,9 @@
 .se-pb-icon > .se-pb-ring {
   display: none;
   position: absolute;
-  inset: -2px;
-  width: calc(100% + 4px);
-  height: calc(100% + 4px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
   overflow: visible;
   transform: rotate(-90deg);
@@ -283,7 +261,7 @@
   inset: 28%;
 }
 
-/* The label (Steam's word, large) over the value (the game's state), in the face's colour */
+/* The label (Steam's word, small) over the value (the game's state), the larger of the two */
 .se-pb-text {
   display: flex;
   flex-direction: column;
@@ -292,16 +270,17 @@
 }
 
 .se-pb-label {
-  font: 800 var(--se-fs-lg)/1.1 var(--se-font);
-  letter-spacing: .08em;
+  font: var(--se-label-font);
+  letter-spacing: var(--se-label-spacing);
   text-transform: uppercase;
+  color: var(--se-text-muted);
 }
 
 .se-pb-value {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font: 600 var(--se-fs-sm)/1.3 var(--se-font);
+  font: 700 var(--se-fs-md)/1.3 var(--se-font);
   font-variant-numeric: tabular-nums;
 }
 
@@ -309,16 +288,16 @@
   display: none;
 }
 
-/* In the page: the state under the word at one width as its figures change */
-._1U7LKpx70kEsz3jJwAFOi- ._1FnJ6dPuknQFQ2RTpKTI16 .se-pb-icon {
-  width: 20px;
-  height: 20px;
+/* A word with no state under it (the compact bar's, and the page's while Steam gives none): white */
+._39RheXihcN6H2k2muQTjkI ._1FnJ6dPuknQFQ2RTpKTI16 .se-pb-label,
+.se-pb-label:has(+ .se-pb-value:empty) {
+  color: var(--se-text-strong);
 }
 
-._1U7LKpx70kEsz3jJwAFOi- ._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-ring] .se-pb-icon,
-._1U7LKpx70kEsz3jJwAFOi- ._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-icon="spin"] .se-pb-icon {
-  width: 28px;
-  height: 28px;
+/* In the page: one icon size for every state; the state under the word at one width as its figures change */
+._1U7LKpx70kEsz3jJwAFOi- ._1FnJ6dPuknQFQ2RTpKTI16 .se-pb-icon {
+  width: 36px;
+  height: 36px;
 }
 
 ._1U7LKpx70kEsz3jJwAFOi- ._1FnJ6dPuknQFQ2RTpKTI16 .se-pb-value {
@@ -329,24 +308,23 @@
   min-width: 11rem; /* the bar is centred: it would shift with every speed */
 }
 
-/* The compact bar: a smaller icon, the word alone */
+/* The compact bar: a smaller icon, the word alone (the state in its tip, play-button.js) */
 ._39RheXihcN6H2k2muQTjkI ._1FnJ6dPuknQFQ2RTpKTI16 .se-pb-icon {
-  width: 18px;
-  height: 18px;
-}
-
-._39RheXihcN6H2k2muQTjkI ._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-ring] .se-pb-icon,
-._39RheXihcN6H2k2muQTjkI ._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-icon="spin"] .se-pb-icon {
   width: 24px;
   height: 24px;
 }
 
-._39RheXihcN6H2k2muQTjkI ._1FnJ6dPuknQFQ2RTpKTI16 .se-pb-label {
-  font-size: var(--se-fs-md);
-}
-
 ._39RheXihcN6H2k2muQTjkI ._1FnJ6dPuknQFQ2RTpKTI16 .se-pb-value {
   display: none;
+}
+
+/*
+ * The stat the button's value repeats (Last Played, Space Required: play-button.js marks its item in
+ * the row) out of the page's row while the button says it. !important: play-bar.css's flex display
+ * on every stat, and Steam's ClickablePlayBarItem's own (a DialogButton, sp.css)
+ */
+._1U7LKpx70kEsz3jJwAFOi- [data-se-pb-said]:not(#se-none) {
+  display: none !important;
 }
 
 /*

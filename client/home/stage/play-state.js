@@ -71,7 +71,7 @@
     if (kind === 'error') return { ...install, label: 'Retry', value: `${word} failed`, tone: 'error', icon: 'refresh', act: 'resume' };
     if (kind === 'cloud') return { ...state, value: 'Cloud not in sync', tone: 'warn', icon: 'warning' };
     if (kind === 'blocked') return { ...state, label: 'Unavailable', value: 'See its page', tone: 'neutral', icon: 'block', act: 'page' };
-    if (ready) return state; // the word alone, as on the game page: Last played is a stat (stage.js)
+    if (ready) return { ...state, value: window.__seGamePageParts?.lastPlayedValue?.(app) || '' };
     return { ...install, label: status === PRELOAD ? 'Pre-load' : 'Install', value: 'Not installed', icon: 'install', act: 'install' };
   }
 
