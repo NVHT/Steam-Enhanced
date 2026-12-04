@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.5**](#v1-7-5) | Dec 3, 2026 | A tinted main button, faster game pages, Window backdrop on the Store |
 | [**1.7.4**](#v1-7-4) | Dec 3, 2026 | Home as a board of panels, a floating play bar, Window backdrop, settings reset |
 | [**1.7.3**](#v1-7-3) | Dec 2, 2026 | Non-Steam game pages, Store notices back, fixes from your reports |
 | [**1.7.2**](#v1-7-2) | Dec 2, 2026 | Game pages on ultrawide screens show more than the art |
@@ -46,11 +47,45 @@
 
 <br>
 
+<a name="v1-7-5"></a>
+
+## 1.7.5 · Dec 3, 2026
+
+> The main button gets a lighter, tinted look, game pages open faster, and Window backdrop reaches Store and Community pages.
+
+**Game page**
+- **Main button**: Play, Install, Stop and the rest sit on a faint tint of their colour, the icon lighting up as you point at it. The word sits small over the game's state: when you last played, or the size to install. Home's stage wears the same.
+- **Play bar**: no stat repeats what the button says, and Favorite, Manage and the controller have no tiles until you point at them.
+- **Faster**: resting the pointer on a game starts loading its page, and a game you've opened before shows its page at once.
+- **Side cards** (Theme settings › Library): Friends who play, your review and Notes on the left of News and Activity (the default), or on the right.
+- **Art**: a game's current hero, logo and header, where a newer game's art went missing or a game that changed its art showed the old one.
+
+**Home**
+- **Hidden panels: Hover**: pointing at the folded line raises the panels over the art.
+- **Game colours** ease from one game to the next with the art.
+- **Panels** no longer land a column into a page after a game launches.
+- **What's New** asks again when its feed comes up empty at startup.
+
+**Store and Community**
+- **Window backdrop**: a page in Steam's window draws the game's art behind itself, as the Library does.
+- **Art**: games' current art everywhere a page shows it.
+- **Menus**: Browse, Recommendations and Categories in the theme's look; the wishlist and cart counts no longer hide behind their icons.
+- **Store hero**: a DLC without a logo shows its game's, and the tabs read clearly over the art.
+
+**Overlay**
+- **Notes**: the column's fields take your typing with the overlay's browser open.
+
+**Theme settings**
+- **Rarity tiers: Still**: the tiers' colours without the twinkling.
+- **Reset this page** clicks again.
+
+<br>
+
 <a name="v1-7-4"></a>
 
-## 1.7.4 · Dec 3, 2026
-
-> Home's stage gets a board of panels you choose and arrange, game pages a floating play bar with a filled main button, and the game's art can fill the window behind both.
+<details>
+<summary><b>1.7.4</b> · Dec 3, 2026 · Home's stage gets a board of panels you choose and arrange, game pages a floating play bar with a filled main button, and the game's art can fill the window behind both.</summary>
+<br>
 
 **Home**
 - **Panels**: What's New, Favorites, Recent games, Recently added, Your games, Friend activity, and one for each collection. Add, order, drag and resize them by hand; a button in the board's header turns its pages.
@@ -80,7 +115,7 @@
 - **Achievements**: the card no longer stays in Steam's plain look after one failed request.
 - **Pickers** list the whole library, where they stopped at 100 games.
 
-<br>
+</details>
 
 <a name="v1-7-3"></a>
 
