@@ -188,13 +188,12 @@
     const row = e.target.closest('.se-clist-row');
     if (!row) return;
     e.stopPropagation();
-    const w = window.SteamClient;
     if (btn?.dataset.act === 'play') {
       SE.runGame(appOfRow(row));
       return;
     }
     if (btn?.dataset.act === 'install') {
-      run(() => w.URL.ExecuteSteamURL(`steam://install/${btn.dataset.appid}`));
+      SE.installGame(appOfRow(row));
       return;
     }
     if (row.dataset.app) navigate(`/library/app/${row.dataset.app}`);
@@ -268,7 +267,7 @@
         'act',
         inst
           ? button('se-cl-play', 'play', COPY.play, { act: 'play' })
-          : button('se-cl-install', 'dl', COPY.install, { act: 'install', appid: String(app.appid) })
+          : button('se-cl-install', 'dl', COPY.install, { act: 'install' })
       )
     );
     rowCache.set(app.appid, { key, row: r });

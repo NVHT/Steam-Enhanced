@@ -199,7 +199,6 @@
    * PLAY alone. The theme adds the program it runs (strShortcutExe, the whole path as its tip)
    * and, until Steam's own stats show (a minute played), Last played: its date or Never.
    */
-  const SHORTCUT = 1073741824; // k_EAppType_Shortcut
   const SC_STAT = 'se-sc-stat';
   const SC_ROW = `.${C.InPage} .${C.GameStatsSection}`;
   // Steam keeps the target quoted ("C:\…\app.exe")
@@ -242,7 +241,7 @@
   function placeShortcutStats() {
     for (const row of document.querySelectorAll(SC_ROW)) {
       const props = SE.fromProps(row, 4, (p) => (p.details && p.overview ? p : undefined), { live: true });
-      const shortcut = props?.overview.app_type === SHORTCUT;
+      const shortcut = SE.isShortcut(props?.overview);
       const path = shortcut ? unquote(props.details.strShortcutExe) : '';
       // Steam's Last Played needs a minute of play too; a shorter run still sets the date
       const { nPlaytimeForever: minutes, rtLastTimePlayed: last } = props?.details ?? {};

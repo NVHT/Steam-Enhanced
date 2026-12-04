@@ -45,7 +45,6 @@
   const OURS = 'se-ns';
   const MAX_HOOKS = 60;
   const MAX_DEPTH = 8;
-  const SHORTCUT_APP_TYPE = 1073741824; // k_EAppType_Shortcut
   const DETAILS_TIMEOUT_MS = 4000;
   const HELPERS_KEY = 'se-add-non-steam-hide-helpers';
 
@@ -335,7 +334,7 @@
     const win = storeWindow();
     if (!win) return new Set();
     const appids = attempt(
-      () => [...win.appStore.allApps].filter(app => app?.app_type === SHORTCUT_APP_TYPE).map(app => app.appid),
+      () => [...win.appStore.allApps].filter(SE.isShortcut).map(app => app.appid),
       [],
     );
     const exes = await Promise.all(appids.map(appid => shortcutExe(win, appid)));

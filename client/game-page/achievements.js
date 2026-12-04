@@ -266,7 +266,6 @@
    * SteamClient has none for it. A locked hidden one is listed whole there, so it's named here as
    * Steam's are; a rate of 0 is one the plugin doesn't know (it would make every one Legendary).
    */
-  const FIRST_SHORTCUT = 0x80000000; // a non-Steam game's appid has the top bit set
   const ownLists = new WeakMap(); // the store's list → { key, data }
   function ownAchData(appid, key) {
     const list = SE.run(() => SE.global('appDetailsStore').GetAchievements(appid));
@@ -307,7 +306,7 @@
   }
 
   function achData(appid, key) {
-    if (appid >= FIRST_SHORTCUT) return ownAchData(appid, key);
+    if (SE.isShortcut(SE.run(() => SE.appStore().GetAppOverviewByAppID(appid)))) return ownAchData(appid, key);
     const sc = steamClient();
     if (!appid || !sc) return null;
     const had = asked.get(appid);

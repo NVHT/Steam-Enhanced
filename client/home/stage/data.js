@@ -68,23 +68,38 @@
     artWaits.clear();
   }
 
-  const achievements = new Map();
+  /*
+   * A game's achievement count ({ got, total }), or null. Asked again once ACH_AGAIN_MS old (a
+   * failure too): the counts move as the user plays, and Home stays open meanwhile; the last count
+   * shows while the new one comes. A non-Steam game has none Steam's server knows of.
+   */
+  const ACH_AGAIN_MS = 60000;
+  const achievements = new Map(); // appid → { counts, at, asking }
 
   function achievementsOf(id) {
-    if (achievements.has(id)) return achievements.get(id);
-    achievements.set(id, null);
+    const had = achievements.get(id);
+    if (had && (had.asking || performance.now() - had.at < ACH_AGAIN_MS)) return had.counts;
     const sc = client();
     if (typeof sc?.Apps?.GetMyAchievementsForApp !== 'function') return null;
+    if (SE.isShortcut(run(() => appStore().GetAppOverviewByAppID(id)))) return null;
+    const entry = { counts: had?.counts || null, at: performance.now(), asking: true };
+    achievements.set(id, entry);
     Promise.resolve(sc.Apps.GetMyAchievementsForApp(String(id)))
       .then((r) => {
         if (typeof r === 'string') r = JSON.parse(r);
         const all = r?.data?.rgAchievements;
         if (r?.result !== 1 || !Array.isArray(all) || !all.length) return;
-        achievements.set(id, { got: all.filter((a) => a.bAchieved).length, total: all.length });
+        const got = all.filter((a) => a.bAchieved).length;
+        if (got === entry.counts?.got && all.length === entry.counts.total) return;
+        entry.counts = { got, total: all.length };
         if (live.apps[live.selected]?.appid === id) paintGame();
       })
-      .catch(() => {});
-    return null;
+      .catch(() => { /* refused, or not JSON: asked again once ACH_AGAIN_MS passes */ })
+      .finally(() => {
+        entry.asking = false;
+        entry.at = performance.now();
+      });
+    return entry.counts;
   }
 
   const INFO_KEY = 'se-home-info-2';
@@ -210,12 +225,11 @@
    * none (minutes_playtime_* stay 0): Steam records it in the game's app details
    * (nPlaytimeForever, as its game page shows it), asked once per game and kept for the session.
    */
-  const SHORTCUT = 1073741824; // k_EAppType_Shortcut
   const shortcutTimes = new Map(); // appid → { forever, recent }, or null while asked
   const shortcutWaits = new Map(); // appid → Steam's registration, until it answers
   function playtimeOf(app) {
     const own = { forever: app?.minutes_playtime_forever || 0, recent: app?.minutes_playtime_last_two_weeks || 0 };
-    if (!app || app.app_type !== SHORTCUT || own.forever) return own;
+    if (!SE.isShortcut(app) || own.forever) return own;
     const id = app.appid;
     if (shortcutTimes.has(id)) return shortcutTimes.get(id) || own;
     shortcutTimes.set(id, null);

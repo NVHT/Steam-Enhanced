@@ -337,7 +337,7 @@
     const store = SE.appStore();
     if (!SE.run(() => store.allApps.length)) return;
     // The library's size beside the bar: the games it lists, as the game list counts them
-    const games = SE.run(() => store.allApps.filter((a) => a && (a.app_type === 1 || a.app_type === 1073741824)).length);
+    const games = SE.run(() => store.allApps.filter((a) => a && (a.app_type === 1 || SE.isShortcut(a))).length);
     if (games) el.querySelector('.se-ent-count').textContent = `${games.toLocaleString()} ${games === 1 ? 'game' : 'games'}`;
     const game = pickGame(store);
     if (game === undefined) return; // not told yet: asked again

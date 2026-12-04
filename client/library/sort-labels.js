@@ -35,6 +35,8 @@
   };
 
   const size = (app, drives) => {
+    // None: a non-Steam game (installed, but Steam knows no size), not "0 B"
+    if (!Number(app.size_on_disk)) return null;
     const text = SE.bytes(app.size_on_disk, { short: true });
     if (!text) return null;
     return { text: drives > 1 && app.library_id != null ? `${app.library_id} ${text}` : text };

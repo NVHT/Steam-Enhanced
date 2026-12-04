@@ -12,7 +12,6 @@
   const { live } = ns;
   const { isInstalled, navigate, run } = SE;
 
-  const SHORTCUT = 1073741824; // k_EAppType_Shortcut
   // Steam's display_status (EDisplayStatus, sp.js)
   const LAUNCHING = 1;
   const UNINSTALLING = 2;
@@ -48,8 +47,7 @@
       const tone = status === LAUNCHING ? 'play' : status === VALIDATING ? 'install' : 'neutral';
       return { ...state, label: BUSY[status], value: 'One moment', tone, icon: 'spin', still: true, act: '' };
     }
-    // A non-Steam game has nothing to install: always Play
-    const ready = isInstalled(app) || app.app_type === SHORTCUT;
+    const ready = isInstalled(app);
     if (status === SYNCING) return state;
 
     const kind = window.__seGamePageParts?.statusKindOf?.(app) ?? 'info';
@@ -113,7 +111,7 @@
     else if (act === 'pause') SE.steamCall('Downloads', 'EnableAllDownloads', false);
     else if (act === 'resume') SE.steamCall('Downloads', 'ResumeAppUpdate', app.appid);
     else if (act === 'queue') SE.steamCall('Downloads', 'QueueAppUpdate', app.appid);
-    else if (act === 'install') run(() => ns.client().URL.ExecuteSteamURL(`steam://install/${app.appid}`));
+    else if (act === 'install') SE.installGame(app);
     else navigate(`/library/app/${app.appid}`);
     follow();
   }

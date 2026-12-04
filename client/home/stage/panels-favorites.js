@@ -34,7 +34,7 @@
   // The games in an order; null with none to read (Steam's collections not in yet, or this one deleted)
   function gamesOf(all, sort, installed) {
     if (!all) return null;
-    const apps = installed ? all.filter(isReady) : all;
+    const apps = installed ? all.filter(SE.isInstalled) : all;
     // Without Steam's comparisons, found by a scan of its modules: only the other orders need them
     if (sort === LAST_PLAYED) return ns.sorted(apps, 'recent');
     if (sort === DATE_ADDED) return ns.sorted(apps, 'added');
@@ -44,8 +44,6 @@
 
   // The covers' chip settings (client/library/cover-state.js draws those)
   const showChips = () => SE.settings?.get('cover-chips') !== 'off';
-  const SHORTCUT = 1073741824; // k_EAppType_Shortcut: a non-Steam game, nothing to install
-  const isReady = (app) => app.app_type === SHORTCUT || SE.isInstalled(app);
   const COMING_SOON = 13; // Steam's display_status: nothing to play or install yet
   const CHIPS = { ready: 'Play', install: 'Install', update: 'Downloading' };
   const queuedApps = () => {
@@ -56,7 +54,7 @@
   };
   function chipHTML(app, queued) {
     if (Number(app.display_status) === COMING_SOON) return '';
-    const state = queued.all.has(app.appid) ? 'update' : isReady(app) ? 'ready' : 'install';
+    const state = queued.all.has(app.appid) ? 'update' : SE.isInstalled(app) ? 'ready' : 'install';
     const label = SE.esc(`${CHIPS[state]} ${app.display_name || ''}`);
     // The game downloading now keeps its chip in view, as on covers
     const active = app.appid === queued.active ? ' data-active' : '';
@@ -101,7 +99,7 @@
     const name = SE.esc(app.display_name || '');
     return (
       // data-se-uninstalled: Dim uninstalled games (options/library/dim-uninstalled.css)
-      `<div class="se-hs-cap" data-app="${app.appid}"${isReady(app) ? '' : ' data-se-uninstalled'}>` +
+      `<div class="se-hs-cap" data-app="${app.appid}"${SE.isInstalled(app) ? '' : ' data-se-uninstalled'}>` +
       `<button type="button" class="se-hs-cap-open" aria-label="${name}"><span>${name}</span>` +
       `${urls.length ? imgTag(urls, 'se-hs-cap-img') : ''}</button>` +
       (queued ? chipHTML(app, queued) : '') +
@@ -232,8 +230,7 @@
           if (!app) return;
           const state = e.target.closest('.se-cover-chip')?.dataset.state;
           if (state === 'ready') SE.runGame(app);
-          // Steam's install dialog
-          else if (state === 'install') SE.steamCall('URL', 'ExecuteSteamURL', `steam://install/${app.appid}`);
+          else if (state === 'install') SE.installGame(app);
           else SE.navigate(`/library/app/${app.appid}`);
         });
         const { gameCard } = ns;

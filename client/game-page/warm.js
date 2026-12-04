@@ -12,7 +12,6 @@
   const { run } = SE;
   const DWELL_MS = 200; // at rest this long on a game: a press is likely, a pass across a grid isn't
   const KEEP = 6; // pictures kept decoded: three games' hero and logo (a hero is ~20 MB decoded)
-  const SHORTCUT = 1073741824; // app_type of a non-Steam game: Steam has nothing to fetch for it
 
   const warmed = new Set(); // appids
   const waits = new Set(); // details still coming ({ cancel() })
@@ -26,7 +25,7 @@
     const own = Number(el.closest?.('[data-appid]')?.dataset.appid);
     if (own) return own;
     const app = SE.appOf(el);
-    return app && app.app_type !== SHORTCUT ? app.appid : 0;
+    return app && !SE.isShortcut(app) ? app.appid : 0;
   }
 
   // Loaded and decoded ahead of the page's own image of the same address

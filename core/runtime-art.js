@@ -8,7 +8,13 @@
   if (!SE || SE.art) return;
   const { esc, findModule, global, owners, run } = SE;
 
+  const SHORTCUT = 1073741824; // k_EAppType_Shortcut
+  // A non-Steam game the user added: nothing for Steam to install, fetch or count for it
+  const isShortcut = (app) => app?.app_type === SHORTCUT;
+
+  // A non-Steam game counts as installed: it runs from wherever the user pointed it
   const isInstalled = (app) => {
+    if (isShortcut(app)) return true;
     try {
       return !!app.per_client_data && [...app.per_client_data].some(client => client.installed);
     } catch {
@@ -25,13 +31,18 @@
     if (id) SE.steamCall('Apps', 'RunGame', String(id), '', -1, 100);
   };
 
+  // Steam's install dialog for a game; a non-Steam game has nothing to install
+  const installGame = (app) => {
+    if (app?.appid && !isShortcut(app)) SE.steamCall('URL', 'ExecuteSteamURL', `steam://install/${app.appid}`);
+  };
+
   const resolveAppStore = () => global('appStore');
 
   // A game in the Library's list: a game or mod (app_type 1, 1073741824) not left out of it;
   // given the collectionStore, not hidden by the user either
   const isLibraryGame = (app, collections) =>
     !!app &&
-    (app.app_type === 1 || app.app_type === 1073741824) &&
+    (app.app_type === 1 || isShortcut(app)) &&
     app.visible_in_game_list !== false &&
     !(collections && run(() => collections.BIsHidden(app.appid)));
 
@@ -195,8 +206,8 @@
    * started by the first heroURLs or logoURLs that found them missing. Non-Steam games have none.
    */
   const BARE_ART = /\/(\d+)\/(library_hero\.jpg|logo\.png)$/;
-  const SHORTCUT = 1073741824; // app_type of a non-Steam game
   const refreshing = new Set(); // appids waited on
+  const REFRESH_MAX_MS = 60000; // longer than withArtDetails' wait: a late arrival still swaps the art
 
   // The first of urls that loads, to fn; none: nothing
   const firstLoading = (urls, fn) => {
@@ -228,12 +239,20 @@
 
   function refreshOnDetails(app) {
     const appid = Number(app?.appid);
-    if (!appid || app.app_type === SHORTCUT || refreshing.has(appid)) return;
+    if (!appid || isShortcut(app) || refreshing.has(appid)) return;
+    let timer = 0;
     const wait = whenArtDetails(appid, () => {
+      clearTimeout(timer);
       refreshing.delete(appid);
       refreshArt(appid);
     });
-    if (wait !== NO_WAIT) refreshing.add(appid);
+    if (wait === NO_WAIT) return;
+    refreshing.add(appid);
+    // Details that never come (a delisted game) let Steam's registration go; a later ask waits again
+    timer = setTimeout(() => {
+      wait.cancel();
+      refreshing.delete(appid);
+    }, REFRESH_MAX_MS);
   }
 
   // fn once Steam's art lists are whole: now when the details are in (or can't be waited for),
@@ -378,6 +397,11 @@
         plainLogos.delete(oldest);
         copy.then((made) => {
           if (!made) return;
+          // Still shown: kept, as the newest, so SE.logoSource still finds its logo's address
+          if (document.querySelector(`img[src="${CSS.escape(made)}"]`)) {
+            if (!plainLogos.has(oldest)) plainLogos.set(oldest, copy);
+            return;
+          }
           plainOf.delete(made);
           URL.revokeObjectURL(made);
         });
@@ -448,7 +472,9 @@
     appStore: resolveAppStore,
     isLibraryGame,
     isInstalled,
+    isShortcut,
     runGame,
+    installGame,
     coverURLs,
     headerURLs,
     heroURLs,

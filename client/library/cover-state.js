@@ -191,7 +191,7 @@
     event.stopPropagation();
     event.preventDefault();
     if (state === 'ready') SE.runGame(app);
-    else SE.steamCall('URL', 'ExecuteSteamURL', `steam://install/${app.appid}`);
+    else SE.installGame(app);
   };
   document.addEventListener('click', onClick, true);
 

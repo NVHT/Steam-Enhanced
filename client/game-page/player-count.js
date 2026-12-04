@@ -6,7 +6,6 @@
 
   const { C } = SE;
   const CACHE_TTL_MS = 60000;
-  const SHORTCUT = 1073741824; // k_EAppType_Shortcut
   const cache = new Map();
   const numberFormat = new Intl.NumberFormat();
 
@@ -401,7 +400,7 @@
     // A non-Steam game has no player count: its row (the theme's stats, play-bar.js) is skipped
     const rows = [...document.querySelectorAll(`.${C.InPage} .${C.GameStatsSection}`)].filter(
       row => [...row.querySelectorAll(`.${C.GameStat}`)].some(node => node !== badge) &&
-        SE.fromProps(row, 4, (p) => p.overview?.app_type) !== SHORTCUT &&
+        !SE.isShortcut(SE.fromProps(row, 4, (p) => p.overview)) &&
         resolveSelectedAppId(row)
     );
     if (rows.length > 1 && !settling) {
