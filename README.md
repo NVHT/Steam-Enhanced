@@ -81,7 +81,7 @@ Every screen, from the moment Steam starts to the moment you quit a game.
     <td width="33%" valign="top">
       <picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icon-game-light.svg"><img src="assets/readme/icon-game.svg" width="32" height="32" alt=""></picture><br>
       <h3>Game pages</h3>
-      <sub>A game at a glance, in one band under its art: facts, HowLongToBeat, friends who play and achievements in rarity tiers. A feed that groups what friends did, the game's news, a screenshot viewer, and only the sections you want. Play shows the game's state, and a finished game earns a gold <b>Mastered</b> banner.</sub>
+      <sub>A game at a glance, in one band under its art: facts, HowLongToBeat and achievements in rarity tiers, its collections as tags in the art's corner, and friends who play leading the side cards. A feed that groups what friends did, the game's news, a screenshot viewer, and only the sections you want. Play shows the game's state, and a finished game earns a gold <b>Mastered</b> banner.</sub>
     </td>
     <td width="33%" valign="top">
       <picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icon-collections-light.svg"><img src="assets/readme/icon-collections.svg" width="32" height="32" alt=""></picture><br>
@@ -141,7 +141,7 @@ Every screen, from the moment Steam starts to the moment you quit a game.
 - **About Steam:** version and update status, build details that copy on click, the beta branch and Steam's latest patch notes.
 - **System Information and Report:** specification tiles and section cards with a filter; IP and MAC addresses and hardware IDs stay blurred until selected.
 - **Millennium Settings and Library Manager:** in the same design, Millennium's settings in a window, over the client or as a page.
-- **Keyboard shortcuts:** <kbd>Ctrl</kbd>+<kbd>`</kbd> Steam Settings, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> Theme settings, <kbd>Ctrl</kbd>+<kbd>1</kbd> Millennium, <kbd>Ctrl</kbd>+<kbd>R</kbd> Reload UI, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> Restart Steam.
+- **Keyboard shortcuts:** <kbd>Ctrl</kbd>+<kbd>`</kbd> Steam Settings, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> Theme settings, <kbd>Ctrl</kbd>+<kbd>1</kbd> Millennium, <kbd>Ctrl</kbd>+<kbd>R</kbd> Reload UI, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> Restart Steam (it asks first).
 
 </details>
 
@@ -216,6 +216,8 @@ Popular Millennium plugins work with Steam Enhanced and take on its look.
 | **[Achievement Manager](https://github.com/madmaxgrey/AchievementManager)** | Unlocking and locking achievements | Game page · Own window |
 | **[SteamGridDB](https://github.com/DevsNate/SteamGridDB-Millennium)** | Custom grids, heroes, logos and icons | Own window |
 | **[Brew Hub](https://github.com/madmaxgrey/BrewHub)** | Community themes and plugins, and plugins straight from GitHub | Millennium Settings |
+| **[Steam Cartridges](https://github.com/gunCannoli/steam-cartridges)** | A non-Steam game's details and achievements | Game page |
+| **[Game Theme Song](https://github.com/BambooFury/Game-Theme-Song)** | Each game's theme music | Game page · Own window |
 
 <br>
 
@@ -226,7 +228,7 @@ Popular Millennium plugins work with Steam Enhanced and take on its look.
   <img alt="Make it yours" src="assets/readme/h-make-it-yours.svg" width="100%">
 </picture>
 
-Every option lives in the theme's own settings window: **Theme settings** in the rail's Settings menu, the Steam menu or Millennium's Library Manager, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd>. A tab per area, a search, and changes that apply at once, everywhere; a setting that depends on another shows only while it applies. Defaults are in bold.
+Every option lives in the theme's own settings window: **Theme settings** in the rail's Settings menu, the Steam menu or Millennium's Library Manager, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd>. A tab per area, a search, and changes that apply at once, everywhere; a setting that depends on another shows only while it applies. Reset puts a page, or every setting, back to its default. Defaults are in bold.
 
 <details>
 <summary><b>Appearance and navigation</b> &nbsp;<sub>colours, font, corners, menus, the rail</sub></summary>
@@ -239,10 +241,11 @@ Every option lives in the theme's own settings window: **Theme settings** in the
 | Font | **SN Pro**, Xmind, Motiva Sans | The typeface everywhere, web pages too. |
 | Corners | Square, Sharp, **Default**, Round | How rounded corners are. |
 | Glass effects | **On**, Off | The blur behind panels and bars. Off is lighter on slower PCs. |
+| Window backdrop | **Off**, Game art | The game's art, blurred, fills the window behind game pages, Home and Store or Community pages. Needs Glass effects. |
 | Contrast | **Standard**, High | High brightens secondary text and strengthens lines. |
 | Animations | **Full**, Reduced | Reduced makes hovers and panels change at once; spinners still play. |
 | Game art | **On**, Off | The game's art behind dialogs and Game Properties. |
-| Menu windows | **Shadowed**, Solid | Solid drops the shadow and rounded corners of menus in their own window. The default on Linux, where those show black. |
+| Menu windows | Shadowed, Solid | Solid drops the shadow and rounded corners of menus in their own window. Shadowed is the default on Windows, Solid everywhere else, where those show black. |
 | Menu hints | **On**, Off | The short line under each menu row. |
 | Click opens | **Page**, Menu | What a click on a rail button opens; a right-click opens the other. |
 | Menus open on hover | **Off**, On | Rail menus and the downloads card open when the pointer rests, after a short, default or long delay. |
@@ -257,19 +260,18 @@ Every option lives in the theme's own settings window: **Theme settings** in the
 <summary><b>Home</b> &nbsp;<sub>the stage, its games, Steam's Home</sub></summary>
 <br>
 
-The stage's settings also open from a right-click on the title bar's Home switch.
-
 | Setting | Options | What it does |
 | --- | --- | --- |
 | Home | **Stage**, Steam's | The theme's stage and panels, or Steam's own Home. |
-| Games, How many | **Recent**, Favorites, Collection, Added · 4, **6**, 8, 10 | What the stage features, and how many games it cycles through. Collection picks one from a searchable list. |
+| Games, How many | **Recent**, Favorites, Collection, Added, Random · 4, **6**, 8, 10 | What the stage features, and how many games it cycles through. Collection picks one from a searchable list; Random picks others from your library each time you come back. |
 | Details | all | Logo, developer, reviews, playing now, description, hours, achievements, last played. |
 | Game picker | **Thumbnails**, Dots, Hidden | How you move between the stage's games. |
 | Auto-switch | Off, 15 s, **9 s**, 5 s | How long each game stays before the next. |
 | Background | **Zoom**, Parallax, Screenshots, Trailer, Still | Behind the featured game. |
+| Panel style | Open, **Cards** | The board's panels open on the page, or each in a card. |
 | Steam's Home | | Which parts show (What's New, the Add shelf row); What's New with or without pictures, its summary on hover, and Auto, 6, 8 or 10 cards across. |
 
-Panels (Favorites, Collections, Recently added, Friend activity, What's New) are added, removed and reordered by dragging; each one's ⋯ menu sets its width and content. Without panels, the stage fills the window.
+Panels (Favorites, Recent games, Your games, What's New, Friend activity, Recently added, and one per collection; What's New, Favorites and Recently added to start with) are added from the board's +, removed, and reordered by dragging; each one's ⋯ menu sets its width and content. Without panels, the stage fills the window.
 
 </details>
 
@@ -299,7 +301,9 @@ Windows keep the theme's background until they've loaded, so Steam's own look ne
 | Release chips, Friends playing, Steam Deck badge | | Coming soon, pre-load and new to library; who's playing; the Deck badge on hover or always. |
 | Dim uninstalled games | **Off**, On | Covers of games that aren't installed fade back until you point at one. |
 | Game page sections | all | Which sections a game's page shows. |
-| Rarity tiers | **On**, Off | Achievements grouped from Legendary to Common, or the plain % of players. |
+| Section style | Open, **Cards** | A game page's sections open on the page, or each in a card. |
+| Side cards | **Left**, Right | Friends who play, your review and Notes beside News and Activity. |
+| Rarity tiers | **On**, Still, Off | Achievements grouped from Legendary to Common, still (no twinkling), or the plain % of players. |
 | Logo place | **Centred**, Steam's, Free | A game's logo near the art's foot, where Steam puts it, or anywhere over the art: right-click the art › Move the logo. |
 | Collection header | Scrolls away, **Folds**, Stays | What a collection's header does as its page scrolls. |
 | Header art | **Reel**, Band, Duotone, Spotlight | The art in a collection's header, from the games inside. |
@@ -371,7 +375,6 @@ Steam-Enhanced/
 ├── web/          Web pages: shared/ first, then store/, community/, help/ and checkout/, a folder per page
 ├── compat/       Plugin integrations, a folder per plugin
 ├── options/      A setting's stylesheets, a folder per settings tab
-├── dev/          Element picker, profiler, previews, dialog launcher, dev reload, class map tools, checks, README and brand art
 └── assets/       Logo, Millennium header and splash, web loop, README art (readme/)
 ```
 

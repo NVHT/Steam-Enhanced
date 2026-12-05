@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.6**](#v1-7-6) | Dec 4, 2026 | A smoother client on game pages, collection tags back, a settings reset offered |
 | [**1.7.5**](#v1-7-5) | Dec 3, 2026 | A tinted main button, faster game pages, Window backdrop on the Store |
 | [**1.7.4**](#v1-7-4) | Dec 3, 2026 | Home as a board of panels, a floating play bar, Window backdrop, settings reset |
 | [**1.7.3**](#v1-7-3) | Dec 2, 2026 | Non-Steam game pages, Store notices back, fixes from your reports |
@@ -47,11 +48,39 @@
 
 <br>
 
+<a name="v1-7-6"></a>
+
+## 1.7.6 · Dec 4, 2026
+
+> Staying on a game page no longer slows the whole client down, the theme does less work everywhere, and a game's collections are tags in its art's corner again.
+
+**Faster**
+- **Game pages**: a page left open no longer keeps Steam busy several times a second, its art shows sooner on a first visit and a revisit, and scrolling a long activity feed is lighter.
+- **Everywhere**: hovering or something changing in one part of the window no longer makes the game page, Home, the rail and the game list redo their work; Steam's Settings pages stop running in the main window, and menus and dialogs style faster in every window.
+- **Achievements page**: its sparkles rest until you point at a row.
+- **Images** and **non-Steam games**: lighter image handling; a non-Steam game counts as installed everywhere, with no Install button and no "0 B".
+
+**Game page**
+- **Collections**: the game's collections are tags in the art's top-right corner again, each opening its collection.
+- **How Long To Beat** runs under the whole band, and the achievements card shows one row of larger icons.
+
+**Store and Community**
+- **Wishlist**: the price filter reads prices like "Rp 150.000" properly.
+
+**Theme settings**
+- **A reset, offered once**: this update's notes suggest resetting Theme settings to their defaults, with a button to do it. Nothing changes unless you press it; your custom colours and Home's panels stay.
+
+**Fixes**
+- **Ctrl+Shift+R** asks before restarting Steam.
+- **Overlay notes** with a steam:// link open read-only, so the link isn't lost.
+
+<br>
+
 <a name="v1-7-5"></a>
 
-## 1.7.5 · Dec 3, 2026
-
-> The main button gets a lighter, tinted look, game pages open faster, and Window backdrop reaches Store and Community pages.
+<details>
+<summary><b>1.7.5</b> · Dec 3, 2026 · The main button gets a lighter, tinted look, game pages open faster, and Window backdrop reaches Store and Community pages.</summary>
+<br>
 
 **Game page**
 - **Main button**: Play, Install, Stop and the rest sit on a faint tint of their colour, the icon lighting up as you point at it. The word sits small over the game's state: when you last played, or the size to install. Home's stage wears the same.
@@ -79,7 +108,7 @@
 - **Rarity tiers: Still**: the tiers' colours without the twinkling.
 - **Reset this page** clicks again.
 
-<br>
+</details>
 
 <a name="v1-7-4"></a>
 
