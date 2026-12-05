@@ -125,9 +125,10 @@
    * What runs a pass: Steam adding or removing nodes anywhere but the window's chrome and our own
    * popups (in <body>), and a class changing on the page itself (changesIn). A class change
    * anywhere (a game list row's hover, the Friends dock) ran the whole pass, up to 20 a second
-   * while the page stood still.
+   * while the page stood still. Nor does the achievements list over the page (Steam's own page,
+   * whose scrolling ran every step of this one's).
    */
-  const NOT_OURS = `${SE.SIDE}, .se-ach-tip, .se-tip-label, .se-sv`;
+  const NOT_OURS = `${SE.SIDE}, .se-ach-tip, .se-tip-label, .se-sv, .${C.AchievementsTable}`;
 
   function start() {
     addEventListener('se-hltb-ready', attachHltb, { signal: listening.signal });

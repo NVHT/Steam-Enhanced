@@ -512,7 +512,11 @@
    * covers scrolling into view (the IntersectionObserver), images loading and resizes.
    */
   const start = () => {
-    observer = SE.watch(schedule, { throttle: 100, ignore: SE.inSide });
+    // Not a game page's changes (its achievements list's included): Home's shelves are never there
+    observer = SE.watch(schedule, {
+      throttle: 100,
+      ignore: SE.inside(`${SE.SIDE}, .${C.AppDetailsTransitionGroup}`),
+    });
     // Sync, so a redrawn shelf's covers keep their shift before paint: scoped to the Home, its
     // shelves' only home, so Store pages and the rest of the window never run it
     earlyObserver = SE.watch(applyKnownShifts, { sync: true, scope: '.LibraryHome', ignore: SE.inSide });
