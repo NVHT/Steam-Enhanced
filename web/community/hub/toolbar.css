@@ -110,8 +110,10 @@ html.se-community-hub .se-hub-sort {
 }
 
 /* In the toolbar the sort is drawn like the dropdowns beside it: the field's surface, hairline
-   and corners, not the header's glass pill. The chips inside follow the corner, one step in */
-html.se-community-hub .se-hub-toolbar .se-hub-sort {
+   and corners, not the header's glass pill. The chips inside follow the corner, one step in. The
+   Community home's sort (Steam's links, web/community/home/page.css) is the same track */
+html.se-community-hub .se-hub-toolbar .se-hub-sort,
+html.se-community-home .community_home_sort_buttons {
   border-radius: var(--se-radius-control);
   background: var(--se-field-bg);
   box-shadow: var(--se-field-edge);
@@ -119,7 +121,8 @@ html.se-community-hub .se-hub-toolbar .se-hub-sort {
 }
 
 /* !important: the section tabs' rule sets height with !important */
-html.se-community-hub .se-hub-toolbar .se-hub-sort__chip {
+html.se-community-hub .se-hub-toolbar .se-hub-sort__chip,
+html.se-community-home .community_home_sort_buttons > a {
   height: var(--se-ctl) !important;
   border-radius: var(--se-radius-control-inner);
 }

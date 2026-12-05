@@ -321,15 +321,15 @@ html.se-community-ui :is(.ugc_options_tooltip, .popup_block > .shadow_content) >
   text-decoration: none !important;
 }
 
-/* !important: Steam's own rules (shared_gamepad.css, shared_global.css) set color at equal or
-   higher weight; the theme's shared rules (web/community/activity/page.css,
-   web/community/discussions/home.css, web/community/hub/page.css) set background, color with !important */
 /* !important: beats the display above; Steam hides a row inline (a profile's Follow while followed) */
 html.se-community-ui .popup_menu .popup_menu_item[style*="display: none"],
 html.se-community-ui .popup_menu .popup_menu_item[style*="display:none"] {
   display: none !important;
 }
 
+/* !important: Steam's own rules (shared_gamepad.css, shared_global.css) set color at equal or
+   higher weight; the theme's shared rules (web/community/activity/page.css,
+   web/community/discussions/home.css, web/community/hub/page.css) set background, color with !important */
 html.se-community-ui .popup_menu .popup_menu_item:hover,
 html.se-community-ui :is(.ugc_options_tooltip, .popup_block > .shadow_content) > .option:hover {
   background: var(--se-hover) !important;

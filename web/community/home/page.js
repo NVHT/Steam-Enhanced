@@ -17,7 +17,7 @@
 
   web.define(async (dom) => {
     const $ = dom.scope();
-    if (!document.querySelector(FIELDS)) await dom.ready();
+    await dom.ready(); // both fields: the parser may have reached only the first
     const fields = [...document.querySelectorAll(FIELDS)];
 
     const prompt = (input) => {
