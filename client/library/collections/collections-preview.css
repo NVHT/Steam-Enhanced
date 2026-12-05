@@ -6,14 +6,8 @@
  * of facts (.se-cpv). Chips, sort and view switch stay where they are.
  *
  * Steam's CollectionName ._2oJt3qYLAqr6xMjnpmBFLN, EditButton ._12pDikfkuNH_o3MHKU1skz, the
- * name's side buttons ._8JUfQypf4Uxt2i_hxBk_t and ._2cTiGDjpUyBonh9hRHHcwz, HoverPosition
- * ._3vg1vYU7iTWqONciv9cuJN (Steam's hover popover).
+ * name's side buttons ._8JUfQypf4Uxt2i_hxBk_t and ._2cTiGDjpUyBonh9hRHHcwz.
  */
-
-/* Steam's card while the pointer is on a cover and the header is on screen: the header says it */
-html[data-se-cpreview] ._3vg1vYU7iTWqONciv9cuJN {
-  display: none;
-}
 
 .se-cpv-art {
   opacity: 0;

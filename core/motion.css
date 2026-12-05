@@ -13,14 +13,13 @@
   }
 
   /* Menus just appear (the library's right-click menus: client/library/game-menu.css), and so do
-     theme settings coming and going (client/settings/theme/theme-settings.css), an expanded
-     shelf's rows (client/library/library-home.css) and a shelf's hover card (shelf-hover.css) */
+     theme settings coming and going (client/settings/theme/theme-settings.css), and an expanded
+     shelf's rows (client/library/library-home.css) */
   html:is(.Steam_Root_Menu, .Account_Menu) ._2EstNjFIIZm_WUSKm5Wt7n,
   [data-se-lib-menu],
   [data-se-ts-appear],
   [data-se-ts-leave],
   .V7RuDNUxhxoBRaiGWbk3B ._1IbFazcMmDTDEKFF0UG34d [role="row"] > *,
-  ._3vg1vYU7iTWqONciv9cuJN[data-se-shelf-hot] ._2sGn0cBsD44TjnUIh-lx9d, /* shelf-hover.js marks the popover */
   .se-menu {
     animation: none !important;
   }
@@ -97,14 +96,6 @@
 @keyframes se-pulse {
   50% {
     opacity: .35;
-  }
-}
-
-/* Something unfolding sideways from the edge it belongs to: --se-unfold-from is the clip it
-   starts as (by default from its left edge; a Home shelf's hover card, client/home/shelf-hover.css) */
-@keyframes se-unfold {
-  from {
-    clip-path: var(--se-unfold-from, inset(0 100% 0 0));
   }
 }
 

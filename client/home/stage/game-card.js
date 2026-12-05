@@ -1,7 +1,7 @@
 /*
- * A game's hover card beside a capsule of the board's (Favorites, panels-favorites.js) or a picture in Friend activity (panels-friends.js): the card a
- * Library cover opens (client/shared/hover-cards.css), drawn by the theme, since Steam's opens only
- * from its own cover. Its screenshots one after another (the game's art until the first is in, or
+ * A game's hover card beside a capsule of the board's (Favorites, panels-favorites.js), a picture in
+ * Friend activity (panels-friends.js) or a Library cover (client/home/shelf-hover.js, in place of
+ * Steam's): one card for every game everywhere. Its screenshots one after another (the game's art until the first is in, or
  * without any), the name, the
  * play time, a download under way, friends in the game. It takes no pointer; its look:
  * stage-panels.css (.se-hs-card).

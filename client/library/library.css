@@ -111,7 +111,6 @@
  * Steam's square avatars with a green bar under each and a gray "+10" box become a small
  * face pile: rounded-square avatars with the running-green ring (as in the hover card and the game
  * page's Friends section), overlapping, and the rest as a frosted round chip.
- * (The hover card's own row, .PortraitHover, is styled in client/shared/hover-cards.css.)
  */
 ._3dncOt2dhpnFYQn-WYQ3Mb._1WWmQqppYq8c44A7nTMKUq:not(._301ftk7pLtiYAWjjxEG0Gu):not(#se-none) {
   gap: 0;

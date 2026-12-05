@@ -16,10 +16,10 @@
   let observed = null; // the grid whose width is watched
   let host = null; // the element holding --se-shelf-gap
 
-  // The gap between the grid's first two covers, while no cover is open (a hover card moves them)
+  // The gap between the grid's first two covers
   let reading = null; // SE.rectsOf's handle while the covers' rects are on their way
   const measure = () => {
-    if (!observed?.isConnected || document.querySelector('[data-se-peek]')) return;
+    if (!observed?.isConnected) return;
     const [a, b] = observed.querySelectorAll(BOX);
     if (!a || !b) return;
     reading?.cancel();

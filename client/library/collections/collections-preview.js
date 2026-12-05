@@ -1,15 +1,14 @@
 /*
  * Continues client/library/collections/collections.js: a collection's hero header previews the
- * cover under the pointer, in place of Steam's hover card. Resting on a cover in Grid view
+ * cover under the pointer, beside its hover card. Resting on a cover in Grid view
  * crossfades the header's art to that game's hero, and its name and summary give way to the
  * game's name, when it was last played and for how long, its achievements and its friends
  * playing (collections-preview.css). The chips, sort and view switch stay. Leaving the grid
  * brings the collection back after a moment (moving between covers doesn't flicker).
  *
  * Only while the header is on screen (an IntersectionObserver; the Collection header setting
- * can keep it there, options/library/collection-header-*.css): scrolled past it, Steam's own
- * card shows as before. Steam's card is hidden while the pointer is on a cover and the header is
- * on screen (data-se-cpreview on <html>). Not while the collection is being renamed.
+ * can keep it there, options/library/collection-header-*.css). Not while the collection is being
+ * renamed.
  *
  * Friends playing: Steam's friend store's group for the game (FriendGroupStore.GetGameGroup, the
  * list Steam's card draws its faces from), the first FACES faces before the count; a friend
@@ -29,14 +28,14 @@
   const COVER = `[data-se-cpage="collection"] .${C.LibraryItemBox}.${C.InCollection}`;
   const HEADER = '[data-se-cbanner="collection"]';
   const RENAMING = `input.${C.CollectionName}`;
-  const HIDE_CARD = 'data-se-cpreview';
   const ON = 'data-se-preview';
-  const SHOW_MS = 150; // a pointer passing over the grid doesn't switch the header at every cover
+  // A pointer at rest, as Steam's hover card waits for: at 150 ms a pointer sweeping over the grid
+  // swapped the whole header's art at nearly every cover, a flashing band over the page
+  const SHOW_MS = 450;
   const BACK_MS = 600; // off the covers this long: the collection's own header again
   const ALMOST = 3; // "3 left" from here down, as the game page's "Almost there"
   const FACES = 3;
 
-  const root = document.documentElement;
   let header = null; // the page's header, watched for being on screen
   let headerShown = false;
   let friends = new Map(); // appid → friends playing, from the base's games
@@ -144,7 +143,6 @@
     const cover = event.target instanceof Element ? event.target.closest(COVER) : null;
     if (cover === hot) return;
     hot = cover;
-    SE.attr(root, HIDE_CARD, cover && headerShown ? '' : null);
     clearTimeout(showTimer);
     showTimer = 0;
     if (!cover) {
@@ -160,10 +158,9 @@
     }, SHOW_MS);
   };
 
-  // Steam's card hidden only while the header can say it instead
+  // The header previews only while it's on screen
   const seen = new IntersectionObserver((entries) => {
     headerShown = entries[entries.length - 1].isIntersecting;
-    SE.attr(root, HIDE_CARD, hot && headerShown ? '' : null);
     if (!headerShown) back();
   });
 
@@ -196,7 +193,6 @@
       hot = null;
       header = null;
       headerShown = false;
-      root.removeAttribute(HIDE_CARD);
       document.querySelectorAll('.se-cpv, .se-cpv-art').forEach((e) => e.remove());
       document.querySelectorAll(`[${ON}]`).forEach((e) => e.removeAttribute(ON));
     },

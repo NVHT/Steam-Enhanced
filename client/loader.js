@@ -169,7 +169,6 @@
     ['content', 'client/dialogs/', ['library/install.css', 'library/eula.css']],
     ['all', 'client/shared/', ['hover-cards.css']],
     ['all', 'client/friends/', ['friend-hover.css', 'friend-hover.js']],
-    ['main', 'client/shared/', ['hover-cards.js']],
     ['all', 'client/header/', ['notifications.css', 'notifications.js', 'account-menu.css', 'steam-menu.css']],
     ['all', 'client/library/', ['game-menu.css', 'collection-menu.css', 'home-menus.css']],
     ['all', 'client/shared/', ['popups/text-menu.css']],

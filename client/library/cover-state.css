@@ -88,17 +88,17 @@
 
 /* The pointer on the cover: the chip takes its action's button face, as the game page's Play and
    Install (--se-play-fill, --se-install-fill; Update shares Install's) */
-.WYgDg9NyCcMIVuMyZ_NBC:is(:hover, [data-se-still]) > .se-cover-chip {
+.WYgDg9NyCcMIVuMyZ_NBC:hover > .se-cover-chip {
   background: var(--se-install-fill);
   box-shadow: none;
   color: var(--se-text-strong);
 }
 
-.WYgDg9NyCcMIVuMyZ_NBC:is(:hover, [data-se-still]) > .se-cover-chip[data-state="ready"] {
+.WYgDg9NyCcMIVuMyZ_NBC:hover > .se-cover-chip[data-state="ready"] {
   background: var(--se-play-fill);
 }
 
-.WYgDg9NyCcMIVuMyZ_NBC:is(:hover, [data-se-still]) > .se-cover-chip[data-state="update"]::before {
+.WYgDg9NyCcMIVuMyZ_NBC:hover > .se-cover-chip[data-state="update"]::before {
   opacity: 0;
 }
 

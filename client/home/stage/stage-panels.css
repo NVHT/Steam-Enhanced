@@ -325,8 +325,8 @@
 
 /*
  * ---------- A game's hover card (stage/game-card.js) ----------
- * The Library covers' (client/shared/hover-cards.css): its sizes (--se-hc-*), banner, tiles and
- * friends row, drawn by the theme
+ * Every game's, the Library covers' too (client/home/shelf-hover.js), in the friend card's design
+ * (client/shared/hover-cards.css): its sizes (--se-hc-*), banner, tiles and friends row
  */
 .se-hs-card {
   position: fixed;
