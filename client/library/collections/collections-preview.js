@@ -1,9 +1,10 @@
 /*
  * Continues client/library/collections/collections.js: a collection's hero header previews the
- * cover under the pointer, beside its hover card. Resting on a cover in Grid view
+ * game under the pointer, beside its hover card. Resting on a cover (Grid and Wide view) or a row
+ * (List view, collections-list.js)
  * crossfades the header's art to that game's hero, and its name and summary give way to the
  * game's name, when it was last played and for how long, its achievements and its friends
- * playing (collections-preview.css). The chips, sort and view switch stay. Leaving the grid
+ * playing (collections-preview.css). The chips, sort and view switch stay. Leaving the games
  * brings the collection back after a moment (moving between covers doesn't flicker).
  *
  * Only while the header is on screen (an IntersectionObserver; the Collection header setting
@@ -25,7 +26,11 @@
   const { C, appOf } = SE;
   const { el, COPY } = P;
 
-  const COVER = `[data-se-cpage="collection"] .${C.LibraryItemBox}.${C.InCollection}`;
+  // A cover in Grid or Wide view, a row in List view
+  const COVER = `[data-se-cpage="collection"] .${C.LibraryItemBox}, [data-se-cpage="collection"] .se-clist-row[data-app]`;
+  // A List row is the theme's, with no React props: its game by its appid
+  const gameOf = (node) =>
+    node.dataset.app ? SE.run(() => SE.appStore()?.GetAppOverviewByAppID(Number(node.dataset.app))) : appOf(node);
   const HEADER = '[data-se-cbanner="collection"]';
   const RENAMING = `input.${C.CollectionName}`;
   const ON = 'data-se-preview';
@@ -123,7 +128,7 @@
 
   const show = (cover) => {
     if (!header?.isConnected || !headerShown || header.querySelector(RENAMING)) return;
-    const app = appOf(cover);
+    const app = gameOf(cover);
     if (!app) return;
     if (shown !== app.appid) {
       shown = app.appid;
@@ -167,7 +172,7 @@
   let started = false;
 
   P.preview = {
-    // The base calls it on a collection page in Grid view with the page and its games
+    // The base calls it on a collection page, in every view, with the page and its games
     start(page, games) {
       friends = new Map(games.map((g) => [g.app.appid, g.friends]));
       if (!started) {

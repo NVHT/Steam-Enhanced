@@ -580,10 +580,8 @@
     P.art?.start(page, games);
 
     /* The cards are hidden in List view */
-    if (view !== 'list') {
-      P.grid?.decorate(page, games, sort, view === 'wide');
-      P.preview?.start(page, games);
-    }
+    if (view !== 'list') P.grid?.decorate(page, games, sort, view === 'wide');
+    P.preview?.start(page, games);
 
     const keep = P.filter.keep;
     const shown = keep ? games.filter((g) => keep.has(g.app.appid)) : games;

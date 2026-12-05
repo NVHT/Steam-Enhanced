@@ -1081,3 +1081,9 @@
 .WYgDg9NyCcMIVuMyZ_NBC._3ANruIVwRSgaU7L1eWRnf8:is(:hover, ._2YsY_x7hLyKlUqjX9bhn0R) {
   box-shadow: var(--se-shadow-ring) !important;
 }
+
+/* No glow under a hovered cover: Steam's blurred, brightened copy of its art
+   (LibraryImageBackgroundGlow, sp.css) */
+[data-se-cpage] ._6zcMsloKVA3_bv5nQ0OQE {
+  display: none;
+}
