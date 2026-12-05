@@ -128,6 +128,9 @@
       if (!target) continue;
       SE.cssVar(target, '--se-dl-pct', `${status.value}%`);
       currentEntries.add(target);
+      // The trace's share of the edge, a number its pathLength scales (as the rail's ring)
+      const trace = icon?.querySelector('.se-gl-trace-value');
+      if (trace) trace.style.strokeDasharray = `${status.value} 100`;
     }
 
     for (const entry of activeEntries) {

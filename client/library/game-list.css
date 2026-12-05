@@ -165,34 +165,38 @@
 }
 
 /*
- * The trace (game-list.js adds it to every icon; shown while downloading). Its box is 100 units
- * and the path's pathLength 100, so --se-dl-pct, a percentage, is the share of the edge drawn.
+ * The trace (game-list.js adds it to every icon, shown while downloading, and sets the value's
+ * dash: its share of the edge, the path's pathLength being 100). The id pads beat Steam's row
+ * icons' white colour and grey stroke (`… ._1vO6BoiVslZgs1kqDGdUs8 svg:not(.SVGIcon_FriendIcon)`
+ * and its `path`, steamui's library CSS) and the status column's dimmed svg above.
  */
-.se-gl-trace {
+.se-gl-trace:not(#se-none) {
   display: none;
   grid-area: 1 / 1;
   width: 16px;
   height: 16px;
   overflow: visible;
+  opacity: 1;
+  color: inherit;
   fill: none;
   pointer-events: none;
 }
 
-.se-gl-status[data-se-state="downloading"] > .se-gl-trace {
+.se-gl-status[data-se-state="downloading"] > .se-gl-trace:not(#se-none) {
   display: block;
 }
 
-.se-gl-trace path {
+.se-gl-trace path:not(#se-none) {
   stroke-width: 12;
 }
 
-.se-gl-trace-track {
+.se-gl-trace-track:not(#se-none) {
   stroke: var(--se-white-14);
 }
 
-.se-gl-trace-value {
+.se-gl-trace-value:not(#se-none) {
   stroke: currentColor;
-  stroke-dasharray: var(--se-dl-pct, 0%) 100;
+  stroke-dasharray: 0 100;
 }
 
 .se-gl-status[data-se-state="downloading"]::after {
