@@ -555,11 +555,7 @@
   color: var(--se-text-strong);
 }
 
-/* No art of its own (cards.js): the game's header, dimmed, under its short name, two lines at most */
-.se-dlc-tile.se-dlc-noart img {
-  filter: brightness(.35) saturate(.6);
-}
-
+/* No art at all, not even the game's (cards.js): its short name, two lines at most */
 .se-dlc-tile.se-dlc-noart .se-dlc-name {
   position: absolute;
   top: 50%;
@@ -569,9 +565,8 @@
   -webkit-line-clamp: 2;
   overflow: hidden;
   font: 600 var(--se-fs-sm)/1.3 var(--se-font);
-  color: var(--se-text-strong);
+  color: var(--se-text-dim);
   text-align: center;
-  text-shadow: 0 1px 6px var(--se-black-60);
   transform: translateY(-50%);
 }
 

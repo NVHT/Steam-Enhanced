@@ -217,8 +217,8 @@
 
   /*
    * A DLC tile: its header through its copies; a DLC with no art anywhere (one not on the Store, an
-   * activation key's) shows the game's own header, dimmed, its short name over it (game:
-   * { name, art }, the page's game).
+   * activation key's) shows the game's own header, as the other tiles show theirs (game: { name,
+   * art }, the page's game; its name in the hover label). Without that either: its short name.
    */
   function dlcTile(d, tpl, steamGrid, game) {
     const id = String(d.unAppID);
@@ -263,9 +263,9 @@
         img.src = tries[k];
         return;
       }
-      b.classList.add('se-dlc-noart');
       if (tries !== urls || !game?.art.length) {
         img.remove();
+        b.classList.add('se-dlc-noart');
         return;
       }
       tries = game.art;
