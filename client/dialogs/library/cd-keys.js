@@ -55,7 +55,7 @@
     SE.attr(root, ROOT, '');
     if (copies(appid)) SE.attr(root, COPY, '');
     // The box holding Steam's KeyList, for cd-keys.css (as a :has() rule, tried on every element)
-    const box = root.querySelector('._2rBq1ElGawWUhkk4Hs79K1')?.parentElement;
+    const box = root.querySelector(`.${SE.C.KeyList}`)?.parentElement;
     SE.attr(box, BOX, '');
     // Popped out, Steam sizes the window to its own dialog, whose list scrolled at 160 px
     const unfit = SE.dialogArt.fitWindow(root);

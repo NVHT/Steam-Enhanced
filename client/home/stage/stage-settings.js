@@ -77,7 +77,8 @@
    */
   let seen = '';
   const settingsSig = () =>
-    JSON.stringify(['home', 'game-colour', 'stage-rest', 'panel-style', 'cover-chips', ...Object.values(SETTING), 'stage-details'].map(setting));
+    // 'motion': the theme's Animations setting, which holds the stage's switching still (SE.still)
+    JSON.stringify(['home', 'game-colour', 'stage-rest', 'panel-style', 'cover-chips', 'motion', ...Object.values(SETTING), 'stage-details'].map(setting));
   function onSettings() {
     const sig = settingsSig();
     if (sig === seen) return;
