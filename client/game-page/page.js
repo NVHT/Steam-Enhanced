@@ -48,10 +48,10 @@
     live.topSizer.observe(sc);
   }
 
-  // The progress trace (activity-feed.css draws its line), added to Steam's face once; fixed
-  // markup, swept on destroy with the page's own nodes
+  // The progress trace (activity-feed.css strokes it), added to Steam's face once; fixed markup,
+  // swept on destroy with the page's own nodes. Its line: web/shared/scroll-top.js's TRACE
   ownClasses.add('se-top-trace');
-  const TRACE = '<svg class="se-top-trace" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="100"/></svg>';
+  const TRACE = '<svg class="se-top-trace" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1.5H36A10.5 10.5 0 0 1 46.5 12V36A10.5 10.5 0 0 1 36 46.5H12A10.5 10.5 0 0 1 1.5 36V12A10.5 10.5 0 0 1 12 1.5Z" pathLength="100"/></svg>';
 
   // How far down its scroller is, as the button's edge trace shows it (0 to 1)
   const setProgress = (btn, top, max) => {

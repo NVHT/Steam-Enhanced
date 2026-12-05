@@ -67,7 +67,6 @@ html:is(.se-store, .se-community) .se-top-trace {
 }
 
 html:is(.se-store, .se-community) .se-top-trace path {
-  d: var(--se-top-trace);
   stroke: var(--se-accent);
   stroke-width: var(--se-top-ring);
   stroke-dasharray: 100px;

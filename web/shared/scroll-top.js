@@ -15,12 +15,19 @@
 
   const SHOW_AFTER = 0.6; // of the window's height
 
+  /*
+   * The progress trace (scroll-top.css strokes it): the button's edge in a 48-unit box, from top
+   * centre, clockwise, half --se-top-ring in from the edge (radius --se-top-radius - ring / 2).
+   * `d` stays an attribute: set from CSS, Chromium ignores pathLength. Fixed markup, nothing from
+   * the page in it; the game page's copy is client/game-page/page.js's.
+   */
+  const TRACE = '<svg class="se-top-trace" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1.5H36A10.5 10.5 0 0 1 46.5 12V36A10.5 10.5 0 0 1 36 46.5H12A10.5 10.5 0 0 1 1.5 36V12A10.5 10.5 0 0 1 12 1.5Z" pathLength="100"/></svg>';
+
   web.define((dom) => {
     const $ = dom.scope();
 
     const face = dom.el('span', { class: 'se-top-face' });
-    // The progress trace (scroll-top.css draws its line): fixed markup, nothing from the page in it
-    face.insertAdjacentHTML('beforeend', '<svg class="se-top-trace" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="100"/></svg>');
+    face.insertAdjacentHTML('beforeend', TRACE);
     const button = dom.el('button', { class: 'se-top', type: 'button', 'aria-label': 'Scroll to top', title: 'Scroll to top' }, face);
     $.listen(button, 'click', () => {
       const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
