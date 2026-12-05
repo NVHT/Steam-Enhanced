@@ -118,9 +118,9 @@ html.se-community-inventory #inventory_more_trigger:hover {
   color: var(--se-btn-color-hover) !important;
 }
 
-/* More... dropdown */
+/* More... dropdown. Its list is placed by Steam (dselect.js: a popover in the top layer, its left
+   and top inline from the button's place), so nothing here moves it */
 html.se-community-inventory #inventory_more_dselect_container {
-  position: relative;
   float: none !important;
   margin: 0 !important;
   width: auto !important;
@@ -146,12 +146,6 @@ html.se-community-inventory #inventory_more_trigger::after {
   mask: var(--se-icon-chevron) center / contain no-repeat;
   transform: translateY(-50%);
   opacity: .7;
-}
-
-html.se-community-inventory #inventory_more_listctn {
-  right: 0;
-  left: auto !important;
-  z-index: var(--se-z-dropdown);
 }
 
 /* The list: the web's one dropdown list (web/shared/select.css); here only where it sits */
