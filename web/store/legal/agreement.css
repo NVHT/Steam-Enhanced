@@ -203,10 +203,10 @@ html.se-store-ssa:not(#se-none) [data-se-ssa-hidden] {
 .se-ssa-aside {
   --se-ssa-progress: 0;
   position: sticky;
-  top: calc(var(--se-nav-h, 46px) + 38px); /* under the floating store bar */
+  top: calc(var(--se-nav-h, 46px) + var(--se-nav-gap, 0px) + 38px); /* under the floating store bar */
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - var(--se-nav-h, 46px) - 62px);
+  max-height: calc(100vh - var(--se-nav-h, 46px) - var(--se-nav-gap, 0px) - 62px);
   padding: var(--se-space-4) var(--se-space-3) var(--se-space-3);
   box-sizing: border-box;
   border-radius: var(--se-card-radius);
@@ -324,7 +324,7 @@ html.se-store-ssa:not(#se-none) a.se-ssa-toc-item[aria-current] {
 }
 
 .se-ssa-card {
-  scroll-margin-top: calc(var(--se-nav-h, 46px) + 38px);
+  scroll-margin-top: calc(var(--se-nav-h, 46px) + var(--se-nav-gap, 0px) + 38px);
   padding: var(--se-space-6) var(--se-space-6) var(--se-space-5);
   border-radius: var(--se-card-radius);
   background: var(--se-card-bg);

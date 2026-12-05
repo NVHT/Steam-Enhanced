@@ -254,11 +254,11 @@ html.se-store:not(#se-none) .sale_item_browser .hts1AEUagvA- > .-hv44tztogk- {
   grid-column: 1;
   position: sticky !important;
   /* Under the floating store bar (shared/nav.css), with the same gap as the section tabs. */
-  top: calc(var(--se-nav-h, 46px) + var(--se-space-5)) !important;
+  top: calc(var(--se-nav-h, 46px) + var(--se-nav-gap, 0px) + var(--se-space-5)) !important;
   inset-inline: auto !important; /* Steam can set it inline */
   width: auto !important;
   max-width: none !important;
-  max-height: calc(100vh - var(--se-nav-h, 46px) - var(--se-ctl-lg));
+  max-height: calc(100vh - var(--se-nav-h, 46px) - var(--se-nav-gap, 0px) - var(--se-ctl-lg));
   margin: 0 !important;
   transform: none !important;
 }

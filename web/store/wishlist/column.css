@@ -11,13 +11,13 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="page"] > [data-se-wl="bar"] {
   grid-column: 1;
   grid-row: 2 / span 6;
   position: sticky;
-  top: calc(var(--se-nav-h) + var(--se-space-5));
+  top: calc(var(--se-nav-h) + var(--se-nav-gap) + var(--se-space-5));
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: var(--se-space-4);
   height: auto;
-  max-height: calc(100vh - var(--se-nav-h) - 2 * var(--se-space-5));
+  max-height: calc(100vh - var(--se-nav-h) - var(--se-nav-gap) - 2 * var(--se-space-5));
   padding: var(--se-space-4);
   overflow-y: auto;
   overscroll-behavior: contain;

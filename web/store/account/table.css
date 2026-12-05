@@ -7,7 +7,7 @@
  */
 
 html.se-store-account:not(#se-none) {
-  --se-table-head-top: calc(var(--se-nav-h, 46px) + 26px); /* the sticky header, under the floating store bar */
+  --se-table-head-top: calc(var(--se-nav-h, 46px) + var(--se-nav-gap, 0px) + 26px); /* the sticky header, under the floating store bar */
 }
 
 /* ---------- Toolbar ---------- */

@@ -61,7 +61,7 @@ html.se-store-addfunds:not(#se-none) .page_content_ctn > .page_content > .leftco
 
 html.se-store-addfunds:not(#se-none) .page_content_ctn > .page_content > .rightcol {
   position: sticky;
-  top: calc(var(--se-nav-h, 46px) + 38px);
+  top: calc(var(--se-nav-h, 46px) + var(--se-nav-gap, 0px) + 38px);
   grid-column: 2;
   grid-row: 1 / span 2;
 }

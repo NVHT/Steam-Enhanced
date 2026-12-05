@@ -155,7 +155,7 @@ html.se-store:not(#se-none) .i8Nz35tfmTA- {
   /* Below the floating store bar: its 46px capsule (--se-nav-h, shared/nav.css) in a strip
      with 6px above and below, then a 12px gap. Steam's own offset variable stays 0 here,
      since the theme's bar replaces the menu that set it; the larger of the two wins. */
-  top: calc(max(var(--store-menu-floating-height, 0px), var(--se-nav-h, 46px) + 12px) + 12px) !important;
+  top: calc(max(var(--store-menu-floating-height, 0px), var(--se-nav-h, 46px) + var(--se-nav-gap, 0px) + 12px) + 12px) !important;
   left: auto !important;
   right: auto !important;
   z-index: 150 !important;

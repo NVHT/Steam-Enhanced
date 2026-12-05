@@ -166,7 +166,7 @@ html.se-store-account:not(#se-none) [data-se-account-modern="frame"] {
 
 html.se-store-account:not(#se-none) [data-se-account-modern="nav"] {
   position: sticky;
-  top: calc(var(--se-nav-h, 46px) + 38px);
+  top: calc(var(--se-nav-h, 46px) + var(--se-nav-gap, 0px) + 38px);
   display: flex !important;
   flex-direction: column;
   gap: var(--se-space-half);

@@ -202,7 +202,7 @@ html.se-store-account:not([data-se-account-ready]):not(#se-none) .page_content:h
 
 html.se-store-account:not(#se-none) .page_content:has(> .two_column.left) > .two_column.left {
   position: sticky;
-  top: calc(var(--se-nav-h, 46px) + 38px); /* under the floating store bar */
+  top: calc(var(--se-nav-h, 46px) + var(--se-nav-gap, 0px) + 38px); /* under the floating store bar */
   display: flex !important;
   flex-direction: column;
   gap: var(--se-space-half);

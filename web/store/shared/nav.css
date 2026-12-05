@@ -16,6 +16,17 @@
 html.se-store {
   --se-nav-h: 46px;      /* capsule: Steam's own menu row height, so page layout still fits */
   --se-nav-ctl: 36px;    /* every control inside it */
+  --se-nav-gap: var(--se-space-3); /* above the capsule, at the page's top and stuck alike */
+}
+
+/* The gap above the capsule: the band moves down in Steam's sticky strip (stuck there too), and the
+   page under it by as much, so it keeps its own gap below */
+html.se-store [data-se-nav="band"] {
+  margin-top: var(--se-nav-gap);
+}
+
+html.se-store .responsive_page_template_content {
+  margin-top: var(--se-nav-gap);
 }
 
 /* ---------- Band and capsule ---------- */
