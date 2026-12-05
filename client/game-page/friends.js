@@ -252,5 +252,31 @@
     });
   }
 
-  Object.assign(ns, { emptyOf, frState, onFriendsSignIn, placeFriends });
+  /*
+   * A friend's avatar pointed at: their friend card beside it (the Friends dock's,
+   * client/friends/dock/friend-card.js), as on Home's Friend activity. The account id is read once
+   * per avatar from Steam's props.
+   */
+  const FR_AV = '[data-se-sec="friends"] [data-se-fr-av]';
+  const friendCard = () => window.__seFriendsDockParts?.friendCard;
+  const accounts = new WeakMap(); // avatar → its friend's account id (0: none found)
+  const accountOf = (av) => {
+    if (!accounts.has(av)) {
+      const id = fromProps(av, 8, (p) => p.friend?.accountid || p.friend?.m_unAccountID || p.friend?.persona?.m_unAccountID);
+      accounts.set(av, Number(id) || 0);
+    }
+    return accounts.get(av);
+  };
+
+  function onFriendOver(e) {
+    const av = e.target.closest?.(FR_AV);
+    const id = av && accountOf(av);
+    if (id) friendCard()?.showFor(av, id);
+  }
+
+  function onFriendOut(e) {
+    if (e.target.closest?.(FR_AV)) friendCard()?.leaveFor(e);
+  }
+
+  Object.assign(ns, { emptyOf, frState, onFriendOut, onFriendOver, onFriendsSignIn, placeFriends });
 })(window.__se);

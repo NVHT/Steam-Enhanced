@@ -496,6 +496,7 @@
     if (!grid || !pitch || !content) return;
     event.preventDefault();
     event.stopPropagation();
+    SE.gameCard?.leave();
     // The scroll position's own units: Steam sets the content's width in its pixels, and inside the
     // zoomed row Steam's Chromium counts scrollLeft in others (no standardized zoom), so a page of
     // ROW_COUNT capsules is measured through the two widths, never assumed
@@ -506,6 +507,44 @@
     const items = Math.round(content / pitch);
     const last = Math.max(0, items - ROW_COUNT) * pitch * (grid.scrollWidth / content);
     grid.scrollLeft = Math.max(0, Math.min(last, at * page));
+  }
+
+  /*
+   * A row's capsule pointed at (or focused from the keyboard): the game's hover card (SE.gameCard,
+   * the one every Library cover opens). A game in your library opens as one; anything else (a
+   * friend's DLC) with the art Steam shows for it (its image's props, less Steam's grey data:
+   * placeholder) and a line saying whether it's yours: the page's game lists its DLC with a
+   * purchase date and state (its app details' vecDLC). The card closes itself once the pointer is
+   * elsewhere; a page of the row turned closes it too.
+   */
+  const ROW_ITEM = `${SEC} [data-se-feed-list] .${C.GameCarouselWrapper} [role="listitem"][data-id]`;
+
+  function dlcNote(appid) {
+    const page = Number(SE.mainWindow()?.LocationPathName?.match(/^\/library\/app\/(\d+)/)?.[1]);
+    const details = page && SE.run(() => SE.global('appDetailsStore', (s) => typeof s.GetAppDetails === 'function').GetAppDetails(page));
+    const dlc = SE.run(() => details?.vecDLC?.find((d) => d.unAppID === appid));
+    if (!dlc?.rtPurchaseDate) return '';
+    return dlc.strState === 'installed' ? 'Your DLC · installed' : 'Your DLC · not installed';
+  }
+
+  function capsuleApp(item) {
+    const appid = Number(item.dataset.id);
+    if (!appid) return null;
+    const owned = SE.run(() => SE.appStore()?.GetAppOverviewByAppID(appid));
+    if (owned && SE.isLibraryGame(owned)) return owned;
+    const img = item.querySelector('img');
+    const props = img && fromProps(img, 4, (p) => (Number(p.appid) === appid ? p : null));
+    const shown = (props?.rgSources || []).filter((src) => typeof src === 'string' && /^https?:/.test(src));
+    const art = [...new Set([...shown, ...SE.headerURLs(appid)])];
+    const name = props?.name || img?.getAttribute('aria-label') || SE.gameName(appid);
+    return { appid, display_name: name, art, note: dlcNote(appid) };
+  }
+
+  function onRowCapsule(event) {
+    if (event.type === 'focusin' && !event.target.matches?.(':focus-visible')) return;
+    const item = event.target.closest?.(ROW_ITEM);
+    const app = item && capsuleApp(item);
+    if (app) SE.gameCard?.enter(item, app);
   }
 
   function placeFeedGroups() {
@@ -524,5 +563,5 @@
     for (const end of document.querySelectorAll(FEED_END)) placeFeedEnd(end);
   }
 
-  Object.assign(ns, { eventOf, onRowPage, placeFeedGroups });
+  Object.assign(ns, { eventOf, onRowCapsule, onRowPage, placeFeedGroups });
 })(window.__se);

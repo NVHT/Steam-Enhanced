@@ -203,7 +203,24 @@
 
   const hideLabel = () => label?.removeAttribute('data-on');
 
-  function dlcTile(d, tpl, steamGrid) {
+  // A DLC's name without its game's ("Assassin's Creed Mirage - Jinn Pack" → "Jinn Pack"), for a
+  // tile showing it over the game's art; the name whole when it doesn't start with the game's
+  const markOr = '[™®©]?';
+  function dlcShortName(title, game) {
+    const words = String(game || '').replace(/[™®©]/g, '').trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return title;
+    const char = (c) => (/['’]/.test(c) ? "['’]" : c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) + markOr;
+    const lead = new RegExp(`^\\s*${words.map((w) => [...w].map(char).join('')).join('\\s+')}\\s*[-–—:]*\\s*`, 'i');
+    const rest = title.replace(lead, '');
+    return rest && rest !== title ? rest : title;
+  }
+
+  /*
+   * A DLC tile: its header through its copies; a DLC with no art anywhere (one not on the Store, an
+   * activation key's) shows the game's own header, dimmed, its short name over it (game:
+   * { name, art }, the page's game).
+   */
+  function dlcTile(d, tpl, steamGrid, game) {
     const id = String(d.unAppID);
     const file = d.strHeaderFilename;
     const rt = d.rtStoreAssetModifyTime || 0;
@@ -240,19 +257,26 @@
     img.alt = '';
     img.loading = 'lazy';
     let k = 0;
+    let tries = urls;
     img.onerror = () => {
-      if (++k < urls.length) {
-        img.src = urls[k];
-      } else {
-        img.remove();
-        b.classList.add('se-dlc-noart');
+      if (++k < tries.length) {
+        img.src = tries[k];
+        return;
       }
+      b.classList.add('se-dlc-noart');
+      if (tries !== urls || !game?.art.length) {
+        img.remove();
+        return;
+      }
+      tries = game.art;
+      k = 0;
+      img.src = tries[0];
     };
     img.src = urls[0];
 
     const name = document.createElement('span');
     name.className = 'se-dlc-name';
-    name.textContent = title;
+    name.textContent = dlcShortName(title, game?.name);
     b.append(img, name);
 
     b.addEventListener('click', (e) => {
@@ -337,7 +361,9 @@
       if (mine.dataset.sig !== sig) {
         mine.dataset.sig = sig;
         mine.textContent = '';
-        for (const d of sorted) mine.appendChild(dlcTile(d, tpl, steamGrid));
+        const appid = Number(SE.mainWindow()?.LocationPathName?.match(/^\/library\/app\/(\d+)/)?.[1]) || 0;
+        const game = appid ? { name: SE.gameName(appid), art: SE.headerURLs(appid) } : null;
+        for (const d of sorted) mine.appendChild(dlcTile(d, tpl, steamGrid, game));
         fitDlc(mine);
       }
       if (steamGrid.nextElementSibling !== mine) steamGrid.after(mine);

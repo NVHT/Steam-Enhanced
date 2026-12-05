@@ -25,7 +25,7 @@
     LOGO_CROP, placeFreeLogos,
     onAnyScroll, onCommentPill, onEmoClick, onLogoLoad, onResizeTop, ownClasses, placeAchBanner,
     placeAchFeatured, placeAchIcons, placeAchRings, placeBadge, placeDlcAll, placeEmoDot, placeBackdrop, placeGameColour,
-    onFriendsSignIn, onRowPage, placeEmptyFeed, placeFacts, placeFeedAchAll, placeFeedEvents, placeFeedGroups, placeNews, placeFeedShots, placeFeedVideos, placeFriends,
+    onFriendOut, onFriendOver, onFriendsSignIn, onRowCapsule, onRowPage, placeEmptyFeed, placeFacts, placeFeedAchAll, placeFeedEvents, placeFeedGroups, placeNews, placeFeedShots, placeFeedVideos, placeFriends,
     placeGameHero, placeGameName,
     placeHeadingLinks, placeLinks, onFeedMenu, sizeStatOpen, stopFeedTools,
     placeHideCommunity, placeLabels, placeLeftCards, placeMoreNames, placePostBox, onPostFocus, onPostKey, onPostPress,
@@ -158,6 +158,7 @@
       ['load', onLogoLoad], ['error', onLogoLoad], ['load', onRevealLoad], ['error', onRevealLoad],
       ['click', onEmoClick], ['focusin', onPostFocus], ['pointerdown', onPostPress], ['keydown', onPostKey],
       ['click', onCommentPill], ['click', onRowPage], ['click', onFriendsSignIn], ['contextmenu', onFeedMenu],
+      ['mouseover', onFriendOver], ['mouseout', onFriendOut], ['mouseover', onRowCapsule], ['focusin', onRowCapsule],
       ['click', sizeStatOpen], ['keydown', sizeStatOpen],
     ]) document.addEventListener(type, fn, { capture: true, signal });
     document.addEventListener('scroll', onAnyScroll, { capture: true, passive: true, signal });

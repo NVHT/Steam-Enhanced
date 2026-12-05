@@ -555,16 +555,24 @@
   color: var(--se-text-strong);
 }
 
+/* No art of its own (cards.js): the game's header, dimmed, under its short name, two lines at most */
+.se-dlc-tile.se-dlc-noart img {
+  filter: brightness(.35) saturate(.6);
+}
+
 .se-dlc-tile.se-dlc-noart .se-dlc-name {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  padding: var(--se-space-1);
-  box-sizing: border-box;
+  position: absolute;
+  top: 50%;
+  inset-inline: var(--se-space-2);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   font: 600 var(--se-fs-sm)/1.3 var(--se-font);
-  color: var(--se-text-dim);
+  color: var(--se-text-strong);
   text-align: center;
+  text-shadow: 0 1px 6px var(--se-black-60);
+  transform: translateY(-50%);
 }
 
 /*
