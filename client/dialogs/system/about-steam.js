@@ -647,7 +647,7 @@
   const viewOf = new WeakMap();
 
   const build = (dialog) => {
-    const inner = dialog.querySelector(`:scope > .${SE.C.className_className}`);
+    const inner = dialog.querySelector(':scope > .DialogContent_InnerWidth');
     const header = inner?.querySelector(HEADER);
     const body = inner?.querySelector(BODY);
     if (!inner || !header || !body) return;
@@ -668,7 +668,7 @@
   const scan = () => {
     for (const view of [...views]) if (!view.dialog.isConnected) view.destroy();
     for (const dialog of document.querySelectorAll(DIALOG)) {
-      const inner = dialog.querySelector(`:scope > .${SE.C.className_className}`);
+      const inner = dialog.querySelector(':scope > .DialogContent_InnerWidth');
       if (dialog.hasAttribute(BUILT) && inner?.querySelector(':scope > .se-about-hero')) continue;
       build(dialog);
     }

@@ -172,7 +172,7 @@
     const container = header.parentElement;
     const info = container?.querySelector(`:scope > ${C.info}`);
     const input = container?.querySelector(`${C.input}, ${C.input} input`);
-    const field = input?.closest(`.${SE.C.className_className3}`);
+    const field = input?.closest('.DialogInput_Wrapper');
     if (!container || !input || !field) return null;
     const nodes = [];
 

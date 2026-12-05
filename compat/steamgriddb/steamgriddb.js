@@ -83,7 +83,7 @@
   }
 
   function pasteChip(input) {
-    const wrap = input.closest(`.${SE.C.className_className3}`);
+    const wrap = input.closest('.DialogInput_Wrapper');
     if (!wrap || wrap.querySelector(':scope > .se-sgdb-paste')) return;
     const chip = SE.el('button', 'se-sgdb-paste', 'Paste');
     chip.type = 'button';

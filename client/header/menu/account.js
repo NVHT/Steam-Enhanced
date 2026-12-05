@@ -100,7 +100,7 @@
   function resolveRenameDialog() {
     live.renameDialogOpener ||= SE.findModule('steam-menu:rename-dialog', (source, id, req) => {
       const marker = source.indexOf('"ChangePersonaDialog"');
-      if (marker < 0 || !source.includes(C.className_className5)) return null;
+      if (marker < 0 || !source.includes('Dialog_ChangePersonaName')) return null;
       const declaration = source.slice(source.lastIndexOf('function ', marker), marker);
       const local = /^function\s+([\w$]+)\s*\(/.exec(declaration)?.[1];
       const exports = req(id);
@@ -117,7 +117,7 @@
 
   function findNativeRenameMenu() {
     return SE.findModule('steam-menu:rename-menu', (source, id, req) => {
-      if (!source.includes(C.className_className5) || !source.includes('setPersonaNameEresultCallback')) return null;
+      if (!source.includes('Dialog_ChangePersonaName') || !source.includes('setPersonaNameEresultCallback')) return null;
       return Object.values(req(id) || {}).find((value) => {
         if (typeof value !== 'function') return false;
         const body = Function.prototype.toString.call(value);

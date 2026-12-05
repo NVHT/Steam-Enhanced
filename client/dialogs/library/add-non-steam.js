@@ -403,7 +403,7 @@
     const isHidden = (row) => hideHelpers && !!rowInfo.get(row)?.helper && !isSelected(row);
     const shown = (row) => (view === 'all' || isSelected(row)) && !isHidden(row);
     const shownRows = () => rows().filter(shown);
-    const searchInput = () => root.querySelector(`:scope > .${SE.C.className_className3} input`);
+    const searchInput = () => root.querySelector(':scope > .DialogInput_Wrapper input');
     const addButton = () =>
       footer?.querySelector(':scope > button.Primary') ?? footer?.querySelector(':scope > button:nth-last-of-type(2)');
 
@@ -416,7 +416,7 @@
     };
 
     const clearSearch = async () => {
-      const clear = root.querySelector(`:scope > .${SE.C.className_className3} .${SE.C.className_className2}`);
+      const clear = root.querySelector(':scope > .DialogInput_Wrapper .DialogInput_ClearAction');
       if (!clear) return false;
       clear.click();
       await nextFrame();

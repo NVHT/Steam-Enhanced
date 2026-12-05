@@ -142,7 +142,7 @@
       const box = row.querySelector('.DialogCheckbox');
       const count = row.querySelector(`.${C.AppCount}`);
       const name =
-        row.querySelector(`.${C.ViewName}`) || row.querySelector(`.${C.className_className4} > span`);
+        row.querySelector(`.${C.ViewName}`) || row.querySelector('.DialogToggle_Label > span');
       SE.attr(box, PART, 'box');
       SE.attr(name, PART, 'name');
       SE.attr(count, PART, 'count');
