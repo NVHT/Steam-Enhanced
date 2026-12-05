@@ -298,8 +298,6 @@
       unbindTips();
       live.linksMenu?.release();
       live.linksMenu = undefined;
-      live.collMenu?.release();
-      live.collMenu = undefined;
       live.linkTips?.destroy();
       live.linkTips = undefined;
       clearTimeout(live.loadingLook);

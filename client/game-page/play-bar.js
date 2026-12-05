@@ -118,7 +118,7 @@
    * Size on Disk's stat (the plugin's, compat/steam-size-on-disk): Last Played's component with an
    * icon, not clickable. Steam's Cloud Status is built the same, in its container and button
    * (ClickablePlayBarItem); ProtonDB Library Badges' is marked .pdb-stat-icon. Clicked, it opens
-   * the game's Installed Files in Game Properties (its size, Browse, Verify), lit like Collection.
+   * the game's Installed Files in Game Properties (its size, Browse, Verify), lit when hovered.
    */
   const LAST_PLAYED = C.LastPlayed;
   const SIZE_ICONS = [C.PlaytimeIcon, C.PlaytimeIconForced];
@@ -238,59 +238,7 @@
       const played = last >= 31536000 ? SE.day(last, { recent: true }) : 'Never';
       scStat(row, 'played', 'Last played', shortcut && !minutes ? played : '');
       scStat(row, 'program', 'Program', path.split(/[\\/]/).pop(), path);
-      placeCollection(row, props?.overview.appid);
     }
-  }
-
-  /*
-   * The game's collection as a stat (Collection over its name; in several, the first and "+2",
-   * every name in the tip), in place of Steam's pills on the banner (hidden: overview.css). Read
-   * as Steam's pills are, from its collection store: Hidden alone for a hidden game, else the
-   * user's own collections holding it. Clicked, it opens the collection; in several, a menu of them.
-   */
-  let collectionStore = null;
-  function collectionsOf(appid) {
-    collectionStore ||= SE.global('collectionStore');
-    const store = collectionStore;
-    if (!store || appid == null) return [];
-    if (store.BIsHidden?.(appid)) return [{ id: 'hidden', name: 'Hidden' }];
-    return [...(store.userCollections || [])]
-      .filter((c) => !store.BIsSystemCollectionId?.(c.id) && c.apps?.has(appid))
-      .map((c) => ({ id: c.id, name: c.displayName }));
-  }
-
-  const openCollection = (event) => {
-    if (event.type === 'keydown' && event.key !== 'Enter') return;
-    const el = event.currentTarget;
-    const list = el.__seColls || [];
-    const open = ({ id }) => SE.navigate(`/library/collection/${encodeURIComponent(id)}`);
-    if (list.length < 2 || !SE.layer?.menu) {
-      if (list.length) open(list[0]);
-      return;
-    }
-    ns.toggleMenu('collMenu', el, () => list.map((c) => ({ label: c.name, icon: '--se-icon-folder', run: () => open(c) })));
-  };
-  const linked = new WeakSet();
-
-  function placeCollection(row, appid) {
-    const list = SE.run(() => collectionsOf(appid)) || [];
-    const more = list.length - 1;
-    const el = scStat(
-      row,
-      'collection',
-      more > 0 ? 'Collections' : 'Collection',
-      list.length ? `${list[0].name}${more > 0 ? ` +${more}` : ''}` : '',
-      more > 0 ? list.map((c) => c.name).join(', ') : '',
-    );
-    if (!el) return;
-    el.__seColls = list;
-    SE.attr(el, 'role', more > 0 ? 'button' : 'link');
-    SE.attr(el, 'aria-haspopup', more > 0 ? 'menu' : null);
-    if (linked.has(el)) return;
-    linked.add(el);
-    el.tabIndex = 0;
-    el.addEventListener('click', openCollection);
-    el.addEventListener('keydown', openCollection);
   }
 
   /*

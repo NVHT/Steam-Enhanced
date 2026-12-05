@@ -1,5 +1,5 @@
 /*
- * Game page › overview: About, the featured news card, the banner's collection pills (hidden)
+ * Game page › overview: About, the featured news card, the banner's collection tags
  * and the review prompt.
  * Game page styles load in client/loader.js's order.
  */
@@ -527,13 +527,61 @@
 }
 
 /*
- * The collection pills in the banner's corner (HeaderFeatures, which holds only them): the game's
- * collection is a stat in the play bar instead (client/game-page/play-bar.js).
- * !important: Steam's Focusable sets its own display (sp.css)
+ * The game's collections: Steam's own tags (one per collection, each opening it), in the banner's
+ * top-right corner (HeaderFeatures), as frosted tags with a folder mark.
+ * !important: Steam's HeaderFeatures place and its InCollection box (sp.css)
  */
 ._2b6WkTnmJxMuX1biL7aS3C {
   /* HeaderFeatures */
-  display: none !important;
+  top: 18px !important;
+  inset-inline-end: 20px !important;
+}
+
+._1HS4twEHtDJ_8MWgJT4VBd {
+  /* InCollection */
+  box-sizing: border-box;
+  display: inline-flex !important;
+  align-items: center;
+  gap: var(--se-space-2);
+  height: 30px;
+  margin: 0 0 var(--se-space-1) var(--se-space-1) !important;
+  padding: 0 var(--se-space-3) !important;
+  border: 0 !important;
+  border-radius: var(--se-radius-pill) !important;
+  background: var(--se-chip) !important;
+  backdrop-filter: var(--se-blur-chip);
+  color: var(--se-text) !important;
+  font-size: var(--se-fs-base) !important;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none !important;
+  cursor: pointer;
+}
+
+._1HS4twEHtDJ_8MWgJT4VBd::before {
+  content: '';
+  flex: none;
+  width: var(--se-icon-md);
+  height: var(--se-icon-md);
+  background: currentColor;
+  -webkit-mask: var(--se-icon-folder) center / contain no-repeat;
+  mask: var(--se-icon-folder) center / contain no-repeat;
+}
+
+._1HS4twEHtDJ_8MWgJT4VBd:hover {
+  background: var(--se-chip-hover) !important;
+  color: var(--se-text-strong) !important;
+}
+
+._1HS4twEHtDJ_8MWgJT4VBd:focus-visible {
+  /* Steam's own element: its own ring (core/motion.css's is for theme controls) */
+  outline: var(--se-focus-outline);
+  outline-offset: var(--se-focus-offset);
+}
+
+._1HS4twEHtDJ_8MWgJT4VBd._3-M9bcTzYOSRoajtIRDbka {
+  /* InHidden: the game is in Hidden */
+  color: var(--se-text-muted) !important;
 }
 
 /*

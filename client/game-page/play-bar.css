@@ -228,30 +228,19 @@
   --se-stat-icon: var(--se-icon-folder);
 }
 
-/*
- * The game's collection (a link to it) and Size on Disk (Installed Files) (play-bar.js): lit and
- * pressed as Steam's clickable stats
- */
-._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA[data-se-sc="collection"] {
-  --se-stat-icon: var(--se-icon-folder);
-}
-
-._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA[data-se-sc="collection"],
+/* Size on Disk (Installed Files) (play-bar.js): lit and pressed as Steam's clickable stats */
 ._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA[data-se-stat="size"] {
   cursor: pointer;
 }
 
-._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA[data-se-sc="collection"]:hover::before,
 ._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA[data-se-stat="size"]:hover::before {
   background: var(--se-accent);
 }
 
-._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA[data-se-sc="collection"]:active,
 ._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA[data-se-stat="size"]:active {
   transform: scale(var(--se-press-scale));
 }
 
-._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA[data-se-sc="collection"]:focus-visible,
 ._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA[data-se-stat="size"]:focus-visible {
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);
