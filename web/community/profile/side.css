@@ -9,6 +9,17 @@ html.se-community-profile .responsive_status_info {
   margin: 0 !important;
 }
 
+/* VAC and game bans (profilev2.css .profile_ban_status, Steam's red and 32px margin) */
+html.se-community-profile .profile_ban_status {
+  margin: 0 !important;
+  color: var(--se-danger) !important;
+  font: var(--se-type-body) !important;
+}
+
+html.se-community-profile .profile_ban_status .profile_ban_info {
+  color: var(--se-text-muted) !important;
+}
+
 html.se-community-profile .profile_in_game {
   --se-status: var(--se-status-offline);
   position: relative;

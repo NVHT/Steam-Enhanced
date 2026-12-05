@@ -162,8 +162,12 @@ html.se-community-profile .se-profile-seg .se-duo {
     display: none !important;
   }
 
-  /* The status pill carries this, unless it offers Join Game */
-  html.se-community-profile div.profile_page[data-se-status] .responsive_status_info:not(:has(.profile_in_game_joingame)) {
+  /* The status pill carries this, unless it offers Join Game; a ban record (inside it) stays */
+  html.se-community-profile div.profile_page[data-se-status] .responsive_status_info:not(:has(.profile_in_game_joingame, .profile_ban_status)) {
+    display: none !important;
+  }
+
+  html.se-community-profile div.profile_page[data-se-status] .responsive_status_info:not(:has(.profile_in_game_joingame)) .profile_in_game {
     display: none !important;
   }
 }
