@@ -367,6 +367,7 @@
   }
 
   P.list = {
+    appOfRow, // a row's game (collections-preview.js)
     collection,
     table,
     cell,

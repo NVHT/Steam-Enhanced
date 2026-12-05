@@ -13,7 +13,8 @@
   window.__seShelfHover?.destroy();
   const { C } = SE;
 
-  const COVER = `.${C.LibraryItemBox}`;
+  // Not a Downloads row's art (InDownloads): the row already says what the card would
+  const COVER = `.${C.LibraryItemBox}:not(.${C.InDownloads})`;
   const gameCard = () => window.__seHomeStageParts?.gameCard;
 
   let still = true; // the pointer has moved since the last scroll or choice

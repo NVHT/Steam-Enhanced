@@ -28,9 +28,9 @@
 
   // A cover in Grid or Wide view, a row in List view
   const COVER = `[data-se-cpage="collection"] .${C.LibraryItemBox}, [data-se-cpage="collection"] .se-clist-row[data-app]`;
-  // A List row is the theme's, with no React props: its game by its appid
-  const gameOf = (node) =>
-    node.dataset.app ? SE.run(() => SE.appStore()?.GetAppOverviewByAppID(Number(node.dataset.app))) : appOf(node);
+  // A List row is the theme's, with no React props: its game by its appid (collections-list.js,
+  // listed after this file)
+  const gameOf = (node) => (node.dataset.app ? P.list?.appOfRow(node) : appOf(node));
   const HEADER = '[data-se-cbanner="collection"]';
   const RENAMING = `input.${C.CollectionName}`;
   const ON = 'data-se-preview';

@@ -333,8 +333,9 @@
     SE.attr(live.stage, 'data-se-hs-idle', idle ? '' : null);
     const shown = stageSettings().nav === 'none' ? live.apps.length : stripCount();
     // The pointer left over the stage holds the game, but not at rest: it's only lying there.
-    // Focus inside it always holds: a keyboard on Play would launch the next game otherwise
-    if (idle || (hovering && !ns.restSeconds?.()) || live.stage.contains(document.activeElement) || shown < 2) return;
+    // A keyboard's focus inside it always holds: Enter on Play would launch the next game otherwise
+    // (only the keyboard's: a thumbnail clicked keeps the focus, and held the stage until a click elsewhere)
+    if (idle || (hovering && !ns.restSeconds?.()) || live.stage.querySelector(':focus-visible') || shown < 2) return;
     select((live.selected + 1) % shown);
   }
 
