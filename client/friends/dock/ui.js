@@ -181,24 +181,29 @@
   const steamFriendMenuFn = () =>
     exportBySource('friends-dock:friend-menu', ['bForcePopup', 'browserContext:'], (s) =>
       s.includes('bForcePopup') && /browserContext:[\w$]+,context:[\w$]+,friend:[\w$]+,ownerWindow:/.test(s));
-  // The friends UI's browser context for a window (what Steam's rows hand the friend menu)
+  // The friends UI's browser context for a window (what Steam's rows hand the friend menu): the
+  // getter, not the setter beside it in the same module (`win.__FriendsUIBrowserContext = …`,
+  // which threw here, so the rail fell back to the theme's short menu)
   const browserContextFn = () =>
-    exportBySource('friends-dock:browser-context', ['__FriendsUIBrowserContext'], (s) => s.includes('__FriendsUIBrowserContext'));
+    exportBySource('friends-dock:browser-context-get', ['__FriendsUIBrowserContext'], (s) =>
+      s.includes('__FriendsUIBrowserContext') && !/__FriendsUIBrowserContext\s*=/.test(s));
 
   /*
    * A friend's menu: Steam's own (Voice, Favorite, Manage, Trading...; drawn in the theme's look by
-   * client/friends/friend-menu.js), opened as a friends list row opens it, from a right-click in
-   * this window. A right-click elsewhere (a friend card's window), or Steam's pieces not found:
-   * the theme's short menu (Message, Profile, the game they play)
+   * client/friends/friend-menu.js), opened as a friends list row opens it, from the right-click's
+   * own window (the rail's, or a flyout's popup window: Steam's context-menu windows, which may
+   * carry no browser context of their own, so the main window's). No right-click event, or Steam's
+   * pieces not found: the theme's short menu (Message, Profile, the game they play)
    */
   function friendMenu(id, x, y, event) {
     const f = ns.findFriend(id);
     if (!f) return;
-    const show = event?.view === window ? steamFriendMenuFn() : null;
+    const view = event?.view;
+    const show = view ? steamFriendMenuFn() : null;
     const contextOf = show && browserContextFn();
     if (show && contextOf) {
       try {
-        show(contextOf(window), {}, f, event);
+        show(contextOf(view.__FriendsUIBrowserContext ? view : window), {}, f, event);
         return;
       } catch { /* Steam's menu threw (its pieces changed): the theme's below */ }
     }
@@ -236,14 +241,29 @@
   const leaveGroupFn = () =>
     exportBySource('friends-dock:leave-group', ['#Chat_Actions_LeaveChatRoomGroup_Confirm'], (s) => s.includes('LeaveChatRoomGroup_Confirm'));
 
+  // Steam's own group chat menu (sp.js: show(event, group, context), the browser context read from
+  // the event), found once by its source: the props it hands the menu
+  const steamGroupMenuFn = () =>
+    exportBySource('friends-dock:group-menu', ['BIsClanChatRoom', 'onSelected:this.LeaveChatRoomGroup'], (s) =>
+      s.includes('BIsClanChatRoom') && /group:[\w$]+,clan:[\w$]+,context:[\w$]+,ownerWindow:/.test(s));
+
   /*
-   * A group chat's menu: Open, Favorite or Unfavorite (Steam's favorites, { chat }), Leave in red
-   * through Steam's own confirm (no row when that can't be found: a group is never left unasked)
+   * A group chat's menu: Steam's own (as the friends list opens it, so the expanded dock's and the
+   * rail's are one), from a right-click in this window. Elsewhere, or Steam's piece not found, the
+   * theme's: Open, Favorite or Unfavorite (Steam's favorites, { chat }), Leave in red through
+   * Steam's own confirm (no row when that can't be found: a group is never left unasked)
    */
-  function groupMenu(id, x, y) {
+  function groupMenu(id, x, y, event) {
     const a = app();
     const g = ns.findGroup(id);
     if (!a || !g) return;
+    const show = event?.view === window ? steamGroupMenuFn() : null;
+    if (show) {
+      try {
+        show(event, g, {});
+        return;
+      } catch { /* Steam's menu threw (its pieces changed): the theme's below */ }
+    }
     const favorites = run(() => a.FriendStore.FavoritesStore);
     const favorite = Boolean(run(() => favorites.BIsFavorited({ chat: g })));
     const items = [
@@ -266,11 +286,38 @@
     showMenu(items, x, y);
   }
 
+  // Steam's game menu in the friends list (the game's art, friends playing, Store Page, Community
+  // Hub: show(browserContext, appid, event), what a friend's in-game icon opens), found once by its
+  // source: the props it hands the menu
+  const steamGameMenuFn = () =>
+    exportBySource('friends-dock:game-menu', ['OnShowGameIconContextMenu'], (s) =>
+      /browserContext:[\w$]+,appid:[\w$]+,ownerWindow:/.test(s));
+
+  /*
+   * A game's right-click (a rail tile, the theme list's game row, a flyout's head): Steam's friends
+   * list game menu, as the expanded dock opens it. Steam's piece not found: the Library's game menu
+   * (SE.openGameMenu), for a game in your library. A non-Steam game (no appid) has none.
+   */
+  function gameMenu(key, event) {
+    const appid = Number(state.data?.games.find((g) => g.key === key)?.appid) || 0;
+    if (!appid) return;
+    const show = steamGameMenuFn();
+    const contextOf = show && browserContextFn();
+    if (show && contextOf) {
+      try {
+        show(contextOf(event.view?.__FriendsUIBrowserContext ? event.view : window), appid, event);
+        return;
+      } catch { /* Steam's menu threw (its pieces changed): the Library's below */ }
+    }
+    const app = run(() => SE.appStore()?.GetAppOverviewByAppID(appid));
+    if (app) SE.openGameMenu?.(app, event);
+  }
+
   // A right-click on a friend or a group: its menu at (x, y), main-window pixels (event: the
-  // right-click, when it came in this window)
+  // right-click)
   function rowMenu(row, x, y, event) {
     if (row.dataset.friend) friendMenu(row.dataset.friend, x, y, event);
-    else groupMenu(row.dataset.group, x, y);
+    else groupMenu(row.dataset.group, x, y, event);
   }
 
   // Rows are divs with role=button: Enter and Space press them, as on a button.
@@ -316,12 +363,16 @@
       card.addEventListener('mouseleave', () => hideFly());
       card.addEventListener('click', openFlyRow);
       card.addEventListener('contextmenu', (event) => {
-        const row = event.target.closest('[data-friend], [data-group]');
-        if (!row) return;
+        // Never Chromium's own menu (Back, View page source...) in the card's window
         event.preventDefault();
-        // Menus are placed in main-window pixels: the card's corner there, plus the point in it.
-        const box = card.getBoundingClientRect();
-        rowMenu(row, right - box.width + event.clientX - box.left, top + event.clientY - box.top);
+        const row = event.target.closest('[data-friend], [data-group]');
+        if (row) {
+          // The theme's menu is placed in main-window pixels: the card's corner there, plus the point in it
+          const box = card.getBoundingClientRect();
+          rowMenu(row, right - box.width + event.clientX - box.left, top + event.clientY - box.top, event);
+        } else if (event.target.closest('.se-fd-flyhead')) {
+          gameMenu(entry.key, event);
+        }
       });
     });
     return true;
@@ -443,11 +494,16 @@
   }
 
   function onContext(e) {
-    const row = e.target.closest?.('[data-friend], [data-group]');
-    if (!row || ns.steamHost.contains(row) || !(ns.dock.contains(row) || ns.fly.contains(row))) return;
+    // A game: its tile or row, or the head of the flyout showing its players
+    const head = e.target.closest?.('.se-fd-flyhead') && ns.fly.contains(e.target) ? ns.fly.dataset.key : '';
+    const row = e.target.closest?.('[data-friend], [data-group], [data-game]');
+    if (row && ns.steamHost.contains(row)) return; // Steam's own list: its own menus
+    const game = row?.dataset.game || (head && !head.startsWith('more:') ? head : '');
+    if (!game && (!row || !(ns.dock.contains(row) || ns.fly.contains(row)))) return;
     e.preventDefault();
     e.stopPropagation();
-    rowMenu(row, e.clientX, e.clientY, e);
+    if (game) gameMenu(game, e);
+    else rowMenu(row, e.clientX, e.clientY, e);
   }
 
   live.frame = 0;
