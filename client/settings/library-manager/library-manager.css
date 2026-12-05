@@ -66,6 +66,21 @@ html[data-se-lm-window] .MillenniumDesktopSidebar_Overlay:not(#se-none) {
   display: none !important;
 }
 
+/* The head moves the window, as Steam's title strip under it did; its buttons stay buttons */
+html[data-se-lm-window] .se-lmx-head {
+  -webkit-app-region: drag;
+}
+
+html[data-se-lm-window] .se-lmx-head button {
+  -webkit-app-region: no-drag !important; /* !important: the head's drag above */
+}
+
+/* Steam's title bar under the head (its drag strip and close): its strip took the head's buttons'
+   clicks as a drag, and the head's Close closes the window */
+html[data-se-lm-window] .TitleBar {
+  display: none !important; /* !important: Steam's title bar rules (sp.css) */
+}
+
 /* Millennium's own title row: the window's head takes its place */
 .MillenniumDesktopSidebar[data-se-lmx] > .MillenniumDesktopSidebar_Title {
   display: none !important;

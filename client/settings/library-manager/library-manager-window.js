@@ -24,10 +24,12 @@
     const el = document.querySelector('.MillenniumDesktopSidebar');
     for (let fiber = SE.liveFiber(el), depth = 0; fiber && depth < 10; fiber = fiber.return, depth++) {
       const value = fiber.memoizedProps?.value;
-      if (!fiber.type?._context || typeof value?.openMenu !== 'function' || !('isOpen' in value)) continue;
+      // The provider's type: its context (React 19), or an object holding it (older React)
+      const context = fiber.type?._context || (fiber.type?.$$typeof && fiber.type);
+      if (!context || typeof value?.openMenu !== 'function' || !('isOpen' in value)) continue;
       const drawer = fiber.child?.type;
       const state = fiber.return?.type;
-      return typeof drawer === 'function' && typeof state === 'function' ? { context: fiber.type._context, drawer, state } : null;
+      return typeof drawer === 'function' && typeof state === 'function' ? { context, drawer, state } : null;
     }
     return null;
   }
