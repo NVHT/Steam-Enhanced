@@ -387,14 +387,14 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._5wILZhsLODVwGfcJ0hK
 }
 
 /*
- * Downloads: a ring around the icon instead of a bar. An SVG arc (client/header/header-actions.js)
- * from twelve o'clock, with rounded ends over a faint track, eased between updates.
+ * Downloads: a ring around the icon instead of a bar. An SVG line round a rounded square's edge
+ * (client/header/header-actions.js) from top centre, with rounded ends over a faint track, eased
+ * between updates: the scroll-to-top button's edge trace.
  */
 html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-header-action .se-download-progress {
   inset: 4px;
   width: auto;
   height: auto;
-  border-radius: 50%;
   overflow: visible;
   background: none;
 }
@@ -408,10 +408,9 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-download-ring {
   width: 100%;
   height: 100%;
   overflow: visible;
-  transform: rotate(-90deg);
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-download-ring circle {
+html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-download-ring path {
   fill: none;
   stroke-width: 2.5;
 }

@@ -20,6 +20,11 @@
   const STATUS_COLUMN = `.${C.StatusIcon}`;
   const LABEL_SELECTOR = `.${C.DownloadProgress}`;
   const ICON_CLASS = 'se-gl-status';
+  // A download's progress round the icon's edge (game-list.css), from top centre, clockwise
+  const EDGE = 'M50 6H75A19 19 0 0 1 94 25V75A19 19 0 0 1 75 94H25A19 19 0 0 1 6 75V25A19 19 0 0 1 25 6Z';
+  const TRACE =
+    '<svg class="se-gl-trace" viewBox="0 0 100 100" aria-hidden="true">' +
+    `<path class="se-gl-trace-track" d="${EDGE}"/><path class="se-gl-trace-value" d="${EDGE}" pathLength="100"/></svg>`;
   const COUNT_RE = /\(\s*([\d.,\s]+?(?:\s*\/\s*[\d.,\s]+?)?)\s*\)/;
   const LEAF_COUNT_RE = new RegExp(`^${COUNT_RE.source}$`);
 
@@ -74,6 +79,7 @@
       icon.className = ICON_CLASS;
       icon.setAttribute('role', 'img');
       icon.setAttribute('data-se-tip-dir', 'top');
+      icon.innerHTML = TRACE;
       column.appendChild(icon);
     }
     SE.mark(icon, 'data-se-state', status.state);

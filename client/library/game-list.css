@@ -133,7 +133,8 @@
 /*
  * Row status (.se-gl-status, client/library/game-list.js): icon only, in the same 18 px slot
  * as the friends glyph and after it; hovering shows Steam's words as a tooltip.
- *   downloading: a progress ring (--se-dl-pct) around a down arrow, in the accent
+ *   downloading: a down arrow in the accent, its edge traced by --se-dl-pct (a rounded square,
+ *                as the scroll-to-top button's)
  *   queued:      a clock, in the accent, quieter
  *   running:     a play triangle on a soft green tile that breathes
  */
@@ -163,12 +164,35 @@
   pointer-events: none;
 }
 
-.se-gl-status[data-se-state="downloading"]::before {
+/*
+ * The trace (game-list.js adds it to every icon; shown while downloading). Its box is 100 units
+ * and the path's pathLength 100, so --se-dl-pct, a percentage, is the share of the edge drawn.
+ */
+.se-gl-trace {
+  display: none;
+  grid-area: 1 / 1;
   width: 16px;
   height: 16px;
-  border-radius: 50%;
-  background: conic-gradient(currentColor var(--se-dl-pct, 0%), var(--se-white-14) 0);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  overflow: visible;
+  fill: none;
+  pointer-events: none;
+}
+
+.se-gl-status[data-se-state="downloading"] > .se-gl-trace {
+  display: block;
+}
+
+.se-gl-trace path {
+  stroke-width: 12;
+}
+
+.se-gl-trace-track {
+  stroke: var(--se-white-14);
+}
+
+.se-gl-trace-value {
+  stroke: currentColor;
+  stroke-dasharray: var(--se-dl-pct, 0%) 100;
 }
 
 .se-gl-status[data-se-state="downloading"]::after {

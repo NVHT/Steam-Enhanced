@@ -160,10 +160,12 @@
     bar.setAttribute('aria-label', 'Download progress');
     bar.setAttribute('aria-valuemin', '0');
     bar.setAttribute('aria-valuemax', '100');
+    // The ring traces a rounded square's edge from top centre, clockwise (pathLength: even speed)
+    const edge = 'M20 2H31A7 7 0 0 1 38 9V31A7 7 0 0 1 31 38H9A7 7 0 0 1 2 31V9A7 7 0 0 1 9 2Z';
     bar.innerHTML =
       '<svg class="se-download-ring" viewBox="0 0 40 40" aria-hidden="true">' +
-      '<circle class="se-download-ring-track" cx="20" cy="20" r="18"/>' +
-      '<circle class="se-download-ring-value" cx="20" cy="20" r="18" pathLength="100"/>' +
+      `<path class="se-download-ring-track" d="${edge}"/>` +
+      `<path class="se-download-ring-value" d="${edge}" pathLength="100"/>` +
       '</svg>';
     return bar;
   }
