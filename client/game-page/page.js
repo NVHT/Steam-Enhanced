@@ -76,13 +76,19 @@
       btn.__seSc = null;
       return;
     }
-    setProgress(btn, sc.scrollTop, sc.scrollHeight - sc.clientHeight);
+    // Every read before the first write (the ring's): a read after it paid a style pass
+    const top = sc.scrollTop;
+    const max = sc.scrollHeight - sc.clientHeight;
     const wrap = btn.parentElement;
-    if (!wrap) return;
-    anchorWrap(wrap);
+    if (!wrap) {
+      setProgress(btn, top, max);
+      return;
+    }
+    anchorWrap(wrap); // its one mark, once per wrapper, before its place is read
     const o = wrap.getBoundingClientRect();
     const r = sc.getBoundingClientRect();
     const bar = sc.offsetWidth - sc.clientWidth;
+    setProgress(btn, top, max);
     setVar(btn, '--se-top-x', `${Math.round(r.right - o.left - bar - 48 - 20)}px`);
     setVar(btn, '--se-top-y', `${Math.round(Math.min(r.bottom, innerHeight) - o.top - 48 - 20)}px`);
   }
@@ -145,9 +151,12 @@
   function placeAfterLayout(t) {
     const wait = SE.afterLayout(t, () => {
       live.layoutWaits.delete(wait);
+      // Read before placeScrolled writes the ring: read after, it forced a style pass of all Steam
+      // had changed (up to ~47 ms a settle on a long feed)
+      const atTop = live.bandStale && t.isConnected && t.scrollTop === 0;
       placeScrolled(t);
       // Back at the top with the band's size skipped while scrolled (layout.js)
-      if (live.bandStale && t.isConnected && t.scrollTop === 0) ns.refitBand?.();
+      if (atTop) ns.refitBand?.();
     });
     live.layoutWaits.add(wait);
   }

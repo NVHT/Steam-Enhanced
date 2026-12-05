@@ -30,6 +30,8 @@
   // The info card's own box: InnerContainer (the cover, Description, Stats, Features) and, beside
   // it, Steam's notes about how the game runs (a shortcut's explanation, Steam Play's tool)
   const INFO = `:scope > .${C.AppGameInfoContainer} > .${C.ConciseContainer_Container}`;
+  // What the band holds, for a resized element (fit): the info card's pieces, How Long To Beat
+  const BAND_PIECE = `.${C.AppGameInfoContainer} > .${C.ConciseContainer_Container}, .se-hltb-card`;
   const NAME = `.${C.ConciseContainer_Name}`;
 
   const NAMES = new Set([
@@ -197,7 +199,15 @@
    * the one shown. Sizes change only through the observer (it reports each piece once on observe).
    */
   function fit(entries) {
-    const bands = bandReads();
+    // The band is measured only when what resized can move it: its own pieces, How Long To Beat,
+    // or a frame (the scroll box, the hero, the play bar); none: refitBand. The feed's cards below
+    // resize all through a scroll, and a read each time cost ~15 ms/s
+    const moved = !entries.length || entries.some((e) => frames.has(e.target) || e.target.closest(BAND_PIECE));
+    writeBands(moved ? bandReads() : []);
+    fitPieces(entries);
+  }
+
+  function fitPieces(entries) {
     for (const entry of entries) {
       if (frames.has(entry.target)) {
         keepBarHeight(entry);
@@ -218,6 +228,9 @@
         setVar(half, '--se-pair-h', `${Math.ceil(tall)}px`);
       }
     }
+  }
+
+  function writeBands(bands) {
     let changed = false;
     for (const [c, h, gap] of bands) {
       const narrow = !gap;

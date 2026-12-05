@@ -115,6 +115,15 @@
   transition-delay: var(--se-gp-step, var(--se-dur-long));
 }
 
+/*
+ * The logo drawn once page-reveal.js has it loaded (data-se-logo-in), not at Steam's Loaded class
+ * (sp.css TitleLogo display: none until then): on a revisit Steam's load handler runs ~0.3 s later
+ */
+._2gZXhRmKUk68pA28-5ZmGQ img._3NBxSLAZLbbbnul8KfDFjw[data-se-logo-in] {
+  /* AppDetailsOverviewPanel_Header TitleLogo */
+  display: inline-block;
+}
+
 ._2gZXhRmKUk68pA28-5ZmGQ[data-se-art-wait] ._1IX7FPSY9Jb82KhBVBSkZa,
 ._2gZXhRmKUk68pA28-5ZmGQ[data-se-logo-wait] ._2Eh7Soh97QONu_grMi2m66,
 ._27RcNu8aXKBpYkHcNNrt-X > ._1U7LKpx70kEsz3jJwAFOi-[data-se-bar-wait],

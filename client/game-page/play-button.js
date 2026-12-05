@@ -194,9 +194,12 @@
     SE.attr(container, 'data-se-pb-ring', ring ? '' : null);
     SE.cssVar(icon, '--se-pb-at', ring ? status.at : null);
     const box = textBox(button);
-    SE.setText(box.firstChild, label);
-    if (box.lastChild.textContent !== value) {
-      box.lastChild.textContent = value;
+    SE.setText(box.querySelector(`:scope > .${FACE}-label`), label);
+    // By its class: the tip's own node goes last in the box (SE.nativeTips), and read as the value
+    // it never matched, so every pass rewrote the tip, and its change ran the next pass (~8 a second)
+    const valueEl = box.querySelector(`:scope > .${FACE}-value`);
+    if (valueEl.textContent !== value) {
+      valueEl.textContent = value;
       tipLong(box, value, !container.closest(IN_PAGE));
     }
     // Appended last: React inserts its own children before ours

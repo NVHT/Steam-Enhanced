@@ -2,26 +2,25 @@
  * Game page › the page shown in two steps instead of as Steam builds it (layout.css):
  *
  *   the hero  the art (data-se-art-wait) and the logo (data-se-logo-wait) held until both are
- *             loaded and decoded, a bare name until Steam has the game's details (its current
- *             art replaces it then), the logo trimmed (play-bar.js; a game opened before keeps its
+ *             loaded and decoded, the art a bare name until Steam has the game's details (its
+ *             current art replaces it then; a bare logo shows, swapped in place), the logo trimmed (play-bar.js; a game opened before keeps its
  *             trim, so it's at once) and, on an HDR screen, known untagged (core/runtime-art.js);
  *             they fade in together: the logo used to change size as its trim landed
  *   the bar   the play bar held (data-se-bar-wait) until the hero shows
  *   the band  the band and everything under it held (data-se-gp-wait) until the hero shows and
- *             the band can be laid out whole (its fade starts a step after the bar's): the description in, the band measured (layout.js) and, for a game with
- *             achievements, their banner drawn. Steam fills the page in parts over a second or
- *             more; shown as they came, How Long To Beat drew across the page and the cards below
- *             were pushed down as each section landed.
+ *             the band is measured (layout.js) and, for a game known to have achievements, their
+ *             banner drawn (its fade starts a step after the bar's). Steam's info card text isn't
+ *             waited for (~1 s on every visit, revisits too, held the page empty): it fills in
+ *             as it lands.
  *
  * A non-Steam game or mod waits only for what it has: art and a logo of its own, and a plugin's
  * description and achievements (Steam Cartridges); Steam has none for it, and each of those waited
  * out the cap on an empty page.
  *
- * A game seen before this session, at this window's width: its band needn't wait for Steam's info
- * card (~1 s on every visit, revisits too). The card's box keeps the height it had last time
- * (data-se-info-room, layout.css) and its text fades in there once Steam has it; the details it
- * remembers (achievements or none) stand in until Steam's come. warm.js asks for a game's details
- * before its page opens, so a first visit's holds end sooner too.
+ * A game seen before this session, at this window's width: the card's box keeps the height it had
+ * last time (data-se-info-room, layout.css) and its text fades in there once Steam has it; the
+ * details it remembers (achievements or none) stand in until Steam's come. warm.js asks for a
+ * game's details before its page opens, so they come sooner.
  *
  * Nothing to wait for, no wait: art, a logo or a description Steam's data says the game hasn't got
  * ends its hold at once, and the steps' delays go (data-se-quick) after a short wait, or when the hero
@@ -40,6 +39,7 @@
   const LOOK_MS = 150; // between two looks while something is held
   const STAGGER_MS = 250; // the hero shown this long ago: what follows needs no step of its own after it
   const QUICK_MS = 300; // a wait this short: everything shows together
+  const DECODE_MS = 100; // a loaded image's decode waited for at most this long
   const HEADER = `.${C.AppDetailsOverviewPanel_Header}`;
   // The hero itself: Steam's blurred copies come before it and load after it
   const ART = `img.${C.ImgSrc}:not(.${C.ImgBlur})`;
@@ -48,7 +48,6 @@
   const PAGE = `.${C.AppDetailsMain}`;
   const BAR = `${CONTAINER} > .${C.InPage}`;
   const HERO_HELD = '[data-se-art-wait], [data-se-logo-wait]';
-  const HELD = `${HERO_HELD}, [data-se-bar-wait], [data-se-gp-wait]`;
   // Each held box → its holds by mark → [the game it waits for, since, the timer that looks again
   // at the cap, what it waited for at the last look (the profiler's Game pages scenario reads it)]
   live.revealWaits = new Map();
@@ -90,15 +89,18 @@
 
   /*
    * Loaded and decoded: a big hero loaded but not decoded yet paints nothing, so its fade ran over
-   * an empty box and the art popped in a moment later (seen in Steam). Decoded once per address.
+   * an empty box and the art popped in a moment later (seen in Steam). Decoded once per address,
+   * waited for DECODE_MS at most: a 4K hero's decode is redone on every visit, revisits too, and
+   * held the page ~0.4 s more while Steam built it; past that the fade's first steps, near
+   * transparent, cover its end.
    */
-  const decodes = new WeakMap(); // img → { src, done }
+  const decodes = new WeakMap(); // img → { src, done, at }
   function ready(img) {
     if (!loaded(img)) return false;
     const src = img.currentSrc || img.src;
     const last = decodes.get(img);
-    if (last?.src === src) return last.done;
-    const entry = { src, done: false };
+    if (last?.src === src) return last.done || performance.now() - last.at >= DECODE_MS;
+    const entry = { src, done: false, at: performance.now() };
     decodes.set(img, entry);
     img.decode().catch(() => { /* not decodable: shown as it is */ }).then(() => {
       entry.done = true;
@@ -129,7 +131,8 @@
   /*
    * A bare hero or logo name drawn before Steam has the game's details: once they come the current
    * file takes its place at once (Steam, and core/runtime-art.js's refresher), a changed game's art
-   * snapping to other art after it showed (seen in Steam). Held for them; the cap still holds.
+   * snapping to other art after it showed (seen in Steam). The hero is held for them (the cap still
+   * holds); a logo isn't (logoWaitsFor).
    */
   const BARE = /\/\d+\/(?:library_hero\.jpg|logo\.png)(?:[?#]|$)/;
   const bareEarly = (header, img) =>
@@ -138,8 +141,8 @@
   // No art of a kind: none listed, or all tried. Details just in, React can still hold the empty list
   const noArt = (has, given, listed) => has === false && (given?.length > 0 || !(listed?.length > 0));
 
-  // Steam adds the logo after the art and draws it only once it marks it Loaded (display: none
-  // until then, sp.css): it's waited for, unless Steam has none to draw
+  // Steam adds the logo after the art and hides it until it marks it Loaded (display: none,
+  // sp.css): it's waited for, unless Steam has none to draw
   function logoWaitsFor(header) {
     const logo = header.querySelector(LOGO);
     if (!logo) {
@@ -151,8 +154,13 @@
       const listed = run(() => libraryArt().GetLogoImages(overviewOf(appIdOf(header))).rgLogoImages);
       return noArt(has, banner.props.rgLogoImages, listed) ? '' : 'no logo';
     }
-    if (!logo.classList.contains(C.Loaded) || !ready(logo)) return 'logo loading';
-    if (bareEarly(header, logo)) return 'details';
+    // A bare logo isn't held for the details (~1 s): the current one replaces it in place once it's
+    // loaded and, on an HDR screen, untagged (core/runtime-art.js), with nothing hidden between
+    // Steam draws it once it marks it Loaded, in its own load handler: on a revisit that runs ~0.3 s
+    // after the image is in, behind Steam drawing the whole page. Shown once it's in instead
+    // (data-se-logo-in, layout.css)
+    if (!ready(logo)) return 'logo loading';
+    mark(logo, 'data-se-logo-in');
     if (logo.hasAttribute('data-se-hdr-wait')) return 'logo colours';
     return logoSettled(logo) ? '' : 'logo trim';
   }
@@ -212,15 +220,13 @@
     if (ownApp(c)) return ownBandWaitsFor(c);
     const app = appIdOf(c);
     const memo = seenNow(app);
+    // Steam's info card text and the game's details aren't waited for (~1 s on every visit): a game
+    // seen before keeps its card's room, a first visit's band grows as they land
     const inner = c.querySelector(INNER);
-    if (!(inner?.childElementCount > 1) && textComing(app)) {
-      if (!memo || !inner) return 'description';
-      keepRoom(inner, memo.infoH);
-    }
+    if (memo && inner && !(inner.childElementCount > 1) && textComing(app)) keepRoom(inner, memo.infoH);
     if (!live.bandH.has(c)) return 'band size';
     const details = detailsOf(app);
-    if (!details && !memo) return 'details';
-    if (!(details ? details.achievements?.nTotal > 0 : memo.ach) || sectionOff('achievements')) return '';
+    if (!(details ? details.achievements?.nTotal > 0 : memo?.ach) || sectionOff('achievements')) return '';
     return c.querySelector(ACH_SHOWN) ? '' : 'achievements';
   }
 
@@ -259,6 +265,14 @@
     });
   }
 
+  // A hero both of whose holds are let go, for the game it shows now
+  function settledFor(header) {
+    if (header.matches(HERO_HELD)) return false;
+    const holds = live.revealWaits.get(header);
+    const app = appIdOf(header);
+    return holds?.get('data-se-art-wait')?.[0] === app && holds.get('data-se-logo-wait')?.[0] === app;
+  }
+
   function placeReveal() {
     for (const [el, holds] of live.revealWaits) {
       if (el.isConnected) continue;
@@ -267,8 +281,11 @@
     }
     for (const header of document.querySelectorAll(HEADER)) {
       // The art and the logo let go together: one came a moment after the other (the logo over an
-      // empty banner, or the art over a missing logo while its colours were looked at)
-      const logoLeft = logoWaitsFor(header);
+      // empty banner, or the art over a missing logo while its colours were looked at). A hero
+      // already shown for this game isn't looked at: this runs on every change Steam makes to the
+      // page, and the look walks its React tree. Looked at while either is held, so the logo
+      // decodes alongside the art.
+      const logoLeft = settledFor(header) ? '' : logoWaitsFor(header);
       hold(header, 'data-se-art-wait', () => artWaitsFor(header) || logoLeft);
       hold(header, 'data-se-logo-wait', () => (header.hasAttribute('data-se-art-wait') ? 'art' : logoLeft));
       if (header.matches(HERO_HELD)) shownAt.delete(header);
@@ -288,7 +305,17 @@
    * the holds alone are looked at, every LOOK_MS, WAIT_MS at most. A pass only when one lets go.
    */
   let look = 0;
-  const heldCount = () => document.querySelectorAll(HELD).length;
+  // Counted from this part's own holds: SE.art marks a theme image still trying its copies with the
+  // same data-se-art-wait, and Home's lazy ones kept a count of the document's going, the looks
+  // with it, every LOOK_MS while Home was open
+  const heldCount = () => {
+    let held = 0;
+    for (const [el, holds] of live.revealWaits) {
+      if (!el.isConnected) continue;
+      for (const attr of holds.keys()) if (el.hasAttribute(attr)) held++;
+    }
+    return held;
+  };
   function lookAgain() {
     clearTimeout(look);
     look = heldCount() ? setTimeout(() => {

@@ -74,7 +74,22 @@
     return KIND_OF.get(event.eEventType) || 'also';
   }
 
-  const actorOf = (event) => SE.run(() => event.steamIDActor?.GetAccountID?.()) || 0;
+  // Kept per event and per time: every pass visits every entry of every day, and these were most
+  // of what an unchanged entry cost (a 64-bit ID's account, two date formats)
+  const actors = new WeakMap();
+  const actorOf = (event) => {
+    let id = actors.get(event);
+    if (id === undefined) actors.set(event, (id = SE.run(() => event.steamIDActor?.GetAccountID?.()) || 0));
+    return id;
+  };
+  const kept = (format) => {
+    const said = new Map();
+    return (rt) => {
+      let text = said.get(rt);
+      if (text === undefined) said.set(rt, (text = format(rt)));
+      return text;
+    };
+  };
 
   let myId;
   function myAccountId() {
@@ -86,9 +101,9 @@
 
   const startOfDay = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
   const daysAgo = (rt) => Math.round((startOfDay(new Date()) - startOfDay(new Date(rt * 1000))) / 86400000);
-  const clock = (rt) => formatTime(rt, { hour: 'numeric', minute: '2-digit' });
-  const fullDate = (rt) =>
-    formatTime(rt, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const clock = kept((rt) => formatTime(rt, { hour: 'numeric', minute: '2-digit' }));
+  const fullDate = kept((rt) =>
+    formatTime(rt, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }));
 
   // The headline's time: today "3 h ago", older the clock (a run's span instead on its first
   // entry); its full date in Steam's tooltip
@@ -115,22 +130,24 @@
   }
 
   // The page's own game in a headline reads "it" (English only: the verb around it is Steam's)
+  const judged = new WeakMap(); // a headline's game name → the headline it was settled for
   function placeGameName(head, event, store) {
     const name = head.querySelector(GAME_NAME);
     if (!name) return;
+    const said = head.textContent;
+    if (judged.get(name) === said) return;
     // A wishlist or new-game entry keeps its games in a list (GetAppIds), its appid NaN
     const ids = SE.run(() => event.GetAppIds?.()) || [event.appid];
     // The feed's name and the library's can differ in case and marks ("METRO 2033 Redux")
     const flat = (t) => t.replace(/[™®©]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
     const text = flat(name.textContent);
-    const same =
-      ENGLISH.test(head.textContent) &&
-      ids.some((id) => {
-        const game = SE.gameName(id, store);
-        return game && flat(game) === text;
-      });
+    const english = ENGLISH.test(said);
+    const games = english ? ids.map((id) => SE.gameName(id, store)) : [];
+    const same = games.some((game) => game && flat(game) === text);
     if (same) mark(name, 'data-se-this-game');
     else unmark(name, 'data-se-this-game');
+    // Settled once every game's name is known (the library may not have it yet)
+    if (!english || games.every(Boolean)) judged.set(name, said);
   }
 
   // The longest text of a review or post folds to three lines, "Read more" opening it in place;

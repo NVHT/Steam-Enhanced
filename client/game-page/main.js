@@ -121,14 +121,22 @@
 
 
 
+  /*
+   * What runs a pass: Steam adding or removing nodes anywhere but the window's chrome and our own
+   * popups (in <body>), and a class changing on the page itself (changesIn). A class change
+   * anywhere (a game list row's hover, the Friends dock) ran the whole pass, up to 20 a second
+   * while the page stood still.
+   */
+  const NOT_OURS = `${SE.SIDE}, .se-ach-tip, .se-tip-label, .se-sv`;
+
   function start() {
     addEventListener('se-hltb-ready', attachHltb, { signal: listening.signal });
     attachHltb();
-    // Our own popups live in <body>: showing one must not trigger a pass.
     observer = SE.watch(update, {
       attributes: ['class'],
+      changesIn: `.${C.AppDetailsTransitionGroup}`,
       throttle: 50,
-      ignore: SE.inside(`${SE.SIDE}, .se-ach-tip, .se-tip-label, .se-sv`),
+      ignore: SE.inside(NOT_OURS),
     });
     // A card Steam adds (a page building in stages: DLC, achievements, the feed) is tagged and
     // measured in the same task, before it paints: through the throttled pass it showed a frame
@@ -224,6 +232,7 @@
     'data-se-info-late',
     'data-se-art-wait',
     'data-se-logo-wait',
+    'data-se-logo-in',
     'data-se-gp-wait',
     'data-se-bar-wait',
     'data-se-loading',

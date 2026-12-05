@@ -212,24 +212,27 @@
   const refreshing = new Set(); // appids waited on
   const REFRESH_MAX_MS = 60000; // longer than withArtDetails' wait: a late arrival still swaps the art
 
-  // The first of urls that loads, to fn; none: nothing
+  // The first of urls that loads, to fn once decoded (swapped in undecoded, it can paint a blank
+  // frame); none: nothing
   const firstLoading = (urls, fn) => {
     const [url, ...rest] = urls;
     if (!url) return;
     const probe = new Image();
-    probe.onload = () => fn(url, rest);
+    probe.onload = () => probe.decode().catch(() => { /* drawn as it is */ }).then(() => fn(url, rest));
     probe.onerror = () => firstLoading(rest, fn);
     probe.src = url;
   };
 
   const refreshArt = (appid) => {
-    for (const img of document.querySelectorAll(`img[src*="/${appid}/"]`)) {
+    // A logo showing its untagged copy (an HDR screen) is found by its own address
+    for (const img of document.querySelectorAll(`img[src*="/${appid}/"], img[src^="blob:"]`)) {
       const src = img.getAttribute('src');
-      const bare = BARE_ART.exec(src);
+      const own = plainOf.get(src) || src;
+      const bare = BARE_ART.exec(own);
       // A hidden one failed, and its caller has drawn something else in its place
       if (!bare || Number(bare[1]) !== appid || img.hidden) continue;
       const list = bare[2] === 'logo.png' ? logoURLs(appid) : heroURLs(appid);
-      const at = list.indexOf(src);
+      const at = list.indexOf(own);
       // Only copies ahead of the one shown: Steam's own, current ones
       const better = at < 0 ? list.filter((url) => !BARE_ART.test(url)) : list.slice(0, at);
       firstLoading(better, (url, rest) => {
@@ -411,16 +414,29 @@
     return plainLogos.get(url);
   };
 
+  const shownPlain = new WeakMap(); // a logo → the untagged address it last showed (a copy, or a file without tags)
+  const untagged = new Set(); // logo addresses known to carry no colour tags
+
   function onLogoLoad(event) {
     const img = event.target;
     if (!hdrScreen.matches || !(img instanceof HTMLImageElement) || img.srcset) return;
     const src = img.currentSrc || img.src;
+    if (plainOf.has(src) || untagged.has(src)) {
+      shownPlain.set(img, src);
+      return;
+    }
     if (!LOGO.test(src)) return;
     // Not painted until it's known untagged: drawn tagged even for a moment, the window brightened
-    // (seen in Steam: half a second, the copy's making). core/images.css; page-reveal.js waits too
-    img.setAttribute(HDR_WAIT, '');
+    // (seen in Steam: half a second, the copy's making). core/images.css; page-reveal.js waits too.
+    // A logo that showed one already (Steam's current file replacing the bare one) gets it back in
+    // this task, before a paint, and keeps it until the new one's copy is made: hidden, it blinked
+    const before = shownPlain.get(img);
+    if (before) img.src = before;
+    else img.setAttribute(HDR_WAIT, '');
     plainLogo(src).then((copy) => {
-      if (copy && (img.currentSrc || img.src) === src) img.src = copy;
+      if (!copy) untagged.add(src);
+      const now = img.currentSrc || img.src;
+      if (before ? now === before : copy && now === src) img.src = copy || src;
       img.removeAttribute(HDR_WAIT);
     });
   }
