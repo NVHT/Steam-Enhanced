@@ -673,6 +673,19 @@
   overflow: hidden !important;
 }
 
+/* A review's text is Steam's own cut (OverflowBox: an inline max-height, a fade, its "Read more"
+   after the theme's): it stands down for the theme's, one "Read more" */
+[data-se-sec="activity"] [data-se-clamp]:not(#se-none) {
+  /* !important: max-height is Steam's inline style */
+  max-height: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+}
+
+[data-se-sec="activity"] [data-se-clamp] + .se-feed-read + div:not(#se-none) {
+  display: none;
+}
+
 .se-feed-read {
   display: inline-flex;
   align-items: center;
