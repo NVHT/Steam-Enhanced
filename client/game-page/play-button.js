@@ -193,7 +193,6 @@
 
     const icon = iconOf(button);
     const ring = status?.at != null && glyph !== 'spin';
-    SE.attr(container, 'data-se-pb-ring', ring ? '' : null);
     // On the container: Steam's button inside paints the progress on its face (play-button.css)
     SE.cssVar(container, '--se-pb-at', ring ? status.at : null);
     const box = textBox(button);

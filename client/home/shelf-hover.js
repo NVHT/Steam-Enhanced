@@ -21,7 +21,8 @@
   const onOver = (event) => {
     if (!still) return;
     const cover = event.target instanceof Element ? event.target.closest(COVER) : null;
-    const app = cover && SE.appOf(cover, { live: true });
+    if (!cover || cover === gameCard()?.current()) return; // a move between its own parts
+    const app = SE.appOf(cover, { live: true });
     if (app) gameCard()?.enter(cover, app);
   };
 

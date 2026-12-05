@@ -34,8 +34,8 @@
   const HEADER = `.${C.AppDetailsOverviewPanel_Header}`;
   const HERO = `${HEADER} img.${C.ImgSrc}:not(.${C.ImgBlur})`;
   // What the pointer rests on to read a game ahead: a game list row, a cover (Steam's grids and
-  // Home's shelves draw it as a LibraryItemBox), its hover card
-  const GAME = `.${C.GameListEntryContainer}, .${C.AppPortrait}, .${C.LibraryItemBox}, .${C.AppPortraitHover}`;
+  // Home's shelves draw it as a LibraryItemBox)
+  const GAME = `.${C.GameListEntryContainer}, .${C.AppPortrait}, .${C.LibraryItemBox}`;
   const DWELL = 120; // ms resting on a game before it's read: a pointer passing by reads nothing
   const STORE_KEY = 'se-game-colours';
   const STORE_MAX = 400;

@@ -230,7 +230,6 @@
     'data-se-pb-tone',
     'data-se-pb-icon',
     'data-se-pb-still',
-    'data-se-pb-ring',
     'data-se-pb-said',
     'data-se-info-room',
     'data-se-info-late',

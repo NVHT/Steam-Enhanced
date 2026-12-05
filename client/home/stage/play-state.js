@@ -5,6 +5,7 @@
  * Steam's download feed; painted again as Steam says a game starts, stops or is launching.
  *   playState(app)  { label, value, tone, icon, at (0 to 1, or null), still, act }
  *   playAct(app)    what a press does in that state
+ *   saysLast(app)   whether the button says when the game was last played (its ready state)
  */
 ((SE) => {
   const ns = window.__seHomeStageParts;
@@ -68,7 +69,7 @@
     if (kind === 'error') return { ...install, label: 'Retry', value: `${word} failed`, tone: 'error', icon: 'refresh', act: 'resume' };
     if (kind === 'cloud') return { ...state, value: 'Cloud not in sync', tone: 'warn', icon: 'warning' };
     if (kind === 'blocked') return { ...state, label: 'Unavailable', value: 'See its page', tone: 'neutral', icon: 'block', act: 'page' };
-    if (isInstalled(app)) return { ...state, value: window.__seGamePageParts?.lastPlayedValue?.(app) || '' };
+    if (isInstalled(app)) return { ...state, value: window.__seGamePageParts?.lastPlayedValue?.(app) || '', last: true };
     return { ...install, label: status === PRELOAD ? 'Pre-load' : 'Install', value: 'Not installed', icon: 'install', act: 'install' };
   }
 
@@ -135,7 +136,6 @@
     SE.attr(button, 'data-se-pb-still', state.still ? '' : null);
     SE.attr(button, 'aria-disabled', state.still ? 'true' : null);
     const ring = state.at != null && state.icon !== 'spin';
-    SE.attr(button, 'data-se-pb-ring', ring ? '' : null);
     SE.cssVar(button, '--se-pb-at', ring ? String(state.at) : null);
   }
 
@@ -171,5 +171,7 @@
     offFeed = null;
   }
 
-  Object.assign(ns, { paintPlay, playAct, startPlay, stopPlay });
+  const saysLast = (app) => !!playState(app).last;
+
+  Object.assign(ns, { paintPlay, playAct, saysLast, startPlay, stopPlay });
 })(window.__se);

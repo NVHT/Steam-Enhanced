@@ -12,7 +12,7 @@
  * Plain scripts, listed part by part in client/loader.js and run in this order, sharing
  * window.__seHomeStageParts (values parts reassign live on its `live`): util.js
  * (shared helpers), tray.js (what panels share), picks.js (what's read from the library), stage-settings.js
- * (the stage's settings and the Panels menu), paged.js (a panel in pages), game-card.js (a game's hover card), panels-favorites.js (Favorites, Recent games, Recently added, Your games and the collections), panels-news.js (What's New), panels-friends.js (Friend activity), board-drag.js (a panel dragged by its heading), board-resize.js (the divider between two), board.js (the board, its
+ * (the stage's settings and the Panels menu), paged.js (a panel in pages), panels-favorites.js (Favorites, Recent games, Recently added, Your games and the collections), panels-news.js (What's New), panels-friends.js (Friend activity), board-drag.js (a panel dragged by its heading), board-resize.js (the divider between two), board.js (the board, its
  * pages, adding and removing panels and each panel's ⋯ menu), home-mode.js (which Home shows),
  * stage.js (the stage and the layout pass), play-state.js (its main button's states), stage-art.js (the stage's background art), stage-colour.js (Game colours on Home), stage-rest.js (Home at rest), data.js, and this one, main.js, which watches Home, runs one layout pass per frame and undoes
  * everything in destroy().

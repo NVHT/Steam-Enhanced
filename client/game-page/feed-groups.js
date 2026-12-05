@@ -17,7 +17,7 @@
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { drop, formatTime, listed, live, myAchievements, own, STEAM_ID_BASE } = ns;
+  const { drop, formatTime, listed, live, myAchievements, own, routeApp, STEAM_ID_BASE } = ns;
   const { plural } = SE;
   const { C, fromProps, mark, unmark } = SE;
 
@@ -521,11 +521,12 @@
   const ROW_ITEM = `${SEC} [data-se-feed-list] .${C.GameCarouselWrapper} [role="listitem"][data-id]`;
 
   function dlcNote(appid) {
-    const page = Number(SE.mainWindow()?.LocationPathName?.match(/^\/library\/app\/(\d+)/)?.[1]);
+    const page = routeApp();
     const details = page && SE.run(() => SE.global('appDetailsStore', (s) => typeof s.GetAppDetails === 'function').GetAppDetails(page));
     const dlc = SE.run(() => details?.vecDLC?.find((d) => d.unAppID === appid));
     if (!dlc?.rtPurchaseDate) return '';
-    return dlc.strState === 'installed' ? 'Your DLC · installed' : 'Your DLC · not installed';
+    // Steam's own test (BIsDLCInstalled): preloaded and downloading count
+    return dlc.strState !== 'notinstalled' ? 'Your DLC · installed' : 'Your DLC · not installed';
   }
 
   function capsuleApp(item) {
@@ -544,7 +545,8 @@
   function onRowCapsule(event) {
     if (event.type === 'focusin' && !event.target.matches?.(':focus-visible')) return;
     const item = event.target.closest?.(ROW_ITEM);
-    const app = item && capsuleApp(item);
+    if (!item || item === SE.gameCard?.current()) return; // a move between its own parts
+    const app = capsuleApp(item);
     if (app) SE.gameCard?.enter(item, app, { store: true });
   }
 

@@ -162,8 +162,8 @@
     const now = ns.playersOf(app.appid);
     const { recent } = ns.playtimeOf(app);
     const parts = [];
-    // An installed game's button says when it was last played (play-state.js): not twice, as the game page
-    if (show.last && app.rt_last_time_played && !SE.isInstalled(app)) {
+    // The button says when it was last played while the game is ready (play-state.js): not twice
+    if (show.last && app.rt_last_time_played && !ns.saysLast?.(app)) {
       parts.push(stat('last', 'Last played', SE.esc(SE.day(app.rt_last_time_played, { recent: true }))));
     }
     if (show.hours) {

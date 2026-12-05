@@ -15,7 +15,8 @@
  *                               card also closes itself once the pointer is anywhere else in the
  *                               window, or the window loses focus: a capsule replaced under it tells
  *                               no one
- *   SE.gameCard.use(reads)      Home's stage hands over what it reads a game's with
+ *   SE.gameCard.current()       the capsule entered (null: none): a caller skips its lookup on it
+ *   SE.gameCard.use(reads)     Home's stage hands over what it reads a game's with
  *                               ({ playtimeOf, hours, mediaOf, wideURLs }; client/home/stage/main.js),
  *                               null when it goes; no card opens without them
  */
@@ -105,7 +106,10 @@
       // Steam's storage for its copy of the list: none here, Steam's own query cache keeps it
       const storage = { GetObject: async () => null, StoreObject: async () => {} };
       return (await fetchTags(cm, storage, language)) || {};
-    })().catch(() => ({}));
+    })().catch(() => ({})).then((names) => {
+      if (!Object.keys(names).length) tagNames = null; // asked before Steam was ready: asked again next time
+      return names;
+    });
     return tagNames;
   }
 
@@ -157,6 +161,7 @@
         tagNamesOf(),
         ownersOf(appid).catch(() => []),
       ]).then(([item, names, owners]) => {
+        if (!item) storeData.delete(appid); // not found yet: asked again on the next hover
         const reviews = run(() => item.GetUnfilteredReviewSummary() || item.GetFilteredReviewSummary());
         return {
           release: run(() => item.GetFormattedSteamReleaseDate()) || '',
@@ -320,7 +325,7 @@
     if (!next) leave();
   }
 
-  const gameCard = { enter, leave, use, kept: () => reads };
+  const gameCard = { enter, leave, use, current: () => on, kept: () => reads };
   SE.gameCard = gameCard;
   window.__seGameCard = {
     destroy() {
