@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.7**](#v1-7-7) | Dec 5, 2026 | One game card everywhere, a new Downloads page, Library Manager where you want it |
 | [**1.7.6**](#v1-7-6) | Dec 4, 2026 | A smoother client on game pages, collection tags back, a settings reset offered |
 | [**1.7.5**](#v1-7-5) | Dec 3, 2026 | A tinted main button, faster game pages, Window backdrop on the Store |
 | [**1.7.4**](#v1-7-4) | Dec 3, 2026 | Home as a board of panels, a floating play bar, Window backdrop, settings reset |
@@ -48,11 +49,53 @@
 
 <br>
 
+<a name="v1-7-7"></a>
+
+## 1.7.7 · Dec 5, 2026
+
+> Every game you point at opens the same card, Downloads gets a page of its own, Library Manager opens where you choose, and the Community home joins the theme.
+
+**Game card**
+- **One card everywhere**: every Library cover, Home's panels and a game page's friends and feed open the theme's game card in place of Steam's, with the game's whole art.
+- **The Store's view**: on a game page's feed, a game you don't own shows its reviews, release date, description, tags and the friends who own it.
+
+**Downloads**
+- **A new page**: a header for the current download with both its bars named, quieter rows in plain words ("Starts tomorrow, 6:54 AM", "Done yesterday"), solid cards with an Open panel style, and rows you drag to reorder the queue.
+- **Numbers** read right in any language's format.
+
+**Home and Library**
+- **Random games**: a new panel on Home's board.
+- **Play button**: one look everywhere, its state (download, update, last played) inside the button.
+- **Headings**: Downloads and Library Home in Home's panel heading style; Recent Games and Play Next lift their first cover.
+- **Game list**: a switch for each page it stands beside (Store, Community, Downloads).
+
+**Game page**
+- **The first screen** ends at the window's foot whichever panels are open.
+- **Achievement rows**: one to three rows of icons in the achievements card; How Long To Beat back in the middle.
+- **DLC** without art shows the game's header, and says whether yours is installed.
+- **Reviews** in the feed fold with one Read more.
+
+**Millennium**
+- **Library Manager opens in**: a window of its own, a dialog over the client as before, or the page area beside the rail.
+
+**Store and Community**
+- **Community home** themed as a hub: its searches, sort and feed in the theme's look.
+- **Profiles**: the More... menu fits its button with duotone icons, and VAC and game bans show again.
+- **Store**: a gap above the store bar; similar games' art uncropped.
+
+**Fixes**
+- **Friends dock**: right-click on the folded rail opens Steam's own menus.
+- **Home's stage** keeps switching after a click and follows the Animations setting.
+- **What's New** stays up through a refresh or a failed feed.
+- **Lighter**: the theme restyles only what changed when Steam adds an element.
+
+<br>
+
 <a name="v1-7-6"></a>
 
-## 1.7.6 · Dec 4, 2026
-
-> Staying on a game page no longer slows the whole client down, the theme does less work everywhere, and a game's collections are tags in its art's corner again.
+<details>
+<summary><b>1.7.6</b> · Dec 4, 2026 · Staying on a game page no longer slows the whole client down, the theme does less work everywhere, and a game's collections are tags in its art's corner again.</summary>
+<br>
 
 **Faster**
 - **Game pages**: a page left open no longer keeps Steam busy several times a second, its art shows sooner on a first visit and a revisit, and scrolling a long activity feed is lighter.
@@ -74,7 +117,7 @@
 - **Ctrl+Shift+R** asks before restarting Steam.
 - **Overlay notes** with a steam:// link open read-only, so the link isn't lost.
 
-<br>
+</details>
 
 <a name="v1-7-5"></a>
 
