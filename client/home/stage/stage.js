@@ -11,7 +11,7 @@
   const {
     applyStageLook, artImg, clearMarks, closeMenu, compact,
     cycleSeconds, dropAllOwn, fitGrids, hours, mark, NARROW_AT,
-    reducedMotion, schedule, scrollerOf, setHTML, stageSettings,
+    schedule, scrollerOf, setHTML, stageSettings,
   } = ns;
   const { live } = ns;
 
@@ -24,6 +24,7 @@
   live.selected = 0;
   let appsSig = '';
   let hovering = false;
+  let paused = false; // the player paused switching (pressing the showing game's thumbnail)
   let cycleTimer = 0;
   let cycleDue = false;
   const logos = new Map();
@@ -58,7 +59,11 @@
   function onClick(e) {
     const thumb = e.target.closest('.se-hs-thumb');
     if (thumb) {
-      select(Number(thumb.dataset.i));
+      const i = Number(thumb.dataset.i);
+      // The showing game's thumbnail pauses and resumes switching (WCAG 2.2.2): one control on
+      // the strip already there, for the pointer and the keyboard alike
+      if (i === live.selected && cycles()) paused = !paused;
+      select(i);
       restartCycle();
       return;
     }
@@ -157,7 +162,8 @@
     const now = ns.playersOf(app.appid);
     const { recent } = ns.playtimeOf(app);
     const parts = [];
-    if (show.last && app.rt_last_time_played) {
+    // An installed game's button says when it was last played (play-state.js): not twice, as the game page
+    if (show.last && app.rt_last_time_played && !SE.isInstalled(app)) {
       parts.push(stat('last', 'Last played', SE.esc(SE.day(app.rt_last_time_played, { recent: true }))));
     }
     if (show.hours) {
@@ -239,12 +245,16 @@
     ensureLayerArt(layers[live.selected], live.apps[live.selected]);
     ensureLayerArt(layers[next], live.apps[next]);
     layers.forEach((l, n) => l.toggleAttribute('data-on', n === live.selected));
+    const switching = cycles();
+    SE.attr(live.stage, 'data-se-hs-paused', switching && paused ? '' : null);
     live.stage.querySelectorAll('.se-hs-thumb').forEach((t, n) => {
       const on = n === live.selected;
+      const name = live.apps[n]?.display_name || '';
       t.toggleAttribute('data-on', on);
       t.setAttribute('aria-pressed', on ? 'true' : 'false');
+      t.setAttribute('aria-label', on && switching ? `${name}: ${paused ? 'resume' : 'pause'} switching games` : name);
       t.querySelector('.se-hs-prog')?.remove();
-      if (on && cycleSeconds() > 0 && !reducedMotion.matches && live.apps.length > 1 && stageSettings().nav !== 'none') {
+      if (on && switching && !paused) {
         const bar = document.createElement('span');
         bar.className = 'se-hs-prog';
         // Under the thumbnail as its own track; inside the dot when the strip is dots
@@ -296,13 +306,17 @@
     if (live.apps.length && stageSettings().nav !== 'none' && live.selected >= stripCount()) select(0);
   }
 
+  // Games switch on their own: a beat set, motion allowed, more than one game, a strip to show it
+  const cycles = () => cycleSeconds() > 0 && !SE.still() && live.apps.length > 1 && stageSettings().nav !== 'none';
+
   function restartCycle() {
     clearInterval(cycleTimer);
     cycleTimer = 0;
     SE.attr(live.stage, 'data-se-hs-idle', null);
     // At rest a slower beat, where they switch at all (stage-rest.js)
     const seconds = cycleSeconds() && (ns.restSeconds?.() || cycleSeconds());
-    if (!seconds || reducedMotion.matches) return;
+    // The Motion setting as well as the system's (SE.still), and the player's pause
+    if (!seconds || SE.still() || paused) return;
     live.stage?.style.setProperty('--se-hs-cycle', `${seconds}s`);
     // A fixed beat, not SE.poll: it keeps time with the thumbnail's progress bar (--se-hs-cycle),
     // which a poll's re-arming after each run would drift from; a hidden stage skips its turn
@@ -318,8 +332,9 @@
     const idle = document.visibilityState !== 'visible' || !SE.visible(live.stage);
     SE.attr(live.stage, 'data-se-hs-idle', idle ? '' : null);
     const shown = stageSettings().nav === 'none' ? live.apps.length : stripCount();
-    // The pointer left over the stage holds the game, but not at rest: it's only lying there
-    if (idle || (hovering && !ns.restSeconds?.()) || shown < 2) return;
+    // The pointer left over the stage holds the game, but not at rest: it's only lying there.
+    // Focus inside it always holds: a keyboard on Play would launch the next game otherwise
+    if (idle || (hovering && !ns.restSeconds?.()) || live.stage.contains(document.activeElement) || shown < 2) return;
     select((live.selected + 1) % shown);
   }
 

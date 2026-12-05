@@ -147,8 +147,8 @@
 ._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA::before {
   content: '';
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   background: var(--se-text-muted);
   -webkit-mask: var(--se-stat-icon, var(--se-icon-stat-default)) center / contain no-repeat;
 }
@@ -298,10 +298,10 @@
 
 .se-ach-shine {
   position: absolute;
-  top: calc(50% - 9px);
+  top: calc(50% - 11px);
   left: var(--se-space-half);
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   pointer-events: none;
 }
 

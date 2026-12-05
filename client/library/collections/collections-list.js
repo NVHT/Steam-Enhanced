@@ -146,7 +146,9 @@
   function button(cls, iconName, label, data) {
     const b = el('button', `se-cl-btn ${cls}`);
     b.type = 'button';
-    b.innerHTML = `${iconName ? icon(iconName, 14) : ''}<span></span>`;
+    // Play's and Install's glyph: the theme's own, as on every Play and Install button (collections-list.css)
+    const glyph = iconName === 'glyph' ? '<i class="se-cl-glyph" aria-hidden="true"></i>' : '';
+    b.innerHTML = `${glyph || (iconName ? icon(iconName, 14) : '')}<span></span>`;
     b.lastChild.textContent = label;
     Object.assign(b.dataset, data);
     if (iconName === 'chev') b.appendChild(b.firstChild);
@@ -268,8 +270,8 @@
       cell(
         'act',
         inst
-          ? button('se-cl-play', 'play', COPY.play, { act: 'play' })
-          : button('se-cl-install', 'dl', COPY.install, { act: 'install' })
+          ? button('se-cl-play', 'glyph', COPY.play, { act: 'play' })
+          : button('se-cl-install', 'glyph', COPY.install, { act: 'install' })
       )
     );
     rowCache.set(app.appid, { key, row: r });

@@ -119,8 +119,6 @@
 
   const FACE =
     `<span class="se-pb-icon" aria-hidden="true">` +
-    '<svg class="se-pb-ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" pathLength="100"/>' +
-    '<circle class="se-pb-arc" cx="20" cy="20" r="17" pathLength="100"/></svg>' +
     '<i class="se-pb-glyph"></i><i class="se-pb-spin se-spin-arc"></i></span>' +
     `<span class="se-pb-text"><span class="se-pb-label"></span><span class="se-pb-value"></span></span>`;
 
@@ -138,7 +136,7 @@
     SE.attr(button, 'aria-disabled', state.still ? 'true' : null);
     const ring = state.at != null && state.icon !== 'spin';
     SE.attr(button, 'data-se-pb-ring', ring ? '' : null);
-    SE.cssVar(button.querySelector('.se-pb-icon'), '--se-pb-at', ring ? String(state.at) : null);
+    SE.cssVar(button, '--se-pb-at', ring ? String(state.at) : null);
   }
 
   // Steam's events can come before the game's overview has the new state: painted again after each

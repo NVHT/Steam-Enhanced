@@ -186,8 +186,6 @@
     grid: '<g fill="currentColor" fill-opacity=".32" stroke="none"><rect x="4" y="4" width="7" height="7" rx="1.5"/></g><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
     wide: '<g fill="currentColor" fill-opacity=".32" stroke="none"><rect x="4" y="5" width="16" height="6" rx="1.5"/></g><rect x="4" y="5" width="16" height="6" rx="1.5"/><rect x="4" y="13" width="16" height="6" rx="1.5"/>',
     list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
-    play: '<path d="M8 5l11 7-11 7z" fill="currentColor"/>',
-    dl: '<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".32" stroke="none"/><circle cx="12" cy="12" r="9"/><path d="M12 7v7M8.5 11l3.5 3.5 3.5-3.5"/>',
     chev: '<path d="M9 6l6 6-6 6"/>',
     back: '<path d="M15 6l-6 6 6 6"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',

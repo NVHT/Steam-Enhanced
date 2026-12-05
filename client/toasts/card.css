@@ -553,13 +553,30 @@
   filter: none;
 }
 
+/* Play as every Play button: its face, the duotone play glyph in white before the word */
 .se-tst-btn-play {
-  padding: 0 var(--se-space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--se-space-2);
+  padding: 0 var(--se-space-4) 0 var(--se-space-3);
   background: var(--se-play-fill);
-  box-shadow: inset 0 1px 0 var(--se-white-25), 0 12px 26px -10px var(--se-play-glow);
   color: var(--se-text-strong);
-  letter-spacing: .06em;
-  text-transform: uppercase;
+}
+
+.se-tst-btn-play::before {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--se-icon-play) center / contain no-repeat;
+  mask: var(--se-icon-play) center / contain no-repeat;
+}
+
+.se-tst-btn-play:hover {
+  background: var(--se-play-fill-hover);
+  filter: none;
 }
 
 .se-tst-btn-acc {

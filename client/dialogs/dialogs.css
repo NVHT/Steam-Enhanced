@@ -676,9 +676,14 @@ button.DialogButton.Primary:not(#se-none):is(:hover, .gpfocus):enabled {
   color: var(--se-bg-ink) !important;
 }
 
+/* Play: the face every Play button wears (the game page's, a cover's) */
 button.DialogButton.GreenPlay:not(#se-none) {
-  background: var(--se-play) !important;
+  background: var(--se-play-fill) !important;
   color: var(--se-text-strong) !important;
+}
+
+button.DialogButton.GreenPlay:not(#se-none):is(:hover, .gpfocus):enabled {
+  background: var(--se-play-fill-hover) !important;
 }
 
 button.DialogButton:not(#se-none):is(:disabled, .Disabled) {

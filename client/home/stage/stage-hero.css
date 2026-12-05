@@ -375,7 +375,7 @@
 }
 
 .se-hs-stat {
-  --se-hs-stat-icon: clamp(18px, calc(1.25 * var(--se-hs-u)), 28px);
+  --se-hs-stat-icon: clamp(22px, calc(1.5 * var(--se-hs-u)), 34px);
   position: relative;
   display: grid;
   grid-template-columns: auto auto;
@@ -439,7 +439,7 @@
 }
 
 .se-hs-actions button {
-  height: clamp(52px, calc(4 * var(--se-hs-u)), 84px);
+  height: clamp(52px, calc(3.2 * var(--se-hs-u)), 68px);
   border: 0;
   border-radius: clamp(var(--se-radius-md), calc(.67 * var(--se-hs-u)), 16px);
   cursor: pointer;
@@ -455,15 +455,16 @@
 }
 
 /*
- * The game page's main button (client/game-page/play-button.css: its faces, .se-pb-*), on a faint
- * tint of its action's colour: the word small, over the game's state. Its sizes are the stage's.
+ * The game page's main button (client/game-page/play-button.css: its faces and progress, .se-pb-*):
+ * the word large, over the game's state. Its sizes are the page's in proportion, grown with the
+ * stage: at its smallest the page's own (196 × 52, a 32 px icon, 18 and 12 px words).
  */
 .se-hs-play {
-  /* One width for Play and Install, so the stats beside it seldom shift between games */
-  min-width: clamp(140px, calc(10 * var(--se-hs-u)), 230px);
-  padding: 0 var(--se-space-5) 0 var(--se-space-3);
+  /* One width for every state, so the stats beside it never shift between games */
+  width: clamp(196px, calc(12 * var(--se-hs-u)), 256px);
+  padding: 0 var(--se-space-4) 0 var(--se-space-3);
   justify-content: flex-start;
-  background: var(--se-pb-face);
+  background: var(--se-pb-paint);
   box-shadow: none;
   color: var(--se-text-strong);
   text-align: start;
@@ -480,16 +481,17 @@
 }
 
 .se-hs-play .se-pb-icon {
-  width: clamp(28px, calc(2.1 * var(--se-hs-u)), 44px);
-  height: clamp(28px, calc(2.1 * var(--se-hs-u)), 44px);
+  flex: none;
+  width: clamp(32px, calc(1.97 * var(--se-hs-u)), 42px);
+  height: clamp(32px, calc(1.97 * var(--se-hs-u)), 42px);
 }
 
 .se-hs-play .se-pb-label {
-  font-size: clamp(11px, calc(.7 * var(--se-hs-u)), 14px);
+  font-size: clamp(18px, calc(1.1 * var(--se-hs-u)), 23px);
 }
 
 .se-hs-play .se-pb-value {
-  font-size: clamp(14px, calc(1 * var(--se-hs-u)), 20px);
+  font-size: clamp(12px, calc(.74 * var(--se-hs-u)), 15px);
 }
 
 /*
@@ -613,6 +615,32 @@
   opacity: 1;
   transform: translateY(-3px);
   box-shadow: 0 0 0 clamp(2px, calc(.12 * var(--se-hs-u)), 3px) var(--se-accent), 0 18px 32px -14px var(--se-black-90);
+}
+
+/* Switching paused (stage.js: the showing game's thumbnail pressed): a pause mark on it in
+   place of the timer under it */
+.se-hs-stage[data-se-hs-paused]:not([data-nav="dots"]) .se-hs-thumb[data-on] .se-hs-pic::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--se-space-2) var(--se-space-2) auto;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--se-radius-sm);
+  background: color-mix(in srgb, var(--se-bg-ink) 70%, transparent);
+}
+
+/* The duotone pause glyph, large enough for its soft fill to show under the outline */
+.se-hs-stage[data-se-hs-paused]:not([data-nav="dots"]) .se-hs-thumb[data-on] .se-hs-pic::before {
+  content: "";
+  position: absolute;
+  z-index: var(--se-z-raised);
+  right: calc(var(--se-space-2) + 5px);
+  bottom: calc(var(--se-space-2) + 5px);
+  width: 18px;
+  height: 18px;
+  background: var(--se-white);
+  -webkit-mask: var(--se-icon-pause) center / contain no-repeat;
+  mask: var(--se-icon-pause) center / contain no-repeat;
 }
 
 .se-hs-prog {

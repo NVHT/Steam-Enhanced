@@ -46,8 +46,8 @@
 }
 
 ._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none)._1_Bo2Ied5s2Od4YKYTOsau:is([data-se-hot], :hover):not(._1aml4h4CSJbtrNbX4brUYs) {
-  background: var(--se-play) !important;
-  box-shadow: 0 8px 20px -8px var(--se-play-glow) !important;
+  background: var(--se-play-fill) !important;
+  box-shadow: none !important;
   color: var(--se-text-strong) !important;
 }
 

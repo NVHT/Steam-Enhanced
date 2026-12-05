@@ -26,7 +26,6 @@
     ['--se-focus-outline', '2px solid var(--se-accent)'],
     ['--se-install', 'color-mix(in srgb, var(--se-accent) 62%, var(--se-bg-ink))'],
     ['--se-install-fill', 'linear-gradient(180deg, color-mix(in srgb, var(--se-install) 72%, var(--se-accent) 28%), var(--se-install))'],
-    ['--se-install-ink', 'oklch(from var(--se-accent) .80 calc(c * 1.4) h)'],
   ];
 
   // The tokens eased (game-colour.js tokensOf's colours), each through its registered tint

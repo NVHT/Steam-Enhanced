@@ -24,7 +24,8 @@
  * EULAError _1BwVZqfM73ZtBVsNs3ZcMD.
  *
  * Icons are the theme's duotone: an outline over a --se-icon-duo fill (`.d` in eula.js; baked
- * at its value in the Accept mask, which can't read a variable). Icons and buttons stay neutral; text carries any tone.
+ * at its value in the Accept mask, which can't read a variable). Icons stay neutral; text carries any tone.
+ * Accept is the dialogs' primary button, in the accent (dialogs.css).
  *
  * Big Picture (.GamepadMode) keeps Steam's dialog.
  */
@@ -422,17 +423,6 @@
 
 [data-se-eula] .DialogFooter:not(#se-none) {
   margin-top: var(--se-space-1) !important;
-}
-
-/* Buttons stay neutral: Accept is the brighter of the two, not a colored one */
-[data-se-eula] .DialogFooter .DialogButton.Primary:not(.Disabled):not(#se-none) {
-  background: var(--se-white-14) !important;
-  box-shadow: none !important;
-  color: var(--se-text-strong) !important;
-}
-
-[data-se-eula] .DialogFooter .DialogButton.Primary:is(:hover, :focus, .gpfocus):not(.Disabled):not(#se-none) {
-  background: var(--se-white-25) !important;
 }
 
 /* Accept gets a check (the glyph: dialogs-rebuilt.css) */

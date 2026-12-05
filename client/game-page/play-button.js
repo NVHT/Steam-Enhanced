@@ -1,8 +1,8 @@
 /*
- * Game page › the main button (Play, Install, Stop…), on a tint of its action's colour: an icon and
+ * Game page › the main button (Play, Install, Stop…), a face in its action's colour: an icon and
  * Steam's word, over the game's state (ready: when it was last played) (play-button.css).
- * Steam's status line moves into the button: its detail becomes the value and its progress a ring
- * round the icon. Steam's button stays the button (its click, focus, words and right-click menu);
+ * Steam's status line moves into the button: its detail becomes the value and its progress fills
+ * the face. Steam's button stays the button (its click, focus, words and right-click menu);
  * the theme marks it (data-se-pb-tone, -icon, -still) and adds the icon, label and value.
  */
 ((SE) => {
@@ -17,6 +17,7 @@
   const THROBBER = `.${C.ThrobberContainer}`;
   const ROW = `.${C.AchievementCountLabel_Row}`;
   const IN_PAGE = `.${C.InPage}`; // the page's play bar; the compact bar is outside it
+  const COMPACT = C.StickyHeader; // the compact bar, shown once the page scrolls past
   const STATUS = `.${C.StatusAndStats} > .${C.DetailsSection}`;
   // Steam's word in the button, and the status line's parts
   const TEXT = `.${C.ButtonText}`;
@@ -28,8 +29,8 @@
   const FACE = 'se-pb';
   // A launch Steam has just started (busy, the game's last played time within this): the play colour
   const LAUNCH_MS = 120000;
-  // A value longer than this may be cut short in a narrow window: its whole text as a tip
-  const LONG = 30;
+  // A value longer than this is cut short in the button (one width, play-button.css): its whole text as a tip
+  const LONG = 18;
   const tipped = new Map(); // a button's text → its tip's bucket (the page's button and the compact bar's)
   // Steam's display_status (EDisplayStatus, sp.js) for work that removes rather than adds:
   // Uninstalling (2), Terminating (36). Grey, as nothing comes of it to play.
@@ -74,9 +75,10 @@
   }
 
   /*
-   * A download's place in the value, from Steam's download feed (SE.downloadFeed). Paused: "Paused
-   * at 46% · 63.5 GB left" (the percentage Steam's, as the ring shows it; the bytes the feed's).
-   * Downloading (this game the active one): "12.4 MB/s · 1 min left". '' leaves Steam's detail.
+   * A download's place in the value, short (the button is one narrow width): from Steam's download
+   * feed (SE.downloadFeed). Paused: "46% · 63.5 GB left" (the percentage Steam's, as the face shows
+   * it; the bytes the feed's). Downloading (this game the active one): "12.4 MB/s · 1 min". '' leaves
+   * Steam's detail.
    */
   function pausedValue(status, overview) {
     const feed = SE.downloadFeed;
@@ -86,7 +88,7 @@
     const at = status.at ?? (total ? done / total : null);
     if (at == null) return '';
     const left = total > done ? ` · ${SE.bytes(total - done, { short: true })} left` : '';
-    return `Paused at ${Math.floor(at * 100)}%${left}`;
+    return `${Math.floor(at * 100)}%${left}`;
   }
 
   function downloadValue(overview) {
@@ -94,7 +96,8 @@
     const now = feed?.overview;
     if (!now || now.paused || Number(now.update_appid) !== Number(overview?.appid)) return '';
     const rate = Number(now.update_network_bytes_per_second) || 0;
-    const left = feed.timeLeft(Number(now.overall_estimated_time_remaining_sec ?? now.update_seconds_remaining) || 0);
+    // The feed's "1 min left" without its last word: the speed beside it says it's still going
+    const left = feed.timeLeft(Number(now.overall_estimated_time_remaining_sec ?? now.update_seconds_remaining) || 0).replace(/ left$/, '');
     return [rate ? feed.speed(rate) : '', left].filter(Boolean).join(' · ');
   }
 
@@ -107,13 +110,15 @@
       const downloading = downloadValue(overview);
       if (downloading) return downloading;
     }
+    // Short, as the rest (the button is one narrow width): Steam's own line for it runs long
+    if (status?.kind === 'queued') return 'In queue';
     if (status) {
       if (status.detail) return status.detail;
       return status.word && status.word !== label ? status.word : '';
     }
     if (tone === 'stop') {
       const rt = overview?.rt_last_time_played;
-      return rt ? `Playing since ${new Date(rt * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : '';
+      return rt ? `Started ${new Date(rt * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : '';
     }
     return '';
   }
@@ -140,24 +145,21 @@
     if (item) mark(item, 'data-se-pb-said');
   }
 
-  // A ready game's value: "Last played today", "Last played 3 days ago", "Never played" (also Home's)
+  // A ready game's value, short: "Played today", "Played 3 days ago", "Never played" (also Home's)
   function lastPlayedValue(overview) {
     const rt = Number(overview?.rt_last_time_played) || 0;
     if (!rt) return 'Never played';
     const day = SE.day(rt, { recent: true });
-    return `Last played ${/^(Today|Yesterday)$/.test(day) ? day.toLowerCase() : day}`;
+    return `Played ${/^(Today|Yesterday)$/.test(day) ? day.toLowerCase() : day}`;
   }
 
-  // The icon (a glyph, or the spinner) and, with progress, the ring round it
+  // The icon: a glyph, or the spinner
   function iconOf(button) {
     let icon = button.querySelector(`:scope > .${FACE}-icon`);
     if (!icon) {
       icon = own('span', `${FACE}-icon`);
       icon.setAttribute('aria-hidden', 'true');
-      icon.innerHTML =
-        '<svg class="se-pb-ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" pathLength="100"/>' +
-        '<circle class="se-pb-arc" cx="20" cy="20" r="17" pathLength="100"/></svg>' +
-        '<i class="se-pb-glyph"></i><i class="se-pb-spin se-spin-arc"></i>';
+      icon.innerHTML = '<i class="se-pb-glyph"></i><i class="se-pb-spin se-spin-arc"></i>';
     }
     return icon;
   }
@@ -192,7 +194,8 @@
     const icon = iconOf(button);
     const ring = status?.at != null && glyph !== 'spin';
     SE.attr(container, 'data-se-pb-ring', ring ? '' : null);
-    SE.cssVar(icon, '--se-pb-at', ring ? status.at : null);
+    // On the container: Steam's button inside paints the progress on its face (play-button.css)
+    SE.cssVar(container, '--se-pb-at', ring ? status.at : null);
     const box = textBox(button);
     SE.setText(box.querySelector(`:scope > .${FACE}-label`), label);
     // By its class: the tip's own node goes last in the box (SE.nativeTips), and read as the value
@@ -200,30 +203,34 @@
     const valueEl = box.querySelector(`:scope > .${FACE}-value`);
     if (valueEl.textContent !== value) {
       valueEl.textContent = value;
-      tipLong(box, value, !container.closest(IN_PAGE));
+      tipLong(box, value);
     }
     // Appended last: React inserts its own children before ours
     if (button.lastElementChild !== box || box.previousElementSibling !== icon) button.append(icon, box);
   }
 
   // Steam's own tip with the whole value, on the text (not the button: the tip's host would
-  // follow ours there and the order check above would move them every pass): a long one, and the
-  // compact bar's, which shows the word alone
-  function tipLong(box, value, compact) {
+  // follow ours there and the order check above would move them every pass): a long one, cut
+  // short in the button (the page's and the compact bar's alike)
+  function tipLong(box, value) {
     for (const [el, bucket] of tipped) {
       if (el !== box && el.isConnected) continue;
       live.pbTips?.drop(bucket);
       tipped.delete(el);
     }
-    if (!value || (!compact && value.length <= LONG)) return;
+    if (!value || value.length <= LONG) return;
     live.pbTips ??= SE.nativeTips({ direction: 'top' });
     const bucket = [];
     tipped.set(box, bucket);
     live.pbTips.tip(box, value, { bucket });
   }
 
+  // The game page's two bars only: Steam's Play button elsewhere (a Downloads row) keeps its own
+  // face (client/downloads/downloads-buttons.css)
   function placePlayButton() {
-    for (const container of document.querySelectorAll(CONTAINER)) placeFace(container);
+    for (const container of document.querySelectorAll(CONTAINER)) {
+      if (container.closest(`${IN_PAGE}, .${COMPACT}`)) placeFace(container);
+    }
   }
 
   Object.assign(ns, { placePlayButton, lastPlayedValue });

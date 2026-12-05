@@ -395,7 +395,6 @@
   min-width: 96px;
   justify-content: center;
   background: var(--se-play-fill);
-  box-shadow: inset 0 1px 0 var(--se-white-25);
   color: var(--se-text-strong);
 }
 
@@ -403,7 +402,28 @@
   background: var(--se-install-fill);
 }
 
-.se-cl-btn.se-cl-play:hover,
+/* Their glyphs: the theme's play and install, duotone in white, as the game page's button draws them */
+.se-cl-btn .se-cl-glyph {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+}
+
+.se-cl-play .se-cl-glyph {
+  -webkit-mask: var(--se-icon-play) center / 112% no-repeat;
+  mask: var(--se-icon-play) center / 112% no-repeat;
+}
+
+.se-cl-install .se-cl-glyph {
+  -webkit-mask: var(--se-icon-install) center / contain no-repeat;
+  mask: var(--se-icon-install) center / contain no-repeat;
+}
+
+.se-cl-btn.se-cl-play:hover {
+  background: var(--se-play-fill-hover);
+}
+
 .se-cl-btn.se-cl-install:hover {
-  filter: brightness(1.08);
+  background: var(--se-install-fill-hover);
 }
