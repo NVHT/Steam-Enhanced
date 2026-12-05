@@ -744,10 +744,6 @@ html.se-community-profile .profile_header_actions .btn_profile_action {
   height: 38px;
 }
 
-html.se-community-profile .profile_header_actions #profile_action_dropdown_link {
-  width: 38px;
-}
-
 /* On someone else's profile, Add Friend is the one primary action */
 html.se-community-profile .profile_header_actions #btn_add_friend,
 :where(html.se-community-profile .profile_header_actions) .btn_profile_action[href*="AddFriend"]:not(#se-none):not(se-none) {

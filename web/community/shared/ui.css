@@ -197,12 +197,32 @@ html.se-community-ui [disabled]:is(.btn_profile_action, [class*="btn_"], [class*
   pointer-events: none;
 }
 
-/* Icon-only buttons (Steam's "..." more, reward, equipped items) are square */
+/* Icon-only buttons (reward, equipped items) are square */
 /* !important: another rule in this file sets padding with !important */
-html.se-community-ui .btn_profile_action:has(> span:empty),
-html.se-community-ui #profile_action_dropdown_link {
+html.se-community-ui .btn_profile_action:has(> span:empty) {
   width: var(--se-btn-h);
   padding: 0 !important;
+}
+
+/* A profile's More...: its label, then the dropdown chevron (web/shared/select.css's) in place of
+   Steam's arrow image, turned while the menu is open (.focus, Steam's ShowMenu) */
+html.se-community-ui #profile_action_dropdown_link img {
+  display: none;
+}
+
+html.se-community-ui #profile_action_dropdown_link::after {
+  content: "";
+  flex: none;
+  width: var(--se-icon-md);
+  height: var(--se-icon-md);
+  background: currentColor;
+  -webkit-mask: var(--se-icon-chevron) center / contain no-repeat;
+  mask: var(--se-icon-chevron) center / contain no-repeat;
+  transition: rotate var(--se-dur) var(--se-ease);
+}
+
+html.se-community-ui #profile_action_dropdown_link.focus::after {
+  rotate: 180deg;
 }
 
 /* ---------- Avatars: rounded squares, status as a ring ---------- */
@@ -324,8 +344,27 @@ html.se-community-ui :is(.ugc_options_tooltip, .popup_block > .shadow_content) >
   transform: scale(var(--se-press-scale));
 }
 
+/* One box for every row's icon (Steam's are 13 to 18 px wide), so the labels line up; Steam
+   nudges them down 3 px (profilev2.css #profile_action_dropdown .popup_menu_item img) */
 html.se-community-ui .popup_menu .popup_menu_item img {
+  flex: none;
+  top: 0 !important; /* profilev2.css's nudge: the row centres them */
+  width: var(--se-icon-glyph) !important; /* profilev2.css #view_equipped_items_icon */
+  height: var(--se-icon-glyph);
+  object-fit: contain;
   opacity: .8;
+}
+
+/* A profile's More... rows: inline, not flex. Steam writes some as icon, "&nbsp; " and a <span>,
+   the rest as icon and "&nbsp; Label": as flex items the first kind gains a gap, inline both
+   start their label at one place. !important: the flex above; hidden rows stay out */
+html.se-community-ui #profile_action_dropdown .popup_menu_item:not([style*="display: none"]):not([style*="display:none"]) {
+  display: block !important;
+}
+
+html.se-community-ui #profile_action_dropdown .popup_menu_item img {
+  margin: 0 !important; /* Steam's inline margin: 0 1px on Report's */
+  vertical-align: middle;
 }
 
 /* ---------- Content options (shared_global.css .ugc_options: the menu on user uploads) ----------
