@@ -52,8 +52,17 @@
     el.replaceChildren(...sizeNodes(texts));
   }
 
+  // Steam's line no longer says it (a % gone, a time gone): its own text back, the theme's out
   function writeText(said, className, text) {
-    if (!text) return;
+    if (!text) {
+      const el = said.nextElementSibling;
+      if (el?.classList.contains(className)) {
+        el.remove();
+        mountedNodes.delete(el);
+      }
+      setAttr(said, 'data-se-dl-said', null);
+      return;
+    }
     const el = ownAfter(said, className);
     if (el.textContent !== text) el.textContent = text;
   }
@@ -116,8 +125,8 @@
       if (said.closest(DONE_SECTION)) {
         const at = text.indexOf(': ');
         writeText(said, 'se-dl-when', at > 0 ? `Done ${when(text.slice(at + 2))}` : '');
-      } else if (/\d{1,2}:\d{2}/.test(text)) {
-        writeText(said, 'se-dl-when', `Starts ${when(text)}`);
+      } else {
+        writeText(said, 'se-dl-when', /\d{1,2}:\d{2}/.test(text) ? `Starts ${when(text)}` : '');
       }
     }
   }

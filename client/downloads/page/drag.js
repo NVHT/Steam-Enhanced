@@ -64,15 +64,21 @@
    * Steam's queue API: SetQueueIndex(appid, place, client), as Steam's own drag calls it (the
    * client the page shows, the download store's: this PC's or a remote one). The place is Steam's
    * queue index, not the row's: the game downloading is 0, Up Next starts at 1 (and a scheduled
-   * one is -1), so the moved game takes the index of the game whose row it lands on. Older builds
-   * moved a queued app one place at a time, a jump being that many single moves.
+   * one is -1), so the moved game takes the index of the game whose row it lands on, else (a
+   * scheduled one, or one the feed hasn't listed) of the nearest row back towards where it came
+   * from that has one, else (an arrow key's step onto such a row) of the next one past it. Older
+   * builds moved a queued app one place at a time, a jump being that many single moves.
    */
-  function moveInQueue(appid, from, to, ontoAppid) {
+  function moveInQueue(appid, from, to, items) {
     const api = steamDownloads();
     if (!appid || from === to || !api) return false;
     if (typeof api.SetQueueIndex === 'function') {
       const queued = SE.downloadFeed?.queue() || [];
-      const place = Number(queued.find((it) => Number(it.appid) === Number(ontoAppid))?.queue_index);
+      const indexOf = (row) => Number(queued.find((it) => Number(it.appid) === Number(itemAppId(row)))?.queue_index);
+      const dir = to > from ? 1 : -1;
+      let place = NaN;
+      for (let at = to; at !== from && !(place >= 0); at -= dir) place = indexOf(items[at]);
+      for (let at = to + dir; at >= 0 && at < items.length && !(place >= 0); at += dir) place = indexOf(items[at]);
       if (!Number.isInteger(place) || place < 0) return false;
       const store = SE.global('downloadsStore', (s) => 'CurrentViewingRemoteClientID' in s);
       SE.run(() => api.SetQueueIndex(Number(appid), place, store?.CurrentViewingRemoteClientID));
@@ -102,7 +108,7 @@
     const to = from + (event.key === 'ArrowUp' ? -1 : 1);
     if (from < 0 || to < 0 || to >= items.length) return;
     event.preventDefault();
-    moveInQueue(itemAppId(item), from, to, itemAppId(items[to]));
+    moveInQueue(itemAppId(item), from, to, items);
   }
 
   // From the grip: lifts at once
@@ -192,7 +198,7 @@
     ghost.remove();
     setAttr(page.querySelector('.se-dlh'), 'data-drop', null);
     if (commit && now) downloadNow(item);
-    else if (commit && to !== from) moveInQueue(itemAppId(item), from, to, itemAppId(items[to]));
+    else if (commit && to !== from) moveInQueue(itemAppId(item), from, to, items);
     // Settle back; Steam re-renders the new order
     setAttr(item, 'data-se-dl-dragging', null);
     setAttr(section, 'data-se-dl-sorting', null);

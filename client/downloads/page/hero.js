@@ -4,7 +4,7 @@
 ((SE) => {
   const ns = window.__seDownloadsParts;
   if (!ns) return;
-  const { COPY, ICON, ROW, SEL, STAT_ICON, findPause, mountedNodes, readTransfer, round, setAttr, setHidden, setText, sizeNodes, textOf } = ns;
+  const { COPY, ICON, ROW, SEL, STAT_ICON, findPause, mountedNodes, parseAmount, readTransfer, round, setAttr, setHidden, setText, sizeNodes, textOf } = ns;
 
   let heroCount = 0;
 
@@ -16,7 +16,8 @@
   function diskSpeed(value) {
     const match = /^([\d.,]+)\s*([KMG])bps$/i.exec(String(value).trim());
     if (!match) return value;
-    const mb = (Number(match[1].replace(',', '.')) * { K: 1e-3, M: 1, G: 1e3 }[match[2].toUpperCase()]) / 8;
+    const mb = (parseAmount(match[1]) * { K: 1e-3, M: 1, G: 1e3 }[match[2].toUpperCase()]) / 8;
+    if (!Number.isFinite(mb)) return value;
     return mb >= 1000 ? `${(mb / 1000).toFixed(1)} GB/s` : `${mb.toFixed(1)} MB/s`;
   }
 

@@ -39,11 +39,25 @@
   const LINKS_ROW = `.${C.DetailsAndType}`;
   const setAttr = (el, name, val) => SE.attr(el, name, val || null);
 
+  /*
+   * Steam's number in any language's form: "1,024.5" and "1.024,5" (the last mark the decimal one
+   * when both show), "636,5", "1,024" (one mark before three digits: grouping, as Steam writes
+   * one decimal). NaN when it isn't one.
+   */
+  function parseAmount(text) {
+    const s = String(text).trim();
+    const dec = Math.max(s.lastIndexOf('.'), s.lastIndexOf(','));
+    const marks = s.match(/[.,]/g) || [];
+    const grouping = new Set(marks).size === 1 && (marks.length > 1 || s.length - dec - 1 === 3);
+    if (dec < 0 || grouping) return /^\d[\d.,]*$/.test(s) ? Number(s.replace(/[.,]/g, '')) : NaN;
+    return Number(`${s.slice(0, dec).replace(/[.,]/g, '')}.${s.slice(dec + 1)}`);
+  }
+
   // "296.4 MB" → ['296', 'MB']: whole numbers from 10 up, one decimal under
   function sizeParts(text) {
     const match = /^([\d.,]+)\s*(\S.*)$/.exec(String(text).trim());
     if (!match) return [String(text).trim(), ''];
-    const n = Number(match[1].replace(',', '.'));
+    const n = parseAmount(match[1]);
     if (!Number.isFinite(n)) return [match[1], match[2]];
     return [String(n >= 10 ? Math.round(n) : Math.round(n * 10) / 10), match[2]];
   }
@@ -56,5 +70,5 @@
     return [...(i ? [document.createTextNode(` ${COPY.of} `)] : []), number, document.createTextNode(unit ? ` ${unit}` : '')];
   });
 
-  Object.assign(ns, { COPY, LINKS_ROW, PAGE_SELECTOR, ROW, setAttr, sizeNodes });
+  Object.assign(ns, { COPY, LINKS_ROW, PAGE_SELECTOR, ROW, parseAmount, setAttr, sizeNodes });
 })(window.__se);
