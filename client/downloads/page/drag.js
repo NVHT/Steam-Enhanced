@@ -73,14 +73,15 @@
     const api = steamDownloads();
     if (!appid || from === to || !api) return false;
     if (typeof api.SetQueueIndex === 'function') {
-      const queued = SE.downloadFeed?.queue() || [];
+      const store = SE.global('downloadsStore', (s) => 'CurrentViewingRemoteClientID' in s);
+      // Steam's store list while the feed has none yet (downloads-card.js)
+      const queued = SE.downloadFeed?.queue(SE.run(() => store?.m_DownloadItems)) || [];
       const indexOf = (row) => Number(queued.find((it) => Number(it.appid) === Number(itemAppId(row)))?.queue_index);
       const dir = to > from ? 1 : -1;
       let place = NaN;
       for (let at = to; at !== from && !(place >= 0); at -= dir) place = indexOf(items[at]);
       for (let at = to + dir; at >= 0 && at < items.length && !(place >= 0); at += dir) place = indexOf(items[at]);
       if (!Number.isInteger(place) || place < 0) return false;
-      const store = SE.global('downloadsStore', (s) => 'CurrentViewingRemoteClientID' in s);
       SE.run(() => api.SetQueueIndex(Number(appid), place, store?.CurrentViewingRemoteClientID));
       return true;
     }

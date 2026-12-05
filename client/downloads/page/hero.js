@@ -360,12 +360,15 @@
     SE.cssVar(refs.fill, 'transform', scale(pct));
     setHidden(refs.installBar, data.install?.value == null);
     if (data.install?.value != null) SE.cssVar(refs.installFill, 'transform', scale(data.install.value));
-    // Two bars: each named, in its colour, under them
-    const installing = data.install?.value != null && pct != null;
+    // Each bar named, in its colour, under them; the disk bar in Steam's word for its step
+    // (verifying, unpacking), and alone when nothing downloads (a verify)
+    const installing = data.install?.value != null;
     setHidden(refs.barKeys, !installing);
     if (installing) {
-      setText(refs.keyDownload, `Downloading ${Math.round(pct)}%`);
-      setText(refs.keyInstall, `Installing ${Math.round(data.install.value)}%`);
+      setHidden(refs.keyDownload, pct == null);
+      if (pct != null) setText(refs.keyDownload, `Downloading ${Math.round(pct)}%`);
+      const step = (data.install.label || '').replace(/\s*\d+(?:[.,]\d+)?\s*%/, '').trim() || 'Installing';
+      setText(refs.keyInstall, `${step} ${Math.round(data.install.value)}%`);
     }
     setText(refs.pct, pct == null ? '' : `${Math.round(pct)}%`);
 

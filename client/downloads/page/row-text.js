@@ -11,7 +11,7 @@
   const ns = window.__seDownloadsParts;
   if (!ns) return;
   const { C } = SE;
-  const { QUEUE, ROW, mountedNodes, setAttr, sizeNodes } = ns;
+  const { QUEUE, ROW, mountedNodes, parseAmount, setAttr, sizeNodes } = ns;
 
   const SIZES = `.${C.ProgressDetails} > div`;
   const VALUE = `.${C.Value}`;
@@ -26,7 +26,7 @@
 
   // "Yesterday 11:47 PM" → "yesterday, 11:47 PM" (after a word of the theme's)
   const when = (text) => text.trim()
-    .replace(/^(Today|Yesterday)\b/, (word) => word.toLowerCase())
+    .replace(/^(Today|Yesterday|Tomorrow)\b/, (word) => word.toLowerCase())
     .replace(/^(.*\S)\s+(\d{1,2}:\d{2}.*)$/, '$1, $2');
 
   // The theme's text right after Steam's, which goes out of sight
@@ -117,7 +117,7 @@
       const pct = /\d+(?:[.,]\d+)?\s*%/.exec(said.textContent)?.[0].replace(/\s+/, '');
       writeText(said, 'se-dl-pct', pct);
       // Nothing downloaded yet: no empty track and "0%"
-      setAttr(said.closest(ROW), 'data-se-dl-zero', pct && parseFloat(pct) === 0 ? '1' : null);
+      setAttr(said.closest(ROW), 'data-se-dl-zero', pct && parseAmount(pct.replace('%', '')) === 0 ? '1' : null);
     }
     for (const said of queue.querySelectorAll(STATUS_LINE)) {
       const text = said.textContent.trim();
