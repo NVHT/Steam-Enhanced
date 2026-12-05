@@ -45,7 +45,7 @@
   }
 
   let laidAt = -Infinity;
-  let sizeTimer = 0;
+  let passTimer = 0;
 
   function update() {
     cancelPass();
@@ -62,7 +62,7 @@
 
 
   /*
-   * Throttle ResizeObserver callbacks during window/splitter drags to 120ms. Only a size that
+   * A window or splitter drag's sizes, throttled (scheduleSoon). Only a size that
    * changed makes the geometry stale: each new Home is observed afresh and reported at once, at
    * the size the last one had, and its first pass then read the layout of a page Steam was still
    * building. A window resize passes no entries.
@@ -79,14 +79,21 @@
     }
     if (!changed) return;
     ns.staleGeometry();
-    const wait = laidAt + 120 - performance.now();
+    scheduleSoon();
+  }
+
+  // A pass at most every PASS_GAP_MS: a drag's sizes, or Steam redrawing a shelf every frame
+  // while Home scrolls (each ran the stage, its colours and the board)
+  const PASS_GAP_MS = 120;
+  function scheduleSoon() {
+    const wait = laidAt + PASS_GAP_MS - performance.now();
     if (wait <= 0) {
       schedule();
       return;
     }
-    if (!sizeTimer) {
-      sizeTimer = setTimeout(() => {
-        sizeTimer = 0;
+    if (!passTimer) {
+      passTimer = setTimeout(() => {
+        passTimer = 0;
         schedule();
       }, wait);
     }
@@ -97,7 +104,7 @@
     if (home && (home !== live.scope || !live.stage?.isConnected)) {
       update();
     } else {
-      schedule();
+      scheduleSoon();
     }
   }
 
@@ -115,8 +122,12 @@
   }
 
   function start() {
+    // Only Home itself (the marked page holding Steam's .LibraryHome; that coming or going): a
+    // change anywhere in the window (the Friends dock, the game list) ran a pass, on any page. What
+    // changes no node there (a friend's presence) waits for the board's 30 s refresh (board.js).
     watcher = SE.watch(onMutate, {
       sync: true,
+      scope: '[data-se-hs], .LibraryHome',
       ignore: (node) => {
         const el = node.nodeType === 1 ? node : node.parentElement;
         return Boolean(el?.closest(`.se-hs-stage, .se-hs-board, .se-placed, ${SE.SIDE}`));
@@ -138,7 +149,7 @@
       document.removeEventListener('visibilitychange', onVisibility);
       reducedMotion.removeEventListener?.('change', onMotion);
       cancelPass();
-      clearTimeout(sizeTimer);
+      clearTimeout(passTimer);
       teardown();
       live.newsOff?.(); // What's New's news listener (panels-news.js)
       live.newsOff = null;

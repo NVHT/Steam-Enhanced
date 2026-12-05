@@ -5,8 +5,8 @@
  * restyles everything it's set over (KNOWN-AND-LEFT.md, Game colours' switch cost).
  *
  * Eased from one game's colours to the next, as the art crossfades: each eased token points at a
- * registered colour of its own (--se-hs-tint-*, stage-hero.css @property) that the two boxes
- * transition. A game without colours of its own eases back to the palette's. The first paint on a
+ * registered colour of its own (--se-hs-tint-*, stage-hero.css @property) that the stage
+ * transitions (the board takes them at once: easing restyled all its panels every frame). A game without colours of its own eases back to the palette's. The first paint on a
  * box is at once ([data-se-tinted] comes a frame later): from nothing, it would fade in from
  * transparent.
  */
@@ -93,8 +93,8 @@
     // Nothing eased yet and none of the game's own: the window's palette, nothing set
     const tokens = own || boxes.some((box) => set.get(box)?.size) ? easedTokens(own) : [];
     for (const box of boxes) paintBox(box, tokens);
-    // A box's first colours at once, its next ones eased
-    const still = boxes.filter((box) => set.get(box)?.size && !box.hasAttribute(TINTED));
+    // The stage's first colours at once, its next ones eased; the board's always at once (stage-hero.css)
+    const still = boxes.filter((box) => box === live.stage && set.get(box)?.size && !box.hasAttribute(TINTED));
     if (!still.length) return;
     cancelAnimationFrame(tinting);
     tinting = requestAnimationFrame(() => {

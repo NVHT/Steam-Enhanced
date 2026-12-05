@@ -794,7 +794,8 @@
 /*
  * Game colours (stage-colour.js): each colour eases from one game's to the next with the art,
  * registered so it interpolates; the stage and the board point the palette's tokens at them.
- * [data-se-tinted]: from a box's second colours on, its first set at once.
+ * [data-se-tinted]: from the stage's second colours on, its first set at once. The board takes
+ * each set at once: eased, every frame restyled all its panels (inherited tokens), each switch.
  */
 @property --se-hs-tint-color-accent { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --se-hs-tint-bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
@@ -805,8 +806,7 @@
 @property --se-hs-tint-selected { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --se-hs-tint-field { syntax: "<color>"; inherits: true; initial-value: transparent; }
 
-.se-hs-stage[data-se-tinted],
-.se-hs-board[data-se-tinted] {
+.se-hs-stage[data-se-tinted] {
   transition-property: opacity, --se-hs-tint-color-accent, --se-hs-tint-bg, --se-hs-tint-sidebar, --se-hs-tint-surface,
     --se-hs-tint-surface-2, --se-hs-tint-hover, --se-hs-tint-selected, --se-hs-tint-field;
   transition-duration: var(--se-dur-ambient);
