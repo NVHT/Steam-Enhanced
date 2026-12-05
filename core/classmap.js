@@ -10,6 +10,7 @@
     AboutSteamDialog: 'FFIKUQ7BGKw6vO1voazlr',
     AboutSteamDialog_DialogBodyText: '_32eeZuly3nnz3cMXdSgyj9',
     Account: 'cG5NAvF5GI4xApThQ-oON',
+    Account_Description: '_2AMl0koRXkR77BaY7Sa3Ie',
     Account_Icon: '_1q5iGs9FEBhJcXc2mY3HPG',
     Account_Name: '_3ywfzCGY59FNeDwi9wBXUv',
     Account_Toggle: '-M9HbGeKVWXVykt0Zmw4n',

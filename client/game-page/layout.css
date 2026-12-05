@@ -27,8 +27,8 @@
 }
 
 ._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP.NZMJ6g2iVnFsOOp-lDmIP:not(._1amMH3zqcKV3WYkLKNId8R) {
-  /* TopCapsule (not NoArt) */
-  --header-height: calc(100cqw * 620 / 1920) !important;
+  /* TopCapsule (not NoArt). --se-gp-hero-fit: the room the band under it leaves, or lacks (layout.js) */
+  --header-height: calc(100cqw * 620 / 1920 + var(--se-gp-hero-fit, 0px)) !important;
   height: var(--header-height) !important;
   min-height: var(--header-height) !important;
   max-height: none !important;
@@ -219,13 +219,19 @@
  */
 @media (min-aspect-ratio: 2 / 1) {
   ._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP.NZMJ6g2iVnFsOOp-lDmIP:not(._1amMH3zqcKV3WYkLKNId8R) {
-    --header-height: min(100cqw * 620 / 1920, 60vh) !important;
+    --header-height: calc(min(100cqw * 620 / 1920, 60vh) + var(--se-gp-hero-fit, 0px)) !important;
   }
 
   ._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP:not(._1amMH3zqcKV3WYkLKNId8R) .QlR9EFwTdUNm_J5vx54_Z > img.HNbe3eZf6H7dtJ042x1vM:not(._3NBxSLAZLbbbnul8KfDFjw):not(._2Eh7Soh97QONu_grMi2m66 img) {
     object-fit: cover !important;
     object-position: center 30% !important;
   }
+}
+
+/* A hero taller or shorter than its art's shape, fitted to the band (layout.js): filled the same way */
+._2gZXhRmKUk68pA28-5ZmGQ[data-se-hero-fit] .NZMJ6g2iVnFsOOp-lDmIP:not(._1amMH3zqcKV3WYkLKNId8R) .QlR9EFwTdUNm_J5vx54_Z > img.HNbe3eZf6H7dtJ042x1vM:not(._3NBxSLAZLbbbnul8KfDFjw):not(._2Eh7Soh97QONu_grMi2m66 img) {
+  object-fit: cover !important;
+  object-position: center 30% !important;
 }
 
 /*
@@ -384,6 +390,29 @@
   grid-column: 2 / 4 !important;
   grid-row: 4 !important;
   margin-bottom: var(--se-space-4) !important;
+}
+
+/* The description cut to the band's room (layout.js), its last line fading under More */
+._27RcNu8aXKBpYkHcNNrt-X ._2AMl0koRXkR77BaY7Sa3Ie[data-se-desc-cut] {
+  max-height: var(--se-gp-desc-h);
+  overflow: hidden;
+  -webkit-mask: linear-gradient(#000 calc(100% - 1lh), transparent);
+  mask: linear-gradient(#000 calc(100% - 1lh), transparent);
+}
+
+/* More / Less at the description's foot, its end (friends.css: the look); its hit area 32 px */
+._27RcNu8aXKBpYkHcNNrt-X .se-gp-desc-more {
+  position: relative;
+  grid-column: 2 / 4;
+  grid-row: 4;
+  justify-self: end;
+  align-self: end;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X .se-gp-desc-more::before {
+  content: '';
+  position: absolute;
+  inset: -7px -4px;
 }
 
 ._27RcNu8aXKBpYkHcNNrt-X .nkIX48cHLbjc0eaP5CNmM:not(#se-none) {

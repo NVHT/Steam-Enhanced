@@ -232,7 +232,9 @@
 
   function writeBands(bands) {
     let changed = false;
-    for (const [c, h, gap] of bands) {
+    for (const [c, h, gap, hero, cut] of bands) {
+      if (hero) writeHero(hero);
+      if (cut) writeDesc(c, cut);
       const narrow = !gap;
       if (live.bandH.get(c) === h && c.__seBandGap === gap) continue;
       changed ||= live.bandH.get(c) !== h || narrow !== c.hasAttribute(NARROW);
@@ -306,7 +308,10 @@
       if (!width) continue; // the page left mounted, hidden
       if (width < NARROW_W) {
         c.__seBandBox = '';
-        out.push([c, NARROW_ACH, 0]);
+        // The hero at its own height, the description whole
+        const hero = heroOf(c);
+        const desc = first.parentElement.querySelector(`:scope > .${DESC}`);
+        out.push([c, NARROW_ACH, 0, hero && [hero.header, 0], desc && [desc, 0, false, 0]]);
         continue;
       }
       const size = `${width}x${box.clientHeight}`;
@@ -323,21 +328,25 @@
       const at = first.getBoundingClientRect();
       if (!at.height && !at.width) continue; // the page left mounted, hidden
       const frame = box.getBoundingClientRect();
-      // The band's top as if the page were at its top, and the foot of what shows: the box's,
-      // within the window
-      const top = at.top + box.scrollTop;
+      const hero = heroOf(c);
+      // The band's top as if the page were at its top and the hero at its own height (without the
+      // room fitHero gave or took), and the foot of what shows: the box's, within the window
+      const top = at.top + box.scrollTop - (hero?.was ?? 0);
       const foot = Math.min(frame.top + box.clientHeight, innerHeight);
-      const h = scrolled ? 0 : Math.min(Math.round(foot - top - (cardPad() ? CARD_GAP : BAND_FOOT)), Math.round(width * BAND_MOST));
+      const room = Math.round(foot - top - (cardPad() ? CARD_GAP : BAND_FOOT));
+      const h = scrolled ? 0 : Math.min(room, Math.round(width * BAND_MOST));
       // The middle's pieces (the facts, description, features, more facts, How Long To Beat): the room their
       // own heights and the top block's fixed gaps leave goes above How Long To Beat, so it ends at
       // the band's foot (heights only: the gap doesn't change them, so a second read gives the same)
       // Only pieces in the band: Steam puts more in the info card that lands under it (its Steam
       // Deck compatibility bar)
+      // The description at its whole height (scrollHeight), cut or not, so a cut never feeds the next read
+      const desc = first.parentElement.querySelector(`:scope > .${DESC}`);
       let content = 0;
       for (const el of [...first.parentElement.children, c.querySelector(':scope > .se-hltb-card')]) {
-        if (!el || el === first) continue;
+        if (!el || el === first || el.classList.contains('se-gp-desc-more')) continue;
         const r = el.getBoundingClientRect();
-        if (r.top < at.bottom - 1) content += r.height;
+        if (r.top < at.bottom - 1) content += el === desc ? desc.scrollHeight : r.height;
       }
       const more = first.parentElement.querySelector(':scope > .se-gp-facts') ? MORE_GAP : 0;
       // Never shorter than the middle needs: in a smaller window (1080p) its text took more than
@@ -345,11 +354,85 @@
       // achievements, sized to the room, came out stretched or with an empty stretch under them
       // In a card (Section style: Cards) the gap holds its foot's padding and the room to the next
       const least = Math.max(BAND_GAP, cardPad());
+      if (hero) hero.own = hero.hero.getBoundingClientRect().height - hero.was;
+      const cut = descCut(c, desc, Math.ceil(content + TOP_GAPS + more + least) - room - heroGive(hero));
+      content -= cut?.[1] ?? 0;
       const band = Math.max(h, BAND_LEAST + cardPad(), Math.ceil(content + TOP_GAPS + more + least));
       const gap = Math.max(least, Math.floor(band - content - TOP_GAPS - more));
-      out.push([c, band, gap]);
+      out.push([c, band, gap, scrolled ? undefined : fitHero(hero, room - band), cut]);
     }
     return out;
+  }
+
+  /*
+   * The first screen ends at the window's foot whichever of the Library and Friends dock are open.
+   * The hero takes the room the band leaves under it (the band held short by BAND_MOST, both open)
+   * and gives the room it lacks (the band's pieces taller than the room, both closed: the hero grows
+   * with the page's width), between HERO_LEAST (the logo still clear) and HERO_MOST of the window's
+   * height, never past its own height on either side. --se-gp-hero-fit on the header (layout.css);
+   * only where the theme sizes the hero (not Steam's NoArt one). What the hero can't give comes off
+   * the description, in whole lines down to DESC_LINES, faded, with More to show it whole (the band
+   * then runs past the window's foot); only a window too short for those lines still does.
+   */
+  const HERO_LEAST = 180;
+  const HERO_MOST = 0.6;
+  const DESC = C.Account_Description;
+  const DESC_LINES = 2;
+  live.heroFit = new WeakMap(); // header → the px it was given
+  live.descOpen = new WeakSet(); // containers whose description More showed whole
+
+  // { header, hero, was }; `own` (its height less what it was given) set by the read
+  function heroOf(c) {
+    const header = c.closest(`.${C.AppDetailsMain}`)?.querySelector(`.${C.AppDetailsOverviewPanel_Header}`);
+    const hero = header?.querySelector(`.${C.TopCapsule}`);
+    if (!hero || (hero.classList.contains(C.NoArt) && !hero.hasAttribute('data-se-cover-hero'))) return null;
+    return { header, hero, was: live.heroFit.get(header) ?? 0 };
+  }
+
+  const heroGive = (at) => (at?.own > 0 ? at.own - Math.min(at.own, HERO_LEAST) : 0);
+
+  function fitHero(at, spare) {
+    if (!(at?.own > 0)) return undefined; // the page left mounted, hidden
+    const most = Math.max(at.own, innerHeight * HERO_MOST) - at.own;
+    const least = Math.min(at.own, HERO_LEAST) - at.own;
+    return [at.header, Math.round(Math.min(most, Math.max(least, spare)))];
+  }
+
+  // Read phase: [desc, px cut, More shown, its whole height] for `over` px the band lacks
+  function descCut(c, desc, over) {
+    if (!desc) return null;
+    const full = desc.scrollHeight;
+    const line = parseFloat(getComputedStyle(desc).lineHeight) || 20; // 'normal'
+    const most = full - DESC_LINES * line;
+    if (over <= 0 || most <= 0) return [desc, 0, false, full];
+    if (live.descOpen.has(c)) return [desc, 0, true, full];
+    return [desc, Math.min(most, Math.ceil(over / line) * line), true, full];
+  }
+
+  function writeDesc(c, [desc, px, shown, full]) {
+    setVar(desc, '--se-gp-desc-h', px ? `${full - px}px` : null);
+    SE.attr(desc, 'data-se-desc-cut', px ? '' : null);
+    let btn = desc.nextElementSibling?.classList.contains('se-gp-desc-more') ? desc.nextElementSibling : null;
+    if (!shown) return drop(btn);
+    if (!btn) {
+      btn = own('button', 'se-gp-desc-more');
+      btn.type = 'button';
+      btn.addEventListener('click', () => {
+        if (!live.descOpen.delete(c)) live.descOpen.add(c);
+        c.__seBandBox = ''; // read again, scrolled or not
+        fit([]);
+      });
+      desc.after(btn);
+    }
+    btn.textContent = px ? 'More' : 'Less';
+    btn.setAttribute('aria-expanded', String(!px));
+  }
+
+  function writeHero([header, px]) {
+    if ((live.heroFit.get(header) ?? 0) === px) return;
+    live.heroFit.set(header, px);
+    setVar(header, '--se-gp-hero-fit', px ? `${px}px` : null);
+    SE.attr(header, 'data-se-hero-fit', px ? '' : null); // its art cropped to fill (layout.css)
   }
 
   const sizedContainers = new Set();
@@ -437,6 +520,8 @@
       sights.clear();
       sizedContainers.clear();
       live.bandH = new WeakMap();
+      live.heroFit = new WeakMap();
+      live.descOpen = new WeakSet();
     },
   });
 })(window.__se);

@@ -336,7 +336,9 @@
   margin-left: calc(-1 * var(--se-space-2));
 }
 
-.se-fr-all {
+/* The page's text links: this card's "View all", the description's More (layout.css) */
+.se-fr-all,
+.se-gp-desc-more {
   margin-left: auto;
   padding: 0;
   border: 0;
@@ -346,7 +348,8 @@
   color: var(--se-accent);
 }
 
-.se-fr-all:hover {
+.se-fr-all:hover,
+.se-gp-desc-more:hover {
   color: var(--se-text-strong);
   text-decoration: underline;
   text-underline-offset: 3px;

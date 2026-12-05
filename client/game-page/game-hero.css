@@ -4,7 +4,7 @@
  * window's cap included. !important: Steam's height and 320 px cap (sp.css), as there.
  */
 ._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP.NZMJ6g2iVnFsOOp-lDmIP[data-se-cover-hero] {
-  --header-height: min(100cqw * 620 / 1920, 60vh) !important;
+  --header-height: calc(min(100cqw * 620 / 1920, 60vh) + var(--se-gp-hero-fit, 0px)) !important;
   height: var(--header-height) !important;
   max-height: none !important;
 }

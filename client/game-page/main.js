@@ -171,10 +171,12 @@
   // The inline properties the page writes: each list's first finds the elements, all go
   const PROPS = [
     [LOGO_CROP], ['--se-pb-at'], ['--se-scroll', '--se-top-x', '--se-top-y'], ['--se-span'], ['--se-bar-h'],
-    ['--se-pair-h'], ['--se-row-w', '--se-row-zoom'], ['--se-gp-band', '--se-gp-gap'], ['--se-pct'],
+    ['--se-pair-h'], ['--se-row-w', '--se-row-zoom'], ['--se-gp-band', '--se-gp-gap'], ['--se-gp-hero-fit'], ['--se-gp-desc-h'], ['--se-pct'],
   ];
 
   const ATTRS = [
+    'data-se-hero-fit',
+    'data-se-desc-cut',
     'data-se-sec',
     'data-se-count',
     'data-se-replaced',

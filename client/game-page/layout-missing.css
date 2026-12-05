@@ -14,6 +14,7 @@
 ._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach] ._2AMl0koRXkR77BaY7Sa3Ie:not(#se-none),
 ._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach] .nkIX48cHLbjc0eaP5CNmM:not(#se-none),
 ._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach] .se-gp-facts:not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach] .se-gp-desc-more:not(#se-none),
 ._27RcNu8aXKBpYkHcNNrt-X[data-se-no-ach] [data-se-sec="hltb"]:not(#se-none) {
   grid-column: 2 / -1 !important;
 }
