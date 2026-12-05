@@ -325,12 +325,13 @@
   }
 
   /*
-   * Your games' feed has listed nothing. At startup it can be Steam's library not in yet (no feed
-   * asked for) or the store's sign-in not ready, which answers an empty list, not an error.
+   * Your games' feed has listed nothing, or failed part way (listBatch). At startup it can be
+   * Steam's library not in yet (no feed asked for) or the store's sign-in not ready, which answers
+   * an empty list, not an error.
    */
   function libraryEmpty() {
     const feed = state.feeds.find(({ key }) => key === 'library');
-    return !feed || (feed.done && !feed.ids.size);
+    return !feed || feed.failed || (feed.done && !feed.ids.size);
   }
 
   // Asked again after a wait, longer each time, then not until the next refresh
@@ -359,8 +360,10 @@
       }
     } catch (err) {
       // Either feed failing leaves the other's posts: your games' is asked again (retryLater, as
-      // libraryEmpty), where its throw used to drop the whole batch and empty the row
+      // libraryEmpty), where its throw used to drop the whole batch and empty the row. A new feed
+      // comes with the retry (resetFeeds), without the mark.
       feed.done = true;
+      feed.failed = true;
       console.warn('[Steam Enhanced News Hub]', err);
     }
   }

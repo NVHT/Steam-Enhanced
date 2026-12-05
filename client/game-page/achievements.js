@@ -362,6 +362,7 @@
   live.achSizer = undefined;
   const ICON = 64; // every game's icons: as many 64 px columns as the card fits, stretched to it
   const ICON_GAP = 8; // .se-ach-row gap, --se-space-2
+  const ICON_LEAST = 32; // a row more only while its icons stay this big: a short card keeps fewer rows
   // The Achievement rows setting: 1 to 3
   const iconRows = () => Math.min(3, Number(SE.settings?.get('ach-rows')) || 3);
 
@@ -371,15 +372,17 @@
   /*
    * As many columns as ICON-sized icons fit the card's width, and the setting's rows: the icons
    * shrink so that many fit the room it has (mine.__seRoom, px of height; none known with no band),
-   * using no more rows than the list needs (the fewest that show it all, at the largest size). A
-   * list that runs over ends in "+N".
+   * using no more rows than the list needs (the fewest that show it all, at the largest size), nor
+   * more than keep the icons ICON_LEAST px. A list that runs over ends in "+N".
    */
   function iconGrid(count, w, room) {
     const most = iconRows();
     const natural = Math.max(1, Math.floor((w + ICON_GAP) / (ICON + ICON_GAP)));
     let grid;
     for (let rows = 1; rows <= most; rows++) {
-      const cols = room > 0 ? Math.max(natural, colsFor(w, (room - (rows - 1) * ICON_GAP) / rows)) : natural;
+      const size = (room - (rows - 1) * ICON_GAP) / rows;
+      if (rows > 1 && room > 0 && size < ICON_LEAST) break;
+      const cols = room > 0 ? Math.max(natural, colsFor(w, size)) : natural;
       grid = { cols, rows: Math.min(rows, Math.ceil(count / cols)) };
       if (count <= cols * rows) break;
     }
