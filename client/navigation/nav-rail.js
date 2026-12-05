@@ -493,8 +493,12 @@
   Object.assign(ns, { currentRoutePath, navigateToLibraryRoute, schedule });
 
   function start() {
-    /* Core already batches to a frame; rows' hover/selection classes are ignored */
-    observer = SE.watch(update, { attributes: ['class'], ignore: ns.LIST_ROWS });
+    /* Core already batches to a frame; classes count only in the title bar and the list's header */
+    observer = SE.watch(update, {
+      attributes: ['class'],
+      changesIn: `.${C.TopBar}, .${C.GameListHomeAndSearch_Container}`,
+      ignore: ns.LIST_ROWS,
+    });
     ns.search.start();
     ns.titleBar.start();
     // Route, browser URL and persona have no shared Steam event; pollState() compares a short

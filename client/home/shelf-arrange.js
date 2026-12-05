@@ -262,7 +262,8 @@
     SE.run(() => list.OnReorder(focusId, above, below));
   };
 
-  const watcher = SE.watch(update, { attributes: ['class'] });
+  // Its shelves' Reordering class, on Home only: watched window-wide, every hover ran the pass
+  const watcher = SE.watch(update, { attributes: ['class'], changesIn: '.LibraryHome' });
   document.addEventListener('keydown', onKeyDown);
   update();
 

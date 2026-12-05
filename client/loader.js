@@ -245,11 +245,17 @@
     ['apart', 'client/toasts/', ['card.css', 'card.js']],
     ['desktop', 'client/settings/dialog/', [
       'shared.js', 'options.js', 'search.js', 'window.js', 'sidebar.js', 'layout.js', 'props-pages.js',
-      'props-header.js', 'props.js', 'account.js', 'friends.js', 'family.js', 'security.js',
+      'props-header.js', 'props.js',
+    ]],
+    // Steam Settings' pages, only in its own window: in the main one (where Millennium Settings can
+    // open, so the parts around them load there) their ~40 watchers tested every change (~5 ms/s)
+    ['apart', 'client/settings/dialog/', [
+      'account.js', 'friends.js', 'family.js', 'security.js',
       'notifications.js', 'interface.js', 'taskbar.js', 'store.js', 'library.js', 'downloads.js', 'cloud.js',
       'ingame.js', 'accessibility.js', 'controller.js', 'gamerecording.js', 'voice.js', 'remoteplay.js',
-      'broadcast.js', 'music.js', 'main.js',
+      'broadcast.js', 'music.js',
     ]],
+    ['desktop', 'client/settings/dialog/', ['main.js']],
     ['desktop', 'client/settings/millennium/', [
       'millennium.css', 'millennium-window.css', 'millennium-redesign.css', 'millennium-editor.css',
       'millennium-plugins.css', 'millennium-updates.css', 'millennium-logs.css', 'millennium-general.css',

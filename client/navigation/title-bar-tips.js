@@ -13,6 +13,7 @@
 
   // Reposition native tooltips beneath title-bar controls
   const TOOLTIP_SELECTOR = `.${C.ToolTipCustom}, .${C.TextToolTip}`;
+  const BAR = `.${C.TopBar}, .${C.FocusNavigationRoot_TitleBarControls}`;
   let hoveredElement = null;
   let tipObserver;
 
@@ -133,6 +134,9 @@
         if (menu && records.some(({ target }) => menu.contains(target) || target.contains(menu))) {
           inspectGameTypeMenu(menu);
         }
+        // A tip is placed only for a title-bar control under the pointer: without one, a page's
+        // added subtrees weren't searched for a tooltip on every change
+        if (!hoveredElement?.isConnected || !hoveredElement.closest(BAR)) return;
         for (const record of records) {
           for (const node of record.addedNodes) {
             if (!(node instanceof Element)) continue;

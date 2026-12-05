@@ -131,10 +131,16 @@
   };
 
   /*
-   * Class changes catch a game starting or stopping; throttled, as the watch is document-wide.
+   * Class changes catch a game starting or stopping, text a count or a download's progress: only
+   * in the list and the headers with counts (a game page's or the dock's ran the pass too).
    * The icon's own attributes are not watched, so marking it never feeds back.
    */
-  const watcher = SE.watch(update, { characterData: true, attributes: ['class'], throttle: 150 });
+  const watcher = SE.watch(update, {
+    characterData: true,
+    attributes: ['class'],
+    changesIn: `.${C.GameListHomeAndSearch_Container}, ${COUNT_HEADERS}`,
+    throttle: 150,
+  });
   update();
 
   window.__seGameList = {

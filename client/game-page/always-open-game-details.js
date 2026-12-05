@@ -101,7 +101,13 @@
   // core already batches watchers into one frame.
   function watchPanels(throttle = 0) {
     observer?.disconnect();
-    observer = SE.watch(expand, { attributes: ['class'], ignore: SE.inSide, throttle });
+    // Its panel's Collapsed class, on the game page only
+    observer = SE.watch(expand, {
+      attributes: ['class'],
+      changesIn: `.${SE.C.AppDetailsTransitionGroup}`,
+      ignore: SE.inSide,
+      throttle,
+    });
   }
 
   const start = () => {

@@ -191,7 +191,12 @@
   const start = () => {
     // React can rewrite the root's className; a menu row's state is its box's class and its
     // aria-checked
-    observer = SE.watch(update, { attributes: ['class', 'aria-checked'] });
+    // aria-checked. Only in the list's header and Steam's dropdowns: watched window-wide, every
+    // hover in the window ran the pass
+    observer = SE.watch(update, {
+      attributes: ['class', 'aria-checked'],
+      changesIn: `.${C.GameListHomeAndSearch_Container}, .${C.DropDown}`,
+    });
     update();
   };
 

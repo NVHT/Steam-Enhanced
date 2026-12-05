@@ -460,9 +460,19 @@
         : sub.characterData);
     if (!typeMatches) return false;
     const node = record.target;
-    if (sub.ignore && verdict(sub.ignore, node, sub.ignore)) return false;
-    if (!sub.scope || verdict(sub.scope, node, inside(sub.scope))) return true;
-    return record.type === 'childList' && touchesScope(sub.scope, record);
+    if (sub.changesIn && record.type !== 'childList' && !verdict(sub.changesIn, node, inside(sub.changesIn))) {
+      return false;
+    }
+    // The scope first: its verdicts are shared by every subscriber with that scope, and it turns
+    // away most records; an ignore's are its own
+    if (
+      sub.scope &&
+      !verdict(sub.scope, node, inside(sub.scope)) &&
+      !(record.type === 'childList' && touchesScope(sub.scope, record))
+    ) {
+      return false;
+    }
+    return !(sub.ignore && verdict(sub.ignore, node, sub.ignore));
   };
 
   // A subscriber's callback; one that throws is reported, the rest still run
@@ -527,7 +537,7 @@
     verdicts = new Map();
     for (const sub of subscribers) {
       if (sub === excludedSub) continue;
-      const filtered = !!(sub.ignore || sub.scope);
+      const filtered = !!(sub.ignore || sub.scope || sub.changesIn);
       if (
         !filtered &&
         !hasChildList &&
@@ -596,11 +606,14 @@
    *   scope       only mutations inside this selector count (cheapest way to stay quiet)
    *   ignore      node => true to skip mutations under that node
    *   attributes  attribute names to watch (each widens the shared observer: keep it short)
+   *   changesIn   attribute and text changes count only inside this selector (nodes added or
+   *               removed still count anywhere): a class watched for one area, not every hover
    *   characterData, throttle (ms), sync (run inside the observer callback), records (get them)
    */
   const watch = (fn, opts = {}) => {
     const sub = {
       scope: typeof opts.scope === 'string' && opts.scope ? opts.scope : null,
+      changesIn: typeof opts.changesIn === 'string' && opts.changesIn ? opts.changesIn : null,
       fn,
       attributes: opts.attributes || [],
       characterData: !!opts.characterData,

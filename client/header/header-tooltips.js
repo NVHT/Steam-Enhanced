@@ -206,6 +206,8 @@
     observer = SE.watch(update, {
       // aria-expanded: a menu opened by resting on its button (no press to hide the tip)
       attributes: ['aria-expanded', 'aria-label', 'class', 'data-se-icon', 'data-se-tip'],
+      // Its buttons' changes: the title bar and the rail (inside it), the list's header
+      changesIn: `.${C.TopBar}, .${C.GameListHomeAndSearch_Container}`,
       throttle: 100,
     });
     schedule();
