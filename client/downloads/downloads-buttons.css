@@ -131,7 +131,7 @@
   height: 16px !important;
 }
 
-/* Settings: over the art, on the stat cards' more solid face (downloads.css --dl-card), so busy art never swallows it */
+/* Settings: over the art, on the stat cards' solid face (downloads.css --dl-card), so busy art never swallows it */
 ._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action="settings"] {
   --dl-btn-bg: var(--dl-card);
   --dl-btn-hover: color-mix(in srgb, var(--se-white) 10%, var(--se-bg-ink));

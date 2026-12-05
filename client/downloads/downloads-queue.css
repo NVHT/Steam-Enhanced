@@ -1,20 +1,19 @@
 /* Continues downloads.css (in order, see client/loader.js): A row's actions; Reordering. */
 
-/* The queue: a panel under the transfer, as tall as its rows; it scrolls inside once it
-   reaches the page's foot */
+/* The queue: a panel under the transfer, down to the window's foot (its bottom corners square
+   on the edge); it scrolls inside */
 ._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1l0LmmqDUXH19SjfELddn7 {
   grid-column: 1;
   grid-row: 3;
-  align-self: start;
+  align-self: stretch;
   position: relative;
   z-index: var(--se-z-raised);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   min-height: 0;
-  max-height: calc(100% - 20px - var(--dl-pad));
-  margin: var(--se-space-4) 0 var(--dl-pad);
-  border-radius: var(--se-radius-lg);
+  margin: var(--se-space-4) 0 0;
+  border-radius: var(--se-radius-lg) var(--se-radius-lg) 0 0;
   background: var(--dl-glass);
   box-shadow: var(--dl-ring);
   overflow: hidden;

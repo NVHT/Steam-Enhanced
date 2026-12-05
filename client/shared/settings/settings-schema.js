@@ -335,6 +335,12 @@
       ],
     },
     {
+      key: 'downloads-style', section: 'Downloads', tab: 'Library', label: 'Panel style',
+      hint: 'The Downloads page\'s queue, speed figures and graph: each in a card, or open on the page with a thin line over it.',
+      values: [opt('open', 'Open', 'options/library/downloads-open.css'), opt('cards', 'Cards')],
+      def: 'cards',
+    },
+    {
       key: 'game-list-icons', section: 'Game list', tab: 'Library', label: 'Game icons',
       hint: "Each game's small icon before its name in the list.",
       values: [opt('on', 'On'), opt('off', 'Off', 'options/library/game-icons-off.css')],

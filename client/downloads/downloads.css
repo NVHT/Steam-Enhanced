@@ -21,12 +21,12 @@
  */
 ._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) {
   --dl-pad: 32px;
-  /* Panels: translucent over the art; solid surface on the plain page */
-  --dl-glass: color-mix(in srgb, var(--se-bg-ink) 55%, transparent);
-  --dl-ring: inset 0 0 0 1px var(--se-divider);
-  /* The panels over the hero art itself (stats, graph): more solid, so busy art never shows
-     through their figures */
-  --dl-card: color-mix(in srgb, var(--se-bg-ink) 82%, transparent);
+  /* Panels (the queue, an empty transfer): cards, as the game page's sections and Home's panels.
+     Panel style, Open: options/library/downloads-open.css */
+  --dl-glass: var(--se-card-bg);
+  --dl-ring: var(--se-card-edge);
+  /* The hero's stats and graph: cards too (the same option opens them) */
+  --dl-card: var(--se-card-bg);
   position: relative;
   isolation: isolate;
   border-top-left-radius: var(--se-radius-lg);
@@ -42,12 +42,6 @@
   overflow: hidden !important;
   background: var(--se-bg) !important;
   color: var(--se-text);
-}
-
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz):not([data-se-dl-art]) {
-  --dl-glass: var(--se-surface);
-  --dl-card: var(--se-surface);
-  --dl-ring: inset 0 0 0 1px var(--se-hairline);
 }
 
 ._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz)[data-se-dl-title]::before {
