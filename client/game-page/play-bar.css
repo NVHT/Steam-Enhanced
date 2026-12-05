@@ -457,6 +457,29 @@
    the page (core/scrollbars.css), so that room was a strip of page showing through */
 ._2L3s2nzh7yCnNESfI5_dN1._39RheXihcN6H2k2muQTjkI:not(#se-none) {
   width: 100%;
+  /*
+   * Steam keeps the bar mounted and flips its shown class (sp.css: opacity 0 / 1, z-index -100 / 2)
+   * as it hides the page's own (HidePlayBar). Leaving, it holds while the page's bar waits out its
+   * reveal step (layout.css, --se-dur-mid), then fades as that one fades in: a crossfade, its
+   * z-index dropping only once it's gone
+   */
+  translate: 0 calc(-1 * var(--se-space-2));
+  transition: opacity var(--se-dur-mid) var(--se-ease-standard) var(--se-dur-mid),
+    translate var(--se-dur-mid) var(--se-ease-standard) var(--se-dur-mid),
+    z-index 0s linear calc(2 * var(--se-dur-mid));
+}
+
+/* Shown (sp.css .jnXtv79jL6SXXwlJYPtQz): opaque at once, over the page's bar as it goes, sliding
+   the last few px into place (a fade in left a moment with neither bar) */
+._2L3s2nzh7yCnNESfI5_dN1.jnXtv79jL6SXXwlJYPtQz:not(#se-none) {
+  translate: none;
+  transition: translate var(--se-dur-mid) var(--se-ease-standard);
+}
+
+/* The page's own bar, hidden under the compact one (sp.css HidePlayBar): at once, not after its
+   reveal step (layout.css), which showed it in its compact look for a moment */
+._27RcNu8aXKBpYkHcNNrt-X > ._1U7LKpx70kEsz3jJwAFOi-._3SSPIdErMyF10Bul9E0qhX:not(#se-none) {
+  transition: none;
 }
 
 /*
