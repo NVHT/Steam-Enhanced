@@ -177,6 +177,7 @@
     ContainerBackground: '_2ngG3CCc-g0zyXymxnDnM0',
     ContainerHide_Container: '_20QAC4WMXm8qFE8waUT5oo',
     Content: '_29VQq5eE-j95L-SafIOc1T',
+    ContentFrame: '_1rDh5rXSFZJOqCa4UpnI4z',
     ContentType: 'Rgy-7t7i1Yv97qhWQae7K',
     ContentTypes: '_1IKbaHLvcciS-EMMYx1WVG',
     contextMenuContents: '_2EstNjFIIZm_WUSKm5Wt7n',

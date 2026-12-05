@@ -7,7 +7,8 @@
  * the window closed with it. Ctrl+2, Millennium's shortcut, opens the window instead of the main
  * window's drawer while Window is chosen. The theme's Library Manager files run in the popup too
  * (client/loader.js, by its title); [data-se-lm-window] on its <html> lets library-manager.css fill it.
- *   window.__seLibraryManagerWindow  { open() → whether it opened (false: the drawer as before), destroy() }
+ * Page: the drawer's place over Steam's page area, measured as it opens (placePage).
+ *   window.__seLibraryManagerWindow  { open() → whether it opened (false: the drawer as before), placePage(), destroy() }
  */
 ((SE) => {
   window.__seLibraryManagerWindow?.destroy();
@@ -81,6 +82,33 @@
     return true;
   }
 
+  /*
+   * Page: the drawer over Steam's page area (its content frame, right of the game list when that
+   * shows), where Millennium's settings page sits (options/millennium/library-manager-page.css).
+   * Measured as it opens (library-manager.js) and as the window resizes while it's open.
+   */
+  const pageVars = SE.scopedVars('se-lm-page', ['.MillenniumDesktopSidebar[data-se-lmx]']);
+  let measure = null;
+  let pageOpen = false;
+  function placePage() {
+    measure?.cancel();
+    measure = null;
+    const frame = document.querySelector(`.${SE.C.ContentFrame}`);
+    if (SE.settings?.get('library-manager-open') !== 'page' || !frame) return pageVars.clear();
+    pageOpen = true;
+    const list = frame.querySelector(`.${SE.C.LeftListSizableContainer}`);
+    measure = SE.rectsOf(list ? [frame, list] : [frame], ([f, l]) => {
+      measure = null;
+      const left = l?.width > 0 ? l.right : f.left;
+      pageVars.set('--se-lm-page-inset', `${f.top}px ${innerWidth - f.right}px ${innerHeight - f.bottom}px ${left}px`);
+    });
+  }
+  const onResize = () => {
+    if (pageOpen && document.querySelector('.MillenniumDesktopSidebar[data-se-open]')) placePage();
+    else pageOpen = false;
+  };
+  addEventListener('resize', onResize);
+
   // Ctrl+2 while Window is chosen: the window, ahead of Millennium's own handler on the document
   const onKey = (event) => {
     if (!event.ctrlKey || event.altKey || event.shiftKey || event.key !== '2' || !chosen()) return;
@@ -97,8 +125,12 @@
 
   window.__seLibraryManagerWindow = {
     open: () => chosen() && open(),
+    placePage,
     destroy() {
       removeEventListener('keydown', onKey, true);
+      removeEventListener('resize', onResize);
+      measure?.cancel();
+      pageVars.clear();
       offSettings?.();
       handle?.Close();
       handle = null;

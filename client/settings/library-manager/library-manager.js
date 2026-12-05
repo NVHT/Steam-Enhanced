@@ -661,7 +661,10 @@
     }
     const st = stateOf(bar);
     // Opened from Millennium's own buttons in the settings window: that window would cover it.
-    if (st.open && !bar.hasAttribute('data-se-open')) SE.run(() => SE.global('__seMillenniumWindow')?.yieldToManager?.());
+    if (st.open && !bar.hasAttribute('data-se-open')) {
+      SE.run(() => SE.global('__seMillenniumWindow')?.yieldToManager?.());
+      SE.run(() => SE.global('__seLibraryManagerWindow')?.placePage?.()); // Page: where Steam's page sits
+    }
     paintNotice(st.open);
     toggleAttr(bar, 'data-se-shown', st.shown);
     toggleAttr(bar, 'data-se-open', st.open);
