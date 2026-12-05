@@ -64,7 +64,8 @@
   text-align: center;
 }
 
-/* Section titles: the name, a count pill, and Steam's actions (Clear all, …) as ghost pills */
+/* Section titles: the name and its count as Home's panel headings ("WHAT'S NEW · 134", stage-tray.css
+   .se-hs-nh), then Steam's actions (Clear all, …) as ghost pills */
 ._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .qq2xItSXjpCsNrcxyPJtO {
   display: flex;
   align-items: center;
@@ -72,10 +73,11 @@
   height: 32px;
   margin: 0 0 var(--se-space-2) !important;
   padding: 0 var(--se-space-half) !important;
-  font: 700 var(--se-fs-lg)/1.2 var(--se-font), sans-serif !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-  color: var(--se-text-strong) !important;
+  font: var(--se-label-font) !important;
+  letter-spacing: var(--se-label-spacing) !important;
+  text-transform: uppercase !important;
+  white-space: nowrap;
+  color: var(--se-text-dim) !important;
 }
 
 ._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .qq2xItSXjpCsNrcxyPJtO .TK9wvF55dyA6RcOclozC8,
@@ -90,14 +92,13 @@
 }
 
 ._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .qq2xItSXjpCsNrcxyPJtO ._1CGnw50aAma6AYKF51Qzsm[data-se-count]::after {
-  /* The count as quiet text after the title, "· 8", as the Library's shelf titles show theirs
-     (client/library/sort-segments.css) */
+  /* The count after the title, "· 8", in its style, as Home's panel headings show theirs */
   content: "· " attr(data-se-count);
   margin-left: var(--se-space-1);
-  font: 500 var(--se-fs-lg)/1.2 var(--se-font), sans-serif;
+  font: var(--se-label-font);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  color: var(--se-text-muted);
+  letter-spacing: var(--se-label-spacing);
+  color: var(--se-text-dim);
 }
 
 /* Steam's rule after the title: gone, so the section's actions follow its count */

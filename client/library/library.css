@@ -192,14 +192,14 @@
   padding-inline-start: var(--se-space-1) !important;
 }
 
-/* Shelf name ("Favorites ⌄"): the CollectionDropDown and its label */
+/* Shelf name ("FAVORITES ⌄"): the CollectionDropDown and its label, as Home's panel headings
+   (client/home/stage/stage-tray.css .se-hs-nh) */
 ._23SnllqT_AqZ1C_QHcNQ4Z ._1YdRdM9TZ_3Xolwv9aVEv-,
 ._23SnllqT_AqZ1C_QHcNQ4Z .tfg3_RdonFKIGYRd12bKl {
-  font-size: var(--se-fs-2xl) !important;
-  font-weight: 700 !important;
-  letter-spacing: -.01em !important;
-  color: var(--se-text) !important;
-  text-transform: none !important;
+  font: var(--se-label-font) !important;
+  letter-spacing: var(--se-label-spacing) !important;
+  color: var(--se-text-dim) !important;
+  text-transform: uppercase !important;
 }
 
 ._1YdRdM9TZ_3Xolwv9aVEv- {

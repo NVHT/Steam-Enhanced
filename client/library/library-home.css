@@ -502,7 +502,7 @@
 
 /*
  * What's New header, matching the shelf headers
- * The name in Steam's pageable header (HeaderPageControls / Name) at 20 px bold; the settings
+ * The name in Steam's pageable header (HeaderPageControls / Name) as a label; the settings
  * button (SettingsButton) at the far end with the page arrows, one set of 32 px rounded-square
  * buttons.
  */
@@ -517,9 +517,10 @@
 ._17uEBe5Ri8TMsnfELvs8-N .se-news-count[data-se-count]::after {
   content: "· " attr(data-se-count);
   margin-left: var(--se-space-1);
-  font: 500 var(--se-fs-lg)/1.2 var(--se-font), sans-serif;
+  font: var(--se-label-font);
   font-variant-numeric: tabular-nums;
-  color: var(--se-text-muted);
+  letter-spacing: var(--se-label-spacing);
+  color: var(--se-text-dim);
 }
 
 ._17uEBe5Ri8TMsnfELvs8-N .bsNegRKT1Hbv4tqHrOk9- {
@@ -594,11 +595,11 @@
 }
 
 ._17uEBe5Ri8TMsnfELvs8-N ._2hfibYuzyMOQ0sj2egsHh0 {
-  /* Name */
-  font: 700 var(--se-fs-2xl)/1 var(--se-font), sans-serif !important;
-  letter-spacing: -.01em !important;
-  color: var(--se-text) !important;
-  text-transform: none !important;
+  /* Name, as Home's panel headings ("WHAT'S NEW · 24", client/home/stage/stage-tray.css .se-hs-nh) */
+  font: var(--se-label-font) !important;
+  letter-spacing: var(--se-label-spacing) !important;
+  color: var(--se-text-dim) !important;
+  text-transform: uppercase !important;
   /* the buttons after it go to the far end */
   margin-inline-end: auto;
 }

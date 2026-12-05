@@ -84,22 +84,24 @@
   display: flex !important;
   align-items: center !important;
   gap: var(--se-space-2) !important;
-  font: 700 var(--se-fs-2xl)/1 var(--se-font), sans-serif !important;
-  letter-spacing: -.01em !important;
-  color: var(--se-text) !important;
+  font: var(--se-label-font) !important;
+  letter-spacing: var(--se-label-spacing) !important;
+  text-transform: uppercase !important;
+  color: var(--se-text-dim) !important;
   background: none !important;
   box-shadow: none !important;
 }
 
-/* The count as quiet text, "· 8", instead of a pill */
+/* The count after the name, "· 8", in its label style, instead of a pill */
 ._23SnllqT_AqZ1C_QHcNQ4Z [data-se-count]::after {
   content: "· " attr(data-se-count) !important;
   padding: 0 !important;
   border-radius: 0 !important;
   background: none !important;
-  color: var(--se-text-muted) !important;
-  font-size: var(--se-fs-lg) !important;
-  font-weight: 500 !important;
+  color: var(--se-text-dim) !important;
+  font-size: var(--se-fs-xs) !important;
+  font-weight: 700 !important;
+  letter-spacing: var(--se-label-spacing) !important;
   line-height: 20px !important;
 }
 

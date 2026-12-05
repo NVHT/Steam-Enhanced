@@ -483,10 +483,13 @@
   color: var(--se-white-70);
 }
 
+/* "SPEED", as the section headings ("UP NEXT · 7") and Home's panel headings */
 ._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .se-dlh-graph-title {
   flex: 1;
-  font: 700 var(--se-fs-base)/1 var(--se-font), sans-serif;
-  color: var(--se-text-strong);
+  font: var(--se-label-font);
+  letter-spacing: var(--se-label-spacing);
+  text-transform: uppercase;
+  color: var(--se-text-dim);
 }
 
 ._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .se-dlh-key {
