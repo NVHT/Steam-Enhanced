@@ -36,3 +36,19 @@
   bottom: 5px;
   font-size: var(--se-fs-lg);
 }
+
+/*
+ * Sparkles still at rest, twinkling on the row under the pointer: every icon's twinkling at once
+ * (up to five each, ~300 on a 78-achievement list) kept the page drawing every frame.
+ */
+._1BnbXfdEvRubouJucJRU7z .se-ach-spark {
+  animation-name: none;
+  opacity: .8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ._1BnbXfdEvRubouJucJRU7z .ZjLfk-YYYg2BeAX0wJt3k:hover .se-ach-spark {
+    /* AchievementRow */
+    animation-name: se-twinkle;
+  }
+}

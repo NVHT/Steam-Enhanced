@@ -48,9 +48,11 @@
     }
   }
 
-  // Rates arrive after the rows: Steam re-renders the icons then (their glow class changes).
+  // Rates arrive after the rows: Steam re-renders the icons then (their glow class changes). Only
+  // the table's classes: any in the window (a hover) ran the pass over every icon.
   const observer = SE.watch(update, {
     attributes: ['class'],
+    changesIn: TABLE,
     throttle: 50,
     ignore: SE.inside(SE.SIDE),
   });
