@@ -80,7 +80,7 @@
     ['content', 'client/shared/', ['open-page.js']],
     // Steam's own confirm dialog for a theme prompt (Reload UI during a call)
     ['main', 'client/shared/', ['steam-confirm.js']],
-    ['main', 'client/shared/', ['plugin-rpc.js', 'popups/popup-layer.js', 'popups/popup-layer-panel.js', 'popups/popup-layer-menu.js', 'popups/see-through.js', 'popups/picker.js', 'popups/menu.js', 'popups/menu.css', 'popups/picker.css', 'news-feed.js', 'news-cards.js', 'column-resize.css', 'column-resize.js', 'window-fold.js']],
+    ['main', 'client/shared/', ['plugin-rpc.js', 'popups/popup-layer.js', 'popups/popup-layer-panel.js', 'popups/popup-layer-menu.js', 'popups/see-through.js', 'popups/picker.js', 'popups/menu.js', 'popups/menu.css', 'popups/picker.css', 'news-feed.js', 'news-cards.js', 'column-resize.css', 'column-resize.js', 'window-fold.js', 'game-card.css', 'game-card.js']],
     // Steam's live download feed: the rail's card and the Downloads page (main), Settings ›
     // Downloads (the settings window)
     ['desktop', 'client/shared/', ['download-feed.js']],
@@ -163,7 +163,7 @@
     ['main', 'client/library/', ['sort-segments.css', 'sort-segments.js']],
     // Library Home
     ['main', 'client/home/', ['home-shelves.css', 'home-shelves.js', 'whats-new.css', 'shelf-arrange.css', 'shelf-arrange.js', 'shelf-picker.js', 'shelf-expand.js', 'shelf-hover.css', 'shelf-hover.js', 'shelf-spacing.js', 'sort-tags.js']],
-    ['main', 'client/home/stage/', ['stage.css', 'stage-hero.css', 'stage-settings.css', 'stage-tray.css', 'stage-shelves.css', 'stage-panels.css', 'stage-narrow.css', 'util.js', 'tray.js', 'picks.js', 'stage-settings.js', 'paged.js', 'game-card.js', 'panels-favorites.js', 'panels-news.js', 'panels-friends.js', 'board-drag.js', 'board-resize.js', 'board.js', 'home-mode.js', 'stage.js', 'play-state.js', 'stage-art.js', 'stage-colour.js', 'stage-rest.js', 'data.js', 'main.js']],
+    ['main', 'client/home/stage/', ['stage.css', 'stage-hero.css', 'stage-settings.css', 'stage-tray.css', 'stage-shelves.css', 'stage-panels.css', 'stage-narrow.css', 'util.js', 'tray.js', 'picks.js', 'stage-settings.js', 'paged.js', 'panels-favorites.js', 'panels-news.js', 'panels-friends.js', 'board-drag.js', 'board-resize.js', 'board.js', 'home-mode.js', 'stage.js', 'play-state.js', 'stage-art.js', 'stage-colour.js', 'stage-rest.js', 'data.js', 'main.js']],
     // Menus, hover cards, notifications, dialogs
     ['all', 'client/dialogs/', ['dialogs.css', 'dialogs-rebuilt.css', 'confirm.css']],
     ['content', 'client/dialogs/', ['library/install.css', 'library/eula.css']],

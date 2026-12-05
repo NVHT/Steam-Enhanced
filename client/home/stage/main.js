@@ -164,6 +164,7 @@
       ns.stopStageSettings?.();
       ns.dropArtDetails();
       ns.dropPlaytimes?.();
+      SE.gameCard?.use(null);
       forgetStage();
       removeEventListener('DOMContentLoaded', start);
       delete window.__seHomeStage;
@@ -171,6 +172,8 @@
   };
 
   setPass(update);
+  // Every game's hover card (client/shared/game-card.js) reads a game as the stage does
+  SE.gameCard?.use({ playtimeOf: ns.playtimeOf, hours: ns.hours, mediaOf: ns.mediaOf, wideURLs: ns.wideURLs });
 
   if (document.body) {
     start();

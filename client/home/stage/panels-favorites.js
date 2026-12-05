@@ -175,7 +175,7 @@
       following?.unsubscribe?.();
       following = null;
       followed.delete(stopFollowing);
-      ns.gameCard.leave();
+      SE.gameCard?.leave();
     }
 
     function follow(entry) {
@@ -240,20 +240,21 @@
           else if (state === 'install') SE.installGame(app);
           else SE.navigate(`/library/app/${app.appid}`);
         });
-        const { gameCard } = ns;
+        // Looked up each time: the card's file can be reloaded on its own (client/shared/game-card.js)
+        const leaveCard = () => SE.gameCard?.leave();
         const onEnter = (e) => {
           const app = appOf(e);
-          if (app) gameCard.enter(e.target.closest('[data-app]'), app);
-          else gameCard.leave();
+          if (app) SE.gameCard?.enter(e.target.closest('[data-app]'), app);
+          else leaveCard();
         };
         el.addEventListener('pointerover', onEnter);
-        el.addEventListener('pointerleave', gameCard.leave);
+        el.addEventListener('pointerleave', leaveCard);
         el.addEventListener('focusin', (e) => e.target.matches(':focus-visible') && onEnter(e));
-        el.addEventListener('focusout', gameCard.leave);
-        el.addEventListener('pointerdown', gameCard.leave);
-        el.querySelector('.se-news-track').addEventListener('scroll', gameCard.leave, { passive: true });
+        el.addEventListener('focusout', leaveCard);
+        el.addEventListener('pointerdown', leaveCard);
+        el.querySelector('.se-news-track').addEventListener('scroll', leaveCard, { passive: true });
         el.addEventListener('contextmenu', (e) => {
-          gameCard.leave();
+          leaveCard();
           const app = appOf(e);
           if (!app || !SE.openGameMenu?.(app, e, { collectionId: id })) return;
           e.preventDefault();
@@ -277,7 +278,7 @@
       paged.fill(entry, capsules, {
         empty: `<span class="se-hs-empty">${SE.esc(apps ? none : missing)}${start}</span>`,
         art: '.se-hs-cap-img',
-        onMove: ns.gameCard.leave,
+        onMove: () => SE.gameCard?.leave(),
         onNear: (near) => {
           if (!near || limit >= entry.total) return;
           limit += BATCH;

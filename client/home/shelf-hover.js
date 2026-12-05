@@ -1,6 +1,6 @@
 /*
  * A Library cover's hover card (Home's shelves, a collection's page): the theme's own game card
- * (client/home/stage/game-card.js, the one the Home stage's capsules open), in place of Steam's
+ * (SE.gameCard, client/shared/game-card.js: the one the Home stage's capsules open), in place of Steam's
  * (hidden, client/home/shelf-hover.css), so every cover opens the same card. The card closes
  * itself once the pointer is anywhere else; here it also closes:
  *   - while the page scrolls: placed once, it would stay where the cover was, and no cover opens
@@ -15,7 +15,7 @@
 
   // Not a Downloads row's art (InDownloads): the row already says what the card would
   const COVER = `.${C.LibraryItemBox}:not(.${C.InDownloads})`;
-  const gameCard = () => window.__seHomeStageParts?.gameCard;
+  const gameCard = () => SE.gameCard;
 
   let still = true; // the pointer has moved since the last scroll or choice
   const onOver = (event) => {

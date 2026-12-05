@@ -360,7 +360,7 @@
   const friendCard = () => window.__seFriendsDockParts?.friendCard;
   function dropCards() {
     cards?.leave();
-    ns.gameCard.leave();
+    SE.gameCard?.leave();
     friendCard()?.dropFor();
   }
 
@@ -411,7 +411,7 @@
       const avatar = e.target.closest('[data-profile]');
       if (avatar && item.friend.id) friendCard()?.showFor(avatar, item.friend.id);
       const node = e.target.closest('[data-card]');
-      if (node?.dataset.card === 'game') ns.gameCard.enter(node, cardGame(item.row.apps[0]));
+      if (node?.dataset.card === 'game') SE.gameCard?.enter(node, cardGame(item.row.apps[0]));
       else if (node && node !== cards?.node) cards?.enter(node, item.row);
     });
     el.addEventListener('mouseout', (e) => {

@@ -565,7 +565,7 @@
     peek = false;
     document.removeEventListener('pointerdown', onPeekPress, true);
     ns.dragPanel.cancel();
-    ns.gameCard.leave();
+    SE.gameCard?.leave();
     pagesMenu?.release();
     board?.remove();
     if (!leaving) {

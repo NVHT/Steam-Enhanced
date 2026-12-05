@@ -1,6 +1,6 @@
 /*
  * Hover cards: the friend card (rest the pointer on a friend's avatar). The game card a cover
- * opens is the theme's own (client/home/stage/game-card.js, stage-panels.css .se-hs-card), the same
+ * opens is the theme's own (game-card.js, game-card.css .se-game-card, beside this file), the same
  * design, so they read as a pair:
  *
  *   ┌──────────────────────────┐
