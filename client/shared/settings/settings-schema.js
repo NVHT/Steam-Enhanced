@@ -334,6 +334,22 @@
       values: [opt('on', 'On'), opt('off', 'Off', 'options/library/game-icons-off.css')],
     },
     {
+      // client/friends/dock/dock.js (data-se-store-list)
+      key: 'game-list-store', section: 'Game list', tab: 'Library', label: 'Beside the Store',
+      hint: 'The game list beside Store pages. Off: the Store takes the whole window, as in Steam.',
+      values: [opt('on', 'On'), opt('off', 'Off')],
+    },
+    {
+      key: 'game-list-community', section: 'Game list', tab: 'Library', label: 'Beside Community',
+      hint: 'The game list beside Community pages and profiles. Off: they take the whole window, as in Steam.',
+      values: [opt('on', 'On'), opt('off', 'Off')],
+    },
+    {
+      key: 'game-list-downloads', section: 'Game list', tab: 'Library', label: 'Beside Downloads',
+      hint: 'The game list beside the Downloads page. Off: Downloads takes the whole window, as in Steam.',
+      values: [opt('on', 'On'), opt('off', 'Off')], // client/downloads/page/pass.js
+    },
+    {
       key: 'cover-chips', section: 'Covers', tab: 'Library', label: 'Status chips',
       hint: "A chip in each cover's corner: ready to play, not installed, or updating. Off hides Steam's Play and Install buttons too.",
       // client/library/cover-state.js draws them

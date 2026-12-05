@@ -209,7 +209,11 @@
       render();
     }
     ns.syncGroupFlyouts();
+    ns.place(); // Game list › Beside the Store / Beside Community
   });
+  // The browser view moving between the Store and Community (url-bar.js's address text): the game
+  // list beside it follows that site's setting
+  const addressWatch = SE.watch(() => ns.place(), { scope: '[data-se-urlbar="url"]', characterData: true });
   const focusRegistration = run(() => window.SteamClient?.System?.UI?.RegisterForFocusChangeEvents?.((event) => {
     const focused = event?.focusedApp;
     state.foregroundApp = focused ? { appid: Number(focused.appid), pid: Number(focused.pid) } : null;
@@ -329,6 +333,7 @@
       listening.abort();
       menuParts?.optionHooks.delete(popOverPage);
       offSettings?.();
+      addressWatch.disconnect();
       run(() => focusRegistration?.unregister?.());
       run(() => notificationRegistration?.unregister?.());
       hideMenu();

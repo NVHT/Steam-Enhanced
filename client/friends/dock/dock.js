@@ -295,11 +295,20 @@
     });
   }
 
+  // The page's site, by the browser view's address: Community, else the Store (help, checkout too)
+  const listSetting = () => {
+    const manager = SE.global('MainWindowBrowserManager');
+    const url = SE.run(() => manager?.m_URLRequested || manager?.m_URL) || '';
+    return /^https?:\/\/steamcommunity\.com\b/i.test(url) ? 'game-list-community' : 'game-list-store';
+  };
+
   function place() {
     if (state.destroyed) return;
     watchLocal();
     const storePage = SE.railMode() && onStore();
-    document.body.toggleAttribute('data-se-store-list', storePage);
+    // The game list beside the page (title-bar-filters.css), unless Game list › Beside the Store /
+    // Beside Community is off for its site
+    document.body.toggleAttribute('data-se-store-list', storePage && SE.settings?.get(listSetting()) !== 'off');
     const show = !state.dockHidden && SE.railMode() && (onLibrary() || storePage || dock.dataset.chat === '1' || !chatError.hidden);
     SE.attr(document.body, 'data-se-fdock', show ? state.mode : null);
     if (show) {

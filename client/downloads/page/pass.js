@@ -33,8 +33,10 @@
       if (!el.isConnected) rbdHandles.delete(el);
     }
     const page = shownPage();
-    if (page) enableNativeLibrary(page);
-    syncLibrary(page?.closest('.se-dl-native-layout') ? null : page);
+    const withList = SE.settings?.get('game-list-downloads') !== 'off';
+    if (!withList) live.restoreLibraryRoute?.();
+    else if (page) enableNativeLibrary(page);
+    syncLibrary(!withList || page?.closest('.se-dl-native-layout') ? null : page);
     if (!page) return;
     ns.loadThemeVersion();
 

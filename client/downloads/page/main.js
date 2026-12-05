@@ -30,6 +30,7 @@
   // The overview feed above drives the page; this 1.5 s backstop covers per-item
   // fields the overview doesn't carry, only while the page is visible.
   const timer = SE.poll(schedule, 1500, { active: () => SE.visible(PAGE_SELECTOR) });
+  const offSettings = SE.settings?.on(schedule); // Game list › Beside Downloads, switched
   schedule();
   addEventListener('keydown', debugKey, true);
 
@@ -60,6 +61,7 @@
     openFirstGame: () => openGame(live.matches[0]?.appid),
     destroy() {
       watcher.disconnect();
+      offSettings?.();
       syncLibrary();
       live.restoreLibraryRoute?.();
       timer?.disconnect();
