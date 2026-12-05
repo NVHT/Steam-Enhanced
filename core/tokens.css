@@ -395,7 +395,11 @@
   /* Scroll to top: the game page's button and the web's, one design */
   --se-top-size: 48px;
   --se-top-inset: 28px; /* from the window's corner, where the page places it (web) */
-  --se-top-ring: 3px; /* the progress ring's width */
+  --se-top-radius: var(--se-radius-ml);
+  --se-top-ring: 3px; /* the progress trace's width, round the button's edge */
+  /* The trace's line in a 48-unit box: from top centre, clockwise, half the ring in from the edge
+     (radius = --se-top-radius - ring / 2); its pathLength is 100 */
+  --se-top-trace: path("M24 1.5H36A10.5 10.5 0 0 1 46.5 12V36A10.5 10.5 0 0 1 36 46.5H12A10.5 10.5 0 0 1 1.5 36V12A10.5 10.5 0 0 1 12 1.5Z");
   --se-top-rest: translateY(16px) scale(.9); /* hidden, before it rises in */
   --se-top-face: color-mix(in srgb, var(--se-surface) 94%, transparent);
   --se-top-face-hover: color-mix(in srgb, var(--se-hover) 96%, transparent);

@@ -4,7 +4,7 @@
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { own } = ns;
+  const { own, ownClasses } = ns;
   const { live } = ns;
 
   const { C, mark, cssVar: setVar } = SE;
@@ -48,11 +48,18 @@
     live.topSizer.observe(sc);
   }
 
-  // How far down its scroller is, as the button's ring shows it (0 to 1)
+  // The progress trace (activity-feed.css draws its line), added to Steam's face once; fixed
+  // markup, swept on destroy with the page's own nodes
+  ownClasses.add('se-top-trace');
+  const TRACE = '<svg class="se-top-trace" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="100"/></svg>';
+
+  // How far down its scroller is, as the button's edge trace shows it (0 to 1)
   const setProgress = (btn, top, max) => {
     const at = max > 0 ? Math.min(1, Math.max(0, top / max)) : 0;
     lastProgress.set(btn, at);
     setVar(btn, '--se-scroll', at.toFixed(3));
+    const face = btn.firstElementChild;
+    if (face?.tagName === 'DIV' && !face.querySelector(':scope > .se-top-trace')) face.insertAdjacentHTML('beforeend', TRACE);
   };
 
   // A wrapper that isn't Steam's position box holds the button: it anchors it (one read each)
@@ -76,7 +83,7 @@
       btn.__seSc = null;
       return;
     }
-    // Every read before the first write (the ring's): a read after it paid a style pass
+    // Every read before the first write (the trace's): a read after it paid a style pass
     const top = sc.scrollTop;
     const max = sc.scrollHeight - sc.clientHeight;
     const wrap = btn.parentElement;
@@ -109,7 +116,7 @@
   }
 
   /*
-   * The ring follows a scroll once it settles (SCROLL_SETTLE_MS after the last event), its reads
+   * The trace follows a scroll once it settles (SCROLL_SETTLE_MS after the last event), its reads
    * taken right after the next layout (SE.afterLayout). Read in the event, its frame or after its
    * paint, each cost a style pass and a layout while the page was still being drawn (a virtualized
    * grid redrawing under the scroll: Home's Uncategorized). A scroll doesn't move the scroller's
@@ -134,7 +141,7 @@
       tried.add(t);
       placeAfterLayout(t);
     }
-    // Then debounced: the ring follows once the scroll has settled
+    // Then debounced: the trace follows once the scroll has settled
     settleLater(t);
   }
 
@@ -151,7 +158,7 @@
   function placeAfterLayout(t) {
     const wait = SE.afterLayout(t, () => {
       live.layoutWaits.delete(wait);
-      // Read before placeScrolled writes the ring: read after, it forced a style pass of all Steam
+      // Read before placeScrolled writes the trace: read after, it forced a style pass of all Steam
       // had changed (up to ~47 ms a settle on a long feed)
       const atTop = live.bandStale && t.isConnected && t.scrollTop === 0;
       placeScrolled(t);

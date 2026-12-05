@@ -1,8 +1,9 @@
 /*
  * Scroll to top, on every Store and Community page: the library game page's button
- * (client/game-page/activity.css) brought to the web. A 48px round dark button in the bottom-right corner
- * with an arrow, ringed in the accent colour by how far down the page you are. It rises in
- * once you've scrolled past the first screen and drops away again near the top.
+ * (client/game-page/activity-feed.css) brought to the web. A 48px rounded-square dark button in
+ * the bottom-right corner with an arrow, its edge traced in the accent colour by how far down the
+ * page you are. It rises in once you've scrolled past the first screen and drops away again near
+ * the top.
  *
  * Both sites scroll the window on every page (the store's client-side navigations included),
  * so one button lives for the whole page; its progress is --se-scroll (0..1) on the button.
@@ -17,7 +18,10 @@
   web.define((dom) => {
     const $ = dom.scope();
 
-    const button = dom.el('button', { class: 'se-top', type: 'button', 'aria-label': 'Scroll to top', title: 'Scroll to top' }, dom.el('span', { class: 'se-top-face' }));
+    const face = dom.el('span', { class: 'se-top-face' });
+    // The progress trace (scroll-top.css draws its line): fixed markup, nothing from the page in it
+    face.insertAdjacentHTML('beforeend', '<svg class="se-top-trace" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="100"/></svg>');
+    const button = dom.el('button', { class: 'se-top', type: 'button', 'aria-label': 'Scroll to top', title: 'Scroll to top' }, face);
     $.listen(button, 'click', () => {
       const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
       scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
@@ -29,7 +33,7 @@
      * Steam's own ResizeObserver callbacks had redrawn, it paid the style pass of a page still
      * being drawn on every growth. The scroll position is read after the next layout too: read
      * in the scroll event it paid whatever the page had changed since (~180 ms over a profile's
-     * scroll, up to 25 ms a read); the ring is written there.
+     * scroll, up to 25 ms a read); the trace is written there.
      */
     let pageH = 0;
     const update = dom.afterLayout(() => {

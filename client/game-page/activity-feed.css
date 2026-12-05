@@ -347,8 +347,9 @@
 }
 
 /*
- * Scroll to top: a 48 px round dark button in the bottom-right corner with an arrow,
- * ringed in blue by how far down the page you are; it rises in when Steam shows it.
+ * Scroll to top: a 48 px rounded-square dark button in the bottom-right corner with an arrow,
+ * its edge traced in the accent colour by how far down the page you are; it rises in when Steam
+ * shows it.
  */
 .sG1Gf1SWuzJQ8dxDWU6DT:not(#se-none),
 .ScrollToTopButtonPosition:not(#se-none) {
@@ -395,7 +396,7 @@
   height: var(--se-top-size);
   padding: 0 !important;
   box-sizing: border-box;
-  border-radius: 50% !important;
+  border-radius: var(--se-top-radius) !important;
   background: var(--se-top-face) !important;
   box-shadow: var(--se-top-shadow) !important;
   font-size: 0 !important;
@@ -409,10 +410,27 @@
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(var(--se-accent) calc(var(--se-scroll, 0) * 360deg), var(--se-track) 0);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--se-top-ring)), #000 calc(100% - var(--se-top-ring)));
-  mask: radial-gradient(farthest-side, transparent calc(100% - var(--se-top-ring)), #000 calc(100% - var(--se-top-ring)));
+  border: var(--se-top-ring) solid var(--se-track);
+  border-radius: inherit;
+}
+
+/* The progress trace over the track (page.js adds it), as web/shared/scroll-top.css's */
+.se-top-trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  pointer-events: none;
+}
+
+.se-top-trace path {
+  d: var(--se-top-trace);
+  stroke: var(--se-accent);
+  stroke-width: var(--se-top-ring);
+  stroke-dasharray: 100px;
+  stroke-dashoffset: calc((1 - var(--se-scroll, 0)) * 100px);
 }
 
 ._1J21tLst5SEhBPkVRT53UV > div::after,
