@@ -34,8 +34,11 @@
     LockIcon: 'lock',
     StatusIcon: 'status',
   };
-  const PAIR = /([A-Za-z_$][\w$]*):"([\w-]{5,40})"/g;
-  const ADDRESS = "//div[not(*)][starts-with(normalize-space(.), 'http') or starts-with(normalize-space(.), 'steam:')]";
+  // A class map's pair; a newer Steam writes the readable name after the hash ("_2m_or… URLBarText")
+  const PAIR = /([A-Za-z_$][\w$]*):"([\w-]{5,40})(?: [\w-]+)?"/g;
+  // The address: a leaf that is one URL, no space in it (a review or post opening with a link has
+  // words after it, and was taken for the bar: every review's text then wore the bar's look)
+  const ADDRESS = "//div[not(*)][starts-with(normalize-space(.), 'http') or starts-with(normalize-space(.), 'steam:')][not(contains(normalize-space(.), ' '))]";
   const URL_PARTS = /^([a-z][\w+.-]*:\/\/)?([^/?#]*)(.*)$/i;
   const DOM_SCAN_MS = 1000; // the XPath fallback walks the whole window: at most once a second
 
