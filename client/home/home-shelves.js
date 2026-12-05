@@ -284,7 +284,9 @@
         if (btn.dataset.seAct !== actionType) btn.dataset.seAct = actionType;
       }
 
-      for (let parent = btn.parentElement; parent && parent !== item; parent = parent.parentElement) {
+      // Up to the cover, not it: the featured card's button sits straight in its box, and the
+      // mark's transform: none (home-shelves.css) took its hover lift
+      for (let parent = btn.parentElement; parent && parent !== item && !parent.matches(COVER_BOX_SELECTOR); parent = parent.parentElement) {
         SE.mark(parent, 'data-se-btnbox');
       }
 

@@ -130,7 +130,7 @@
  * a tone (muted; a review's good, mixed or bad) and an achievement's fill (--se-tag-fill, a 2 px
  * line along the chip's foot). A long value ends in "…" short of the release chip, or of the left
  * inset when there's none. A hovered cover rises over it (Steam's z 12), its hover card saying
- * more; the shelf's other covers step back with their chips (shelf-hover.css). Scores (Metacritic,
+ * more. Scores (Metacritic,
  * Steam Review): a coloured dot, not a coloured pill. !important: the label rules above.
  */
 .V7RuDNUxhxoBRaiGWbk3B ._1pwP4eeP1zQD7PEgmsep0W:has(._1LJqx_qFOC8199RBQO5kU8),
@@ -234,12 +234,6 @@
   vertical-align: 1px;
   border-radius: 50%;
   background: var(--se-tag-dot);
-}
-
-.V7RuDNUxhxoBRaiGWbk3B[data-se-peek] .WYgDg9NyCcMIVuMyZ_NBC:not([data-se-peeked]) ~ ._1LJqx_qFOC8199RBQO5kU8,
-.V7RuDNUxhxoBRaiGWbk3B[data-se-peek] .WYgDg9NyCcMIVuMyZ_NBC:not([data-se-peeked]) ~ * ._1LJqx_qFOC8199RBQO5kU8,
-.V7RuDNUxhxoBRaiGWbk3B[data-se-peek] .WYgDg9NyCcMIVuMyZ_NBC:not([data-se-peeked]) ~ .se-sort-tag {
-  opacity: var(--se-dim-others);
 }
 
 /*
@@ -802,14 +796,15 @@
 }
 
 /*
- * Their scrolling strip (BoxCarouselContents) clips at the covers' foot, cutting a hovered or
- * focused cover's ring there: room under them inside it, given back by as much below, so nothing
- * moves
+ * Their scrolling strip (BoxCarouselContents) clips above and below (sp.css overflow-y: hidden),
+ * cutting a hovered or focused cover's ring: Steam's hover tilt (rotateX, translateZ) grows the
+ * cover about 9 px past its box above and 11 px below, ring included. Room round them inside it,
+ * given back by as much outside, so nothing moves
  */
 ._1RLnyCu6_DW-NTlpHTBhig > ._3CJctA7pLVdwHzNF5JmORE,
 ._3iXvgnyrIW0ldDNbrIhAyc > ._3CJctA7pLVdwHzNF5JmORE {
-  padding-bottom: var(--se-space-2);
-  margin-bottom: calc(-1 * var(--se-space-2));
+  padding-block: var(--se-space-3) var(--se-space-4);
+  margin-block: calc(-1 * var(--se-space-3)) calc(-1 * var(--se-space-4));
 }
 
 /*
@@ -858,6 +853,16 @@
 
 .WYgDg9NyCcMIVuMyZ_NBC._3VOR2AeYATx3qSE0I-Pm-5 img {
   border-radius: 0 !important;
+}
+
+/* It lifts on hover and focus as every other cover: Steam leaves its Landscape card out of the
+   tilt (sp.css, HoversEnabled ... LibraryItemBox:hover:not(.Landscape)) */
+._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC._3VOR2AeYATx3qSE0I-Pm-5:hover,
+._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC._3VOR2AeYATx3qSE0I-Pm-5._2YsY_x7hLyKlUqjX9bhn0R {
+  /* ShowAsHovered */
+  z-index: var(--se-z-raised);
+  transform: rotateX(3deg) translateZ(15px);
+  filter: brightness(1.1) contrast(.95) saturate(1);
 }
 
 /*
