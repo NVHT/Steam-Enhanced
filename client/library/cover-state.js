@@ -17,7 +17,8 @@
   window.__seCoverState?.destroy();
   const { C } = SE;
 
-  const BOX = `.${C.LibraryItemBox}`;
+  // Not a Downloads row's art (InDownloads): the row says its state and has its own buttons
+  const BOX = `.${C.LibraryItemBox}:not(.${C.InDownloads})`;
   // Steam's portrait banner: New to library, Coming soon and Pre-load share it
   const BANNER = `.${C.AppPortraitBannerContainer}`;
   const CHIP = 'se-cover-chip';

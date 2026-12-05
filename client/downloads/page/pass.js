@@ -5,7 +5,7 @@
   const ns = window.__seDownloadsParts;
   if (!ns) return;
   const { C } = SE;
-  const { COPY, PAGE_SELECTOR, appIdFromArt, enableNativeLibrary, mountedNodes, rbdHandles, setAttr, syncBackdrop, syncGrips, syncHero, syncLibrary, tagActions } = ns;
+  const { COPY, PAGE_SELECTOR, appIdFromArt, enableNativeLibrary, mountedNodes, rbdHandles, setAttr, syncBackdrop, syncGrips, syncHero, syncLibrary, tagActions, writeRowText } = ns;
   const { live } = ns;
 
   /*
@@ -52,6 +52,7 @@
     syncHero(page, item, appIdFromArt(pageArt), active);
     syncBackdrop(page, pageArt);
     tagActions(page);
+    writeRowText(page);
     if (!live.drag) syncGrips(page);
 
     for (const countNode of page.querySelectorAll(`.${C.Count}`)) {

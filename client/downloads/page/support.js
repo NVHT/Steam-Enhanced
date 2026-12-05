@@ -15,6 +15,8 @@
     'data-se-dl-action',
     'data-se-dl-text',
     'data-se-dl-bar',
+    'data-se-dl-said',
+    'data-se-dl-zero',
     'data-se-dl-sortable',
     'data-se-dl-dragging',
     'data-se-dl-sorting',

@@ -60,12 +60,26 @@
     }
   }
 
-  // Steam's queue API: the first reorder call this build has
-  // Steam moves a queued app one place at a time; a jump is that many single moves
-  function moveInQueue(appid, from, to) {
+  /*
+   * Steam's queue API: SetQueueIndex(appid, place, client), as Steam's own drag calls it (the
+   * client the page shows, the download store's: this PC's or a remote one). The place is Steam's
+   * queue index, not the row's: the game downloading is 0, Up Next starts at 1 (and a scheduled
+   * one is -1), so the moved game takes the index of the game whose row it lands on. Older builds
+   * moved a queued app one place at a time, a jump being that many single moves.
+   */
+  function moveInQueue(appid, from, to, ontoAppid) {
     const api = steamDownloads();
+    if (!appid || from === to || !api) return false;
+    if (typeof api.SetQueueIndex === 'function') {
+      const queued = SE.downloadFeed?.queue() || [];
+      const place = Number(queued.find((it) => Number(it.appid) === Number(ontoAppid))?.queue_index);
+      if (!Number.isInteger(place) || place < 0) return false;
+      const store = SE.global('downloadsStore', (s) => 'CurrentViewingRemoteClientID' in s);
+      SE.run(() => api.SetQueueIndex(Number(appid), place, store?.CurrentViewingRemoteClientID));
+      return true;
+    }
     const name = to < from ? 'MoveAppUpdateUp' : 'MoveAppUpdateDown';
-    if (!appid || from === to || typeof api?.[name] !== 'function') return false;
+    if (typeof api[name] !== 'function') return false;
     for (let step = Math.abs(to - from); step > 0; step--) SE.run(() => api[name](Number(appid)));
     return true;
   }
@@ -88,7 +102,7 @@
     const to = from + (event.key === 'ArrowUp' ? -1 : 1);
     if (from < 0 || to < 0 || to >= items.length) return;
     event.preventDefault();
-    moveInQueue(itemAppId(item), from, to);
+    moveInQueue(itemAppId(item), from, to, itemAppId(items[to]));
   }
 
   // From the grip: lifts at once
@@ -178,7 +192,7 @@
     ghost.remove();
     setAttr(page.querySelector('.se-dlh'), 'data-drop', null);
     if (commit && now) downloadNow(item);
-    else if (commit && to !== from) moveInQueue(itemAppId(item), from, to);
+    else if (commit && to !== from) moveInQueue(itemAppId(item), from, to, itemAppId(items[to]));
     // Settle back; Steam re-renders the new order
     setAttr(item, 'data-se-dl-dragging', null);
     setAttr(section, 'data-se-dl-sorting', null);

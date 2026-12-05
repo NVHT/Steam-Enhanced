@@ -37,6 +37,10 @@
   // Recent Games' and Play Next's games, counted after their name as a collection shelf's are
   const CAROUSEL_ITEMS = `.${C.RecentGame}, .${C.PlayNextSuggestion}`;
   const COUNT = 'se-shelf-count';
+  // What's New's count: after the name in Steam's pageable header (HeaderPageControls > Name)
+  const NEWS_COUNT = 'se-news-count';
+  const PAGEABLE_HEADER = C.HeaderPageControls;
+  const PAGEABLE_NAME = C.Clickable_Name;
   const COVERS_CONTAINER_SELECTOR = `.${C.ChildrenContainer}`;
   const COVER_BOX_SELECTOR = `.${C.LibraryItemBox}`;
   const ACTION_BTN_SELECTOR = `.${C.LibraryItemActionButton}`;
@@ -44,7 +48,10 @@
   const WIDE_CAPSULE_SELECTOR = `.${C.FeaturedCapsule}`;
   const LANDSCAPE_CLS = C.Landscape;
   // The wide first card of Recent Games and Play Next, drawn as a cover like the rest
-  const LEAD_BOX = `${COVER_BOX_SELECTOR}${WIDE_CAPSULE_SELECTOR}`;
+  // Not a Downloads row's art: Steam draws those as the same wide card (InDownloads), a landscape
+  // box the vertical cover was cut to, heads and all
+  const IN_DOWNLOADS = C.InDownloads;
+  const LEAD_BOX = `${COVER_BOX_SELECTOR}${WIDE_CAPSULE_SELECTOR}:not(.${IN_DOWNLOADS})`;
   const LEAD_COVER = 'se-lead-cover';
   // Games none of whose cover copies loaded: their card shows the name (noCoverOf). Tried again,
   // each failure took the card back to wide and the next pass cut it again, a flicker without end
@@ -364,6 +371,21 @@
       }
       SE.attr(span, 'data-se-count', count.toLocaleString());
     }
+    // What's New: its cards' count after its name, the same quiet "· 12" (library-home.css)
+    const news = document.querySelector(NEWS_SELECTOR);
+    const name = news?.querySelector(`.${PAGEABLE_HEADER} > .${PAGEABLE_NAME}`);
+    const cards = news ? news.querySelectorAll(`.${C.PartnerEventRowCapsule}`).length : 0;
+    let span = name?.querySelector(`:scope > .${NEWS_COUNT}`);
+    if (!name || !cards) {
+      span?.remove();
+      return;
+    }
+    if (!span) {
+      span = document.createElement('span');
+      span.className = NEWS_COUNT;
+      name.append(span);
+    }
+    SE.attr(span, 'data-se-count', cards.toLocaleString());
   };
 
   /*
@@ -550,6 +572,7 @@
       for (const el of document.querySelectorAll('[data-se-repeat]')) el.removeAttribute('data-se-repeat');
       for (const el of document.querySelectorAll(`${KIND_SELECTOR}[data-se-short]`)) el.removeAttribute('data-se-short');
       for (const el of document.querySelectorAll(`${SHELF_SELECTOR} :is(.${SUBTITLE}, .${COUNT})`)) el.remove();
+      for (const el of document.querySelectorAll(`.${NEWS_COUNT}`)) el.remove();
       for (const el of document.querySelectorAll(`${LEAD_BOX} > .${LEAD_COVER}`)) el.remove();
       for (const el of document.querySelectorAll(`${LEAD_BOX}[data-se-portrait]`)) el.removeAttribute('data-se-portrait');
       for (const el of document.querySelectorAll(`${SUBHEAD_SELECTOR}[data-se-moved]`)) el.removeAttribute('data-se-moved');

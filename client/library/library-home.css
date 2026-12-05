@@ -513,6 +513,15 @@
   min-height: 48px;
 }
 
+/* Its cards' count after the name, "· 12" (client/home/home-shelves.js), as the shelf headers show theirs */
+._17uEBe5Ri8TMsnfELvs8-N .se-news-count[data-se-count]::after {
+  content: "· " attr(data-se-count);
+  margin-left: var(--se-space-1);
+  font: 500 var(--se-fs-lg)/1.2 var(--se-font), sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--se-text-muted);
+}
+
 ._17uEBe5Ri8TMsnfELvs8-N .bsNegRKT1Hbv4tqHrOk9- {
   /* PageClickContainer: the arrows as far apart as the settings button is from them */
   gap: var(--se-space-2);

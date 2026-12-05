@@ -342,6 +342,35 @@
   --se-gm-icon: var(--se-icon-sliders);
 }
 
+[data-se-gm='controller'] {
+  --se-gm-icon: var(--se-icon-gamepad);
+}
+
+/* The Downloads page's rows */
+[data-se-gm='dlremove'] {
+  --se-gm-icon: var(--se-icon-cross-circle);
+}
+
+[data-se-gm='library'] {
+  --se-gm-icon: var(--se-icon-library);
+}
+
+[data-se-gm='patchnotes'] {
+  --se-gm-icon: var(--se-icon-news);
+}
+
+[data-se-gm='workshop'] {
+  --se-gm-icon: var(--se-icon-workshop);
+}
+
+[data-se-gm='launchdone'] {
+  --se-gm-icon: var(--se-icon-play);
+}
+
+[data-se-gm='throttle'] {
+  --se-gm-icon: var(--se-icon-hourglass);
+}
+
 [data-se-gm='dismiss'] {
   --se-gm-icon: var(--se-icon-snooze);
 }

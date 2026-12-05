@@ -146,7 +146,7 @@
     ]],
     ['main', 'client/downloads/page/', [
       'shared.js', 'native.js', 'library.js', 'backdrop.js', 'read.js', 'hero.js', 'transfer.js',
-      'queue.js', 'drag.js', 'pass.js', 'support.js', 'main.js',
+      'queue.js', 'row-text.js', 'drag.js', 'pass.js', 'support.js', 'main.js',
     ]],
     // A call bar's stand-ins for Steam's call buttons (the dock's flyout, chat windows: SE.callTools)
     ['desktop', 'client/friends/', ['call-tools.js']],

@@ -41,6 +41,11 @@
     manage: 'Shortcuts, hide, uninstall',
     dismiss: 'Stop suggesting it',
     properties: 'Updates, launch options, DLC',
+    controller: 'Buttons and sticks for this game',
+    dlremove: 'Off the download list',
+    library: 'Its page in the Library',
+    patchnotes: 'What this update changes',
+    workshop: 'Its updated Workshop items',
   };
   // A non-Steam game's Properties has no updates or DLC
   const SHORTCUT_PROPERTIES = 'Target, launch options, controller';
@@ -69,6 +74,13 @@
     RemoveShortcut: 'unlist',
     BackupFiles: 'backup',
     Uninstall: 'uninstall',
+    // The Downloads page's own rows (its row menu, sp.js)
+    'remove-from-downloadlist': 'dlremove',
+    'view-in-library': 'library',
+    'patch-notes': 'patchnotes',
+    'workshop-items': 'workshop',
+    'launch-on-complete': 'launchdone',
+    'suspend-throttle': 'throttle',
   };
 
   /** instance -> { own, getter, props, closer } */
@@ -107,9 +119,16 @@
     return findElement(props.children, test, depth + 1);
   }
 
-  // The game menu's props (Steam's LibraryContextMenu: { overview, ... })
-  const isGameMenu = (props) =>
-    typeof props.overview?.appid === 'number' && typeof props.overview.BIsModOrShortcut === 'function';
+  /*
+   * The game a menu is for: Steam's LibraryContextMenu's { overview }, or the Downloads page's
+   * wrapper around it ({ app, item }: a row's menu, sp.js), which builds the menu inside its own
+   * render, out of reach of the element tree searched here
+   */
+  const menuApp = (props) => props.overview ?? (props.item ? props.app : undefined);
+  const isGameMenu = (props) => {
+    const app = menuApp(props);
+    return typeof app?.appid === 'number' && typeof app.BIsModOrShortcut === 'function';
+  };
 
   /* ---------- Steam's rows ---------- */
 
@@ -186,6 +205,7 @@
     '#GameAction_BrowseLocalFiles': 'browse', // the main action's shared closure
     '#GameAction_DismissPlayNext': 'dismiss',
     '#GameAction_ViewCDKeys': 'cdkeys',
+    '#GameAction_ControllerConfiguration': 'controller',
   };
 
   /*
@@ -221,7 +241,8 @@
         break;
       }
     }
-    const overview = patched.get(instance)?.props?.overview;
+    const props = patched.get(instance)?.props;
+    const overview = props && menuApp(props);
     return overview ? [overview] : [];
   }
 
@@ -524,7 +545,7 @@
     if (!kind) return;
     run(() => kind.patched?.(menu, instance));
     // The game it was opened on, for dialogs its rows open with several games (Mark as Private)
-    if (isGameMenu(menu.props)) SE.noteMenuApp(menu.props.overview.appid);
+    if (isGameMenu(menu.props)) SE.noteMenuApp(menuApp(menu.props).appid);
 
     const { React } = live.api;
     // Runs inside Steam's render: nothing it throws may reach React (a throw there takes the page down)

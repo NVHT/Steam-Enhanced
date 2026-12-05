@@ -13,6 +13,7 @@
  * - hero.js      the hero: graph, stats, links, logo, and its sync
  * - transfer.js  Steam's download store and its controls
  * - queue.js     the queue rows' action buttons
+ * - row-text.js  the queue rows' small text, short and quiet
  * - drag.js      reordering the queue
  * - pass.js      the update pass and its scheduling
  * - support.js   support helpers
@@ -38,5 +39,22 @@
   const LINKS_ROW = `.${C.DetailsAndType}`;
   const setAttr = (el, name, val) => SE.attr(el, name, val || null);
 
-  Object.assign(ns, { COPY, LINKS_ROW, PAGE_SELECTOR, ROW, setAttr });
+  // "296.4 MB" → ['296', 'MB']: whole numbers from 10 up, one decimal under
+  function sizeParts(text) {
+    const match = /^([\d.,]+)\s*(\S.*)$/.exec(String(text).trim());
+    if (!match) return [String(text).trim(), ''];
+    const n = Number(match[1].replace(',', '.'));
+    if (!Number.isFinite(n)) return [match[1], match[2]];
+    return [String(n >= 10 ? Math.round(n) : Math.round(n * 10) / 10), match[2]];
+  }
+
+  // Sizes as nodes, "296 MB of 121 GB": each number its own span (.se-dl-num, brighter than its unit)
+  const sizeNodes = (texts) => texts.map(sizeParts).flatMap(([num, unit], i) => {
+    const number = document.createElement('span');
+    number.className = 'se-dl-num';
+    number.textContent = num;
+    return [...(i ? [document.createTextNode(` ${COPY.of} `)] : []), number, document.createTextNode(unit ? ` ${unit}` : '')];
+  });
+
+  Object.assign(ns, { COPY, LINKS_ROW, PAGE_SELECTOR, ROW, setAttr, sizeNodes });
 })(window.__se);

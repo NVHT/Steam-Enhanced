@@ -4,9 +4,21 @@
 ((SE) => {
   const ns = window.__seDownloadsParts;
   if (!ns) return;
-  const { COPY, ICON, ROW, SEL, STAT_ICON, findPause, mountedNodes, readTransfer, round, setAttr, setHidden, setText, textOf } = ns;
+  const { COPY, ICON, ROW, SEL, STAT_ICON, findPause, mountedNodes, readTransfer, round, setAttr, setHidden, setText, sizeNodes, textOf } = ns;
 
   let heroCount = 0;
+
+  // The stat cards' words, short and one case, by kind (Steam's are long and mixed)
+  const STAT_WORD = { network: 'Network', peak: 'Peak', disk: 'Disk' };
+
+  // A disk's speed in bytes, not network bits: "636.5 Mbps" → "79.6 MB/s" (as Steam shows it
+  // when set to bytes, left as it is)
+  function diskSpeed(value) {
+    const match = /^([\d.,]+)\s*([KMG])bps$/i.exec(String(value).trim());
+    if (!match) return value;
+    const mb = (Number(match[1].replace(',', '.')) * { K: 1e-3, M: 1, G: 1e3 }[match[2].toUpperCase()]) / 8;
+    return mb >= 1000 ? `${(mb / 1000).toFixed(1)} GB/s` : `${mb.toFixed(1)} MB/s`;
+  }
 
   function buildHero() {
     const gradientId = `se-dlh-fill-${++heroCount}`;
@@ -22,6 +34,7 @@
         <div class="se-dlh-bars">
           <div class="se-dlh-bar"><div class="se-dlh-fill"></div></div>
           <div class="se-dlh-bar se-dlh-bar-install" hidden><div class="se-dlh-fill"></div></div>
+          <div class="se-dlh-barkeys" hidden><span class="se-dlh-barkey" data-kind="download"></span><span class="se-dlh-barkey" data-kind="install"></span></div>
         </div>
         <span class="se-dlh-pct"></span>
         <button type="button" class="se-dlh-pause"><span class="se-dlh-pause-icon"></span><span class="se-dlh-pause-label"></span></button>
@@ -59,6 +72,9 @@
       fill: q('.se-dlh-bar .se-dlh-fill'),
       installBar: q('.se-dlh-bar-install'),
       installFill: q('.se-dlh-bar-install .se-dlh-fill'),
+      barKeys: q('.se-dlh-barkeys'),
+      keyDownload: q('.se-dlh-barkey[data-kind="download"]'),
+      keyInstall: q('.se-dlh-barkey[data-kind="install"]'),
       pct: q('.se-dlh-pct'),
       pause: q('.se-dlh-pause'),
       pauseIcon: q('.se-dlh-pause-icon'),
@@ -167,8 +183,7 @@
       if (point[0] >= 0 && point[0] <= 1000) network.push(point);
     }
     network.sort((a, b) => a[0] - b[0]);
-    const firstData = network.findIndex(([, y]) => y < 99.5);
-    if (firstData > 1) network.splice(0, firstData - 1);
+    dropLeadingEmpty(network);
 
     const disk = [];
     const line = graph.querySelector(SEL.diskLine);
@@ -185,8 +200,16 @@
         disk.push(norm(screen.x, screen.y));
       }
       disk.sort((a, b) => a[0] - b[0]);
+      dropLeadingEmpty(disk);
     }
     return { network, disk };
+  }
+
+  // Steam's first samples, before the transfer got going, sit at nothing: each line starts at its
+  // first real value (else a drop from the graph's foot at its left edge)
+  function dropLeadingEmpty(points) {
+    const first = points.findIndex(([, y]) => y < 99.5);
+    if (first > 0) points.splice(0, first);
   }
 
   function renderGraph(refs, series) {
@@ -225,8 +248,8 @@
         card.dataset.kind = kind;
         card.querySelector('svg').innerHTML = STAT_ICON[kind];
       }
-      setText(card.querySelector('.se-dlh-stat-label'), stat.label);
-      setText(card.querySelector('.se-dlh-stat-value'), stat.value);
+      setText(card.querySelector('.se-dlh-stat-label'), STAT_WORD[kind] || stat.label);
+      setText(card.querySelector('.se-dlh-stat-value'), kind === 'disk' ? diskSpeed(stat.value) : stat.value);
     });
   }
 
@@ -320,17 +343,29 @@
     setText(refs.name, data.name);
     renderLogo(refs, appid, data.name);
 
-    const sub = [
-      data.download?.figures.replace(/\s*\/\s*/, ` ${COPY.of} `),
-      data.install?.value != null ? `${data.install.label || 'Installing'} ${Math.round(data.install.value)}%` : '',
-      data.timeLeft,
-    ].filter(Boolean).join(' · ');
-    setText(refs.sub, sub);
+    // Sizes as the queue rows write them (numbers brighter than units), then the time left short
+    // ("33 min left", from Steam's overview; its own words while it gives no seconds)
+    const figures = data.download?.figures ? data.download.figures.split(/\s*\/\s*/) : [];
+    const seconds = Number(overview?.overall_estimated_time_remaining_sec ?? overview?.update_seconds_remaining) || 0;
+    const left = seconds > 0 && SE.downloadFeed ? SE.downloadFeed.timeLeft(seconds) : data.timeLeft;
+    const subKey = [...figures, left].join('|');
+    if (refs.subKey !== subKey) {
+      refs.subKey = subKey;
+      const time = left ? [document.createTextNode(figures.length ? ` · ${left}` : left)] : [];
+      refs.sub.replaceChildren(...(figures.length ? sizeNodes(figures) : []), ...time);
+    }
 
     const scale = (value) => `scaleX(${Math.max(0, Math.min(100, value ?? 0)) / 100})`;
     SE.cssVar(refs.fill, 'transform', scale(pct));
     setHidden(refs.installBar, data.install?.value == null);
     if (data.install?.value != null) SE.cssVar(refs.installFill, 'transform', scale(data.install.value));
+    // Two bars: each named, in its colour, under them
+    const installing = data.install?.value != null && pct != null;
+    setHidden(refs.barKeys, !installing);
+    if (installing) {
+      setText(refs.keyDownload, `Downloading ${Math.round(pct)}%`);
+      setText(refs.keyInstall, `Installing ${Math.round(data.install.value)}%`);
+    }
     setText(refs.pct, pct == null ? '' : `${Math.round(pct)}%`);
 
     setHidden(refs.pause, !canPause);
