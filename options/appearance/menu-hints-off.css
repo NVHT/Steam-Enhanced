@@ -16,8 +16,8 @@
 }
 
 /* steam-menu.css: a row with a hint is 38 px, a plain one (.se-sm-plain) 32 */
-:root:root :has(> .se-sm-row):not(#se-none),
-:root:root [data-se-steam-menu] :has(> * > .se-sm-row):not(#se-none) {
+:root:root [data-se-sm-item]:not(#se-none),
+:root:root [data-se-sm-label]:not(#se-none) {
   min-height: var(--se-hit);
 }
 

@@ -23,13 +23,39 @@
     return typeof text === 'string' && text && !text.startsWith('#') ? text : fallback;
   };
 
+  /*
+   * Steam's boxes around a row, marked as the row mounts (steam-menu.css keys its rules by these):
+   * its item (data-se-sm-item, "plain" for a one-line row, "sub" for Legal's), Legal's label box
+   * and arrow, and the list of plain rows. As :has() rules on the row they were tried on every
+   * element of every window.
+   */
+  const markBoxes = (kind) => (el) => {
+    const box = el?.parentElement;
+    if (!box) return;
+    if (kind !== 'sub') {
+      box.setAttribute('data-se-sm-item', kind);
+      if (kind === 'plain') box.parentElement?.setAttribute('data-se-sm-list', '');
+      return;
+    }
+    box.setAttribute('data-se-sm-label', '');
+    const item = box.parentElement;
+    if (!item) return;
+    item.setAttribute('data-se-sm-item', 'sub');
+    for (const child of item.children) if (child !== box) child.setAttribute('data-se-sm-arrow', '');
+  };
+  const MARK = { row: markBoxes(''), plain: markBoxes('plain'), sub: markBoxes('sub') };
+
   // A Steam item drawn as the theme's row: its icon (a mask token), its name, a hint and its shortcut
   const row = (item, { label, hint, icon, keys }) => ({
     ...item,
     children: h(
       'span',
       // se-sm-plain: one line, no hint (Legal's rows), a plain row's height
-      { className: hint ? 'se-sm-row' : 'se-sm-row se-sm-plain', style: { '--se-sm-mask': `var(${icon})` } },
+      {
+        className: hint ? 'se-sm-row' : 'se-sm-row se-sm-plain',
+        style: { '--se-sm-mask': `var(${icon})` },
+        ref: hint ? MARK.row : MARK.plain,
+      },
       h(
         'span',
         { className: 'se-sm-text' },
@@ -122,7 +148,7 @@
           label: h(
             'span',
             // se-sm-sub: a submenu row, its arrow drawn at the row's end (Steam's is hidden)
-            { className: 'se-sm-row se-sm-sub', style: { '--se-sm-mask': 'var(--se-icon-scale)' } },
+            { className: 'se-sm-row se-sm-sub', style: { '--se-sm-mask': 'var(--se-icon-scale)' }, ref: MARK.sub },
             h(
               'span',
               { className: 'se-sm-text' },

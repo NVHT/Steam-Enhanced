@@ -11,7 +11,7 @@ html body.se-header-actions-ready {
 }
 
 /* A button holding a label lets it show below its own box */
-html body.se-header-actions-ready :has(> .se-rail-label) {
+html body.se-header-actions-ready [data-se-rail-labelled] {
   overflow: visible;
 }
 

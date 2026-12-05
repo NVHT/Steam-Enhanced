@@ -39,7 +39,7 @@ html[data-se-exitgame-window] body:not(#se-none) {
   margin-top: var(--se-space-6) !important; /* !important: Steam's DialogFooter margin (steamui/css/sp.css) */
 }
 
-[data-se-exitgame] .DialogFooter :has(> .DialogButton):not(#se-none) {
+[data-se-exitgame] .DialogFooter [data-se-dlg-buttons]:not(#se-none) {
   display: flex;
   justify-content: flex-end;
   gap: var(--se-space-2);

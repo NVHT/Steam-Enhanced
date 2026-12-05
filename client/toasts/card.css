@@ -104,16 +104,24 @@
  * (#se-tst, toasts.css), a layer or a sample (.se-tst-sample: Settings › Notifications).
  * Compact: data-se-tst-compact on <html> (compact.js) or on a sample (card.js).
  */
-:is(#se-tst, .se-tst-sample), html[data-se-tst-compact] { --c: var(--se-accent); }
+#se-tst, :where(.se-tst-sample):not(#se-none), html[data-se-tst-compact] { --c: var(--se-accent); }
 
-:is(#se-tst, .se-tst-sample):is([data-accent="on"], [data-se-tst-compact="on"]), :is(#se-tst, .se-tst-sample) [data-accent="on"], html[data-se-tst-compact="on"] { --c: var(--se-online); }
-:is(#se-tst, .se-tst-sample):is([data-accent="play"], [data-se-tst-compact="play"]), :is(#se-tst, .se-tst-sample) [data-accent="play"], html[data-se-tst-compact="play"] { --c: var(--se-running); }
-:is(#se-tst, .se-tst-sample):is([data-accent="inv"], [data-se-tst-compact="inv"]), :is(#se-tst, .se-tst-sample) [data-accent="inv"], html[data-se-tst-compact="inv"] { --c: var(--se-kind-violet); }
-:is(#se-tst, .se-tst-sample):is([data-accent="ach"], [data-se-tst-compact="ach"]), :is(#se-tst, .se-tst-sample) [data-accent="ach"], html[data-se-tst-compact="ach"] { --c: var(--se-gold-text); }
-:is(#se-tst, .se-tst-sample):is([data-accent="dl"], [data-se-tst-compact="dl"]), :is(#se-tst, .se-tst-sample) [data-accent="dl"], html[data-se-tst-compact="dl"] { --c: var(--se-kind-teal); }
-:is(#se-tst, .se-tst-sample):is([data-accent="shop"], [data-se-tst-compact="shop"]), :is(#se-tst, .se-tst-sample) [data-accent="shop"], html[data-se-tst-compact="shop"] { --c: var(--se-kind-pink); }
-:is(#se-tst, .se-tst-sample):is([data-accent="sys"], [data-se-tst-compact="sys"]), :is(#se-tst, .se-tst-sample) [data-accent="sys"], html[data-se-tst-compact="sys"] { --c: var(--se-text-dim); }
-:is(#se-tst, .se-tst-sample):is([data-accent="err"], [data-se-tst-compact="err"]), :is(#se-tst, .se-tst-sample) [data-accent="err"], html[data-se-tst-compact="err"] { --c: var(--se-danger-text); }
+#se-tst[data-accent="on"], #se-tst[data-se-tst-compact="on"], .se-tst-sample:where([data-accent="on"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="on"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="on"], html[data-se-tst-compact="on"] { --c: var(--se-online); }
+#se-tst[data-accent="play"], #se-tst[data-se-tst-compact="play"], .se-tst-sample:where([data-accent="play"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="play"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="play"], html[data-se-tst-compact="play"] { --c: var(--se-running); }
+#se-tst[data-accent="inv"], #se-tst[data-se-tst-compact="inv"], .se-tst-sample:where([data-accent="inv"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="inv"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="inv"], html[data-se-tst-compact="inv"] { --c: var(--se-kind-violet); }
+#se-tst[data-accent="ach"], #se-tst[data-se-tst-compact="ach"], .se-tst-sample:where([data-accent="ach"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="ach"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="ach"], html[data-se-tst-compact="ach"] { --c: var(--se-gold-text); }
+#se-tst[data-accent="dl"], #se-tst[data-se-tst-compact="dl"], .se-tst-sample:where([data-accent="dl"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="dl"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="dl"], html[data-se-tst-compact="dl"] { --c: var(--se-kind-teal); }
+#se-tst[data-accent="shop"], #se-tst[data-se-tst-compact="shop"], .se-tst-sample:where([data-accent="shop"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="shop"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="shop"], html[data-se-tst-compact="shop"] { --c: var(--se-kind-pink); }
+#se-tst[data-accent="sys"], #se-tst[data-se-tst-compact="sys"], .se-tst-sample:where([data-accent="sys"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="sys"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="sys"], html[data-se-tst-compact="sys"] { --c: var(--se-text-dim); }
+#se-tst[data-accent="err"], #se-tst[data-se-tst-compact="err"], .se-tst-sample:where([data-accent="err"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="err"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="err"], html[data-se-tst-compact="err"] { --c: var(--se-danger-text); }
 
 :is(#se-tst, .se-tst-sample) [data-se-tier="legendary"] { --c: var(--se-tier-legendary); --se-tst-aura: 0 0 18px 4px; --se-tst-gl: 34%; }
 :is(#se-tst, .se-tst-sample) [data-se-tier="epic"] { --c: var(--se-tier-epic); --se-tst-aura: 0 0 14px 2px; --se-tst-gl: 26%; }

@@ -90,6 +90,7 @@
     // Steam's tile and right side sit together in this box (marked [data-se-delcoll])
     let box = null;
     let button = null;
+    let rows = [];
 
     const sync = () => {
       if (built || !root.isConnected) return;
@@ -109,6 +110,7 @@
       // CSS draws "Delete" over Steam's "Remove": one name for screen readers
       button = box.querySelector('.DialogFooter .DialogButton.Primary');
       SE.attr(button, 'aria-label', 'Delete');
+      rows = SE.dialogArt.buttonBoxes(...box.querySelectorAll('.DialogFooter .DialogButton'));
     };
 
     // The right side can mount after the frame
@@ -121,6 +123,7 @@
         for (const node of nodes) node.remove();
         if (box) SE.unmark(box, ROOT);
         SE.unmark(button, 'aria-label');
+        for (const row of rows) SE.unmark(row, 'data-se-dlg-buttons');
       },
     };
   };

@@ -19,6 +19,9 @@
  *                                               the cancel
  *   SE.dialogArt.count(n, one, many)            "1 game", "1,204 games"
  *   SE.dialogArt.names(names)                   several games' names: "A and B", "A, B and 3 more"
+ *   SE.dialogArt.buttonBoxes(...buttons)        marks the boxes holding a footer's buttons
+ *                                               [data-se-dlg-buttons] (not the footer itself);
+ *                                               returns them, for the unmark
  */
 ((SE) => {
   const MAX_CAPSULES = 3;
@@ -140,5 +143,17 @@
     return more ? `${shown.join(', ')} and ${more.toLocaleString()} more` : shown.join(' and ');
   };
 
-  SE.dialogArt = { hero, friend, picture, capsules, fitWindow, count, names };
+  // The box a footer's buttons sit in, marked for a rule keyed by it: as `.DialogFooter :has(>
+  // .DialogButton)` it was tried on every element of every window
+  const buttonBoxes = (...buttons) => {
+    const boxes = new Set();
+    for (const button of buttons) {
+      const box = button?.parentElement;
+      if (box && !box.matches('.DialogFooter') && box.closest('.DialogFooter')) boxes.add(box);
+    }
+    for (const box of boxes) SE.mark(box, 'data-se-dlg-buttons');
+    return [...boxes];
+  };
+
+  SE.dialogArt = { hero, friend, picture, capsules, fitWindow, count, names, buttonBoxes };
 })(window.__se);

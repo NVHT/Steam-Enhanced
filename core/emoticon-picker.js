@@ -44,6 +44,7 @@
   const ACTIVE = 'data-se-active';
   const LABEL = 'data-se-label';
   const SEARCH = 'data-se-epicker-search';
+  const SEARCH_BOX = 'data-se-epicker-search-box';
   const HOST = 'data-se-epicker-host';
   const TIP = 'data-se-epicker-tip';
   const TABBED = 'data-se-epicker-tabbed';
@@ -57,7 +58,7 @@
   const TAB_NAME = 'data-se-epicker-name';
   // The picker's own marks; ACTIVE and LABEL are shared names, so only the nodes marked here
   // (sharedMarks) lose them on destroy
-  const ATTRS = [ROOT, FRAME, PART, STRIP, TAB, ITEM, SEARCH, HOST, TIP, TABBED, GROUPED, RAILED, TAB_NAME, LIST, RECENT, RECENT_TAB, SWITCHING];
+  const ATTRS = [ROOT, FRAME, PART, STRIP, TAB, ITEM, SEARCH, SEARCH_BOX, HOST, TIP, TABBED, GROUPED, RAILED, TAB_NAME, LIST, RECENT, RECENT_TAB, SWITCHING];
   const sharedMarks = new Set();
   const FOOT = 'se-epicker-foot';
   const RAIL = 'se-epicker-rail';
@@ -512,6 +513,10 @@
 
     const search = root.querySelector('input');
     if (search) SE.mark(search, SEARCH);
+    // Steam's box around the field inside its part, for emoticon-picker.css (as a :has() rule,
+    // tried on every element of every window)
+    const box = search?.parentElement;
+    if (box && box !== root && box.parentElement !== root) SE.mark(box, SEARCH_BOX);
     // The emoticons: the child with the most; another child with any is Steam's hover preview
     const children = [...root.children].filter((child) => !child.matches(`.${FOOT}, .${RAIL}`));
     const held = children.map((child) => arts.filter((img) => child.contains(img)).length);

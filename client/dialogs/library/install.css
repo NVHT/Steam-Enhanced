@@ -217,7 +217,7 @@
 }
 
 /* Body: the game, then where it goes, then shortcuts, then Steam's notice */
-[data-se-inst] :has(> .Krg05lMwvNmhhVXhqdleu):not(#se-none) {
+[data-se-inst] [data-se-inst-body]:not(#se-none) {
   display: flex !important;
   flex-direction: column;
   margin: 0 !important;

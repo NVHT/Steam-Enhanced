@@ -89,7 +89,7 @@ body[data-se-playing-card] .FriendStatusHover:not([data-se-fh-own]) {
   padding: 0;
 }
 
-[data-se-fh-row] > :has([data-se-fh-name]):not(#se-none) {
+[data-se-fh-row] > [data-se-fh-text]:not(#se-none) {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -98,7 +98,7 @@ body[data-se-playing-card] .FriendStatusHover:not([data-se-fh-own]) {
   overflow: hidden;
 }
 
-[data-se-fh-row] :has(> [data-se-fh-av]):not(#se-none) {
+[data-se-fh-row] [data-se-fh-avbox]:not(#se-none) {
   position: static;
   display: flex;
   width: 28px;

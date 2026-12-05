@@ -24,6 +24,7 @@
   const OURS = 'se-cdkeys';
   const ROOT = 'data-se-cdkeys';
   const COPY = 'data-se-cdkeys-copy';
+  const BOX = 'data-se-cdkeys-box';
   // The dialog sits under Steam's modal layers (position, focus, portal): its props are far up
   const MAX_DEPTH = 40;
 
@@ -53,6 +54,9 @@
     nodes.push(attempt(() => SE.dialogArt.hero(root, appid, OURS), null));
     SE.attr(root, ROOT, '');
     if (copies(appid)) SE.attr(root, COPY, '');
+    // The box holding Steam's KeyList, for cd-keys.css (as a :has() rule, tried on every element)
+    const box = root.querySelector('._2rBq1ElGawWUhkk4Hs79K1')?.parentElement;
+    SE.attr(box, BOX, '');
     // Popped out, Steam sizes the window to its own dialog, whose list scrolled at 160 px
     const unfit = SE.dialogArt.fitWindow(root);
 
@@ -62,6 +66,7 @@
         for (const node of nodes) node?.remove();
         SE.unmark(root, ROOT);
         SE.unmark(root, COPY);
+        SE.unmark(box, BOX);
       },
     };
   };

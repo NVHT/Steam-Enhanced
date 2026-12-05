@@ -37,13 +37,13 @@
 }
 
 /* Steam's description: the box holding the key list; its first child */
-[data-se-cdkeys] :has(> ._2rBq1ElGawWUhkk4Hs79K1):not(#se-none) {
+[data-se-cdkeys] [data-se-cdkeys-box]:not(#se-none) {
   display: flex;
   flex-direction: column;
   gap: var(--se-space-4);
 }
 
-[data-se-cdkeys] :has(> ._2rBq1ElGawWUhkk4Hs79K1) > div:first-child:not(#se-none) {
+[data-se-cdkeys] [data-se-cdkeys-box] > div:first-child:not(#se-none) {
   color: var(--se-text-muted);
   font: 400 var(--se-fs-md) / 1.5 var(--se-font);
 }

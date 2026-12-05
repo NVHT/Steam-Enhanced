@@ -786,6 +786,8 @@
       button.append(label);
       railLabels.add(label);
     }
+    // Its button, for rail-labels.css (as a :has() rule, tried on every element of the window)
+    SE.mark(button, 'data-se-rail-labelled');
     SE.setText(label, name);
   }
 
@@ -876,7 +878,10 @@
     for (const el of railOff) el.removeAttribute('data-se-rail-off');
     railOff.clear();
     for (const [, find] of FOOT_BUTTONS) SE.cssVar(footSlot(find()), '--se-foot-n', null);
-    for (const label of railLabels) label.remove();
+    for (const label of railLabels) {
+      SE.unmark(label.parentElement, 'data-se-rail-labelled');
+      label.remove();
+    }
     railLabels.clear();
     for (const divider of coloredDividers) divider.classList.remove('se-library-strip');
     coloredDividers.clear();

@@ -36,6 +36,7 @@
   const ACTION = 'data-se-inst-action';
   const FIT = 'data-se-inst-fit';
   const NOTICE = 'data-se-inst-notice';
+  const BODY = 'data-se-inst-body';
   const MAX_DEPTH = 12;
 
   /* ---------- Helpers ---------- */
@@ -120,6 +121,7 @@
     const drives = new Map();
     let art = null;
     let artApp = 0;
+    let bodyBox = null;
 
     const sync = () => {
       if (!root.isConnected) return;
@@ -146,6 +148,14 @@
         const required = num(request.nDiskSpaceRequired) ?? 0;
         const available = num(request.nDiskSpaceAvailable) ?? 0;
         SE.attr(root, ACTION, required < available ? 'install' : 'storage');
+      }
+
+      /* The body: the box holding the game (install.css; as a :has() rule, tried on every element) */
+      const body = root.querySelector(C.apps)?.parentElement;
+      if (body !== bodyBox) {
+        SE.unmark(bodyBox, BODY);
+        bodyBox = body;
+        SE.attr(bodyBox, BODY, '');
       }
 
       /* Steam always mounts the notice; it only matters when it has text */
@@ -183,6 +193,7 @@
         drives.clear();
         art?.remove();
         for (const name of [ROOT, ACTION, NOTICE, 'data-se-inst-art']) SE.unmark(root, name);
+        SE.unmark(bodyBox, BODY);
       },
     };
   };

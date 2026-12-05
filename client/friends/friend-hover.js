@@ -25,7 +25,9 @@
     'data-se-fh-host',
     'data-se-fh-row',
     'data-se-fh-av',
+    'data-se-fh-avbox',
     'data-se-fh-name',
+    'data-se-fh-text',
     'data-se-fh-game',
     'data-se-fh-deco',
   ];
@@ -76,10 +78,15 @@
     SE.mark(row, 'data-se-fh-row');
     const avatar = row.querySelector('img');
     if (avatar) SE.mark(avatar, 'data-se-fh-av');
+    // The boxes around the picture and the text, for friend-hover.css (as :has() rules, tried on
+    // every element of every window)
+    if (avatar && avatar.parentElement !== row) SE.mark(avatar.parentElement, 'data-se-fh-avbox');
 
     const [name, game] = textHolders(row);
     if (name) SE.mark(name, 'data-se-fh-name');
     if (game) SE.mark(game, 'data-se-fh-game');
+    const textBox = name && [...row.children].find((child) => child !== name && child.contains(name));
+    if (textBox) SE.mark(textBox, 'data-se-fh-text');
 
     /* Steam's status stripe, avatar frames and other empty leaves */
     for (const el of row.querySelectorAll('*')) {

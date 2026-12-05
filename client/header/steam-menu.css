@@ -59,9 +59,12 @@ html.Steam_Root_Menu :has(> [data-se-steam-menu]) > :not([data-se-steam-menu]):n
  * menu row (client/dialogs/dialogs.css, 8px 14px), which these rows must beat. Not scoped to
  * the menu's section: Legal's rows sit in the submenu's own window, outside it.
  */
-/* and Legal's, a submenu row whose label box holds the row: the item takes the padding, not the box */
-:root :has(> .se-sm-row):not(#se-none),
-:root [data-se-steam-menu] :has(> * > .se-sm-row):not(#se-none) {
+/*
+ * and Legal's, a submenu row whose label box holds the row: the item takes the padding, not the box.
+ * Steam's boxes are marked as each row mounts (client/header/menu/actions.js markBoxes).
+ */
+:root [data-se-sm-item]:not(#se-none),
+:root [data-se-sm-label]:not(#se-none) {
   /* The height is the whole row: Steam's items size their content box, padding added on top */
   box-sizing: border-box;
   display: flex !important;
@@ -70,7 +73,7 @@ html.Steam_Root_Menu :has(> [data-se-steam-menu]) > :not([data-se-steam-menu]):n
   padding: var(--se-space-1) var(--se-space-2) !important;
 }
 
-:root [data-se-steam-menu] :has(> * > .se-sm-row) > :has(> .se-sm-row):not(#se-none) {
+:root [data-se-steam-menu] [data-se-sm-label]:not(#se-none):not(.se-none) {
   flex: 1;
   min-height: 0;
   margin: 0 !important;
@@ -78,7 +81,7 @@ html.Steam_Root_Menu :has(> [data-se-steam-menu]) > :not([data-se-steam-menu]):n
 }
 
 /* Steam's arrow box goes (its own margins pulled the row out of line); the row draws one */
-[data-se-steam-menu] :has(> * > .se-sm-sub) > :not(:has(> .se-sm-sub)) {
+[data-se-steam-menu] [data-se-sm-arrow]:not(.se-none) {
   display: none !important;
 }
 
@@ -136,14 +139,14 @@ html.Steam_Root_Menu :has(> [data-se-steam-menu]) > :not([data-se-steam-menu]):n
  * A row without a hint (Legal's) is a plain row's height, rows touching as in the menu itself.
  * !important: Steam's item height, and the spacing its submenu windows put between items.
  */
-:root :has(> .se-sm-plain):not(#se-none) {
+:root [data-se-sm-item='plain']:not(#se-none) {
   height: 32px !important;
   min-height: 32px;
   margin-block: 0 !important;
   padding-block: 0 !important;
 }
 
-:has(> * > .se-sm-plain) {
+[data-se-sm-list] {
   gap: 0 !important;
 }
 

@@ -112,7 +112,7 @@
   margin-top: var(--se-space-5);
 }
 
-[data-se-delcoll] .DialogFooter :has(> .DialogButton):not(#se-none) {
+[data-se-delcoll] .DialogFooter [data-se-dlg-buttons]:not(#se-none) {
   display: flex;
   justify-content: flex-end;
   gap: var(--se-space-2);

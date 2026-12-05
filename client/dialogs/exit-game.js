@@ -50,6 +50,7 @@
     const cancel = root.querySelector('.DialogFooter .DialogButton:not(.Primary)');
     SE.attr(ok, 'aria-label', 'Exit game');
     SE.attr(cancel, 'aria-label', 'Keep playing');
+    const rows = SE.dialogArt.buttonBoxes(ok, cancel);
     // From the overlay it opens in its own window, sized to Steam's smaller dialog; that window's
     // body clears so the card's rounded corners show the overlay (exit-game.css)
     const unfit = SE.dialogArt.fitWindow(root);
@@ -65,6 +66,7 @@
         SE.unmark(root, ROOT);
         SE.unmark(ok, 'aria-label');
         SE.unmark(cancel, 'aria-label');
+        for (const row of rows) SE.unmark(row, 'data-se-dlg-buttons');
       },
     };
   };

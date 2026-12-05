@@ -278,7 +278,7 @@
 
 /* Its wrapper, when Steam boxes the field: no second box around the theme's */
 [data-se-epicker] [data-se-epicker-part="search"]:not(input),
-[data-se-epicker] [data-se-epicker-part="search"] :has(> input[data-se-epicker-search]) {
+[data-se-epicker] [data-se-epicker-part="search"] [data-se-epicker-search-box]:not(se-none) {
   padding: 0 !important;
   border: 0 !important;
   background: none !important;
