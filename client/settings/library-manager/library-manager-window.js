@@ -35,8 +35,28 @@
     return null;
   }
 
+  // The window's own, among Steam's popups (marked by Opener)
+  function popupWindow() {
+    for (const owner of SE.owners()) {
+      for (const entry of SE.run(() => owner.g_PopupManager?.m_mapPopups?.values()) || []) {
+        const win = entry.window;
+        if (win && !win.closed && win.document?.documentElement.hasAttribute('data-se-lm-window')) return win;
+      }
+    }
+    return null;
+  }
+
   function open() {
-    if (handle) return true;
+    if (handle) {
+      const win = popupWindow();
+      if (win) {
+        SE.run(() => win.focus()); // behind Steam: brought forward
+        return true;
+      }
+      // Gone without a close callback: let go of it and open anew
+      SE.run(() => handle.Close());
+      handle = null;
+    }
     const runtime = window.__seMillenniumWindow?.popupRuntime?.();
     const parts = drawerParts();
     if (!runtime?.React || typeof runtime.showModal !== 'function' || !parts) return false;
