@@ -20,10 +20,12 @@
   animation: se-fade-in var(--se-dur) var(--se-ease) both;
 }
 
+/* A game's header art's own shape (460 × 215), so it shows whole, its edges (a DLC's corner badge,
+   a logo) never cut; the screenshots after it lose a little top and bottom, where it fades */
 .se-game-card-art {
   position: relative;
   display: block;
-  height: 170px;
+  aspect-ratio: 460 / 215;
   background: var(--se-bg-ink);
   -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);

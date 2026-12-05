@@ -161,10 +161,11 @@
         return {
           release: run(() => item.GetFormattedSteamReleaseDate()) || '',
           description: run(() => item.GetShortDescription()) || '',
-          // A score ("Very Positive · 94%"), else too few reviews for one: their count
+          // [value, label]: a score as its percent over its words ("94%", "Very Positive"), else too
+          // few reviews for one: their count over "User reviews"
           reviews: reviews?.review_score > 0
-            ? `${reviews.review_score_label} · ${reviews.percent_positive}%`
-            : reviews?.review_count ? Number(reviews.review_count).toLocaleString() : '',
+            ? [`${reviews.percent_positive}%`, reviews.review_score_label]
+            : reviews?.review_count ? [Number(reviews.review_count).toLocaleString(), 'User reviews'] : null,
           tags: (run(() => item.GetTagIDs()) || []).map((id) => names[id]).filter(Boolean).slice(0, TAGS),
           owners,
         };
@@ -174,7 +175,7 @@
   }
 
   function storeParts(app, data) {
-    const tiles = [[data.reviews, 'User reviews'], [data.release, 'Released']].filter(([value]) => value);
+    const tiles = [data.reviews || [], [data.release, 'Released']].filter(([value]) => value);
     const faces = data.owners
       .map((player) => run(() => player.persona.avatar_url_medium))
       .filter(Boolean)
@@ -184,7 +185,7 @@
     const own = data.owners.length;
     return (
       (app.note ? `<span class="se-game-card-line">${SE.esc(app.note)}</span>` : '') +
-      (tiles.length ? `<span class="se-game-card-tiles">${tiles.map(([value, label]) => `<span class="se-game-card-tile"><b>${SE.esc(value)}</b>${label}</span>`).join('')}</span>` : '') +
+      (tiles.length ? `<span class="se-game-card-tiles">${tiles.map(([value, label]) => `<span class="se-game-card-tile"><b>${SE.esc(value)}</b>${SE.esc(label)}</span>`).join('')}</span>` : '') +
       (data.description ? `<span class="se-game-card-desc">${SE.esc(data.description)}</span>` : '') +
       (data.tags.length ? `<span class="se-game-card-tags">${data.tags.map((tag) => `<span>${SE.esc(tag)}</span>`).join('')}</span>` : '') +
       (own ? `<span class="se-game-card-friends"><span>${own} ${own === 1 ? 'friend owns' : 'friends own'} this</span>${faces}</span>` : '')
@@ -309,7 +310,7 @@
       Promise.race([asked, new Promise((done) => { turns = setTimeout(done, STORE_WAIT_MS, null); })])
         .then((data) => {
           clearTimeout(turns);
-          if (on === el && el.isConnected && reads && !card) open(el, app, data || { release: '', description: '', reviews: '', tags: [], owners: [] });
+          if (on === el && el.isConnected && reads && !card) open(el, app, data || { release: '', description: '', reviews: null, tags: [], owners: [] });
         });
     }, DELAY_MS);
   }
