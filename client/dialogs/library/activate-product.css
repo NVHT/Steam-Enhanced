@@ -376,7 +376,8 @@ button.se-ap-clear svg {
 }
 
 /* Footer (and anything else Steam adds) last */
-._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) :is(.se-ap-form, div:has(> ._2IWpfqj8UL5hUs7n-pxnUy)) > :not(._2IWpfqj8UL5hUs7n-pxnUy, ._2V8QeCkR06XqFUJO_GDTVP, .DialogInput_Wrapper, .se-ap-status):not(#se-none) {
+._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) .se-ap-form:not(se-none) > :not(._2IWpfqj8UL5hUs7n-pxnUy, ._2V8QeCkR06XqFUJO_GDTVP, .DialogInput_Wrapper, .se-ap-status):not(#se-none),
+._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) div > :not(._2IWpfqj8UL5hUs7n-pxnUy, ._2V8QeCkR06XqFUJO_GDTVP, .DialogInput_Wrapper, .se-ap-status):is(._2IWpfqj8UL5hUs7n-pxnUy ~ *, :has(~ ._2IWpfqj8UL5hUs7n-pxnUy)):not(#se-none) {
   order: 9;
 }
 

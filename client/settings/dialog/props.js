@@ -109,6 +109,8 @@
       markers.find(([, sel]) => content.querySelector(sel))?.[0] ||
       PROPS_NAMES[norm(active ? pageNameOf(active) : '')]?.[1] ||
       null;
+    // A shortcut's page, for game-properties-install.css (a mark: a :has() there costs every insertion)
+    setAttr(body, 'data-se-shortcut', body.querySelector(`.${C.ShortcutRow}`) ? '' : null);
     const header = content.querySelector('.DialogHeader');
     let sub = null;
     const fields = [...content.querySelectorAll(`${FIELD}`)].filter((f) => !f.parentElement.closest(FIELD));

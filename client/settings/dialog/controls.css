@@ -765,7 +765,9 @@
   grid-row: 1;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c] ._2tALpM7z8naXJ35Pp5fNAG:has(> ._1aw7cA3mAZfWt8idAlVJWi) > ._2VcTlXFC64Jtg9gvtT6cmY > :not(._3jMlJm4PQCA8SfNlUR99Fo) {
+/* data-se-ctl-below (layout.js), not ._2tAL…:has(> ._1aw7…): a :has() two levels up from an
+   unkeyed box restyled the whole window on every insertion */
+.CFTLX2wIKOK3hNV-fS7_V [data-se-c][data-se-ctl-below] ._2tALpM7z8naXJ35Pp5fNAG > ._2VcTlXFC64Jtg9gvtT6cmY > :not(._3jMlJm4PQCA8SfNlUR99Fo) {
   /* Value, e.g. Volume "10" */
   grid-column: 3;
   grid-row: 1 / span 2;

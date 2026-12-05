@@ -21,7 +21,8 @@
   align-content: start;
 }
 
-[id$="/settings/notifications_Content"] .DialogBody:has(> .se-ntf-hero) > * {
+/* The hero's siblings told by sibling combinators: a :has() on the parent restyled the window */
+[id$="/settings/notifications_Content"] .DialogBody > :is(.se-ntf-hero, .se-ntf-hero ~ *, :has(~ .se-ntf-hero)) {
   grid-column: 1 / -1;
   min-width: 0;
 }

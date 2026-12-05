@@ -273,6 +273,7 @@
     FeaturedCapsule: 'xp7A-08Y404Of3FBHqX32',
     FeaturesList: 'nkIX48cHLbjc0eaP5CNmM',
     Field: 'eKmEXJCm_lgme24Fp_HWt',
+    FieldChildrenWithIcon: '_1aw7cA3mAZfWt8idAlVJWi',
     FieldIcon: '_2DM37juowId1V_DScp3l4',
     FieldLabel: '_3jMlJm4PQCA8SfNlUR99Fo',
     FieldLeftColumn: '_2tALpM7z8naXJ35Pp5fNAG',

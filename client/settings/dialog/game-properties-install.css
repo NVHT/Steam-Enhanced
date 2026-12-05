@@ -392,11 +392,13 @@
   margin: 0;
 }
 
-[data-se-props] .DialogBody:has(._3_JQeUyTsRI5PeQWRc0yBf) > :has(> ._1y1wmpgy_HhnryUAHjEOSG) {
+/* data-se-shortcut (props.js): the body holds a ShortcutRow. A :has() there, before a child
+   combinator, restyled the whole window on every insertion */
+[data-se-props] .DialogBody[data-se-shortcut] > :has(> ._1y1wmpgy_HhnryUAHjEOSG) {
   margin: var(--se-space-5) 0 0 !important; /* beats the SectionTopLine reset above (same file) */
 }
 
-[data-se-props] .DialogBody:has(._3_JQeUyTsRI5PeQWRc0yBf) > :has(> ._1y1wmpgy_HhnryUAHjEOSG) > div:first-child:not(._1y1wmpgy_HhnryUAHjEOSG) {
+[data-se-props] .DialogBody[data-se-shortcut] > * > div:first-child:not(._1y1wmpgy_HhnryUAHjEOSG):has(~ ._1y1wmpgy_HhnryUAHjEOSG) {
   padding: 0 var(--se-space-1);
   font: var(--se-label-font);
   letter-spacing: var(--se-label-spacing);
@@ -404,12 +406,12 @@
   color: var(--se-label-color);
 }
 
-[data-se-props] .DialogBody:has(._3_JQeUyTsRI5PeQWRc0yBf) > :has(> ._1y1wmpgy_HhnryUAHjEOSG) > ._1y1wmpgy_HhnryUAHjEOSG {
+[data-se-props] .DialogBody[data-se-shortcut] > :has(> ._1y1wmpgy_HhnryUAHjEOSG) > ._1y1wmpgy_HhnryUAHjEOSG {
   gap: var(--se-space-2);
   margin-top: var(--se-space-2);
 }
 
 /* The toggles after the fields: their card clear of the last field */
-[data-se-props] .DialogBody:has(._3_JQeUyTsRI5PeQWRc0yBf) > :has(> ._1y1wmpgy_HhnryUAHjEOSG) + * {
+[data-se-props] .DialogBody[data-se-shortcut] > :has(> ._1y1wmpgy_HhnryUAHjEOSG) + * {
   margin-top: var(--se-space-6);
 }

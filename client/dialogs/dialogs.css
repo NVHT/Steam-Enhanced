@@ -719,7 +719,7 @@ button.DialogButton.Primary:not(#se-none):is(:disabled, .Disabled) {
  */
 html[data-se-ov] .ModalPosition_Content:has(div.DialogButton):not(#se-none),
 .ModalPosition_Content:not(.GamepadMode *):not(se-none):has(div.DialogButton):not(#se-none),
-:is(html[data-se-ov] .ModalPosition_Content, .ModalPosition_Content:not(.GamepadMode *)):has(div.DialogButton) > :not(#se-none) {
+:is(html[data-se-ov] .ModalPosition_Content, .ModalPosition_Content:not(.GamepadMode *)) > :not(#se-none):is(div.DialogButton, :has(div.DialogButton), div.DialogButton ~ *, :has(div.DialogButton) ~ *, :has(~ div.DialogButton, ~ * div.DialogButton)) {
   background: var(--se-surface) !important;
 }
 

@@ -550,7 +550,9 @@
   color: var(--se-text-muted) !important;
 }
 
-.friendlist:not(.GamepadMode) .friendGroup .friend .FriendInGameIcon:not(:has(img[src]:not([src=""]))) > * {
+/* Its one child (Steam's N/A box, or an icon without a picture), told by itself: a :has() on the
+   parent restyled the window on every insertion */
+.friendlist:not(.GamepadMode) .friendGroup .friend .FriendInGameIcon > :not(img[src]:not([src=""])) {
   display: none !important;
 }
 

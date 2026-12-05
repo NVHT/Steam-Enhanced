@@ -426,8 +426,8 @@ form:not(.se-none):has(> .extension-manager-popup, > form > .extension-manager-p
   margin: 0;
 }
 
-/* Off: the card dims, the switch and buttons stay full strength */
-.extension-card:has(.Toggle:not(.On)) .extension-main > * {
+/* Off: the card dims, the switch and buttons (outside .extension-main) stay full strength */
+.extension-card:has(.Toggle:not(.On)) .extension-main {
   opacity: .5;
   filter: grayscale(.6);
   transition: opacity var(--se-dur), filter var(--se-dur);

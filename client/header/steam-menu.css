@@ -50,7 +50,7 @@ html.Steam_Root_Menu ._2EstNjFIIZm_WUSKm5Wt7n[data-se-closing]:not(#se-none) {
  * or a plugin adds later too. By CSS, so they never paint: hidden from script, the first open
  * after a reload showed them a frame. !important: Steam's menu items set their display.
  */
-html.Steam_Root_Menu :has(> [data-se-steam-menu]) > :not([data-se-steam-menu]):not(#se-none) {
+html.Steam_Root_Menu :not([data-se-steam-menu]):is([data-se-steam-menu] ~ *, :has(~ [data-se-steam-menu])):not(#se-none) {
   display: none !important;
 }
 

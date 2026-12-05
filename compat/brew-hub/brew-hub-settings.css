@@ -169,7 +169,7 @@
   font: 500 var(--se-fs-sm) / 1.45 var(--se-font);
 }
 
-.MillenniumSettings .bhd-wrap > div:has(> textarea) > div {
+.MillenniumSettings .bhd-wrap > div > div:is(textarea ~ *, :has(~ textarea)) {
   font-size: inherit !important;
 }
 

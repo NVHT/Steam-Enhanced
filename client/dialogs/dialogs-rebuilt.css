@@ -61,7 +61,7 @@ div.ModalPosition_TopBar:not(#se-none) {
   isolation: isolate;
 }
 
-.DialogContent:has(> .se-dialog-art) > :not(.se-dialog-art) {
+.DialogContent > :not(.se-dialog-art):is(.se-dialog-art ~ *, :has(~ .se-dialog-art)) {
   position: relative;
   z-index: var(--se-z-raised);
 }

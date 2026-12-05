@@ -690,7 +690,7 @@
   column-gap: var(--se-space-2);
 }
 
-[data-se-groupset] form.DialogBody:has(> .DialogBodyText ul) > :not(.DialogInputLabelGroup, button) {
+[data-se-groupset] form.DialogBody > :not(.DialogInputLabelGroup, button):is(.DialogBodyText:has(ul), .DialogBodyText:has(ul) ~ *, :has(~ .DialogBodyText ul)) {
   grid-column: 1 / -1;
 }
 

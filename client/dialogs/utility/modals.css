@@ -499,12 +499,12 @@ button.O5IopE9S2tZ4CgKGn9YWh._1JjlCEet0U46IH_bumoD0j:not(#se-none):hover {
   mask: var(--se-share-icon) center / contain no-repeat;
 }
 
-.tyP_D79lbTe9kJwFOIjfB .QoydG3cy0VecZ1qgKRn8F svg:has(> path[d^="M18 3C15.0333 3"]) > *,
-.tyP_D79lbTe9kJwFOIjfB .QoydG3cy0VecZ1qgKRn8F svg:has(> path[d^="M24 4H4V24H8V8H24V4Z"]) > *,
-.tyP_D79lbTe9kJwFOIjfB .QoydG3cy0VecZ1qgKRn8F svg:has(> path[d^="M29 23V27H7V23H2V32H34V23H29Z"]) > *,
-.tyP_D79lbTe9kJwFOIjfB .QoydG3cy0VecZ1qgKRn8F svg:has(> path[d^="M7 2V34H29V2H7Z"]) > *,
-.tyP_D79lbTe9kJwFOIjfB .QoydG3cy0VecZ1qgKRn8F svg:has(> path[d^="M1.97998 13.26V30.03"]) > *,
-.tyP_D79lbTe9kJwFOIjfB .QoydG3cy0VecZ1qgKRn8F svg:has(> path[d^="M12.69 32.75C10.8228"]) > * {
+.tyP_D79lbTe9kJwFOIjfB .QoydG3cy0VecZ1qgKRn8F svg > :is(path[d^="M18 3C15.0333 3"], path[d^="M18 3C15.0333 3"] ~ *, :has(~ path[d^="M18 3C15.0333 3"])),
+.tyP_D79lbTe9kJwFOIjfB .QoydG3cy0VecZ1qgKRn8F svg > :is(path[d^="M24 4H4V24H8V8H24V4Z"], path[d^="M24 4H4V24H8V8H24V4Z"] ~ *, :has(~ path[d^="M24 4H4V24H8V8H24V4Z"])),
+.tyP_D79lbTe9kJwFOIjfB .QoydG3cy0VecZ1qgKRn8F svg > :is(path[d^="M29 23V27H7V23H2V32H34V23H29Z"], path[d^="M29 23V27H7V23H2V32H34V23H29Z"] ~ *, :has(~ path[d^="M29 23V27H7V23H2V32H34V23H29Z"])),
+.tyP_D79lbTe9kJwFOIjfB .QoydG3cy0VecZ1qgKRn8F svg > :is(path[d^="M7 2V34H29V2H7Z"], path[d^="M7 2V34H29V2H7Z"] ~ *, :has(~ path[d^="M7 2V34H29V2H7Z"])),
+.tyP_D79lbTe9kJwFOIjfB .QoydG3cy0VecZ1qgKRn8F svg > :is(path[d^="M1.97998 13.26V30.03"], path[d^="M1.97998 13.26V30.03"] ~ *, :has(~ path[d^="M1.97998 13.26V30.03"])),
+.tyP_D79lbTe9kJwFOIjfB .QoydG3cy0VecZ1qgKRn8F svg > :is(path[d^="M12.69 32.75C10.8228"], path[d^="M12.69 32.75C10.8228"] ~ *, :has(~ path[d^="M12.69 32.75C10.8228"])) {
   visibility: hidden;
 }
 

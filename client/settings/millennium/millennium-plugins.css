@@ -14,7 +14,7 @@
   align-content: start !important;
 }
 
-.MillenniumSettings [data-se-mill-page="plugins"] .DialogBody:has(> .MillenniumPlugins_PluginField) > :not(.MillenniumPlugins_PluginField) {
+.MillenniumSettings [data-se-mill-page="plugins"] .DialogBody > :not(.MillenniumPlugins_PluginField):is(.MillenniumPlugins_PluginField ~ *, :has(~ .MillenniumPlugins_PluginField)) {
   grid-column: 1 / -1;
 }
 

@@ -172,7 +172,7 @@
 .CFTLX2wIKOK3hNV-fS7_V .SliderControlPanelGroup > ._11I0_AlsB40ak50752rsuy,
 .CFTLX2wIKOK3hNV-fS7_V ._1aw7cA3mAZfWt8idAlVJWi:has(.SliderControlPanelGroup) ._32UKkQuhmS8Wq50hS4B1-m,
 .CFTLX2wIKOK3hNV-fS7_V ._1aw7cA3mAZfWt8idAlVJWi:has(.SliderControlPanelGroup) ._11I0_AlsB40ak50752rsuy,
-.CFTLX2wIKOK3hNV-fS7_V ._2o2fXzn99OddeqZMjbDuxQ:has(> .SliderControlPanelGroup) > :not(.SliderControlPanelGroup) {
+.CFTLX2wIKOK3hNV-fS7_V ._2o2fXzn99OddeqZMjbDuxQ > :not(.SliderControlPanelGroup):is(.SliderControlPanelGroup ~ *, :has(~ .SliderControlPanelGroup)) {
   order: 3;
 }
 

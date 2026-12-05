@@ -198,6 +198,8 @@
           ? first
           : null;
       setAttr(field, 'data-se-licon', ownIcon ? '' : null);
+      // The control under the label (FieldChildrenWithIcon), for controls.css's value cell
+      setAttr(field, 'data-se-ctl-below', field.querySelector(`.${C.FieldLeftColumn} > .${C.FieldChildrenWithIcon}`) ? '' : null);
       lab?.querySelectorAll('[data-se-licon-el]').forEach((n) => {
         if (n !== ownIcon) n.removeAttribute('data-se-licon-el');
       });
