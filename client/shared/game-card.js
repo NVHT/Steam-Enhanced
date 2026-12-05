@@ -4,10 +4,13 @@
  * Steam's): one card for every game everywhere. Its screenshots one after another (the game's art
  * until the first is in, or without any), the name, the play time, a download under way, friends in
  * the game. It takes no pointer; its look: game-card.css (.se-game-card).
- *   SE.gameCard.enter(el, app)  the pointer or the focus is on el, the game's capsule; a game with
- *                               no library entry (Friend activity's, a DLC) as { appid, display_name,
- *                               art: its addresses, note: its line in place of the play time, "Not
- *                               in your library" by default }
+ *   SE.gameCard.enter(el, app, { store })  the pointer or the focus is on el, the game's capsule; a
+ *                               game with no library entry (Friend activity's, a DLC) as { appid,
+ *                               display_name, art: its addresses, note: its line in place of the play
+ *                               time, "Not in your library" by default }. store: the game as the
+ *                               Store's hover shows it (a game page's feed rows): its reviews and
+ *                               release date as the tiles, its short description, tags and the
+ *                               friends who own it, read from Steam while the card waits to open
  *   SE.gameCard.leave()         off it, or it moved, was pressed or is gone: closed at once. The
  *                               card also closes itself once the pointer is anywhere else in the
  *                               window, or the window loses focus: a capsule replaced under it tells
@@ -27,6 +30,8 @@
   const EDGE = 12; // and off the window's edge
   const FACES = 4;
   const SHOT_MS = 2000; // each screenshot's turn
+  const STORE_WAIT_MS = 1200; // the most a store card waits for Steam's answers past its delay
+  const TAGS = 4;
 
   let reads = kept;
   let on = null; // the capsule entered
@@ -68,7 +73,139 @@
     );
   }
 
-  function open(el, app) {
+  /* ---------- A game as the Store's hover shows it (enter's store) ---------- */
+
+  const STEAMID64_BASE = 76561197960265728n;
+  // Steam's ELanguage order: the language name its Store calls take
+  const LANGUAGES = [
+    'english', 'german', 'french', 'italian', 'koreana', 'spanish', 'schinese', 'tchinese', 'russian',
+    'thai', 'japanese', 'portuguese', 'polish', 'danish', 'dutch', 'finnish', 'norwegian', 'swedish',
+    'hungarian', 'czech', 'romanian', 'turkish', 'brazilian', 'bulgarian', 'greek', 'arabic',
+    'ukrainian', 'latam', 'vietnamese', 'indonesian',
+  ];
+  const sourceOf = (fn) => Function.prototype.toString.call(fn);
+  const friendsApp = () => SE.global('g_FriendsUIApp', (a) => a.FriendStore);
+  const connection = () => {
+    const a = friendsApp();
+    return run(() => a.CMInterface) || run(() => a.m_CMInterface);
+  };
+  const exportsOf = (id, req) => Object.values(run(() => req(id)) || {});
+
+  // Steam's Store tag names (id → name): its own GetTagList call, once a session
+  let tagNames = null;
+  function tagNamesOf() {
+    tagNames ??= (async () => {
+      const fetchTags = SE.findModule('game-card:tag-names', (src, id, req) =>
+        src.includes('LocalizedTagNames')
+          ? exportsOf(id, req).find((v) => typeof v === 'function' && sourceOf(v).includes('fetchQuery')) || null
+          : null);
+      const cm = connection();
+      if (!fetchTags || !cm) return {};
+      const language = LANGUAGES[SE.news?.language?.() || 0] || 'english';
+      // Steam's storage for its copy of the list: none here, Steam's own query cache keeps it
+      const storage = { GetObject: async () => null, StoreObject: async () => {} };
+      return (await fetchTags(cm, storage, language)) || {};
+    })().catch(() => ({}));
+    return tagNames;
+  }
+
+  // Steam's Player service call for a game's friends lists (owns, played...), its request, and
+  // Steam's message wrapper, each found once
+  const playerService = () =>
+    SE.findModule('game-card:player-service', (src, id, req) => {
+      if (!src.includes('CPlayer_GetFriendsGameplayInfo_Request')) return null;
+      const ex = exportsOf(id, req);
+      const service = ex.find((v) => typeof v?.GetFriendsGameplayInfo === 'function');
+      const Request = ex.find((v) => typeof v === 'function' && run(() => v.prototype.getClassName?.()) === 'CPlayer_GetFriendsGameplayInfo_Request');
+      return service && Request ? { service, Request } : null;
+    });
+  const messageOf = (Request) =>
+    SE.findModule('game-card:message', (src, id, req) =>
+      src.includes('InitHeaderFromPacket')
+        ? exportsOf(id, req).find((v) => typeof v?.Init === 'function' && typeof run(() => v.Init(Request))?.Body === 'function') || null
+        : null);
+
+  async function ownersOf(appid) {
+    const svc = playerService();
+    const Message = svc && messageOf(svc.Request);
+    const cm = connection();
+    if (!Message || !cm) return [];
+    const request = Message.Init(svc.Request);
+    request.Body().set_appid(appid);
+    const answer = await svc.service.GetFriendsGameplayInfo(cm.GetServiceTransport(), request);
+    const store = run(() => friendsApp().FriendStore);
+    return (run(() => answer.Body().toObject().owns) || [])
+      .map(({ steamid }) => run(() => store.GetPlayer(Number(BigInt(steamid) - STEAMID64_BASE))))
+      .filter((player) => player?.persona);
+  }
+
+  async function storeItemOf(appid) {
+    const cache = SE.global('StoreItemCache', (c) => typeof c.GetApp === 'function');
+    if (!cache) return null;
+    await Promise.resolve(run(() => cache.QueueAppRequest(appid, {
+      include_basic_info: true, include_release: true, include_reviews: true, include_tag_count: 12,
+    }))).catch(() => { /* asked and not answered: what the cache has */ });
+    return run(() => cache.GetApp(appid));
+  }
+
+  // appid → the promise of what the card shows of it, asked once a session
+  const storeData = new Map();
+  function storeDataOf(appid) {
+    if (!storeData.has(appid)) {
+      storeData.set(appid, Promise.all([
+        storeItemOf(appid).catch(() => null),
+        tagNamesOf(),
+        ownersOf(appid).catch(() => []),
+      ]).then(([item, names, owners]) => {
+        const reviews = run(() => item.GetUnfilteredReviewSummary() || item.GetFilteredReviewSummary());
+        return {
+          release: run(() => item.GetFormattedSteamReleaseDate()) || '',
+          description: run(() => item.GetShortDescription()) || '',
+          // A score ("Very Positive · 94%"), else too few reviews for one: their count
+          reviews: reviews?.review_score > 0
+            ? `${reviews.review_score_label} · ${reviews.percent_positive}%`
+            : reviews?.review_count ? Number(reviews.review_count).toLocaleString() : '',
+          tags: (run(() => item.GetTagIDs()) || []).map((id) => names[id]).filter(Boolean).slice(0, TAGS),
+          owners,
+        };
+      }));
+    }
+    return storeData.get(appid);
+  }
+
+  function storeParts(app, data) {
+    const tiles = [[data.reviews, 'User reviews'], [data.release, 'Released']].filter(([value]) => value);
+    const faces = data.owners
+      .map((player) => run(() => player.persona.avatar_url_medium))
+      .filter(Boolean)
+      .slice(0, FACES)
+      .map((url) => SE.art.tag([url], ''))
+      .join('');
+    const own = data.owners.length;
+    return (
+      (app.note ? `<span class="se-game-card-line">${SE.esc(app.note)}</span>` : '') +
+      (tiles.length ? `<span class="se-game-card-tiles">${tiles.map(([value, label]) => `<span class="se-game-card-tile"><b>${SE.esc(value)}</b>${label}</span>`).join('')}</span>` : '') +
+      (data.description ? `<span class="se-game-card-desc">${SE.esc(data.description)}</span>` : '') +
+      (data.tags.length ? `<span class="se-game-card-tags">${data.tags.map((tag) => `<span>${SE.esc(tag)}</span>`).join('')}</span>` : '') +
+      (own ? `<span class="se-game-card-friends"><span>${own} ${own === 1 ? 'friend owns' : 'friends own'} this</span>${faces}</span>` : '')
+    );
+  }
+
+  /*
+   * The capsule's box in the window's pixels. Steam's Chromium (126) measures an element inside a
+   * CSS zoom (a game page's feed rows, client/game-page/feed-groups.js) in its unzoomed pixels:
+   * scaled by its boxes' zoom. A Chromium with standardized zoom (currentCSSZoom) measures it right.
+   */
+  function rectOf(el) {
+    const rect = el.getBoundingClientRect();
+    if ('currentCSSZoom' in el) return rect;
+    let zoom = 1;
+    for (let node = el; node; node = node.parentElement) zoom *= parseFloat(getComputedStyle(node).zoom) || 1;
+    if (zoom === 1) return rect;
+    return { left: rect.left * zoom, top: rect.top * zoom, right: rect.right * zoom, bottom: rect.bottom * zoom, width: rect.width * zoom, height: rect.height * zoom };
+  }
+
+  function open(el, app, data) {
     card = document.createElement('div');
     card.className = 'se-game-card';
     card.setAttribute('aria-hidden', 'true');
@@ -78,11 +215,11 @@
     card.innerHTML =
       `<span class="se-game-card-art">${art.length ? SE.art.tag(art, '') : ''}</span>` +
       `<b class="se-game-card-name">${SE.esc(app.display_name || '')}</b>` +
-      `<span class="se-game-card-tiles">${tiles(app)}</span>${downloading(app)}${friends(app)}`;
+      (data ? storeParts(app, data) : `<span class="se-game-card-tiles">${tiles(app)}</span>${downloading(app)}${friends(app)}`);
     document.body.append(card);
 
     // Beside the capsule, on the side with room, level with its middle
-    const at = el.getBoundingClientRect();
+    const at = rectOf(el);
     const { offsetWidth: w, offsetHeight: h } = card;
     const right = at.right + GAP + w + EDGE <= innerWidth;
     const left = right ? at.right + GAP : Math.max(EDGE, at.left - GAP - w);
@@ -153,15 +290,27 @@
     card = null;
   }
 
-  function enter(el, app) {
+  function enter(el, app, { store = false } = {}) {
     if (el === on || !reads) return;
     leave();
     on = el;
     document.addEventListener('pointerover', onElsewhere, true);
     document.addEventListener('pointermove', onElsewhere, true);
     addEventListener('blur', leave);
+    // A store card asks Steam now, so the answers are in by the time it opens; it opens without
+    // them (the art, the name) once they're too long in coming
+    const asked = store ? storeDataOf(app.appid) : null;
     timer = setTimeout(() => {
-      if (on === el && el.isConnected && reads) open(el, app);
+      if (on !== el || !el.isConnected || !reads) return;
+      if (!asked) {
+        open(el, app);
+        return;
+      }
+      Promise.race([asked, new Promise((done) => { turns = setTimeout(done, STORE_WAIT_MS, null); })])
+        .then((data) => {
+          clearTimeout(turns);
+          if (on === el && el.isConnected && reads && !card) open(el, app, data || { release: '', description: '', reviews: '', tags: [], owners: [] });
+        });
     }, DELAY_MS);
   }
 

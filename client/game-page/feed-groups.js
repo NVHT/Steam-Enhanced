@@ -511,7 +511,8 @@
 
   /*
    * A row's capsule pointed at (or focused from the keyboard): the game's hover card (SE.gameCard,
-   * the one every Library cover opens). A game in your library opens as one; anything else (a
+   * the one every Library cover opens) as the Store's hover shows the game: reviews, release date,
+   * description, tags, friends who own it. A game in your library opens as one; anything else (a
    * friend's DLC) with the art Steam shows for it (its image's props, less Steam's grey data:
    * placeholder) and a line saying whether it's yours: the page's game lists its DLC with a
    * purchase date and state (its app details' vecDLC). The card closes itself once the pointer is
@@ -544,7 +545,7 @@
     if (event.type === 'focusin' && !event.target.matches?.(':focus-visible')) return;
     const item = event.target.closest?.(ROW_ITEM);
     const app = item && capsuleApp(item);
-    if (app) SE.gameCard?.enter(item, app);
+    if (app) SE.gameCard?.enter(item, app, { store: true });
   }
 
   function placeFeedGroups() {
