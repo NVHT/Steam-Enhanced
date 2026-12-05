@@ -334,23 +334,18 @@
       // Only pieces in the band: Steam puts more in the info card that lands under it (its Steam
       // Deck compatibility bar)
       let content = 0;
-      const hltb = c.querySelector(':scope > .se-hltb-card');
-      const hr = hltb?.getBoundingClientRect();
-      const hltbH = hr && hr.top < at.bottom - 1 ? hr.height : 0;
-      for (const el of first.parentElement.children) {
-        if (el === first) continue;
+      for (const el of [...first.parentElement.children, c.querySelector(':scope > .se-hltb-card')]) {
+        if (!el || el === first) continue;
         const r = el.getBoundingClientRect();
         if (r.top < at.bottom - 1) content += r.height;
       }
-      content += hltbH;
       const more = first.parentElement.querySelector(':scope > .se-gp-facts') ? MORE_GAP : 0;
       // Never shorter than the middle needs: in a smaller window (1080p) its text took more than
       // the room, the grid grew to hold it, and the cover (its width) and the
       // achievements, sized to the room, came out stretched or with an empty stretch under them
       // In a card (Section style: Cards) the gap holds its foot's padding and the room to the next
       const least = Math.max(BAND_GAP, cardPad());
-      // How Long To Beat runs under the achievements too: their least room is over it
-      const band = Math.max(h, BAND_LEAST + cardPad() + hltbH, Math.ceil(content + TOP_GAPS + more + least));
+      const band = Math.max(h, BAND_LEAST + cardPad(), Math.ceil(content + TOP_GAPS + more + least));
       const gap = Math.max(least, Math.floor(band - content - TOP_GAPS - more));
       out.push([c, band, gap]);
     }

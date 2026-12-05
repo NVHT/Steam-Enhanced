@@ -321,6 +321,12 @@
       values: [opt('on', 'On'), opt('still', 'Still', 'options/library/rarity-tiers-still.css'), opt('off', 'Off')],
     },
     {
+      key: 'ach-rows', section: 'Game page', tab: 'Library', label: 'Achievement rows',
+      hint: "Rows of icons in the achievements card; more rows, smaller icons. The rest are behind +N.",
+      values: [opt('1', '1'), opt('2', '2'), opt('3', '3')],
+      def: '3',
+    },
+    {
       key: 'logo-place', section: 'Game page', tab: 'Library', label: 'Logo place',
       hint: "Centred near the art's foot; where Steam puts it (Move and size the logo, in the art's right-click menu); or Free, anywhere over the art (Move the logo, in the same menu).",
       values: [

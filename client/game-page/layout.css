@@ -406,9 +406,9 @@
   margin-bottom: var(--se-gp-gap, var(--se-space-5)) !important;
 }
 
-/* How Long To Beat: the band's foot, under the middle and the achievements */
+/* How Long To Beat: the middle's foot, beside the achievements */
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="hltb"]:not(#se-none) {
-  grid-column: 2 / -1 !important;
+  grid-column: 2 / 4 !important;
   grid-row: 7 !important;
   margin-bottom: var(--se-space-6) !important;
   /* The band's foot, set off from the text above it */
@@ -417,15 +417,15 @@
 }
 
 /*
- * The achievements: the band's last columns, past a hairline, over How Long To Beat. Their own
- * height doesn't size the band (contain: size): achievements.js counts the icon rows to fit.
+ * The achievements: the band's last columns, past a hairline. Their own height doesn't size the
+ * band (contain: size): achievements.js counts the icon rows to fit.
  */
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"]:not(#se-none) {
   grid-column: 4 / -1 !important;
-  grid-row: 3 / 7 !important;
+  grid-row: 3 / 8 !important;
   align-self: stretch;
   contain: size;
-  margin-bottom: var(--se-space-5) !important;
+  margin-bottom: var(--se-space-6) !important;
   padding-left: var(--se-space-5);
   box-shadow: inset 1px 0 var(--se-hairline);
 }
