@@ -1,6 +1,6 @@
 /*
  * Board panels of games (board.js adds them to its list): Favorites, Recent games, Recently added, Your games (chosen in a
- * picker, localStorage se-home-fav-pick), and one for each collection
+ * picker, localStorage se-home-fav-pick), Random games (the library shuffled, again each time Home is left), and one for each collection
  * chosen in the Panels menu (stage-settings.js), its games as wide capsules, three
  * down (six or more in a portrait window, by its height) and 3, 6 or 9 across by the panel's width, in pages (paged.js). A capsule opens the game's
  * page; its chip is the covers' (client/library/cover-state.css, their Status chips and Show chips
@@ -27,6 +27,7 @@
   const ALPHABETICAL = '1';
   const LAST_PLAYED = '5';
   const DATE_ADDED = '7';
+  const SHUFFLED = 'shuffled'; // no order of Steam's: the source's own
   const BATCH = 108; // capsules drawn at first, and more as the last nears: a collection can hold thousands
   const KEEP_MS = 5000; // the board repaints on every Home change: the capsules are made at most this often
 
@@ -35,6 +36,7 @@
   function gamesOf(all, sort, installed) {
     if (!all) return null;
     const apps = installed ? all.filter(SE.isInstalled) : all;
+    if (sort === SHUFFLED) return apps; // the source's own order (Random games)
     // Without Steam's comparisons, found by a scan of its modules: only the other orders need them
     if (sort === LAST_PLAYED) return ns.sorted(apps, 'recent');
     if (sort === DATE_ADDED) return ns.sorted(apps, 'added');
@@ -124,9 +126,10 @@
 
   /*
    * A panel of games, as the board's panel `type`: collection `id`'s, or source()'s. title(), desc() and
-   * link({ button(), refresh }) for the board's menus, words for an empty one, order its own sort.
+   * link({ button(), refresh }) for the board's menus, words for an empty one, order its own sort;
+   * shuffled: the source's order kept, no Sort by or corner value (Random games).
    */
-  function gamesPanel(type, { id, source = () => ns.collectionApps(id), title, desc, words, link, order: own = ALPHABETICAL }) {
+  function gamesPanel(type, { id, source = () => ns.collectionApps(id), title, desc, words, link, order: own = ALPHABETICAL, shuffled = false }) {
     const panel = () => ns.panelOf(type);
 
     // capsules: a game's { id, html, art } (art: its picture's addresses)
@@ -139,7 +142,10 @@
     let shown = null; // the panel's element, for its ⋯ button
     const links = () => link?.({ button: () => shown?.querySelector('[data-panel-menu]'), refresh }) || null;
     function read() {
-      const { sort, hours, installed } = panel()?.opts || { sort: own, hours: 'on', installed: 'off' };
+      const opts = panel()?.opts || { sort: own, hours: 'on', installed: 'off' };
+      const { installed } = opts;
+      const sort = shuffled ? SHUFFLED : opts.sort;
+      const hours = shuffled ? 'off' : opts.hours;
       const chips = showChips();
       const sig = `${sort}|${hours}|${installed}|${chips}`;
       if (cache.sig !== sig) limit = BATCH;
@@ -299,12 +305,14 @@
         return desc();
       },
       span: 4,
-      opts: {
-        // The first is the default (board.js panelOpts)
-        sort: [own, ...SE.sortOrder.ids.filter((order) => order !== own)].map((order) => [order]),
-        hours: paged.ON_OFF,
-        installed: [['off', 'Off'], ['on', 'On']],
-      },
+      // The first of each is the default (board.js panelOpts); a shuffled panel has no order to choose
+      opts: shuffled
+        ? { installed: [['off', 'Off'], ['on', 'On']] }
+        : {
+          sort: [own, ...SE.sortOrder.ids.filter((order) => order !== own)].map((order) => [order]),
+          hours: paged.ON_OFF,
+          installed: [['off', 'Off'], ['on', 'On']],
+        },
       labels: { sort: 'Sort by', hours: 'Sort value', installed: 'Installed only' },
       icons: { hours: 'corner-value', installed: 'drive' },
       // The Library's own orders, in the menu's place (board.js)
@@ -321,6 +329,39 @@
   }
 
   ns.stopGamePanels = () => [...followed].forEach((stop) => stop());
+
+  /*
+   * ---------- Random games: the library shuffled ----------
+   * Kept while Home is the page (the board repaints on every change on Home: the capsules would jump
+   * under you), shuffled anew as Home is left (stage-settings.js onHomeLeft, as the stage's Random
+   * source) or from the panel's Shuffle. A game added since lands at the end; one gone drops out.
+   */
+  let order = null; // appids, in their drawn order
+  const reshuffle = () => {
+    order = null;
+  };
+  ns.offRandomGames?.();
+  ns.offRandomGames = ns.onHomeLeft?.(() => {
+    reshuffle();
+    ns.schedule();
+  }) || null;
+
+  function randomGames() {
+    if (!libraryIn()) return null;
+    const store = ns.collectionStore();
+    const games = ns.libraryGames().filter((app) => SE.isLibraryGame(app, store)); // hidden ones out
+    if (!order) {
+      const ids = games.map((app) => app.appid);
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      order = ids;
+    }
+    const byId = new Map(games.map((app) => [app.appid, app]));
+    const kept = new Set(order);
+    return [...order.map((id) => byId.get(id)).filter(Boolean), ...games.filter((app) => !kept.has(app.appid))];
+  }
 
   /* ---------- Your games: chosen in the picker ---------- */
 
@@ -386,6 +427,14 @@
       title: () => 'Recently added',
       desc: () => 'The newest games in your library',
       words: { none: 'No games added yet', notInstalled: 'None of your newest games is installed' },
+    }),
+    random: gamesPanel('random', {
+      source: randomGames,
+      shuffled: true,
+      title: () => 'Random games',
+      desc: () => 'Your library shuffled, new each time you come back to Home',
+      words: { none: 'No games in your library yet', notInstalled: 'None of these games is installed' },
+      link: ({ refresh }) => ({ name: 'Shuffle', icon: 'refresh', run: () => { reshuffle(); refresh(); } }),
     }),
     picks: gamesPanel('picks', {
       source: chosenGames,

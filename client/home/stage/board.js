@@ -26,7 +26,7 @@
   const KEY = 'se-home-board';
   // The panels as the Panels menu lists them at first, and the ones on until a layout is saved: a row
   // of three
-  const ORDER = ['whatsnew', 'fav', 'added', 'recent', 'picks', 'factivity'];
+  const ORDER = ['whatsnew', 'fav', 'added', 'recent', 'random', 'picks', 'factivity'];
   const ON = ['whatsnew', 'fav', 'added'];
   // Each panel's file gives its name, default width (of 12), settings with their choices and paint
   const PANELS = {};

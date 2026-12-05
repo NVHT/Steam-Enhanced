@@ -160,15 +160,23 @@
 
   /*
    * Others drawn as Home is left, not as it's come back to: a Home still mounted under a Store or
-   * Community page takes them there, out of sight. A news post over Home is still Home.
+   * Community page takes them there, out of sight. A news post over Home is still Home. Other
+   * random parts (the Random games panel) hear it too: ns.onHomeLeft(fn) → its removal.
    */
   const HOME = /^\/library(\/home)?\/?$/;
   const isHome = () => HOME.test(run(() => SE.mainWindow().m_history.location.pathname) || '');
   let wasHome = isHome();
+  const homeLeft = new Set();
+  const onHomeLeft = (fn) => {
+    homeLeft.add(fn);
+    return () => homeLeft.delete(fn);
+  };
   const offRoute = run(() => SE.mainWindow().m_history.listen(() => {
     const left = wasHome && !isHome();
     wasHome = isHome();
-    if (!left || stageSettings().source !== 'random') return;
+    if (!left) return;
+    for (const fn of homeLeft) run(fn);
+    if (stageSettings().source !== 'random') return;
     randomIds = [];
     appsCache.sig = '';
     schedule();
@@ -387,9 +395,10 @@
   const stopStageSettings = () => {
     offSettings?.();
     if (typeof offRoute === 'function') offRoute();
+    homeLeft.clear();
   };
 
   Object.assign(ns, {
-    applyStageLook, cycleSeconds, openPanelsMenu, stageApps, stageSettings, stopStageSettings,
+    applyStageLook, cycleSeconds, onHomeLeft, openPanelsMenu, stageApps, stageSettings, stopStageSettings,
   });
 })(window.__se);
