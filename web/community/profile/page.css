@@ -86,6 +86,11 @@ html.se-community-profile div.profile_page > .profile_content {
   z-index: var(--se-z-raised);
 }
 
+/* Above the content: the actions' More... menu hangs out of the card over it */
+html.se-community-profile div.profile_page > .profile_header_bg {
+  z-index: var(--se-z-raised-2);
+}
+
 /* ---------- Hero card ---------- */
 
 @media (min-width: 911px) {
