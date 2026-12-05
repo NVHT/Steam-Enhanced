@@ -32,6 +32,7 @@
  *   - Friend rows: Steam's line break between "In-Game" and the game becomes " · ", so every
  *     row is a name and one status line.
  *   - Count links: a total Steam leaves blank (Inventory's is "&nbsp;") gets [data-se-empty].
+ *   - More... menu: each row's icon a duotone one (shared/icons.js), told by Steam's icon file.
  *   - Older markup (header and games as loose left-column siblings) is wrapped into one card.
  *
  * Classes are Steam's (SteamTracking: steamcommunity.com/public/css/skin_1/profilev2.css).
@@ -693,6 +694,34 @@
       for (const total of document.querySelectorAll('.profile_count_link_total[data-se-empty]')) total.removeAttribute('data-se-empty');
     });
 
+    /* ---------- More... menu: duotone icons ---------- */
+
+    // Steam's icon file -> the theme's (file names are the same in every language); a row with an
+    // icon not listed keeps Steam's
+    const MENU_ICONS = {
+      award_icon: 'awards', equipped_items_icon: 'profile', icon_invitegroup: 'groups',
+      add_fav_ico_default: 'follow', notification_icon_edit_bright: 'edit', icon_tradeoffers: 'trade',
+      icon_block: 'block', notification_icon_flag: 'flag', icon_unfriend: 'unfriend',
+    };
+    const menuIcons = [];
+
+    const swapMenuIcons = () => {
+      for (const item of document.querySelectorAll('#profile_action_dropdown .popup_menu_item:not([data-se-duo])')) {
+        const img = item.querySelector(':scope > img');
+        const name = MENU_ICONS[img?.getAttribute('src')?.match(/([^/?]+)\.(?:png|svg)/)?.[1]];
+        const icon = name ? duoIcon(name) : null;
+        mark(item, 'data-se-duo', icon ? name : '');
+        if (!icon) continue;
+        img.before(icon);
+        menuIcons.push(icon);
+      }
+    };
+
+    $.add(() => {
+      for (const icon of menuIcons.splice(0)) icon.remove();
+      for (const item of document.querySelectorAll('#profile_action_dropdown [data-se-duo]')) unmark(item, 'data-se-duo');
+    });
+
     /* ---------- Run ---------- */
 
     const scan = () => {
@@ -714,6 +743,7 @@
       liftFavoriteAchievements();
       wrapLooseRecent();
       enhanceGames();
+      swapMenuIcons();
     };
 
     $.listen(wide, 'change', () => (wide.matches ? scan() : removeCover()));

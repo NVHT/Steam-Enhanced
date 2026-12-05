@@ -367,6 +367,13 @@ html.se-community-ui #profile_action_dropdown .popup_menu_item img {
   vertical-align: middle;
 }
 
+/* Its duotone icons (profile/page.js), in the rows' icon box */
+html.se-community-ui #profile_action_dropdown .se-duo {
+  width: var(--se-icon-glyph);
+  height: var(--se-icon-glyph);
+  vertical-align: middle;
+}
+
 /* ---------- Content options (shared_global.css .ugc_options: the menu on user uploads) ----------
  * The theme's "•••" button (web/shared/base.css) on the item's top-right corner; its menu is the
  * popup panel and menu rows above.
