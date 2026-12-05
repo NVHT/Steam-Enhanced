@@ -67,7 +67,6 @@ html.se-app-summary-on [data-se-relevance-source] {
 .se-app-summary__similar .se-app-summary__similar-game {
   display: block;
   width: 92px;
-  aspect-ratio: 460 / 215;
   border-radius: var(--se-radius-sm);
   overflow: hidden;
   background: var(--se-surface-2);
@@ -77,8 +76,9 @@ html.se-app-summary-on [data-se-relevance-source] {
 .se-app-summary__similar-game img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  /* The art's own shape once loaded (Steam's small capsule, 120 x 45, until then): a fixed box cropped its logo */
+  aspect-ratio: auto 120 / 45;
   transition: transform var(--se-dur-slow) var(--se-ease);
 }
 
