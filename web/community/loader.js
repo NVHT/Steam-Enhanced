@@ -22,6 +22,8 @@
  *   hub/           Community Hub (/app/<id> and its tabs), and the header card of every shared
  *                  item (/sharedfiles/filedetails/); news.css/js: announcement cards and
  *                  the News tab's reader; guides.css/js: the Guides tab on top of page.css
+ *   home/          Community home (/, "Community Activity"): the hub's feed and tabs (it matches
+ *                  the hub page too), its own header on top
  *   discussions/   Discussions (/discussions/, hub and group forums, topics); home.css/js:
  *                  the Discussions home (/discussions/) on top of page.css
  *   market/        Community Market home (/market/)
@@ -58,8 +60,9 @@
   const isReview = (path) => /^\/recommended\/\d+$/i.test(profileRest(path) ?? '');
   const isSharedFile = (path) => /^\/sharedfiles\/filedetails\/?$/i.test(path);
   const isGuidesHome = (path) => /^\/guides\/?$/i.test(path);
+  const isHome = (path) => path === '/';
 
-  const classic = [isProfile, isActivity, isActivitySettings, isInventory, isEditProfile, isHub, isDiscussions, isMarket, isReview, isSharedFile, isGuidesHome];
+  const classic = [isProfile, isActivity, isActivitySettings, isInventory, isEditProfile, isHub, isDiscussions, isMarket, isReview, isSharedFile, isGuidesHome, isHome];
 
   window.__seWeb.configure({
     siteClass: 'se-community',
@@ -72,7 +75,9 @@
       activitySettings: { test: isActivitySettings, root: 'se-community-activity-settings' },
       inventory: { test: isInventory, root: 'se-community-inventory' },
       editProfile: { test: isEditProfile, root: 'se-community-edit-profile' },
-      hub: { test: (path) => isHub(path) || isSharedFile(path), root: 'se-community-hub' },
+      // The Community home's feed, tabs and page width are the hub's: home/ adds its header
+      hub: { test: (path) => isHub(path) || isSharedFile(path) || isHome(path), root: 'se-community-hub' },
+      home: { test: isHome, root: 'se-community-home' },
       hubGuides: { test: isHubGuides, root: 'se-community-hub-guides' },
       discussions: { test: isDiscussions, root: 'se-community-discussions' },
       discussionsHome: { test: isDiscussionsHome, root: 'se-community-discussions-home' },
@@ -112,6 +117,7 @@
       { css: 'hub/chrome.css', on: ['hub'] },
       { css: 'hub/news.css', js: 'hub/news.js', on: ['hub'] },
       { css: 'hub/guides.css', js: 'hub/guides.js', on: ['hubGuides'] },
+      { css: 'home/page.css', js: 'home/page.js', on: ['home'] },
       { css: 'discussions/page.css', js: 'discussions/page.js', on: ['discussions'] },
       { js: 'shared/tips.js', on: ['discussionsHome'] },
       { css: 'discussions/home.css', js: 'discussions/home.js', on: ['discussionsHome'] },
