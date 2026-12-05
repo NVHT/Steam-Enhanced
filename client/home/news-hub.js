@@ -30,6 +30,7 @@
     feeds: [],
     busy: false,
     loaded: false,
+    shown: false, // a list has been in since Home opened (state.loaded drops while a refresh asks)
     stopped: false,
     refills: 0,
     refilling: false,
@@ -357,7 +358,8 @@
         await fetchFeedPage(feed);
       }
     } catch (err) {
-      if (feed.key === 'library') throw err;
+      // Either feed failing leaves the other's posts: your games' is asked again (retryLater, as
+      // libraryEmpty), where its throw used to drop the whole batch and empty the row
       feed.done = true;
       console.warn('[Steam Enhanced News Hub]', err);
     }
@@ -397,6 +399,7 @@
         else unresolved.add(id);
       }
       state.loaded = true;
+      state.shown = true;
     } catch (err) {
       state.error = true;
       console.warn('[Steam Enhanced News Hub]', err);
@@ -497,18 +500,24 @@
     initPoll?.disconnect();
     for (const [key, method] of Object.entries(PATCHES)) originals[key] = eventStore[method];
 
+    // Settled with nothing to show (both feeds failed, or the choices left none): Steam's own list,
+    // not an empty one, which Steam hides the row for
+    const empty = (shown) => !shown.length && !state.busy && (state.loaded || state.error);
     wrappers.news = function () {
-      originals.news.call(this);
-      return visibleModels();
+      const steam = originals.news.call(this);
+      const shown = visibleModels();
+      return empty(shown) ? steam : shown;
     };
     wrappers.takeovers = () => [];
     wrappers.status = function () {
       const eventsToShow = visibleModels();
       refill(eventsToShow.length);
+      if (empty(eventsToShow)) return { ...originals.status.call(this), takeoverEvents: [] };
       return {
         ...originals.status.call(this),
-        bEventsLoaded: state.loaded || state.error,
-        bInitialLoadPending: state.busy && !state.loaded,
+        // Loaded once, a refresh keeps the row: Steam's throbber stood in for it until the new list was in
+        bEventsLoaded: state.loaded || state.shown || state.error,
+        bInitialLoadPending: state.busy && !state.loaded && !state.shown,
         eventsToShow,
         takeoverEvents: [],
       };
