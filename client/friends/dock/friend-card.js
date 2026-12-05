@@ -129,6 +129,9 @@
     const target = event.target.closest?.(`${AVATAR}, ${CHAT_HEAD}`);
     if (!card || state.destroyed || !target || target === card.node || !steamHost.contains(target)) return;
     card.leave();
+    // The mark is the dock's from here: a beside card's pending drop leaves it alone
+    clearTimeout(attrTimer);
+    ownsAttr = false;
     // In a chat the card is the header's alone: faces in the log and the tabs show none, Steam's
     // own hover hidden too
     if (!target.matches(CHAT_HEAD) && target.closest('.multiChatDialog')) {
@@ -239,21 +242,25 @@
   // leaves, and showed it for that moment
   const ATTR_HOLD_MS = 300;
   let attrTimer = 0;
+  let ownsAttr = false; // set by showFor: over() sets the same mark for the dock's chat faces
 
   function showFor(avatar, accountid) {
-    if (!besideCard || state.destroyed || avatar === besideCard.node) return;
+    if (!besideCard || state.destroyed || cardsOff() || avatar === besideCard.node) return;
     const friend = run(() => app().FriendStore.GetPlayer(accountid));
     if (!friend?.persona) return;
     clearTimeout(attrTimer);
+    ownsAttr = true;
     SE.attr(document.body, ATTR, '');
     besideCard.enter(avatar, friend);
   }
 
   function dropFor() {
     besideCard?.leave();
+    if (!ownsAttr) return;
     clearTimeout(attrTimer);
     // Not while the dock's own card has it (over() sets it for that one)
     attrTimer = setTimeout(() => {
+      ownsAttr = false;
       if (!besideCard?.node && !card?.node) SE.attr(document.body, ATTR, null);
     }, ATTR_HOLD_MS);
   }
