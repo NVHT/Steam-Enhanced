@@ -49,6 +49,23 @@
   background: var(--se-black-60) !important;
 }
 
+/*
+ * In its own window (Library Manager opens in › Window, library-manager-window.js marks the
+ * window's <html>): the whole window, square, nothing dimmed behind it. !important: the rules above
+ */
+html[data-se-lm-window] .MillenniumDesktopSidebar[data-se-lmx]:not(#se-none) {
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+html[data-se-lm-window] .MillenniumDesktopSidebar_Overlay:not(#se-none) {
+  display: none !important;
+}
+
 /* Millennium's own title row: the window's head takes its place */
 .MillenniumDesktopSidebar[data-se-lmx] > .MillenniumDesktopSidebar_Title {
   display: none !important;

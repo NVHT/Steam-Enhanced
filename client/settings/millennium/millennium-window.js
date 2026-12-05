@@ -221,6 +221,8 @@
       return Promise.reject(new Error('Millennium is not reachable'));
     },
     openLibraryManager() {
+      // Library Manager opens in › Window: its own window (library-manager-window.js)
+      if (window.__seLibraryManagerWindow?.open()) return true;
       yieldToManager();
       const v = getManagerContext();
       if (typeof v?.openMenu === 'function') {

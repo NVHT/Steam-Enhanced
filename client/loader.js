@@ -45,6 +45,8 @@
    *   tiers         windows that show achievement rarity tiers: desktop windows and the overlay
    *   tray          plain "Menu" popups: the tray menu's window (client/tray/tray.js checks it
    *                 holds the tray's rows, since other context menus share the title)
+   *   libraryManager  the Library Manager's own window (Library Manager opens in › Window,
+   *                 client/settings/library-manager/library-manager-window.js)
    */
   const GROUPS = {
     main: /^Steam$/,
@@ -55,6 +57,7 @@
     toasts: /^notificationtoasts_/,
     notify: /^(?:Steam$|notificationtoasts_|SP Overlay:)|Menu$/,
     tray: /^Menu$/,
+    libraryManager: /^Library Manager$/,
   };
   GROUPS.tiers = { test: (title) => GROUPS.desktop.test(title) || GROUPS.overlay.test(title) };
   GROUPS.apart = { test: (title) => GROUPS.desktop.test(title) && !GROUPS.main.test(title) };
@@ -270,7 +273,9 @@
     // popup runtime: millennium-window.js), styled in that popup
     ['desktop', 'client/settings/theme/', ['theme-settings.css', 'theme-settings-pictures.css', 'spinner-previews.css']],
     ['main', 'client/settings/theme/', ['theme-settings.js']],
-    ['main', 'client/settings/library-manager/', ['library-manager.css', 'library-manager-data.js', 'library-manager.js']],
+    ['main', 'client/settings/library-manager/', ['library-manager.css', 'library-manager-data.js', 'library-manager.js', 'library-manager-window.js']],
+    // The same, in the Library Manager's own window (Library Manager opens in › Window)
+    ['libraryManager', 'client/settings/library-manager/', ['library-manager.css', 'library-manager-data.js', 'library-manager.js']],
     ['main', 'client/game-page/', ['player-count.js', 'warm.js']],
   ];
   /** [group, file] in list order */

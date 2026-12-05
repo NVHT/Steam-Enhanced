@@ -201,8 +201,8 @@
       const v = context(bar);
       if (!act || !v) return;
       v.closeMenu?.();
-      if (act === 'settings' && !window.__seMillenniumWindow?.openDirect?.()) {
-        window.__seMillenniumWindow?.showError?.();
+      if (act === 'settings' && !SE.global('__seMillenniumWindow')?.openDirect?.()) {
+        SE.global('__seMillenniumWindow')?.showError?.();
       }
     });
 
@@ -661,7 +661,7 @@
     }
     const st = stateOf(bar);
     // Opened from Millennium's own buttons in the settings window: that window would cover it.
-    if (st.open && !bar.hasAttribute('data-se-open')) SE.run(() => window.__seMillenniumWindow?.yieldToManager?.());
+    if (st.open && !bar.hasAttribute('data-se-open')) SE.run(() => SE.global('__seMillenniumWindow')?.yieldToManager?.());
     paintNotice(st.open);
     toggleAttr(bar, 'data-se-shown', st.shown);
     toggleAttr(bar, 'data-se-open', st.open);

@@ -592,6 +592,16 @@
       hint: 'Window: a window of its own. Overlay: a dialog over the client. Page: inside the main window, as Millennium does.',
       values: [opt('window', 'Window'), opt('overlay', 'Overlay'), opt('page', 'Page')],
     },
+    {
+      // client/settings/millennium/millennium-window.js (Window), client/settings/library-manager/
+      key: 'library-manager-open', tab: 'Millennium', label: 'Library Manager opens in',
+      hint: 'Window: a window of its own. Overlay: a dialog over the client. Page: filling the main window beside the rail.',
+      values: [
+        opt('window', 'Window'), opt('overlay', 'Overlay'),
+        opt('page', 'Page', 'options/millennium/library-manager-page.css'),
+      ],
+      def: 'overlay',
+    },
   ];
   // A 'multi' setting is a set of the choices turned on (all by default), kept in list order
   for (const item of SCHEMA) item.def ??= item.type === 'multi' ? item.values.map((c) => c.v) : item.values[0].v;

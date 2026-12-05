@@ -44,7 +44,7 @@
     spinner: 'refresh', 'game-list-width': 'view-expanded', 'dock-width': 'view-expanded', toasts: 'bell',
     'toasts-in-game': 'console', 'toast-style': 'view-compact', 'toast-position': 'move', overlay: 'tv',
     'overlay-darkness': 'moon', 'click-opens': 'click', 'menu-hover': 'hover', shortcuts: 'key',
-    'millennium-open': 'millennium',
+    'millennium-open': 'millennium', 'library-manager-open': 'library-manager',
     home: 'home', 'steam-home-parts': 'grid', 'whats-new-art': 'photo', 'whats-new-summary': 'news',
     'whats-new-cards': 'cards-row', 'stage-source': 'home-stage', 'stage-collection': 'folder', 'stage-count': 'list-ordered', 'stage-details': 'info',
     'stage-nav': 'stage-picker', 'stage-cycle': 'restore', 'stage-rest': 'moon', 'panel-style': 'cards-row', 'stage-motion': 'art-zoom',

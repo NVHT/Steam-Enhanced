@@ -1,0 +1,25 @@
+/*
+ * Theme setting (client/shared/settings/settings.js): Millennium › Library Manager opens in, Page.
+ * The Library Manager (client/settings/library-manager/library-manager.css's centred window) fills
+ * the main window under the title bar and beside the rail, as a page does: square, no shadow, Steam
+ * not dimmed. A click outside it (the rail, the title bar) still closes it, as in Overlay.
+ */
+/* !important: library-manager.css sets these with !important */
+.MillenniumDesktopSidebar[data-se-lmx]:not(#se-none):not(#se-p2) {
+  inset: var(--se-rail-bar, 48px) 0 0 var(--se-rail-width, 60px) !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* !important: library-manager.css sets the open window's transform with !important */
+.MillenniumDesktopSidebar[data-se-lmx][data-se-open]:not(#se-none):not(#se-p2) {
+  transform: none !important;
+}
+
+/* !important: library-manager.css dims it with !important */
+.MillenniumDesktopSidebar_Overlay:not(#se-none):not(#se-p2) {
+  background: none !important;
+}
