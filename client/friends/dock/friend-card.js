@@ -233,19 +233,37 @@
     return { left: rect.right + SE.px('--se-space-3'), top: rect.top };
   });
 
+  // Steam's own hover on the same avatar (a game page's Friends who play has one) is hidden while the
+  // theme's card stands in, as over the dock: set before Steam's shows, which waits for its delay.
+  // Kept a moment past the card (ATTR_HOLD_MS): Steam closes its hover a little after the pointer
+  // leaves, and showed it for that moment
+  const ATTR_HOLD_MS = 300;
+  let attrTimer = 0;
+
   function showFor(avatar, accountid) {
     if (!besideCard || state.destroyed || avatar === besideCard.node) return;
     const friend = run(() => app().FriendStore.GetPlayer(accountid));
-    if (friend?.persona) besideCard.enter(avatar, friend);
+    if (!friend?.persona) return;
+    clearTimeout(attrTimer);
+    SE.attr(document.body, ATTR, '');
+    besideCard.enter(avatar, friend);
+  }
+
+  function dropFor() {
+    besideCard?.leave();
+    clearTimeout(attrTimer);
+    // Not while the dock's own card has it (over() sets it for that one)
+    attrTimer = setTimeout(() => {
+      if (!besideCard?.node && !card?.node) SE.attr(document.body, ATTR, null);
+    }, ATTR_HOLD_MS);
   }
 
   function leaveFor(event) {
-    if (besideCard?.left(event)) besideCard.leave();
+    if (besideCard?.left(event)) dropFor();
   }
 
-  const dropFor = () => besideCard?.leave();
-
   function dispose() {
+    clearTimeout(attrTimer);
     besideCard?.leave();
     card?.leave();
     selfCard?.leave();
