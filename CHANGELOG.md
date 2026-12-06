@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.10**](#v1-7-10) | Dec 6, 2026 | Every Store and Community page in the theme's look, a Full trailer on Home |
 | [**1.7.9**](#v1-7-9) | Dec 6, 2026 | Achievements counted as Steam counts them, menus over the Store, fixes |
 | [**1.7.8**](#v1-7-8) | Dec 6, 2026 | The theme in Steam's language, square progress traces, one chip on the Store |
 | [**1.7.7**](#v1-7-7) | Dec 5, 2026 | One game card everywhere, a new Downloads page, Library Manager where you want it |
@@ -51,11 +52,35 @@
 
 <br>
 
+<a name="v1-7-10"></a>
+
+## 1.7.10 · Dec 6, 2026
+
+> Every Store and Community page now wears the theme's look, the inventory goes back to Steam's own layout, and Home's stage keeps one steady time, with a Full trailer background to choose.
+
+**Community**
+- **Every page** takes the theme's frame, buttons, avatars, menus, comments and footer, not only the redesigned ones (Steam's web chat, mini profiles and broadcasts stay Steam's).
+- **New in the theme's look**: badges, a game's cards and the badge crafting reveal; achievements and stats; the friends pages; a profile's games; Workshop home, browse and item pages; screenshots, artwork and videos; groups and their events calendar; trade offers and the trade window; Community search.
+- **Inventory**: back to Steam's own layout in the theme's look, so extensions built for it, like Steam Inventory Helper, no longer overlap it.
+
+**Store**
+- **Curators, developers, publishers and franchises**: their pages share the DLC hub's look, each with its picture, followers and Follow; the Curators home too.
+- **Purchase boxes**: one look on a game's page and on bundle and package pages: a card, Add to Cart as the main button, prices as the shared chip, a bundle's savings in green.
+- **Also restyled**: gift cards, a game's item store, About Steam, the Hardware & Software Survey, Steam & Game Stats, and the Interactive Recommender's tag suggestions.
+
+**Home**
+- **One clock**: a game switches when its thumbnail's bar fills, and the art's zoom moves evenly over the whole turn and on into the next game. Pointing at the stage no longer holds a game; pressing its thumbnail still pauses.
+- **Auto-switch** is 6, 10 or 20 seconds, and the Screenshots background shows about one every 5 seconds, carrying on where the game left off next time round.
+- **Full trailer**: a new Background art choice playing the game's whole trailer up to 1080p, the game switching when it ends. Micro-trailer is the short loop as before.
+- **Splash**: its panels match the board Home last settled on.
+
+<br>
+
 <a name="v1-7-9"></a>
 
-## 1.7.9 · Dec 6, 2026
-
-> Achievements are counted the way Steam counts them, menus open over Store pages instead of under them, and a run of fixes from your reports.
+<details>
+<summary><b>1.7.9</b> · Dec 6, 2026 · Achievements are counted the way Steam counts them, menus open over Store pages instead of under them, and a run of fixes from your reports.</summary>
+<br>
 
 **Achievements**
 - **Steam's numbers**: a game page, Home's stage, the overlay and the Mastered toast count only the achievements you can earn, so a game whose DLC you don't own reads 40/40, not 40 of 100.
@@ -77,7 +102,7 @@
 **Millennium**
 - **Brew Hub**: the Unofficial tab's Plugin / Theme filter as a segmented control, the tabs even, version lines whole.
 
-<br>
+</details>
 
 <a name="v1-7-8"></a>
 
