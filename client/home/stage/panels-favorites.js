@@ -156,14 +156,16 @@
       const sig = `${sort}|${hours}|${installed}|${chips}`;
       if (cache.sig !== sig) limit = BATCH;
       if (cache.apps && cache.sig === sig && cache.drawn === limit && Date.now() - cache.at < KEEP_MS) return cache;
-      const apps = gamesOf(source(), sort, installed === 'on');
+      // Each a row of its own in the profiler (SE.perfStep): a cold read of a big library is slow
+      const apps = SE.perfStep('games order', () => gamesOf(source(), sort, installed === 'on'));
       const queued = chips ? queuedApps() : null;
-      const drives = SE.sortLabel.drives(apps || []);
-      const capsules = (apps || []).slice(0, limit).map((app) => {
-        const urls = ns.wideURLs(app);
-        const html = capsuleHTML(app, urls, hours === 'on' ? valueHTML(app, sort, drives) : '', queued);
-        return { id: String(app.appid), html, art: urls.join() };
-      });
+      const drives = SE.perfStep('games drives', () => SE.sortLabel.drives(apps || []));
+      const capsules = SE.perfStep('games capsules', () =>
+        (apps || []).slice(0, limit).map((app) => {
+          const urls = ns.wideURLs(app);
+          const html = capsuleHTML(app, urls, hours === 'on' ? valueHTML(app, sort, drives) : '', queued);
+          return { id: String(app.appid), html, art: urls.join() };
+        }));
       return Object.assign(cache, { at: Date.now(), sig, apps, capsules, drawn: limit });
     }
 
