@@ -11,9 +11,8 @@
  * language. Returns 'Verified' | 'Playable' | 'Unsupported' | 'Unknown' (Valve hasn't tested
  * it yet), or '' while not yet rendered.
  *
- * findDeckBlock() returns Steam's whole Deck section (heading, status, "Learn more"), so the
- * hero can hide it once its chip shows the status: the section stays in the DOM, so readDeck()
- * keeps working and its "Learn more" button can still be clicked from the chip.
+ * findLearnMore() returns the "Learn more" button of Steam's Deck section (findDeckBlock: heading,
+ * status, "Learn more"), which the hero's chip clicks.
  */
 (() => {
   'use strict';
@@ -82,5 +81,5 @@
     return '';
   };
 
-  web.parts.deck = { findDeckBlock, findLearnMore, readDeck };
+  web.parts.deck = { findLearnMore, readDeck };
 })();

@@ -1,16 +1,15 @@
 /*
  * Game page hero (/app/<id>/...): the top of the store page as one centred title card over
- * the game's hero art: the developer line, the name set in two lines (the second in spaced
- * gold capitals), and two rows of chips: the top tags, then the game's standing (the overall
- * user reviews, Metacritic, Steam Deck support, achievements, the Points Shop and the age
- * rating).
+ * the game's hero art: the credits line (developer, publisher, release date), the name set in two lines (the second in spaced
+ * gold capitals), and a row of chips: the game's standing (the overall user reviews,
+ * Metacritic, Steam Deck support, achievements, the Points Shop and the age rating). Its tags
+ * are the Overview's (app/summary.js).
  *
  * Everything is read from Steam's own page, so the hero never fetches page data:
  *   name        #appHubAppName
  *   credits     #developers_list / #genresAndManufacturer .dev_row (by position, so any language)
  *   released    .release_date .date
  *   reviews     the .user_reviews_summary_row carrying the aggregate rating
- *   tags        .glance_tags.popular_tags a.app_tag
  *   Steam Deck  app/deck.js (the React compatibility block, which renders after load)
  * The Deck block (and sometimes the glance) arrives late, so the hero re-syncs on page changes
  * and only rewrites what differs.
@@ -19,13 +18,11 @@
  * possessive, "Sid Meier's", as a small line above), by splitTitle() below; per-game
  * exceptions live in TITLE_OVERRIDES (below).
  *
- * The franchise banner ("the entire <name> collection") is a chip on its own row above the tags.
- *
  * Also over the art: Steam's Share / Embed / Report buttons as round glass icons beside
- * Community Hub (they click Steam's own, which stay hidden in the right column), and the age
- * rating, Metacritic score, achievements and Points Shop as chips (Steam's own boxes for
- * them are hidden). Early Access and the developers' disclosures are chips too, each opening
- * Steam's block in a dialog.
+ * Community Hub (they click Steam's own, in the right column), and the age rating, Metacritic
+ * score, achievements and Points Shop as chips. Early Access and the developers' disclosures are
+ * chips too, each opening Steam's block in a dialog. Steam's own blocks below the summary strip
+ * stay as Steam draws them.
  *
  * Parts: app/hero-chips.js (web.parts.heroChips) reads the status chips from Steam's blocks
  * (age rating, Metacritic, achievements, Points Shop, Early Access, disclosures) and opens the
@@ -40,7 +37,6 @@
   const web = window.__seWeb;
 
   const ROOT_FLAG = 'se-app-hero-on';
-  const MAX_TAGS = 3;
 
   /*
    * Title split (splitTitle below). Tuned against every game name on Steam (~197k): one line
@@ -118,7 +114,7 @@
   web.define(async (dom) => {
     const { el, setText, mark, squash, ready, scope } = dom;
     const overrides = TITLE_OVERRIDES;
-    const [{ readDeck, findDeckBlock, findLearnMore }, { createChipReaders }] = await Promise.all([
+    const [{ readDeck, findLearnMore }, { createChipReaders }] = await Promise.all([
       Promise.resolve(web.parts.deck),
       Promise.resolve(web.parts.heroChips),
       ready(),
@@ -169,15 +165,9 @@
       const badge = row?.querySelector('.game_review_summary') ?? document.querySelector('.game_review_summary');
       const summary = text(badge);
       if (!summary) return null;
-      const tone = ['positive', 'mixed', 'negative'].find((name) => badge.classList.contains(name)) ?? 'neutral';
+      const tone = web.parts.review.toneOf(badge);
       return { summary, count: readCount(row), tone };
     };
-
-    const readTags = () =>
-      [...document.querySelectorAll('.glance_tags.popular_tags a.app_tag')]
-        .slice(0, MAX_TAGS)
-        .map((tag) => ({ label: text(tag), href: tag.href }))
-        .filter((tag) => tag.label);
 
     /* ---------- Building the hero ---------- */
 
@@ -187,11 +177,20 @@
     const lead = el('span', { class: 'se-app-hero__lead' });
     const tail = el('span', { class: 'se-app-hero__tail' });
     const title = el('h1', { class: 'se-app-hero__title', id: 'se-app-hero-title' }, [prefixLine, lead, tail]);
-    const franchiseRow = el('div', { class: 'se-app-hero__chip-row', hidden: true });
-    const tagRow = el('div', { class: 'se-app-hero__chip-row', role: 'list', 'aria-label': 'Top tags' });
     const statusRow = el('div', { class: 'se-app-hero__chip-row' });
-    const chips = el('div', { class: 'se-app-hero__chips' }, [franchiseRow, tagRow, statusRow]);
-    const hero = el('section', { class: 'se-app-hero', 'aria-labelledby': 'se-app-hero-title' }, [art, meta, title, chips]);
+    const chips = el('div', { class: 'se-app-hero__chips' }, [statusRow]);
+    // A live broadcast: Steam's bar (#broadcast) stays where Steam mounts it, folded and hidden
+    // (app/summary.css); this chip opens its player there and scrolls to it
+    const liveTitle = el('span', { class: 'se-app-hero__live-title' });
+    const live = el('button', { class: 'se-app-hero__chip se-app-hero__live', type: 'button', hidden: true }, [
+      el('span', { class: 'se-app-hero__live-word', text: 'Live' }),
+      liveTitle,
+    ]);
+    live.addEventListener('click', () => {
+      document.querySelector('#broadcast .bordered_title_trgt .ECJWFclMDpk-')?.click();
+      document.getElementById('broadcast')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    const hero = el('section', { class: 'se-app-hero', 'aria-labelledby': 'se-app-hero-title' }, [art, live, meta, title, chips]);
 
     top.prepend(hero);
     document.documentElement.classList.add(ROOT_FLAG);
@@ -337,28 +336,14 @@
       return node;
     };
 
-    /*
-     * Steam's Deck section is hidden once the chip shows its status (app/hero.css); the chip then
-     * opens Steam's compatibility details by clicking the section's own "Learn more", which
-     * stays in the DOM.
-     */
-    const DECK_SOURCE = 'data-se-deck-source';
+    // The Deck chip opens Steam's compatibility details through its section's own "Learn more"
     const openDeckDetails = () => findLearnMore()?.click();
-    const syncDeckSource = (shown) => {
-      const block = shown ? findDeckBlock() : null;
-      for (const node of document.querySelectorAll(`[${DECK_SOURCE}]`)) if (node !== block) node.removeAttribute(DECK_SOURCE);
-      if (block) mark(block, DECK_SOURCE);
-    };
-    life.add(() => syncDeckSource(false));
 
     const {
-      ratingBox,
       readRating,
       ratingTone,
       readDescriptors,
-      metaScore,
       readMetacritic,
-      blockOf,
       readAchievements,
       readPoints,
       readEarlyAccess,
@@ -367,38 +352,6 @@
       openNote,
     } = createChipReaders(dom, { appId, text });
 
-    /* ---------- Franchise chip ---------- */
-
-    /*
-     * Steam's franchise banner ("Check out the entire Call of Duty collection on Steam"): a link
-     * to /franchise/<name>. The chip sits on its own row above the tags and opens that page; its
-     * label is the franchise and "collection" when Steam's English wording gives the name, else
-     * Steam's whole line.
-     */
-    const readFranchise = () => {
-      const link = [...document.querySelectorAll('a[href*="/franchise/"]')].find((node) => !dom.isOwn(node));
-      if (!link) return null;
-      // The link can hold the name and a "Franchise" label as separate nodes that repeat the word
-      // ("Borderlands Franchise Franchise"): a word repeated back to back is said once.
-      const line = (text(link) || text(link.closest('.franchise_notice'))).replace(/\b(\S+)(?:\s+\1\b)+/gi, '$1');
-      const name = /entire (.+?) collection/i.exec(line)?.[1];
-      return {
-        label: name ? `${name} collection` : line,
-        href: link.href,
-        box: link.closest('.franchise_notice') ?? blockOf(link),
-      };
-    };
-
-    /*
-     * Steam's own rating and Metacritic boxes are hidden once their chips show (app/hero.css);
-     * they stay in the DOM, which the chips read.
-     */
-    const CHIP_SOURCE = 'data-se-chip-source';
-    const syncChipSources = (boxes) => {
-      for (const node of document.querySelectorAll(`[${CHIP_SOURCE}]`)) if (!boxes.includes(node)) node.removeAttribute(CHIP_SOURCE);
-      for (const box of boxes) mark(box, CHIP_SOURCE);
-    };
-    life.add(() => syncChipSources([]));
 
     let chipsKey = '';
 
@@ -406,54 +359,37 @@
       syncTitle();
 
       const { developer, publisher } = readCredits();
-      // The release date is a chip of its own (first in the status row): in the credits line,
-      // small and spaced out over the art, people missed it
+      // The credits line over the name: developer, publisher, then the release date
       const date = text(document.querySelector('.release_date .date'));
-      const credits = [developer, publisher !== developer ? publisher : ''].filter(Boolean);
+      const credits = [developer, publisher !== developer ? publisher : '', date].filter(Boolean);
       setText(meta, credits.join(' · '));
       meta.hidden = !credits.length;
 
+      const broadcast = document.querySelector('#broadcast .bordered_title_trgt');
+      setText(liveTitle, text(broadcast?.children[1]));
+      live.hidden = !broadcast;
+
       const reviews = readReviews();
-      const tags = readTags();
       const deck = readDeck();
-      syncDeckSource(Boolean(deck));
       const canOpen = Boolean(deck && findLearnMore());
       const rating = readRating();
       const descriptors = rating ? readDescriptors(rating) : '';
       const metacritic = readMetacritic();
       const achievements = readAchievements();
       const points = readPoints();
-      const franchise = readFranchise();
       const early = readEarlyAccess();
       const notes = readNotes();
-      syncChipSources([
-        ...notes.map((note) => note.box.closest('.game_page_autocollapse_ctn') ?? note.box),
-        early?.box,
-        early?.report ? early.banner : null,
-        rating ? ratingBox() : null,
-        metacritic ? metaScore().closest('.block') ?? metaScore() : null,
-        franchise?.box,
-        ...(achievements?.boxes ?? []),
-        ...(points?.boxes ?? []),
-      ].filter(Boolean));
       syncTools();
-      const key = JSON.stringify([date, reviews, tags, deck, canOpen, rating, descriptors, metacritic, achievements && [achievements.count, achievements.href], points?.href, franchise && [franchise.label, franchise.href], early?.label, early?.report, notes.map((note) => note.label)]);
+      const key = JSON.stringify([reviews, deck, canOpen, rating, descriptors, metacritic, achievements && [achievements.count, achievements.href], points?.href, early?.label, early?.report, notes.map((note) => note.label)]);
       if (key === chipsKey) return;
       chipsKey = key;
 
-      const tagNodes = tags.map((tag) => chip(tag.label, { href: tag.href }));
-      tagNodes.forEach((node) => node.setAttribute('role', 'listitem'));
       const nodes = [];
-      if (date) {
-        const node = chip(date, { kind: 'release' });
-        node.title = 'Release date';
-        nodes.push(node);
-      }
       if (early) nodes.push(chip(early.label, { tone: 'early-access', kind: 'early-access', onClick: openEarlyAccess }));
       if (reviews) {
-        const label = reviews.count ? `${reviews.summary} · ${reviews.count}` : reviews.summary;
-        const target = document.getElementById('app_reviews_hash') ? '#app_reviews_hash' : undefined;
-        nodes.push(chip(label, { href: target, tone: reviews.tone, kind: 'reviews' }));
+        // Every review score's chip (shared/review.js), not the row's own
+        const href = document.getElementById('app_reviews_hash') ? '#app_reviews_hash' : undefined;
+        nodes.push(web.parts.review.chip({ tone: reviews.tone, label: reviews.summary, count: reviews.count, href }));
       }
       if (metacritic) {
         const node = chip(`Metacritic ${metacritic.score}`, { href: metacritic.href || undefined, tone: metacritic.tone, kind: 'metacritic' });
@@ -468,12 +404,12 @@
         }));
       }
       if (achievements) {
-        // Same shape as the reviews chip: "Very Positive · 12,345".
+        // "Achievements · 1,234", as the review chip writes its count
         const label = achievements.count ? `Achievements · ${achievements.count.toLocaleString()}` : 'Achievements';
         nodes.push(chip(label, { href: achievements.href, tone: 'achievements', kind: 'achievements' }));
       }
       if (points) {
-        nodes.push(chip('Points Shop', { href: points.href, tone: 'points', kind: 'points' }));
+        nodes.push(chip('Points Shop', { href: points.href, kind: 'points' }));
       }
       if (rating) {
         const node = chip(rating, { kind: 'rating', tone: ratingTone(rating) });
@@ -481,23 +417,17 @@
         nodes.push(node);
       }
       notes.forEach((note, index) => nodes.push(chip(note.label, { kind: 'note', onClick: () => openNote(index) })));
-      franchiseRow.replaceChildren(...(franchise ? [chip(franchise.label, { href: franchise.href, kind: 'franchise' })] : []));
-      franchiseRow.hidden = !franchise;
-      tagRow.replaceChildren(...tagNodes);
-      tagRow.hidden = !tagNodes.length;
       statusRow.replaceChildren(...nodes);
       statusRow.hidden = !nodes.length;
-      chips.hidden = franchiseRow.hidden && tagRow.hidden && statusRow.hidden;
+      chips.hidden = statusRow.hidden;
     };
 
     /* ---------- Share / Embed / Report, beside Community Hub ---------- */
 
     /*
      * Steam's buttons call its own dialogs (ShowShareDialog, ShowEmbedWidget, the report
-     * dialog) from href or onclick, so ours click them rather than re-implement them. Steam's
-     * row is hidden only while ours shows.
+     * dialog) from href or onclick, so ours click them rather than re-implement them.
      */
-    const TOOLS_SOURCE = 'data-se-tools-source';
     const TOOLS = [
       { kind: 'share', label: 'Share', find: () => document.querySelector('a[href*="ShowShareDialog"], a[onclick*="ShowShareDialog"]') },
       { kind: 'embed', label: 'Embed', find: () => document.querySelector('a[href*="ShowEmbedWidget"], a[onclick*="ShowEmbedWidget"]') },
@@ -524,17 +454,7 @@
       }
       tools.hidden = !found.length;
       if (hub && found.length && tools.parentElement !== hub) hub.prepend(tools);
-
-      // Hide Steam's row: their shared parent when it holds nothing else, else each button.
-      const nodes = found.map((tool) => tool.node);
-      const row = nodes[0]?.parentElement;
-      const alone = row && [...row.children].every((child) => nodes.includes(child) || !text(child) && !child.querySelector('img, svg'));
-      // Only what changed: a pass that unmarked and marked again rewrote them every time
-      const hidden = new Set(tools.isConnected ? (alone && !row.matches('.game_meta_data, .rightcol') ? [row] : nodes) : []);
-      for (const node of document.querySelectorAll(`[${TOOLS_SOURCE}]`)) if (!hidden.has(node)) node.removeAttribute(TOOLS_SOURCE);
-      for (const node of hidden) mark(node, TOOLS_SOURCE);
     };
-    life.add(() => document.querySelectorAll(`[${TOOLS_SOURCE}]`).forEach((node) => node.removeAttribute(TOOLS_SOURCE)));
 
     sync();
     // Steam's later renders (the Deck block, a late glance) re-run the pass; the hero's own

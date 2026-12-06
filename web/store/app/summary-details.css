@@ -1,14 +1,9 @@
 /*
  * Continues summary.css (in order, see web/store/loader.js): "Is this game relevant to you?";
- * Features; Languages; Overview heading, with the tag dialog's "+" beside it; Trailers; Tags.
+ * Features; Languages; A section's heading, with its count or controls beside it; Trailers; Tags.
  */
 
 /* ---------- "Is this game relevant to you?" ---------- */
-
-/* Steam's own heading and block, rebuilt in the strip. */
-html.se-app-summary-on [data-se-relevance-source] {
-  display: none !important;
-}
 
 .se-app-summary__relevance {
   display: flex;
@@ -96,11 +91,6 @@ html.se-app-summary-on [data-se-relevance-source] {
 }
 
 /* ---------- Features ---------- */
-
-/* Steam's own features block, rebuilt in the details row. */
-html.se-app-summary-on #category_block {
-  display: none !important;
-}
 
 /* Its notices: third-party DRM, anti-cheat, accounts and EULAs, in Steam's gold */
 .se-app-summary__notices {
@@ -261,11 +251,6 @@ html.se-app-summary-on .se-app-summary .se-app-summary__heading {
 
 /* ---------- Languages ---------- */
 
-/* Steam's own table, rebuilt in the details row. */
-html.se-app-summary-on [data-se-languages-source] {
-  display: none !important;
-}
-
 /* Fills its column (app/summary.js gives every column the row's height), so "Show all N
    languages" sits at the foot, level with the other columns' "Show all". */
 .se-app-summary__languages {
@@ -408,7 +393,7 @@ html.se-app-summary-on [data-se-languages-source] {
   color: var(--se-text);
 }
 
-/* ---------- Overview heading, with the tag dialog's "+" beside it ---------- */
+/* ---------- A section's heading, with its count or controls beside it ---------- */
 
 .se-app-summary__head {
   display: flex;
@@ -422,6 +407,12 @@ html.se-app-summary-on [data-se-languages-source] {
   font-size: var(--se-fs-md);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+/* A dot between the heading and its count (Screenshots · 27), as the review chip's (shared/ui.css) */
+.se-app-summary__count::before {
+  content: "·";
+  margin-inline-end: var(--se-space-3);
 }
 
 .se-app-summary__count:empty {
@@ -453,9 +444,9 @@ html.se-app-summary-on [data-se-languages-source] {
 
 .se-app-summary__trailer-play::before {
   content: "";
-  width: 14px;
-  height: 14px;
-  margin-left: var(--se-space-1);
+  /* No nudge: the glyph already sits right of centre in its own box, as a play triangle should */
+  width: 18px;
+  height: 18px;
   background: var(--se-white);
   -webkit-mask: var(--se-icon-play) center / contain no-repeat;
   mask: var(--se-icon-play) center / contain no-repeat;
@@ -485,7 +476,19 @@ html.se-app-summary-on [data-se-languages-source] {
   text-overflow: ellipsis;
 }
 
-/* ---------- Tags, under the description ---------- */
+/* ---------- Tags, under the description (the last a "+": Steam's tag dialog) ---------- */
+
+/* One line: app/summary.js hides the tags that don't fit; the "+" follows the last one shown.
+   The cell's gap spaces it from the description. */
+.se-app-summary__tags {
+  display: flex;
+  gap: var(--se-space-2);
+  min-width: 0;
+}
+
+.se-app-summary__tags > * {
+  flex: none;
+}
 
 .se-app-summary__tag {
   display: inline-flex;

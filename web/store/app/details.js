@@ -1,6 +1,6 @@
 /*
  * Game page details row (a part: web.parts.appDetails, used by app/summary.js): three columns
- * under the overview's tags, read from Steam's page, which then hides the originals:
+ * under the overview's tags, read from Steam's page (its originals stay, in the right column):
  *   relevance   "Is this game relevant to you?" (.game_meta_data's reasons or no-info note)
  *   features    #category_block: its notices (DRM, anti-cheat, third-party accounts and EULAs), the
  *               feature rows, Accessibility Features, controller support
@@ -103,10 +103,6 @@
       const found = steamRelevance();
       relevanceTitle.textContent = text(found?.heading) || 'Is this game relevant to you?';
       render(relevanceBody, found ? found.block.innerHTML : '', () => buildRelevance(found.block));
-      if (found) {
-        found.block.setAttribute('data-se-relevance-source', '');
-        found.heading?.setAttribute('data-se-relevance-source', '');
-      }
       relevance.hidden = relevanceBody.hidden || !relevanceBody.childElementCount;
     };
 
@@ -213,22 +209,13 @@
       return [grid, more];
     };
 
-    /**
-     * Steam's languages section: #languageTable and its "Languages:" title, which sits beside the
-     * table in their shared .block (the box itself). The whole box goes when it holds nothing
-     * else; otherwise just the table and the title.
-     */
+    /** Steam's languages section: #languageTable and its "Languages:" title, beside it in their shared .block. */
     const steamLanguages = () => {
       const table = document.getElementById('languageTable');
       const box = table?.parentElement;
       if (!box) return null;
       const title = box.querySelector(':scope > .block_title') ?? table.querySelector('.block_title');
-      // Steam's "See all N supported languages" link can sit outside the table; ours replaces it.
-      const more = box.querySelector(':scope > .all_languages');
-      const parts = [table, title, more].filter(Boolean);
-      const extra = [...box.children].some((child) => !parts.includes(child) && text(child));
-      const own = !extra && !box.matches('.game_meta_data, .rightcol, .leftcol');
-      return { table, title, hide: own ? [box] : parts };
+      return { table, title };
     };
 
     const syncLanguages = () => {
@@ -238,7 +225,6 @@
       languagesTitle.textContent = text(found?.title).replace(/:\s*$/, '') || 'Languages';
       if (!data?.rows.length) languageView = null;
       render(languageTable, data?.rows.length ? JSON.stringify(data) : '', () => buildLanguages(data));
-      if (data?.rows.length) found.hide.forEach((node) => node.setAttribute('data-se-languages-source', ''));
       languages.hidden = languageTable.hidden;
     };
 

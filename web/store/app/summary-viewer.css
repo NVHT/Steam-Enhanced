@@ -88,7 +88,7 @@ html.se-viewer-open {
 
   display: grid;
   place-items: center;
-  width: 48px;
+  width: var(--se-ctl-lg); /* square */
   height: var(--se-ctl-lg);
   padding: 0;
   border: 1px solid var(--se-glass-btn-line);
@@ -124,7 +124,7 @@ html.se-viewer-open {
 .se-viewer__btn--close {
   --se-viewer-ico: var(--se-icon-close-sm);
 
-  width: 40px;
+  width: var(--se-ctl); /* square */
   height: var(--se-ctl);
 }
 
@@ -194,7 +194,7 @@ html.se-viewer-open {
 }
 
 .se-viewer__thumb[data-se-video]::before {
-  border-radius: var(--se-radius-control);
+  border-radius: var(--se-radius-xs); /* a rounded square: the control radius rounds a 16px chip to a circle */
   background: color-mix(in srgb, var(--se-bg-ink) 75%, transparent);
 }
 

@@ -6,9 +6,9 @@
  * Queue buttons. The review score, Deck status, credits and release date live in the hero, so
  * the strip doesn't repeat them.
  *
- * Read from Steam's page, which then hides the originals:
- *   description         the glance block (.glance_ctn); its tags show as the hero's chips, and
- *                       the "+" beside the Overview heading opens Steam's tag dialog
+ * Read from Steam's page (the glance's originals are hidden; the right column's further down stay):
+ *   description         the glance block (.glance_ctn): its snippet, then its popular tags as
+ *                       chips under it, the last a "+" that opens Steam's tag dialog
  *   trailers            Steam's media carousel (app/trailers.js): tiles under the screenshots
  *                       that open Steam's own fullscreen player on that trailer
  *   buy                 #game_area_purchase: a Buy button with the first offer's price joins
@@ -23,8 +23,7 @@
  *                       controller support (a heading over icon rows)
  *   languages           #languageTable: a name column and Interface / Full Audio / Subtitles
  *                       check columns; Steam shows the first few and hides the rest
- *   news, curators      under the overview: the latest event and a curator you follow
- *                       (app/highlights.js)
+ *   news                under the overview: the latest event (app/highlights.js)
  * Late parts fill in when they arrive; each part is rebuilt only when its content changes.
  * The buttons stay where Steam put them (.queue_and_playtime): Steam places their menus from
  * their own ancestors, so moving them misplaces the menus. app/summary.css reorders the page
@@ -60,24 +59,57 @@
     const description = text(glance.querySelector('.game_description_snippet'));
 
     /*
-     * The tags show as the hero's chips, so the overview drops its own list; the "+" beside its
-     * heading clicks Steam's own, which opens the tag dialog (see all tags, add your own).
+     * The popular tags under the description, as links to their store pages, on one line: as many
+     * as fit, the rest hidden whole (fitTags); the "+" right after the last one clicks Steam's
+     * own, which opens the tag dialog (see all tags, add your own).
      */
+    const MAX_TAGS = 12;
+    const tagLinks = [...glance.querySelectorAll('.glance_tags.popular_tags a.app_tag')]
+      .map((tag) => ({ label: text(tag), href: tag.href }))
+      .filter((tag) => tag.label)
+      .slice(0, MAX_TAGS)
+      .map((tag) => el('a', { class: 'se-app-summary__tag', href: tag.href, text: tag.label }));
     const steamPlus = glance.querySelector('.glance_tags .app_tag.add_button');
     const tagButton = steamPlus
       ? el('button', { class: 'se-app-summary__tag se-app-summary__tag--more', type: 'button', text: '+', 'aria-label': 'Tags', title: 'Tags' })
       : null;
     if (tagButton) life.listen(tagButton, 'click', () => steamPlus.click());
+    const tags = tagLinks.length || tagButton
+      ? el('div', { class: 'se-app-summary__tags', 'aria-label': 'Popular tags' }, [...tagLinks, tagButton])
+      : null;
 
-    // "About this game" is the description section further down (app/about.js), so this is the overview.
+    /*
+     * The tags that fit the line beside the "+", from widths read once with all of them shown (a
+     * chip's width never changes); refitted when the line's width does (its ResizeObserver entry:
+     * no layout read of its own after the first).
+     */
+    let tagWidths = null;
+    let tagGap = 0;
+    const fitTags = ([entry]) => {
+      if (!tagWidths) {
+        tagWidths = tagLinks.map((tag) => tag.offsetWidth);
+        tagGap = parseFloat(getComputedStyle(tags).columnGap) || 0;
+      }
+      let room = entry.contentRect.width - (tagButton ? tagButton.offsetWidth + tagGap : 0);
+      tagLinks.forEach((tag, index) => {
+        room -= tagWidths[index] + (index ? tagGap : 0);
+        tag.hidden = room < 0;
+      });
+    };
+    if (tags && tagLinks.length) {
+      const tagFit = new ResizeObserver(fitTags);
+      tagFit.observe(tags);
+      life.add(() => tagFit.disconnect());
+    }
+
+    // "About this game" is Steam's description section further down, so this is the overview.
     const leftCell = el('div', { class: 'se-app-summary__cell' }, [
-      description || tagButton
-        ? el('div', { class: 'se-app-summary__head' }, [el('h2', { class: 'se-app-summary__heading', text: 'Overview' }), tagButton])
-        : null,
+      description || tags ? el('h2', { class: 'se-app-summary__heading', text: 'Overview' }) : null,
       description ? el('p', { class: 'se-app-summary__desc', text: description }) : null,
+      tags,
     ]);
 
-    /* Under the overview: the latest news and a curator you follow (app/highlights.js). */
+    /* Under the overview: the latest news (app/highlights.js). */
     const appId = /^\/app\/(\d+)/i.exec(location.pathname)?.[1] ?? '';
     const highlights = createHighlights(dom, appId);
     life.add(() => highlights.destroy());
@@ -97,7 +129,6 @@
      */
     const readShots = () => {
       const found = new Map();
-      // app/about.js moves Steam's player area out of the media block into its band.
       const roots = [document.getElementById('highlight_player_area'), media].filter(Boolean);
       const nodes = roots.flatMap((root) => [...root.querySelectorAll('a[href*="ss_"], img[src*="ss_"]')]);
       for (const node of nodes) {
@@ -264,8 +295,7 @@
     const buyButton = el('button', { class: 'se-app-buy', type: 'button' });
     buyButton.addEventListener('click', () => {
       if (buyButton.dataset.seMode === 'play') findPlay()?.click();
-      // The buy rows (app/purchase.js) stand in for Steam's purchase boxes when they show.
-      else (document.querySelector('.se-app-purchase:not([hidden])') ?? document.getElementById('game_area_purchase'))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else document.getElementById('game_area_purchase')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     const readOffer = () => {
@@ -274,6 +304,7 @@
       if (!action) return null;
       return {
         pct: text(action.querySelector('.discount_pct')),
+        was: text(action.querySelector('.discount_original_price')),
         price: text(action.querySelector('.discount_final_price')) || text(action.querySelector('.game_purchase_price')),
       };
     };
@@ -317,12 +348,15 @@
         buyButton.dataset.seKey = key;
         buyButton.replaceChildren(
           ...[
-            el('span', { class: 'se-app-buy__label', text: priced || !offer?.price ? 'Buy' : offer.price }),
+            // A free game (Steam's "Free to Play", "Free"): "Play" and a Free badge, as "Buy" and its discount
+            el('span', { class: 'se-app-buy__label', text: priced || !offer?.price ? 'Buy' : 'Play' }),
+            !priced && offer?.price ? el('span', { class: 'se-app-buy__pct', text: 'Free' }) : null,
             priced && offer.pct ? el('span', { class: 'se-app-buy__pct', text: offer.pct }) : null,
+            priced && offer.was ? el('s', { class: 'se-app-buy__was', text: offer.was }) : null,
             priced ? el('span', { class: 'se-app-buy__price', text: offer.price }) : null,
           ].filter(Boolean),
         );
-        buyButton.setAttribute('aria-label', priced ? `Buy, ${offer.price}` : buyButton.textContent);
+        buyButton.setAttribute('aria-label', priced ? `Buy, ${offer.price}${offer.was ? `, was ${offer.was}` : ''}` : offer?.price ? `Play, ${offer.price}` : 'Buy');
       }
       if (row.firstElementChild !== buyButton) row.prepend(buyButton);
       document.documentElement.classList.add('se-app-has-buy');
@@ -424,19 +458,14 @@
 
     /*
      * An owned game's library banner, Play / stats and review form share .queue_and_playtime
-     * with the buttons. They go to the top of the user reviews section (#app_reviews_hash), each
-     * tagged [data-se-owned-part] for app/summary.css, and back to their places on teardown.
-     * Steam's review form is plain markup bound by id, so moving it keeps it working.
+     * with the buttons; they stay there, after the strip (app/summary.css), each tagged
+     * [data-se-owned-part] for its look.
      */
     const ownedHome = actions?.parentElement;
     const ownedParts = ownedHome
       ? [...ownedHome.children].filter((child) => child !== actions && !child.matches('.game_background_lighten, script, style'))
       : [];
-    const reviewsAnchor = document.getElementById('app_reviews_hash');
-    for (const part of ownedParts) {
-      life.mark(part, 'data-se-owned-part');
-      if (reviewsAnchor) life.move(part, reviewsAnchor.parentNode, reviewsAnchor);
-    }
+    for (const part of ownedParts) life.mark(part, 'data-se-owned-part');
 
     return () => {
       life.destroy();
@@ -444,10 +473,6 @@
       section.remove();
       buyButton.remove();
       document.documentElement.classList.remove('se-app-has-buy', 'se-app-owned');
-      const sources = ['data-se-relevance-source', 'data-se-languages-source'];
-      for (const node of document.querySelectorAll(sources.map((name) => `[${name}]`).join(', '))) {
-        sources.forEach((name) => node.removeAttribute(name));
-      }
       document.documentElement.classList.remove(ROOT_FLAG);
     };
   });

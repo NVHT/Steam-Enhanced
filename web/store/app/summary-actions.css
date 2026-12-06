@@ -1,22 +1,64 @@
 /*
- * Continues summary.css (in order, see web/store/loader.js): Steam's buttons as a centred row of
- * pills; In a discovery queue; Buy; Wishlist and Ignore menus; Narrow windows; Feature icons.
+ * Continues summary.css (in order, see web/store/loader.js): Steam's buttons as the hero's action bar;
+ * In a discovery queue; Buy; Wishlist and Ignore menus; Narrow windows; Feature icons.
  */
 
-/* ---------- Steam's buttons as a centred row of pills ---------- */
+/* ---------- Steam's buttons as the hero's action bar ----------
+ * One glass bar the page column wide along the hero's foot (app/summary.css places it):
+ * Wishlist, Follow and Ignore at its start in one look, each menu arrow joined to its button;
+ * at its end View Your Queue as a quiet link, then Buy, the one primary action, like a
+ * checkout. Steam's own order is kept in the markup (its menus place themselves from it);
+ * `order` sets the bar's.
+ */
 
 /* Steam shows and hides its buttons with inline display, so containers only get layout here. */
+/* !important: background, height, margin, padding, width can come inline from Steam's markup
+   or scripts */
 html.se-app-summary-on #queueActionsCtn {
   display: flex !important;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--se-space-2);
-  width: auto !important;
+  box-sizing: border-box;
+  width: 100% !important;
   height: auto !important;
   margin: 0 !important;
-  padding: 0 !important;
+  position: relative;
+  isolation: isolate; /* its glass (::before) stays under its buttons */
+  padding: var(--se-space-3) !important;
+  border-radius: var(--se-radius-card);
   background: none !important;
+}
+
+/* The bar's glass on a layer of its own: a blur on the bar itself would make it the backdrop of
+   the menus that open from it, and their glass would show the page through, unblurred. */
+html.se-app-summary-on #queueActionsCtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--se-glass-bar);
+  backdrop-filter: var(--se-blur-panel);
+  box-shadow: var(--se-edge-glass);
+  pointer-events: none;
+}
+
+/* The bar's end, after a spacer that takes the free room: View Your Queue or, in a discovery
+   queue, Next in Queue (both in the bar), then Buy. */
+html.se-app-summary-on #queueActionsCtn::after {
+  content: "";
+  order: 1;
+  flex: 1 1 0;
+}
+
+html.se-app-summary-on #queueActionsCtn > :is(.right, .next_in_queue_area) {
+  order: 2;
+}
+
+html.se-app-summary-on #queueActionsCtn > .se-app-buy {
+  order: 3;
 }
 
 html.se-app-summary-on #queueActionsCtn > *,
@@ -33,7 +75,7 @@ html.se-app-summary-on #queueActionsCtn .expand_to_fill {
 /* Ignore and its menu arrow sit as one pair. */
 html.se-app-summary-on #ignoreBtn {
   position: relative;
-  gap: var(--se-space-half);
+  gap: 0;
 }
 
 html.se-app-summary-on #ignoreBtn:not([style*="none"]) {
@@ -82,11 +124,19 @@ html.se-app-summary-on #queueActionsCtn .btnv6_blue_hoverfade > span {
   line-height: 1.2 !important; /* !important: Steam's .btn_medium > span line-height (shared/css/buttons.css) */
 }
 
-/* Ignore's menu arrow: a round button with a chevron. */
+/* A menu arrow: joined to its button's end, a hairline between them. */
+/* !important: another rule in this file sets border-radius with !important */
 html.se-app-summary-on #queueActionsCtn .queue_menu_arrow {
   display: grid !important;
   place-items: center;
-  width: 40px;
+  width: 32px;
+  border-radius: 0 var(--se-radius-control) var(--se-radius-control) 0 !important;
+  box-shadow: inset 1px 0 0 var(--se-hairline) !important;
+}
+
+/* !important: another rule in this file sets border-radius with !important */
+html.se-app-summary-on #queueActionsCtn :is(#add_to_wishlist_area_success, #ignoreBtn) .btnv6_blue_hoverfade:not(.queue_menu_arrow) {
+  border-radius: var(--se-radius-control) 0 0 var(--se-radius-control) !important;
 }
 
 html.se-app-summary-on #queueActionsCtn .queue_menu_arrow img {
@@ -103,14 +153,15 @@ html.se-app-summary-on #queueActionsCtn .queue_menu_arrow > span {
   mask: var(--se-icon-chevron) center / contain no-repeat;
 }
 
-/* On Wishlist: the wishlist pink, with a heart instead of Steam's check. */
-html.se-app-summary-on #add_to_wishlist_area_success .btnv6_blue_hoverfade {
+/* On Wishlist and its menu arrow: the wishlist pink, with a heart instead of Steam's check. */
+html.se-app-summary-on #add_to_wishlist_area_success .btnv6_blue_hoverfade,
+html.se-app-summary-on #add_to_wishlist_area_success .queue_menu_arrow {
   background: color-mix(in srgb, var(--se-wish) 14%, transparent) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-wish) 32%, transparent) !important;
   color: color-mix(in srgb, var(--se-wish) 45%, var(--se-white)) !important;
 }
 
-html.se-app-summary-on #add_to_wishlist_area_success .btnv6_blue_hoverfade:hover {
+html.se-app-summary-on #add_to_wishlist_area_success .btnv6_blue_hoverfade:hover,
+html.se-app-summary-on #add_to_wishlist_area_success .queue_menu_arrow:hover {
   background: color-mix(in srgb, var(--se-wish) 22%, transparent) !important;
 }
 
@@ -118,13 +169,29 @@ html.se-app-summary-on #add_to_wishlist_area_success img {
   display: none !important;
 }
 
-html.se-app-summary-on #add_to_wishlist_area_success .btnv6_blue_hoverfade > span::before {
+html.se-app-summary-on #add_to_wishlist_area_success .btnv6_blue_hoverfade:not(.queue_menu_arrow) > span::before {
   content: "";
   width: 14px;
   height: 14px;
-  background: currentColor;
+  background: var(--se-wish);
   -webkit-mask: var(--se-icon-heart) center / contain no-repeat;
   mask: var(--se-icon-heart) center / contain no-repeat;
+}
+
+/* Follow and Ignore lead with a glyph, as On Wishlist with its heart: a bell, an eye struck out. */
+html.se-app-summary-on #queueBtnFollow .btnv6_blue_hoverfade > span::before,
+html.se-app-summary-on #ignoreBtn .btnv6_blue_hoverfade:not(.queue_menu_arrow) > span::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: var(--se-follow-glyph, var(--se-icon-bell)) center / contain no-repeat;
+  mask: var(--se-follow-glyph, var(--se-icon-bell)) center / contain no-repeat;
+}
+
+html.se-app-summary-on #ignoreBtn .btnv6_blue_hoverfade:not(.queue_menu_arrow) > span {
+  --se-follow-glyph: var(--se-icon-eye-off);
 }
 
 /* Following (Follow's active state): the accent tint. */
@@ -133,16 +200,32 @@ html.se-app-summary-on #queueBtnFollow .queue_btn_active {
   color: var(--se-accent-hover) !important;
 }
 
-/* View Your Queue: a glass button. */
+/* View Your Queue: a quiet link at the bar's far end, an arrow after it. */
+/* !important: another rule in this file sets background, color with !important */
 html.se-app-summary-on #queueActionsCtn a.btnv6_blue_hoverfade.right {
-  background: var(--se-glass-btn) !important;
-  box-shadow: var(--se-btn-edge) !important;
-  backdrop-filter: var(--se-blur-chip);
+  background: none !important;
+  color: var(--se-text-muted) !important;
+}
+
+/* !important: another rule in this file sets background, color with !important */
+html.se-app-summary-on #queueActionsCtn a.btnv6_blue_hoverfade.right:hover {
+  background: none !important;
   color: var(--se-text) !important;
 }
 
-html.se-app-summary-on #queueActionsCtn a.btnv6_blue_hoverfade.right:hover {
-  background: var(--se-glass-btn-hover) !important;
+html.se-app-summary-on #queueActionsCtn a.btnv6_blue_hoverfade.right > span::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: var(--se-icon-chevron) center / contain no-repeat;
+  mask: var(--se-icon-chevron) center / contain no-repeat;
+  rotate: -90deg; /* the down chevron, pointing on */
+  transition: translate var(--se-dur) var(--se-ease);
+}
+
+html.se-app-summary-on #queueActionsCtn a.btnv6_blue_hoverfade.right:hover > span::after {
+  translate: 0 2px; /* rotated: along the arrow */
 }
 
 html.se-app-summary-on #queueActionsCtn a.btnv6_blue_hoverfade.right .ico16 {
@@ -152,8 +235,8 @@ html.se-app-summary-on #queueActionsCtn a.btnv6_blue_hoverfade.right .ico16 {
 /* ---------- In a discovery queue (.queue_ctn.in_queue) ----------
  * Steam adds a reason line ("…is in your discovery queue because it is popular" and
  * "Customize your queue"), a gold arrow "Next in Queue (11 remaining)" and a gold hint bar.
- * Here: the reason as one quiet centred line above the buttons, Next in Queue as the row's
- * last pill (gold tint, chevron, the count as a small badge), the hint as a faint line below.
+ * Here: the reason as one quiet centred line above the bar, Next in Queue as the bar's last
+ * button (gold tint, chevron, the count as a small badge), the hint as a faint line below.
  */
 html.se-app-summary-on .queue_ctn.in_queue {
   display: flex !important;
@@ -219,9 +302,9 @@ html.se-app-summary-on .queue_ctn .queue_settings_link_ctn.queue_reason_descript
   mask: var(--se-icon-sliders) center / contain no-repeat;
 }
 
-/* Next in Queue: the row's last pill. */
+/* Next in Queue: a button at the bar's end (before Buy), on one line. */
+/* !important: height, margin, padding, width can come inline from Steam's markup or scripts */
 html.se-app-summary-on .next_in_queue_area {
-  order: 1;
   float: none !important;
   position: static !important;
   width: auto !important;
@@ -233,15 +316,16 @@ html.se-app-summary-on .next_in_queue_area {
 
 html.se-app-summary-on .btn_next_in_queue {
   display: inline-flex !important;
+  flex-direction: row !important; /* !important: Steam stacks the label over its arrow (seen live) */
+  flex-wrap: nowrap;
   align-items: center;
-  height: var(--se-ctl) !important;
+  height: 40px !important; /* the bar's buttons' */
   width: auto !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: var(--se-radius-control) !important;
   background: color-mix(in srgb, var(--se-gold) 18%, var(--se-glass-btn)) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-gold) 40%, transparent) !important;
   backdrop-filter: var(--se-blur-chip);
   color: var(--se-gold) !important;
   cursor: pointer;
@@ -280,7 +364,7 @@ html.se-app-summary-on .btn_next_in_queue .next_in_queue_content {
 
 html.se-app-summary-on .btn_next_in_queue span {
   display: inline-flex !important;
-  align-items: center;
+  align-items: baseline;
   gap: var(--se-space-3);
   padding: 0 !important;
   background: none !important;
@@ -295,17 +379,15 @@ html.se-app-summary-on .btn_next_in_queue span br {
   display: none;
 }
 
-/* "(11 remaining)": a small count badge. */
+/* "(11 remaining)": plain quieter text after the label, as the bar's other words. */
+/* !important: the rule above sets font-weight with it; font-size can come inline from Steam's
+   markup or scripts */
 html.se-app-summary-on .btn_next_in_queue span .queue_sub_text {
-  height: 22px;
-  padding: 0 var(--se-space-2) !important;
-  border-radius: var(--se-radius-control);
-  background: color-mix(in srgb, var(--se-gold) 20%, transparent) !important;
-  font-size: var(--se-fs-xs) !important;
-  font-weight: 700 !important;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  opacity: .9;
+  padding: 0 !important;
+  text-transform: none !important; /* !important: Steam sets the count in caps (seen live; its rule not read) */
+  font-size: var(--se-fs-sm) !important;
+  font-weight: 600 !important;
+  opacity: .75;
 }
 
 /* The hint ("Select an option above or…"): a faint line under the row, no gold bar. */
@@ -335,7 +417,7 @@ html.se-app-summary-on .queue_controls_description {
   align-items: center;
   gap: var(--se-space-3);
   height: 40px;
-  padding: 0 var(--se-space-2) 0 var(--se-space-5);
+  padding: 0 var(--se-space-5);
   border: 0;
   border-radius: var(--se-radius-control);
   background: var(--se-btn-primary-bg);
@@ -351,26 +433,30 @@ html.se-app-summary-on .queue_controls_description {
   background: var(--se-btn-primary-bg-hover);
 }
 
-/* Only "Buy" or Steam's free label: even padding. */
-.se-app-buy:not(:has(.se-app-buy__price)) {
-  padding: 0 var(--se-space-5);
-}
-
-.se-app-buy__pct,
-.se-app-buy__price {
+/* "Buy", a small discount badge, the old price struck through, the price: plain text on the
+   button, no boxes of its own. */
+.se-app-buy__pct {
   display: inline-flex;
   align-items: center;
-  height: 28px;
-  padding: 0 var(--se-space-3);
-  border-radius: var(--se-radius-control);
-  background: color-mix(in srgb, var(--se-bg-ink) 16%, transparent);
+  height: 22px;
+  padding: 0 var(--se-space-2);
+  border-radius: var(--se-radius-sm);
+  background: var(--se-cart);
+  color: var(--se-price-pct-ink);
+  font-size: var(--se-fs-sm);
   font-variant-numeric: tabular-nums;
 }
 
-.se-app-buy__pct {
-  margin-right: calc(-1 * var(--se-space-2));
-  background: var(--se-cart);
-  color: var(--se-on-accent);
+.se-app-buy__was {
+  margin-inline-end: calc(-1 * var(--se-space-1)); /* the old and new price read as one pair */
+  font-size: var(--se-fs-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: .65;
+}
+
+.se-app-buy__price {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Wishlist: the accent's quieter tint beside Buy, the filled accent without it. */
@@ -405,7 +491,7 @@ html.se-app-summary-on #ignoreBtn {
 
 html.se-app-summary-on #add_to_wishlist_area_success:not([style*="none"]) {
   display: flex;
-  gap: var(--se-space-half);
+  gap: 0;
 }
 
 html.se-app-summary-on #queueActionsCtn .queue_btn_menu {
@@ -429,6 +515,16 @@ html.se-app-summary-on .queue_menu_flyout {
   backdrop-filter: var(--se-blur-panel);
   color: var(--se-text);
   text-align: left;
+}
+
+/* Steam opens these menus on hover and closes them when the pointer leaves the arrow: the 8px
+   gap above the menu (top, below) lost it on the way down. A strip over the gap keeps the
+   pointer on the menu (it is the menu's, inside what Steam watches). */
+html.se-app-summary-on .queue_menu_flyout::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: var(--se-space-2); /* the gap: calc(100% + 8px) below */
 }
 
 html.se-app-summary-on .queue_menu_flyout_content {

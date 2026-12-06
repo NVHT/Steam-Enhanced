@@ -5,9 +5,9 @@
  * disclosures); the last two open a copy of Steam's block in Steam's dialog (showCopy).
  *
  *   const chips = createChipReaders(dom, { appId, text });
- *   chips.readRating() / ratingTone(label) / readDescriptors(label) / ratingBox()
- *   chips.readMetacritic() / metaScore()
- *   chips.readAchievements() / readPoints() / blockOf(link)
+ *   chips.readRating() / ratingTone(label) / readDescriptors(label)
+ *   chips.readMetacritic()
+ *   chips.readAchievements() / readPoints()
  *   chips.readEarlyAccess() / openEarlyAccess()
  *   chips.readNotes() / openNote(index)
  * Nothing here listens or holds state: hero.js owns the chips and their teardown.
@@ -57,8 +57,8 @@
     };
     /*
      * The rating's tone by the youngest age it allows, from the label in any agency's terms:
-     * a number (PEGI 16, USK 12, CERO's ages...) or ESRB's letters. Everyone → green, 10+ →
-     * blue, teens → gold, 16-17 → orange, adults only → red.
+     * a number (PEGI 16, USK 12, CERO's ages...) or ESRB's letters. Only a rating that limits who
+     * may play is toned: 16-17 → orange, adults only → red; younger ones stay plain.
      */
     const ESRB_AGE = { EC: 3, E: 6, E10: 10, 'E10+': 10, T: 13, M: 17, AO: 18 };
     const ratingTone = (label) => {
@@ -68,9 +68,7 @@
       if (age == null) return undefined;
       if (age >= 18) return 'adult';
       if (age >= 16) return 'mature';
-      if (age >= 12) return 'teen';
-      if (age >= 10) return 'older';
-      return 'everyone';
+      return undefined;
     };
 
     /** The box's descriptors (Blood and Gore, In-Game Purchases...), for the chip's tooltip. */
@@ -109,17 +107,10 @@
      *                 the link's "View all 78" label, else the block's "Includes 78 ..." title.
      *   Points Shop   any store.steampowered.com/points/shop/app/<id> link; the chip opens the
      *                 game's shop page, not the item the link names.
-     * Each chip opens its link. Steam's block is hidden while the chip shows: the outermost
-     * wrapper that holds nothing but that block, below the column.
+     * Each chip opens its link.
      */
-    const COLUMN = '.rightcol, .leftcol, .game_meta_data, .page_content, body';
-    const blockOf = (link) => {
-      let box = link.closest('.block') ?? link;
-      while (box.parentElement && !box.parentElement.matches(COLUMN) && box.parentElement.childElementCount === 1) box = box.parentElement;
-      return box;
-    };
-    // Steam can render a block more than once (its responsive layout keeps a second copy), so
-    // every copy is hidden; the first one supplies the chip.
+    // Steam can render a block more than once (its responsive layout keeps a second copy): the
+    // first one supplies the chip.
     const steamLinks = (selector) => [...document.querySelectorAll(selector)].filter((node) => !dom.isOwn(node));
     const countIn = (value) => Number(/\d[\d.,\s]*/.exec(value ?? '')?.[0].replace(/\D/g, '')) || 0;
 
@@ -127,20 +118,19 @@
     const readAchievements = () => {
       const links = steamLinks(ACHIEVEMENTS_LINK);
       const classic = document.getElementById('achievement_block');
-      const boxes = [...new Set([...links.map(blockOf), classic].filter(Boolean))];
-      if (!boxes.length) return null;
+      if (!links.length && !classic) return null;
       const link = links[0];
       const count =
         links.map((node) => countIn(node.getAttribute('aria-label')) || countIn(text(node))).find(Boolean) ||
         countIn(text(classic?.querySelector('.block_title')));
-      return { boxes, count, href: link?.href ?? `https://steamcommunity.com/stats/${appId}/achievements/` };
+      return { count, href: link?.href ?? `https://steamcommunity.com/stats/${appId}/achievements/` };
     };
 
     const POINTS_LINK = `a[href*="/points/shop/app/${appId}"]`;
     const readPoints = () => {
       const links = steamLinks(POINTS_LINK);
       // Steam's links open single items (.../app/<id>/reward/...); the chip opens the game's shop.
-      return links.length ? { boxes: [...new Set(links.map(blockOf))], href: `https://store.steampowered.com/points/shop/app/${appId}` } : null;
+      return links.length ? { href: `https://store.steampowered.com/points/shop/app/${appId}` } : null;
     };
 
     /* ---------- Chips that open Steam's block in a dialog ---------- */
@@ -172,9 +162,9 @@
      * "Early Access Game" or "Coming Soon To Early Access", a subtitle and a note; .devnotes with
      * "What the developers have to say" and their answers in #devnotes_expander, cut short by an
      * inline max-height until Read more). The chip, labelled with the h2, opens the block whole
-     * (showCopy; app/hero.css .se-app-ea). Steam's block is hidden while the chip shows.
-     * Steam's bug-report banner (div.early_access_banner: a bug picture, a p, and an a.btn_medium
-     * to the discussion boards) goes too: its line and link end the dialog.
+     * (showCopy; app/hero.css .se-app-ea). Steam's bug-report banner (div.early_access_banner: a
+     * bug picture, a p, and an a.btn_medium to the discussion boards): its line and link end the
+     * dialog.
      */
     const readEarlyAccess = () => {
       const box = document.getElementById('earlyAccessHeader');
@@ -182,7 +172,7 @@
       const banner = document.querySelector('.early_access_banner');
       const report = banner?.querySelector('a[href]');
       return label && canDialog()
-        ? { box, label, banner, report: report && { line: text(banner.querySelector('p')), link: text(report), href: report.href } }
+        ? { box, label, report: report && { line: text(banner.querySelector('p')), link: text(report), href: report.href } }
         : null;
     };
 
@@ -203,7 +193,7 @@
      * div.game_area_description > h2, a p introducing it and a p > i with their words, alone in
      * a .game_page_autocollapse_ctn in the page column. Steam gives every one the same id
      * (game_area_content_descriptors), so all are read, not the first. A chip each, labelled
-     * with its h2, opens it (showCopy; app/hero.css .se-app-note); its wrapper is hidden.
+     * with its h2, opens it (showCopy; app/hero.css .se-app-note).
      */
     const readNotes = () =>
       canDialog()
@@ -218,13 +208,10 @@
     };
 
     return {
-      ratingBox,
       readRating,
       ratingTone,
       readDescriptors,
-      metaScore,
       readMetacritic,
-      blockOf,
       readAchievements,
       readPoints,
       readEarlyAccess,

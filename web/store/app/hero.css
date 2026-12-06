@@ -153,12 +153,6 @@ html.se-app-hero-on .apphub_OtherSiteInfo {
 
 /* ---------- Share / Embed / Report (app/hero.js), round glass icons before Community Hub ---------- */
 
-/* Steam's row in the right column, which ours click. */
-/* !important: display can come inline from Steam's markup or scripts */
-html.se-app-hero-on [data-se-tools-source] {
-  display: none !important;
-}
-
 .se-app-hero__tools {
   display: flex;
   gap: var(--se-space-2);
@@ -384,8 +378,9 @@ html.se-app-hero-on .apphub_OtherSiteInfo > a > span {
 
 /* ---------- Chips ---------- */
 
-/* Up to three rows: the franchise, the top tags, then the game's standing (release date, reviews,
-   Metacritic, Deck, age rating...). */
+/* The row under the name: the game's standing (reviews, Metacritic, Deck, age rating...). The
+   release date is the credits line's (app/hero.js); the buttons are the bar along the hero's foot
+   (app/summary-actions.css). */
 .se-app-hero__chips {
   display: flex;
   flex-direction: column;
@@ -410,8 +405,7 @@ html.se-app-hero-on .apphub_OtherSiteInfo > a > span {
   height: 28px;
   padding: 0 var(--se-space-3);
   border-radius: var(--se-radius-control);
-  background: var(--se-glass-chip);
-  box-shadow: var(--se-edge-glass);
+  background: var(--se-glass-chip); /* frosted: the art behind can be light (the review chip too, below) */
   backdrop-filter: var(--se-blur-chip);
   color: var(--se-text-dim) !important;
   font-size: var(--se-fs-sm);
@@ -423,42 +417,33 @@ html.se-app-hero-on .apphub_OtherSiteInfo > a > span {
 
 /* !important: another rule in this file sets color with !important */
 a.se-app-hero__chip:hover {
-  background: var(--se-glass-btn-hover);
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
   color: var(--se-text) !important;
 }
 
-/* Review summary and Deck status take their tone's colour. */
+/* The review score (shared/ui.css .se-review) on the hero's art: the chips' frosted ground. */
+html.se-store .se-app-hero .se-review {
+  background: var(--se-glass-chip);
+  backdrop-filter: var(--se-blur-chip);
+}
+
+/* Deck status, Metacritic and the other toned chips: their tone's colour on the chips' one
+   background, as the review score beside them. */
 /* !important: another rule in this file sets color with !important */
 .se-app-hero__chip[data-se-tone] {
   --tone: var(--se-text-dim);
-  background: color-mix(in srgb, var(--tone) 14%, var(--se-glass-chip));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 32%, transparent);
   color: var(--tone) !important;
   font-weight: 700;
 }
 
-.se-app-hero__chip[data-se-tone="positive"] { --tone: var(--se-review-positive); }
 
-/* The release date, after a calendar (app/hero.js: its own chip, first in the row) */
-.se-app-hero__chip[data-se-kind="release"] {
-  color: var(--se-text) !important; /* the chip's own colour is !important (above) */
-}
-
-.se-app-hero__chip[data-se-kind="release"]::before {
-  content: "";
-  flex: none;
-  width: var(--se-icon-sm);
-  height: var(--se-icon-sm);
-  background: currentColor;
-  -webkit-mask: var(--se-icon-calendar) center / contain no-repeat;
-  mask: var(--se-icon-calendar) center / contain no-repeat;
-}
 .se-app-hero__chip[data-se-kind="metacritic"][data-se-tone="positive"] { --tone: var(--se-cart); }
 
-/* Age rating: by the youngest age it allows (app/hero-chips.js ratingTone). */
-.se-app-hero__chip[data-se-tone="everyone"] { --tone: var(--se-cart); }
-.se-app-hero__chip[data-se-tone="older"] { --tone: var(--se-accent-hover); }
-.se-app-hero__chip[data-se-tone="teen"] { --tone: var(--se-gold); }
+/* Age rating: plain text, but toned once it limits who may play (app/hero-chips.js ratingTone);
+   gold is the achievements'. */
 .se-app-hero__chip[data-se-tone="mature"] { --tone: color-mix(in srgb, var(--se-gold) 45%, var(--se-danger)); }
 .se-app-hero__chip[data-se-tone="adult"] { --tone: var(--se-danger); }
 .se-app-hero__chip[data-se-tone="mixed"],
@@ -467,18 +452,8 @@ a.se-app-hero__chip:hover {
 .se-app-hero__chip[data-se-tone="unsupported"] { --tone: var(--se-danger); }
 .se-app-hero__chip[data-se-tone="verified"] { --tone: var(--se-cart); }
 .se-app-hero__chip[data-se-tone="achievements"] { --tone: var(--se-gold); }
-.se-app-hero__chip[data-se-tone="points"] { --tone: var(--se-gold); }
 .se-app-hero__chip[data-se-tone="early-access"] { --tone: var(--se-accent-hover); }
 
-a.se-app-hero__chip[data-se-tone]:hover {
-  background: color-mix(in srgb, var(--tone) 24%, var(--se-glass-chip));
-}
-
-/* Steam's Deck section: the chip shows its status and opens its details (app/hero.js). */
-/* !important: display can come inline from Steam's markup or scripts */
-html.se-app-hero-on [data-se-deck-source] {
-  display: none !important;
-}
 
 /* A chip that opens something (the Deck chip): a button dressed as the link chips. */
 button.se-app-hero__chip {
@@ -491,35 +466,64 @@ button.se-app-hero__chip {
 
 /* !important: another rule in this file sets color with !important */
 button.se-app-hero__chip:hover {
-  background: var(--se-glass-btn-hover);
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
   color: var(--se-text) !important;
 }
 
 /* !important: another rule in this file sets color with !important */
 button.se-app-hero__chip[data-se-tone]:hover {
-  background: color-mix(in srgb, var(--tone) 24%, var(--se-glass-chip));
   color: var(--tone) !important;
 }
 
-/* Steam's age rating, Metacritic, achievements, Points Shop and franchise boxes: their chips
-   show them (app/hero.js). */
-/* !important: display can come inline from Steam's markup or scripts */
-html.se-app-hero-on [data-se-chip-source] {
-  display: none !important;
+/* A live broadcast (app/hero.js): above the credits line, a pulsing dot, "LIVE · <Steam's title>" */
+button.se-app-hero__live {
+  max-width: 100%;
+  color: var(--se-white) !important; /* !important: the chip's colour rule above */
+  font-size: var(--se-fs-xs);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
 }
 
-/* The same blocks before app/hero.js reaches them (Steam renders them late, in React): the
-   panel that directly holds the achievements or Points Shop link. */
-/* !important: another rule in this file sets display with !important */
-html.se-app-hero-on .game_meta_data div:has(> a[href*="steamcommunity.com/achievements/"]),
-html.se-app-hero-on .game_meta_data div:has(> a[href*="/points/shop/app/"]) {
-  display: none !important;
+.se-app-hero__live-word {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--se-space-2);
 }
 
-/* Franchise chip: its own row above the tags. */
-/* !important: another rule in this file sets color with !important */
-.se-app-hero__chip[data-se-kind="franchise"] {
-  color: var(--se-text) !important;
+.se-app-hero__live-word::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--se-live);
+  box-shadow: 0 0 8px var(--se-live);
+  animation: se-pulse var(--se-dur-pulse) var(--se-ease) infinite;
+}
+
+.se-app-hero__live-title {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--se-text-dim);
+  text-overflow: ellipsis;
+}
+
+.se-app-hero__live-title:empty {
+  display: none;
+}
+
+.se-app-hero__live-title::before {
+  content: "·";
+  margin-inline-end: var(--se-space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .se-app-hero__live-word::before {
+    animation: none;
+  }
 }
 
 /* ---------- Steam's dialog, opened by a hero chip (app/hero-chips.js showCopy) ----------

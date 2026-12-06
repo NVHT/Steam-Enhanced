@@ -1,7 +1,7 @@
 /*
  * The game page's trailers, read from and played through Steam's own React media carousel
  * (.gamehighlight_desktopcarousel), for app/summary.js's trailer tiles. The player itself is
- * kept off the layout by app/about.css and only shown through its fullscreen view.
+ * kept off the layout by app/steam-player.css and only shown through its fullscreen view.
  *
  * The carousel is two wrapper divs around: the player (the one element with [popover], which
  * is also Steam's fullscreen "Trailers & Screenshots" overlay), hidden panels, and the
@@ -126,7 +126,7 @@
 
   /**
    * Open Steam's overlay, select trailer `index` in it, and start it playing. The overlay opens
-   * first: app/about.js pauses any play that starts while it is closed, and Steam starts loading
+   * first: app/steam-player.js pauses any play that starts while it is closed, and Steam starts loading
    * a trailer the moment it is selected, so selecting first left its stream paused mid-load
    * (stuck at 0:00 behind Steam's spinner).
    */

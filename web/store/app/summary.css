@@ -40,7 +40,7 @@ html.se-app-summary-on .page_top_area > .game_media_and_summary_ctn {
  */
 html.se-app-summary-on {
   --se-app-hero-foot: 52px; /* app/hero.css .se-app-hero bottom padding */
-  --se-app-actions-gap: 22px;
+  --se-app-actions-gap: var(--se-space-4); /* the chips to the action bar: one block under the title */
 }
 
 html.se-app-summary-on .se-app-hero {
@@ -84,14 +84,15 @@ html.se-app-summary-on .queue_and_playtime #queueCtn {
 html.se-app-summary-on .queue_and_playtime > [data-se-actions] {
   order: -1;
   position: relative;
-  z-index: var(--se-z-raised);
-  width: auto !important;
+  z-index: var(--se-z-flyout); /* its menus open over the strip below, whose raised parts came later */
+  box-sizing: border-box;
+  width: var(--se-page-width) !important; /* the action bar runs the page column (app/summary-actions.css) */
   margin: calc(-1 * (var(--se-app-hero-foot) + var(--se-app-actions-h, var(--se-space-7)))) auto var(--se-app-hero-foot) !important;
 }
 
 /* ---------- An owned game: library banner, Play / stats, review form ----------
- * Moved by app/summary.js to the top of the user reviews section ([data-se-owned-part]); where
- * a page has no reviews section they stay after the strip.
+ * Where Steam puts them (.queue_and_playtime, laid out as the strip's siblings): after the strip,
+ * above the media ([data-se-owned-part], app/summary.js).
  */
 
 html.se-app-summary-on [data-se-owned-part] {
@@ -315,28 +316,18 @@ html.se-app-summary-on [data-se-owned-part] input[type="checkbox"] {
 }
 
 /* ---------- Highlights (left column, under the overview: app/highlights.js) ----------
- * The latest news and a curator you follow, side by side, flat on the strip (one alone takes
- * the row). Steam's own sections further down are hidden while their card shows.
+ * The latest news, flat on the strip. Steam's own section further down stays.
  */
-html.se-app-summary-on [data-se-highlights-source] {
-  display: none !important;
-}
 
 .se-app-highlights {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--se-space-6);
-}
-
-.se-app-highlights[data-se-count="1"] {
-  grid-template-columns: minmax(0, 1fr);
 }
 
 .se-app-highlights[hidden] {
   display: none;
 }
 
-/* Flat on the strip, no card: the thumbnail or avatar beside the text; hover lifts the title. */
+/* Flat on the strip, no card: the thumbnail beside the text; hover lifts the title. */
 .se-app-highlight {
   display: flex;
   align-items: center;
@@ -352,13 +343,11 @@ html.se-app-summary-on [data-se-highlights-source] {
   outline-offset: 4px;
 }
 
-a.se-app-highlight .se-app-highlight__title,
-a.se-app-highlight .se-app-highlight__quote {
+a.se-app-highlight .se-app-highlight__title {
   transition: color var(--se-dur);
 }
 
-a.se-app-highlight:hover .se-app-highlight__title,
-a.se-app-highlight:hover .se-app-highlight__quote {
+a.se-app-highlight:hover .se-app-highlight__title {
   color: var(--se-accent-hover);
 }
 
@@ -367,15 +356,6 @@ a.se-app-highlight:hover .se-app-highlight__quote {
   width: 112px;
   aspect-ratio: 16 / 9;
   border-radius: var(--se-radius-sm);
-  object-fit: cover;
-  background: var(--se-surface-2);
-}
-
-.se-app-highlight__avatar {
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--se-radius-md);
   object-fit: cover;
   background: var(--se-surface-2);
 }
@@ -401,16 +381,6 @@ a.se-app-highlight:hover .se-app-highlight__quote {
   font-size: var(--se-fs-md);
   font-weight: 700;
   line-height: 1.35;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-.se-app-highlight__quote {
-  overflow: hidden;
-  color: var(--se-text);
-  font-size: var(--se-fs-base);
-  line-height: 1.45;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -493,4 +463,117 @@ a.se-app-highlight:hover .se-app-highlight__quote {
   left: 0;
   bottom: 0;
   z-index: var(--se-z-raised);
+}
+
+/* ---------- Live broadcast (Steam's React bar, #broadcast) ----------
+ * Folded, the bar is hidden: the hero's LIVE chip stands for it (app/hero.js) and opens the player.
+ * Open, it heads the player above the media: one chip, a pulsing dot, "LIVE · Now broadcasting: …",
+ * then Steam's buttons as icons (broadcast settings, only while folded; show or hide the player). Its stable classes (.broadcast_brd_ctn_trgt, .bordered_title_trgt) hold the
+ * parts in a fixed order. !important throughout: Steam's broadcast_embeddable and
+ * salestoreitemutils chunks style the same boxes at equal weight and load after the theme. */
+html.se-app-hero-on #broadcast:not(:has(.KcqUD5hkzyk-)) {
+  display: none !important; /* !important: Steam's page_content display */
+}
+
+html.se-store-app #broadcast .broadcast_brd_ctn_trgt {
+  padding: var(--se-space-3) 0 !important;
+  background: none !important;
+  text-align: center !important;
+}
+
+html.se-store-app #broadcast .bordered_title_trgt {
+  display: inline-flex !important;
+  align-items: center;
+  gap: var(--se-space-2);
+  box-sizing: border-box;
+  max-width: 100%;
+  height: var(--se-chip-h);
+  padding: 0 var(--se-space-2) 0 var(--se-space-3) !important;
+  color: var(--se-white) !important;
+  font-size: var(--se-fs-sm) !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase;
+}
+
+/* "Live": a red dot and the word, no pill of its own */
+html.se-store-app #broadcast .bordered_title_trgt > :first-child {
+  display: inline-flex !important;
+  align-items: center;
+  gap: var(--se-space-2);
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  font-size: inherit !important;
+  line-height: 1 !important;
+}
+
+html.se-store-app #broadcast .bordered_title_trgt > :first-child::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--se-live);
+  box-shadow: 0 0 8px var(--se-live);
+  animation: se-pulse var(--se-dur-pulse) var(--se-ease) infinite;
+}
+
+/* The title, after a dot */
+html.se-store-app #broadcast .bordered_title_trgt > :nth-child(2) {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--se-text-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html.se-store-app #broadcast .bordered_title_trgt > :nth-child(2)::before {
+  content: "·";
+  margin-inline-end: var(--se-space-2);
+}
+
+/* The buttons: icon buttons inside the chip */
+html.se-store-app #broadcast .bordered_title_trgt > :nth-child(3) {
+  display: flex !important;
+  float: none !important;
+  gap: var(--se-space-1);
+}
+
+html.se-store-app #broadcast .bordered_title_trgt > :nth-child(3) .tool-tip-source > div {
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: var(--se-radius-sm);
+  background: var(--se-text-dim) !important;
+  cursor: pointer;
+  -webkit-mask: var(--se-icon-eye) center / 16px no-repeat;
+  mask: var(--se-icon-eye) center / 16px no-repeat;
+  transition: background-color var(--se-dur);
+}
+
+html.se-store-app #broadcast .bordered_title_trgt > :nth-child(3) .tool-tip-source > div:hover {
+  background: var(--se-white) !important;
+}
+
+/* Broadcast settings (Steam's gear, while folded); the player shown: hide it. As heavy as the
+   buttons' rule above, after it. */
+html.se-store-app #broadcast .bordered_title_trgt > :nth-child(3) .tool-tip-source > .Ku3ORKocBrQ- {
+  -webkit-mask-image: var(--se-icon-settings);
+  mask-image: var(--se-icon-settings);
+}
+
+html.se-store-app #broadcast .bordered_title_trgt > :nth-child(3) .tool-tip-source > .KcqUD5hkzyk- {
+  -webkit-mask-image: var(--se-icon-eye-off);
+  mask-image: var(--se-icon-eye-off);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.se-store-app #broadcast .bordered_title_trgt > :first-child::before {
+    animation: none;
+  }
 }
