@@ -1,0 +1,109 @@
+/*
+ * A bundle's or package's page (/bundle/<id>, /sub/<id>): the name, the header art, the items it
+ * holds and the purchase box. Steam's layout, the theme's look:
+ *
+ *   - Page: the theme's page colour, the name as a page heading, the header art rounded on a
+ *     plain surface (Steam's blurred dark band out).
+ *   - Items: each a row on hover, its capsule rounded, the name in the theme's type, its price
+ *     the shared chip (shared/purchase.js tags them with the purchase box's).
+ *   - The purchase box and the totals: shared/purchase.css.
+ *
+ * Classes are Steam's (SteamTracking: store.steampowered.com/public/css/v6/game.css, store.css).
+ * Rules use html.se-store-package:not(#se-none) for ID-level weight over Steam's sheets.
+ */
+
+/* ---------- Page ---------- */
+
+html.se-store-package:not(#se-none) body {
+  background: var(--se-bg);
+}
+
+html.se-store-package:not(#se-none) .pageheader,
+html.se-store-package:not(#se-none) .apphub_AppName {
+  color: var(--se-text-strong);
+  font: var(--se-type-heading-lg);
+  letter-spacing: 0;
+  text-shadow: none;
+}
+
+html.se-store-package:not(#se-none) .breadcrumbs,
+html.se-store-package:not(#se-none) .breadcrumbs a {
+  color: var(--se-text-faint);
+  font: var(--se-type-small);
+  text-decoration: none;
+}
+
+html.se-store-package:not(#se-none) .breadcrumbs a:hover {
+  color: var(--se-text);
+}
+
+/* Header art */
+html.se-store-package:not(#se-none) #package_header_container {
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--se-card-radius);
+  background: var(--se-card-bg);
+  box-shadow: var(--se-card-edge);
+  backdrop-filter: none;
+}
+
+html.se-store-package:not(#se-none) img.package_header {
+  display: block;
+}
+
+html.se-store-package:not(#se-none) .bundle_label {
+  color: var(--se-accent);
+  font: var(--se-type-title);
+}
+
+html.se-store-package:not(#se-none) .bundle_label .bundle_label_tooltip {
+  color: var(--se-text-faint);
+  font: var(--se-type-small);
+}
+
+/* ---------- Items ---------- */
+
+html.se-store-package:not(#se-none) .tab_item {
+  border-radius: var(--se-radius-lg);
+  background: transparent;
+  transition: background-color var(--se-dur);
+}
+
+html.se-store-package:not(#se-none) .tab_item:hover {
+  background: var(--se-surface-2);
+}
+
+html.se-store-package:not(#se-none) .tab_item_cap,
+html.se-store-package:not(#se-none) .tab_item_overlay img {
+  overflow: hidden;
+  border-radius: var(--se-radius-md);
+}
+
+html.se-store-package:not(#se-none) .tab_item_overlay img {
+  border: 0;
+}
+
+html.se-store-package:not(#se-none) .tab_item_name {
+  color: var(--se-text);
+  font: var(--se-type-title);
+}
+
+html.se-store-package:not(#se-none) .tab_item_details,
+html.se-store-package:not(#se-none) .tab_item_top_tags {
+  color: var(--se-text-faint);
+  font: var(--se-type-small);
+}
+
+/* A set's item you already own: struck through, faint */
+html.se-store-package:not(#se-none) .bundle_package_item.complete_the_set .tab_item.ds_owned .discount_final_price {
+  color: var(--se-text-faint);
+}
+
+/* ---------- The side column (details, languages) ---------- */
+
+html.se-store-package:not(#se-none) .package_info_block,
+html.se-store-package:not(#se-none) .package_info_block_content {
+  border-radius: var(--se-card-radius);
+  background: var(--se-card-bg);
+  color: var(--se-text-muted);
+}

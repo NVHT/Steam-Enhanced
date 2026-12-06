@@ -20,7 +20,7 @@
  * ========================================================================== */
 /* !important: Steam's own rules (game_mob.css, salesectionfactory.css) set background at equal or
    higher weight; the theme's shared rules (web/store/awards/results.css, web/store/charts/page.css,
-   web/store/dlc/page.css) set background, border-radius, box-shadow with !important */
+   web/store/creator/page.css) set background, border-radius, box-shadow with !important */
 html.se-store-charts:not(#se-none) .eyc4VnVmsCc-,
 html.se-store-charts:not(#se-none) .NBN-f1mBrso-,
 html.se-store-charts:not(#se-none) .RSXs4rVtOK8-,
@@ -38,10 +38,17 @@ html.se-store:not(#se-none) ._8Wp5WbqAbJA-.K2PjXmYWvSg-,
 html.se-store:not(#se-none) .-hv44tztogk-,
 html.se-store-labs:not(#se-none) .labs-content .capsule,
 html.se-store-labs:not(#se-none) .labs-content .right-column-box,
-html.se-store-dlc:not(#se-none) .curator_featured > .focus,
-html.se-store-dlc:not(#se-none) #filtertags_container,
-html.se-store-dlc:not(#se-none) #client_filter,
-html.se-store-dlc:not(#se-none) #RecommendationsRows .recommendation,
+html.se-store-creator:not(#se-none) .curator_featured > .focus,
+html.se-store-creator:not(#se-none) #filtertags_container,
+html.se-store-creator:not(#se-none) #client_filter,
+html.se-store-creator:not(#se-none) #RecommendationsRows .recommendation,
+html.se-store-app:not(#se-none) .game_area_purchase_game,
+html.se-store-app:not(#se-none) .package_totals_area,
+html.se-store-package:not(#se-none) .game_area_purchase_game,
+html.se-store-package:not(#se-none) .package_totals_area,
+html.se-store-curators:not(#se-none) .most_recommended .steam_curator_recommendation,
+html.se-store-curators:not(#se-none) .curator_page_button,
+html.se-store-curators:not(#se-none) .not_signed_in,
 html.se-store-wishlist:not(#se-none) [data-se-wl="bar"],
 html.se-store-wishlist:not(#se-none) [data-se-wl="card"],
 html.se-store-search:not(#se-none) .searchbar:not(#se-none),
@@ -71,7 +78,7 @@ html.se-store:not(#se-none) .oQJ4ZJN3E6g-,
 html.se-store:not(#se-none) .b1ZLfKTPdqk-,
 html.se-store:not(#se-none) .sT2QLMTaLYc-,
 html.se-store:not(#se-none) .DfVfulWxy6w-,
-html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options_tooltip,
+html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options_tooltip,
 html.se-store:not(#se-none) .l39SV-qhMqE-,
 html.se-store:not(#se-none) .JFSzUCtMXFw-,
 html.se-store-wishlist:not(#se-none) [data-se-wl="menu"],
@@ -122,21 +129,21 @@ html.se-store:not(#se-none) .DfVfulWxy6w- .HVVNV2EsOwg- {
  * menu rows. Members move the button where their capsule's corner is.
  * ========================================================================== */
 
-html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options {
+html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options {
   top: var(--se-space-2);
   inset-inline-end: var(--se-space-2);
   padding: 0;
 }
 
-html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) *:hover > .ds_options,
-html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_hover.ds_options {
+html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) *:hover > .ds_options,
+html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_hover.ds_options {
   inset-inline-end: var(--se-space-2);
 }
 
 /* Menus: the options menu, the newer store build's dropdown / context menus (.l39SV-qhMqE-,
    rows ._3YQBiPw99ow-, the highlighted row .bXBe68p03Eg-) and React's context menu (a React
    tile's "•••": .JFSzUCtMXFw-, rows ._76JQCA2LSJ0-, the highlighted row ._1Zkw8Hwe0PE-). */
-html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options_tooltip,
+html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options_tooltip,
 html.se-store:not(#se-none) .l39SV-qhMqE-,
 html.se-store:not(#se-none) .JFSzUCtMXFw-,
 html.se-store-search:not(#se-none) #sort_by_droplist {
@@ -144,7 +151,7 @@ html.se-store-search:not(#se-none) #sort_by_droplist {
   color: var(--se-text-dim);
 }
 
-html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options_tooltip > .option,
+html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options_tooltip > .option,
 html.se-store:not(#se-none) .l39SV-qhMqE- ._3YQBiPw99ow-,
 html.se-store:not(#se-none) .JFSzUCtMXFw- ._76JQCA2LSJ0-,
 html.se-store-search:not(#se-none) #sort_by_droplist a {
@@ -158,7 +165,7 @@ html.se-store-search:not(#se-none) #sort_by_droplist a {
   font-weight: 500;
 }
 
-html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options_tooltip > .option:hover,
+html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options_tooltip > .option:hover,
 html.se-store:not(#se-none) .l39SV-qhMqE- ._3YQBiPw99ow-:is(:hover, .bXBe68p03Eg-),
 html.se-store:not(#se-none) .JFSzUCtMXFw- ._76JQCA2LSJ0-:not(.disabled):is(:hover, ._1Zkw8Hwe0PE-),
 html.se-store-search:not(#se-none) #sort_by_droplist a:is(:hover, .active) {
@@ -169,7 +176,7 @@ html.se-store-search:not(#se-none) #sort_by_droplist a:is(:hover, .active) {
   color: var(--se-white);
 }
 
-html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options_tooltip > .option:active,
+html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options_tooltip > .option:active,
 html.se-store:not(#se-none) .l39SV-qhMqE- ._3YQBiPw99ow-:active,
 html.se-store:not(#se-none) .JFSzUCtMXFw- ._76JQCA2LSJ0-:not(.disabled):active,
 html.se-store-search:not(#se-none) #sort_by_droplist a:active {

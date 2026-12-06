@@ -21,7 +21,16 @@
  *   calendar/   Your Personal Calendar (/personalcalendar)
  *   recommender/ Interactive Recommender (/recommender/)
  *   labs/       Steam Labs (/labs/)
- *   dlc/        DLC hub of a game (/dlc/<appid>/...)
+ *   curators/   Curators home (/curators/)
+ *   giftcards/  Steam gift cards (/digitalgiftcards/...)
+ *   itemstore/  A game's item store (/itemstore/<appid>/...)
+ *   about/      About Steam, the download page (/about/)
+ *   hwsurvey/   Steam Hardware & Software Survey (/hwsurvey/...)
+ *   stats/      Steam & Game Stats (/stats/...)
+ *   package/    A bundle's or package's page (/bundle/<id>, /sub/<id>); its purchase box is
+ *               shared/purchase.*, which a game's page loads too
+ *   creator/    Steam's curator template: a curator's page (/curator/<id>), a developer's,
+ *               publisher's or franchise's, a game's DLC hub (/dlc/<appid>/...)
  *   agecheck/   Age check gate (/agecheck/app|sub|bundle/<id>)
  *   cart/       Shopping cart (/cart/)
  *   wishlist/   Wishlist (/wishlist/id/<name>/, /wishlist/profiles/<steamid>/)
@@ -56,7 +65,14 @@
       calendar: { test: (path) => /^\/personalcalendar\/?$/i.test(path), root: 'se-store-calendar' },
       recommender: { test: (path) => /^\/recommender\/?$/i.test(path), root: 'se-store-recommender' },
       labs: { test: (path) => /^\/labs\/?$/i.test(path), root: 'se-store-labs' },
-      dlc: { test: (path) => /^\/dlc\/\d+(?:\/|$)/i.test(path), root: 'se-store-dlc' },
+      package: { test: (path) => /^\/(?:bundle|sub)\/\d+(?:\/|$)/i.test(path), root: 'se-store-package' },
+      giftcards: { test: (path) => /^\/digitalgiftcards(?:\/|$)/i.test(path), root: 'se-store-giftcards' },
+      itemstore: { test: (path) => /^\/itemstore\/\d+(?:\/|$)/i.test(path), root: 'se-store-itemstore' },
+      about: { test: (path) => /^\/about\/?$/i.test(path), root: 'se-store-about' },
+      hwsurvey: { test: (path) => /^\/hwsurvey(?:\/|$)/i.test(path), root: 'se-store-hwsurvey' },
+      stats: { test: (path) => /^\/stats(?:\/|$)/i.test(path), root: 'se-store-stats' },
+      curators: { test: (path) => /^\/curators\/?$/i.test(path), root: 'se-store-curators' },
+      creator: { test: (path) => /^\/(?:dlc\/\d+|curator\/\d+|developer\/[^/]+|publisher\/[^/]+|franchise\/[^/]+)(?:\/|$)/i.test(path), root: 'se-store-creator' },
       agecheck: { test: (path) => /^\/agecheck\/(?:app|sub|bundle)\/\d+(?:\/|$)/i.test(path), root: 'se-store-agecheck' },
       cart: { test: (path) => /^\/cart\/?$/i.test(path), root: 'se-store-cart' },
       search: { test: (path) => /^\/search\/?$/i.test(path), root: 'se-store-search' },
@@ -124,9 +140,17 @@
       { css: 'calendar/page.css', js: 'calendar/page.js', on: ['calendar'] },
       { css: 'recommender/page.css', js: 'recommender/page.js', on: ['recommender'] },
       { css: 'labs/page.css', js: 'labs/page.js', on: ['labs'] },
-      { css: 'dlc/page.css', js: 'dlc/page.js', on: ['dlc'] },
-      { css: 'dlc/featured.css', on: ['dlc'] },
-      { css: 'dlc/browse.css', on: ['dlc'] },
+      { css: 'shared/purchase.css', js: 'shared/purchase.js', on: ['app', 'package'] },
+      { css: 'package/page.css', on: ['package'] },
+      { css: 'curators/page.css', js: 'curators/page.js', on: ['curators'] },
+      { css: 'giftcards/page.css', on: ['giftcards'] },
+      { css: 'itemstore/page.css', on: ['itemstore'] },
+      { css: 'about/page.css', on: ['about'] },
+      { css: 'hwsurvey/page.css', on: ['hwsurvey'] },
+      { css: 'stats/page.css', on: ['stats'] },
+      { css: 'creator/page.css', js: 'creator/page.js', on: ['creator'] },
+      { css: 'creator/featured.css', on: ['creator'] },
+      { css: 'creator/browse.css', on: ['creator'] },
       { css: 'agecheck/page.css', js: 'agecheck/page.js', on: ['agecheck'] },
       { css: 'cart/page.css', js: 'cart/page.js', on: ['cart'] },
       { js: 'wishlist/data.js', on: ['wishlist'] },

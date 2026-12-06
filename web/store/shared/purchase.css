@@ -1,0 +1,115 @@
+/*
+ * Purchase boxes (#game_area_purchase: "Buy <game>", each edition, bundle and package): one look
+ * on every page that sells, a game's page and a bundle's or package's (package/). The box is the
+ * store's card (shared/ui.css), Add to Cart the primary button (shared/ui-buttons.css), each
+ * price the shared chip (tagged by shared/purchase.js). Steam's layout stays: the title, the
+ * contents line, the strip of included games and the action bar along the box's foot.
+ *
+ * Classes are Steam's (SteamTracking: store.steampowered.com/public/css/v6/game.css).
+ */
+
+html.se-store-app:not(#se-none) .game_area_purchase_game h1,
+html.se-store-package:not(#se-none) .game_area_purchase_game h1 {
+  color: var(--se-text-strong);
+  font: var(--se-type-title-lg);
+}
+
+html.se-store-app:not(#se-none) .game_area_purchase_game p.package_contents,
+html.se-store-package:not(#se-none) .game_area_purchase_game p.package_contents {
+  color: var(--se-text-muted);
+  font: var(--se-type-body);
+}
+
+html.se-store-app:not(#se-none) .game_area_purchase_game p.package_contents a,
+html.se-store-package:not(#se-none) .game_area_purchase_game p.package_contents a {
+  color: var(--se-text);
+}
+
+/* "Bundle info" and the bold highlights in a bundle's box */
+html.se-store-app:not(#se-none) .game_area_purchase_game_wrapper.bundle .bundleTag,
+html.se-store-app:not(#se-none) .game_area_purchase_game_wrapper.bundle .game_area_purchase_game b,
+html.se-store-package:not(#se-none) .game_area_purchase_game_wrapper.bundle .bundleTag,
+html.se-store-package:not(#se-none) .game_area_purchase_game_wrapper.bundle .game_area_purchase_game b {
+  color: var(--se-accent);
+}
+
+/* The strip of included games */
+html.se-store-app:not(#se-none) .game_area_purchase_game div.package_contents_capsules_ctn,
+html.se-store-package:not(#se-none) .game_area_purchase_game div.package_contents_capsules_ctn {
+  border-radius: var(--se-radius-md);
+  background: var(--se-surface-2);
+}
+
+html.se-store-app:not(#se-none) div.package_contents_capsule a,
+html.se-store-package:not(#se-none) div.package_contents_capsule a {
+  border-radius: var(--se-radius-sm);
+}
+
+html.se-store-app:not(#se-none) .game_area_purchase_game div.package_contents_capsules.package_contents_collapsed::after,
+html.se-store-package:not(#se-none) .game_area_purchase_game div.package_contents_capsules.package_contents_collapsed::after {
+  background: linear-gradient(to right, transparent 90%, var(--se-surface-2));
+}
+
+/* The action bar: Steam's black strip goes, the price chip and the button sit side by side */
+html.se-store-app:not(#se-none) .game_purchase_action_bg,
+html.se-store-app:not(#se-none) .game_purchase_action_qty,
+html.se-store-package:not(#se-none) .game_purchase_action_bg,
+html.se-store-package:not(#se-none) .game_purchase_action_qty {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--se-space-2);
+  height: auto;
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+html.se-store-app:not(#se-none) .game_purchase_action_bg > *,
+html.se-store-package:not(#se-none) .game_purchase_action_bg > * {
+  margin: 0;
+}
+
+/* Steam's bitmap corners on the Add to Cart button */
+html.se-store-app:not(#se-none) .btn_addtocart .btn_addtocart_left,
+html.se-store-app:not(#se-none) .btn_addtocart .btn_addtocart_right,
+html.se-store-package:not(#se-none) .btn_addtocart .btn_addtocart_left,
+html.se-store-package:not(#se-none) .btn_addtocart .btn_addtocart_right {
+  display: none;
+}
+
+/* ---------- A bundle's totals (price of the items, the bundle discount, your cost) ---------- */
+
+html.se-store-app:not(#se-none) .package_totals_area,
+html.se-store-package:not(#se-none) .package_totals_area {
+  padding: var(--se-space-4) var(--se-space-5);
+  color: var(--se-text-muted);
+  font: var(--se-type-body);
+}
+
+html.se-store-app:not(#se-none) .package_totals_area .price,
+html.se-store-package:not(#se-none) .package_totals_area .price {
+  color: var(--se-text);
+  font: var(--se-type-body);
+  font-variant-numeric: tabular-nums;
+}
+
+html.se-store-app:not(#se-none) .package_totals_rule,
+html.se-store-package:not(#se-none) .package_totals_rule {
+  border-top-color: var(--se-divider);
+}
+
+html.se-store-app:not(#se-none) .package_totals_row.highlight,
+html.se-store-app:not(#se-none) .package_totals_row.highlight .price,
+html.se-store-package:not(#se-none) .package_totals_row.highlight,
+html.se-store-package:not(#se-none) .package_totals_row.highlight .price {
+  color: var(--se-accent);
+}
+
+html.se-store-app:not(#se-none) .package_totals_row.savings,
+html.se-store-app:not(#se-none) .package_totals_row.savings .price,
+html.se-store-app:not(#se-none) .package_totals_area .price.bundle_discount,
+html.se-store-package:not(#se-none) .package_totals_row.savings,
+html.se-store-package:not(#se-none) .package_totals_row.savings .price,
+html.se-store-package:not(#se-none) .package_totals_area .price.bundle_discount {
+  color: var(--se-success);
+}

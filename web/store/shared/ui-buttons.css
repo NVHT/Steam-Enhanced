@@ -30,7 +30,7 @@ html.se-store:not(#se-none) .SaleOuterContainer .SocialShareButton,
 html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionLabelCtn + :last-child > .DialogButton,
 html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionLabelCtn .DialogButton,
 html.se-store-labs:not(#se-none) .labs-content a.experiment-button,
-html.se-store-dlc:not(#se-none) .se-dlc-hero__store,
+html.se-store-creator:not(#se-none) .se-creator-hero__store,
 html.se-store-app:not(#se-none) .se-app-section-more,
 html.se-store-search:not(#se-none) :is(#sort_by_trigger, .search_results_filtered_warning .settings_tab),
 html.se-store-account-licenses:not(#se-none) .license_paginator_ctn a,
@@ -76,7 +76,7 @@ html.se-store:not(#se-none) .SaleOuterContainer .SocialShareButton:hover,
 html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionLabelCtn + :last-child > .DialogButton:hover,
 html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionLabelCtn .DialogButton:hover,
 html.se-store-labs:not(#se-none) .labs-content a.experiment-button:hover,
-html.se-store-dlc:not(#se-none) .se-dlc-hero__store:hover,
+html.se-store-creator:not(#se-none) .se-creator-hero__store:hover,
 html.se-store-app:not(#se-none) .se-app-section-more:hover,
 html.se-store-search:not(#se-none) :is(#sort_by_trigger, .search_results_filtered_warning .settings_tab):hover,
 html.se-store-account-licenses:not(#se-none) .license_paginator_ctn a:hover,
@@ -101,7 +101,7 @@ html.se-store-phone:not(#se-none) .phone_box a[class*="btn"] > span {
 html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionLabelCtn + :last-child > .DialogButton:active,
 html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionLabelCtn .DialogButton:active,
 html.se-store-labs:not(#se-none) .labs-content a.experiment-button:active,
-html.se-store-dlc:not(#se-none) .se-dlc-hero__store:active,
+html.se-store-creator:not(#se-none) .se-creator-hero__store:active,
 html.se-store-app:not(#se-none) .se-app-section-more:active,
 html.se-store-search:not(#se-none) :is(#sort_by_trigger, .search_results_filtered_warning .settings_tab):active {
   transform: scale(var(--se-press-scale));
@@ -154,14 +154,16 @@ html.se-store-wishlist:not(#se-none) :is([data-se-wl="remove"], [data-se-wl="cat
 }
 
 /* ==========================================================================
- * Primary buttons: a view's one main action (Add to Cart on a wishlist row, Search, the Reviews
- * page's calls to action), filled in the
+ * Primary buttons: a view's one main action (Add to Cart on a wishlist row and in a purchase
+ * box, Search, the Reviews page's calls to action), filled in the
  * accent at the price chip's height so the two read as one pair; members set --se-accent-pill-h
  * beside a control of another height.
  * ========================================================================== */
 html.se-store-wishlist:not(#se-none) [data-se-wl="cart"],
 html.se-store-search:not(#se-none) .searchbar_left > button,
-html.se-store-reviews:not(#se-none) .bottom_block .btn_green_white_innerfade {
+html.se-store-reviews:not(#se-none) .bottom_block .btn_green_white_innerfade,
+html.se-store-app:not(#se-none) .btn_addtocart > a,
+html.se-store-package:not(#se-none) .btn_addtocart > a {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -188,7 +190,9 @@ html.se-store-reviews:not(#se-none) .bottom_block .btn_green_white_innerfade {
 /* Steam's label box inside the button: no fill, the button's type. */
 html.se-store-wishlist:not(#se-none) [data-se-wl="cart"] > *,
 html.se-store-search:not(#se-none) .searchbar_left > button > *,
-html.se-store-reviews:not(#se-none) .bottom_block .btn_green_white_innerfade > * {
+html.se-store-reviews:not(#se-none) .bottom_block .btn_green_white_innerfade > *,
+html.se-store-app:not(#se-none) .btn_addtocart > a > *,
+html.se-store-package:not(#se-none) .btn_addtocart > a > * {
   width: auto;
   height: auto;
   padding: 0;
@@ -200,13 +204,17 @@ html.se-store-reviews:not(#se-none) .bottom_block .btn_green_white_innerfade > *
 
 html.se-store-wishlist:not(#se-none) [data-se-wl="cart"]:hover,
 html.se-store-search:not(#se-none) .searchbar_left > button:hover,
-html.se-store-reviews:not(#se-none) .bottom_block .btn_green_white_innerfade:hover {
+html.se-store-reviews:not(#se-none) .bottom_block .btn_green_white_innerfade:hover,
+html.se-store-app:not(#se-none) .btn_addtocart > a:hover,
+html.se-store-package:not(#se-none) .btn_addtocart > a:hover {
   background: var(--se-btn-primary-bg-hover);
 }
 
 html.se-store-wishlist:not(#se-none) [data-se-wl="cart"]:active,
 html.se-store-search:not(#se-none) .searchbar_left > button:active,
-html.se-store-reviews:not(#se-none) .bottom_block .btn_green_white_innerfade:active {
+html.se-store-reviews:not(#se-none) .bottom_block .btn_green_white_innerfade:active,
+html.se-store-app:not(#se-none) .btn_addtocart > a:active,
+html.se-store-package:not(#se-none) .btn_addtocart > a:active {
   transform: scale(var(--se-press-scale));
 }
 
