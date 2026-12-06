@@ -367,12 +367,36 @@
     // At rest a slower beat, where they switch at all (stage-rest.js)
     const seconds = cycleSeconds() && (ns.restSeconds?.() || cycleSeconds());
     // The Motion setting as well as the system's (SE.still), and the player's pause
-    cycling = Boolean(seconds) && !SE.still() && !paused;
-    // The art's push-in runs over each game's turn while the beat runs (stage-hero.css)
-    SE.attr(live.stage, 'data-se-hs-cycling', cycling ? '' : null);
+    const beat = Boolean(seconds) && !SE.still();
+    cycling = beat && !paused;
+    // The art's push-in runs over each game's turn while there's a beat (stage-hero.css), the
+    // player's pause too: its timing changing mid-push would jump the art
+    SE.attr(live.stage, 'data-se-hs-cycling', beat ? '' : null);
     turnMs = cycling ? seconds * 1000 : 0;
-    if (cycling) live.stage?.style.setProperty('--se-hs-cycle', `${seconds}s`);
+    if (beat) keepPush(seconds);
     placeBar();
+  }
+
+  /*
+   * A new beat (rest's slower one, or Auto-switch changed) stretches the art's push-in mid-way: the
+   * browser keeps its elapsed time, so the art would jump to where that time falls on the new
+   * length. Each push keeps its share of the way instead, only when the beat changes.
+   */
+  function keepPush(seconds) {
+    if (!live.stage) return;
+    const before = parseFloat(live.stage.style.getPropertyValue('--se-hs-cycle'));
+    // Each push's length read before the new beat is written: the beat plus the fade into the next game
+    const pushes = before > 0 && before !== seconds
+      ? [...live.stage.querySelectorAll('.se-hs-layer[data-on] .se-hs-hero, .se-hs-layer[data-se-hs-out] .se-hs-hero')]
+        .flatMap((hero) => hero.getAnimations())
+        .filter((a) => a.animationName === 'se-hs-push')
+        .map((a) => [a, a.effect.getComputedTiming().duration])
+      : [];
+    live.stage.style.setProperty('--se-hs-cycle', `${seconds}s`);
+    for (const [a, was] of pushes) {
+      const now = was + (seconds - before) * 1000; // the fade's part stays as it was
+      if (was > 0 && now > 0 && Number.isFinite(a.currentTime)) a.currentTime *= now / was;
+    }
   }
 
   /*
