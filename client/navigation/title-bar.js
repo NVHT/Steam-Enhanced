@@ -50,7 +50,13 @@
   let listToggleBtn;
   // Scroll-to-top tile at the list header's right edge, always shown while the list shows.
   let topBtn;
-  let topScroller = null;
+  /*
+   * The game list's scroller: Steam's react-virtualized list (its library's own, stable class names).
+   * Not whatever in the list fires a scroll: its resize watcher (.resize-triggers' expand and
+   * contract boxes, hidden, list-sized) is kept scrolled on purpose, so one of those was taken and
+   * scrolled to the top instead of the list.
+   */
+  const LIST_SCROLLER = '.ReactVirtualized__List';
   /* Until measured: the rail's width, plus the fixed list width (--se-list-w) */
   let listRight = 410;
   /* The game list's header lockup (the Steam button's face while the list shows) */
@@ -96,25 +102,6 @@
       measure: () => listResize.handle.parentElement?.getBoundingClientRect().width || 0,
     });
     if (listResize && listResize.handle.parentElement !== host) host.appendChild(listResize.handle);
-  };
-
-  // Scroll doesn't bubble, so this listens in the capture phase and takes whichever
-  // tall scroller inside the list fired (the one scroll-to-top scrolls): no hashed class to
-  // chase for the virtual list. Before any scroll the list is at its top, so none is needed.
-  // A scroller's height is read once when tall, at most once a second while not (a list still
-  // filling grows tall later): a read per scroll event forced a layout per event while the
-  // virtual list rebuilt its rows. Values: true, or when it was last read short.
-  const TALL_RECHECK_MS = 1000;
-  const tallScroller = new WeakMap();
-  const onListScroll = (event) => {
-    const el = event.target;
-    if (!(el instanceof Element) || el === topScroller) return;
-    let tall = tallScroller.get(el);
-    if (tall !== true && !(performance.now() - tall < TALL_RECHECK_MS)) {
-      tall = !!el.closest(LIST_SELECTOR) && el.clientHeight >= 200;
-      tallScroller.set(el, tall || performance.now());
-    }
-    if (tall === true) topScroller = el;
   };
 
   const applyListEdgeVars = () => {
@@ -323,14 +310,13 @@
       topBtn.setAttribute('aria-label', t('Scroll to top'));
       topBtn.addEventListener('click', () => {
         const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-        topScroller?.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+        document.querySelector(`${LIST_SELECTOR} ${LIST_SCROLLER}`)?.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
       });
     }
 
     // The list header's last tile, at the list column's right edge (title-bar.css)
     if (topBar && onLibraryRoute && isVisible) {
       if (topBtn.parentElement !== topBar) topBar.appendChild(topBtn);
-      if (!topScroller?.isConnected) topScroller = null;
     } else {
       topBtn.remove();
     }
@@ -437,7 +423,6 @@
     listToggleBtn?.remove();
     topBtn?.remove();
     listResize?.handle.remove();
-    topScroller = null;
     SE.cssVar(document.querySelector('.se-sidebar-icons'), '--se-list-right', null);
     const account = document.querySelector(`.${C.FocusNavigationRoot_TitleBarControls} .${C.AccountMenu}`);
     for (const name of ['data-se-status', 'data-se-name', 'data-se-wallet']) SE.attr(account, name, null);
@@ -456,7 +441,6 @@
     cleanup,
     start() {
       addEventListener('resize', markGeometry);
-      document.addEventListener('scroll', onListScroll, { capture: true, passive: true });
       // "Under avatar" switched (name or wallet): the label changes at once, not on the next pass
       offSettings ??= SE.settings?.on(() => syncAccountStatus()) || null;
     },
@@ -466,7 +450,6 @@
       sizeObserver?.disconnect();
       watchedSizes.clear();
       removeEventListener('resize', markGeometry);
-      document.removeEventListener('scroll', onListScroll, { capture: true });
       cleanup();
       listFold.destroy();
       listResize?.destroy();
