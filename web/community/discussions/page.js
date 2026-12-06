@@ -69,10 +69,30 @@
       if (box) $.search(input, box, box.querySelector('.discussionSearchTextSubmitImg'));
     };
 
+    // A topic's hover tooltip and its tooltip frames, marked: page.css keys their insides by it (a
+    // :has(.topic_hover_text) over them restyled the page for every node inserted)
+    const TIP = '.forum_topic_tooltip, .community_tooltip, [id^="tooltip-"]';
+    const tips = new Set();
+    const tagTips = () => {
+      for (const tip of tips) if (!tip.isConnected) tips.delete(tip);
+      for (const text of document.querySelectorAll('.topic_hover_text')) {
+        for (let tip = text.closest(TIP); tip; tip = tip.parentElement?.closest(TIP)) {
+          if (tips.has(tip)) continue;
+          dom.mark(tip, 'data-se-topic-tip');
+          tips.add(tip);
+        }
+      }
+    };
+    $.add(() => {
+      for (const tip of tips) dom.unmark(tip, 'data-se-topic-tip');
+      tips.clear();
+    });
+
     const scan = () => {
       tag();
       tidyLabels();
       tagSearch();
+      tagTips();
     };
 
     $.observe(scan);

@@ -173,7 +173,10 @@
   color: var(--se-hc-ring) !important;
 }
 
-.miniprofile_hover:has(:is(.border_color_offline, .persona.offline)) .player_content > :not(.persona):not(#se-none) {
+/* Offline, told by Steam's name (a sibling) or the avatar's ring before the column (:not(.se-none):
+   the weight of the :has() this had) */
+.miniprofile_hover .player_content > :not(.persona):not(#se-none):is(.persona.offline ~ *, :has(~ .persona.offline)),
+.miniprofile_hover .border_color_offline ~ .player_content > :not(.persona):not(#se-none):not(.se-none) {
   color: var(--se-text-muted) !important;
 }
 

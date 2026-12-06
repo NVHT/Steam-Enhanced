@@ -10,7 +10,8 @@
  *
  * guide/page.js moves the index into the left column and marks the section being read. Rules
  * that touch Steam's shared item frame (#ig_bottom, #rightContents...) are scoped to a guide
- * (#ig_bottom with a .guideTop): screenshots and workshop items keep Steam's layout. Buttons,
+ * (#ig_bottom with a .guideTop; the right column's insides by page.js's [data-se-shared="guide"]):
+ * screenshots and workshop items keep Steam's layout. Buttons,
  * avatars, friend rows and comments come from shared/ui*.css. Classes are Steam's
  * (SteamTracking: steamcommunity.com/public/css/skin_1/sharedfiles_guide.css, workshop.css,
  * workshop_itemdetails.css).
@@ -70,7 +71,7 @@ html.se-community-sharedfile .sharedfiles_item_page_header + .breadcrumbs .bread
   }
 
   /* Steam's notices (removed, incompatible) and anything else over the guide */
-  html.se-community-sharedfile #ig_bottom:has(> .guideTop) > :not(.guideTop, #sharedfiles_content_ctn, #GuideTableOfContents) {
+  html.se-community-sharedfile #ig_bottom > :not(.guideTop, #sharedfiles_content_ctn, #GuideTableOfContents):is(.guideTop ~ *, :has(~ .guideTop)) {
     grid-column: top;
   }
 
@@ -629,7 +630,7 @@ html.se-community-sharedfile #GuideTableOfContents .rightbox_list_option[data-se
 /* Steam floats the column right at a fixed width with its own inset, which shrank it to its
    content and pushed it off the grid's edge: it fills its track instead */
 /* !important: Steam's own rules (workshop.css) set float, padding, width at equal or higher weight */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .sidebar {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .sidebar {
   display: flex;
   flex-direction: column;
   gap: var(--se-space-4);
@@ -640,7 +641,7 @@ html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .sidebar
 
 /* !important: Steam's own rules (workshop.css) set background, margin, padding at equal or higher
    weight */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .panel {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .panel {
   display: flex;
   flex-direction: column;
   gap: var(--se-space-2);
@@ -654,7 +655,7 @@ html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .panel {
 /* The panel's sections: spacing and a hairline divide them, Steam's rules go */
 /* !important: Steam's own rules (workshop.css) set background, border, height, margin at equal or
    higher weight */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .panel > .hr {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .panel > .hr {
   height: 0 !important;
   margin: var(--se-space-1) var(--se-space-3) !important;
   border: 0 !important;
@@ -664,7 +665,7 @@ html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .panel >
 
 /* !important: Steam's own rules (workshop.css) set color, font, margin, padding at equal or higher
    weight */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .rightSectionTopTitle {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .rightSectionTopTitle {
   margin: 0 !important;
   padding: var(--se-space-2) var(--se-space-3) 0 !important;
   color: var(--se-label-color) !important;
@@ -673,7 +674,7 @@ html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .rightSe
   text-transform: uppercase;
 }
 
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .rightDetailsBlock {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .rightDetailsBlock {
   padding: 0 var(--se-space-3);
   color: var(--se-text-muted);
   font: var(--se-type-small);
@@ -682,11 +683,11 @@ html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .rightDe
 /* Created by: the friend rows (shared/ui-friends.css) reach the card's edges */
 /* !important: Steam's own rules (workshop.css) set height, margin, overflow, width at equal or
    higher weight */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .rightDetailsBlock:has(> .creatorsBlock) {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .rightDetailsBlock:has(> .creatorsBlock) {
   padding: 0;
 }
 
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .creatorsBlock {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .creatorsBlock {
   display: flex;
   flex-direction: column;
   width: auto !important;
@@ -696,14 +697,14 @@ html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .creator
 }
 
 /* !important: Steam's own rules (workshop.css) set max-width at equal or higher weight */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .creatorsBlock .friendBlock {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .creatorsBlock .friendBlock {
   max-width: none !important;
 }
 
 /* Category: "Category:" as a label, each tag a chip. Steam separates the links with bare commas
    (text nodes): the block's own text goes, the label and chips bring theirs */
 /* !important: Steam's own rules (workshop.css) set padding at equal or higher weight */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .workshopTags {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .workshopTags {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -713,7 +714,7 @@ html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .worksho
 }
 
 /* !important: Steam's own rules (workshop.css) set color, font at equal or higher weight */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .workshopTagsTitle {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .workshopTagsTitle {
   flex-basis: 100%;
   padding-bottom: var(--se-space-1);
   color: var(--se-text-dim) !important;
@@ -721,7 +722,7 @@ html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .worksho
 }
 
 /* !important: Steam's own rules (workshop.css) set color at equal or higher weight */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .workshopTags a {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .workshopTags a {
   display: inline-flex;
   align-items: center;
   height: var(--se-chip-h);
@@ -734,59 +735,59 @@ html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .worksho
   transition: background-color var(--se-dur);
 }
 
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .workshopTags a:hover {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .workshopTags a:hover {
   background: var(--se-btn-bg-hover);
 }
 
 /* Posted / Updated: label left, date right, one line each. Steam floats two columns of lines */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .rightDetailsBlock:has(> .detailsStatsContainerLeft) {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .rightDetailsBlock:has(> .detailsStatsContainerLeft) {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--se-space-3);
 }
 
 /* !important: Steam's own rules (workshop_itemdetails.css) set float at equal or higher weight */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .detailsStatsContainerLeft,
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .detailsStatsContainerRight {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .detailsStatsContainerLeft,
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .detailsStatsContainerRight {
   display: flex;
   flex-direction: column;
   gap: var(--se-space-1);
   float: none !important;
 }
 
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .detailsStatsContainerRight {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .detailsStatsContainerRight {
   align-items: flex-end;
   text-align: end;
 }
 
 /* !important: Steam's own rules (workshop_itemdetails.css) set color, padding at equal or higher
    weight */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .detailsStatLeft,
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .detailsStatRight {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .detailsStatLeft,
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .detailsStatRight {
   padding: 0 !important;
   color: var(--se-text-dim) !important;
 }
 
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .detailsStatRight {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .detailsStatRight {
   color: var(--se-text) !important;
   font-variant-numeric: tabular-nums;
 }
 
 /* The float clearer after the two columns */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .rightDetailsBlock:has(> .detailsStatsContainerLeft) > div:not([class]) {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .rightDetailsBlock > div:not([class]):is(.detailsStatsContainerLeft ~ *, :has(~ .detailsStatsContainerLeft)) {
   display: none;
 }
 
 /* Visitors and favorites (Steam's stats table): label left, count right, like Posted / Updated */
 /* !important: Steam's own rules (workshop_itemdetails.css) set color at equal or higher weight */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .stats_table {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .stats_table {
   width: 100%;
   border-collapse: collapse;
   color: var(--se-text-dim) !important;
   font: var(--se-type-small);
 }
 
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .stats_table tr {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .stats_table tr {
   display: flex;
   flex-direction: row-reverse;
   justify-content: space-between;
@@ -796,13 +797,13 @@ html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .stats_t
 
 /* !important: Steam's own rules (workshop_itemdetails.css) set color, padding, width at equal or
    higher weight */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .stats_table td {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .stats_table td {
   width: auto !important;
   padding: 0 !important;
 }
 
 /* !important: Steam's own rules (workshop_itemdetails.css) set color at equal or higher weight */
-html.se-community-sharedfile #ig_bottom:has(> .guideTop) #rightContents .stats_table tr > td:first-child {
+html.se-community-sharedfile #ig_bottom[data-se-shared="guide"] #rightContents .stats_table tr > td:first-child {
   color: var(--se-text) !important;
   font-variant-numeric: tabular-nums;
 }

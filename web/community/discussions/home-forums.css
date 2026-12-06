@@ -141,11 +141,11 @@ html.se-community-discussions-home .discussions_forumlist_icon img {
   object-fit: contain;
 }
 
-html.se-community-discussions-home .discussions_forumlist_icon:has(> .se-dsc-mono) {
+html.se-community-discussions-home .discussions_forumlist_icon[data-se-dsc-mono] {
   box-shadow: var(--se-edge);
 }
 
-html.se-community-discussions-home .discussions_forumlist_icon:has(> .se-dsc-mono) img {
+html.se-community-discussions-home .discussions_forumlist_icon[data-se-dsc-mono] img {
   display: none !important;
 }
 
@@ -317,7 +317,7 @@ html.se-community-discussions-home a.quasi_official_group .playerAvatar img {
 }
 
 /* The theme's icon (home.js) in place of Steam's group picture */
-html.se-community-discussions-home a.quasi_official_group .playerAvatar:has(> .se-dsc-glyph) img {
+html.se-community-discussions-home a.quasi_official_group .playerAvatar[data-se-dsc-glyph] img {
   display: none !important;
 }
 

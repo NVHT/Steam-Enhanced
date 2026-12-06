@@ -103,7 +103,7 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="owner"]:not(:has([data-se-wl="
 }
 
 /* The theme's heading replaces Steam's all-caps one when the page title gave a name. */
-html.se-store-wishlist:not(#se-none) [data-se-wl="owner"]:has([data-se-wl="own-heading"]) h2 {
+html.se-store-wishlist:not(#se-none) [data-se-wl="owner"][data-se-wl-titled] h2 {
   display: none;
 }
 
@@ -181,8 +181,8 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="owner"] h2 {
 }
 
 /* Only the title on a friend's wishlist: centred beside the avatar. */
-html.se-store-wishlist:not(#se-none) [data-se-wl="page"]:not(:has([data-se-wl="share"])) [data-se-wl="owner"] h2:not(.se-none),
-html.se-store-wishlist:not(#se-none) [data-se-wl="page"]:not(:has([data-se-wl="share"])) [data-se-wl="owner"] [data-se-wl="own-heading"] {
+html.se-store-wishlist:not(#se-none) [data-se-wl="page"][data-se-wl-friend] [data-se-wl="owner"] h2:not(.se-none),
+html.se-store-wishlist:not(#se-none) [data-se-wl="page"][data-se-wl-friend] [data-se-wl="owner"] [data-se-wl="own-heading"] {
   grid-row: 1 / span 2;
   align-self: center;
 }

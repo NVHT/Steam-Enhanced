@@ -176,7 +176,7 @@ html.se-store-account:not(#se-none) .page_content:has(> .two_column.left) {
   background: none !important;
 }
 
-html.se-store-account:not(#se-none) .page_content:has(> .two_column.left) > :not(.two_column) {
+html.se-store-account:not(#se-none) .page_content > :not(.two_column):is(.two_column.left ~ *, :has(~ .two_column.left)) {
   display: none !important;
 }
 
@@ -458,6 +458,6 @@ html.se-store-account:not(#se-none) .se-account-card .account_setting_sub_block 
 }
 
 /* Named anchors between sections (scroll targets): out of the column's flow, so they add no gap */
-html.se-store-account:not(#se-none) .page_content:has(> .two_column.left) > .two_column.right > a:empty {
+html.se-store-account:not(#se-none) .page_content:not(.se-none) > .two_column.right[data-se-account-layout] > a:empty {
   position: absolute;
 }

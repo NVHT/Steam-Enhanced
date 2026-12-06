@@ -38,6 +38,10 @@
   const LAYOUT = 'data-se-wl-layout';
   const DATE = 'data-se-wl-date';
   const ON = 'data-se-wl-on';
+  // page.css keys by these (a :has() over its rules restyled the page per node inserted): an
+  // owner showing the theme's heading, and a page without Share (a friend's wishlist)
+  const TITLED = 'data-se-wl-titled';
+  const FRIEND = 'data-se-wl-friend';
   const REVIEW = 'data-se-wl-review';
   const TOP_TAGS = 8; // tags shown before "Show all" (the column's Tags section)
 
@@ -508,6 +512,9 @@
     const restoreOwnParts = () => {
       const owner = page?.querySelector(SEL.owner);
       if (owner && heading && heading.parentNode !== owner) owner.append(heading);
+      if (owner && heading) dom.mark(owner, TITLED);
+      if (page?.querySelector(`[${ROLE}="share"]`)) dom.unmark(page, FRIEND);
+      else if (page) dom.mark(page, FRIEND);
       if (owner && meta.parentNode !== owner) owner.append(meta);
       const pageHead = page?.querySelector(SEL.head);
       if (pageHead && stats.parentNode !== pageHead) pageHead.append(stats);
@@ -660,7 +667,7 @@
         node.style.removeProperty('--se-wl-menu-w');
         node.style.removeProperty('--se-wl-menu-dx');
       }
-      for (const name of [ROLE, OPT, VIEW, LAYOUT, DATE, ON, REVIEW]) {
+      for (const name of [ROLE, OPT, VIEW, LAYOUT, DATE, ON, REVIEW, TITLED, FRIEND]) {
         for (const node of document.querySelectorAll(`[${name}]`)) node.removeAttribute(name);
       }
       for (const node of document.querySelectorAll('input[type="range"]')) node.style.removeProperty(FILL);

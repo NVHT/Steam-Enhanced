@@ -704,7 +704,7 @@ button.O5IopE9S2tZ4CgKGn9YWh._1JjlCEet0U46IH_bumoD0j:not(#se-none):hover {
   display: flex !important;
 }
 
-._2FUmWtFyO-djtMKkN50SdM ._2FSFfo_7hsy-5sb7I_zgDK > :first-child :has(> img + img) > img:not(#se-none) {
+._2FUmWtFyO-djtMKkN50SdM ._2FSFfo_7hsy-5sb7I_zgDK > :first-child * > img:is(:has(+ img), img + *, :has(~ img + img), img + img ~ *):not(#se-none) {
   flex: 1 1 0;
   width: auto !important;
 }

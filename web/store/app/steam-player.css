@@ -73,7 +73,7 @@ html.se-app-player-on [data-se-player-host] > .leftcol [popover]:popover-open {
 /* The player's own prev / next arrows step through every slide, screenshots included, which
    the trailer tiles can't follow. They are the slide track's children that hold nothing but an
    icon (the track is the parent of the slides, which wrap [data-trailer-player]). */
-html.se-app-player-on [data-se-player-host] .gamehighlight_desktopcarousel [popover] div:has(> div > [data-trailer-player]) > div:has(> svg:only-child) {
+html.se-app-player-on [data-se-player-host] .gamehighlight_desktopcarousel [popover] div > div:has(> svg:only-child):is(div:has(> [data-trailer-player]) ~ *, :has(~ div > [data-trailer-player])) {
   display: none !important;
 }
 

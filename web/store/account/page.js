@@ -346,8 +346,13 @@
       [/join/i, 'join'],
       [/create/i, 'invite'],
     ];
+    // react.css keys its rules by this mark: a :has(.account_header_line) over them restyled the
+    // whole page on every node React inserted
+    const REACT = 'data-se-account-react';
     const decorateReact = () => {
-      for (const bar of content.querySelectorAll('.account_header_line')) {
+      const bars = content.querySelectorAll('.account_header_line');
+      if (bars.length && !content.hasAttribute(REACT)) mark(content, REACT);
+      for (const bar of bars) {
         if (bar.closest('.se-account-card')) continue;
         const title = dom.squash(bar.textContent);
         decorate(bar, pick(SECTION_ICON, title) ?? 'dot');

@@ -265,8 +265,9 @@
   min-width: 0 !important;
 }
 
-._1LJqx_qFOC8199RBQO5kU8:has(svg, img) svg,
-._1LJqx_qFOC8199RBQO5kU8:has(svg, img) img {
+/* :not(se-none): the weight of the :has(svg, img) these had, which any svg or img inside meets */
+._1LJqx_qFOC8199RBQO5kU8:not(se-none) svg,
+._1LJqx_qFOC8199RBQO5kU8:not(se-none) img {
   width: 12px !important;
   height: 18px !important;
 }

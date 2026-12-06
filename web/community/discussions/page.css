@@ -764,7 +764,7 @@ html.se-community-discussions [id^="tooltip-"]:has(.topic_hover_text) {
   text-shadow: none !important;
 }
 
-html.se-community-discussions :is(.forum_topic_tooltip, .community_tooltip, [id^="tooltip-"]):has(.topic_hover_text) :not(a, .topic_hover_text, .topic_hover_text *) {
+html.se-community-discussions [data-se-topic-tip]:is(.forum_topic_tooltip, .community_tooltip, [id^="tooltip-"]) :not(a, .topic_hover_text, .topic_hover_text *) {
   border: 0 !important;
   background: none !important;
   box-shadow: none !important;
@@ -776,10 +776,10 @@ html.se-community-discussions .topic_hover_text {
   font: var(--se-type-body-lg) !important;
 }
 
-html.se-community-discussions :is(.forum_topic_tooltip, .community_tooltip, [id^="tooltip-"]):has(.topic_hover_text) a:not(.se-none),
-html.se-community-discussions :is(.forum_topic_tooltip, .community_tooltip, [id^="tooltip-"]):has(.topic_hover_text) b:not(.se-none),
-html.se-community-discussions :is(.forum_topic_tooltip, .community_tooltip, [id^="tooltip-"]):has(.topic_hover_text) strong:not(.se-none),
-html.se-community-discussions :is(.forum_topic_tooltip, .community_tooltip, [id^="tooltip-"]):has(.topic_hover_text) .whiteLink {
+html.se-community-discussions [data-se-topic-tip]:is(.forum_topic_tooltip, .community_tooltip, [id^="tooltip-"]) a:not(.se-none),
+html.se-community-discussions [data-se-topic-tip]:is(.forum_topic_tooltip, .community_tooltip, [id^="tooltip-"]) b:not(.se-none),
+html.se-community-discussions [data-se-topic-tip]:is(.forum_topic_tooltip, .community_tooltip, [id^="tooltip-"]) strong:not(.se-none),
+html.se-community-discussions [data-se-topic-tip]:is(.forum_topic_tooltip, .community_tooltip, [id^="tooltip-"]) .whiteLink {
   color: var(--se-text-dim) !important;
   font-weight: 600;
   text-decoration: none !important;

@@ -194,7 +194,7 @@ html.se-community-activity-settings .settingsRight > div:has(> .btn_green_white_
   backdrop-filter: var(--se-blur-panel);
 }
 
-html.se-community-activity-settings .settingsRight > div:has(> .btn_green_white_innerfade) > * {
+html.se-community-activity-settings .settingsRight > div > :is(.btn_green_white_innerfade, .btn_green_white_innerfade ~ *, :has(~ .btn_green_white_innerfade)) {
   float: none !important;
   margin: 0 !important;
 }

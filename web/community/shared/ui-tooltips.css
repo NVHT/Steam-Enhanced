@@ -77,9 +77,10 @@ html.se-community-ui div.hover:has(.hover_box)::after {
 }
 
 /* Anything in the popup beside the card and its wrappers is Steam's decoration (a backing box
-   the card's size, set a few pixels higher, showed at its top corners) */
+   the card's size, set a few pixels higher, showed at its top corners): each box beside the card
+   or a wrapper of it, which hides all inside it */
 /* !important: display can come inline from Steam's markup or scripts */
-html.se-community-ui div.hover:has(.hover_box) :not(.hover_box, .hover_box *, :has(.hover_box)) {
+html.se-community-ui div.hover :not(.hover_box, .hover_box *, :has(.hover_box)):is(.hover_box ~ *, :has(~ .hover_box), :has(.hover_box) ~ *, :has(~ * .hover_box)) {
   display: none !important;
 }
 

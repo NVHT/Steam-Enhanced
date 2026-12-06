@@ -68,6 +68,23 @@
     return currentAppId();
   };
 
+  /**
+   * The plain header card marked ([data-se-hub-header]), for page.css and chrome.css to key on: a
+   * :has() over their rules restyled the whole page for every node inserted anywhere. Returns
+   * the pass, run again once the page is parsed (before it shows).
+   */
+  const markHeaders = ($) => {
+    const apply = () => {
+      for (const header of document.querySelectorAll('.game_title_area, .sharedfiles_item_page_header')) {
+        if (header.hasAttribute('data-se-hub-header') || !header.querySelector('.apphub_HomeHeaderContent') || header.querySelector('.apphub_HomeHeader')) continue;
+        $.mark(header, 'data-se-hub-header');
+      }
+    };
+    apply();
+    $.observe(apply);
+    return apply;
+  };
+
   /** Hero art behind the header. */
   const buildArt = async (dom, $) => {
     const appid = await appIdOf(dom);
@@ -661,6 +678,7 @@
   web.define(async (dom) => {
     const $ = dom.scope();
     const originals = new Map();
+    const markHeader = markHeaders($);
     buildArt(dom, $);
     buildMoreFriends($, originals);
     buildParts(dom, $, originals);
@@ -672,7 +690,9 @@
       .catch(() => null); // Steam's own dropdowns stay, in the web dropdown's look (web/shared/select.css)
     buildToolbar(dom, $, selectReady);
     await dom.ready();
-    if ($.alive) buildMasonry(dom, $);
+    if (!$.alive) return () => $.destroy();
+    markHeader();
+    buildMasonry(dom, $);
     return () => $.destroy();
   });
 })();

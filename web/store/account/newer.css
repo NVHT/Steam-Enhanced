@@ -96,14 +96,14 @@ html.se-store-account:not(#se-none) .se-account-card .account_settings_container
 }
 
 /* Save, under the cards: the shared green button (shared/account.css), on the right */
-html.se-store-account:not(#se-none) .page_content:has(> .two_column.left) > .two_column.right > a[class*="btn_green"] {
+html.se-store-account:not(#se-none) .page_content:not(.se-none) > .two_column.right[data-se-account-layout] > a[class*="btn_green"] {
   align-self: flex-end;
   display: inline-flex !important;
   width: auto !important;
   height: var(--se-ctl);
 }
 
-html.se-store-account:not(#se-none) .page_content:has(> .two_column.left) > .two_column.right > a[class*="btn_green"] > span {
+html.se-store-account:not(#se-none) .page_content:not(.se-none) > .two_column.right[data-se-account-layout] > a[class*="btn_green"] > span {
   padding: 0 var(--se-space-6) !important;
   font: 700 var(--se-fs-md)/40px var(--se-font) !important;
 }
@@ -297,13 +297,13 @@ html.se-store-account:not(#se-none) [data-se-account-modern="content"] button > 
 }
 
 /* A group of buttons (Accept Invite / Decline Invite): the first is the action */
-html.se-store-account:not(#se-none) [data-se-account-modern="content"] :has(> button + button) > button:first-child {
+html.se-store-account:not(#se-none) [data-se-account-modern="content"] button:first-child:is(:has(+ button), :has(~ button + button)) {
   background: var(--se-btn-primary-bg) !important;
   box-shadow: none;
   color: var(--se-btn-primary-color) !important;
 }
 
-html.se-store-account:not(#se-none) [data-se-account-modern="content"] :has(> button + button) > button:first-child:hover {
+html.se-store-account:not(#se-none) [data-se-account-modern="content"] button:first-child:is(:has(+ button), :has(~ button + button)):hover {
   background: var(--se-btn-primary-bg-hover) !important;
 }
 
@@ -473,12 +473,12 @@ html.se-store-account:not(#se-none) [data-se-account-modern="content"] :has(> di
   box-shadow: var(--se-edge);
 }
 
-html.se-store-account:not(#se-none) [data-se-account-modern="content"] :has(> div:empty + img) > img {
+html.se-store-account:not(#se-none) [data-se-account-modern="content"] img:is(div:empty + *, :has(~ div:empty + img), div:empty + img ~ *) {
   display: block;
   border-radius: var(--se-radius-sm) !important;
 }
 
-html.se-store-account:not(#se-none) [data-se-account-modern="content"] :has(> div:empty + img) > div:empty {
+html.se-store-account:not(#se-none) [data-se-account-modern="content"] div:empty:is(:has(+ img), :has(~ div:empty + img), div:empty + img ~ *) {
   display: none !important;
 }
 

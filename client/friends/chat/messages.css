@@ -166,7 +166,7 @@
 }
 
 /* A More button drawn without the Emoticon class: its own dots, in the tile's color */
-.multiChatDialog[data-se-chat] ._10OzYaCdn7cgVMec9ozEJG > :not(:first-child, ._2ovvDFSsxzUoYuqzJsxecQ):not(:has(._2ovvDFSsxzUoYuqzJsxecQ)) svg {
+.multiChatDialog[data-se-chat] ._10OzYaCdn7cgVMec9ozEJG > :not(:first-child, ._2ovvDFSsxzUoYuqzJsxecQ) svg:not(._2ovvDFSsxzUoYuqzJsxecQ, ._2ovvDFSsxzUoYuqzJsxecQ *) {
   width: 16px !important;
   height: 16px !important;
   fill: currentColor !important;

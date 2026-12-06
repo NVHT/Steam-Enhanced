@@ -381,10 +381,14 @@
         if (match) mono.append(lineIcon(match));
         else mono.textContent = [...name][0];
         icon.append(mono);
+        icon.setAttribute('data-se-dsc-mono', ''); // home-forums.css keys by it: a :has() restyled the page per insert
       }
     };
     $.add(() => {
-      for (const mono of document.querySelectorAll('.discussions_forumlist_icon > .se-dsc-mono')) mono.remove();
+      for (const mono of document.querySelectorAll('.discussions_forumlist_icon > .se-dsc-mono')) {
+        mono.parentElement.removeAttribute('data-se-dsc-mono');
+        mono.remove();
+      }
     });
 
     /* ---------- Feature group tiles: theme icons ---------- */
@@ -400,10 +404,14 @@
         if (icon) glyph.append(lineIcon(icon));
         else glyph.textContent = [...name][0] ?? '';
         avatar.append(glyph);
+        avatar.setAttribute('data-se-dsc-glyph', ''); // as data-se-dsc-mono
       }
     };
     $.add(() => {
-      for (const glyph of document.querySelectorAll('.playerAvatar > .se-dsc-glyph')) glyph.remove();
+      for (const glyph of document.querySelectorAll('.playerAvatar > .se-dsc-glyph')) {
+        glyph.parentElement.removeAttribute('data-se-dsc-glyph');
+        glyph.remove();
+      }
     });
 
     /* ---------- Feature discussions title: capitals to a heading's case ---------- */

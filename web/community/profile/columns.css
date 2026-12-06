@@ -332,7 +332,7 @@ html.se-community-profile .se-collector {
 }
 
 /* Wrappers Steam left empty once their contents moved */
-html.se-community-profile .profile_customization_block:has(> .se-collector) > :not(.se-collector):not(:has(*)) {
+html.se-community-profile .profile_customization_block > :not(.se-collector):not(:has(*)):is(.se-collector ~ *, :has(~ .se-collector)) {
   display: none !important;
 }
 

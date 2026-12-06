@@ -173,9 +173,9 @@ html.se-community-hub .se-hub-empty__text {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  html.se-community-hub :is(.apphub_HomeHeader, :is(.game_title_area, .sharedfiles_item_page_header):has(.apphub_HomeHeaderContent):not(:has(.apphub_HomeHeader))) > .social_links:not(se-none),
-  html.se-community-hub :is(.apphub_HomeHeader, :is(.game_title_area, .sharedfiles_item_page_header):has(.apphub_HomeHeaderContent):not(:has(.apphub_HomeHeader))) > .se-hub-social:not(se-none),
-  html.se-community-hub :is(.apphub_HomeHeader, :is(.game_title_area, .sharedfiles_item_page_header):has(.apphub_HomeHeaderContent):not(:has(.apphub_HomeHeader))) > div:has(> .apphub_AllContentText) {
+  html.se-community-hub :is(.apphub_HomeHeader, [data-se-hub-header]:not(.se-none.se-none)) > .social_links:not(se-none),
+  html.se-community-hub :is(.apphub_HomeHeader, [data-se-hub-header]:not(.se-none.se-none)) > .se-hub-social:not(se-none),
+  html.se-community-hub :is(.apphub_HomeHeader, [data-se-hub-header]:not(.se-none.se-none)) > div:has(> .apphub_AllContentText) {
     grid-column: 1;
   }
 
@@ -184,7 +184,7 @@ html.se-community-hub .se-hub-empty__text {
   }
 
   html.se-community-hub .apphub_AllContentText:not(.se-none):not(.se-none):not(.se-none):not(se-none),
-  html.se-community-hub :is(.apphub_HomeHeader, :is(.game_title_area, .sharedfiles_item_page_header):has(.apphub_HomeHeaderContent):not(:has(.apphub_HomeHeader))) > div:has(> .apphub_AllContentText) {
+  html.se-community-hub :is(.apphub_HomeHeader, [data-se-hub-header]:not(.se-none.se-none)) > div:has(> .apphub_AllContentText) {
     justify-content: flex-start;
   }
 

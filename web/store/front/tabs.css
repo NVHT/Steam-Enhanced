@@ -574,7 +574,7 @@ html.se-store-front:not(#se-none) #tab_preview_container .tab_preview_details:ha
   column-gap: var(--se-space-3);
 }
 
-html.se-store-front:not(#se-none) #tab_preview_container .tab_preview_details:has(.se-tabs__spot-date) > :not(.tab_review_summary, .se-tabs__spot-date) {
+html.se-store-front:not(#se-none) #tab_preview_container .tab_preview_details > :not(.tab_review_summary, .se-tabs__spot-date):is(.se-tabs__spot-date ~ *, :has(~ .se-tabs__spot-date)) {
   grid-column: 1 / -1;
 }
 

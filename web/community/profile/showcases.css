@@ -466,7 +466,7 @@ html.se-community-profile .showcase_badges_icons {
 }
 
 /* Clearfix nodes Steam leaves between the icons would take a cell each */
-html.se-community-profile .showcase_content_bg:has(> .showcase_achievement) > :empty:not(.showcase_achievement),
+html.se-community-profile .showcase_content_bg > :empty:not(.showcase_achievement):is(.showcase_achievement ~ *, :has(~ .showcase_achievement)),
 html.se-community-profile .showcase_badges_icons > :empty:not(.showcase_badge) {
   display: none !important;
 }

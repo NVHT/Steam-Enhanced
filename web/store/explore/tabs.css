@@ -25,7 +25,7 @@ html.se-store-explore:not(#se-none) .page_content:has(> [data-se-explore-tabs]) 
   display: none !important;
 }
 
-html.se-store-explore:not(#se-none) .page_content:has(> [data-se-explore-tabs]) > :not([data-se-explore-tabs], input) {
+html.se-store-explore:not(#se-none) .page_content > :not([data-se-explore-tabs], input):is([data-se-explore-tabs] ~ *, :has(~ [data-se-explore-tabs])) {
   flex: 0 0 clamp(340px, 30%, 520px);
   float: none !important;
   width: auto !important;

@@ -26,7 +26,7 @@ html.se-community-workshop #BG_top,
 html.se-community-workshop #BG_bottom,
 html.se-community-workshop .mainContentsBG,
 html.se-community-workshop .detailBox,
-html.se-community-sharedfile #ig_bottom:not(:has(.guideTop)) .detailBox {
+html.se-community-sharedfile #ig_bottom[data-se-shared="item"] .detailBox {
   background: none;
 }
 
@@ -192,22 +192,22 @@ html.se-community-workshop .browseOption .rightbox_list_selection_background {
 
 /* ---------- A workshop item's page ---------- */
 
-html.se-community-sharedfile #ig_bottom:not(:has(.guideTop)) .workshopItemTitle {
+html.se-community-sharedfile #ig_bottom[data-se-shared="item"] .workshopItemTitle {
   color: var(--se-text-strong);
   font: var(--se-type-heading-lg);
 }
 
-html.se-community-sharedfile #ig_bottom:not(:has(.guideTop)) .detailsStatsContainerLeft,
-html.se-community-sharedfile #ig_bottom:not(:has(.guideTop)) .workshopTagsTitle {
+html.se-community-sharedfile #ig_bottom[data-se-shared="item"] .detailsStatsContainerLeft,
+html.se-community-sharedfile #ig_bottom[data-se-shared="item"] .workshopTagsTitle {
   color: var(--se-text-faint);
 }
 
-html.se-community-sharedfile #ig_bottom:not(:has(.guideTop)) .detailsStatsContainerRight {
+html.se-community-sharedfile #ig_bottom[data-se-shared="item"] .detailsStatsContainerRight {
   color: var(--se-text);
 }
 
-html.se-community-sharedfile #ig_bottom:not(:has(.guideTop)) .rightDetailsBlock,
-html.se-community-sharedfile #ig_bottom:not(:has(.guideTop)) .game_area_purchase_game {
+html.se-community-sharedfile #ig_bottom[data-se-shared="item"] .rightDetailsBlock,
+html.se-community-sharedfile #ig_bottom[data-se-shared="item"] .game_area_purchase_game {
   border: 0;
   border-radius: var(--se-card-radius);
   background: var(--se-card-bg);
@@ -215,29 +215,29 @@ html.se-community-sharedfile #ig_bottom:not(:has(.guideTop)) .game_area_purchase
   text-shadow: none;
 }
 
-html.se-community-sharedfile #ig_bottom:not(:has(.guideTop)) .game_area_purchase_game > h1 {
+html.se-community-sharedfile #ig_bottom[data-se-shared="item"] .game_area_purchase_game > h1 {
   color: var(--se-text-strong);
   font: var(--se-type-title);
 }
 
-html.se-community-sharedfile #ig_bottom:not(:has(.guideTop)) .highlight_strip_item,
-html.se-community-sharedfile #ig_bottom:not(:has(.guideTop)) .workshopItemPreviewImageEnlargeableContainer {
+html.se-community-sharedfile #ig_bottom[data-se-shared="item"] .highlight_strip_item,
+html.se-community-sharedfile #ig_bottom[data-se-shared="item"] .workshopItemPreviewImageEnlargeableContainer {
   overflow: hidden;
   border-radius: var(--se-radius-md);
   background: var(--se-surface-2);
 }
 
-html.se-community-sharedfile #ig_bottom:not(:has(.guideTop)) .stats_table {
+html.se-community-sharedfile #ig_bottom[data-se-shared="item"] .stats_table {
   color: var(--se-text-muted);
 }
 
-html.se-community-sharedfile #ig_bottom:not(:has(.guideTop)) .stats_table tr > td:first-child {
+html.se-community-sharedfile #ig_bottom[data-se-shared="item"] .stats_table tr > td:first-child {
   color: var(--se-text-strong);
   font-variant-numeric: tabular-nums;
 }
 
 /* A collection's items */
-html.se-community-sharedfile #ig_bottom:not(:has(.guideTop)) .collectionChildren .workshopItemPreviewHolder {
+html.se-community-sharedfile #ig_bottom[data-se-shared="item"] .collectionChildren .workshopItemPreviewHolder {
   overflow: hidden;
   border-radius: var(--se-radius-md);
   background: var(--se-surface-2);

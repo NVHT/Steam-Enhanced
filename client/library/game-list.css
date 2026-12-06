@@ -503,7 +503,7 @@
 }
 
 ._2-O4ZG0KrnSrzISHBKctFQ ._2kzMb_F7UTOEdecAFftN-l svg,
-._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8 > div:not(._2-J2nMJ1zmDok8-jqXlf1e):has(> .ga1hyw11cdBVodrCAidPF) > svg {
+._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8 > div:not(._2-J2nMJ1zmDok8-jqXlf1e) > svg:is(.ga1hyw11cdBVodrCAidPF ~ *, :has(~ .ga1hyw11cdBVodrCAidPF), .ga1hyw11cdBVodrCAidPF) {
   display: none !important;
 }
 

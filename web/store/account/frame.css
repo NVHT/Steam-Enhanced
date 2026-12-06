@@ -6,7 +6,7 @@
  * theme's type, fields and pill buttons.
  */
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] {
   display: block !important;
   min-height: 240px;
   padding: var(--se-space-6) var(--se-space-6) var(--se-space-6) !important;
@@ -14,10 +14,10 @@ html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > 
   font: var(--se-type-body-lg) !important;
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] h1,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] h2,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] h3,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] h4 {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] h1,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] h2,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] h3,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] h4 {
   margin: 0 0 var(--se-space-3);
   padding: 0;
   border: 0;
@@ -29,61 +29,61 @@ html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > 
   text-transform: none;
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] h2 {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] h2 {
   font-size: var(--se-fs-2xl);
   line-height: 1.3;
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] h3,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] h4 {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] h3,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] h4 {
   font-size: var(--se-fs-lg);
   line-height: 1.4;
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] p,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] li,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] label,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] td,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] th {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] p,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] li,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] label,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] td,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] th {
   color: var(--se-text-dim);
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] b,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] strong {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] b,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] strong {
   color: var(--se-text);
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] a[href]:not([class*="btn"]) {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] a[href]:not([class*="btn"]) {
   color: var(--se-accent);
   text-decoration: none;
   transition: color var(--se-dur);
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] a[href]:not([class*="btn"]):hover {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] a[href]:not([class*="btn"]):hover {
   color: var(--se-accent-hover);
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] hr,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .inner_rule {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] hr,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .inner_rule {
   height: 1px;
   margin: var(--se-space-5) 0;
   border: 0;
   background: var(--se-divider);
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] table {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] table {
   border-collapse: collapse;
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] td,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] th {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] td,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] th {
   border-color: var(--se-divider);
 }
 
 /* Fields */
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] input:is([type="text"], [type="email"], [type="number"], [type="search"], [type="tel"], [type="password"], :not([type])),
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] select:not(.se-none),
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] textarea:not(.se-none) {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] input:is([type="text"], [type="email"], [type="number"], [type="search"], [type="tel"], [type="password"], :not([type])),
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] select:not(.se-none),
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] textarea:not(.se-none) {
   box-sizing: border-box;
   min-height: var(--se-ctl);
   padding: 0 var(--se-space-3);
@@ -97,32 +97,32 @@ html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > 
   transition: box-shadow var(--se-dur);
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] input:focus-visible,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] select:focus-visible,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] textarea:focus-visible {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] input:focus-visible,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] select:focus-visible,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] textarea:focus-visible {
   box-shadow: var(--se-field-edge-focus);
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] select option {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] select option {
   background: var(--se-surface-2);
   color: var(--se-text);
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] input:is([type="checkbox"], [type="radio"]) {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] input:is([type="checkbox"], [type="radio"]) {
   accent-color: var(--se-accent);
 }
 
 /* Steam's buttons (buttons.css): pills; the green one is the page's accent action */
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_steamui,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_blue_steamui,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_grey_steamui,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_grey_black,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_blue_hoverfade,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_green_white_innerfade,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_darkblue_white_innerfade,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_lightblue_blue,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_grey_black,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_white_innerfade {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_steamui,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_blue_steamui,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_grey_steamui,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_grey_black,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_blue_hoverfade,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_green_white_innerfade,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_darkblue_white_innerfade,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_lightblue_blue,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_grey_black,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_white_innerfade {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -139,7 +139,7 @@ html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > 
   transition: background-color var(--se-dur), color var(--se-dur);
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] :is(.btn_green_steamui, .btn_blue_steamui, .btn_grey_steamui, .btn_grey_black, .btnv6_blue_hoverfade, .btnv6_green_white_innerfade, .btn_darkblue_white_innerfade, .btnv6_lightblue_blue, .btnv6_grey_black, .btn_green_white_innerfade) > span {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] :is(.btn_green_steamui, .btn_blue_steamui, .btn_grey_steamui, .btn_grey_black, .btnv6_blue_hoverfade, .btnv6_green_white_innerfade, .btn_darkblue_white_innerfade, .btnv6_lightblue_blue, .btnv6_grey_black, .btn_green_white_innerfade) > span {
   display: block;
   padding: 0 var(--se-space-4) !important;
   border: 0 !important;
@@ -150,30 +150,30 @@ html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > 
   text-shadow: none !important;
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_steamui:hover,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_blue_steamui:hover,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_grey_steamui:hover,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_grey_black:hover,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_blue_hoverfade:hover,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_green_white_innerfade:hover,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_darkblue_white_innerfade:hover,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_lightblue_blue:hover,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_grey_black:hover,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_white_innerfade:hover {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_steamui:hover,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_blue_steamui:hover,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_grey_steamui:hover,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_grey_black:hover,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_blue_hoverfade:hover,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_green_white_innerfade:hover,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_darkblue_white_innerfade:hover,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_lightblue_blue:hover,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_grey_black:hover,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_white_innerfade:hover {
   background: var(--se-btn-bg-hover) !important;
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_steamui,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_green_white_innerfade,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_white_innerfade {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_steamui,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_green_white_innerfade,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_white_innerfade {
   background: var(--se-btn-primary-bg) !important;
   box-shadow: none;
   color: var(--se-btn-primary-color) !important;
 }
 
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_steamui:hover,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_green_white_innerfade:hover,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_white_innerfade:hover {
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_steamui:hover,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btnv6_green_white_innerfade:hover,
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"] .btn_green_white_innerfade:hover {
   background: var(--se-btn-primary-bg-hover) !important;
 }
 

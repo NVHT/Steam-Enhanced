@@ -259,6 +259,7 @@
     'data-se-fr-grid',
     'data-se-fr-wrap',
     'data-se-fr-avwrap',
+    'data-se-fr-on',
     'data-se-rv-text',
     'data-se-rv-ask',
     'data-se-rv-slot',

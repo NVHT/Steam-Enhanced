@@ -905,11 +905,12 @@ html.se-community-hub-guides #ig_bottom .guide_category_tags .filterOption > lab
   transition: color var(--se-dur);
 }
 
-html.se-community-hub-guides #ig_bottom .guide_category_tags .filterOption:is(:hover, :has(input:checked)) > label {
+html.se-community-hub-guides #ig_bottom .guide_category_tags .filterOption:hover:not(se-none) > label,
+html.se-community-hub-guides #ig_bottom .guide_category_tags .filterOption > label:is(input:checked ~ *, :has(~ input:checked)) {
   color: var(--se-white);
 }
 
-html.se-community-hub-guides #ig_bottom .guide_category_tags .filterOption:has(.tag_filter_control_not.checked) > label {
+html.se-community-hub-guides #ig_bottom .guide_category_tags .filterOption > label:is(.tag_filter_control_not.checked ~ *, :has(~ .tag_filter_control_not.checked)) {
   color: var(--se-danger-text);
   text-decoration: line-through;
 }

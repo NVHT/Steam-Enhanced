@@ -15,7 +15,7 @@
  * ========================================================================== */
 html.se-store-account:not(#se-none) .page_content:has(> .two_column.left) > .two_column.left,
 .se-account-card,
-html.se-store-account:not(#se-none) :is(.page_content:has(> .two_column.left) > .two_column.right, #main_content)[data-se-account-layout="panel"],
+html.se-store-account:not(#se-none) :is(.page_content > .two_column.right, #main_content)[data-se-account-layout="panel"],
 html.se-store-account:not(#se-none) .rightcol .accountInfoBlock,
 html.se-store-account:not(#se-none) table[data-se-table],
 .se-table-empty,
@@ -39,7 +39,7 @@ html.se-store-account:not(#se-none) [data-se-account-modern="nav"] {
 .se-account-chip,
 .se-phone-chip,
 .se-parental-chip,
-html.se-store-account:not(#se-none) :is(#main_content, .page_content):has(> .two_column.left) > .two_column.right[data-se-account-layout="panel"]:has(.account_header_line) [data-se-account-glyph] {
+html.se-store-account:not(#se-none) :is(#main_content, .page_content):not(.se-none.se-none) > .two_column.right[data-se-account-layout="panel"][data-se-account-react] [data-se-account-glyph] {
   flex: none;
   display: flex;
   align-items: center;
@@ -122,7 +122,7 @@ html.se-store-account:not(#se-none) .se-account-card a.account_manage_link::afte
 html.se-store-addfunds:not(#se-none) .addfunds_area_purchase_game .game_purchase_action a,
 html.se-store-redeem:not(#se-none) #validate_btn,
 html.se-store-redeem:not(#se-none) #validate_btn_in_progress,
-html.se-store-account:not(#se-none) .page_content:has(> .two_column.left) > .two_column.right > a[class*="btn_green"],
+html.se-store-account:not(#se-none) .page_content:not(.se-none) > .two_column.right[data-se-account-layout] > a[class*="btn_green"],
 html.se-store-parental:not(#se-none) .parental_settings_box button:is(.btn_blue_white_innerfade, .btn_green_white_innerfade, .btnv6_green_white_innerfade),
 html.se-store-parental:not(#se-none) .parental_settings_box a:is(.btn_blue_white_innerfade, .btn_green_white_innerfade, .btnv6_green_white_innerfade) {
   align-items: center;
@@ -140,7 +140,7 @@ html.se-store-parental:not(#se-none) .parental_settings_box a:is(.btn_blue_white
 
 html.se-store-addfunds:not(#se-none) .addfunds_area_purchase_game .game_purchase_action a > span,
 html.se-store-redeem:not(#se-none) :is(#validate_btn, #validate_btn_in_progress) > span,
-html.se-store-account:not(#se-none) .page_content:has(> .two_column.left) > .two_column.right > a[class*="btn_green"] > span {
+html.se-store-account:not(#se-none) .page_content:not(.se-none) > .two_column.right[data-se-account-layout] > a[class*="btn_green"] > span {
   border: 0 !important;
   background: none !important;
   color: inherit !important;
@@ -150,7 +150,7 @@ html.se-store-account:not(#se-none) .page_content:has(> .two_column.left) > .two
 
 html.se-store-addfunds:not(#se-none) .addfunds_area_purchase_game .game_purchase_action a:hover,
 html.se-store-redeem:not(#se-none) #validate_btn:hover,
-html.se-store-account:not(#se-none) .page_content:has(> .two_column.left) > .two_column.right > a[class*="btn_green"]:hover,
+html.se-store-account:not(#se-none) .page_content:not(.se-none) > .two_column.right[data-se-account-layout] > a[class*="btn_green"]:hover,
 html.se-store-parental:not(#se-none) .parental_settings_box button:is(.btn_blue_white_innerfade, .btn_green_white_innerfade, .btnv6_green_white_innerfade):hover,
 html.se-store-parental:not(#se-none) .parental_settings_box a:is(.btn_blue_white_innerfade, .btn_green_white_innerfade, .btnv6_green_white_innerfade):hover {
   background: var(--se-btn-primary-bg-hover) !important;

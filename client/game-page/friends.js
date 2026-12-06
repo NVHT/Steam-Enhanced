@@ -77,6 +77,15 @@
     return pr;
   };
 
+  // A friend online marks their row ([data-se-fr-on]: friends.css greens the name), so no :has()
+  // over the picture there restyles the window for every node inserted
+  function markOnline(img) {
+    const item = img.closest('[data-se-fr-grid] > *');
+    if (!item) return;
+    if (/^online/.test(img.getAttribute('data-se-fr-state') || '')) mark(item, 'data-se-fr-on');
+    else unmark(item, 'data-se-fr-on');
+  }
+
   function frMark(sub) {
     let imgs = [...sub.querySelectorAll('[data-status-position] img')].filter((i) => !/frame/i.test(i.className));
     if (!imgs.length) {
@@ -98,6 +107,7 @@
       }
       const pr = personaOf(av, img);
       if (pr) mark(img, 'data-se-fr-state', frState(pr));
+      markOnline(img);
     }
     if (!imgs.length) return;
     const one = imgs.length === 1 && imgs[0].closest(FR_ITEM);
@@ -114,6 +124,7 @@
       for (let w = img.parentElement; w && w !== grid && grid.contains(w); w = w.parentElement) {
         mark(w, 'data-se-fr-avwrap');
       }
+      markOnline(img);
     }
     [...grid.children].forEach((item) => {
       for (const el of item.querySelectorAll('div, span')) {

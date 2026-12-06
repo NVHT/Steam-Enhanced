@@ -55,7 +55,7 @@ html.se-community-profile div.profile_page[data-se-art] {
   background-image: none !important;
 }
 
-html.se-community-profile:has(div.profile_page[data-se-art]) body {
+html.se-community-profile body:has(div.profile_page[data-se-art]) {
   background-image: none !important;
 }
 
