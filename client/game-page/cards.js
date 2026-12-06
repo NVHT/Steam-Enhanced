@@ -124,22 +124,22 @@
   }
 
   const LEFT_CARDS = ['dlc', 'additionalcontent', 'cards', 'screenshots', 'workshop'];
+  const BADGE = `.${C.InnerContainerLower_BadgeSection}, .${C.AppActivityDay_BadgeSection}, .BadgeSection`;
   const isWorded = (b) =>
     b.textContent.trim().length > 2 && !b.classList.contains('se-ach-view') && !b.classList.contains('se-dlc-tile');
 
   function placeLeftCards() {
     for (const k of LEFT_CARDS) {
       for (const sec of document.querySelectorAll(`[data-se-sec="${k}"]`)) {
+        // Never the badge: with a card's art failed, it and one card made the whole body the grid
         const imgs = [...sec.querySelectorAll('img')].filter(
-          (i) => !i.closest('.se-dlc-grid') && isWide(i, 40)
+          (i) => !i.closest(`.se-dlc-grid, ${BADGE}`) && isWide(i, 40)
         );
-        if (k !== 'workshop' && k !== 'additionalcontent' && imgs.length > 1) {
-          const p1 = imgs[imgs.length - 2];
-          const p2 = imgs[imgs.length - 1];
+        if (k !== 'workshop' && k !== 'additionalcontent') {
+          const g = imgs.length > 1 ? sharedParent(imgs[imgs.length - 2], imgs[imgs.length - 1], sec) : null;
           for (const old of sec.querySelectorAll('[data-se-cgrid]')) {
-            if (!old.contains(p1) || !old.contains(p2)) unmark(old, 'data-se-cgrid');
+            if (old !== g) unmark(old, 'data-se-cgrid');
           }
-          const g = sharedParent(p1, p2, sec);
           if (g) mark(g, 'data-se-cgrid');
         }
         if (k === 'workshop' && imgs.length) {
@@ -372,9 +372,7 @@
   }
 
   function placeBadge() {
-    for (const b of document.querySelectorAll(
-      `[data-se-sec="cards"] :is(.${C.InnerContainerLower_BadgeSection}, .${C.AppActivityDay_BadgeSection}, .BadgeSection)`
-    )) {
+    for (const b of document.querySelectorAll(`[data-se-sec="cards"] :is(${BADGE})`)) {
       const maxed = `:is(.${C.BadgeMaxed}, .BadgeMaxed)`;
       const st = b.querySelector(`:is(.${C.InnerContainerLower_EmptyCircle}, .${C.AppActivityDay_EmptyCircle}, .EmptyCircle)`)
         ? 'none'
