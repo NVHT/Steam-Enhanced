@@ -301,20 +301,26 @@
     }, { once: true });
     layer.append(hero);
 
-    // The name shows only while there's no logo (entrance.css)
-    const logo = el.querySelector('.se-ent-logo');
-    logo.textContent = '';
-    delete el.dataset.logo;
-    if (game.logo.length) {
-      const img = SE.art.img(game.logo, 'se-ent-logo-img', () => img.remove());
-      img.addEventListener('load', () => {
-        if (img.parentNode === logo) el.dataset.logo = '';
-      }, { once: true });
-      logo.append(img);
-    }
+    paintLogo(game.logo);
     el.querySelector('.se-ent-name').textContent = game.name || '';
     el.querySelector('.se-ent-eyebrow').textContent = SE.t('Welcome back');
     el.dataset.game = 'back';
+  }
+
+  // The game's logo from its copies; the name shows only while there's none (entrance.css). Once
+  // one loads it's remembered with the game (saveHint), so the next splash draws it at once
+  function paintLogo(urls) {
+    const logo = el.querySelector('.se-ent-logo');
+    logo.textContent = '';
+    delete el.dataset.logo;
+    if (!urls.length) return;
+    const img = SE.art.img(urls, 'se-ent-logo-img', () => img.remove());
+    img.addEventListener('load', () => {
+      if (img.parentNode !== logo) return;
+      el.dataset.logo = '';
+      saveHint();
+    }, { once: true });
+    logo.append(img);
   }
 
   // The remembered game is last run's: only the "Last played" choice draws it ahead of the list,
@@ -353,6 +359,10 @@
         hero: SE.heroURLs(game.appid, store),
         logo: SE.logoURLs(game.appid, store),
       });
+    } else if (game && !el.querySelector('.se-ent-logo-img')) {
+      // The remembered game came without a logo (none had loaded last time) or its copy failed:
+      // Steam's copies of it, now the list is here
+      paintLogo(SE.logoURLs(game.appid, store));
     } else if (!game) {
       firstRun();
     }
