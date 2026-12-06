@@ -195,7 +195,8 @@ html.se-store-front #module_discounts_and_events .I5xcEcLqHQE- .cV6I71ujCms- {
    caps caption, then the shared discount badge, so it reads like every other price chip.
    Steam's text is hidden by size, not removed: React owns it. Two ID-weight :not()s: the
    shared chip's price-text rule (shared/ui.css) carries an ID too and sets the size back. */
-/* !important: padding-inline-end can come inline from Steam's markup or scripts */
+/* !important: padding can come inline from Steam's markup or scripts, and the shared chip's badge
+   inset (web/store/shared/ui-price.css) sets padding-inline-start with !important */
 html.se-store-front:not(#se-none):not(#se-hidden) #module_discounts_and_events [data-se-upto] {
   gap: var(--se-space-2);
   /* The badge ends it, not starts it: the shared chip's badge inset (ui-price.css, a badge chip's
