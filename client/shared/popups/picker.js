@@ -251,8 +251,8 @@
     const picks = readPick(pickOpts.key);
     const n = picks?.length || 0;
     pickEl.querySelector('.se-pick-count').textContent = pickOpts.clearable
-      ? n ? t('{n} chosen', { n }) : t('None')
-      : !picks ? t('All') : n ? t('{n} chosen', { n }) : t('None');
+      ? n ? t.n(n, '{n} chosen', '{n} chosen') : t('None')
+      : !picks ? t('All') : n ? t.n(n, '{n} chosen', '{n} chosen') : t('None');
     const set = (sel, off) => {
       const b = pickEl.querySelector(sel);
       if (b) b.disabled = off;

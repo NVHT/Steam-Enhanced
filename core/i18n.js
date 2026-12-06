@@ -67,7 +67,8 @@
   const bare = (text) => text.replace(/ \[[^\]]+\]$/, ''); // the English without its context
   const t = (text, vars) => {
     const said = words[text];
-    return fill(typeof said === 'string' ? said : bare(text), vars);
+    // A key that is also a plural elsewhere holds its forms: take the general one
+    return fill(typeof said === 'string' ? said : said?.other ?? bare(text), vars);
   };
   t.n = (count, one, other, vars) => {
     const forms = words[one];
@@ -109,7 +110,8 @@
 
   // Steam's answer, kept for the next start when the browser's language guessed wrong
   if (!steamHost) {
-    Promise.resolve(window.SteamClient?.Settings?.GetCurrentLanguage?.())
+    // Called inside the promise, so a call Steam refuses is caught, not thrown out of this script
+    new Promise((ask) => ask(window.SteamClient?.Settings?.GetCurrentLanguage?.()))
       .then((steam) => {
         const saved = kept();
         if (!LANGS[steam] || (saved?.lang === steam && saved.browser === navigator.language)) return;

@@ -59,7 +59,7 @@
       const head = el('div', 'se-fc-head');
       head.setAttribute('aria-hidden', 'true'); // a picture of your friends, not a control
       const count = el('span', 'se-fc-count', t.n(all.length, '{n} friend', '{n} friends', { n: all.length.toLocaleString() }));
-      if (online) count.append(' · ', el('span', 'se-fc-online', t('{n} online', { n: online })));
+      if (online) count.append(' · ', el('span', 'se-fc-online', t.n(online, '{n} online', '{n} online')));
       head.append(wallOf(all), count);
       return { root: head };
     },

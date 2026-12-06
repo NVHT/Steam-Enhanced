@@ -62,14 +62,26 @@
     if (!time) return '';
     const s = Date.now() / 1000 - time;
     if (s < 45) return t('just now');
-    if (s < 172800 && s >= 86400) return t('yesterday');
+    if (s < 3600) {
+      const n = Math.max(1, Math.round(s / 60));
+      return bare ? t('{n} min', { n }) : t('{n} min ago', { n });
+    }
+    if (s < 86400) {
+      const n = Math.round(s / 3600);
+      return bare ? t('{n} h', { n }) : t('{n} h ago', { n });
+    }
+    if (s < 172800) return t('yesterday');
     const day = Math.round(s / 86400);
-    const n = s < 3600 ? Math.max(1, Math.round(s / 60)) : s < 86400 ? Math.round(s / 3600) : day < 14 ? day : day < 60 ? Math.round(day / 7) : day < 365 ? Math.round(day / 30) : Math.round(day / 365);
-    if (s < 3600) return bare ? t('{n} min', { n }) : t('{n} min ago', { n });
-    if (s < 86400) return bare ? t('{n} h', { n }) : t('{n} h ago', { n });
-    if (day < 14) return bare ? t.n(n, '{n} day', '{n} days') : t.n(n, '{n} day ago', '{n} days ago');
-    if (day < 60) return bare ? t('{n} wk', { n }) : t('{n} wk ago', { n });
-    if (day < 365) return bare ? t('{n} mo', { n }) : t('{n} mo ago', { n });
+    if (day < 14) return bare ? t.n(day, '{n} day', '{n} days') : t.n(day, '{n} day ago', '{n} days ago');
+    if (day < 60) {
+      const n = Math.round(day / 7);
+      return bare ? t('{n} wk', { n }) : t('{n} wk ago', { n });
+    }
+    if (day < 365) {
+      const n = Math.round(day / 30);
+      return bare ? t('{n} mo', { n }) : t('{n} mo ago', { n });
+    }
+    const n = Math.round(day / 365);
     return bare ? t('{n} yr', { n }) : t('{n} yr ago', { n });
   };
 

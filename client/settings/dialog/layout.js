@@ -229,7 +229,7 @@
     const selected = content.querySelector(`.${C.AppActionSelected}`);
     if (selected) {
       const m = /^\s*selected\s+(\d+)\s+apps?\s*\(\s*(.+?)\s*\)\s*$/i.exec(selected.textContent || '');
-      setAttr(selected, 'data-se-count', m ? SE.t('{n} selected', { n: m[1] }) : null);
+      setAttr(selected, 'data-se-count', m ? SE.t.n(Number(m[1]), '{n} selected', '{n} selected', { n: m[1] }) : null);
       setAttr(selected, 'data-se-size', m ? m[2] : null);
     }
 
