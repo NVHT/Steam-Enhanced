@@ -177,17 +177,15 @@
 
     const draw = () => {
       frame = 0;
-      const live = [];
-      for (const state of bars.values()) {
-        if (state.box.isConnected) live.push(state);
-        else drop(state);
-      }
+      const live = [...bars.values()].filter((state) => state.box.isConnected);
       for (const state of live) read(state);
       for (const state of live) {
         place(state, 'y', measure(state.ch, state.sh, state.st));
         place(state, 'x', measure(state.cw, state.sw, state.sl));
         state.live = false;
       }
+      // Gone boxes last: dropping one removes its thumbs, and a read after that paid a style pass (18 ms)
+      for (const state of bars.values()) if (!state.box.isConnected) drop(state);
     };
 
     const onOver = (event) => {
