@@ -1,6 +1,6 @@
 /*
- * Community UI: what every redesigned Community page shares (html.se-community-ui, set by
- * web/community/loader.js on the inventory, profile, activity, discussions and hub pages).
+ * Community UI: what every Community page shares (html.se-community-ui, set by
+ * web/community/loader.js on every page but Steam's own apps), a page's own folder on top.
  *
  *   - Page frame: the theme's page colour on the root and behind
  *     Steam's frames, and one page width.
@@ -18,6 +18,7 @@
  *     focus ring and reduced motion.
  *   - Tooltips: Steam's (.community_tooltip) and the title tooltips (shared/tips.js) in the
  *     theme's tooltip style.
+ *   - Chips: the classic tabs and sort links of the pages that show them, one selector list.
  *
  * Classes are Steam's (SteamTracking: steamcommunity.com/public/css/skin_1/globalv2.css,
  * buttons.css, profilev2.css, forums.css). Tokens come from core/tokens.css.
@@ -68,8 +69,7 @@ html.se-community-ui .whiteLink a {
   transition: color var(--se-dur);
 }
 
-/* !important: the theme's shared rules (web/community/inventory/page.css, web/community/market/page.css)
-   set color with !important */
+/* !important: the theme's shared rules (web/community/market/page.css) set color with !important */
 html.se-community-ui a.whiteLink:hover,
 html.se-community-ui .whiteLink a:hover {
   color: var(--se-accent) !important;
@@ -393,8 +393,8 @@ html.se-community-ui .ugc_options {
 
 /* !important: Steam's own rules (community_gamepad.css, globalv2.css, shared_global.css) set
    border-radius, color, display, font, text-decoration at equal or higher weight; the theme's
-   shared rules (web/community/inventory/page.css, web/community/market/page.css) set background, border,
-   border-radius, color, display, font, padding, text-decoration with !important */
+   shared rules (web/community/market/page.css) set background, border, border-radius, color,
+   display, font, padding, text-decoration with !important */
 html.se-community-ui :is(.commentthread_paging, .forum_paging_controls, .pageLinks, .workshopBrowsePagingControls) .pagebtn {
   display: inline-flex !important;
   flex: none;
@@ -415,8 +415,8 @@ html.se-community-ui :is(.commentthread_paging, .forum_paging_controls, .pageLin
   transition: background-color var(--se-dur), color var(--se-dur);
 }
 
-/* !important: the theme's shared rules (web/community/inventory/page.css, web/community/market/page.css)
-   set background with !important */
+/* !important: the theme's shared rules (web/community/market/page.css) set background with
+   !important */
 html.se-community-ui :is(.commentthread_paging, .forum_paging_controls, .pageLinks, .workshopBrowsePagingControls) .pagebtn:not(.disabled):hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
@@ -468,9 +468,78 @@ html.se-community-ui .workshopBrowsePagingControls .pagelink:hover {
 
 /* !important: Steam's own rules (buttons.css, monacoeditor.css, shared_gamepad.css) set color at
    equal or higher weight; the theme's shared rules (web/community/discussions/home.css,
-   web/community/hub/page.css, web/community/inventory/page.css) set color with !important */
+   web/community/hub/page.css) set color with !important */
 html.se-community-ui :is(.commentthread_pagelink, .forum_paging_pagelink).active,
 html.se-community-ui .workshopBrowsePagingControls .page_current {
   background: var(--se-accent);
   color: var(--se-on-accent) !important;
+}
+
+/* ---------- Chips (core/tokens.css --se-chip-*): each page's classic tabs and sort links ---------- */
+
+/* Steam's tab end caps (.tabOnL / .tabOnR...) */
+html.se-community-achievements .tabOnL,
+html.se-community-achievements .tabOnR,
+html.se-community-achievements .tabOffL,
+html.se-community-achievements .tabOffR,
+html.se-community-media .tabOnL,
+html.se-community-media .tabOnR,
+html.se-community-media .tabOffL,
+html.se-community-media .tabOffR,
+html.se-community-search .tabOnL,
+html.se-community-search .tabOnR,
+html.se-community-search .tabOffL,
+html.se-community-search .tabOffR {
+  display: none;
+}
+
+html.se-community-badges .badge_sort_option,
+html.se-community-games .e1OlraMtN2w- .GabvDY6z77M-,
+html.se-community-achievements .tabOff,
+html.se-community-achievements .tabOn,
+html.se-community-media .tabOff,
+html.se-community-media .tabOn,
+html.se-community-search .tabOff,
+html.se-community-search .tabOn,
+html.se-community-groups .group_tab {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--se-chip-h);
+  padding: var(--se-chip-pad);
+  border-radius: var(--se-radius-control);
+  background: var(--se-chip-bg);
+  color: var(--se-text-muted);
+  font: var(--se-chip-font);
+  text-decoration: none;
+  transition: background-color var(--se-dur), color var(--se-dur);
+}
+
+html.se-community-badges .badge_sort_option:hover,
+html.se-community-games .e1OlraMtN2w- .GabvDY6z77M-:hover,
+html.se-community-achievements .tabOff:hover,
+html.se-community-media .tabOff:hover,
+html.se-community-search .tabOff:hover,
+html.se-community-groups a.group_tab:not(.active):hover {
+  background: var(--se-chip-hover);
+  color: var(--se-text);
+}
+
+html.se-community-badges .badge_sort_option.active,
+html.se-community-games .e1OlraMtN2w- .GabvDY6z77M-.unlHdc1q06Q-,
+html.se-community-achievements .tabOn,
+html.se-community-media .tabOn,
+html.se-community-search .tabOn,
+html.se-community-groups .group_tab.active {
+  background: var(--se-chip-bg-on);
+  box-shadow: var(--se-chip-edge-on);
+  color: var(--se-text-strong);
+  text-decoration: none;
+}
+
+/* A classic tab's label is a link inside it: the chip's colour */
+html.se-community-achievements .tab a,
+html.se-community-media .tab a,
+html.se-community-search .tab a {
+  color: inherit;
 }

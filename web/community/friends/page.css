@@ -1,0 +1,267 @@
+/*
+ * Friends (/id/<name>/friends and its tabs: Add, Pending, Recent, Blocked; /groups,
+ * /following, /followedgames): Steam's layout in the page's width, the theme's look.
+ *
+ *   - Header: the avatar and name on the page, Steam's glow art out.
+ *   - Nav: the left column as list rows, the open tab selected, section headings as labels.
+ *   - Title bar: Steam's blue bar as a plain row; its search box is the shared search field
+ *     (friends/page.js tags it).
+ *   - Friends: each a card row with the shared avatar ring (shared/ui.css .playerAvatar), its
+ *     state in the theme's status colours; the state groups (In-Game, Online, Offline) as labels.
+ *   - Manage: the panel as a card, a selected friend outlined in the accent.
+ *
+ * Classes are Steam's (SteamTracking: steamcommunity.com/public/css/friendsv2.css). Buttons are
+ * shared/ui.css.
+ */
+
+/* ---------- Frame ---------- */
+
+/* Steam's glow art behind the page (body.v6, friendsv2.css) and the header's */
+html.se-community-friends body,
+html.se-community-friends .friends_header_bg {
+  background-image: none;
+}
+
+html.se-community-friends .pagecontent {
+  max-width: var(--se-community-width);
+}
+
+html.se-community-friends .friends_container {
+  margin: 0;
+  font: var(--se-type-body);
+}
+
+/* ---------- Header ---------- */
+
+html.se-community-friends .friends_header_bg {
+  height: auto;
+  padding: var(--se-space-6) 0;
+}
+
+html.se-community-friends .friends_header_ctn {
+  align-items: center;
+  margin: 0;
+}
+
+html.se-community-friends .friends_header_avatar img {
+  border-radius: var(--se-avatar-radius);
+  box-shadow: none;
+}
+
+html.se-community-friends .friends_header_name {
+  padding: 0;
+  padding-inline-start: var(--se-space-4);
+  color: var(--se-text-strong);
+  font: var(--se-type-heading-lg);
+}
+
+html.se-community-friends .friends_header_link {
+  padding: var(--se-space-1) 0 0;
+  padding-inline-start: var(--se-space-4);
+  font: var(--se-type-small);
+}
+
+/* ---------- Nav ---------- */
+
+html.se-community-friends .friends_nav {
+  margin: 0;
+  margin-inline-end: var(--se-space-6);
+}
+
+html.se-community-friends .friends_nav h4 {
+  margin: 0;
+  padding: var(--se-space-5) var(--se-space-3) var(--se-space-2);
+  color: var(--se-label-color);
+  font: var(--se-label-font);
+  letter-spacing: .08em;
+}
+
+html.se-community-friends .friends_nav .hr {
+  margin: var(--se-space-3) 0;
+  border: 0;
+  background: var(--se-divider);
+}
+
+html.se-community-friends .friends_nav a {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--se-space-3);
+  border-radius: var(--se-radius-md);
+  color: var(--se-text-dim);
+  font: var(--se-type-control);
+  text-decoration: none;
+  transition: background-color var(--se-dur), color var(--se-dur);
+}
+
+html.se-community-friends .friends_nav a:hover {
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  color: var(--se-text-strong);
+}
+
+html.se-community-friends .friends_nav a.active {
+  background: var(--se-selected);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  color: var(--se-text-strong);
+}
+
+html.se-community-friends .friends_nav a .title {
+  flex: 1;
+  min-width: 0;
+}
+
+html.se-community-friends .friends_nav .count {
+  color: var(--se-text-faint);
+  font: var(--se-type-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+html.se-community-friends .friends_nav .em_count {
+  padding: var(--se-space-1) var(--se-space-2);
+  border-radius: var(--se-radius-control);
+  background: var(--se-accent);
+  color: var(--se-on-accent);
+  font: var(--se-type-badge);
+}
+
+/* ---------- Title bar ---------- */
+
+html.se-community-friends .profile_friends.title_bar,
+html.se-community-friends .profile_groups.title_bar {
+  gap: var(--se-space-3);
+  padding: 0 0 var(--se-space-3);
+  background: none;
+}
+
+html.se-community-friends .profile_friends.title,
+html.se-community-friends .profile_groups.title {
+  min-width: 0;
+  color: var(--se-text-strong);
+  font: var(--se-type-title-lg);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html.se-community-friends .friends_search_text_box,
+html.se-community-friends .groups_search_text_box {
+  margin: 0;
+}
+
+html.se-community-friends .profile_friends.manage_link.active {
+  border-radius: var(--se-radius-control);
+  background: var(--se-selected);
+}
+
+/* ---------- Friends ---------- */
+
+html.se-community-friends .friends_content {
+  margin-top: 0;
+}
+
+html.se-community-friends .profile_friends.responsive_friendblocks {
+  gap: var(--se-space-2);
+  padding: 0;
+  background: none;
+}
+
+html.se-community-friends .profile_friends .state_block {
+  padding: var(--se-space-5) var(--se-space-1) var(--se-space-1);
+  color: var(--se-label-color);
+  font: var(--se-label-font);
+  letter-spacing: .08em;
+}
+
+html.se-community-friends .friend_block_v2 {
+  box-sizing: border-box;
+  height: 56px;
+  border: 0;
+  border-radius: var(--se-radius-md);
+  background: var(--se-card-bg);
+  box-shadow: var(--se-card-edge);
+  transition: background-color var(--se-dur), box-shadow var(--se-dur);
+}
+
+html.se-community-friends .friend_block_v2:hover,
+html.se-community-friends .friend_block_v2.in-game:hover {
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  box-shadow: var(--se-edge-lift);
+}
+
+html.se-community-friends .friend_block_v2 .playerAvatar {
+  margin-block: var(--se-space-2) 0;
+  margin-inline: var(--se-space-2) var(--se-space-3);
+}
+
+html.se-community-friends .friend_block_v2 .friend_block_content {
+  margin-block: var(--se-space-2) 0;
+  margin-inline: 0 var(--se-space-3);
+  color: var(--se-text);
+  font: var(--se-type-control);
+  line-height: 1.3;
+}
+
+html.se-community-friends .friend_block_v2 .friend_small_text,
+html.se-community-friends .friend_block_v2 .friend_last_online_text,
+html.se-community-friends .friend_block_v2 .friend_game_link {
+  color: var(--se-text-faint);
+  font: var(--se-type-small);
+}
+
+html.se-community-friends .friend_block_v2.online .friend_small_text {
+  color: var(--se-status-online);
+}
+
+html.se-community-friends .friend_block_v2.in-game .friend_small_text,
+html.se-community-friends .friend_block_v2.in-game .friend_game_link {
+  color: var(--se-status-ingame);
+}
+
+html.se-community-friends .player_avatar img {
+  border-radius: var(--se-avatar-radius);
+}
+
+/* Manage: the select strip on a row's end, a selected friend outlined in the accent */
+html.se-community-friends .friend_block_v2 .indicator {
+  background: var(--se-hairline);
+}
+
+html.se-community-friends .selectable.manage.selected {
+  border: 0;
+  box-shadow: var(--se-edge-accent);
+}
+
+html.se-community-friends .selectable.selected .indicator {
+  background: var(--se-accent);
+}
+
+html.se-community-friends .manage_friends_panel {
+  margin-bottom: var(--se-space-3);
+  border-radius: var(--se-card-radius);
+  background: var(--se-card-bg);
+  box-shadow: var(--se-card-edge);
+  animation: none;
+}
+
+html.se-community-friends .manage_friends_panel .row {
+  color: var(--se-text);
+  font: var(--se-type-small);
+}
+
+/* Empty states ("no friends played recently", no search results) */
+html.se-community-friends .search_results_none,
+html.se-community-friends .noCoplayHistory {
+  border: 0;
+  border-radius: var(--se-card-radius);
+  background: var(--se-card-bg);
+  box-shadow: var(--se-card-edge);
+  color: var(--se-text-muted);
+  font: var(--se-type-body);
+}

@@ -2,8 +2,7 @@
  * Profile sub-page header (inventory, Friend Activity settings...): Steam's small profile header
  * (.profile_small_header_bg) as a card on the profile background, the avatar beside the page
  * name as the title, the persona and any parent pages above it as breadcrumbs. Loaded by web/community/loader.js on
- * the pages that show it; a page can add its own buttons on the right (the inventory moves
- * Trade Offers there).
+ * the pages that show it.
  *
  * Classes are Steam's (SteamTracking: steamcommunity.com/public/css/skin_1/profilev2.css).
  */

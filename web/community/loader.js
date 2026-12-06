@@ -5,11 +5,12 @@
  * top, the spinner) and requests every file with ?v=<theme version>.
  *
  * <html> gets .se-community and one class per matched page (.se-community-dmca ...). Every
- * redesigned classic page also matches `ui` (.se-community-ui): the shared frame, buttons,
- * avatars and comments.
+ * page but Steam's own apps (web chat, mini profile frames, broadcasts) also matches `ui`
+ * (.se-community-ui): the shared frame, buttons, avatars, menus, comments and footer, so a page
+ * with no folder of its own still takes the theme's look.
  *
  * Layout:
- *   shared/        ui.css: what the redesigned classic pages share; bbcode.css: Steam's
+ *   shared/        ui.css: what every page shares; bbcode.css: Steam's
  *                  formatted text (guides, posts, comments, reviews, profiles); small-header.css: the
  *                  profile sub-page header card (inventory, activity settings, edit profile);
  *                  compose.js: the comment box's formatting row
@@ -30,6 +31,20 @@
  *   review/        A user's review of a game (/id/<name>/recommended/<appid>), also shown in the
  *                  hub's review popup (?insideModal=1)
  *   guides-home/   Steam Guides, the page that explains guides (/guides)
+ *   badges/        Badges (/id/<name>/badges, a badge's page, a game's cards /gamecards/<appid>)
+ *                  and the Booster Pack Creator (/tradingcards/boostercreator)
+ *   achievements/  Achievements and stats (/id/<name>/stats/<game>/..., the global /stats/<game>/...)
+ *   friends/       Friends and its tabs (/id/<name>/friends/...), /groups, /following,
+ *                  /followedgames
+ *   games/         A profile's games list (/id/<name>/games), Steam's React page
+ *   workshop/      Workshop (/workshop/, /app/<id>/workshop/, browse and /sharedfiles/ lists,
+ *                  /id/<name>/myworkshopfiles) and a workshop item's or collection's page
+ *   media/         A profile's screenshots, artwork (/images) and videos, and the header they
+ *                  share with /myworkshopfiles
+ *   groups/        A Steam group (/groups/<name> and its tabs; its forums are discussions/)
+ *   trades/        Trade offers (/id/<name>/tradeoffers and its lists)
+ *   trade/         The trade window (/tradeoffer/new/, /tradeoffer/<id>/)
+ *   search/        Community search (/search/users/, /search/groups/, /search/)
  *   guide/         A guide (/sharedfiles/filedetails/?id=<id>). Every shared item (guides,
  *                  screenshots, workshop items) gets the hub's header card (hub/); guide/ only
  *                  restyles the page when it holds a guide
@@ -59,16 +74,31 @@
   const isMarket = (path) => /^\/market\/?$/i.test(path);
   const isReview = (path) => /^\/recommended\/\d+$/i.test(profileRest(path) ?? '');
   const isSharedFile = (path) => /^\/sharedfiles\/filedetails\/?$/i.test(path);
+  const isBadges = (path) =>
+    /^\/(?:badges|gamecards)(?:\/|$)/i.test(profileRest(path) ?? '') || /^\/tradingcards\/boostercreator(?:\/|$)/i.test(path);
+  const isAchievements = (path) => /^\/stats(?:\/|$)/i.test(profileRest(path) ?? path);
+  const isFriends = (path) => /^\/(?:friends|groups|following|followedgames)(?:\/|$)/i.test(profileRest(path) ?? '');
+  const isGames = (path) => /^\/games(?:\/|$)/i.test(profileRest(path) ?? '');
+  const isWorkshop = (path) =>
+    /^\/(?:workshop|app\/\d+\/workshop)(?:\/|$)/i.test(path) ||
+    /^\/sharedfiles\/(?!filedetails)/i.test(path) ||
+    /^\/myworkshopfiles(?:\/|$)/i.test(profileRest(path) ?? '');
+  const isMedia = (path) => /^\/(?:screenshots|images|videos|myworkshopfiles)(?:\/|$)/i.test(profileRest(path) ?? '');
+  const isGroup = (path) => /^\/groups\/[^/]+(?:\/|$)/i.test(path);
+  const isTrades = (path) => /^\/tradeoffers(?:\/|$)/i.test(profileRest(path) ?? '');
+  const isTrade = (path) => /^\/tradeoffer\/(?:new|\d+)(?:\/|$)/i.test(path);
+  const isSearch = (path) => /^\/search(?:\/|$)/i.test(path);
   const isGuidesHome = (path) => /^\/guides\/?$/i.test(path);
   const isHome = (path) => path === '/';
 
-  const classic = [isProfile, isActivity, isActivitySettings, isInventory, isEditProfile, isHub, isDiscussions, isMarket, isReview, isSharedFile, isGuidesHome, isHome];
+  // Steam's own apps draw their own frame: the shared look stays off them
+  const isApp = (path) => /^\/(?:chat|miniprofile|broadcast)(?:\/|$)/i.test(path);
 
   window.__seWeb.configure({
     siteClass: 'se-community',
     common: 'full',
     pages: {
-      ui: { test: (path) => classic.some((test) => test(path)), root: 'se-community-ui' },
+      ui: { test: (path) => !isApp(path), root: 'se-community-ui' },
       dmca: { test: (path) => /^\/dmca(?:\/|$)/i.test(path), root: 'se-community-dmca' },
       profile: { test: isProfile, root: 'se-community-profile' },
       activity: { test: isActivity, root: 'se-community-activity' },
@@ -85,6 +115,16 @@
       review: { test: isReview, root: 'se-community-review' },
       sharedFile: { test: isSharedFile, root: 'se-community-sharedfile' },
       guidesHome: { test: isGuidesHome, root: 'se-community-guides-home' },
+      badges: { test: isBadges, root: 'se-community-badges' },
+      achievements: { test: isAchievements, root: 'se-community-achievements' },
+      friends: { test: isFriends, root: 'se-community-friends' },
+      games: { test: isGames, root: 'se-community-games' },
+      workshop: { test: isWorkshop, root: 'se-community-workshop' },
+      media: { test: isMedia, root: 'se-community-media' },
+      groups: { test: isGroup, root: 'se-community-groups' },
+      trades: { test: isTrades, root: 'se-community-trades' },
+      trade: { test: isTrade, root: 'se-community-trade' },
+      search: { test: isSearch, root: 'se-community-search' },
     },
     files: [
       { css: 'shared/ui.css', on: ['ui'] },
@@ -95,7 +135,7 @@
       { css: 'shared/ui-tooltips.css', on: ['ui'] },
       { css: 'shared/ui-footer.css', on: ['ui'] },
       { js: 'shared/compose.js', on: ['ui'] },
-      { css: 'shared/small-header.css', on: ['inventory', 'activitySettings', 'editProfile', 'review'] },
+      { css: 'shared/small-header.css', on: ['inventory', 'activitySettings', 'editProfile', 'review', 'badges', 'achievements', 'trades'] },
       { css: 'dmca/page.css', js: 'dmca/page.js', on: ['dmca'] },
       { js: 'shared/icons.js', on: ['profile', 'activity'] },
       { css: 'profile/page.css', js: 'profile/page.js', on: ['profile'] },
@@ -106,8 +146,6 @@
       { css: 'activity/page.css', js: 'activity/page.js', on: ['activity'] },
       { css: 'activity-settings/page.css', js: 'activity-settings/page.js', on: ['activitySettings'] },
       { css: 'inventory/page.css', js: 'inventory/page.js', on: ['inventory'] },
-      { css: 'inventory/grid.css', on: ['inventory'] },
-      { css: 'inventory/panel.css', on: ['inventory'] },
       { css: 'edit-profile/page.css', js: 'edit-profile/page.js', on: ['editProfile'] },
       { js: '../shared/select.js', on: ['hub', 'hubGuides', 'discussionsHome'] },
       { css: 'hub/page.css', js: 'hub/page.js', on: ['hub'] },
@@ -131,7 +169,17 @@
       { css: 'market/sidebar.css', on: ['market'] },
       { css: 'review/page.css', js: 'review/page.js', on: ['review'] },
       { css: 'guide/page.css', js: 'guide/page.js', on: ['sharedFile'] },
+      { css: 'workshop/page.css', on: ['workshop', 'sharedFile'] },
+      { css: 'media/page.css', on: ['media'] },
+      { css: 'groups/page.css', on: ['groups'] },
+      { css: 'trades/page.css', on: ['trades'] },
+      { css: 'trade/page.css', on: ['trade'] },
+      { css: 'search/page.css', js: 'search/page.js', on: ['search'] },
       { css: 'guides-home/page.css', js: 'guides-home/page.js', on: ['guidesHome'] },
+      { css: 'badges/page.css', on: ['badges'] },
+      { css: 'achievements/page.css', on: ['achievements'] },
+      { css: 'friends/page.css', js: 'friends/page.js', on: ['friends'] },
+      { css: 'games/page.css', js: 'games/page.js', on: ['games'] },
     ],
   });
 })();
