@@ -225,7 +225,14 @@
   const readHint = () => {
     try {
       const hint = JSON.parse(localStorage.getItem(HINT_KEY));
-      return hint?.appid && hint.hero && hint.choice === choice ? hint : null;
+      if (!hint?.appid || !hint.hero || hint.choice !== choice) return null;
+      // An in-memory copy's address (an HDR screen's logo, saved before saveHint asked for its own)
+      // is gone by now: no logo, so Steam's is looked up
+      if (/^blob:/.test(hint.logo || '')) hint.logo = '';
+      // The art's and logo's kept pictures (keepPicture): drawn at once, the files not waited for
+      hint.heroData = keptData('hero', hint.appid, hint.hero);
+      hint.logoData = keptData('logo', hint.appid, hint.logo);
+      return hint;
     } catch {
       return null;
     }
@@ -234,15 +241,80 @@
     const hero = layer.querySelector('.se-hs-hero');
     if (!shown || !hasArt || !hero) return;
     const logo = el.querySelector('.se-ent-logo-img');
+    const logoSrc = logo ? SE.logoSource?.(logo) || logo.currentSrc : '';
     try {
       localStorage.setItem(HINT_KEY, JSON.stringify({
         appid: shown,
         choice,
         name: el.querySelector('.se-ent-name').textContent,
-        hero: hero.currentSrc,
-        logo: logo && !logo.hasAttribute('data-se-art-wait') ? logo.currentSrc : '',
+        // Drawn from its kept picture (a data: address): the file it was kept from
+        hero: /^data:/.test(hero.currentSrc) ? hint?.hero || '' : hero.currentSrc,
+        // The file's own address: not an HDR screen's untagged copy in memory (a blob: address gone by
+        // the next start), nor a kept picture's data: address (the file it was kept from)
+        logo: !logo || logo.hasAttribute('data-se-art-wait') ? '' : /^data:/.test(logoSrc) ? hint?.logo || '' : logoSrc,
       }));
     } catch { /* storage refused (full or blocked): kept in memory only */ }
+  };
+
+  /*
+   * The art and the logo, kept small so the next splash draws them at once. A custom picture can be
+   * a file of many MB (here a 4 MB hero and a 7.7 MB logo; Steam's own logo is 87 KB): loaded from
+   * Steam's file server while it's busy with a Reload UI's library (a logo on an HDR screen also
+   * fetched again for its untagged copy, core/runtime-art.js), they came after the splash had gone.
+   * Kept as drawn, a WebP scaled to about the most the splash shows it at (the art box on a 4K
+   * screen; the logo's 520 design px), the logo with its transparency and untagged (a redrawn
+   * picture carries no colour tags, so an HDR screen shows it as is). Drawn on a CPU canvas: a GPU
+   * canvas's read blacks out the window (client/game-page/play-bar.js).
+   */
+  const KEPT = {
+    hero: { key: 'se-splash-hero', px: 2560, quality: 0.85, most: 1200 * 1024, source: (img) => img.currentSrc },
+    logo: { key: 'se-splash-logo', px: 1100, quality: 0.92, most: 600 * 1024, source: (img) => SE.logoSource?.(img) || img.currentSrc },
+  };
+  const keptFor = {}; // kind → the appid whose picture was kept this run
+  // The kept picture of a file, as a data: address, when it's still the one kept from
+  const keptData = (kind, appid, src) => {
+    try {
+      const kept = src ? JSON.parse(localStorage.getItem(KEPT[kind].key)) : null;
+      return kept?.appid === appid && kept.src === src && /^data:image\//.test(kept.data || '') ? kept.data : '';
+    } catch {
+      return ''; /* unreadable: no copy, the remembered game still drawn from its files */
+    }
+  };
+  const keepPicture = async (kind, img, appid) => {
+    const { key, px, quality, most, source } = KEPT[kind];
+    const src = img.currentSrc;
+    if (keptFor[kind] === appid || appid !== shown || !src || /^data:/.test(src) || !img.naturalWidth) return;
+    keptFor[kind] = appid;
+    const scale = Math.min(1, px / Math.max(img.naturalWidth, img.naturalHeight));
+    const size = {
+      resizeWidth: Math.max(1, Math.round(img.naturalWidth * scale)),
+      resizeHeight: Math.max(1, Math.round(img.naturalHeight * scale)),
+      resizeQuality: 'high',
+    };
+    let bitmap = null;
+    try {
+      // From the image as it's drawn; a file of another origin (Steam's CDN) can't be read so:
+      // fetched, its copy read instead
+      bitmap = await createImageBitmap(img, size).catch(async () => createImageBitmap(await (await fetch(src)).blob(), size));
+      const canvas = Object.assign(document.createElement('canvas'), { width: bitmap.width, height: bitmap.height });
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(bitmap, 0, 0);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', quality));
+      canvas.width = canvas.height = 0;
+      if (!blob) return;
+      const data = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+      if (data.length > most) return;
+      localStorage.setItem(key, JSON.stringify({ appid, src: source(img), data }));
+    } catch {
+      /* unreadable (a tainted canvas, a failed fetch) or storage refused: the next splash loads the file as before */
+    } finally {
+      bitmap?.close();
+    }
   };
 
   // The games played, most recent first
@@ -284,7 +356,8 @@
     return picked || null;
   };
 
-  // { appid, name, hero: [urls], logo: [urls] }; a second call (the live game differs) replaces the first
+  // { appid, name, hero: [urls], logo: [urls], steams: the logo's copies are Steam's (not remembered) };
+  // a second call (the live game differs) replaces the first
   function paintGame(game) {
     shown = game.appid;
     hasArt = false;
@@ -298,10 +371,11 @@
       el.style.setProperty('--ent-art', url);
       hasArt = true;
       if (view === 'library') el.dataset.art = '';
+      keepPicture('hero', hero, shown);
     }, { once: true });
     layer.append(hero);
 
-    paintLogo(game.logo);
+    paintLogo(game.logo, game.steams);
     el.querySelector('.se-ent-name').textContent = game.name || '';
     el.querySelector('.se-ent-eyebrow').textContent = SE.t('Welcome back');
     el.dataset.game = 'back';
@@ -309,16 +383,23 @@
 
   // The game's logo from its copies; the name shows only while there's none (entrance.css). Once
   // one loads it's remembered with the game (saveHint), so the next splash draws it at once
-  function paintLogo(urls) {
+  function paintLogo(urls, steams = false) {
     const logo = el.querySelector('.se-ent-logo');
     logo.textContent = '';
     delete el.dataset.logo;
     if (!urls.length) return;
-    const img = SE.art.img(urls, 'se-ent-logo-img', () => img.remove());
+    // The remembered copy failing: Steam's copies of the game's logo, whenever that happens (the
+    // live check may already have passed it by while it was still loading)
+    const img = SE.art.img(urls, 'se-ent-logo-img', () => {
+      const current = img.parentNode === logo; // not one a later game's logo replaced
+      img.remove();
+      if (current && !steams && shown) paintLogo(SE.logoURLs(shown, SE.appStore()), true);
+    });
     img.addEventListener('load', () => {
       if (img.parentNode !== logo) return;
       el.dataset.logo = '';
       saveHint();
+      keepPicture('logo', img, shown);
     }, { once: true });
     logo.append(img);
   }
@@ -326,7 +407,11 @@
   // The remembered game is last run's: only the "Last played" choice draws it ahead of the list,
   // and not with Home's games Random, which are others each run
   const hint = ART === 'last' && SE.settings?.get('stage-source') !== 'random' ? readHint() : null;
-  if (hint) paintGame({ appid: hint.appid, name: hint.name, hero: [hint.hero], logo: hint.logo ? [hint.logo] : [] });
+  if (hint) {
+    const logo = [hint.logoData, hint.logo].filter(Boolean);
+    const hero = [hint.heroData, hint.hero].filter(Boolean);
+    paintGame({ appid: hint.appid, name: hint.name, hero, logo });
+  }
 
   const firstRun = () => {
     if (el.dataset.game) return;
@@ -358,11 +443,12 @@
         name: game.display_name,
         hero: SE.heroURLs(game.appid, store),
         logo: SE.logoURLs(game.appid, store),
+        steams: true,
       });
     } else if (game && !el.querySelector('.se-ent-logo-img')) {
       // The remembered game came without a logo (none had loaded last time) or its copy failed:
       // Steam's copies of it, now the list is here
-      paintLogo(SE.logoURLs(game.appid, store));
+      paintLogo(SE.logoURLs(game.appid, store), true);
     } else if (!game) {
       firstRun();
     }
