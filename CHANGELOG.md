@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.8**](#v1-7-8) | Dec 6, 2026 | The theme in Steam's language, square progress traces, one chip on the Store |
 | [**1.7.7**](#v1-7-7) | Dec 5, 2026 | One game card everywhere, a new Downloads page, Library Manager where you want it |
 | [**1.7.6**](#v1-7-6) | Dec 4, 2026 | A smoother client on game pages, collection tags back, a settings reset offered |
 | [**1.7.5**](#v1-7-5) | Dec 3, 2026 | A tinted main button, faster game pages, Window backdrop on the Store |
@@ -49,11 +50,39 @@
 
 <br>
 
+<a name="v1-7-8"></a>
+
+## 1.7.8 · Dec 6, 2026
+
+> Steam Enhanced now speaks Steam's language: every word the theme adds follows the language Steam is set to, in all of Steam's 29 languages.
+
+**Languages**
+- **Steam's language**: the theme's own words (Home, game pages, dialogs, Friends, the overlay, toasts, Theme settings, Store and Community pages) show in the language Steam is set to. Steam's own words stay as Steam writes them.
+- **29 languages** from the start, machine-translated in Steam's own terms; anything not yet translated shows English. Corrections from native speakers are welcome as pull requests to `locales/`.
+
+**Progress and scrolling**
+- **Scroll to top**: a rounded square whose edge traces how far you've scrolled, on Store and Community pages and the library game page.
+- **Downloads**: the rail's ring and a game list row's icon trace a rounded square's edge too, in the accent.
+
+**Store and Community**
+- **One chip**: flags, deal tags, review scores and the ••• button share one size and one glass look, on the front page, Explore, search and game pages alike.
+- **Sale pages** follow Steam's newer sale layout.
+- **Right-click menu** over Store and Community pages: an icon on each row.
+
+**Game page**
+- **Below the summary strip**, Steam's own page again, laid out as Steam lays it out; your banner, Play and review form stay at the top.
+- **Cards**: a trading card's badge is never taken for the section's art.
+
+**Fixes**
+- **Toasts in game** show a live game's current art, not a past season's.
+
+<br>
+
 <a name="v1-7-7"></a>
 
-## 1.7.7 · Dec 5, 2026
-
-> Every game you point at opens the same card, Downloads gets a page of its own, Library Manager opens where you choose, and the Community home joins the theme.
+<details>
+<summary><b>1.7.7</b> · Dec 5, 2026 · Every game you point at opens the same card, Downloads gets a page of its own, Library Manager opens where you choose, and the Community home joins the theme.</summary>
+<br>
 
 **Game card**
 - **One card everywhere**: every Library cover, Home's panels and a game page's friends and feed open the theme's game card in place of Steam's, with the game's whole art.
@@ -89,7 +118,7 @@
 - **What's New** stays up through a refresh or a failed feed.
 - **Lighter**: the theme restyles only what changed when Steam adds an element.
 
-<br>
+</details>
 
 <a name="v1-7-6"></a>
 
