@@ -283,6 +283,7 @@
    * post open, the strip's kind).
    */
   let geo = null;
+  let lastGeo = null; // the last measured, for a pass that already wrote (a Home swap, layout())
   let keptScroller = null;
   let geoKey = '';
   const staleGeometry = () => {
@@ -295,14 +296,15 @@
     return strip ? parseInt(getComputedStyle(strip).getPropertyValue('--se-hs-cols'), 10) : NaN;
   };
 
-  // Cards the strip shows, capped to the games. Kept in geo by measureStage; read here only
-  // without one (stale geometry, or no strip then).
+  /*
+   * Cards the strip shows, capped to the games. Kept in geo by measureStage; read here only with
+   * no geometry (stale). Measured with no strip yet (Home's first pass reads before it builds one),
+   * it isn't read here after that pass's writes, which forced a style pass of its own (33 ms on a
+   * Reload UI): every card counts till the pass after layout measures it (settleGeometry)
+   */
   function stripCount() {
     let cols = geo?.cols;
-    if (!(cols > 0)) {
-      cols = stripCols();
-      if (geo) geo.cols = cols;
-    }
+    if (!(cols > 0) && !geo) cols = stripCols();
     return Math.min(live.apps.length, cols > 0 ? cols : live.apps.length);
   }
 
@@ -487,12 +489,15 @@
     });
   }
 
-  function teardown(leaving) {
+  // swapping: Steam drew a new Home in the old one's place. The scroll lock stays: taken off <html>
+  // and <body> and put back in the same pass, it restyled the window twice (lockScroll follows a
+  // new chain itself)
+  function teardown(leaving, swapping) {
     scrollerWait?.cancel();
     geometryWait?.cancel();
     scrollerWait = geometryWait = null;
     closeMenu();
-    unlockScroller();
+    if (!swapping) unlockScroller();
     clearMarks();
     dropAllOwn(leaving);
     ns.dropBoard(leaving);
@@ -537,11 +542,17 @@
   // Reads only: the room under the header, the board's width and the strip's columns (read
   // here with the rest: read later, after the pass's writes, it forced a style pass of its own)
   function measureStage() {
-    const view = live.scroller?.clientHeight || innerHeight;
+    /*
+     * Steam's scroll box not found yet (Home's first pass, under the loader's cover while Steam still
+     * builds the page): the window alone, no reads. Home's rect read there forced Steam's layout (21 ms
+     * on a Reload UI); no width keeps nothing (layout()), and the pass once Home is laid out measures it
+     */
+    if (!live.scroller) return { view: innerHeight, measured: Math.max(420, innerHeight - HEADROOM), boardW: 0, cols: 0 };
+    const view = live.scroller.clientHeight || innerHeight;
     const top =
       live.scope.getBoundingClientRect().top -
-      (live.scroller?.getBoundingClientRect?.().top || 0) +
-      (live.scroller?.scrollTop || 0);
+      (live.scroller.getBoundingClientRect?.().top || 0) +
+      live.scroller.scrollTop;
     return {
       view,
       measured: Math.max(420, Math.round(view - Math.max(0, top)) - HEADROOM),
@@ -619,8 +630,12 @@
       setOn(false);
       return;
     }
+    let swapped = false;
     if (live.scope !== home) {
-      if (live.scope) teardown(true);
+      if (live.scope) {
+        teardown(true, true);
+        swapped = true;
+      }
       live.scope = home;
       /*
        * Steam's scroll box outlives each Home: kept. Its search reads a computed style per
@@ -637,7 +652,8 @@
     // A news post open over Home (Library route state event_to_show): Steam's Home shows it
     const eventOpen = newsOpen();
     const key = `${folded}|${ns.boardGone()}|${eventOpen}|${stageSettings().nav}`;
-    if (key !== geoKey) {
+    const sameShape = key === geoKey;
+    if (!sameShape) {
       geoKey = key;
       geo = null;
     }
@@ -647,10 +663,15 @@
      * the page yet is measured by Home's width: read again once laid out (settleGeometry)
      */
     const board = ns.boardEl();
-    if (!geo) {
-      geo = measureStage();
-      isNarrow = live.scope.clientWidth <= NARROW_AT;
-      if (!board.isConnected || !live.scroller) settleGeometry(board);
+    // A swap (Steam drew a new Home) already took the old stage out: a read now paid that style pass
+    // (43 ms at startup). The last numbers, Home as big as before, read again once laid out
+    if (!geo && swapped && sameShape && lastGeo) {
+      geo = lastGeo;
+      settleGeometry(board);
+    } else if (!geo) {
+      geo = lastGeo = measureStage();
+      isNarrow = (live.scroller ? live.scope.clientWidth : innerWidth) <= NARROW_AT;
+      if (!board.isConnected || !live.scroller || !live.stage?.isConnected) settleGeometry(board);
     }
 
     if (!live.stage) live.stage = buildStage();
@@ -687,12 +708,13 @@
     // first, then the page of panels and their fit.
     const dims = geo;
     // Read while Home wasn't laid out (no width: a 4-column board at its least height): not kept, so
-    // the next pass reads again; kept, it held until a resize, every panel on a page of its own
-    if (!(dims.boardW > 0)) geo = null;
+    // the next pass reads again; kept, it held until a resize, every panel on a page of its own.
+    // Dropped after fitStrip, which reads the strip's columns itself with no geo (a forced style pass)
     const boardRoom = applyStageDimensions(dims, folded);
     const fits = ns.paintBoard(dims.boardW);
     fitGrids(fits);
     fitStrip();
+    if (!(dims.boardW > 0)) geo = null;
     ns.keepDrawn(boardRoom, live.stage.style.getPropertyValue('--se-hs-hero-max'), ns.boardShare(dims.boardW));
     ns.paintColour?.();
     paintBackdrop();
