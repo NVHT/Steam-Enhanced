@@ -72,11 +72,19 @@
 
   /*
    * Option hooks see a menu's options before Steam makes it, (element, options) -> options or
-   * nothing (client/friends/dock/main.js: the dock's menus in a window of their own over a
-   * browser page). menuOptions(args) runs them on CreateContextMenuInstance's arguments
+   * nothing. menuOptions(args) runs them on CreateContextMenuInstance's arguments
    * (content, element, x, y, options); every wrap of it calls it first.
    */
   const optionHooks = new Set();
+  /*
+   * Over a Store or Community page, a menu Steam draws in the main window (its choice when it
+   * fits) lies under the page's native view, cut off where they meet: a menu opened from the
+   * main window's page (the library's, the dock's) opens in a window of its own then, as the
+   * friend menu always does (Steam's bForcePopup). A library menu there keeps room for its
+   * shadow (game-menu.js `popRoom`).
+   */
+  optionHooks.add((element, options) =>
+    SE.browserShown() && element?.ownerDocument === document && !options.bForcePopup ? { ...options, bForcePopup: true } : null);
   const menuOptions = (args) => {
     for (const hook of optionHooks) {
       const next = SE.run(hook, args[1], args[4] || {});

@@ -17,6 +17,10 @@
  *     onKeyDown(e), onMouseDown(e)  a key or a press inside (a list the caller lets you reorder)
  *     foot           rows in the footer (markup, painted once)
  *     side           'below' or 'above' its button, when it takes a popup's place (placePop)
+ * Over a Store or Community page (a native view over the window, which nothing in the page can
+ * draw above) it opens in a popup layer window instead (SE.layer.panel, client/shared/popups/
+ * popup-layer-panel.js), placed and sized by that window; a popup window never takes focus, so
+ * the main window still hears Escape and a click elsewhere in it closes the menu.
  */
 ((SE) => {
   if (SE.settingsMenu) return;
@@ -28,11 +32,21 @@
   let opts = null;
   // Below or above its button, kept while open (placePop)
   let side = null;
+  // Its popup layer window over a browser page (null in the page), and the watch closing it with the page
+  let layer = null;
+  let pageGone = null;
+  // The theme files styling it in a layer window, beside the base ones (tokens, fonts, icons)
+  const SHEETS = ['core/motion.css', 'core/icons-ui-settings.css', 'client/shared/segmented.css', 'client/shared/popups/menu.css', 'client/shared/popups/picker.css'];
+  const EDGE = 12; // its distance from the window's edges, as placePop keeps
 
   function closeMenu() {
-    if (!menu) return;
-    menu.remove();
+    if (!menu && !layer) return;
+    menu?.remove();
     menu = null;
+    layer?.release();
+    layer = null;
+    pageGone?.disconnect();
+    pageGone = null;
     opts = null;
     side = null;
     document.removeEventListener('pointerdown', onOutside, true);
@@ -60,13 +74,15 @@
       closeMenu();
       return;
     }
+    // A layer window places itself as the menu's size changes
+    if (layer) return;
     side = SE.placePop(menu, anchor, side);
   }
 
   /** Repaint the body, keeping focus on the control that had it (by its data attribute). */
   function repaintMenu() {
     if (!menu) return;
-    const active = document.activeElement;
+    const active = menu.ownerDocument.activeElement;
     const d = active && menu.contains(active) ? active.dataset : {};
     const key = d.set ? `[data-set="${d.set}"][data-val="${d.val}"]`
       : d.act ? `[data-act="${d.act}"]`
@@ -88,23 +104,48 @@
     opts = options;
     side = options.side || null;
     anchor.setAttribute('aria-expanded', 'true');
-    menu = document.createElement('div');
-    menu.className = 'se-placed se-mn';
-    menu.setAttribute('role', 'dialog');
-    menu.setAttribute('aria-label', options.label);
-    menu.innerHTML =
-      `<div class="se-mn-sum"><span class="se-mn-title">${esc(options.title)}</span><span class="se-mn-head"></span></div>` +
-      '<div class="se-mn-body"></div>' +
-      (options.foot ? `<div class="se-mn-foot">${options.foot}</div>` : '');
-    menu.addEventListener('click', (e) => opts.onClick?.(e));
-    menu.addEventListener('keydown', (e) => opts.onKeyDown?.(e));
-    menu.addEventListener('mousedown', (e) => opts.onMouseDown?.(e));
-    document.body.appendChild(menu);
     document.addEventListener('pointerdown', onOutside, true);
     document.addEventListener('keydown', onKey, true);
     addEventListener('resize', placeMenu);
-    repaintMenu();
-    menu.querySelector('[data-on], button')?.focus();
+    const build = (doc) => {
+      const el = doc.createElement('div');
+      el.className = 'se-mn';
+      el.setAttribute('role', 'dialog');
+      el.setAttribute('aria-label', options.label);
+      el.innerHTML =
+        `<div class="se-mn-sum"><span class="se-mn-title">${esc(options.title)}</span><span class="se-mn-head"></span></div>` +
+        '<div class="se-mn-body"></div>' +
+        (options.foot ? `<div class="se-mn-foot">${options.foot}</div>` : '');
+      el.addEventListener('click', (e) => opts?.onClick?.(e));
+      el.addEventListener('keydown', (e) => opts?.onKeyDown?.(e));
+      el.addEventListener('mousedown', (e) => opts?.onMouseDown?.(e));
+      return el;
+    };
+    layer = SE.browserShown() ? SE.layer?.panel({ sheets: SHEETS, room: true, avoid: button }) || null : null;
+    if (!layer) {
+      menu = build(document);
+      menu.classList.add('se-placed');
+      document.body.appendChild(menu);
+      repaintMenu();
+      menu.querySelector('[data-on], button')?.focus();
+      return;
+    }
+    // Below its button, its right edge on the button's (the layer keeps it inside the window);
+    // built once the window is ready, which can be after this returns
+    const r = button.getBoundingClientRect();
+    const own = layer;
+    own.show({ right: r.right, top: r.bottom + SE.placePop.gap }, (container) => {
+      if (layer !== own) return null;
+      menu = build(container.ownerDocument);
+      // .se-placed's look without its place, nor its caps by the window's size (the layer window
+      // takes the menu's size, so those would hold it at the window's first one)
+      menu.style.cssText = `display: flex; flex-direction: column; box-sizing: border-box; color: var(--se-text); max-height: ${innerHeight - r.bottom - SE.placePop.gap - EDGE}px`;
+      container.append(menu);
+      repaintMenu();
+      return null;
+    });
+    // Gone with the page under it, or its window
+    pageGone = SE.watch(() => (layer && !layer.released && SE.browserShown()) || closeMenu(), { throttle: 100 });
   }
 
   /* ---------- Rows ---------- */

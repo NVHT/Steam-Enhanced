@@ -117,16 +117,6 @@
   steamHost.addEventListener('mouseout', ns.friendCard.out, { signal });
   steamHost.addEventListener('pointerdown', ns.friendCard.press, { capture: true, signal });
 
-  /*
-   * Over a Store or Community page, a menu Steam draws in the main window (its choice when it
-   * fits) lies under the page's native view, cut off where they meet. The dock's menus (group
-   * chats, sections, a chat's messages) open in a window of their own then, as the friend menu
-   * always does (Steam's bForcePopup).
-   */
-  const menuParts = window.__seSteamMenuParts;
-  const popOverPage = (element, options) =>
-    SE.browserShown() && element?.closest?.('.se-fdock') && !options.bForcePopup ? { ...options, bForcePopup: true } : null;
-  menuParts?.optionHooks.add(popOverPage);
   dock.addEventListener('mouseover', ns.friendCard.overRail, { signal });
   dock.addEventListener('mouseout', ns.friendCard.outRail, { signal });
   dock.addEventListener('pointerdown', ns.friendCard.pressRail, { signal });
@@ -331,7 +321,6 @@
       timer?.disconnect();
       if (live.frame) cancelAnimationFrame(live.frame);
       listening.abort();
-      menuParts?.optionHooks.delete(popOverPage);
       offSettings?.();
       addressWatch.disconnect();
       run(() => focusRegistration?.unregister?.());

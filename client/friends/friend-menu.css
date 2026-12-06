@@ -14,6 +14,8 @@
  * menus ([data-se-lib-menu^='friend']: friend-game, friend-category, friend-chat;
  * client/friends/group-menus.css). Those can draw in the opener's page instead
  * ([data-se-fm-inpage]): there they keep the library menus' panel (game-menu.css), no room.
+ * The room and the opening serve the library's own menus too, in a window of their own over a
+ * Store or Community page ([data-se-gm-popup], client/library/game-menu.js `popRoom`).
  */
 
 /*
@@ -38,7 +40,8 @@
  * !important: the right-click panel's surface, corners, edge and clipping (client/dialogs/
  * dialogs.css) and the game menu's panel face, which this box no longer wears.
  */
-.contextMenu[data-se-lib-menu^='friend']:not([data-se-fm-inpage]):not(#se-none) {
+.contextMenu[data-se-lib-menu^='friend']:not([data-se-fm-inpage]):not(#se-none),
+.contextMenu[data-se-gm-popup]:not(.se-none):not(#se-none) {
   box-sizing: content-box;
   width: max-content;
   max-height: none;
@@ -49,19 +52,22 @@
   box-shadow: none !important;
 }
 
-.contextMenu[data-se-lib-menu^='friend']:not([data-se-closing], [data-se-fm-inpage]):not(#se-none) {
+.contextMenu[data-se-lib-menu^='friend']:not([data-se-closing], [data-se-fm-inpage]):not(#se-none),
+.contextMenu[data-se-gm-popup]:not([data-se-closing]):not(#se-none) {
   animation: none;
 }
 
 /* !important: dialogs.css's see-through rows' box (contextMenuContents) */
-[data-se-lib-menu^='friend']:not([data-se-fm-inpage]) > .contextMenuContents:not(#se-none) {
+[data-se-lib-menu^='friend']:not([data-se-fm-inpage]) > .contextMenuContents:not(#se-none),
+[data-se-gm-popup]:not(.se-none) > .contextMenuContents:not(#se-none) {
   border-radius: var(--se-radius-menu);
   background: var(--se-surface) !important;
   box-shadow: var(--se-shadow-pop);
 }
 
 /* Opens once shown: friend-menu.js holds it hidden until its window is sized and placed */
-[data-se-lib-menu^='friend'][data-se-fm-shown] > .contextMenuContents {
+[data-se-lib-menu^='friend'][data-se-fm-shown] > .contextMenuContents,
+[data-se-gm-popup][data-se-fm-shown] > .contextMenuContents {
   animation: se-menu-in var(--se-dur) var(--se-ease);
 }
 

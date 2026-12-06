@@ -422,11 +422,27 @@
   }
 
   // The menu's panel ([data-se-lib-menu] = its kind), laid out now and again whenever Steam redraws its rows
+  /*
+   * A library menu in a window of its own (over a Store or Community page, client/header/menu/
+   * shared.js) keeps the friend menu's room for its shadow ([data-se-gm-popup], friend-menu.css)
+   * and settles as it does (ns.popMenuRoom, friend-menu.js): the window's edge would cut the
+   * shadow. Drawn in the opener's page, as usual, it has no room.
+   */
+  function popRoom(panel, instance) {
+    const inPage = (run(() => instance.m_position.element.ownerDocument) || document) === panel.ownerDocument;
+    SE.attr(panel, 'data-se-gm-popup', inPage ? null : '');
+    if (inPage || !ns.popMenuRoom) return;
+    run(ns.popMenuRoom.make, instance);
+    run(ns.popMenuRoom.settle, panel, instance);
+  }
+
   function arrange(marker, instance, kind) {
     const panel = marker.closest(`.${C.contextMenuContents}`) || marker.parentElement;
     if (!panel) return;
     SE.attr(panel, 'data-se-lib-menu', kind.name);
     kind.layout(panel, instance);
+    // The friends list's menus make their own room (friend-menu.js, group-menus.js)
+    if (!kind.name.startsWith('friend')) popRoom(panel, instance);
     if (observers.has(panel)) return;
     // Gone with the panel (a menu's panel is never reused)
     panel.addEventListener('keydown', menuKeys, true);
