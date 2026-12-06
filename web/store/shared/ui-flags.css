@@ -71,8 +71,10 @@ html.se-store:not(#se-none) .ds_flag {
 }
 
 /* The decorator's glass and the wishlist's colour, as the other flags have (it is in no list
-   above: Steam's reason banners share its class) */
-html.se-store:not(#se-none) .vpJFPf5ue1U-:not(.YQgxN5IHWtE-) {
+   above: Steam's reason banners share its class); the Interactive Recommender's wishlist flag
+   (.ediBTG5Qh8g-, its rows' art) too */
+html.se-store:not(#se-none) .vpJFPf5ue1U-:not(.YQgxN5IHWtE-),
+html.se-store:not(#se-none) .ediBTG5Qh8g- {
   max-width: none; /* its stack is as wide as it is: a share of that would clip its words */
   display: inline-flex;
   align-items: center;
@@ -105,7 +107,8 @@ html.se-store:not(#se-none) .ds_flag.ds_owned_flag {
  * decorator) are flex chips with a gap. A sale tile's own icon stays where it has one.
  */
 html.se-store:not(#se-none) .UcrgejVf5aA-:is(.qKiMR-l-sSM-, .OferR7G18q8-) > svg,
-html.se-store:not(#se-none) .vpJFPf5ue1U-:not(.YQgxN5IHWtE-) > svg {
+html.se-store:not(#se-none) .vpJFPf5ue1U-:not(.YQgxN5IHWtE-) > svg,
+html.se-store:not(#se-none) .ediBTG5Qh8g- > .Kgk4ZCWMwiY- {
   display: none;
 }
 
@@ -114,6 +117,7 @@ html.se-store:not(#se-none) .ds_flag.ds_owned_flag:not(se-none)::before,
 html.se-store:not(#se-none) .UcrgejVf5aA-.qKiMR-l-sSM-::before,
 html.se-store:not(#se-none) .UcrgejVf5aA-.OferR7G18q8-::before,
 html.se-store:not(#se-none) .vpJFPf5ue1U-:not(.YQgxN5IHWtE-)::before,
+html.se-store:not(#se-none) .ediBTG5Qh8g-::before,
 html.se-store:not(#se-none) .LCYi5cxHqgI-.ZuMhm9DQqbw-:not(:has(svg, img))::before {
   content: "";
   flex: none;
@@ -134,7 +138,8 @@ html.se-store:not(#se-none) .LCYi5cxHqgI-.ZuMhm9DQqbw-:not(:has(svg, img))::befo
 
 html.se-store:not(#se-none) .ds_flag.ds_wishlist_flag::before,
 html.se-store:not(#se-none) .UcrgejVf5aA-.qKiMR-l-sSM-::before,
-html.se-store:not(#se-none) .vpJFPf5ue1U-:not(.YQgxN5IHWtE-)::before {
+html.se-store:not(#se-none) .vpJFPf5ue1U-:not(.YQgxN5IHWtE-)::before,
+html.se-store:not(#se-none) .ediBTG5Qh8g-::before {
   -webkit-mask-image: var(--se-star-mask);
   mask-image: var(--se-star-mask);
 }

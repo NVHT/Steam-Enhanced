@@ -262,7 +262,10 @@ html.se-store .se-nav-btn__count {
   box-sizing: border-box;
   min-width: 16px;
   height: 16px;
-  padding: 0 var(--se-space-1);
+  /* the icons' glyphs sit ~2px inside their box: the same on this side keeps the pair centred */
+  margin-right: var(--se-space-half);
+  /* the font's digits ride high in their line box: 2px on top lowers them 1px to the middle */
+  padding: var(--se-space-half) var(--se-space-1) 0;
   display: grid;
   place-items: center;
   border-radius: var(--se-radius-sm);

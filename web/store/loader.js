@@ -18,6 +18,8 @@
  *               viewer, trailers, highlights, details, deck) are listed before them
  *   explore/    New On Steam (/explore/new/), Upcoming (/explore/upcoming/)
  *   charts/     Steam Charts (/charts/...)
+ *   calendar/   Your Personal Calendar (/personalcalendar)
+ *   recommender/ Interactive Recommender (/recommender/)
  *   labs/       Steam Labs (/labs/)
  *   dlc/        DLC hub of a game (/dlc/<appid>/...)
  *   agecheck/   Age check gate (/agecheck/app|sub|bundle/<id>)
@@ -51,6 +53,8 @@
       app: { test: (path) => /^\/app\/\d+(?:\/|$)/i.test(path), root: 'se-store-app' },
       explore: { test: isExplore, root: 'se-store-explore' },
       charts: { test: (path) => /^\/charts(?:\/|$)/i.test(path), root: 'se-store-charts' },
+      calendar: { test: (path) => /^\/personalcalendar\/?$/i.test(path), root: 'se-store-calendar' },
+      recommender: { test: (path) => /^\/recommender\/?$/i.test(path), root: 'se-store-recommender' },
       labs: { test: (path) => /^\/labs\/?$/i.test(path), root: 'se-store-labs' },
       dlc: { test: (path) => /^\/dlc\/\d+(?:\/|$)/i.test(path), root: 'se-store-dlc' },
       agecheck: { test: (path) => /^\/agecheck\/(?:app|sub|bundle)\/\d+(?:\/|$)/i.test(path), root: 'se-store-agecheck' },
@@ -117,6 +121,8 @@
       { css: 'explore/page.css', js: 'explore/page.js', on: ['explore'] },
       { css: 'explore/tabs.css', on: ['explore'] },
       { css: 'charts/page.css', on: ['charts'] },
+      { css: 'calendar/page.css', js: 'calendar/page.js', on: ['calendar'] },
+      { css: 'recommender/page.css', js: 'recommender/page.js', on: ['recommender'] },
       { css: 'labs/page.css', js: 'labs/page.js', on: ['labs'] },
       { css: 'dlc/page.css', js: 'dlc/page.js', on: ['dlc'] },
       { css: 'dlc/featured.css', on: ['dlc'] },

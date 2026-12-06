@@ -369,3 +369,28 @@ html.se-store:not(#se-none) [data-se-review] {
 html.se-store:not(#se-none) [data-se-review] > :not(.se-review) {
   display: none;
 }
+
+/* ==========================================================================
+ * Platform icons: Steam's SVG logos (SVGIcon_WindowsLogo, _AppleLogo, _SteamLogo: Linux / SteamOS)
+ * drawn as the theme's duotone icons, in the colour their place gives them (sale capsules' bars,
+ * the newer store build's hover card). The logo stays as the box; its own shapes are hidden.
+ * ========================================================================== */
+
+html.se-store:not(#se-none) svg.SVGIcon_WindowsLogo,
+html.se-store:not(#se-none) svg.SVGIcon_AppleLogo,
+html.se-store:not(#se-none) svg.SVGIcon_SteamLogo {
+  margin: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--se-platform-icon) center / contain no-repeat;
+  mask: var(--se-platform-icon) center / contain no-repeat;
+}
+
+html.se-store:not(#se-none) svg.SVGIcon_WindowsLogo { --se-platform-icon: var(--se-icon-windows); }
+html.se-store:not(#se-none) svg.SVGIcon_AppleLogo { --se-platform-icon: var(--se-icon-apple); }
+html.se-store:not(#se-none) svg.SVGIcon_SteamLogo { --se-platform-icon: var(--se-icon-steam); }
+
+html.se-store:not(#se-none) svg.SVGIcon_WindowsLogo rect,
+html.se-store:not(#se-none) svg.SVGIcon_AppleLogo path,
+html.se-store:not(#se-none) svg.SVGIcon_SteamLogo path {
+  visibility: hidden;
+}

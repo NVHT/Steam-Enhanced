@@ -3,7 +3,8 @@
  * colour, then a muted "· 1,234 reviews". web.parts.review.chip({ tone, label, count, href })
  * builds one (front/hero.js, app/hero.js, search/page.js). Steam's own summaries, in the ranked
  * tabs' and Explore's previews (.tab_review_summary) and the game hover card
- * (.hover_review_summary), are drawn as one here: Steam's nodes stay, hidden, as the source
+ * (.hover_review_summary), and the newer store build's (.ReviewScore > .jZgodbCVsZk-: its game
+ * hover card, BTK10mOu.css) are drawn as one here: Steam's nodes stay, hidden, as the source
  * ([data-se-review]), and a summary is redrawn when its words change (Steam reuses them).
  */
 (() => {
@@ -16,6 +17,22 @@
   const toneOf = (node) => TONES.find((name) => node?.classList.contains(name)) ?? 'none';
 
   const SUMMARY = '.tab_review_summary, .hover_review_summary';
+  // The newer build's: a.ReviewScore > .jZgodbCVsZk- (its tone a hashed class) > label, "(845 … Reviews)"
+  const NEWER = '.ReviewScore';
+  const NEWER_WORDS = 'jZgodbCVsZk-';
+  const NEWER_LABEL = '.bVsoJRSuCQI-';
+  const NEWER_COUNT = '._2nb60BYT6xM-';
+  const NEWER_POSITIVE = 'pcNbwAL-ARI-';
+  // Only the positive tone's class is known: the others are told by Steam's colour for them
+  const NEWER_TONES = [['positive', [102, 192, 244]], ['mixed', [185, 160, 116]], ['negative', [163, 76, 37]]];
+  const newerTone = (words) => {
+    if (words.classList.contains(NEWER_POSITIVE)) return 'positive';
+    const rgb = (getComputedStyle(words).color.match(/\d+/g) || []).slice(0, 3).map(Number);
+    if (rgb.length < 3) return 'none';
+    const off = ([, c]) => c.reduce((sum, v, i) => sum + (v - rgb[i]) ** 2, 0);
+    const [name, c] = NEWER_TONES.reduce((best, next) => (off(next) < off(best) ? next : best));
+    return off([name, c]) < 2000 ? name : 'none';
+  };
   // "(1,234)", "(608 reviews)" → "1,234"
   const countIn = (text) => /\d(?:[\d,.\s]*\d)?/.exec(text ?? '')?.[0].trim() ?? '';
   // A tooltip's "…of the 1,234 user reviews…" → "1,234"
@@ -58,12 +75,30 @@
       mark(summary, 'data-se-review');
     };
 
+    const drawNewer = (summary) => {
+      const words = summary.firstElementChild;
+      if (!words?.classList.contains(NEWER_WORDS)) return;
+      const own = summary.querySelector(':scope > .se-review');
+      const label = squash(words.querySelector(NEWER_LABEL)?.textContent ?? '');
+      if (!label) return;
+      const tone = newerTone(words);
+      const key = `${tone}|${label}`;
+      if (own?.getAttribute('data-se-review-key') === key) return;
+      const next = chip({ tone, label, count: countIn(words.querySelector(NEWER_COUNT)?.textContent) });
+      next.setAttribute('data-se-review-key', key);
+      if (own) own.replaceWith(next);
+      else summary.append(next);
+      mark(summary, 'data-se-review');
+    };
+
     const pass = () => {
       for (const summary of document.querySelectorAll(SUMMARY)) draw(summary);
+      for (const summary of document.querySelectorAll(NEWER)) drawNewer(summary);
     };
 
     life.observe(pass, {
-      filter: (record) => Boolean(record.target.closest?.(`${SUMMARY}, #tab_preview_container, #global_hover`)),
+      // .thT7nQQQA-w-: the newer build's hover layer, where its card (and review line) is drawn
+      filter: (record) => Boolean(record.target.closest?.(`${SUMMARY}, ${NEWER}, #tab_preview_container, #global_hover, .thT7nQQQA-w-`)),
     });
     dom.ready().then(() => life.alive && pass());
 

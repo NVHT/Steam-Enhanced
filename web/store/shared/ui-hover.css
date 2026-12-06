@@ -1,6 +1,6 @@
 /*
- * Continues ui.css (in order, see web/store/loader.js): Game hover card; Theme-made parts shared
- * across pages.
+ * Continues ui.css (in order, see web/store/loader.js): Game hover card; the newer store build's
+ * game hover; Theme-made parts shared across pages.
  */
 
 /* ==========================================================================
@@ -132,6 +132,196 @@ html.se-store:not(#se-none) .game_hover_box .friend_block_holder {
   html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- .e217oOT2n-w- {
     transition: none;
   }
+}
+
+/* ==========================================================================
+ * The newer store build's game hover (BTK10mOu.css .tWdu3iqQbcE-, first seen on Your Personal
+ * Calendar): Steam's card grown over a hovered capsule (a screenshot, the capsule laid over its foot,
+ * the price, then name, description, tags, reviews, platforms and date) as a theme card.
+ * ========================================================================== */
+
+html.se-store:not(#se-none) .tWdu3iqQbcE- {
+  overflow: hidden;
+  border-radius: var(--se-radius-card);
+  background: var(--se-surface);
+  box-shadow: var(--se-shadow-pop);
+  color: var(--se-text);
+}
+
+/* The capsule Steam lays over the screenshot's foot: the name under it says which game */
+html.se-store:not(#se-none) .tWdu3iqQbcE- .paMIcy5ZYKQ- {
+  display: none;
+}
+
+/* The row it shared with the price: drawn up over the screenshot's foot, the price at its end (as
+   on the capsules), not a strip of its own under the screenshot */
+html.se-store:not(#se-none) .tWdu3iqQbcE- .K8E3-d-usmQ- {
+  position: relative;
+  z-index: var(--se-z-raised);
+  justify-content: flex-end;
+  margin-top: calc(-1 * (var(--se-price-h) + var(--se-space-3)));
+  padding: 0 var(--se-space-3) var(--se-space-3);
+}
+
+/* Steam's blurred gradient panel under the screenshot: the card's own surface */
+html.se-store:not(#se-none) .tWdu3iqQbcE- .XYegsy7Crd8- {
+  gap: var(--se-space-2);
+  padding: var(--se-space-2) var(--se-space-4) var(--se-space-4);
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+html.se-store:not(#se-none) .tWdu3iqQbcE- ._2tJ15BcsjnE- {
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-2);
+  padding: 0;
+}
+
+html.se-store:not(#se-none) .tWdu3iqQbcE- .Mqd3yjra1cQ- {
+  max-height: none;
+  padding: 0;
+  color: var(--se-text);
+  font-size: var(--se-fs-xl);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+html.se-store:not(#se-none) .tWdu3iqQbcE- .MqX-UEo7sDI- {
+  padding: 0;
+  color: var(--se-text-muted);
+  font-size: var(--se-fs-base);
+  line-height: 1.5;
+}
+
+/* Tags: Steam caps their row at 20px, which cut the second line off; every tag shows, wrapping */
+html.se-store:not(#se-none) .tWdu3iqQbcE- .-I7YBQirCO0-,
+html.se-store:not(#se-none) .tWdu3iqQbcE- ._02Fcj6JP-KA- {
+  max-height: none;
+  padding: 0;
+}
+
+html.se-store:not(#se-none) .tWdu3iqQbcE- ._02Fcj6JP-KA- {
+  gap: var(--se-space-1);
+}
+
+html.se-store:not(#se-none) .tWdu3iqQbcE- .sWBwy-DWHc0- {
+  box-sizing: border-box;
+  height: var(--se-chip-h);
+  margin: 0;
+  padding: var(--se-chip-pad);
+  border-radius: var(--se-radius-control);
+  background: var(--se-chip-bg);
+  color: var(--se-text-muted);
+  font: var(--se-chip-font);
+  line-height: var(--se-chip-h);
+}
+
+/* Reviews, then platforms and release date: one muted line each */
+html.se-store:not(#se-none) .tWdu3iqQbcE- .Y3mMej4B0DQ-,
+html.se-store:not(#se-none) .tWdu3iqQbcE- .VCMhY-z6stE- {
+  margin: 0;
+  color: var(--se-text-muted);
+  font-size: var(--se-fs-base);
+}
+
+/* The review line is the theme's review chip (shared/review.js, ui.css .se-review); Steam's words
+   stay hidden under it as its source */
+html.se-store:not(#se-none) .tWdu3iqQbcE- .VCMhY-z6stE- .CMAk-Lj-B-c- {
+  color: var(--se-text-faint);
+}
+
+/* The platform icons' box (.h4I2XLB3R1g-.Y8-xMgjFr6A-): Steam indents it 8px and dims it, so it
+   started right of the text above */
+html.se-store:not(#se-none) .tWdu3iqQbcE- .Y8-xMgjFr6A- {
+  margin: 0;
+  padding: 0;
+  opacity: 1;
+}
+
+/* The duotone platform icons (ui.css), one size: Steam sizes its logos 15px and 16px */
+html.se-store:not(#se-none) .tWdu3iqQbcE- .h4I2XLB3R1g- svg {
+  width: var(--se-icon-md);
+  height: var(--se-icon-md);
+  color: var(--se-text-muted);
+}
+
+/* Ignore (top left) and Wishlist (top right) on the screenshot: the theme's glass buttons, their
+   label still sliding out on hover */
+html.se-store:not(#se-none) .tWdu3iqQbcE- ._4t0KfdpWxTA-,
+html.se-store:not(#se-none) .tWdu3iqQbcE- .vlV-ugrnJq4- {
+  border-radius: var(--se-radius-control);
+  background: var(--se-glass-btn);
+  backdrop-filter: var(--se-blur-chip);
+  box-shadow: inset 0 0 0 1px var(--se-glass-btn-line), var(--se-glass-btn-shadow);
+  transition: background-color var(--se-dur) var(--se-ease);
+}
+
+html.se-store:not(#se-none) .tWdu3iqQbcE- ._4t0KfdpWxTA-:hover,
+html.se-store:not(#se-none) .tWdu3iqQbcE- .vlV-ugrnJq4-:hover {
+  background: var(--se-glass-btn-hover);
+}
+
+/* Their glyphs, the store's own for each (an eye struck out, as the game page's Ignore; the
+   wishlist heart): Steam's SVG gives way to a duotone mask in its place, the same 24px box */
+html.se-store:not(#se-none) .tWdu3iqQbcE- ._4t0KfdpWxTA- svg,
+html.se-store:not(#se-none) .tWdu3iqQbcE- .vlV-ugrnJq4- svg {
+  display: none;
+}
+
+html.se-store:not(#se-none) .tWdu3iqQbcE- ._4t0KfdpWxTA-::before,
+html.se-store:not(#se-none) .tWdu3iqQbcE- .vlV-ugrnJq4-::before {
+  content: "";
+  flex: none;
+  width: var(--se-corner-h);
+  height: var(--se-corner-h);
+  background: var(--se-white);
+  -webkit-mask: var(--se-hover-btn-icon) center / var(--se-icon-sm) no-repeat;
+  mask: var(--se-hover-btn-icon) center / var(--se-icon-sm) no-repeat;
+}
+
+/* The size and place of every chip on a capsule's corners (the flags: 28px, 10px in,
+   sale-tiers.css), the label Steam slides out centred beside the icon */
+html.se-store:not(#se-none) .tWdu3iqQbcE- ._4t0KfdpWxTA-,
+html.se-store:not(#se-none) .tWdu3iqQbcE- .vlV-ugrnJq4- {
+  top: 10px;
+  align-items: center;
+  height: var(--se-corner-h);
+}
+
+html.se-store:not(#se-none) .tWdu3iqQbcE- ._4t0KfdpWxTA- {
+  inset-inline-start: 10px;
+}
+
+html.se-store:not(#se-none) .tWdu3iqQbcE- .vlV-ugrnJq4- {
+  inset-inline-end: 10px;
+}
+
+/* Steam's label: 7px above and below its words, taller than the chip; on the chip's line instead */
+html.se-store:not(#se-none) .tWdu3iqQbcE- ._2D6GN6p-OdU-,
+html.se-store:not(#se-none) .tWdu3iqQbcE- .dbXwRg0gpXw- {
+  padding-block: 0;
+  line-height: var(--se-corner-h);
+}
+
+html.se-store:not(#se-none) .tWdu3iqQbcE- ._4t0KfdpWxTA- {
+  --se-hover-btn-icon: var(--se-icon-eye-off);
+}
+
+html.se-store:not(#se-none) .tWdu3iqQbcE- .vlV-ugrnJq4- {
+  --se-hover-btn-icon: var(--se-icon-heart);
+}
+
+/* On the wishlist: the solid heart. The card is drawn inside its capsule, which then carries
+   Steam's wishlist flag (.vpJFPf5ue1U- without the reason banners' .YQgxN5IHWtE-, ui-flags.css);
+   Steam's button keeps the same look either way */
+html.se-store:not(#se-none) .hAT7-qU1HuU-:has(._9DedsTyq-hk- > .vpJFPf5ue1U-:not(.YQgxN5IHWtE-)) .tWdu3iqQbcE- .vlV-ugrnJq4- {
+  --se-hover-btn-icon: var(--se-icon-heart-fill);
+}
+
+html.se-store:not(#se-none) .tWdu3iqQbcE- .vlV-ugrnJq4-::before {
+  background: var(--se-wish);
 }
 
 /* ==========================================================================
