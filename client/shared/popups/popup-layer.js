@@ -533,6 +533,7 @@
   const MOUNT_MS = 4000;
   const MOUNT_TRIES = 3;
   let spare = null;
+  let warmed = false; // a browser page shows and the main window is up (reconsider)
   let warming = true;
   let inUse = 0;
   let mountCheck = 0;
@@ -562,7 +563,7 @@
   }
 
   function warm() {
-    if (spare || !warming || inUse) return;
+    if (spare || !warming || inUse || !warmed) return;
     inUse++; // nothing reenters while this one opens
     const entry = openWindow();
     inUse--;
@@ -620,18 +621,18 @@
     warm();
   }
 
-  // Warm while a browser page shows (the only place windows are needed), cool when it goes.
-  let warmed = false;
-  const warmWatcher = SE.watch(
-    () => {
-      const browser = SE.browserShown();
-      if (browser === warmed) return;
-      warmed = browser;
-      if (browser) warm();
-      else cool();
-    },
-    { throttle: 250 }
-  );
+  // Warm while a browser page shows (the only place windows are needed), cool when it goes,
+  // and while the main window is hidden: closed to the tray, its parked spare stayed on screen
+  // (a black pixel on Linux, where it can't be see-through)
+  const reconsider = () => {
+    const browser = !document.hidden && SE.browserShown();
+    if (browser === warmed) return;
+    warmed = browser;
+    if (browser) warm();
+    else cool();
+  };
+  document.addEventListener('visibilitychange', reconsider);
+  const warmWatcher = SE.watch(reconsider, { throttle: 250 });
 
   // Where the parked window is, in screen pixels (the element report)
   const spareRect = () => {
@@ -660,6 +661,7 @@
       removeEventListener('pointermove', trackOrigin, { capture: true });
       removeEventListener('blur', raisePlaced);
       warmWatcher.disconnect();
+      document.removeEventListener('visibilitychange', reconsider);
       cool();
     },
   };
