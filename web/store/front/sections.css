@@ -198,7 +198,9 @@ html.se-store-front #module_discounts_and_events .I5xcEcLqHQE- .cV6I71ujCms- {
 /* !important: padding-inline-end can come inline from Steam's markup or scripts */
 html.se-store-front:not(#se-none):not(#se-hidden) #module_discounts_and_events [data-se-upto] {
   gap: var(--se-space-2);
-  padding-inline-end: var(--se-price-pct-inset) !important;
+  /* The badge ends it, not starts it: the shared chip's badge inset (ui-price.css, a badge chip's
+     start) goes to its end, and the caption's side keeps the chip's own padding */
+  padding-inline: var(--se-space-3) var(--se-price-pct-inset) !important;
   font-size: 0 !important; /* hides Steam's one-line text; drawn again below */
 }
 

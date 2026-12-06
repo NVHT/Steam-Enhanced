@@ -231,28 +231,11 @@ html.se-store-rows:not(#se-none) [data-se-shelf-panel] {
   background-image: none;
 }
 
-/*
- * Steam Deck row (the one heading with an icon): Steam's white logo gives way to the theme's
- * duotone handheld glyph (the store bar's Hardware icon, shared/nav.css) in the accent. Steam's
- * art is swapped out, not removed (React owns it): an <img> shows a blank image, an <svg>
- * hides its shapes; the glyph is the element's own masked fill.
- */
+/* Steam Deck row (the one heading with an icon): the heading's words alone, Steam's logo hidden
+   (React owns it) */
 html.se-store-rows:not(#se-none) [data-se-shelf-title] img,
 html.se-store-rows:not(#se-none) [data-se-shelf-title] svg {
-  flex: none;
-  width: var(--se-fs-3xl);
-  height: var(--se-fs-3xl);
-  margin-inline-end: var(--se-space-2);
-  vertical-align: middle;
-  content: linear-gradient(transparent, transparent);
-  background: var(--se-accent);
-  filter: none;
-  -webkit-mask: var(--se-icon-deck) center / contain no-repeat;
-  mask: var(--se-icon-deck) center / contain no-repeat;
-}
-
-html.se-store-rows:not(#se-none) [data-se-shelf-title] svg > * {
-  visibility: hidden;
+  display: none;
 }
 
 html.se-store-rows:not(#se-none) [data-se-slot] {
