@@ -124,7 +124,7 @@ html.se-store:not(#se-none) #footer a:hover {
  * .ugc_options; the React tiles' ._7U7Xu4nDCJA-, its svg hidden): a glass rounded square with duotone
  * dots, accent when pointed at. One look on every site.
  */
-html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options > div,
+html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options > div,
 html.se-store-rows:not(#se-none) button._7U7Xu4nDCJA-,
 html.se-community-ui:not(#se-none) .ugc_options > div {
   position: relative; /* for its hit area (::after) */
@@ -142,7 +142,7 @@ html.se-community-ui:not(#se-none) .ugc_options > div {
 }
 
 /* Its hit area, never under the 32px minimum however small the corner chips are drawn */
-html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options > div::after,
+html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options > div::after,
 html.se-store-rows:not(#se-none) button._7U7Xu4nDCJA-::after,
 html.se-community-ui:not(#se-none) .ugc_options > div::after {
   content: "";
@@ -150,7 +150,7 @@ html.se-community-ui:not(#se-none) .ugc_options > div::after {
   inset: min(0px, (var(--se-corner-h) - var(--se-hit)) / 2);
 }
 
-html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options > div::before,
+html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options > div::before,
 html.se-store-rows:not(#se-none) button._7U7Xu4nDCJA-::before,
 html.se-community-ui:not(#se-none) .ugc_options > div::before {
   content: "";
@@ -165,14 +165,14 @@ html.se-store-rows:not(#se-none) button._7U7Xu4nDCJA- > svg {
   display: none;
 }
 
-html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options:is(:hover, :focus-within) > div,
+html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options:is(:hover, :focus-within) > div,
 html.se-store-rows:not(#se-none) button._7U7Xu4nDCJA-:is(:hover, :focus-visible),
 html.se-community-ui:not(#se-none) .ugc_options:is(:hover, :focus-within) > div {
   background: var(--se-accent);
   color: var(--se-bg-ink);
 }
 
-html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options:active > div,
+html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options:active > div,
 html.se-store-rows:not(#se-none) button._7U7Xu4nDCJA-:active,
 html.se-community-ui:not(#se-none) .ugc_options:active > div {
   transform: scale(var(--se-press-scale));

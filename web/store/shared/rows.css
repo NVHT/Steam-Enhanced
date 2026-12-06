@@ -363,7 +363,7 @@ html.se-store-rows:not(#se-none) [data-se-tile-art] > [data-se-price] {
 /* Games with no price yet (upcoming): Steam still renders an empty .discount_block, a blank
    strip under the art. shared/rows.js never tags it; it is taken out of the tile here. */
 /* !important: Steam's own rules (contenthub.css) set display at equal or higher weight; the
-   theme's shared rules (web/store/dlc/page.css, web/store/explore/page.css) set display with !important */
+   theme's shared rules (web/store/creator/page.css, web/store/explore/page.css) set display with !important */
 html.se-store-rows:not(#se-none) [data-se-tile] .discount_block.empty {
   display: none !important;
 }
@@ -523,7 +523,7 @@ html.se-store-rows:not(#se-none) [data-se-tile] .creator_follow_btn.following > 
   mask-image: var(--se-icon-check);
 }
 
-/* !important: the theme's shared rules (web/store/dlc/page.css, web/store/shared/ui.css) set background,
+/* !important: the theme's shared rules (web/store/creator/page.css, web/store/shared/ui.css) set background,
    box-shadow, color with !important */
 html.se-store-rows:not(#se-none) [data-se-tile] .creator_follow_btn.following {
   background: var(--se-accent-surface) !important;
@@ -682,7 +682,7 @@ html.se-store-rows:not(#se-none) .UcrgejVf5aA-:is(.hEMzwaA6L4s-, .ba1bCn8blyk-) 
 }
 
 /* Classic flags (.ds_flag) in the rows and calendar (look: shared/ui.css). Discounts & Events places its own (front/sections.css). */
-/* !important: the theme's shared rules (web/store/app/summary.css, web/store/dlc/page.css,
+/* !important: the theme's shared rules (web/store/app/summary.css, web/store/creator/page.css,
    web/store/explore/page.css) set bottom, left, position, right, top, width with !important */
 html.se-store-rows:not(#se-none) :is([data-se-slot], .nHdn-Ea4zSg-) .ds_flag {
   position: absolute !important;

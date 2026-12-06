@@ -1,10 +1,12 @@
 /*
- * DLC hub (/dlc/<appid>/...): Steam renders it with the curator template (curator.css,
- * curator_recommendations.css). dlc/page.css restyles it; this script adds what CSS can't reach:
+ * Creator pages (a curator's, developer's, publisher's or franchise's page, a game's DLC hub):
+ * Steam renders them with the curator template (curator.css, curator_recommendations.css).
+ * creator/page.css restyles it; this script adds what CSS can't reach:
  *
- *  - Hero: the base game's capsule (the curator avatar) painted, blurred, behind the header
- *    ([data-se-dlc-hero] + an owned art layer), a stats line under the title (add-on count from
- *    the "All" filter, live follower count) and a Store Page pill beside Follow.
+ *  - Hero: the picture (the curator avatar; a DLC hub's base game capsule) painted, blurred,
+ *    behind the header ([data-se-creator-hero], "dlc" on a DLC hub, + an owned art layer), a
+ *    stats line under the title (live follower count; a DLC hub's add-on count from the "All"
+ *    filter first) and, on a DLC hub, a Store Page pill beside Follow.
  *  - Tabs: a sliding pill behind the selected browse tab (Top Sellers, New Releases ...), kept
  *    on the selected tab as Steam switches tabs and as the row resizes.
  *  - Prices: every price in the featured carousels and the list is tagged [data-se-price] for
@@ -36,14 +38,15 @@
     const title = hero?.querySelector('.curator_name');
     if (!hero || !capsule || !title) return;
 
-    scope.mark(hero, 'data-se-dlc-hero');
-    dom.setVar(hero, '--se-dlc-art', dom.cssURL(capsule.currentSrc || capsule.src));
-    scope.add(() => hero.style.removeProperty('--se-dlc-art'));
-    hero.prepend(scope.owned(dom.el('div', { class: 'se-dlc-hero__art', 'aria-hidden': 'true' })));
+    const dlc = /^\/dlc\//i.test(location.pathname);
+    scope.mark(hero, 'data-se-creator-hero', dlc ? 'dlc' : '');
+    dom.setVar(hero, '--se-creator-art', dom.cssURL(capsule.currentSrc || capsule.src));
+    scope.add(() => hero.style.removeProperty('--se-creator-art'));
+    hero.prepend(scope.owned(dom.el('div', { class: 'se-creator-hero__art', 'aria-hidden': 'true' })));
 
     // Stats line.
-    const stats = dom.el('p', { class: 'se-dlc-hero__stats' });
-    const count = Number.parseInt(document.querySelector('#filter_tagid_num_all')?.textContent.replace(/\D/g, ''), 10);
+    const stats = dom.el('p', { class: 'se-creator-hero__stats' });
+    const count = dlc && Number.parseInt(document.querySelector('#filter_tagid_num_all')?.textContent.replace(/\D/g, ''), 10);
     if (Number.isFinite(count)) stats.append(dom.el('span', { text: dom.t.n(count, '{n} add-on', '{n} add-ons', { n: count.toLocaleString() }) }));
     const followers = hero.querySelector('.num_followers');
     const followersLabel = dom.squash(hero.querySelector('.num_followers_text')?.textContent).toLowerCase() || dom.t('followers');
@@ -58,18 +61,18 @@
     }
     if (followers) scope.observe(syncFollowers, { filter: (record) => followers.contains(record.target) });
 
-    // Social links row: empty on DLC pages but still painted as a bar. Empty means nothing in it
+    // Social links row: empty on a DLC hub but still painted as a bar. Empty means nothing in it
     // takes up space (its links can be present but hidden).
     const social = hero.querySelector('.socialmedia_accounts');
     if (social && ![...social.querySelectorAll('*')].some((node) => node.offsetWidth > 0 && node.offsetHeight > 0)) {
       scope.mark(social, 'data-se-empty');
     }
 
-    // Store Page, beside Follow.
-    const store = title.querySelector('a[href]');
+    // Store Page, beside Follow (a DLC hub's title links to the base game's; a curator's to itself).
+    const store = dlc && title.querySelector('a[href]');
     const anchor = hero.querySelector('.follow_controls') ?? stats;
     if (store && anchor.isConnected) {
-      const link = dom.el('a', { class: 'se-dlc-hero__store', href: store.href, text: dom.t('Store Page') });
+      const link = dom.el('a', { class: 'se-creator-hero__store', href: store.href, text: dom.t('Store Page') });
       anchor.after(scope.owned(link));
     }
   };
@@ -79,9 +82,9 @@
     const tabs = document.querySelector(`${GRID} .browse_tabs`);
     if (!tabs) return () => {};
 
-    const pill = dom.el('span', { class: 'se-dlc-tabs__pill', 'aria-hidden': 'true' });
+    const pill = dom.el('span', { class: 'se-creator-tabs__pill', 'aria-hidden': 'true' });
     tabs.prepend(pill);
-    dom.mark(tabs, 'data-se-dlc-tabs');
+    dom.mark(tabs, 'data-se-creator-tabs');
 
     const place = dom.perFrame(() => {
       const selected = tabs.querySelector(':scope > a.selected');
@@ -93,7 +96,7 @@
 
     place();
     // The first placement lands without a slide; moves after it animate.
-    const settle = requestAnimationFrame(() => requestAnimationFrame(() => dom.mark(tabs, 'data-se-dlc-tabs', 'ready')));
+    const settle = requestAnimationFrame(() => requestAnimationFrame(() => dom.mark(tabs, 'data-se-creator-tabs', 'ready')));
     const resize = new ResizeObserver(place);
     resize.observe(tabs);
     scope.observe(place, { attributes: ['class'], filter: (record) => record.target.parentElement === tabs });
@@ -103,7 +106,7 @@
       place.cancel();
       resize.disconnect();
       pill.remove();
-      dom.unmark(tabs, 'data-se-dlc-tabs');
+      dom.unmark(tabs, 'data-se-creator-tabs');
     };
   };
 
@@ -196,7 +199,7 @@
     // Name.
     const name = dom.squash(focus.querySelector('img.capimg')?.alt) || nameFromUrl(link?.href);
     if (review && name) {
-      const title = dom.el('h3', { class: 'se-dlc-spot__title' }, dom.el('a', { href: link.href, text: name }));
+      const title = dom.el('h3', { class: 'se-creator-spot__title' }, dom.el('a', { href: link.href, text: name }));
       review.prepend(title);
       local.add(() => title.remove());
     }
@@ -206,7 +209,7 @@
       const texts = [...review.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE && node.data.trim());
       if (texts.length) {
         const original = texts.map((node) => node.data);
-        const blurb = dom.el('span', { class: 'se-dlc-spot__blurb' });
+        const blurb = dom.el('span', { class: 'se-creator-spot__blurb' });
         texts[0].before(blurb);
         blurb.append(...texts);
         texts[0].data = texts[0].data.replace(/^[\s"“”]+/, '');
@@ -221,13 +224,13 @@
     if (!thumbs.length) return () => local.destroy();
 
     // Stage.
-    const layers = [0, 1].map(() => dom.el('div', { class: 'se-dlc-spot__layer' }));
-    const stage = dom.el('div', { class: 'se-dlc-spot__stage', 'aria-hidden': 'true' }, layers);
+    const layers = [0, 1].map(() => dom.el('div', { class: 'se-creator-spot__layer' }));
+    const stage = dom.el('div', { class: 'se-creator-spot__stage', 'aria-hidden': 'true' }, layers);
     focus.prepend(stage);
-    dom.setVar(focus, '--se-dlc-spot-ms', `${SPOT_MS}ms`);
+    dom.setVar(focus, '--se-creator-spot-ms', `${SPOT_MS}ms`);
     local.add(() => {
       stage.remove();
-      focus.style.removeProperty('--se-dlc-spot-ms');
+      focus.style.removeProperty('--se-creator-spot-ms');
     });
 
     let current = -1;

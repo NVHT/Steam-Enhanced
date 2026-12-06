@@ -1,0 +1,184 @@
+/*
+ * Curators home (/curators/): Steam's highlight over a blurred screenshot, the two big buttons
+ * (curators you follow, all curators), the most recommended games and the curator spotlight.
+ * Steam's layout in the page's width, the theme's look:
+ *
+ *   - Page: the theme's page colour, the blurred screenshot fading into it, the title as a
+ *     display heading and the description muted.
+ *   - The big buttons: cards with the curators' faces on the left and the label on the right.
+ *   - Recommendations: each game a card (shared/ui.css), the capsule rounded, the curators who
+ *     recommend it as rounded faces lit on hover; prices the shared chip (curators/page.js).
+ *
+ * Classes are Steam's (SteamTracking: store.steampowered.com/public/css/v6/curators_home.css).
+ * Cards and buttons are shared/ui*.css. Rules use html.se-store-curators:not(#se-none) for
+ * ID-level weight over Steam's sheets.
+ */
+
+/* ---------- Page ---------- */
+
+html.se-store-curators:not(#se-none) body {
+  background: var(--se-bg);
+}
+
+html.se-store-curators:not(#se-none) h2.pageheader {
+  color: var(--se-text-strong);
+  font: var(--se-type-heading-lg);
+  letter-spacing: 0;
+  text-shadow: none;
+  text-transform: none;
+}
+
+html.se-store-curators:not(#se-none) .header_area .page_desc {
+  color: var(--se-text-muted);
+  font: var(--se-type-body-lg);
+  text-shadow: none;
+}
+
+/* The highlighted game's screenshot, blurred: its side fades end in the page colour */
+html.se-store-curators:not(#se-none) .screenshot_container::before {
+  background: linear-gradient(to right, var(--se-bg) 5%, transparent 95%);
+}
+
+html.se-store-curators:not(#se-none) .screenshot_container::after {
+  background: linear-gradient(to right, transparent 5%, var(--se-bg) 95%);
+}
+
+html.se-store-curators:not(#se-none) .store_capsule_frame.highlighted_app {
+  overflow: hidden;
+  border-radius: var(--se-card-radius);
+  background: var(--se-card-glass);
+  box-shadow: var(--se-card-edge);
+  backdrop-filter: var(--se-blur-panel);
+}
+
+html.se-store-curators:not(#se-none) .highlighted_app_curator_blurb,
+html.se-store-curators:not(#se-none) .short_curator_recommendation_text,
+html.se-store-curators:not(#se-none) .steam_curator_for_app_highlighted {
+  color: var(--se-text-muted);
+  font: var(--se-type-body);
+  font-style: italic;
+}
+
+/* ---------- The big buttons ---------- */
+
+/* The card itself: shared/ui.css */
+html.se-store-curators:not(#se-none) .curator_page_button {
+  overflow: hidden;
+  border: 0;
+  transition: box-shadow var(--se-dur), background-color var(--se-dur);
+}
+
+/* !important: the theme's shared rules (web/store/shared/ui.css) set background, box-shadow with
+   !important */
+html.se-store-curators:not(#se-none) .curator_page_button:hover {
+  background: var(--se-surface-2) !important;
+  box-shadow: var(--se-edge-lift) !important;
+}
+
+/* The faces' fade into the button: from the card's own colour */
+html.se-store-curators:not(#se-none) .curator_overlay {
+  background: linear-gradient(to right, transparent, var(--se-card-bg) 95%);
+}
+
+html.se-store-curators:not(#se-none) .curator_page_button:hover .curator_overlay {
+  background: linear-gradient(to right, transparent, var(--se-surface-2) 95%);
+}
+
+html.se-store-curators:not(#se-none) .curator_page_button_text {
+  color: var(--se-text-strong);
+  font: var(--se-type-title-lg);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html.se-store-curators:not(#se-none) .curator_page_button:hover .curator_page_button_text {
+  color: var(--se-accent);
+}
+
+/* ---------- Section titles ---------- */
+
+html.se-store-curators:not(#se-none) .curator_list_title,
+html.se-store-curators:not(#se-none) .store_capsule_frame.curator_spotlight h2 {
+  color: var(--se-text-muted);
+  font: var(--se-type-title-lg);
+  letter-spacing: 0;
+}
+
+html.se-store-curators:not(#se-none) .curator_list_title b,
+html.se-store-curators:not(#se-none) .store_capsule_frame.curator_spotlight h2 b {
+  color: var(--se-text-strong);
+}
+
+/* ---------- Recommendations ---------- */
+
+html.se-store-curators:not(#se-none) .most_recommended .steam_curator_recommendation {
+  overflow: hidden;
+}
+
+html.se-store-curators:not(#se-none) .most_recommended .steam_curator_recommendation .store_capsule,
+html.se-store-curators:not(#se-none) .short_curator_recommendation > .store_capsule {
+  background: none;
+}
+
+html.se-store-curators:not(#se-none) .short_curator_recommendation > .store_capsule img {
+  border-radius: var(--se-radius-md);
+}
+
+html.se-store-curators:not(#se-none) .most_recommended .steam_curator_recommendation .steam_curators_for_app {
+  border-top-color: var(--se-divider);
+}
+
+/* The recommending curators' faces: grey until pointed at */
+html.se-store-curators:not(#se-none) .steam_curator_for_app,
+html.se-store-curators:not(#se-none) .steam_curator_for_app_img,
+html.se-store-curators:not(#se-none) .highlighted_app_curator_image img {
+  border-radius: var(--se-radius-sm);
+  box-shadow: none;
+}
+
+html.se-store-curators:not(#se-none) .steam_curator_for_app_highlighted .steam_curator_for_app {
+  background: var(--se-surface-2);
+}
+
+html.se-store-curators:not(#se-none) .highlighted_app_curator_image:hover img {
+  box-shadow: var(--se-edge-accent);
+}
+
+html.se-store-curators:not(#se-none) .highlighted_app_curator.show_more,
+html.se-store-curators:not(#se-none) .most_recommended .steam_curator_for_app.show_more {
+  border-radius: var(--se-radius-sm);
+  background: var(--se-chip-bg);
+  color: var(--se-text);
+  font: var(--se-type-label);
+}
+
+/* ---------- Signed out, nothing followed ---------- */
+
+html.se-store-curators:not(#se-none) .no_curators_followed .no_curators_ctn h2 {
+  color: var(--se-text-strong);
+  font: var(--se-type-heading);
+}
+
+html.se-store-curators:not(#se-none) .no_curators_followed .no_curators_ctn p,
+html.se-store-curators:not(#se-none) .not_signed_in .sign_in_prompt p {
+  color: var(--se-text-muted);
+  font: var(--se-type-body-lg);
+}
+
+html.se-store-curators:not(#se-none) .curator_buttons_ctn {
+  background: none;
+}
+
+/* Paging (1 2 3 ...) */
+html.se-store-curators:not(#se-none) .paged_items_paging_controls #Recommendations_links span {
+  color: var(--se-text-muted);
+}
+
+html.se-store-curators:not(#se-none) .paged_items_paging_controls #Recommendations_links span:hover {
+  color: var(--se-text-strong);
+  text-decoration: none;
+}
+
+html.se-store-curators:not(#se-none) .paged_items_paging_controls #Recommendations_links span.active {
+  color: var(--se-accent);
+}

@@ -42,7 +42,7 @@ html.se-store #StoreTemplate {
 }
 
 /* !important: Steam's own rules (home_gamepad.css, store.css) set max-width, width at equal or
-   higher weight; the theme's shared rules (web/store/awards/results.css, web/store/dlc/page.css,
+   higher weight; the theme's shared rules (web/store/awards/results.css, web/store/creator/page.css,
    web/store/legal/legal.css) set margin-inline, max-width, width with !important. With any other
    centered page column shared/nav.js finds ([data-se-column]: React pages, hubs, sale pages), whose
    max-width can also come inline (web/store/app/steam-player.css, web/store/charts/page.css) */
@@ -75,7 +75,7 @@ html.se-store .home_pagecontent_ctn {
 
 /* !important: Steam's own rules (contenthub.css, divingbell.css, game_gamepad.css) set max-width,
    width at equal or higher weight; the theme's shared rules (web/store/account/page.css,
-   web/store/awards/results.css, web/store/dlc/page.css) set max-width, width with !important */
+   web/store/awards/results.css, web/store/creator/page.css) set max-width, width with !important */
 html.se-store .home_pagecontent_ctn > div,
 html.se-store .home_page_content {
   width: 100% !important;

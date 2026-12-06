@@ -64,7 +64,7 @@ html.se-store:not(#se-none) .vpJFPf5ue1U-:not(.YQgxN5IHWtE-) {
 }
 
 /* A classic flag's text: white unless its kind says (below) */
-/* !important: the theme's shared rules (web/store/app/summary.css, web/store/dlc/page.css,
+/* !important: the theme's shared rules (web/store/app/summary.css, web/store/creator/page.css,
    web/store/explore/page.css) set color with !important */
 html.se-store:not(#se-none) .ds_flag {
   color: var(--se-white) !important;

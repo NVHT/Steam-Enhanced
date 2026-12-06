@@ -390,7 +390,7 @@ html.se-store:not(#se-none) .newmodal .review_event_preference input[type="radio
 /* ---------- Choice rows and text areas (Report dialogs and the like) ----------
  * Report dialogs (DLC, curator and franchise pages) are a list of bare radios, each followed
  * by its text and a <br>, then a textarea in Steam's bevelled box. The page script wraps
- * each radio and its text in label[data-se-choice] (web/store/dlc/page.js), so a whole row is
+ * each radio and its text in label[data-se-choice] (web/store/creator/page.js), so a whole row is
  * clickable; here the rows become stacked option cards with the theme's radio, and the
  * textarea a theme field.
  */
