@@ -27,7 +27,7 @@
   const ns = window.__seSteamMenuParts;
   const room = ns?.popMenuRoom;
   if (!ns?.libraryMenus || !room) return;
-  const { run, attr } = SE;
+  const { run, attr, t } = SE;
   const { add, layoutRows, own, divider, keep, source } = ns.libraryMenus;
 
   // Steam's row keys (its game section, category and group chat menus) -> kind
@@ -45,42 +45,42 @@
 
   // The hint lines of rows (a bar button shows none)
   const HINTS = {
-    launch: 'Play it now',
-    join: 'Join their game',
-    get: 'Find it in your library',
-    watch: 'Watch their stream',
-    info: 'Server and session details',
-    store: 'Price and reviews',
-    hub: 'Guides, art and discussions',
-    newcategory: 'A new group for your friends',
-    editcategory: 'Its name and members',
-    removecategory: 'Your friends stay friends',
-    closetab: 'Close this chat',
-    groupprofile: 'Its page on Steam Community',
-    playtogether: 'Games you all own',
+    launch: t('Play it now'),
+    join: t('Join their game'),
+    get: t('Find it in your library'),
+    watch: t('Watch their stream'),
+    info: t('Server and session details'),
+    store: t('Price and reviews'),
+    hub: t('Guides, art and discussions'),
+    newcategory: t('A new group for your friends'),
+    editcategory: t('Its name and members'),
+    removecategory: t('Your friends stay friends'),
+    closetab: t('Close this chat'),
+    groupprofile: t('Its page on Steam Community'),
+    playtogether: t('Games you all own'),
     // The bar's, as rows when the bar is too short to draw (game-menu.js MIN_BAR)
-    openchat: 'In its own window',
-    favorite: 'Pin it to the top of your list',
-    unfavorite: 'Unpin it from the top',
-    leavechat: 'You can rejoin by invite',
-    uploadimage: 'From your computer',
-    lastshot: 'The last one you took',
-    tradeurl: 'Adds it to your message',
-    copymsg: 'The message, or what you selected',
-    selectmsg: 'To copy part of it',
-    react: 'Answer with an emoji',
-    reportmsg: "To Steam's moderators",
-    deletemsg: 'For everyone in the chat',
-    invitevoice: 'Ask a friend into this channel',
-    savechannel: 'Keep it after everyone leaves',
-    renamechannel: 'Give it a new name',
-    removechannel: 'For everyone in the group',
+    openchat: t('In its own window'),
+    favorite: t('Pin it to the top of your list'),
+    unfavorite: t('Unpin it from the top'),
+    leavechat: t('You can rejoin by invite'),
+    uploadimage: t('From your computer'),
+    lastshot: t('The last one you took'),
+    tradeurl: t('Adds it to your message'),
+    copymsg: t('The message, or what you selected'),
+    selectmsg: t('To copy part of it'),
+    react: t('Answer with an emoji'),
+    reportmsg: t("To Steam's moderators"),
+    deletemsg: t('For everyone in the chat'),
+    invitevoice: t('Ask a friend into this channel'),
+    savechannel: t('Keep it after everyone leaves'),
+    renamechannel: t('Give it a new name'),
+    removechannel: t('For everyone in the group'),
   };
 
   // The bar's words, by kind
   const WORDS = {
-    launch: 'Play', join: 'Join', get: 'View', watch: 'Watch', info: 'Info', store: 'Store', hub: 'Hub',
-    openchat: 'Open', favorite: 'Favorite', unfavorite: 'Unfavorite', leavechat: 'Leave',
+    launch: t('Play'), join: t('Join'), get: t('View'), watch: t('Watch'), info: t('Info'), store: t('Store'), hub: t('Hub'),
+    openchat: t('Open'), favorite: t('Favorite'), unfavorite: t('Unfavorite'), leavechat: t('Leave'),
   };
 
   // The main button's tint (game-menu.css [data-se-gm-action]; Open's in group-menus.css)

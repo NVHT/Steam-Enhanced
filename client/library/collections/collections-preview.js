@@ -23,7 +23,7 @@
   const P = window.__seCollectionsParts;
   if (!P) return;
   P.preview?.destroy();
-  const { C, appOf } = SE;
+  const { C, appOf, t } = SE;
   const { el, COPY } = P;
 
   // A cover in Grid or Wide view, a row in List view
@@ -59,10 +59,10 @@
     const left = total - got;
     const box = el('span', 'se-cpv-ach');
     if (!left) box.dataset.seTone = 'done';
-    const val = el('b', '', !got ? 'Not started' : !left ? `All ${total}` : `${got} / ${total}`);
+    const val = el('b', '', !got ? t('Not started') : !left ? t('All {total}', { total }) : `${got} / ${total}`);
     if (!got) val.dataset.seTone = 'muted';
-    box.append(el('span', '', left ? 'Achievements' : 'Mastered'), val);
-    if (got && left && left <= ALMOST) box.append(el('span', '', `${left} left`));
+    box.append(el('span', '', left ? t('Achievements') : t('Mastered')), val);
+    if (got && left && left <= ALMOST) box.append(el('span', '', t('{n} left', { n: left })));
     if (got && left) {
       const meter = el('span', 'se-cpv-meter');
       const bar = el('i');

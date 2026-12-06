@@ -14,7 +14,7 @@
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
-  const { run, el } = SE;
+  const { run, el, t } = SE;
   const WALL = 96; // pictures: enough to fill the widest window's three rows
 
   const friends = () => {
@@ -58,8 +58,8 @@
       const online = all.filter((f) => f.state !== 'offline').length;
       const head = el('div', 'se-fc-head');
       head.setAttribute('aria-hidden', 'true'); // a picture of your friends, not a control
-      const count = el('span', 'se-fc-count', SE.dialogArt?.count(all.length, 'friend', 'friends') || `${all.length} friends`);
-      if (online) count.append(' · ', el('span', 'se-fc-online', `${online} online`));
+      const count = el('span', 'se-fc-count', t.n(all.length, '{n} friend', '{n} friends', { n: all.length.toLocaleString() }));
+      if (online) count.append(' · ', el('span', 'se-fc-online', t('{n} online', { n: online })));
       head.append(wallOf(all), count);
       return { root: head };
     },

@@ -4,7 +4,7 @@
 ((SE) => {
   const ns = window.__seDownloadsParts;
   if (!ns) return;
-  const { C } = SE;
+  const { C, t } = SE;
   const { LINKS_ROW, ROW, SEL, SVG_NS, mountedNodes, setAttr, textOf } = ns;
 
   // Page buttons (settings, queue actions, section actions): tagged by role and given the
@@ -47,7 +47,7 @@
       if (!label) {
         label = document.createElement('span');
         label.className = 'se-dl-label';
-        label.textContent = 'Download';
+        label.textContent = t('Download');
         el.append(label);
         mountedNodes.add(label);
       }

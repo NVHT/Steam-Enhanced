@@ -25,14 +25,14 @@
   const ns = (window.__seDownloadsParts = {
     live: { overviewSubscription: null, liveOverview: null, drag: null, matches: [], restoreLibraryRoute: undefined, frame: 0 },
   });
-  const { C } = SE;
+  const { C, t } = SE;
   const { live } = ns;
 
   const COPY = {
-    title: 'Downloads',
-    now: 'Now downloading',
-    paused: 'Paused',
-    of: 'of',
+    title: t('Downloads'),
+    now: t('Now downloading'),
+    paused: t('Paused'),
+    of: t('of'),
   };
   const PAGE_SELECTOR = `.${C.DownloadsPage}:not(.${C.BasicUI})`;
   const ROW = `.${C.SectionItem}`;

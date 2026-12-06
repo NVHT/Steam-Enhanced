@@ -454,7 +454,7 @@
           SE.markGroupFaces?.(item.querySelector('.ChatRoomMultiFriendAvatar'));
           const voiceIndicator = item.querySelector('.membersInVoice');
           if (voiceIndicator) {
-            setAttr(voiceIndicator, 'data-se-voice', (group && activeVoiceChannelName(group)) || 'Voice');
+            setAttr(voiceIndicator, 'data-se-voice', (group && activeVoiceChannelName(group)) || SE.t('Voice'));
           }
         }
       }

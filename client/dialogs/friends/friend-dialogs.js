@@ -33,7 +33,7 @@
 ((SE) => {
   window.__seFriendDialogs?.destroy();
 
-  const { run, esc } = SE;
+  const { run, esc, t } = SE;
   const DIALOGS = '.NicknameDialog, .FriendNotificationsDialog, .ChatRoomGroupInviteDialog, .ChatRoomNotificationSettingsDialog';
   // Steam's level component draws its own .ChatRoomNotificationSettingsDialog inside the dialog's
   const INNER_CHAT = '.ChatRoomNotificationSettingsDialog .ChatRoomNotificationSettingsDialog';
@@ -46,13 +46,14 @@
 
   // The events, in Steam's rows' order: [what, its show setting, its sound setting]
   const EVENTS = [
-    ['their games', 'bNotifications_ShowIngame', 'bSounds_PlayIngame'],
-    ['coming online', 'bNotifications_ShowOnline', 'bSounds_PlayOnline'],
-    ['their messages', 'bNotifications_ShowMessage', 'bSounds_PlayMessage'],
+    [t('their games'), 'bNotifications_ShowIngame', 'bSounds_PlayIngame'],
+    [t('coming online'), 'bNotifications_ShowOnline', 'bSounds_PlayOnline'],
+    [t('their messages'), 'bNotifications_ShowMessage', 'bSounds_PlayMessage'],
   ];
 
   // "A", "A and B", "A, B and C"
-  const join = (items) => (items.length < 3 ? items.join(' and ') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
+  const join = ([first, second, third]) =>
+    third ? t('{first}, {second} and {third}', { first, second, third }) : second ? t('{first} and {second}', { first, second }) : first;
 
   // What the default notification settings do, in one line
   function defaultsLine() {
@@ -60,11 +61,12 @@
     if (!settings) return '';
     const shows = EVENTS.filter(([, show]) => settings[show]).map(([what]) => what);
     const sounds = EVENTS.filter(([, , sound]) => settings[sound]).map(([what]) => what);
-    if (!shows.length && !sounds.length) return 'Following your defaults: nothing about them notifies you.';
-    const parts = [];
-    if (shows.length) parts.push(`a notification for ${join(shows)}`);
-    if (sounds.length) parts.push(`a sound for ${join(sounds)}`);
-    return `Following your defaults: ${parts.join(', and ')}.`;
+    if (!shows.length && !sounds.length) return t('Following your defaults: nothing about them notifies you.');
+    // The events are joined lists, so the sentence takes them as parts
+    const notify = shows.length && t('a notification for {events}', { events: join(shows) });
+    const sound = sounds.length && t('a sound for {events}', { events: join(sounds) });
+    if (notify && sound) return t('Following your defaults: {notify}, and {sound}.', { notify, sound });
+    return t('Following your defaults: {what}.', { what: notify || sound });
   }
 
   // The friend under the eyebrow: face, name, status
@@ -111,10 +113,10 @@
   // Steam's levels, in its options' order (all, any mention, direct mention, none): an icon and
   // what each does; Steam's labels name them
   const LEVELS = [
-    ['bell', 'A notification for each new message'],
-    ['at', 'When someone mentions everyone, or you'],
-    ['user', 'Only when someone mentions you by name'],
-    ['bell-off', 'No notifications; the chat stays quiet'],
+    ['bell', t('A notification for each new message')],
+    ['at', t('When someone mentions everyone, or you')],
+    ['user', t('Only when someone mentions you by name')],
+    ['bell-off', t('No notifications; the chat stays quiet')],
   ];
 
   const clanOf = (group) =>
@@ -143,12 +145,12 @@
 
   // "Group chat · 2 members", "Steam group · 42 members · 3 text channels"
   function chatLine(group) {
-    const parts = [run(() => group.BIsClanChatRoom()) ? 'Steam group' : 'Group chat'];
+    const parts = [run(() => group.BIsClanChatRoom()) ? t('Steam group') : t('Group chat')];
     // Steam's own count (its multi-face picture's): the summary until the full list has loaded
     const members = run(() => (group.m_bFullStateLoaded ? group.m_groupMembers.unfiltered_count : group.m_cMemberSummaryCount)) || 0;
-    if (members) parts.push(SE.dialogArt.count(members, 'member', 'members'));
+    if (members) parts.push(t.n(members, '{n} member', '{n} members', { n: members.toLocaleString() }));
     const channels = run(() => group.chatRoomList.filter((room) => room.BShouldTrackUnreadMessages()).length) || 0;
-    if (channels > 1) parts.push(SE.dialogArt.count(channels, 'text channel', 'text channels'));
+    if (channels > 1) parts.push(t.n(channels, '{n} text channel', '{n} text channels', { n: channels.toLocaleString() }));
     return parts.join(' · ');
   }
 

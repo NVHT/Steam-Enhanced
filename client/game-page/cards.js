@@ -247,7 +247,7 @@
     b.__seName = title;
     b.toggleAttribute('data-owned', d.rtPurchaseDate > 0);
     const added =
-      d.rtPurchaseDate > 0 ? `Added ${day(d.rtPurchaseDate)}` : '';
+      d.rtPurchaseDate > 0 ? SE.t('Added {day}', { day: day(d.rtPurchaseDate) }) : '';
     b.addEventListener('mouseenter', () => {
       if (!b.dataset.seDlcMore) showLabel(b, title, added);
     });
@@ -314,7 +314,7 @@
       const more = i === shown ? tiles.length - shown : 0;
       if (more) {
         t.dataset.seDlcMore = `+${more}`;
-        t.setAttribute('aria-label', `${more} more DLC`);
+        t.setAttribute('aria-label', SE.t.n(more, '{n} more DLC', '{n} more DLC'));
       } else if (t.dataset.seDlcMore) {
         delete t.dataset.seDlcMore;
         t.setAttribute('aria-label', t.__seName || '');

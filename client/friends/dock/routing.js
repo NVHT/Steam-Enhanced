@@ -52,7 +52,7 @@
   chatError.addEventListener('pointerleave', releaseChatError);
   chatError.addEventListener('focusout', releaseChatError);
 
-  function reportChatError(text = 'Unable to open chat here. Open its window from the Friends & Chat menu.') {
+  function reportChatError(text = SE.t('Unable to open chat here. Open its window from the Friends & Chat menu.')) {
     chatErrorText.textContent = text;
     chatError.hidden = false;
     revealDock();

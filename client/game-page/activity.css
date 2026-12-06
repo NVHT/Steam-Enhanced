@@ -333,7 +333,7 @@
 [data-se-sec="cards"] [data-se-badge] ._3QrX3TTEetJIRvEW1x2Af2::before,
 [data-se-sec="cards"] [data-se-badge] ._36fG0uZyuCsYavuVvPrzst::before,
 [data-se-sec="cards"] [data-se-badge] .BadgeInfo::before {
-  content: 'Your badge';
+  content: var(--se-t-your-badge, 'Your badge');
   text-transform: uppercase;
   color: var(--se-gold-text);
   font: var(--se-label-font) !important;
@@ -343,14 +343,14 @@
 [data-se-sec="cards"] [data-se-badge="none"] ._3QrX3TTEetJIRvEW1x2Af2::before,
 [data-se-sec="cards"] [data-se-badge="none"] ._36fG0uZyuCsYavuVvPrzst::before,
 [data-se-sec="cards"] [data-se-badge="none"] .BadgeInfo::before {
-  content: 'Next badge';
+  content: var(--se-t-next-badge, 'Next badge');
   color: var(--se-text-faint);
 }
 
 [data-se-sec="cards"] [data-se-badge="maxed"] ._3QrX3TTEetJIRvEW1x2Af2::before,
 [data-se-sec="cards"] [data-se-badge="maxed"] ._36fG0uZyuCsYavuVvPrzst::before,
 [data-se-sec="cards"] [data-se-badge="maxed"] .BadgeInfo::before {
-  content: 'Max level';
+  content: var(--se-t-max-level, 'Max level');
 }
 
 [data-se-sec="cards"] [data-se-badge] ._3ca2d1qaIzPNm79jqRbi0J:not(#se-none),

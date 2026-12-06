@@ -6,7 +6,7 @@
 ((SE) => {
   const ns = window.__seOverlayParts;
   if (!ns) return;
-  const { el } = SE;
+  const { el, t } = SE;
   const { GUIDES_URL, GUIDE_URL, HEADER_ART, ICON, NEWS_URL, achIcon, achievementsFromStore, buildBar, button, createCache, duration, img, loadAchievements, loadGuides, loadNews, loadRecentPlayers, loadScreenshots, resolveAchievementStore } = ns;
   const { live } = ns;
 
@@ -113,7 +113,7 @@
     commit(part, visible, signature, (body) => {
       setText(
         part.meta,
-        [inGame.length && `${inGame.length} in-game`, recent.length && `${recent.length} recent`].filter(Boolean).join(' · ')
+        [inGame.length && t.n(inGame.length, '{n} in-game', '{n} in-game'), recent.length && t.n(recent.length, '{n} recent', '{n} recent')].filter(Boolean).join(' · ')
       );
       const row = el('div', 'se-ov-avatars');
       const avatar = (friend) => {
@@ -138,7 +138,7 @@
       const grid = el('div', 'se-ov-shots');
       for (const shot of data.shots) {
         const tile = button('se-ov-shot', { widget: 'Screenshots' });
-        tile.setAttribute('aria-label', `Screenshot from ${formatDate(shot.created)}`);
+        tile.setAttribute('aria-label', t('Screenshot from {date}', { date: formatDate(shot.created) }));
         tile.append(img(null, shot.url));
         grid.append(tile);
       }
@@ -192,14 +192,14 @@
   /* ---------- Views ---------- */
 
   const VIEWS = Object.freeze([
-    { id: 'overview', label: 'Overview' },
-    { id: 'achievements', label: 'Achievements' },
-    { id: 'friends', label: 'Friends' },
-    { id: 'remote', label: 'Remote Play Together' },
-    { id: 'notes', label: 'Notes' },
-    { id: 'controller', label: 'Controller' },
-    { id: 'browser', label: 'Browser' },
-    { id: 'settings', label: 'Settings' },
+    { id: 'overview', label: t('Overview') },
+    { id: 'achievements', label: t('Achievements') },
+    { id: 'friends', label: t('Friends') },
+    { id: 'remote', label: t('Remote Play Together') },
+    { id: 'notes', label: t('Notes') },
+    { id: 'controller', label: t('Controller') },
+    { id: 'browser', label: t('Browser') },
+    { id: 'settings', label: t('Settings') },
   ]);
 
   const renderTabs = (tabs, notes) => {
@@ -278,15 +278,15 @@
     } else {
       setText(part.b, clockText(elapsed));
       setText(part.small, '');
-      setText(part.label, running ? 'Timer' : 'Timer · paused');
+      setText(part.label, running ? t('Timer') : t('Timer · paused'));
     }
     if (part.cell.dataset.mode === mode) return;
     part.cell.dataset.mode = mode;
     part.cell.setAttribute('aria-pressed', String(running));
     part.cell.title = {
-      clock: 'Start a timer',
-      running: 'Pause the timer (right-click to reset)',
-      paused: 'Resume the timer (right-click to reset)',
+      clock: t('Start a timer'),
+      running: t('Pause the timer (right-click to reset)'),
+      paused: t('Resume the timer (right-click to reset)'),
     }[mode];
   };
 

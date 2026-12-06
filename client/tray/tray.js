@@ -20,7 +20,7 @@
  */
 ((SE) => {
   window.__seTray?.destroy();
-  const { C, run, el, setText, attr } = SE;
+  const { C, run, el, setText, attr, t } = SE;
 
   const KIND = {
     Store: 'nav', MyGames: 'nav', Community: 'nav', FriendActivity: 'nav', Friends: 'nav',
@@ -33,8 +33,8 @@
   // Persona states (EPersonaState) and the ones the header can offer (Offline signs out of
   // friends: Steam's own row's URL, not a persona state)
   const STATE = { 0: 'offline', 1: 'online', 2: 'online', 3: 'away', 4: 'away', 5: 'online', 6: 'online', 7: 'invisible' };
-  const CHOICES = [['online', 1, 'Online'], ['away', 3, 'Away'], ['invisible', 7, 'Invisible'], ['offline', null, 'Offline']];
-  const LABEL = { online: 'Online', away: 'Away', invisible: 'Invisible', offline: 'Offline' };
+  const CHOICES = [['online', 1, t('Online')], ['away', 3, t('Away')], ['invisible', 7, t('Invisible')], ['offline', null, t('Offline')]];
+  const LABEL = { online: t('Online'), away: t('Away'), invisible: t('Invisible'), offline: t('Offline') };
 
   const friends = () => SE.global('g_FriendsUIApp', (app) => app.FriendStore)?.FriendStore || null;
   const client = () => SE.global('SteamClient', (value) => value.Downloads);
@@ -104,7 +104,7 @@
     const running = SE.isRunning(overview.appid);
     attr(hint, 'data-running', running ? '' : null);
     const when = SE.ago(Number(overview.rt_last_time_played) || 0);
-    setText(hint, running ? 'Running' : when ? `Played ${when}` : 'Not played yet');
+    setText(hint, running ? t('Running') : when ? t('Played {when}', { when }) : t('Not played yet'));
   }
 
   /* ---------- You ---------- */
@@ -132,7 +132,7 @@
     me.append(avatar, who);
     const seg = el('div', 'se-seg se-tray-status');
     seg.setAttribute('role', 'radiogroup');
-    seg.setAttribute('aria-label', 'Status');
+    seg.setAttribute('aria-label', t('Status'));
     for (const [state, , label] of CHOICES) {
       const button = el('button', '', label);
       button.type = 'button';
@@ -171,7 +171,7 @@
     // A row of the menu: a click (Enter, Space) opens Steam's Downloads
     box.setAttribute('role', 'button');
     box.tabIndex = 0;
-    box.title = 'Open Downloads';
+    box.title = t('Open Downloads');
     const top = el('div', 'se-tray-dl-top');
     top.append(el('span', 'se-tray-dl-game'), el('span', 'se-tray-dl-pct'));
     const bar = el('div', 'se-tray-dl-bar');
@@ -189,9 +189,10 @@
     if (!appid) return;
     const percent = Math.max(0, Math.min(100, Number(overview.overall_percent_complete) || 0));
     const paused = Boolean(overview.paused);
-    setText(box.querySelector('.se-tray-dl-game'), `${paused ? 'Paused' : 'Downloading'} ${SE.gameName(appid) || `App ${appid}`}`);
+    const name = SE.gameName(appid) || t('App {id}', { id: appid });
+    setText(box.querySelector('.se-tray-dl-game'), paused ? t('Paused {name}', { name }) : t('Downloading {name}', { name }));
     setText(box.querySelector('.se-tray-dl-pct'), `${Math.floor(percent)}%`);
-    attr(box, 'aria-label', `${box.querySelector('.se-tray-dl-game').textContent}, ${Math.floor(percent)}%. Open Downloads`);
+    attr(box, 'aria-label', t('{status}, {pct}%. Open Downloads', { status: box.querySelector('.se-tray-dl-game').textContent, pct: Math.floor(percent) }));
     const bar = box.querySelector('.se-tray-dl-bar');
     attr(bar, 'aria-valuenow', Math.round(percent));
     attr(box, 'data-paused', paused ? '' : null);

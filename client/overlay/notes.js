@@ -6,7 +6,7 @@
 ((SE) => {
   const ns = window.__seOverlayParts;
   if (!ns) return;
-  const { el } = SE;
+  const { el, t } = SE;
   const { exportOf, scheduleRender, setText } = ns;
   const { live } = ns;
 
@@ -59,11 +59,11 @@
   // using anything else opens read-only, so saving can never drop content.
   const NOTE_TAGS = Object.freeze({ p: 'p', b: 'b', i: 'i', u: 'u', strike: 's', s: 's', code: 'code', url: 'a' });
   const FORMAT_TOOLS = Object.freeze([
-    ['bold', 'Bold', '<b>B</b>'],
-    ['italic', 'Italic', '<i>I</i>'],
-    ['underline', 'Underline', '<u>U</u>'],
-    ['strikeThrough', 'Strikethrough', '<s>S</s>'],
-    ['code', 'Code', '<span class="se-ov-format-code">&lt;/&gt;</span>'],
+    ['bold', t('Bold'), '<b>B</b>'],
+    ['italic', t('Italic'), '<i>I</i>'],
+    ['underline', t('Underline'), '<u>U</u>'],
+    ['strikeThrough', t('Strikethrough'), '<s>S</s>'],
+    ['code', t('Code'), '<span class="se-ov-format-code">&lt;/&gt;</span>'],
   ]);
 
   // A note's links: web addresses only (a javascript: or steam: one stays plain text in its link)
@@ -151,7 +151,7 @@
     const job = pendingSave;
     pendingSave = null;
     if (!job) return;
-    notes.status = 'Saving…';
+    notes.status = t('Saving…');
     scheduleRender();
     try {
       const saved = await writeNote(job.appid, job.note);
@@ -159,9 +159,9 @@
         notes.list = notes.list.map(n => (n.id === job.note.id ? job.note : n));
         if (!notes.list.some(n => n.id === job.note.id)) notes.list = [job.note, ...notes.list];
       }
-      notes.status = saved ? 'Saved to Steam Cloud' : '';
+      notes.status = saved ? t('Saved to Steam Cloud') : '';
     } catch (err) {
-      notes.status = "Couldn't save. Your text is still here; try again.";
+      notes.status = t("Couldn't save. Your text is still here; try again.");
       console.warn('[Steam Enhanced overlay] note save failed', err);
     }
     scheduleRender();
@@ -173,12 +173,12 @@
     if (!part || !note || notes.readOnly) return;
     // Like Steam's editor: the note's title is its first line.
     const firstLine = (part.editor.innerText || '').split('\n').map(line => line.trim()).find(Boolean) || '';
-    const title = firstLine.slice(0, NOTE_TITLE_MAX) || 'Untitled Note';
+    const title = firstLine.slice(0, NOTE_TITLE_MAX) || t('Untitled Note');
     const content = htmlToBb(part.editor);
     const updated = { ...note, title, content, time_modified: Math.floor(Date.now() / 1000) };
     delete updated.not_persisted;
     pendingSave = { appid: notes.appid, note: updated };
-    notes.status = 'Editing…';
+    notes.status = t('Editing…');
     clearTimeout(saveTimer);
     saveTimer = setTimeout(flushSave, SAVE_DELAY_MS);
     // Keep the picker's label in step with the title.
@@ -192,7 +192,7 @@
     part.editor.innerHTML = note ? bbToHtml(note.content) : '';
     part.editor.contentEditable = String(!!note && !notes.readOnly);
     part.editor.dataset.readonly = String(notes.readOnly);
-    notes.status = notes.readOnly ? 'This note uses formatting only Steam’s editor can change.' : '';
+    notes.status = notes.readOnly ? t('This note uses formatting only Steam’s editor can change.') : '';
   };
 
   const pickNote = async (id) => {
@@ -207,9 +207,9 @@
     const store = notesStore();
     if (!store || !notes.appid) return;
     await flushSave();
-    const note = SE.run(() => store.NewNote(noteKey(notes.appid), 'Untitled Note'));
+    const note = SE.run(() => store.NewNote(noteKey(notes.appid), t('Untitled Note')));
     if (!note) return;
-    const fresh = { ...note, title: note.title || 'Untitled Note', content: note.content || '', time_modified: Math.floor(Date.now() / 1000) };
+    const fresh = { ...note, title: note.title || t('Untitled Note'), content: note.content || '', time_modified: Math.floor(Date.now() / 1000) };
     delete fresh.not_persisted;
     notes.list = [fresh, ...(notes.list || [])];
     notes.activeId = fresh.id;
@@ -241,11 +241,11 @@
       if (!savedOk(result)) throw new Error(`EResult ${result}`);
       notes.list = notes.list.filter(n => n.id !== note.id);
       notes.activeId = notes.list[0]?.id ?? null;
-      notes.status = 'Note deleted';
+      notes.status = t('Note deleted');
       const part = live.ui?.overview.tools.notes;
       if (part) (part.listSig = ''), showNote(part, activeNote());
     } catch (err) {
-      notes.status = "Couldn't delete the note.";
+      notes.status = t("Couldn't delete the note.");
       console.warn('[Steam Enhanced overlay] note delete failed', err);
     }
     scheduleRender();
@@ -282,7 +282,7 @@
       part.listSig = sig;
       part.picker.replaceChildren(
         ...list.map(note => {
-          const option = el('option', null, note.title || 'Untitled Note');
+          const option = el('option', null, note.title || t('Untitled Note'));
           option.value = note.id;
           option.selected = note.id === notes.activeId;
           return option;
@@ -304,12 +304,12 @@
     setText(
       part.empty,
       notes.error === 'store'
-        ? 'Steam’s notes aren’t available here. Use Steam’s editor instead.'
+        ? t('Steam’s notes aren’t available here. Use Steam’s editor instead.')
         : notes.error
-          ? 'Couldn’t load your notes.'
+          ? t('Couldn’t load your notes.')
           : !notes.list
-            ? 'Loading notes…'
-            : 'No notes for this game yet. Press + New to start one.'
+            ? t('Loading notes…')
+            : t('No notes for this game yet. Press + New to start one.')
     );
     setText(part.status, notes.status);
   };

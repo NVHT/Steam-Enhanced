@@ -85,11 +85,12 @@
     const track = make('div', 'se-bh-track');
     track.setAttribute('aria-hidden', 'true');
 
+    const { t, esc } = SE;
     const sort = make(
       'div',
       'se-bh-sort',
-      `<button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Sort by"><span></span>${icon('next')}</button>` +
-        '<div class="se-bh-menu" role="listbox" aria-label="Sort by"></div>'
+      `<button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(t('Sort by'))}"><span></span>${icon('next')}</button>` +
+        `<div class="se-bh-menu" role="listbox" aria-label="${esc(t('Sort by'))}"></div>`
     );
     const sortBtn = sort.firstElementChild;
     const menu = sort.lastElementChild;
@@ -97,11 +98,11 @@
     const bar = make(
       'div',
       'se-mtool se-bh-bar',
-      '<div class="se-mpager" role="group" aria-label="Pages">' +
-        `<button type="button" data-step="-1" aria-label="Previous page">${icon('prev')}</button>` +
+      `<div class="se-mpager" role="group" aria-label="${esc(t('Pages'))}">` +
+        `<button type="button" data-step="-1" aria-label="${esc(t('Previous page'))}">${icon('prev')}</button>` +
         '<span aria-live="polite"></span>' +
-        `<button type="button" data-step="1" aria-label="Next page">${icon('next')}</button></div>` +
-        `<button type="button" class="se-bh-refresh" aria-label="Refresh" title="Refresh">${icon('reload')}</button>`
+        `<button type="button" data-step="1" aria-label="${esc(t('Next page'))}">${icon('next')}</button></div>` +
+        `<button type="button" class="se-bh-refresh" aria-label="${esc(t('Refresh'))}" title="${esc(t('Refresh'))}">${icon('reload')}</button>`
     );
     const pager = bar.querySelector('.se-mpager');
     const refresh = bar.querySelector('.se-bh-refresh');
@@ -210,7 +211,7 @@
       list.forEach((c, i) => SE.attr(c, HIDE, Math.floor(i / perPage) === page ? null : ''));
 
       SE.attr(pager, 'hidden', pages > 1 ? null : '');
-      SE.setText(where, `${page + 1} of ${pages}`);
+      SE.setText(where, t('{page} of {pages}', { page: page + 1, pages }));
       prev.disabled = page === 0;
       next.disabled = page === pages - 1;
     }
@@ -353,7 +354,7 @@
       for (const copy of wrap.querySelectorAll(`.bhd-copy:not([${SWAPPED}])`)) {
         const sel = copy.closest('.bhd-item')?.querySelector('.bhd-sel');
         if (!sel) continue;
-        const button = SE.copyButton({ text: () => text(sel), label: 'Copy selector' });
+        const button = SE.copyButton({ text: () => text(sel), label: SE.t('Copy selector') });
         button.setAttribute('data-tone', 'button');
         button.setAttribute(OWN, '');
         copy.setAttribute(SWAPPED, '');

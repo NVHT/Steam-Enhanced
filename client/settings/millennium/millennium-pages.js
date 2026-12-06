@@ -63,7 +63,7 @@
       }
       if (bar.nextElementSibling !== rest[0]) rest[0].before(bar);
       const label = bar.querySelector('.se-mtool-label');
-      const words = `Installed · ${rest.length}`;
+      const words = SE.t('Installed · {n}', { n: rest.length });
       SE.setText(label, words);
     }
 
@@ -320,14 +320,14 @@
   function buildEditor() {
     const root = make('div', 'se-qc');
     root.innerHTML =
-      '<div class="se-qc-bar"><div class="se-qc-name"><span class="se-qc-file">quick.css</span><span class="se-qc-state" data-state="loading"><i></i><span>Loading…</span></span></div>' +
-      '<span class="se-qc-tools"><span class="se-qc-watch">Watch the file<button type="button" class="se-msw" role="switch" aria-checked="false" aria-label="Watch the file for edits made in another editor"></button></span>' +
+      `<div class="se-qc-bar"><div class="se-qc-name"><span class="se-qc-file">quick.css</span><span class="se-qc-state" data-state="loading"><i></i><span>${esc(SE.t('Loading…'))}</span></span></div>` +
+      `<span class="se-qc-tools"><span class="se-qc-watch">${esc(SE.t('Watch the file'))}<button type="button" class="se-msw" role="switch" aria-checked="false" aria-label="${esc(SE.t('Watch the file for edits made in another editor'))}"></button></span>` +
       '<span class="se-qc-sep" aria-hidden="true"></span></span></div>' +
       '<div class="se-qc-main"><div class="se-qc-cur" aria-hidden="true"></div>' +
-      '<div class="se-qc-empty" aria-hidden="true" hidden><b>Nothing here yet</b>' +
-      '<span>Type CSS and it applies to every Steam window as you go.</span></div>' +
+      `<div class="se-qc-empty" aria-hidden="true" hidden><b>${esc(SE.t('Nothing here yet'))}</b>` +
+      `<span>${esc(SE.t('Type CSS and it applies to every Steam window as you go.'))}</span></div>` +
       '<pre class="se-qc-gutter" aria-hidden="true"></pre>' +
-      '<div class="se-qc-code"><pre class="se-qc-hl" aria-hidden="true"></pre><textarea class="se-qc-ta" spellcheck="false" wrap="off" autocomplete="off" aria-label="Quick CSS"></textarea></div></div>' +
+      `<div class="se-qc-code"><pre class="se-qc-hl" aria-hidden="true"></pre><textarea class="se-qc-ta" spellcheck="false" wrap="off" autocomplete="off" aria-label="${esc(SE.t('Quick CSS'))}"></textarea></div></div>` +
       '<div class="se-qc-foot"><span data-k="rules"></span><span data-k="bytes"></span><span class="se-qc-pos"></span><span>CSS</span></div>';
 
     const ta = root.querySelector('textarea');
@@ -348,7 +348,7 @@
       const before = ta.value.slice(0, ta.selectionStart).split('\n');
       const line = before.length;
       const col = before[before.length - 1].length + 1;
-      root.querySelector('.se-qc-pos').textContent = `Ln ${line}, Col ${col}`;
+      root.querySelector('.se-qc-pos').textContent = SE.t('Ln {line}, Col {col}', { line, col });
       cur.style.transform = `translateY(${PAD + (line - 1) * LINE - ta.scrollTop}px)`;
       setAttr(cur, 'hidden', document.activeElement === ta ? null : '');
     };
@@ -367,9 +367,9 @@
       }
       const rules = (v.match(/[^{}]*{[^}]*}/g) || []).length;
       const bytes = new TextEncoder().encode(v).length;
-      root.querySelector('[data-k="rules"]').textContent = `${rules} ${rules === 1 ? 'rule' : 'rules'}`;
+      root.querySelector('[data-k="rules"]').textContent = SE.t.n(rules, '{n} rule', '{n} rules');
       root.querySelector('[data-k="bytes"]').textContent =
-        bytes < 1024 ? `${bytes} bytes` : `${(bytes / 1024).toFixed(1)} KB`;
+        bytes < 1024 ? SE.t.n(bytes, '{n} byte', '{n} bytes') : SE.t('{n} KB', { n: (bytes / 1024).toFixed(1) });
       caret();
     };
 
@@ -385,9 +385,9 @@
         .then(() => {
           saved = v;
           reapply();
-          if (ta.value === v) state('saved', 'Saved · applied');
+          if (ta.value === v) state('saved', SE.t('Saved · applied'));
         })
-        .catch(() => state('error', 'Couldn’t save'));
+        .catch(() => state('error', SE.t('Couldn’t save')));
     };
 
     const load = () =>
@@ -406,7 +406,7 @@
           root.dataset.loaded = '1';
           if (first) paint(); // the empty-file note waits for the first load
           ta.readOnly = false;
-          state('saved', 'Saved · applied');
+          state('saved', SE.t('Saved · applied'));
         })
         .catch(() => {
           let v = core()?.quickCss ?? document.getElementById('MillenniumQuickCss')?.textContent;
@@ -432,12 +432,12 @@
             root.dataset.loaded = '1';
           }
           ta.readOnly = true;
-          state('error', 'Can’t reach Millennium from this window');
+          state('error', SE.t('Can’t reach Millennium from this window'));
         });
 
     ta.addEventListener('input', () => {
       paint();
-      state('saving', 'Saving…');
+      state('saving', SE.t('Saving…'));
       clearTimeout(saveTimer);
       saveTimer = setTimeout(save, 300);
     });
@@ -463,7 +463,7 @@
     const sw = root.querySelector('.se-msw');
     sw.addEventListener('click', () => watchToggle()?.click());
     // The theme's one copy button (SE.copyButton, client/shared/dialog-controls.js)
-    const copy = SE.copyButton?.({ text: () => ta.value, label: 'Copy all' });
+    const copy = SE.copyButton?.({ text: () => ta.value, label: SE.t('Copy all') });
     if (copy) root.querySelector('.se-qc-tools').append(copy);
     // Edits made in another editor only apply while Millennium watches the file, so only then
     // is there anything new to read back.
@@ -544,9 +544,9 @@
     ['about', /^about$/i],
   ];
   const PANELS = {
-    start: ['Checks & alerts', 'What Millennium looks for, and when it tells you'],
-    themes: ['Themes', 'What a theme is allowed to change'],
-    net: ['Network', 'Route Millennium through a proxy: HTTP, HTTPS or SOCKS5. Empty: a direct connection.'],
+    start: [SE.t('Checks & alerts'), SE.t('What Millennium looks for, and when it tells you')],
+    themes: [SE.t('Themes'), SE.t('What a theme is allowed to change')],
+    net: [SE.t('Network'), SE.t('Route Millennium through a proxy: HTTP, HTTPS or SOCKS5. Empty: a direct connection.')],
   };
   const PAGE_ITEM = `.${C.PagedSettingsDialog_PageList} .${C.PagedSettingsDialog_PageListItem}`;
   let checkOnUpdates = false;
@@ -571,7 +571,7 @@
         'article',
         'se-mgen-hero',
         '<span class="se-mgen-mark" aria-hidden="true"></span><div class="se-mgen-text"><b></b><span></span></div>' +
-          '<button type="button" class="se-mgen-check">Check for updates</button>'
+          `<button type="button" class="se-mgen-check">${esc(SE.t('Check for updates'))}</button>`
       );
       hero.querySelector('.se-mgen-check').addEventListener('click', () => {
         const item = [...document.querySelectorAll(PAGE_ITEM)].find((i) => /^updates$/i.test(text(i)));
@@ -618,7 +618,7 @@
       const name = text(label);
       const kind = /channel/i.test(name) ? 'channel' : /available|update for/i.test(name) ? 'when' : null;
       setAttr(f, 'data-se-mgfield', kind);
-      setAttr(label, 'data-se-mglabel', kind === 'channel' ? 'Channel' : kind === 'when' ? 'When an update is ready' : null);
+      setAttr(label, 'data-se-mglabel', kind === 'channel' ? SE.t('Channel') : kind === 'when' ? SE.t('When an update is ready') : null);
     }
 
     // Network's three rows, so the stylesheet can lay them out as one
@@ -636,8 +636,8 @@
     const channel = valueOf(upd, /channel/i);
     const when = valueOf(upd, /available|update for/i);
     const builds = [
-      [valueOf(about, /client api/i) && `Client API ${valueOf(about, /client api/i)}`, valueOf(about, /browser api/i) && `Browser API ${valueOf(about, /browser api/i)}`],
-      [valueOf(about, /millennium build/i) && `Built ${dayOf(valueOf(about, /millennium build/i))}`, valueOf(about, /loader build/i) && `Loader ${dayOf(valueOf(about, /loader build/i))}`],
+      [valueOf(about, /client api/i) && SE.t('Client API {v}', { v: valueOf(about, /client api/i) }), valueOf(about, /browser api/i) && SE.t('Browser API {v}', { v: valueOf(about, /browser api/i) })],
+      [valueOf(about, /millennium build/i) && SE.t('Built {day}', { day: dayOf(valueOf(about, /millennium build/i)) }), valueOf(about, /loader build/i) && SE.t('Loader {day}', { day: dayOf(valueOf(about, /loader build/i)) })],
     ]
       .map((line) => line.filter(Boolean).join(' · '))
       .filter(Boolean)
@@ -647,7 +647,7 @@
     const hero = heroOf(host);
     const title = hero.querySelector('.se-mgen-text b');
     const status = hero.querySelector('.se-mgen-text span');
-    const line = [channel && `${channel} channel`, when].filter(Boolean).join(' · ');
+    const line = [channel && SE.t('{name} channel', { name: channel }), when].filter(Boolean).join(' · ');
     SE.setText(title, `Millennium ${version}`.trim());
     SE.setText(status, line);
   }

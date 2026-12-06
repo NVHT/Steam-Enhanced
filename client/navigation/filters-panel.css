@@ -133,7 +133,7 @@ html body.se-header-actions-ready .se-sidebar-icons ._20QAC4WMXm8qFE8waUT5oo .vC
 
 .Woh0kBQCmatzC1daBX9i6 ._170Npw5h84elypMSQ8zNDI > ._1ennWu_xj2YF8FRYgJ2M2H:not(:empty)::before,
 ._2xpzKbUS1QHhnzrS-vTaSt ._170Npw5h84elypMSQ8zNDI > ._1ennWu_xj2YF8FRYgJ2M2H:not(:empty)::before {
-  content: 'Accessibility';
+  content: var(--se-t-accessibility, 'Accessibility');
   padding: var(--se-space-4) 0 var(--se-space-2);
   box-shadow: var(--se-rule-top);
   font: 600 var(--se-fs-base)/1.3 var(--se-font);

@@ -10,7 +10,7 @@
 ((SE) => {
   const ns = window.__seDownloadsParts;
   if (!ns) return;
-  const { C } = SE;
+  const { C, t } = SE;
   const { QUEUE, ROW, mountedNodes, parseAmount, setAttr, sizeNodes } = ns;
 
   const SIZES = `.${C.ProgressDetails} > div`;
@@ -99,7 +99,7 @@
     if (!note) {
       note = document.createElement('span');
       note.className = 'se-dl-queued';
-      note.textContent = 'In queue';
+      note.textContent = t('In queue');
       details.append(note);
       mountedNodes.add(note);
     }
@@ -124,9 +124,9 @@
       // A finished one's line: Steam's word, a colon, then the time ("Completed: Yesterday 11:47 PM")
       if (said.closest(DONE_SECTION)) {
         const at = text.indexOf(': ');
-        writeText(said, 'se-dl-when', at > 0 ? `Done ${when(text.slice(at + 2))}` : '');
+        writeText(said, 'se-dl-when', at > 0 ? t('Done {when}', { when: when(text.slice(at + 2)) }) : '');
       } else {
-        writeText(said, 'se-dl-when', /\d{1,2}:\d{2}/.test(text) ? `Starts ${when(text)}` : '');
+        writeText(said, 'se-dl-when', /\d{1,2}:\d{2}/.test(text) ? t('Starts {when}', { when: when(text) }) : '');
       }
     }
   }

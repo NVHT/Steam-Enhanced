@@ -4,15 +4,15 @@
  * opens are client/header/header-shortcuts.js, listed just before.
  */
 ((SE) => {
-  const { C } = SE;
+  const { C, t } = SE;
   window.__seHeaderActions?.destroy?.();
   const state = (window.__seHeaderActions = {});
 
   const ANNOUNCEMENT_SELECTOR = `.${C.AnnouncementsButton}:not(.se-header-action):not(.se-native-header-button), .AnnouncementsButton:not(.se-header-action):not(.se-native-header-button)`;
   const PROXY_ACTIONS = [
-    { key: 'add', label: 'Add a Game', selector: `.${C.AddGameButton}, .AddGameButton` },
-    { key: 'downloads', label: 'Downloads', selector: `.${C.DownloadStatusContent}, .DownloadStatusContent` },
-    { key: 'friends', label: 'Friends & Chat', selector: `.${C.FriendsButton}, .FriendsButton` },
+    { key: 'add', label: t('Add a Game'), selector: `.${C.AddGameButton}, .AddGameButton` },
+    { key: 'downloads', label: t('Downloads'), selector: `.${C.DownloadStatusContent}, .DownloadStatusContent` },
+    { key: 'friends', label: t('Friends & Chat'), selector: `.${C.FriendsButton}, .FriendsButton` },
   ];
 
   const proxies = new Map();
@@ -157,7 +157,7 @@
   function createProgressIndicator() {
     const bar = SE.el('span', 'se-download-progress');
     bar.setAttribute('role', 'progressbar');
-    bar.setAttribute('aria-label', 'Download progress');
+    bar.setAttribute('aria-label', t('Download progress'));
     bar.setAttribute('aria-valuemin', '0');
     bar.setAttribute('aria-valuemax', '100');
     // The ring traces a rounded square's edge from top centre, clockwise (pathLength: even speed)
@@ -561,12 +561,12 @@
     const current = dockState(dock);
     const dockRows =
       current === 'hidden'
-        ? [{ label: 'Show friends', hint: 'Bring the dock back', icon: '--se-icon-friends', run: run(() => dock.toggle()) }]
+        ? [{ label: t('Show friends'), hint: t('Bring the dock back'), icon: '--se-icon-friends', run: run(() => dock.toggle()) }]
         : [
             current === 'rail'
-              ? { label: 'Expand friends', hint: 'Show the full list', icon: '--se-icon-collapse', run: run(() => dock.toggleMode()) }
-              : { label: 'Collapse friends', hint: 'Keep just a rail of games', icon: '--se-icon-collapse', run: run(() => dock.toggleMode()) },
-            { label: 'Hide friends', hint: 'Take the dock off the side', icon: '--se-icon-eye-off', run: run(() => dock.toggle()) },
+              ? { label: t('Expand friends'), hint: t('Show the full list'), icon: '--se-icon-collapse', run: run(() => dock.toggleMode()) }
+              : { label: t('Collapse friends'), hint: t('Keep just a rail of games'), icon: '--se-icon-collapse', run: run(() => dock.toggleMode()) },
+            { label: t('Hide friends'), hint: t('Take the dock off the side'), icon: '--se-icon-eye-off', run: run(() => dock.toggle()) },
           ];
     // Steam's own Friends & Chat settings, as its Friends settings page sets them: its settings
     // store lives in Steam's shared context (the window that opened this one), not here
@@ -576,17 +576,17 @@
     const viewRows = settings
       ? [
           { separator: true },
-          { heading: 'View' },
+          { heading: t('View') },
           {
-            label: 'Compact list',
-            hint: 'Tighter rows in the list and chats',
+            label: t('Compact list'),
+            hint: t('Tighter rows in the list and chats'),
             icon: '--se-icon-view-compact',
             checked: friendSetting('bCompactFriendsList'),
             run: flip('bCompactFriendsList'),
           },
           {
-            label: 'Compact favorites',
-            hint: 'Favorites as avatars only',
+            label: t('Compact favorites'),
+            hint: t('Favorites as avatars only'),
             icon: '--se-icon-heart',
             checked: friendSetting('bCompactQuickAccess'),
             run: flip('bCompactQuickAccess'),
@@ -595,12 +595,12 @@
       : [];
     friendsMenu = SE.layer?.menu(
       [
-        { heading: 'Dock' },
+        { heading: t('Dock') },
         ...dockRows,
         ...viewRows,
         { separator: true },
-        { heading: 'Window' },
-        { label: 'Open chat window', hint: 'Friends & Chat on its own', icon: '--se-icon-bubble', run: openWindow },
+        { heading: t('Window') },
+        { label: t('Open chat window'), hint: t('Friends & Chat on its own'), icon: '--se-icon-bubble', run: openWindow },
       ],
       belowButton(button),
       // Leaving the button or the menu closes it, as the Settings menu closes
@@ -630,16 +630,16 @@
     settingsMenu = SE.layer?.menu(
       [
         { heading: 'Steam' },
-        { label: 'Settings', hint: 'Account, downloads, display', icon: '--se-icon-settings', keys: 'Ctrl+`', run: openSteamSettings },
+        { label: t('Settings'), hint: t('Account, downloads, display'), icon: '--se-icon-settings', keys: 'Ctrl+`', run: openSteamSettings },
         { separator: true },
         { heading: 'Steam Enhanced' },
-        { label: 'Theme settings', hint: 'Look, startup, toasts, web pages', icon: '--se-icon-sliders', keys: 'Ctrl+Shift+`', run: () => window.__seThemeSettings?.open() },
+        { label: t('Theme settings'), hint: t('Look, startup, toasts, web pages'), icon: '--se-icon-sliders', keys: 'Ctrl+Shift+`', run: () => window.__seThemeSettings?.open() },
         { separator: true },
         { heading: 'Millennium' },
-        { label: 'Millennium', hint: 'Themes, plugins, updates', icon: '--se-icon-millennium', keys: 'Ctrl+1', run: openMillennium },
+        { label: 'Millennium', hint: t('Themes, plugins, updates'), icon: '--se-icon-millennium', keys: 'Ctrl+1', run: openMillennium },
         {
-          label: 'Library Manager',
-          hint: 'Theme and plugin settings',
+          label: t('Library Manager'),
+          hint: t('Theme and plugin settings'),
           icon: '--se-icon-library-manager',
           keys: 'Ctrl+2',
           run: openLibraryManager,
@@ -694,23 +694,23 @@
     if (homeButton.parentElement !== group || homeButton.nextElementSibling !== friends) group.insertBefore(homeButton, friends || null);
     const on = homeOn();
     SE.attr(homeButton, 'aria-pressed', String(on));
-    SE.attr(homeButton, 'data-se-tip', on ? 'Steam Enhanced Home: on' : 'Steam Enhanced Home: off');
+    SE.attr(homeButton, 'data-se-tip', on ? t('Steam Enhanced Home: on') : t('Steam Enhanced Home: off'));
   }
 
   function ensureExtraButtons(target) {
     if (!homeButton) {
-      homeButton = makeActionButton('home', 'Steam Enhanced Home', onHome);
+      homeButton = makeActionButton('home', t('Steam Enhanced Home'), onHome);
       homeButton.addEventListener('contextmenu', onHomeMenu);
     }
     if (!settingsButton) {
-      settingsButton = makeActionButton('settings', 'Settings', onSettings);
+      settingsButton = makeActionButton('settings', t('Settings'), onSettings);
       settingsButton.setAttribute('aria-haspopup', 'menu');
       hoverOpens(settingsButton, () => {
         if (!settingsMenu || settingsMenu.released) onSettings();
       });
     }
     if (!gamesButton) {
-      gamesButton = makeActionButton('games', 'Games', onGames);
+      gamesButton = makeActionButton('games', t('Games'), onGames);
       gamesButton.setAttribute('aria-haspopup', 'menu');
       hoverOpens(gamesButton, () => window.__seRailNav?.showGames(gamesButton));
     }
@@ -747,7 +747,7 @@
     if (!group) {
       group = SE.el('div', 'se-header-actions');
       group.setAttribute('role', 'group');
-      group.setAttribute('aria-label', 'Steam actions');
+      group.setAttribute('aria-label', t('Steam actions'));
     }
     if (group.parentElement !== target || group.nextElementSibling !== anchor) {
       target.insertBefore(group, anchor);
@@ -771,11 +771,11 @@
    * give their own (localized) name; the foot's buttons a fixed one. The avatar has its own.
    */
   const RAIL_NAMES = [
-    [`.${C.NotificationsButton}`, 'Alerts'], // "Notifications" overflows the 60 px rail
-    [ANNOUNCEMENT_SELECTOR, 'News'],
-    ['.se-header-action[data-se-action="games"]', 'Games'],
-    ['.se-header-action[data-se-action="downloads"]', 'Downloads'],
-    ['.se-header-action[data-se-action="settings"]', 'Settings'],
+    [`.${C.NotificationsButton}`, t('Alerts')], // "Notifications" overflows the 60 px rail
+    [ANNOUNCEMENT_SELECTOR, t('News')],
+    ['.se-header-action[data-se-action="games"]', t('Games')],
+    ['.se-header-action[data-se-action="downloads"]', t('Downloads')],
+    ['.se-header-action[data-se-action="settings"]', t('Settings')],
   ];
   const railLabels = new Set();
 
@@ -802,7 +802,7 @@
   function syncRailLabels() {
     for (const button of document.querySelectorAll(`.${C.SuperNavBar} .se-menu-icon[data-se-icon]`)) {
       // Profile's own text is your name, which the avatar at the rail's foot already shows
-      const name = button.dataset.seIcon === 'profile' ? 'Profile' : button.getAttribute('aria-label');
+      const name = button.dataset.seIcon === 'profile' ? t('Profile') : button.getAttribute('aria-label');
       railLabel(button, name === name?.toLocaleUpperCase() ? sentenceCase(name) : name);
     }
     for (const [selector, name] of RAIL_NAMES) railLabel(document.querySelector(selector), name);

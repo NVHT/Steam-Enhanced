@@ -9,12 +9,13 @@
  */
 ((SE) => {
   window.__seWhatsNewSettings?.destroy();
+  const { t } = SE;
 
   const ROOT = `.${SE.C.WhatsNewSettingsContainer}`;
   const NOTES = `.${SE.C.WhatsNewHeaderText}`; // Steam's two explainers
   // The row's cards: their kind, and whether "Only show product updates" keeps them
   const CARDS = [
-    ['Major update', true], ['News', false], ['Patch notes', true], ['Event', false], ['Small update', true],
+    [t('Major update'), true], [t('News'), false], [t('Patch notes'), true], [t('Event'), false], [t('Small update'), true],
   ];
 
   const preview = () => {
@@ -48,7 +49,7 @@
       const info = document.createElement('button');
       info.type = 'button';
       info.className = 'se-wns-info';
-      info.setAttribute('aria-label', "About What's New");
+      info.setAttribute('aria-label', t("About What's New"));
       info.setAttribute('aria-describedby', 'se-wns-tip');
       const tip = info.appendChild(document.createElement('span'));
       tip.className = 'se-tip se-wns-tip';

@@ -6,10 +6,10 @@
 ((SE) => {
   const ns = window.__seSystemReportParts;
   if (!ns) return;
-  const { el } = SE;
+  const { el, t } = SE;
   const {
     BOOL_KEY, COPIED_MS, FLAG_KEY, FLAG_MIN, MODE_KEY, NAME_KEY, OPEN_MAX, PLACEHOLDER,
-    PRIVATE_KEY, SHORT_TITLES, SPY_OFFSET, TEXT, TEXT_BOX, attempt,
+    PRIVATE_KEY, SPY_OFFSET, TEXT, TEXT_BOX, attempt,
     button, clean, highlight, humanize, icon, indexValues, isBlock, kb, leafCount, parseKV,
     sectionText, singular, storage, summarise, toSections, views,
   } = ns;
@@ -73,13 +73,13 @@
 
     // Toolbar: section chips, the filter, expand/collapse and the Details/Raw switch
     const chips = el('nav', 'se-sysreport-chips');
-    chips.setAttribute('aria-label', 'Sections');
+    chips.setAttribute('aria-label', t('Sections'));
 
-    const { field, input } = SE.survey.filterField('se-sysreport', 'Filter the report', () => setFilter(''));
+    const { field, input } = SE.survey.filterField('se-sysreport', t('Filter the report'), () => setFilter(''));
 
     const toggleIcon = el('span', 'se-sysreport-tool-icon');
-    const toggleAll = button('se-sysreport-tool', [toggleIcon], () => setAllOpen(!allOpen()), { label: 'Expand all' });
-    tips.tip(toggleAll, 'Expand or collapse all groups');
+    const toggleAll = button('se-sysreport-tool', [toggleIcon], () => setAllOpen(!allOpen()), { label: t('Expand all') });
+    tips.tip(toggleAll, t('Expand or collapse all groups'));
 
     const modes = el('div', 'se-seg se-sysreport-modes');
     modes.setAttribute('role', 'tablist');
@@ -89,7 +89,7 @@
       node.dataset.mode = mode;
       return node;
     };
-    modes.append(modeButton('details', 'cards', 'Details'), modeButton('raw', 'code', 'Raw'));
+    modes.append(modeButton('details', 'cards', t('Details')), modeButton('raw', 'code', t('Raw')));
 
     const bar = el('div', 'se-sysreport-bar');
     bar.append(chips, field, toggleAll, modes);
@@ -144,10 +144,10 @@
 
     const valueKind = (node) => {
       const value = clean(node.value);
-      if (!value) return { text: 'Empty', kind: 'empty' };
-      if (/(?:Size|Space|Bytes|Capacity)$/i.test(node.key) && /^\d{7,}$/.test(value)) return { text: SE.bytes(Number(value), { short: true }), kind: '', exact: Number(value).toLocaleString() };
+      if (!value) return { text: t('Empty'), kind: 'empty' };
+      if (/(?:Size|Space|Bytes|Capacity)$/i.test(node.key) && /^\d{7,}$/.test(value)) return { text: SE.bytes(Number(value), { short: true }), kind: '', exact: t.n(Number(value), '{n} byte', '{n} bytes', { n: Number(value).toLocaleString() }) };
       if (PLACEHOLDER.test(value)) return { text: value, kind: 'placeholder' };
-      if (BOOL_KEY.test(node.key) && (value === '0' || value === '1')) return { text: value === '1' ? 'Yes' : 'No', kind: value === '1' ? 'yes' : 'no' };
+      if (BOOL_KEY.test(node.key) && (value === '0' || value === '1')) return { text: value === '1' ? t('Yes') : t('No'), kind: value === '1' ? 'yes' : 'no' };
       if (/^(?:0x[\da-f]+|[\da-f]{16,}|[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12})$/i.test(value)) return { text: value, kind: 'mono' };
       return { text: value, kind: '' };
     };
@@ -161,7 +161,7 @@
       const label = el('span', 'se-sysreport-row-label', name);
       const value = el('span', 'se-sysreport-row-value', text);
       if (kind) value.dataset.kind = kind;
-      if (exact) value.title = `${exact} bytes`;
+      if (exact) value.title = exact;
       const row = button('se-sysreport-row', [label, value, icon(isPrivate ? 'eye' : 'check')], () => {
         if (isPrivate && !row.hasAttribute('data-revealed')) {
           row.setAttribute('data-revealed', '');
@@ -180,13 +180,13 @@
       const wrap = el('div', 'se-sysreport-flags');
       const on = flags.filter(flag => flag.value.trim() === '1').length;
       const head = el('div', 'se-sysreport-flags-head');
-      head.append(el('span', 'se-sysreport-flags-title', 'Instruction sets'), el('span', 'se-sysreport-flags-count', `${on} of ${flags.length} supported`));
+      head.append(el('span', 'se-sysreport-flags-title', t('Instruction sets')), el('span', 'se-sysreport-flags-count', t('{on} of {total} supported', { on, total: flags.length })));
       const grid = el('div', 'se-sysreport-flags-grid');
       for (const flag of flags) {
         const enabled = flag.value.trim() === '1';
         const chip = button('se-sysreport-flag', [icon(enabled ? 'check' : 'clear'), el('span', null, flag.key)], () => copy(`${flag.key}: ${flag.value.trim()}`, chip));
         chip.toggleAttribute('data-on', enabled);
-        chip.setAttribute('aria-label', `${flag.key}: ${enabled ? 'supported' : 'not supported'}`);
+        chip.setAttribute('aria-label', enabled ? t('{name}: supported', { name: flag.key }) : t('{name}: not supported', { name: flag.key }));
         items.push({ node: chip, labelText: flag.key, text: `${flag.key} ${enabled ? 'supported yes' : 'no'}`.toLowerCase(), groups: ctx.groups, card: ctx.card, flag: true });
         grid.append(chip);
       }
@@ -243,7 +243,7 @@
       return group;
     };
 
-    const shortTitle = (title) => SHORT_TITLES[title] ?? title;
+    const shortTitle = (section) => section.short ?? section.title;
 
     const renderCards = () => {
       dropTips(contentTips);
@@ -256,15 +256,15 @@
         iconChip.append(icon(section.icon));
         const title = el('h3', 'se-sysreport-card-title', section.title);
         const count = el('span', 'se-sysreport-count', String(section.entries.reduce((sum, node) => sum + leafCount(node), 0)));
-        const copyButton = SE.copyButton({ text: () => sectionText(section), label: 'Copy section', doc: win.document, win });
+        const copyButton = SE.copyButton({ text: () => sectionText(section), label: t('Copy section'), doc: win.document, win });
         copyButton.classList.add('se-sysreport-card-copy');
         copyButton.removeAttribute('title'); // Steam's own tooltip names it
-        tip(contentTips, copyButton, 'Copy section');
+        tip(contentTips, copyButton, t('Copy section'));
         const head = el('header', 'se-sysreport-card-head');
         head.append(iconChip, title, count, copyButton);
         const entry = { card, section, title, chip: null };
         card.append(head, ...renderEntries(section.entries, { groups: [], card: entry }, section.key));
-        entry.chip = button('se-sysreport-chip', [icon(section.icon), el('span', null, shortTitle(section.title))], () => spy.scrollToCard(index));
+        entry.chip = button('se-sysreport-chip', [icon(section.icon), el('span', null, shortTitle(section))], () => spy.scrollToCard(index));
         return entry;
       });
       chips.replaceChildren(...cards.map(entry => entry.chip));
@@ -321,7 +321,7 @@
         list.replaceChildren(empty);
         spy.observeCards();
       }
-      status.replaceChildren(...[maker, parsed && `${entries.toLocaleString()} entries`, kb(report)].filter(Boolean).map(text => el('span', null, text)));
+      status.replaceChildren(...[maker, parsed && t.n(entries, '{n} entry', '{n} entries', { n: entries.toLocaleString() }), kb(report)].filter(Boolean).map(text => el('span', null, text)));
       setMode(parsed ? mode : 'raw', false);
     };
 
@@ -398,7 +398,7 @@
         if (visible) shown++;
       }
       empty.hidden = !query || shown > 0;
-      empty.textContent = query ? `Nothing matches “${filter}”` : '';
+      empty.textContent = query ? t('Nothing matches “{filter}”', { filter }) : '';
       syncToggleAll();
       spy.relayout();
     };
@@ -413,7 +413,7 @@
         else line.node.removeAttribute('data-hit');
       }
       rawEmpty.hidden = !query || shown > 0;
-      rawEmpty.textContent = query ? `Nothing matches “${filter}”` : '';
+      rawEmpty.textContent = query ? t('Nothing matches “{filter}”', { filter }) : '';
     };
 
     const applyFilter = () => {
@@ -438,7 +438,7 @@
     const syncToggleAll = () => {
       const open = allOpen();
       toggleIcon.replaceChildren(icon(open ? 'collapse' : 'expand'));
-      toggleAll.setAttribute('aria-label', open ? 'Collapse all' : 'Expand all');
+      toggleAll.setAttribute('aria-label', open ? t('Collapse all') : t('Expand all'));
     };
     const setAllOpen = (open) => {
       for (const group of groups) if (!group.hidden) group.open = open;

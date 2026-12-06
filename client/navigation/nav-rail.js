@@ -5,7 +5,7 @@
  * rest opens it with "Menus open on hover"), and the update loop that runs every part.
  */
 ((SE) => {
-  const { C, railMode, mainWindow, navigate: goLibrary } = SE;
+  const { C, railMode, mainWindow, navigate: goLibrary, t } = SE;
   window.__seRailNav?.destroy?.();
   const ns = window.__seNavParts;
   if (!ns?.search || !ns.titleBar || !ns.tips) return;
@@ -35,17 +35,17 @@
     store: {
       click: { url: 'https://store.steampowered.com/' },
       layout: [
-        { heading: 'Shop' },
-        { name: '#Menu_Featured', hint: 'The store front page', icon: '--se-icon-store', url: /^https:\/\/store\.steampowered\.com\/?([?#]|$)/ },
-        { name: '#Menu_DiscoveryQueue', hint: 'Games picked for you', icon: '--se-icon-compass', url: /^https:\/\/store\.steampowered\.com\/explore\b/ },
-        { name: '#Menu_Stats', hint: 'Top sellers and most played', icon: '--se-icon-chart', url: /^https:\/\/store\.steampowered\.com\/(charts|stats)\b/ },
+        { heading: t('Shop') },
+        { name: '#Menu_Featured', hint: t('The store front page'), icon: '--se-icon-store', url: /^https:\/\/store\.steampowered\.com\/?([?#]|$)/ },
+        { name: '#Menu_DiscoveryQueue', hint: t('Games picked for you'), icon: '--se-icon-compass', url: /^https:\/\/store\.steampowered\.com\/explore\b/ },
+        { name: '#Menu_Stats', hint: t('Top sellers and most played'), icon: '--se-icon-chart', url: /^https:\/\/store\.steampowered\.com\/(charts|stats)\b/ },
         // Newer clients name the row Charts
-        { name: '#Menu_Charts', hint: 'Top sellers and most played', icon: '--se-icon-chart', url: /^https:\/\/store\.steampowered\.com\/(charts|stats)\b/ },
-        { name: '#Menu_News', hint: 'Updates and announcements', icon: '--se-icon-news', url: /^https:\/\/store\.steampowered\.com\/news\b/ },
-        { heading: 'Yours' },
-        { name: '#Menu_Wishlist', hint: 'Games you\'re waiting for', icon: '--se-icon-heart', url: /^https:\/\/store\.steampowered\.com\/wishlist\b/ },
-        { name: '#Menu_PersonalCalendar', hint: 'Releases you follow', icon: '--se-icon-calendar' },
-        { name: '#Menu_PointsShop', hint: 'Spend your Steam Points', icon: '--se-icon-points', url: /^https:\/\/store\.steampowered\.com\/points\b/ },
+        { name: '#Menu_Charts', hint: t('Top sellers and most played'), icon: '--se-icon-chart', url: /^https:\/\/store\.steampowered\.com\/(charts|stats)\b/ },
+        { name: '#Menu_News', hint: t('Updates and announcements'), icon: '--se-icon-news', url: /^https:\/\/store\.steampowered\.com\/news\b/ },
+        { heading: t('Yours') },
+        { name: '#Menu_Wishlist', hint: t("Games you're waiting for"), icon: '--se-icon-heart', url: /^https:\/\/store\.steampowered\.com\/wishlist\b/ },
+        { name: '#Menu_PersonalCalendar', hint: t('Releases you follow'), icon: '--se-icon-calendar' },
+        { name: '#Menu_PointsShop', hint: t('Spend your Steam Points'), icon: '--se-icon-points', url: /^https:\/\/store\.steampowered\.com\/points\b/ },
       ],
     },
     library: {
@@ -58,39 +58,39 @@
         { name: '#Menu_Soundtracks', steamURL: 'steam://open/library/view/soundtracks' },
       ],
       layout: [
-        { heading: 'Browse' },
-        { name: '#Menu_Home', hint: 'Your games and what\'s new', icon: '--se-icon-home', route: /^\/library\/home\b/ },
-        { name: '#Menu_Collections', hint: 'Your shelves of games', icon: '--se-icon-grid', route: /^\/library\/collections\b/ },
-        { name: '#Menu_HiddenGames', hint: 'Games you\'ve hidden', icon: '--se-icon-eye-off', route: /^\/library\/collection\/hidden\b/ },
-        { name: '#Menu_Soundtracks', hint: 'Music you own', icon: '--se-icon-music', route: /^\/library\/(view\/)?soundtracks\b/ },
+        { heading: t('Browse') },
+        { name: '#Menu_Home', hint: t("Your games and what's new"), icon: '--se-icon-home', route: /^\/library\/home\b/ },
+        { name: '#Menu_Collections', hint: t('Your shelves of games'), icon: '--se-icon-grid', route: /^\/library\/collections\b/ },
+        { name: '#Menu_HiddenGames', hint: t("Games you've hidden"), icon: '--se-icon-eye-off', route: /^\/library\/collection\/hidden\b/ },
+        { name: '#Menu_Soundtracks', hint: t('Music you own'), icon: '--se-icon-music', route: /^\/library\/(view\/)?soundtracks\b/ },
       ],
     },
     community: {
       click: { url: 'https://steamcommunity.com/discussions/' },
       layout: [
-        { heading: 'Browse' },
-        { name: '#Menu_Home', hint: 'The community front page', icon: '--se-icon-home', url: /^https:\/\/steamcommunity\.com\/?([?#]|$)/ },
-        { name: '#Menu_Discussions', hint: 'Forums for every game', icon: '--se-icon-bubble', url: /^https:\/\/steamcommunity\.com\/discussions\b/ },
-        { name: '#Menu_Broadcasts', hint: 'Live game streams', icon: '--se-icon-broadcast', url: /^https:\/\/steamcommunity\.com\/(\?subsection=broadcasts|broadcast\b)/ },
-        { heading: 'Make and Trade' },
-        { name: '#Menu_Workshop', hint: 'Mods and creations', icon: '--se-icon-workshop', url: /^https:\/\/steamcommunity\.com\/workshop\b/ },
-        { name: '#Menu_Market', hint: 'Buy and sell items', icon: '--se-icon-tag', url: /^https:\/\/steamcommunity\.com\/market\b/ },
+        { heading: t('Browse') },
+        { name: '#Menu_Home', hint: t('The community front page'), icon: '--se-icon-home', url: /^https:\/\/steamcommunity\.com\/?([?#]|$)/ },
+        { name: '#Menu_Discussions', hint: t('Forums for every game'), icon: '--se-icon-bubble', url: /^https:\/\/steamcommunity\.com\/discussions\b/ },
+        { name: '#Menu_Broadcasts', hint: t('Live game streams'), icon: '--se-icon-broadcast', url: /^https:\/\/steamcommunity\.com\/(\?subsection=broadcasts|broadcast\b)/ },
+        { heading: t('Make and Trade') },
+        { name: '#Menu_Workshop', hint: t('Mods and creations'), icon: '--se-icon-workshop', url: /^https:\/\/steamcommunity\.com\/workshop\b/ },
+        { name: '#Menu_Market', hint: t('Buy and sell items'), icon: '--se-icon-tag', url: /^https:\/\/steamcommunity\.com\/market\b/ },
       ],
     },
     profile: {
       click: { url: 'https://steamcommunity.com/my/' },
       layout: [
-        { heading: 'You' },
-        { name: '#Menu_Profile', hint: 'Your public page', icon: '--se-icon-user', mine: /^\/?([?#]|$)/ },
-        { name: '#Menu_Activity', hint: 'What friends are up to', icon: '--se-icon-activity', mine: /^\/home\b/ },
-        { name: '#Menu_Badges', hint: 'Level and badges', icon: '--se-icon-badge', mine: /^\/(badges|gamecards)\b/ },
-        { name: '#Menu_YearInReview', hint: 'Your year in games', icon: '--se-icon-calendar', url: /^https:\/\/store\.steampowered\.com\/(replay|yearinreview)\b/ },
-        { heading: 'People' },
-        { name: '#Menu_Friends', hint: 'Your friends list', icon: '--se-icon-friends', mine: /^\/friends\b/ },
-        { name: '#Menu_Groups', hint: 'Groups you\'re in', icon: '--se-icon-group', mine: /^\/groups\b/ },
-        { heading: 'Items' },
-        { name: '#Menu_Content', hint: 'Screenshots, art, guides', icon: '--se-icon-photo', mine: /^\/(screenshots|images|videos|myworkshopfiles|recommended)\b/ },
-        { name: '#Menu_Inventory', hint: 'Items and trading', icon: '--se-icon-inventory', mine: /^\/inventory\b/ },
+        { heading: t('You') },
+        { name: '#Menu_Profile', hint: t('Your public page'), icon: '--se-icon-user', mine: /^\/?([?#]|$)/ },
+        { name: '#Menu_Activity', hint: t('What friends are up to'), icon: '--se-icon-activity', mine: /^\/home\b/ },
+        { name: '#Menu_Badges', hint: t('Level and badges'), icon: '--se-icon-badge', mine: /^\/(badges|gamecards)\b/ },
+        { name: '#Menu_YearInReview', hint: t('Your year in games'), icon: '--se-icon-calendar', url: /^https:\/\/store\.steampowered\.com\/(replay|yearinreview)\b/ },
+        { heading: t('People') },
+        { name: '#Menu_Friends', hint: t('Your friends list'), icon: '--se-icon-friends', mine: /^\/friends\b/ },
+        { name: '#Menu_Groups', hint: t("Groups you're in"), icon: '--se-icon-group', mine: /^\/groups\b/ },
+        { heading: t('Items') },
+        { name: '#Menu_Content', hint: t('Screenshots, art, guides'), icon: '--se-icon-photo', mine: /^\/(screenshots|images|videos|myworkshopfiles|recommended)\b/ },
+        { name: '#Menu_Inventory', hint: t('Items and trading'), icon: '--se-icon-inventory', mine: /^\/inventory\b/ },
       ],
     },
     games: {
@@ -103,36 +103,36 @@
       omit: ['#Menu_ViewLibrary'],
       // Short names of its own: Steam's are long ("Activate a Product on Steam...")
       layout: [
-        { heading: 'Redeem' },
+        { heading: t('Redeem') },
         {
           name: '#Menu_ActivateRetail',
-          label: 'Activate a Product',
-          hint: 'Enter a product key',
+          label: t('Activate a Product'),
+          hint: t('Enter a product key'),
           icon: '--se-icon-key',
         },
         {
           name: '#Menu_RedeemWallet',
-          label: 'Redeem Wallet Code',
-          hint: 'Add funds to your wallet',
+          label: t('Redeem Wallet Code'),
+          hint: t('Add funds to your wallet'),
           icon: '--se-icon-wallet',
         },
         {
           name: '#Menu_ManageGifts',
-          label: 'Gifts and Guest Passes',
-          hint: 'Your gift inventory',
+          label: t('Gifts and Guest Passes'),
+          hint: t('Your gift inventory'),
           icon: '--se-icon-gift',
         },
-        { heading: 'Add Games' },
+        { heading: t('Add Games') },
         {
           name: '#Menu_AddNonSteam',
-          label: 'Add a Non-Steam Game',
-          hint: 'A game on this PC',
+          label: t('Add a Non-Steam Game'),
+          hint: t('A game on this PC'),
           icon: '--se-icon-folder-plus',
         },
         {
           name: '#Menu_BackupRestore',
-          label: 'Restore a Backup',
-          hint: 'Install from backup files',
+          label: t('Restore a Backup'),
+          hint: t('Install from backup files'),
           icon: '--se-icon-restore',
         },
       ],

@@ -27,6 +27,7 @@
  */
 ((SE) => {
   const ns = (window.__seSystemReportParts = {});
+  const { t } = SE;
 
   window.__seSystemReport?.destroy();
 
@@ -47,23 +48,22 @@
    * no rule claims joins the section of the key before it.
    */
   const CATEGORIES = [
-    { id: 'pc', title: 'Computer', test: /^(?:Computer|IsLaptop|Laptop|IsDesktop|Touch|Hardware|BIOS|Motherboard|BaseBoard|Chassis|System(?:Manufacturer|Model|Product|Family|SKU))/i },
-    { id: 'cpu', title: 'Processor', test: /^(?:CPU|Processor|Logical(?:Processors|Cores)|Physical(?:Processors|Cores)|HyperThread|NumCores|NumThreads|(?:SSE|AVX|FMA|AES|FCMOV|CMOV|MMX|3DNow|SHA|BMI|F16C|POPCNT|LZCNT|ABM|RDRAND|RDSEED|XOP|VMX|SVM|CX8|CX16|ERMS|NX|TSC|HTT|LAHF|MOVBE|PCLMUL)[A-Z\d]*[a-z]?$)/ },
-    { id: 'os', title: 'Operating system', test: /^(?:OS|Kernel|Windows|Linux|MacOS|OSX|Platform|Distro|Desktop(?:Environment|Session)|Wow64|Is64Bit|Locale|TimeZone|Timezone|SystemLanguage|UILanguage|UserLanguage)/i },
-    { id: 'ram', title: 'Memory', test: /^(?:RAM|SystemRAM|TotalRAM|PhysicalMemory|Memory|PageFile|Swap|VirtualMemory)/i },
-    { id: 'gpu', title: 'Graphics', test: /^(?:Video|GPU|VRAM|DirectX|D3D|DXGI|DX\d|OpenGL|GL[A-Z_]|Vulkan|Adapter|Graphics|Driver(?:Version|Date|Name))/i },
-    { id: 'display', title: 'Displays', test: /(?:Monitor|Display|Resolution|RefreshRate|DPI|HDR)/i },
-    { id: 'audio', title: 'Audio', test: /^(?:Audio|Sound|Speaker|Microphone)/i },
-    { id: 'disk', title: 'Storage', test: /(?:Disk|Drive|Storage|HDD|SSD|NVMe|Volume|FreeSpace|LibraryFolder)/i },
-    { id: 'network', title: 'Network', test: /(?:^Net|^IP|MACAddress|Network|Proxy|Connection|Bandwidth|DNS|Ethernet|WiFi|Wireless)/i },
-    { id: 'game', title: 'Input', test: /(?:Controller|Gamepad|Joystick|Keyboard|Mouse|^HID|SteamInput)/i },
-    { id: 'vr', title: 'VR', test: /(?:^VR|HMD|OpenXR|OpenVR|SteamVR)/ },
-    { id: 'alert', title: 'Failure reports', test: /(?:Crash|Failure|Minidump|Error)/i },
-    { id: 'apps', title: 'Software', test: /(?:Software|Application|Antivirus|Firewall|Overlay(?:s|Apps))/i },
-    { id: 'steam', title: 'Steam', test: /^(?:Steam|Client|Universe|Beta|Package|Bootstrapper|Build|Cloud|Content|Install|Account|Launcher|CEF|WebHelper)/i },
+    { id: 'pc', title: 'Computer', label: t('Computer'), test: /^(?:Computer|IsLaptop|Laptop|IsDesktop|Touch|Hardware|BIOS|Motherboard|BaseBoard|Chassis|System(?:Manufacturer|Model|Product|Family|SKU))/i },
+    { id: 'cpu', title: 'Processor', label: t('Processor'), test: /^(?:CPU|Processor|Logical(?:Processors|Cores)|Physical(?:Processors|Cores)|HyperThread|NumCores|NumThreads|(?:SSE|AVX|FMA|AES|FCMOV|CMOV|MMX|3DNow|SHA|BMI|F16C|POPCNT|LZCNT|ABM|RDRAND|RDSEED|XOP|VMX|SVM|CX8|CX16|ERMS|NX|TSC|HTT|LAHF|MOVBE|PCLMUL)[A-Z\d]*[a-z]?$)/ },
+    { id: 'os', title: 'Operating system', label: t('Operating system'), short: t('OS'), test: /^(?:OS|Kernel|Windows|Linux|MacOS|OSX|Platform|Distro|Desktop(?:Environment|Session)|Wow64|Is64Bit|Locale|TimeZone|Timezone|SystemLanguage|UILanguage|UserLanguage)/i },
+    { id: 'ram', title: 'Memory', label: t('Memory'), test: /^(?:RAM|SystemRAM|TotalRAM|PhysicalMemory|Memory|PageFile|Swap|VirtualMemory)/i },
+    { id: 'gpu', title: 'Graphics', label: t('Graphics'), test: /^(?:Video|GPU|VRAM|DirectX|D3D|DXGI|DX\d|OpenGL|GL[A-Z_]|Vulkan|Adapter|Graphics|Driver(?:Version|Date|Name))/i },
+    { id: 'display', title: 'Displays', label: t('Displays'), test: /(?:Monitor|Display|Resolution|RefreshRate|DPI|HDR)/i },
+    { id: 'audio', title: 'Audio', label: t('Audio'), test: /^(?:Audio|Sound|Speaker|Microphone)/i },
+    { id: 'disk', title: 'Storage', label: t('Storage'), test: /(?:Disk|Drive|Storage|HDD|SSD|NVMe|Volume|FreeSpace|LibraryFolder)/i },
+    { id: 'network', title: 'Network', label: t('Network'), test: /(?:^Net|^IP|MACAddress|Network|Proxy|Connection|Bandwidth|DNS|Ethernet|WiFi|Wireless)/i },
+    { id: 'game', title: 'Input', label: t('Input'), test: /(?:Controller|Gamepad|Joystick|Keyboard|Mouse|^HID|SteamInput)/i },
+    { id: 'vr', title: 'VR', label: t('VR'), test: /(?:^VR|HMD|OpenXR|OpenVR|SteamVR)/ },
+    { id: 'alert', title: 'Failure reports', label: t('Failure reports'), short: t('Failures'), test: /(?:Crash|Failure|Minidump|Error)/i },
+    { id: 'apps', title: 'Software', label: t('Software'), test: /(?:Software|Application|Antivirus|Firewall|Overlay(?:s|Apps))/i },
+    { id: 'steam', title: 'Steam', label: 'Steam', test: /^(?:Steam|Client|Universe|Beta|Package|Bootstrapper|Build|Cloud|Content|Install|Account|Launcher|CEF|WebHelper)/i },
   ];
-  const OTHER = { id: 'info', title: 'Other', test: null };
-  const SHORT_TITLES = { 'Operating system': 'OS', 'Failure reports': 'Failures' };
+  const OTHER = { id: 'info', title: 'Other', label: t('Other'), test: null };
 
   /* On/off CPU feature flags: SSE41, AVX512F, SSE4a, FCMOV */
   const FLAG_KEY = /^[A-Z][A-Z\d_]{1,11}[a-z]?$/;
@@ -94,11 +94,11 @@
 
   const kb = (text) => {
     const size = new Blob([text]).size / 1024;
-    return size >= 1024 ? `${(size / 1024).toFixed(1)} MB` : `${size >= 10 ? Math.round(size) : size.toFixed(1)} KB`;
+    return size >= 1024 ? t('{n} MB', { n: (size / 1024).toFixed(1) }) : t('{n} KB', { n: size >= 10 ? Math.round(size) : size.toFixed(1) });
   };
   Object.assign(ns, {
     ACRONYM, BOOL_KEY, BUILT, CATEGORIES, CHAIN, CONTAINER, COPIED_MS, FLAG_KEY, FLAG_MIN,
-    MODE_KEY, NAME_KEY, OPEN_MAX, OTHER, PLACEHOLDER, PRIVATE_KEY, ROOT, SHORT_TITLES, SPY_OFFSET,
+    MODE_KEY, NAME_KEY, OPEN_MAX, OTHER, PLACEHOLDER, PRIVATE_KEY, ROOT, SPY_OFFSET,
     TEXT, TEXT_BOX, attempt, button, clean, highlight, icon, kb,
     singular, storage, views,
   });

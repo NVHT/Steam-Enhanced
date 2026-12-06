@@ -15,7 +15,7 @@
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
-  const { el } = SE;
+  const { el, t } = SE;
   const ROWS = [
     [/^voice transmission type/i, 'type'],
     [/^voice transmission threshold/i, 'threshold'],
@@ -63,16 +63,16 @@
     },
     draw(v, s) {
       const how = [
-        'Sends when you speak above the threshold',
-        s.key ? `Hold ${s.key} to talk` : 'Hold your key to talk',
-        s.key ? `Hold ${s.key} to mute` : 'Hold your key to mute',
+        t('Sends when you speak above the threshold'),
+        s.key ? t('Hold {key} to talk', { key: s.key }) : t('Hold your key to talk'),
+        s.key ? t('Hold {key} to mute', { key: s.key }) : t('Hold your key to mute'),
       ][s.type];
-      v.hero.title(s.typeName || 'Open Microphone');
+      v.hero.title(s.typeName || t('Open Microphone'));
       v.hero.line(how);
       const level = THRESHOLDS[s.threshold] ?? THRESHOLDS[1];
       SE.cssVar(v.meter, '--se-voice-gate', String(level / 100));
       SE.attr(v.gate, 'data-off', level ? null : '');
-      const caption = s.thresholdName ? `Noise threshold: ${s.thresholdName}` : '';
+      const caption = s.thresholdName ? t('Noise threshold: {name}', { name: s.thresholdName }) : '';
       if (v.gateName.textContent !== caption) v.gateName.textContent = caption;
       v.bars.forEach((bar, i) => SE.attr(bar, 'data-held', LEVELS[i] < level ? '' : null));
     },

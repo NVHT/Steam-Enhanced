@@ -9,7 +9,7 @@
   const { BODY, isWide, own, schedule, sharedParent, srcOf } = ns;
   const { live } = ns;
 
-  const { C, esc, fromProps, mark, unmark } = SE;
+  const { C, esc, fromProps, mark, t, unmark } = SE;
 
 
   const FR_SUB = `:is(.${C.Subsection}, .Subsection)`;
@@ -138,8 +138,8 @@
     if (!foot) foot = own('div', 'se-fr-foot');
     const btn = sec.querySelector(`${BODY} > :is(.DialogButton, button):last-child`);
     const stacks = [
-      ['ever', 'played before'],
-      ['wishlist', 'wishlisted'],
+      ['ever', (n) => t.n(n, '{n} played before', '{n} played before')],
+      ['wishlist', (n) => t.n(n, '{n} wishlisted', '{n} wishlisted')],
     ]
       .map(([k, words]) => [subs.find((x) => x.dataset.seFr === k), k, counts[k], words])
       .filter((x) => x[0] && x[2]);
@@ -156,7 +156,7 @@
         st.className = 'se-fr-stack';
         st.innerHTML = `<span class="se-fr-faces">${avatarSrcs(sub, 6)
           .map((u) => `<img src="${esc(u)}" alt="">`)
-          .join('')}</span><span>${esc(n)} ${words}</span>`;
+          .join('')}</span><span>${esc(words(n))}</span>`;
         st.addEventListener('click', (e) => {
           e.stopPropagation();
           // A stack opens the whole list, Steam's own; without it, its group here and back
@@ -199,7 +199,7 @@
   function labelEver(item) {
     if (item.querySelector(':scope > .se-fr-label')) return;
     const label = own('span', 'se-fr-label');
-    label.innerHTML = `<b>${esc(item.getAttribute('aria-label') || '')}</b><span>Played before</span>`;
+    label.innerHTML = `<b>${esc(item.getAttribute('aria-label') || '')}</b><span>${esc(t('Played before'))}</span>`;
     item.appendChild(label);
   }
 

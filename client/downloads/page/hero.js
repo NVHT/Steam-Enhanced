@@ -5,11 +5,12 @@
   const ns = window.__seDownloadsParts;
   if (!ns) return;
   const { COPY, ICON, ROW, SEL, STAT_ICON, findPause, mountedNodes, parseAmount, readTransfer, round, setAttr, setHidden, setText, sizeNodes, textOf } = ns;
+  const { t, esc } = SE;
 
   let heroCount = 0;
 
   // The stat cards' words, short and one case, by kind (Steam's are long and mixed)
-  const STAT_WORD = { network: 'Network', peak: 'Peak', disk: 'Disk' };
+  const STAT_WORD = { network: t('Network'), peak: t('Peak'), disk: t('Disk') };
 
   // A disk's speed in bytes, not network bits: "636.5 Mbps" → "79.6 MB/s" (as Steam shows it
   // when set to bytes, left as it is)
@@ -25,7 +26,7 @@
     const gradientId = `se-dlh-fill-${++heroCount}`;
     const hero = document.createElement('section');
     hero.className = 'se-dlh';
-    hero.setAttribute('aria-label', 'Current download');
+    hero.setAttribute('aria-label', t('Current download'));
     hero.innerHTML = `
       <div class="se-dlh-eyebrow"><span class="se-dlh-state"></span><span class="se-dlh-tags"></span></div>
       <img class="se-dlh-logo" alt="" decoding="async" draggable="false" hidden>
@@ -43,9 +44,9 @@
       <div class="se-dlh-stats"></div>
       <div class="se-dlh-graph">
         <div class="se-dlh-graph-head">
-          <span class="se-dlh-graph-title">Speed</span>
-          <span class="se-dlh-key se-dlh-key-net">Network</span>
-          <span class="se-dlh-key se-dlh-key-disk">Disk</span>
+          <span class="se-dlh-graph-title">${esc(t('Speed'))}</span>
+          <span class="se-dlh-key se-dlh-key-net">${esc(t('Network'))}</span>
+          <span class="se-dlh-key se-dlh-key-disk">${esc(t('Disk'))}</span>
         </div>
         <div class="se-dlh-plot">
           <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
@@ -366,14 +367,14 @@
     setHidden(refs.barKeys, !installing);
     if (installing) {
       setHidden(refs.keyDownload, pct == null);
-      if (pct != null) setText(refs.keyDownload, `Downloading ${Math.round(pct)}%`);
-      const step = (data.install.label || '').replace(/\s*\d+(?:[.,]\d+)?\s*%/, '').trim() || 'Installing';
+      if (pct != null) setText(refs.keyDownload, t('Downloading {pct}%', { pct: Math.round(pct) }));
+      const step = (data.install.label || '').replace(/\s*\d+(?:[.,]\d+)?\s*%/, '').trim() || t('Installing');
       setText(refs.keyInstall, `${step} ${Math.round(data.install.value)}%`);
     }
     setText(refs.pct, pct == null ? '' : `${Math.round(pct)}%`);
 
     setHidden(refs.pause, !canPause);
-    const pauseLabel = active ? 'Pause' : 'Resume';
+    const pauseLabel = active ? t('Pause') : t('Resume');
     if (refs.pauseLabel.textContent !== pauseLabel) {
       refs.pauseLabel.textContent = pauseLabel;
       refs.pauseIcon.innerHTML = active ? ICON.pause : ICON.resume;

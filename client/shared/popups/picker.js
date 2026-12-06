@@ -10,6 +10,7 @@
  */
 ((SE) => {
   if (SE.picker) return;
+  const { t } = SE;
 
   // Under this much room, a kept side (opts.keep) gives way to the other
   const KEEP_MIN = 200;
@@ -235,7 +236,7 @@
           '<span class="se-mn-icon" style="--se-mn-icon: var(--se-icon-folder-plus)"></span>' +
           `<span class="se-mn-name">${SE.esc(pickOpts.create.label(make))}</span></button>`
         : '') ||
-      `<span class="se-pick-empty">${SE.esc(!q && pickOpts.empty ? pickOpts.empty : 'Nothing found')}</span>`;
+      `<span class="se-pick-empty">${SE.esc(!q && pickOpts.empty ? pickOpts.empty : t('Nothing found'))}</span>`;
     paintPickFoot();
   }
 
@@ -250,8 +251,8 @@
     const picks = readPick(pickOpts.key);
     const n = picks?.length || 0;
     pickEl.querySelector('.se-pick-count').textContent = pickOpts.clearable
-      ? n ? `${n} chosen` : 'None'
-      : !picks ? 'All' : n ? `${n} chosen` : 'None';
+      ? n ? t('{n} chosen', { n }) : t('None')
+      : !picks ? t('All') : n ? t('{n} chosen', { n }) : t('None');
     const set = (sel, off) => {
       const b = pickEl.querySelector(sel);
       if (b) b.disabled = off;
@@ -285,9 +286,9 @@
     if (!row || !manage || pickEdit || !SE.layer?.menu) return;
     const id = row.dataset.pkRow;
     const items = [];
-    if (manage.canRename(id)) items.push({ label: 'Rename', icon: '--se-icon-edit', run: () => startRename(id) });
+    if (manage.canRename(id)) items.push({ label: t('Rename'), icon: '--se-icon-edit', run: () => startRename(id) });
     if (manage.canDelete(id)) {
-      items.push({ label: manage.deleteLabel || 'Delete', icon: '--se-icon-trash', danger: true, run: () => askDelete(id) });
+      items.push({ label: manage.deleteLabel || t('Delete'), icon: '--se-icon-trash', danger: true, run: () => askDelete(id) });
     }
     if (!items.length) return;
     // From the keyboard's menu key the event has no pointer: the menu opens under the row
@@ -311,7 +312,7 @@
     field.className = 'se-pick-rename';
     field.value = old;
     field.maxLength = opts.manage.maxLength || 64;
-    field.setAttribute('aria-label', 'Name');
+    field.setAttribute('aria-label', t('Name'));
     name.replaceWith(field);
     pickEdit = { id };
     field.focus();
@@ -364,9 +365,9 @@
     ask.className = 'se-mn-row se-pick-row se-pick-ask';
     ask.setAttribute('role', 'group');
     ask.innerHTML =
-      `<span class="se-mn-name">Delete “${SE.esc(name)}”?</span>` +
-      '<button type="button" class="se-pick-ask-btn" data-pk-keep>Keep</button>' +
-      `<button type="button" class="se-pick-ask-btn" data-pk-delete="${SE.esc(id)}" data-danger>Delete</button>`;
+      `<span class="se-mn-name">${SE.esc(t('Delete “{name}”?', { name }))}</span>` +
+      `<button type="button" class="se-pick-ask-btn" data-pk-keep>${SE.esc(t('Keep'))}</button>` +
+      `<button type="button" class="se-pick-ask-btn" data-pk-delete="${SE.esc(id)}" data-danger>${SE.esc(t('Delete'))}</button>`;
     row.replaceWith(ask);
     pickEdit = { id };
     ask.querySelector('[data-pk-keep]').focus();
@@ -426,7 +427,7 @@
   // The picker's frame: header, search box, an empty list, and the footer its options call for
   const pickMarkup = (opts) =>
     '<div class="se-mn-sum">' +
-    (opts.back ? '<button type="button" class="se-pick-back" data-pk-back aria-label="Back"></button>' : '') +
+    (opts.back ? `<button type="button" class="se-pick-back" data-pk-back aria-label="${SE.esc(t('Back'))}"></button>` : '') +
     `<span class="se-mn-title">${SE.esc(opts.title)}</span>${opts.single ? '' : '<span class="se-pick-count"></span>'}</div>` +
     (opts.placeholder
       ? '<label class="se-pick-find"><span class="se-pick-glass"></span>' +
@@ -439,8 +440,8 @@
       ? ''
       : '<div class="se-mn-foot se-pick-foot">' +
         (opts.clearable
-          ? pickRow('data-pk-clear', 'restore', 'Clear')
-          : pickRow('data-pk-all', 'list', 'Show all') + pickRow('data-pk-none', 'eye-off', 'Show none')) +
+          ? pickRow('data-pk-clear', 'restore', SE.esc(t('Clear')))
+          : pickRow('data-pk-all', 'list', SE.esc(t('Show all'))) + pickRow('data-pk-none', 'eye-off', SE.esc(t('Show none')))) +
         '</div>');
 
   // A row's tick: to the owner's onToggle, else saved as the picker's choice

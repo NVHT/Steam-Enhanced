@@ -12,7 +12,7 @@
  * client/library/library-home.css draws both buttons).
  */
 ((SE) => {
-  const { C } = SE;
+  const { C, t } = SE;
   window.__seShelfArrange?.destroy();
 
   const HEADER = `.${C.ShowcaseHeader}.${C.Reordering}`;
@@ -34,16 +34,16 @@
   // What a shelf is: a line saying so, and the shape Home draws it in
   const describe = (showcase) => {
     const id = showcase.strCollectionId;
-    if (!id) return { kind: 'Empty shelf', shape: 'empty' };
-    if (id === 'play-next') return { kind: "Steam's suggestions", shape: 'lead' };
-    if (id === 'recent-games') return { kind: 'Recently played', shape: 'lead' };
-    if (id === 'all-collections') return { kind: 'Every collection', shape: 'tile' };
+    if (!id) return { kind: t('Empty shelf'), shape: 'empty' };
+    if (id === 'play-next') return { kind: t("Steam's suggestions"), shape: 'lead' };
+    if (id === 'recent-games') return { kind: t('Recently played'), shape: 'lead' };
+    if (id === 'all-collections') return { kind: t('Every collection'), shape: 'tile' };
     const collections = SE.global('collectionStore');
     const collection = SE.run(() => collections.GetCollection(id));
     const own = SE.run(() => collections.userCollections.includes(collection));
-    const kind = id === 'favorite' ? 'Your favorites'
-      : own ? (collection.bIsDynamic ? 'Dynamic collection' : 'Collection')
-      : 'Library section';
+    const kind = id === 'favorite' ? t('Your favorites')
+      : own ? (collection.bIsDynamic ? t('Dynamic collection') : t('Collection'))
+      : t('Library section');
     return { kind, shape: 'cover' };
   };
 
@@ -59,7 +59,7 @@
     line.textContent = kind;
     header.append(line);
     SE.mark(header, 'tabindex', '0');
-    SE.mark(header, 'aria-label', `${name ? `${name}, ` : ''}${kind}. Up and down arrows move it.`);
+    SE.mark(header, 'aria-label', name ? t('{name}, {kind}. Up and down arrows move it.', { name, kind }) : t('{kind}. Up and down arrows move it.', { kind }));
     SE.mark(header, 'data-se-arrange');
     return {
       id: showcase.nShowcaseId,
@@ -205,8 +205,8 @@
         button.type = 'button';
         button.className = 'se-shelf-arrange';
         // An icon button, its name in the theme's tip (client/header/header-tooltips.js)
-        button.setAttribute('aria-label', 'Arrange shelves');
-        button.dataset.seTip = 'Arrange shelves';
+        button.setAttribute('aria-label', t('Arrange shelves'));
+        button.dataset.seTip = t('Arrange shelves');
         button.addEventListener('click', () => SE.run(() => list.setState({ bReorderMode: true })));
         row.append(button);
         tool = { button, list };

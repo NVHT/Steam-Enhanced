@@ -4,7 +4,7 @@
 ((SE) => {
   window.__sePlayerCount?.destroy();
 
-  const { C } = SE;
+  const { C, t } = SE;
   const CACHE_TTL_MS = 60000;
   const cache = new Map();
   const numberFormat = new Intl.NumberFormat();
@@ -241,12 +241,12 @@
 
   const renderBadge = (entry) => {
     if (!badge || !valueNode) return;
-    const text = entry?.error ? 'Request failed' : entry ? numberFormat.format(entry.count) : 'Loading…';
+    const text = entry?.error ? t('Request failed') : entry ? numberFormat.format(entry.count) : t('Loading…');
     SE.setText(valueNode, text);
     SE.mark(badge, 'data-se-tip', entry?.error
-      ? `Player count: ${entry.error}. Click to retry after one minute.`
-      : 'Players currently in game on Steam. Updates once per minute; click to refresh.');
-    SE.mark(badge, 'aria-label', `Players: ${text}`);
+      ? t('Player count: {error}. Click to retry after one minute.', { error: entry.error })
+      : t('Players currently in game on Steam. Updates once per minute; click to refresh.'));
+    SE.mark(badge, 'aria-label', t('Players: {count}', { count: text }));
     SE.mark(badge, 'data-state', entry?.error ? 'error' : entry ? 'ready' : 'loading');
   };
 
@@ -331,7 +331,7 @@
 
     valueNode = SE.el('span', C.PlayBarDetailLabel);
     const textWrap = SE.el('span', 'se-player-count-text');
-    textWrap.append(SE.el('span', C.PlayBarLabel, 'Players'), valueNode);
+    textWrap.append(SE.el('span', C.PlayBarLabel, t('Players')), valueNode);
     badge.append(textWrap);
     badge.addEventListener('click', (event) => {
       event.preventDefault();

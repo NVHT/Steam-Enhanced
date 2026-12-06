@@ -159,7 +159,7 @@
 }
 
 ._2rjVTGz8aLvqOdz5v2gq5C[data-se-ptitle]::before {
-  content: 'Properties';
+  content: var(--se-t-properties, 'Properties');
   font: var(--se-label-font);
   letter-spacing: var(--se-label-spacing);
   text-transform: uppercase;

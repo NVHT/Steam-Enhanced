@@ -162,8 +162,8 @@
   // Minutes under an hour stay in minutes; longer spans read in hours.
   const duration = (minutes) => {
     if (!Number.isFinite(minutes) || minutes < 0) return { value: '–', unit: '' };
-    if (minutes < 60) return { value: String(minutes), unit: 'min' };
-    return { value: (minutes / 60).toFixed(1), unit: 'hrs' };
+    if (minutes < 60) return { value: String(minutes), unit: SE.t('min') };
+    return { value: (minutes / 60).toFixed(1), unit: SE.t('hrs') };
   };
 
   // Widget ids and visibility values from Steam's DesktopOverlay enums.

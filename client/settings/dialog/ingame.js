@@ -22,7 +22,7 @@
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
-  const { run, el, setText } = SE;
+  const { run, el, setText, t } = SE;
   const TAB = 'data-se-ig-tab';
   const SECTION = '.DialogControlsSection';
   const HEAD = '.SettingsDialogSubHeader';
@@ -125,7 +125,7 @@
     const sample = SE.toastCard?.sample(TOAST_W, { still: true }); // a picture: nothing moves
     const showToast = () =>
       sample?.show(
-        SE.toastCard.entry('shot', { title: 'Screenshot saved', text: game?.name || 'Your game', appid: game?.appid || 0 }),
+        SE.toastCard.entry('shot', { title: t('Screenshot saved'), text: game?.name || t('Your game'), appid: game?.appid || 0 }),
         SE.settings?.get('toast-style') === 'compact' ? 'compact' : 'stage'
       );
     if (sample) {
@@ -134,9 +134,9 @@
     }
     const offStyle = sample ? SE.settings?.on(showToast) : null;
     const keys = el('div', 'se-ig-keys');
-    const overlay = chip('Overlay');
-    const monitorKey = chip('Monitor');
-    const shot = chip('Screenshot');
+    const overlay = chip(t('Overlay'));
+    const monitorKey = chip(t('Monitor'));
+    const shot = chip(t('Screenshot'));
     part(overlay.node, 'overlay');
     part(monitorKey.node, 'monitor');
     part(shot.node, 'shot');
@@ -162,7 +162,7 @@
     SE.cssVar(v.screen, '--se-ig-back', s.opacity == null ? null : `${Math.round(s.opacity * 100)}%`);
     SE.attr(v.screen, 'data-overlay-off', s.overlay === false ? '' : null);
     SE.attr(v.screen, 'data-toast', s.shotToast ? '' : null);
-    setText(v.overlay.key, s.overlay === false ? 'Off' : s.overlayKey || 'Shift+Tab');
+    setText(v.overlay.key, s.overlay === false ? t('Off') : s.overlayKey || 'Shift+Tab');
     setText(v.monitorKey.key, s.monitorKey || '—');
     setText(v.shot.key, s.shotKey || 'F12');
   }

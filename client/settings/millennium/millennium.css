@@ -214,7 +214,7 @@ html[data-se-mill] body,
 
 /* The theme in use: an "In use" chip after its name (the card itself is under Themes below). */
 .MillenniumSettings .MillenniumThemes_ThemeItem[data-se-active] .MillenniumThemes_ThemeLabel::after {
-  content: 'In use';
+  content: var(--se-t-in-use, 'In use');
   display: inline-flex;
   align-items: center;
   height: 20px;

@@ -424,7 +424,7 @@
       });
       desc.after(btn);
     }
-    btn.textContent = px ? 'More' : 'Less';
+    btn.textContent = px ? SE.t('More') : SE.t('Less');
     btn.setAttribute('aria-expanded', String(!px));
   }
 

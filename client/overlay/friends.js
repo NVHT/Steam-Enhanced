@@ -6,7 +6,7 @@
 ((SE) => {
   const ns = window.__seOverlayParts;
   if (!ns) return;
-  const { el } = SE;
+  const { el, t } = SE;
   const { button, contextGlobal, friendStore, img, openToolWidget, overviewOf, readStats, scheduleRender, setText, toFriend } = ns;
   const { live } = ns;
 
@@ -47,15 +47,15 @@
   };
 
   const statusLine = (friend, appid) => {
-    if (friend.appid && friend.appid === appid) return friend.game || 'In this game';
-    if (friend.appid || friend.status === 'ingame') return friend.game ? `Playing ${friend.game}` : 'In a game';
-    if (friend.status === 'offline') return 'Offline';
-    return friend.away ? 'Away' : 'Online';
+    if (friend.appid && friend.appid === appid) return friend.game || t('In this game');
+    if (friend.appid || friend.status === 'ingame') return friend.game ? t('Playing {game}', { game: friend.game }) : t('In a game');
+    if (friend.status === 'offline') return t('Offline');
+    return friend.away ? t('Away') : t('Online');
   };
 
   const friendRow = (friend, appid) => {
     const row = button('se-ov-friend', { steamid: friend.steamid });
-    row.title = `Chat with ${friend.name}`;
+    row.title = t('Chat with {name}', { name: friend.name });
     const avatar = el('span', 'se-ov-avatar');
     avatar.dataset.status = friend.status;
     if (friend.away) avatar.dataset.away = '';
@@ -64,7 +64,7 @@
     const status = el('span', 'se-ov-friend-status', statusLine(friend, appid));
     status.dataset.status = friend.appid === appid && appid ? 'here' : friend.status;
     text.append(el('span', 'se-ov-friend-name', friend.name), status);
-    row.append(avatar, text, el('span', 'se-ov-friend-chat', 'Chat'));
+    row.append(avatar, text, el('span', 'se-ov-friend-chat', t('Chat')));
     return row;
   };
 
@@ -84,16 +84,16 @@
       fragment.append(el('h3', 'se-ov-friends-group', `${label} · ${friends.length}`));
       for (const friend of friends) fragment.append(friendRow(friend, appid));
     };
-    group('In this game', groups.here);
-    group('Online', groups.online);
+    group(t('In this game'), groups.here);
+    group(t('Online'), groups.online);
     if (groups.offline.length) {
       const toggle = button('se-ov-friends-more', { offline: '' });
       toggle.setAttribute('aria-expanded', String(friendsState.offline));
-      toggle.textContent = `Offline · ${groups.offline.length}`;
+      toggle.textContent = `${t('Offline')} · ${groups.offline.length}`;
       fragment.append(toggle);
       if (friendsState.offline) for (const friend of groups.offline.slice(0, OFFLINE_MAX)) fragment.append(friendRow(friend, appid));
     }
-    if (!fragment.childNodes.length) fragment.append(el('p', 'se-ov-achl-empty', 'No friends match.'));
+    if (!fragment.childNodes.length) fragment.append(el('p', 'se-ov-achl-empty', t('No friends match.')));
     part.list.replaceChildren(fragment);
   };
 
@@ -118,7 +118,7 @@
   const STEAM_INPUT = Object.freeze({ off: 1, on: 2 });
   const padState = { builtIn: null };
   // xbox_controller_support on the app: 0 none, 1 partial, 2 full.
-  const SUPPORT_LABEL = Object.freeze({ 0: 'No controller support', 1: 'Partial Xbox support', 2: 'Full Xbox support' });
+  const SUPPORT_LABEL = Object.freeze({ 0: t('No controller support'), 1: t('Partial Xbox support'), 2: t('Full Xbox support') });
 
   const connectedControllers = () => {
     const store = contextGlobal('ControllerStore');
@@ -129,7 +129,7 @@
         name:
           String(c?.strName || '').trim() ||
           SE.run(() => store.GetControllerTypeString(c.eControllerType)) ||
-          'Controller',
+          t('Controller'),
         battery: Number(c?.ucBatteryLevel),
         charging: !!c?.bCharging,
         wireless: !!(c?.bWireless || c?.bBluetooth),
@@ -161,10 +161,10 @@
       }
       setText(part.hostName, me.name);
     }
-    setText(part.hostStatus, status.hosting ? `Hosting · ${status.guests} guest${status.guests === 1 ? '' : 's'}` : 'Not hosting yet');
+    setText(part.hostStatus, status.hosting ? t.n(status.guests, 'Hosting · {n} guest', 'Hosting · {n} guests') : t('Not hosting yet'));
 
     const canInvite = SE.run(() => remoteApi().BCanCreateInviteForGame(String(appid), false));
-    setText(part.notice, canInvite === false ? "This game can't be shared over Remote Play Together." : '');
+    setText(part.notice, canInvite === false ? t("This game can't be shared over Remote Play Together.") : '');
     part.notice.hidden = canInvite !== false;
   };
 
@@ -179,8 +179,8 @@
     setText(
       part.desc,
       builtIn
-        ? 'Steam Input is off: the game reads your controller directly.'
-        : 'Steam Input is on: Steam translates your controller for the game.'
+        ? t('Steam Input is off: the game reads your controller directly.')
+        : t('Steam Input is on: Steam translates your controller for the game.')
     );
     const chip = (text, good) => {
       const node = el('span', 'se-ov-chip', text);
@@ -188,19 +188,19 @@
       return node;
     };
     part.support.replaceChildren(
-      chip(SUPPORT_LABEL[level] || 'Support not listed', level >= 1),
-      chip(builtIn ? 'Using game support' : 'Using Steam Input', true)
+      chip(SUPPORT_LABEL[level] || t('Support not listed'), level >= 1),
+      chip(builtIn ? t('Using game support') : t('Using Steam Input'), true)
     );
     part.pads.replaceChildren(
       ...(pads.list.length
         ? pads.list.map(pad => {
-            const parts = [pad.wireless ? 'Wireless' : 'Wired'];
+            const parts = [pad.wireless ? t('Wireless') : t('Wired')];
             if (Number.isFinite(pad.battery) && pad.battery > 0 && pad.battery <= 100) {
-              parts.push(`${pad.battery}%${pad.charging ? ' · charging' : ''}`);
+              parts.push(pad.charging ? t('{pct}% · charging', { pct: pad.battery }) : `${pad.battery}%`);
             }
             return toolRow(pad.name, parts.join(' · '));
           })
-        : [el('p', 'se-ov-tool-text', 'No controller connected.')])
+        : [el('p', 'se-ov-tool-text', t('No controller connected.'))])
     );
   };
 

@@ -24,7 +24,7 @@
   // Run again (a dev reload of this file alone): the stage's reads carry over, it hands them once
   const kept = SE.gameCard?.kept?.() || null;
   window.__seGameCard?.destroy();
-  const { run } = SE;
+  const { run, t } = SE;
 
   const DELAY_MS = 300; // a cover's (Steam's hoverDelay)
   const GAP = 8; // off the capsule, as Steam's
@@ -45,18 +45,18 @@
       .filter((friend) => friend && !friend.is_blocked);
 
   function tiles(app) {
-    if (app.art) return `<span class="se-game-card-none">${SE.esc(app.note || 'Not in your library')}</span>`;
+    if (app.art) return `<span class="se-game-card-none">${SE.esc(app.note || t('Not in your library'))}</span>`;
     const { forever, recent } = reads.playtimeOf(app);
-    const lines = [['Last two weeks', recent], ['Total', forever]].filter(([, minutes]) => minutes > 0);
-    if (!lines.length) return '<span class="se-game-card-none">Not played yet</span>';
-    return lines.map(([label, minutes]) => `<span class="se-game-card-tile"><b>${SE.esc(reads.hours(minutes))}</b>${label}</span>`).join('');
+    const lines = [[t('Last two weeks'), recent], [t('Total'), forever]].filter(([, minutes]) => minutes > 0);
+    if (!lines.length) return `<span class="se-game-card-none">${SE.esc(t('Not played yet'))}</span>`;
+    return lines.map(([label, minutes]) => `<span class="se-game-card-tile"><b>${SE.esc(reads.hours(minutes))}</b>${SE.esc(label)}</span>`).join('');
   }
 
   function downloading(app) {
     const now = SE.downloadFeed?.overview;
     if (Number(now?.update_appid) !== app.appid) return '';
     const percent = Number(now.overall_percent_complete);
-    return `<span class="se-game-card-line">Downloading${Number.isFinite(percent) ? ` · ${Math.floor(percent)}%` : ''}</span>`;
+    return `<span class="se-game-card-line">${SE.esc(Number.isFinite(percent) ? t('Downloading · {n}%', { n: Math.floor(percent) }) : t('Downloading'))}</span>`;
   }
 
   function friends(app) {
@@ -70,7 +70,7 @@
       .join('');
     return (
       '<span class="se-game-card-friends"><i></i>' +
-      `<span>${list.length} ${list.length === 1 ? 'friend' : 'friends'} playing</span>${faces}</span>`
+      `<span>${SE.esc(t.n(list.length, '{n} friend playing', '{n} friends playing'))}</span>${faces}</span>`
     );
   }
 
@@ -170,7 +170,7 @@
           // few reviews for one: their count over "User reviews"
           reviews: reviews?.review_score > 0
             ? [`${reviews.percent_positive}%`, reviews.review_score_label]
-            : reviews?.review_count ? [Number(reviews.review_count).toLocaleString(), 'User reviews'] : null,
+            : reviews?.review_count ? [Number(reviews.review_count).toLocaleString(), t('User reviews')] : null,
           tags: (run(() => item.GetTagIDs()) || []).map((id) => names[id]).filter(Boolean).slice(0, TAGS),
           owners,
         };
@@ -180,7 +180,7 @@
   }
 
   function storeParts(app, data) {
-    const tiles = [data.reviews || [], [data.release, 'Released']].filter(([value]) => value);
+    const tiles = [data.reviews || [], [data.release, t('Released')]].filter(([value]) => value);
     const faces = data.owners
       .map((player) => run(() => player.persona.avatar_url_medium))
       .filter(Boolean)
@@ -193,7 +193,7 @@
       (tiles.length ? `<span class="se-game-card-tiles">${tiles.map(([value, label]) => `<span class="se-game-card-tile"><b>${SE.esc(value)}</b>${SE.esc(label)}</span>`).join('')}</span>` : '') +
       (data.description ? `<span class="se-game-card-desc">${SE.esc(data.description)}</span>` : '') +
       (data.tags.length ? `<span class="se-game-card-tags">${data.tags.map((tag) => `<span>${SE.esc(tag)}</span>`).join('')}</span>` : '') +
-      (own ? `<span class="se-game-card-friends"><span>${own} ${own === 1 ? 'friend owns' : 'friends own'} this</span>${faces}</span>` : '')
+      (own ? `<span class="se-game-card-friends"><span>${SE.esc(t.n(own, '{n} friend owns this', '{n} friends own this'))}</span>${faces}</span>` : '')
     );
   }
 

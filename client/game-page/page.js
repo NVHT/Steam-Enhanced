@@ -254,7 +254,7 @@
       if (box.firstElementChild !== pic) box.prepend(pic);
       const said = time.textContent.trim();
       const m = said.match(/^You['’]ve played for ([\d.,]+)\s+(\S+)$/i);
-      SE.attr(time, 'data-se-rv-text', m ? `played it for ${m[1]} ${m[2]}` : null);
+      SE.attr(time, 'data-se-rv-text', m ? SE.t('played it for {amount} {unit}', { amount: m[1], unit: m[2] }) : null);
       const btns = [...box.querySelectorAll(RV_BTN)];
       const pics = btns.filter((b) => b.querySelector('svg, img'));
       btns.forEach((b, n) => {
@@ -274,7 +274,7 @@
       const ask = box.querySelector(RV_ASK);
       if (ask) {
         const recommend = /^Would you recommend this game to other players\?$/i.test(ask.textContent.trim());
-        SE.attr(ask, 'data-se-rv-text', recommend ? 'Would you recommend it? Your review helps other players decide.' : null);
+        SE.attr(ask, 'data-se-rv-text', recommend ? SE.t('Would you recommend it? Your review helps other players decide.') : null);
       }
     }
   }

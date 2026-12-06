@@ -23,6 +23,7 @@
 ((SE) => {
   const KEY = '__seUrlBar';
   window[KEY]?.destroy?.();
+  const { t } = SE;
 
   const ATTR = 'data-se-urlbar';
   const LOADING = 'data-se-loading';
@@ -121,7 +122,7 @@
     return b ? [b, b.m_browserView, b.m_browser].filter(Boolean) : [];
   };
   // list: the views read once by a caller asking several things (each read walks every window)
-  const method = (name, list = views()) => list.find(t => typeof t[name] === 'function');
+  const method = (name, list = views()) => list.find(view => typeof view[name] === 'function');
   const invoke = (name) => {
     const target = method(name);
     SE.run(() => target?.[name]());
@@ -156,11 +157,11 @@
   /* ---------- Our parts ---------- */
 
   const BUTTONS = [
-    ['back', 'Back', 'start'],
-    ['forward', 'Forward', 'start'],
-    ['copy', 'Copy link', 'end'],
-    ['reload', 'Reload', 'end'],
-    ['external', 'Open in browser', 'end'],
+    ['back', t('Back'), 'start'],
+    ['forward', t('Forward'), 'start'],
+    ['copy', t('Copy link'), 'end'],
+    ['reload', t('Reload'), 'end'],
+    ['external', t('Open in browser'), 'end'],
   ];
 
   const build = () => {

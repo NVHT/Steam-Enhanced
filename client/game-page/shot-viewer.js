@@ -91,7 +91,7 @@
     img.__seUrls = [...(shot?.urls || [])];
     img.src = img.__seUrls.shift() || '';
     v.root.querySelector(`.${ROOT}-when`).textContent = v.info.when;
-    v.root.querySelector(`.${ROOT}-game`).textContent = [v.info.game, v.shots.length > 1 ? `${v.i + 1} of ${v.shots.length}` : ''].filter(Boolean).join(' · ');
+    v.root.querySelector(`.${ROOT}-game`).textContent = [v.info.game, v.shots.length > 1 ? SE.t('{at} of {count}', { at: v.i + 1, count: v.shots.length }) : ''].filter(Boolean).join(' · ');
     const cap = v.root.querySelector(`.${ROOT}-cap`);
     cap.textContent = shot?.cap || '';
     cap.hidden = !shot?.cap;
@@ -217,11 +217,11 @@
     v.count = comments.childElementCount;
     if (v.count) {
       label.className = `${ROOT}-label`;
-      label.textContent = 'Comments';
+      label.textContent = SE.t('Comments');
       label.after(comments);
     } else {
       label.className = `${ROOT}-empty`;
-      label.innerHTML = '<b>No comments yet</b><span>Be the first to say something.</span>';
+      label.innerHTML = `<b>${esc(SE.t('No comments yet'))}</b><span>${esc(SE.t('Be the first to say something.'))}</span>`;
     }
   }
 
@@ -268,13 +268,13 @@
 
   function viewerHtml(v) {
     const thumbs = v.shots
-      .map((s, k) => `<button type="button" class="${ROOT}-thumb" data-i="${k}" aria-label="Screenshot ${k + 1}"><img alt="" loading="lazy" src="${esc(s.urls.at(-1) || '')}"></button>`)
+      .map((s, k) => `<button type="button" class="${ROOT}-thumb" data-i="${k}" aria-label="${esc(SE.t('Screenshot {n}', { n: k + 1 }))}"><img alt="" loading="lazy" src="${esc(s.urls.at(-1) || '')}"></button>`)
       .join('');
     return (
       `<div class="${ROOT}-stage">` +
       `<img class="${ROOT}-img" alt="">` +
-      `<button type="button" class="${ROOT}-nav ${ROOT}-prev" aria-label="Previous screenshot"></button>` +
-      `<button type="button" class="${ROOT}-nav ${ROOT}-next" aria-label="Next screenshot"></button>` +
+      `<button type="button" class="${ROOT}-nav ${ROOT}-prev" aria-label="${esc(SE.t('Previous screenshot'))}"></button>` +
+      `<button type="button" class="${ROOT}-nav ${ROOT}-next" aria-label="${esc(SE.t('Next screenshot'))}"></button>` +
       `<div class="${ROOT}-strip">${thumbs}</div>` +
       '</div>' +
       `<aside class="${ROOT}-side">` +
@@ -283,15 +283,15 @@
         ? `<img class="${ROOT}-av" alt="" src="${esc(v.info.avatar)}"${v.info.state ? ` data-se-fr-state="${esc(v.info.state)}"` : ''}>`
         : '') +
       `<div class="${ROOT}-who"><div class="${ROOT}-name">${esc(v.info.name)}</div><div class="${ROOT}-when"></div></div>` +
-      `<button type="button" class="${ROOT}-close" aria-label="Close"></button>` +
+      `<button type="button" class="${ROOT}-close" aria-label="${esc(SE.t('Close'))}"></button>` +
       '</div>' +
-      `<div class="${ROOT}-meta"><span class="${ROOT}-game"></span><button type="button" class="${ROOT}-open">Open in Steam</button></div>` +
+      `<div class="${ROOT}-meta"><span class="${ROOT}-game"></span><button type="button" class="${ROOT}-open">${esc(SE.t('Open in Steam'))}</button></div>` +
       `<div class="${ROOT}-cap"></div>` +
       `<div class="${ROOT}-acts">` +
-      `<button type="button" class="${ROOT}-act ${ROOT}-like">${ICON_LIKE}<span>Like</span><b></b></button>` +
-      `<button type="button" class="${ROOT}-act ${ROOT}-comment">${ICON_COMMENT}<span>Comment</span><b></b></button>` +
+      `<button type="button" class="${ROOT}-act ${ROOT}-like">${ICON_LIKE}<span>${esc(SE.t('Like'))}</span><b></b></button>` +
+      `<button type="button" class="${ROOT}-act ${ROOT}-comment">${ICON_COMMENT}<span>${esc(SE.t('Comment'))}</span><b></b></button>` +
       '</div>' +
-      `<div class="${ROOT}-label">Comments</div>` +
+      `<div class="${ROOT}-label">${esc(SE.t('Comments'))}</div>` +
       '</aside>'
     );
   }
@@ -304,7 +304,7 @@
     const root = own('div', ROOT);
     root.setAttribute('role', 'dialog');
     root.setAttribute('aria-modal', 'true');
-    root.setAttribute('aria-label', 'Screenshot');
+    root.setAttribute('aria-label', SE.t('Screenshot'));
     // The frame at most 2560×1440 screen pixels, whatever the display scale: a 1440p screenshot
     // shows pixel for pixel (shot-viewer.css shrinks it in a smaller window)
     root.style.setProperty('--se-sv-max', `${Math.round(2560 / (window.devicePixelRatio || 1))}px`);
@@ -316,9 +316,9 @@
     // Shift+Enter a new line)
     const reply = own('div', `${ROOT}-reply`);
     reply.innerHTML =
-      `<textarea class="${ROOT}-field" rows="1" placeholder="Add a comment…" aria-label="Add a comment"></textarea>` +
-      `<button type="button" class="${ROOT}-emo" aria-label="Emoticons"></button>` +
-      `<button type="button" class="${ROOT}-send" aria-label="Post" disabled></button>`;
+      `<textarea class="${ROOT}-field" rows="1" placeholder="${esc(SE.t('Add a comment…'))}" aria-label="${esc(SE.t('Add a comment'))}"></textarea>` +
+      `<button type="button" class="${ROOT}-emo" aria-label="${esc(SE.t('Emoticons'))}"></button>` +
+      `<button type="button" class="${ROOT}-send" aria-label="${esc(SE.t('Post'))}" disabled></button>`;
     // Steam's picker needs the feed's emoticon button; without one there is no way to open it
     if (!emoticonButton()) reply.querySelector(`.${ROOT}-emo`).hidden = true;
     side.append(reply);

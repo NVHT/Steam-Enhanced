@@ -29,9 +29,9 @@
     [/^live broadcasts/i, 'more'],
   ];
   const GROUPS = [
-    ['see', 'What you see'],
-    ['queues', 'Queues'],
-    ['more', 'More'],
+    ['see', SE.t('What you see')],
+    ['queues', SE.t('Queues')],
+    ['more', SE.t('More')],
   ];
 
   const view = ns.pageView({
@@ -44,8 +44,8 @@
         front.innerHTML = SE.wireframe({ view: 'store' });
         hero.side.append(front);
       }
-      hero.title('Your Store');
-      hero.line('What it shows you, and how it asks');
+      hero.title(SE.t('Your Store'));
+      hero.line(SE.t('What it shows you, and how it asks'));
       // The groups' headings, placed by CSS order among Steam's rows (ignored as the view is)
       const heads = GROUPS.map(([key, name]) => {
         const head = el('div', 'se-store-head se-page-view', name);

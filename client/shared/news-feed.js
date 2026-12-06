@@ -12,7 +12,7 @@
 ((SE) => {
   window.__seNewsFeed?.destroy?.();
   const state = (window.__seNewsFeed = {});
-  const { run } = SE;
+  const { run, t } = SE;
 
   const appStore = () => SE.global('appStore', (s) => !!s.allApps);
   const partnerEventStore = () => SE.global('partnerEventStore');
@@ -34,13 +34,13 @@
   }
 
   const KINDS = {
-    events: 'Events',
-    streams: 'Live-streams',
-    updates: 'Content updates',
-    releases: 'Releases',
-    sales: 'Sales',
-    news: 'News',
-    steam: 'Steam official',
+    events: t('Events'),
+    streams: t('Live-streams'),
+    updates: t('Content updates'),
+    releases: t('Releases'),
+    sales: t('Sales'),
+    news: t('News'),
+    steam: t('Steam official'),
   };
   // Steam's event types (ev.type) by kind
   const TYPE_KIND = {

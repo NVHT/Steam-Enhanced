@@ -21,7 +21,7 @@
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
-  const { run, el } = SE;
+  const { run, el, t } = SE;
   // Steam's UI Scale range (sp.js: accessibility_desktop_ui_scale), when the props don't give it
   const RANGE = { min: 0.5, max: 2 };
 
@@ -68,13 +68,13 @@
     if (urls.length) art.append(SE.art.img(urls, '', () => art.classList.add('se-a11y-blank')));
     const body = el('div', 'se-a11y-body');
     body.append(
-      el('div', 'se-a11y-name', game?.name || 'Your game'),
-      el('div', 'se-a11y-when', game ? `Last played ${SE.ago(game.played)}` : 'Last played today')
+      el('div', 'se-a11y-name', game?.name || t('Your game')),
+      el('div', 'se-a11y-when', game ? t('Last played {when}', { when: SE.ago(game.played) }) : t('Last played today'))
     );
     const row = el('div', 'se-a11y-row');
     const bar = el('div', 'se-a11y-bar');
     bar.append(el('span'));
-    row.append(el('span', 'se-a11y-play', 'Play'), bar);
+    row.append(el('span', 'se-a11y-play', t('Play')), bar);
     body.append(row);
     card.append(art, body);
     return card;
@@ -84,7 +84,7 @@
   function makeSlice() {
     const slice = el('div', 'se-a11y-slice');
     const head = el('div', 'se-a11y-head');
-    head.append(el('span', 'se-a11y-h', 'Recent games'), el('span', 'se-a11y-btn', 'See all'));
+    head.append(el('span', 'se-a11y-h', t('Recent games')), el('span', 'se-a11y-btn', t('See all')));
     const covers = el('div', 'se-a11y-covers');
     const { store, apps } = ns.recentGames(COVERS);
     for (const app of apps) {
@@ -94,7 +94,7 @@
       covers.append(cover);
     }
     const setting = el('div', 'se-a11y-setting');
-    setting.append(el('span', 'se-a11y-label', "Show friends' activity"), el('i', 'se-a11y-switch'));
+    setting.append(el('span', 'se-a11y-label', t("Show friends' activity")), el('i', 'se-a11y-switch'));
     const foot = el('div', 'se-a11y-foot');
     foot.append(makeCard(ns.lastGame()), setting);
     slice.append(head, covers, foot);
@@ -113,7 +113,7 @@
     frame.append(makeSlice());
     const caption = el('div', 'se-a11y-caption');
     const chips = el('div', 'se-a11y-chips');
-    caption.append(el('span', 'se-a11y-title', 'Yours'), chips);
+    caption.append(el('span', 'se-a11y-title', t('Yours')), chips);
     root.append(frame, caption);
     const v = { root, frame, chips, chipsKey: '', scale: 1, width: 0, height: 0 };
     // The frame's inside, read only when it resizes (the window's width)
@@ -150,7 +150,7 @@
     }
     SE.attr(v.frame, 'data-contrast', s.contrast ? '' : null);
     SE.attr(v.frame, 'data-still', s.still ? '' : null);
-    const chips = [`${Math.round(scale * 20) * 5}%`, s.contrast && 'High contrast', s.still && 'Still'].filter(Boolean);
+    const chips = [`${Math.round(scale * 20) * 5}%`, s.contrast && t('High contrast'), s.still && t('Still')].filter(Boolean);
     const key = chips.join('|');
     if (key === v.chipsKey) return;
     v.chipsKey = key;

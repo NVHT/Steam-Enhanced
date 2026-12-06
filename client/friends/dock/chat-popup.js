@@ -13,7 +13,7 @@
   } = ns;
   const { live } = ns;
 
-  const { C, mainWindow, run } = SE;
+  const { C, mainWindow, run, t } = SE;
 
   const steamHost = document.createElement('div');
 
@@ -311,6 +311,7 @@
 
     // Copied even when a `.*` patch may already reach the popup: a duplicate href is skipped.
     // Picked by file from the loader's list, so a file added to those folders comes along.
+    // (copyStyles also brings the language's CSS texts, core/i18n.js)
     layer.copyStyles(doc, (file) => Boolean(file) && (CHAT_SHEETS.has(file) || CHAT_FOLDERS.test(file)));
 
     window.__seChat?.attachDocument(doc);
@@ -360,7 +361,7 @@
         queueMicrotask(() => {
           if (live.chatPopup !== entry) return;
           closeChatPopup();
-          failPopup(`Unable to separate chat: ${error.message}.`);
+          failPopup(t('Unable to separate chat: {reason}.', { reason: error.message }));
           console.warn('[Steam Enhanced] chat portal', error);
         });
       }
@@ -415,7 +416,7 @@
     keepLibraryManagers();
     const runtime = layer?.runtime();
     if (!runtime) {
-      failPopup(`Steam chat popup unavailable (${layer?.missing() || 'popup layer'}). Return to Library to use the flyout.`);
+      failPopup(t('Steam chat popup unavailable ({reason}). Return to Library to use the flyout.', { reason: layer?.missing() || 'popup layer' }));
       return;
     }
     if (layer.menuOpen()) return;
@@ -444,7 +445,7 @@
       lost: onClose,
     });
     if (!entry) {
-      failPopup('Unable to create the Steam chat popup. Return to Library to use the flyout.');
+      failPopup(t('Unable to create the Steam chat popup. Return to Library to use the flyout.'));
       return;
     }
     Object.assign(entry, {
@@ -491,7 +492,7 @@
       chatRoot()
         .querySelector('.chatWindow.MultiUserChat:not([data-activechat="false"]) .chatRoomGroupHeaderName')
         ?.textContent.trim() ||
-      'Chat';
+      t('Chat');
     const url =
       active?.querySelector('.avatarHolder img, .ChatRoomGroupAvatar img')?.getAttribute('src') ||
       run(() => friend.persona.avatar_url_medium) ||
@@ -507,9 +508,9 @@
     if (sigStr === chipSignature) return;
     chipSignature = sigStr;
     chipName.textContent = name;
-    chipCount.textContent = count === 1 ? '1 chat' : `${count} chats`;
+    chipCount.textContent = t.n(count, '{n} chat', '{n} chats');
     chipAvatar.innerHTML = isGroup ? groupAvatar(name, art) : avatar(art, status, 30);
-    chatChip.setAttribute('aria-label', `Restore ${name}, ${chipCount.textContent}`);
+    chatChip.setAttribute('aria-label', t('Restore {name}, {chats}', { name, chats: chipCount.textContent }));
   }
 
   // place() while restoring a chat (restoringChat tells the placing it's no new open)

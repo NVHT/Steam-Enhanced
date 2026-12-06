@@ -6,7 +6,7 @@
 ((SE) => {
   window.__seNotifications?.destroy();
 
-  const { C } = SE;
+  const { C, t } = SE;
   const MENU_CLS = C.NotificationsMenu;
   const PINNED_CLS = C.PinnedTemplateDesktop;
   const ITEM_CLS = C.NotificationMenuItem;
@@ -67,8 +67,8 @@
     target.setHours(0, 0, 0, 0);
     const diffDays = Math.round((today - target) / 864e5);
 
-    if (diffDays <= 0) return 'Today';
-    if (diffDays === 1) return 'Yesterday';
+    if (diffDays <= 0) return t('Today');
+    if (diffDays === 1) return t('Yesterday');
     if (diffDays < 7) return target.toLocaleDateString(undefined, { weekday: 'long' });
 
     const opts =

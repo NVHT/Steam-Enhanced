@@ -19,7 +19,7 @@
     steamURL, store, svg, sync, syncBrowserClicks, syncChatTabs, unguardLibraryManagers, wireFlySearch, live,
   } = ns;
 
-  const { run } = SE;
+  const { run, t } = SE;
   // The listeners outside the dock's own nodes (and a few on them), let go of at once by destroy()
   const listening = new AbortController();
   const { signal } = listening;
@@ -27,14 +27,14 @@
   /* ---------- Setup: the dock's elements and listeners, in the order they were wired ---------- */
 
   dock.className = 'se-fdock';
-  dock.setAttribute('aria-label', 'Friends');
+  dock.setAttribute('aria-label', t('Friends'));
   own.className = 'se-fd-own';
   dock.appendChild(own);
   /* The left-edge resize handle, shown by the "Friends dock width" setting's Adjustable file
      (client/shared/column-resize.js); the rail keeps its own width */
   const dockResize = SE.columnResize?.({
     ...SE.columns.dock,
-    label: 'Resize Friends',
+    label: t('Resize Friends'),
     measure: () => dock.getBoundingClientRect().width,
   });
   if (dockResize) dock.appendChild(dockResize.handle);
@@ -56,14 +56,14 @@
   chatBack.type = 'button';
   chatBack.className = 'se-fd-chat-back';
   chatBack.textContent = '×';
-  chatBack.setAttribute('aria-label', 'Close chat');
+  chatBack.setAttribute('aria-label', t('Close chat'));
   chatBack.hidden = true;
   dock.appendChild(chatBack);
   chatMinimize.type = 'button';
   chatMinimize.className = 'se-fd-chat-back se-fd-chat-minimize';
   chatMinimize.textContent = '−';
   chatMinimize.hidden = true;
-  chatMinimize.setAttribute('aria-label', 'Minimize chat');
+  chatMinimize.setAttribute('aria-label', t('Minimize chat'));
   dock.appendChild(chatMinimize);
   chatChip.type = 'button';
   chatChip.className = 'se-fd-chat-chip';
@@ -96,7 +96,7 @@
   chatError.hidden = true;
   dismissChatError.type = 'button';
   dismissChatError.textContent = '×';
-  dismissChatError.setAttribute('aria-label', 'Dismiss chat error');
+  dismissChatError.setAttribute('aria-label', t('Dismiss chat error'));
   dismissChatError.addEventListener('click', () => {
     chatError.hidden = true;
     place();

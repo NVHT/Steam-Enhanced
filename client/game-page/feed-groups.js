@@ -18,7 +18,6 @@
   const ns = window.__seGamePageParts;
   if (!ns) return;
   const { drop, formatTime, listed, live, myAchievements, own, routeApp, STEAM_ID_BASE } = ns;
-  const { plural } = SE;
   const { C, fromProps, mark, unmark } = SE;
 
   const SEC = '[data-se-sec="activity"]';
@@ -169,9 +168,9 @@
         e.stopPropagation();
         const open = text.getAttribute('data-se-clamp') !== 'open';
         mark(text, 'data-se-clamp', open ? 'open' : '');
-        btn.textContent = open ? 'Show less' : 'Read more';
+        btn.textContent = open ? SE.t('Show less') : SE.t('Read more');
       });
-      btn.textContent = 'Read more';
+      btn.textContent = SE.t('Read more');
       text.after(btn);
     }
     if (!text.hasAttribute('data-se-clamp')) mark(text, 'data-se-clamp');
@@ -233,7 +232,7 @@
       });
     }
     more.__seHead = run[0].el;
-    const label = open ? 'Show fewer' : `${extra} more`;
+    const label = open ? SE.t('Show fewer') : SE.t('{extra} more', { extra });
     SE.setText(more, label);
     mark(more, 'aria-expanded', String(Boolean(open)));
     if (more.parentElement !== lastGrid || more.nextElementSibling) lastGrid.appendChild(more);
@@ -327,7 +326,7 @@
     }
     if (!el.hasAttribute('data-se-comments')) mark(el, 'data-se-comments');
     const open = el.getAttribute('data-se-comments') === 'open';
-    const text = open ? 'Hide comments' : `Show ${count === '1' ? '1 comment' : `${count} comments`}`;
+    const text = open ? SE.t('Hide comments') : SE.t.n(Number(count), 'Show {n} comment', 'Show {n} comments', { n: count });
     SE.setText(link, text);
     mark(link, 'aria-expanded', String(open));
     if (link.parentElement !== bar || link.nextElementSibling) bar.appendChild(link);
@@ -453,10 +452,10 @@
     }
     const what = listed(
       [
-        n.achievements && plural(n.achievements, 'achievement'),
-        n.screenshots && plural(n.screenshots, 'screenshot'),
-        n.reviews && plural(n.reviews, 'review'),
-        n.posts && plural(n.posts, 'post'),
+        n.achievements && SE.t.n(n.achievements, '{n} achievement', '{n} achievements'),
+        n.screenshots && SE.t.n(n.screenshots, '{n} screenshot', '{n} screenshots'),
+        n.reviews && SE.t.n(n.reviews, '{n} review', '{n} reviews'),
+        n.posts && SE.t.n(n.posts, '{n} post', '{n} posts'),
       ].filter(Boolean),
     );
     let box = end.querySelector(`:scope > .${END}`);
@@ -465,8 +464,8 @@
       unmark(end, 'data-se-end-sum');
       return;
     }
-    const line = `${what} from ${plural(friends.size, 'friend')}`;
-    const since = oldest ? `Since ${formatTime(oldest, { year: 'numeric', month: 'long', day: 'numeric' })}` : '';
+    const line = SE.t.n(friends.size, '{what} from {n} friend', '{what} from {n} friends', { what });
+    const since = oldest ? SE.t('Since {date}', { date: formatTime(oldest, { year: 'numeric', month: 'long', day: 'numeric' }) }) : '';
     if (!box) {
       box = own('div', END);
       box.innerHTML = '<span></span><span></span>';
@@ -526,7 +525,7 @@
     const dlc = SE.run(() => details?.vecDLC?.find((d) => d.unAppID === appid));
     if (!dlc?.rtPurchaseDate) return '';
     // Steam's own test (BIsDLCInstalled): preloaded and downloading count
-    return dlc.strState !== 'notinstalled' ? 'Your DLC · installed' : 'Your DLC · not installed';
+    return dlc.strState !== 'notinstalled' ? SE.t('Your DLC · installed') : SE.t('Your DLC · not installed');
   }
 
   function capsuleApp(item) {

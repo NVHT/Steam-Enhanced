@@ -8,7 +8,7 @@
  * Styled in client/library/game-list.css.
  */
 ((SE) => {
-  const { C } = SE;
+  const { C, t } = SE;
   window.__seGameList?.destroy();
 
   /* Collection headers in the list carry the count in their own element */
@@ -47,15 +47,17 @@
     if (progress) {
       return {
         state: 'downloading',
-        tip: ['Downloading', progress.pct, progress.rate].filter(Boolean).join(' · '),
+        tip: progress.rate
+          ? t('Downloading · {pct} · {rate}', { pct: progress.pct, rate: progress.rate })
+          : t('Downloading · {pct}', { pct: progress.pct }),
         value: progress.value,
       };
     }
     if (row.classList.contains(C.AppIconDownloading_Running)) {
-      return { state: 'running', tip: text || 'Running' };
+      return { state: 'running', tip: text || t('Running') };
     }
     if (row.classList.contains(C.AppIconDownloading_Updating)) {
-      return { state: 'queued', tip: text || 'Queued' };
+      return { state: 'queued', tip: text || t('Queued') };
     }
     return null;
   };
@@ -92,7 +94,7 @@
   const formatCount = (raw) => {
     const [shown, total] = raw.split('/').map((part) => Number(part.replace(/\D/g, '')));
     const group = (n) => n.toLocaleString();
-    return total == null || shown === total ? group(total ?? shown) : `${group(shown)} of ${group(total)}`;
+    return total == null || shown === total ? group(total ?? shown) : t('{shown} of {total}', { shown: group(shown), total: group(total) });
   };
 
   const setCount = (el, match) => {

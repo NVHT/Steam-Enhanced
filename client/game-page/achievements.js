@@ -65,7 +65,7 @@
       (v) => typeof v === 'number'
     );
     return {
-      name: hide ? 'Hidden achievement' : a.name || a.api_name || '',
+      name: hide ? SE.t('Hidden achievement') : a.name || a.api_name || '',
       description: hide ? '' : a.description || a.desc || '',
       icon: hide ? '' : (locked ? a.icon_unachieved : a.icon_achieved) || a.icon_achieved || '',
       id: a.api_name || a.internal_name || a.strID || '',
@@ -85,19 +85,19 @@
     const tier = tierOf(pct);
     if (!tip) tip = own('div', 'se-ach-tip');
     const img = a.icon ? `<img src="${esc(a.icon)}" alt="">` : '<span class="se-ach-q">?</span>';
-    const whenStr = a.locked ? 'Locked' : a.rt ? `Unlocked ${esc(when(a.rt))}` : 'Unlocked';
+    const whenStr = esc(a.locked ? SE.t('Locked') : a.rt ? SE.t('Unlocked {when}', { when: when(a.rt) }) : SE.t('Unlocked'));
     tip.innerHTML =
       `<div class="se-ach-tip-main"><div class="se-ach-tip-ico${a.locked ? ' se-locked' : ''}">${img}</div>` +
       `<div class="se-ach-tip-text"><div class="se-ach-tip-name">${esc(a.name)}</div>${a.description ? `<div class="se-ach-tip-desc">${esc(a.description)}</div>` : ''}</div></div>` +
       // A friend's unlock in the feed says how it stands with you (feed-groups.js sets mine)
       (a.mine === undefined
         ? ''
-        : `<div class="se-ach-tip-mine"${a.mine ? ' data-got' : ''}>${a.mine ? `You unlocked it ${a.mine.rt ? esc(day(a.mine.rt)) : ''}` : 'You haven’t unlocked it yet'}</div>`) +
+        : `<div class="se-ach-tip-mine"${a.mine ? ' data-got' : ''}>${esc(a.mine ? (a.mine.rt ? SE.t('You unlocked it {when}', { when: day(a.mine.rt) }) : SE.t('You unlocked it')) : SE.t('You haven’t unlocked it yet'))}</div>`) +
       `<div class="se-ach-tip-info"><div class="se-ach-tip-when">${whenStr}</div>` +
       (tier
-        ? `<div class="se-ach-tip-pct" data-se-tier="${tier.id}">${tier.name} · ${esc(fmtPct(pct))}% of players</div>`
+        ? `<div class="se-ach-tip-pct" data-se-tier="${tier.id}">${tier.name} · ${esc(SE.t('{pct}% of players', { pct: fmtPct(pct) }))}</div>`
         : Number.isFinite(pct)
-          ? `<div class="se-ach-tip-pct">${esc(fmtPct(pct))}% of players</div>` // Rarity tiers off
+          ? `<div class="se-ach-tip-pct">${esc(SE.t('{pct}% of players', { pct: fmtPct(pct) }))}</div>` // Rarity tiers off
           : '') +
       '</div>';
     tip.toggleAttribute('data-locked', Boolean(a.locked));
@@ -272,7 +272,7 @@
       const secret = a.bHidden && !a.bAchieved;
       all.set(a.strID, {
         ...a,
-        ...(secret ? { strName: 'Hidden achievement', strDescription: '', strImage: '' } : null),
+        ...(secret ? { strName: SE.t('Hidden achievement'), strDescription: '', strImage: '' } : null),
         flAchieved: a.flAchieved || undefined,
       });
     }
@@ -597,28 +597,32 @@
   function bannerText(s) {
     const left = s.total - s.got;
     if (!left) {
-      const when = s.last ? `Completed ${day(s.last)}` : 'Completed';
+      const when = s.last ? SE.t('Completed {day}', { day: day(s.last) }) : SE.t('Completed');
       const days = s.first && s.last ? Math.round((s.last - s.first) / 86400) : 0;
       return {
-        eyebrow: 'Mastered',
-        title: `All ${s.total} achievements unlocked`,
-        sub: days > 0 ? `${when} · ${days} day${days === 1 ? '' : 's'} after your first unlock` : when,
+        eyebrow: SE.t('Mastered'),
+        title: SE.t('All {total} achievements unlocked', { total: s.total }),
+        sub: days > 0 ? `${when} · ${SE.t.n(days, '{n} day after your first unlock', '{n} days after your first unlock')}` : when,
       };
     }
     const pct = Math.floor((100 * s.got) / s.total);
-    const stage = left <= 3 ? 'Almost there' : pct < 25 ? 'Just started' : 'In progress';
-    let sub = `${left} to go`;
+    const stage = left <= 3 ? SE.t('Almost there') : pct < 25 ? SE.t('Just started') : SE.t('In progress');
+    let sub = SE.t('{left} to go', { left });
     if (left <= 3) {
       const named = s.remaining.filter((a) => !a.hidden).map((a) => a.name);
       const hidden = s.remaining.length - named.length;
-      if (hidden) named.push(hidden === 1 ? 'a hidden achievement' : `${hidden} hidden achievements`);
-      sub += `: ${listed(named)}`;
+      if (hidden) named.push(SE.t.n(hidden, 'a hidden achievement', '{n} hidden achievements'));
+      sub = SE.t('{left} to go: {names}', { left, names: listed(named) });
     } else if (s.rarest) {
-      sub += ` · Rarest so far: ${s.rarest.name}, ${fmtPct(s.rarest.flAchieved)}% of players`;
+      sub += ` · ${SE.t('Rarest so far: {name}, {pct}% of players', { name: s.rarest.name, pct: fmtPct(s.rarest.flAchieved) })}`;
     } else if (!s.got) {
-      sub += ' · Nothing unlocked yet';
+      sub += ` · ${SE.t('Nothing unlocked yet')}`;
     }
-    return { eyebrow: `${stage} · ${pct}%`, title: `${s.got} of ${s.total} achievements unlocked`, sub };
+    return {
+      eyebrow: `${stage} · ${pct}%`,
+      title: SE.t('{got} of {total} achievements unlocked', { got: s.got, total: s.total }),
+      sub,
+    };
   }
 
   function bannerHtml(s, done) {
@@ -643,7 +647,7 @@
     b.type = 'button';
     b.className = 'se-ach-ico se-ach-tier-tile';
     b.innerHTML = '<i class="se-ach-tier-trophy" aria-hidden="true"></i>';
-    b.setAttribute('aria-label', `${t.name}: ${t.got} of ${t.total}`);
+    b.setAttribute('aria-label', SE.t('{tier}: {got} of {total}', { tier: t.name, got: t.got, total: t.total }));
     decorateTier(b, { flAchieved: t.pct, locked: !t.got });
     b.addEventListener('click', onClick);
     return b;
@@ -658,7 +662,7 @@
     for (const t of tiers) {
       const tier = SE.el('span', 'se-ach-banner-tier');
       tier.dataset.seTier = t.id;
-      tier.setAttribute('aria-label', `${t.name}: ${t.got} of ${t.total}`);
+      tier.setAttribute('aria-label', SE.t('{tier}: {got} of {total}', { tier: t.name, got: t.got, total: t.total }));
       const count = SE.el('span', 'se-ach-banner-count');
       count.innerHTML = t.got === t.total ? `${t.total}` : `${t.got}<small>/${t.total}</small>`;
       tier.append(tierTile(t, open), count);
@@ -679,12 +683,12 @@
     const box = own('div', 'se-ach-recent');
     const first = tierOf(s.recent[0].flAchieved);
     if (first) box.dataset.seTier = first.id;
-    const eyebrow = SE.el('span', 'se-ach-recent-eyebrow', s.recent.length > 1 ? 'Recent unlocks' : 'Latest unlock');
+    const eyebrow = SE.el('span', 'se-ach-recent-eyebrow', s.recent.length > 1 ? SE.t('Recent unlocks') : SE.t('Latest unlock'));
     box.appendChild(eyebrow);
     const open = opener(sec);
     for (const a of s.recent) {
       const t = tierOf(a.flAchieved);
-      const rate = typeof a.flAchieved === 'number' ? `${fmtPct(a.flAchieved)}% of players` : '';
+      const rate = typeof a.flAchieved === 'number' ? SE.t('{pct}% of players', { pct: fmtPct(a.flAchieved) }) : '';
       const row = SE.el('div', 'se-ach-recent-row');
       if (t) row.dataset.seTier = t.id;
       const text = SE.el('div', 'se-ach-recent-text');
@@ -766,7 +770,7 @@
         el.__seSig = sig;
         el.__seSum = s;
         el.toggleAttribute('data-done', done);
-        el.setAttribute('aria-label', `Achievements: ${s.got} of ${s.total} unlocked`);
+        el.setAttribute('aria-label', SE.t('Achievements: {got} of {total} unlocked', { got: s.got, total: s.total }));
         el.style.setProperty('--se-banner', done ? 'var(--se-gold)' : SE.rarity.progressTone(s.got / s.total));
         el.innerHTML = bannerHtml(s, done);
         const sec = hl.closest('[data-se-sec="achievements"]');

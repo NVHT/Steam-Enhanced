@@ -12,7 +12,7 @@
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { C, mark, unmark } = SE;
+  const { C, esc, mark, t, unmark } = SE;
   const { live, own, drop } = ns;
 
   const KEY = 'se-logo-free';
@@ -203,10 +203,10 @@
       '<span class="se-logo-edit-guide" data-axis="x" aria-hidden="true"></span>' +
       '<span class="se-logo-edit-guide" data-axis="y" aria-hidden="true"></span>' +
       '<div class="se-logo-edit-bar">' +
-      '<span class="se-logo-edit-tip">Drag it, or a corner to size it · Shift: no snapping · Arrows, + and −</span>' +
-      '<button type="button" class="se-logo-edit-btn" data-act="reset">Reset</button>' +
-      '<button type="button" class="se-logo-edit-btn" data-act="cancel">Cancel</button>' +
-      '<button type="button" class="se-logo-edit-btn" data-act="done" data-primary>Done</button>' +
+      `<span class="se-logo-edit-tip">${esc(t('Drag it, or a corner to size it · Shift: no snapping · Arrows, + and −'))}</span>` +
+      `<button type="button" class="se-logo-edit-btn" data-act="reset">${esc(t('Reset'))}</button>` +
+      `<button type="button" class="se-logo-edit-btn" data-act="cancel">${esc(t('Cancel'))}</button>` +
+      `<button type="button" class="se-logo-edit-btn" data-act="done" data-primary>${esc(t('Done'))}</button>` +
       '</div>';
     art.appendChild(layer);
     // The outline round the drawn logo, a handle on each corner: the logo grows from its centre,

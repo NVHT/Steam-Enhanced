@@ -15,7 +15,7 @@
   } = ns;
   const { live } = ns;
 
-  const { navigate } = SE;
+  const { navigate, t } = SE;
 
   live.scope = null;
   live.scroller = null;
@@ -35,7 +35,7 @@
     el.innerHTML =
       '<div class="se-hs-art" aria-hidden="true"><div class="se-hs-grade"></div></div>' +
       '<div class="se-hs-body">' +
-      '<button type="button" class="se-hs-title" data-act="page" title="Open game page"><span class="se-hs-name"></span></button>' +
+      '<button type="button" class="se-hs-title" data-act="page" title="' + SE.esc(t('Open game page')) + '"><span class="se-hs-name"></span></button>' +
       '<div class="se-hs-side">' +
       '<div class="se-hs-top"><span class="se-hs-by" hidden></span><span class="se-hs-chips"></span></div>' +
       '<p class="se-hs-desc" hidden></p>' +
@@ -45,7 +45,7 @@
       '</div>' +
       '</div>' +
       '</div>' +
-      '<div class="se-hs-strip" role="group" aria-label="Featured games"></div>';
+      '<div class="se-hs-strip" role="group" aria-label="' + SE.esc(t('Featured games')) + '"></div>';
     el.addEventListener('click', onClick);
     el.addEventListener('pointerenter', () => {
       hovering = true;
@@ -164,16 +164,16 @@
     const parts = [];
     // The button says when it was last played while the game is ready (play-state.js): not twice
     if (show.last && app.rt_last_time_played && !ns.saysLast?.(app)) {
-      parts.push(stat('last', 'Last played', SE.esc(SE.day(app.rt_last_time_played, { recent: true }))));
+      parts.push(stat('last', SE.esc(t('Last played')), SE.esc(SE.day(app.rt_last_time_played, { recent: true }))));
     }
     if (show.hours) {
-      const lately = recent ? ` title="${SE.esc(hours(recent))} in the last two weeks"` : '';
-      parts.push(stat('hours', 'Play time', SE.esc(ns.hoursText(app)), lately));
+      const lately = recent ? ` title="${SE.esc(t('{time} in the last two weeks', { time: hours(recent) }))}"` : '';
+      parts.push(stat('hours', SE.esc(t('Play time')), SE.esc(ns.hoursText(app)), lately));
     }
     if (ach && show.ach) {
       const done = ach.got === ach.total;
       const shine = '<span class="se-ach-shine" aria-hidden="true"><i></i><i></i><i></i></span>';
-      parts.push(stat('ach', 'Achievements', `${ach.got} / ${ach.total}`, done ? ' data-perfect' : '', done ? shine : ''));
+      parts.push(stat('ach', SE.esc(t('Achievements')), `${ach.got} / ${ach.total}`, done ? ' data-perfect' : '', done ? shine : ''));
     }
     const meta = live.stage.querySelector('.se-hs-meta');
     setHTML(meta, parts.join(''));
@@ -181,10 +181,10 @@
     const chips = [];
     if (info?.pct != null && show.reviews) {
       const tone = info.pct >= 70 ? 'good' : info.pct >= 40 ? 'mixed' : 'bad';
-      chips.push(`<span class="se-hs-chip" data-reviews="${tone}"><b>${info.pct}%</b>${SE.esc(info.score || 'positive')}</span>`);
+      chips.push(`<span class="se-hs-chip" data-reviews="${tone}"><b>${info.pct}%</b>${SE.esc(info.score || t('positive'))}</span>`);
     }
     if (now != null && now > 0 && show.live) {
-      chips.push(`<span class="se-hs-chip" data-live><b>${SE.esc(compact(now))}</b>playing now</span>`);
+      chips.push(`<span class="se-hs-chip" data-live>${SE.esc(t('{n} playing now')).replace('{n}', `<b>${SE.esc(compact(now))}</b>`)}</span>`);
     }
     setHTML(live.stage.querySelector('.se-hs-chips'), chips.join(''));
 
@@ -247,18 +247,18 @@
     layers.forEach((l, n) => l.toggleAttribute('data-on', n === live.selected));
     const switching = cycles();
     SE.attr(live.stage, 'data-se-hs-paused', switching && paused ? '' : null);
-    live.stage.querySelectorAll('.se-hs-thumb').forEach((t, n) => {
+    live.stage.querySelectorAll('.se-hs-thumb').forEach((thumb, n) => {
       const on = n === live.selected;
       const name = live.apps[n]?.display_name || '';
-      t.toggleAttribute('data-on', on);
-      t.setAttribute('aria-pressed', on ? 'true' : 'false');
-      t.setAttribute('aria-label', on && switching ? `${name}: ${paused ? 'resume' : 'pause'} switching games` : name);
-      t.querySelector('.se-hs-prog')?.remove();
+      thumb.toggleAttribute('data-on', on);
+      thumb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      thumb.setAttribute('aria-label', on && switching ? (paused ? t('{name}: resume switching games', { name }) : t('{name}: pause switching games', { name })) : name);
+      thumb.querySelector('.se-hs-prog')?.remove();
       if (on && switching && !paused) {
         const bar = document.createElement('span');
         bar.className = 'se-hs-prog';
         // Under the thumbnail as its own track; inside the dot when the strip is dots
-        (stageSettings().nav === 'dots' ? t.querySelector('.se-hs-pic') : t).appendChild(bar);
+        (stageSettings().nav === 'dots' ? thumb.querySelector('.se-hs-pic') : thumb).appendChild(bar);
       }
     });
     paintGame();

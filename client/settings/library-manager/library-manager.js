@@ -97,8 +97,11 @@
     const conds = Object.values(conditionsOf(theme) || {});
     const tabs = new Set(conds.map((c) => c?.tab).filter(Boolean)).size;
     return [
-      conds.length && SE.plural(conds.length, 'option') + (tabs > 1 ? ` in ${tabs} tabs` : ''),
-      theme?.data?.RootColors && 'colors',
+      conds.length &&
+        (tabs > 1
+          ? SE.t.n(conds.length, '{n} option in {tabs} tabs', '{n} options in {tabs} tabs', { tabs })
+          : SE.t.n(conds.length, '{n} option', '{n} options')),
+      theme?.data?.RootColors && SE.t('colors'),
     ]
       .filter(Boolean)
       .join(' · ');
@@ -155,42 +158,42 @@
     const head = make(
       'header',
       'se-lmx-head',
-      '<div class="se-lmx-titles"><b>Library Manager</b><span></span></div>' +
-        `<button type="button" class="se-lmx-ib" data-act="settings" aria-label="Millennium settings" title="Millennium settings"></button>` +
-        `<button type="button" class="se-lmx-ib" data-act="close" aria-label="Close" title="Close (Esc)"></button>`
+      `<div class="se-lmx-titles"><b>${esc(SE.t('Library Manager'))}</b><span></span></div>` +
+        `<button type="button" class="se-lmx-ib" data-act="settings" aria-label="${esc(SE.t('Millennium settings'))}" title="${esc(SE.t('Millennium settings'))}"></button>` +
+        `<button type="button" class="se-lmx-ib" data-act="close" aria-label="${esc(SE.t('Close'))}" title="${esc(SE.t('Close (Esc)'))}"></button>`
     );
 
     const list = make(
       'nav',
       'se-lmx-list',
-      `<button type="button" class="se-lmx-item" data-overview><span class="se-lmx-tile">${ICON.overview}</span><span class="se-lmx-text"><span class="se-lmx-name">Overview</span></span></button>` +
-        '<div class="se-seg" role="group" aria-label="Show">' +
+      `<button type="button" class="se-lmx-item" data-overview><span class="se-lmx-tile">${ICON.overview}</span><span class="se-lmx-text"><span class="se-lmx-name">${esc(SE.t('Overview'))}</span></span></button>` +
+        `<div class="se-seg" role="group" aria-label="${esc(SE.t('Show'))}">` +
         ['all', 'theme', 'plugin']
-          .map((s) => `<button type="button" data-scope="${s}">${s === 'all' ? 'All' : s === 'theme' ? 'Themes' : 'Plugins'}</button>`)
+          .map((s) => `<button type="button" data-scope="${s}">${esc(s === 'all' ? SE.t('All') : s === 'theme' ? SE.t('Themes') : SE.t('Plugins'))}</button>`)
           .join('') +
         '</div><div class="se-lmx-items"></div>'
     );
-    list.setAttribute('aria-label', 'Plugins and themes');
+    list.setAttribute('aria-label', SE.t('Plugins and themes'));
 
     const ph = make(
       'div',
       'se-lmx-ph',
       '<span class="se-lmx-ph-tile"></span><div class="se-lmx-ph-text"><b></b><span class="se-lmx-chips"></span></div>' +
-        `<div class="se-lmx-find"><label class="se-lmx-field"><span class="se-search-icon" aria-hidden="true"></span><input type="search" placeholder="Find a setting" aria-label="Find a setting" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="se-lmx-results"></label>` +
-        '<div class="se-lmx-results" id="se-lmx-results" role="listbox" aria-label="Settings" hidden></div></div>'
+        `<div class="se-lmx-find"><label class="se-lmx-field"><span class="se-search-icon" aria-hidden="true"></span><input type="search" placeholder="${esc(SE.t('Find a setting'))}" aria-label="${esc(SE.t('Find a setting'))}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="se-lmx-results"></label>` +
+        `<div class="se-lmx-results" id="se-lmx-results" role="listbox" aria-label="${esc(SE.t('Settings'))}" hidden></div></div>`
     );
 
     const tabs = make('div', 'se-lmx-tabs');
     tabs.setAttribute('role', 'tablist');
-    tabs.setAttribute('aria-label', 'Setting groups');
+    tabs.setAttribute('aria-label', SE.t('Setting groups'));
 
     const overview = make('section', 'se-lmx-overview');
-    overview.setAttribute('aria-label', 'Overview');
+    overview.setAttribute('aria-label', SE.t('Overview'));
 
     const notice = make(
       'div',
       'se-lmx-bar',
-      `${ICON.info}<span></span><button type="button" data-act="later">Later</button><button type="button" data-act="reload" data-primary>Reload Steam</button>`
+      `${ICON.info}<span></span><button type="button" data-act="later">${esc(SE.t('Later'))}</button><button type="button" data-act="reload" data-primary>${esc(SE.t('Reload Steam'))}</button>`
     );
     notice.setAttribute('role', 'status');
     notice.hidden = true;
@@ -339,7 +342,7 @@
         .join('');
     }
     const empty = findOpen && !hits.length;
-    if (empty && !results.querySelector('.se-lmx-note')) results.innerHTML = '<span class="se-lmx-note">No setting matches.</span>';
+    if (empty && !results.querySelector('.se-lmx-note')) results.innerHTML = `<span class="se-lmx-note">${esc(SE.t('No setting matches.'))}</span>`;
     results.hidden = !findOpen;
     input.setAttribute('aria-expanded', String(findOpen && hits.length > 0));
     SE.attr(input, 'aria-activedescendant', findOpen && hits.length ? `se-lmx-r${findActive}` : null);
@@ -366,7 +369,7 @@
 
   // T, P: the themes and plugins, read once a paint
   function paintHead(T, P) {
-    setText(parts.head.querySelector('.se-lmx-titles span'), [SE.plural(T.length, 'theme'), SE.plural(P.length, 'plugin')].join(' · '));
+    setText(parts.head.querySelector('.se-lmx-titles span'), [SE.t.n(T.length, '{n} theme', '{n} themes'), SE.t.n(P.length, '{n} plugin', '{n} plugins')].join(' · '));
   }
 
   function paintList(T, P, focused) {
@@ -397,8 +400,8 @@
       // tile, never a control-like chip.
       const meta =
         kind === 'theme'
-          ? [isSelf(item) && 'Active', isSelf(item) ? 'Theme settings' : has ? themeSummary(item) : 'No settings'].filter(Boolean).join(' · ')
-          : [off ? 'Off' : 'On', has ? 'Plugin settings' : 'No settings'].join(' · ');
+          ? [isSelf(item) && SE.t('Active'), isSelf(item) ? SE.t('Theme settings') : has ? themeSummary(item) : SE.t('No settings')].filter(Boolean).join(' · ')
+          : [off ? SE.t('Off') : SE.t('On'), has ? SE.t('Plugin settings') : SE.t('No settings')].join(' · ');
       const on = Boolean(focused && nameOf(item) === focused);
       return (
         `<button type="button" class="se-lmx-item" data-kind="${kind}" data-i="${i}"${on ? ' data-on aria-current="true"' : ''}${off ? ' data-off' : ''}${has ? '' : ' disabled'}>` +
@@ -411,9 +414,9 @@
     const t = scope === 'plugin' ? [] : T.map((x, i) => [x, i]);
     const p = scope === 'theme' ? [] : P.map((x, i) => [x, i]);
     list.querySelector('.se-lmx-items').innerHTML =
-      (t.length ? '<span class="se-lmx-label">Themes</span>' + t.map(([x, i]) => row(x, i, 'theme')).join('') : '') +
-      (p.length ? '<span class="se-lmx-label">Plugins</span>' + p.map(([x, i]) => row(x, i, 'plugin')).join('') : '') +
-      (!t.length && !p.length ? `<span class="se-lmx-note">No ${scope === 'theme' ? 'themes' : 'plugins'} installed.</span>` : '');
+      (t.length ? `<span class="se-lmx-label">${esc(SE.t('Themes'))}</span>` + t.map(([x, i]) => row(x, i, 'theme')).join('') : '') +
+      (p.length ? `<span class="se-lmx-label">${esc(SE.t('Plugins'))}</span>` + p.map(([x, i]) => row(x, i, 'plugin')).join('') : '') +
+      (!t.length && !p.length ? `<span class="se-lmx-note">${esc(scope === 'theme' ? SE.t('No themes installed.') : SE.t('No plugins installed.'))}</span>` : '');
   }
 
   function paintOverview(T, P) {
@@ -424,17 +427,17 @@
     if (parts.overview.dataset.sig === sig) return;
     parts.overview.dataset.sig = sig;
 
-    const by = [self?.data?.version && `v${self.data.version}`, self?.data?.author && `by ${self.data.author}`]
+    const by = [self?.data?.version && `v${self.data.version}`, self?.data?.author && SE.t('by {name}', { name: self.data.author })]
       .filter(Boolean)
       .join(' · ');
     const stat = (n, label) => `<div class="se-lmx-stat"><b>${n}</b><span>${label}</span></div>`;
     parts.overview.innerHTML =
-      '<span class="se-lmx-label">Overview</span>' +
+      `<span class="se-lmx-label">${esc(SE.t('Overview'))}</span>` +
       (self
-        ? `<article class="se-lmx-hero">${tile('theme', { cls: ' se-lmx-tile-lg' })}<div class="se-lmx-hero-text"><span class="se-lmx-kicker">Active theme</span><b>${esc(nameOf(self))}</b><span>${esc(by)}</span></div>` +
-          '<button type="button" class="se-lmx-btn" data-primary data-act="customize">Customize</button></article>'
+        ? `<article class="se-lmx-hero">${tile('theme', { cls: ' se-lmx-tile-lg' })}<div class="se-lmx-hero-text"><span class="se-lmx-kicker">${esc(SE.t('Active theme'))}</span><b>${esc(nameOf(self))}</b><span>${esc(by)}</span></div>` +
+          `<button type="button" class="se-lmx-btn" data-primary data-act="customize">${esc(SE.t('Customize'))}</button></article>`
         : '') +
-      `<div class="se-lmx-stats">${stat(on, 'Plugins on')}${stat(P.length - on, 'Plugins off')}${stat(withSettings, 'With settings')}</div>` ;
+      `<div class="se-lmx-stats">${stat(on, esc(SE.t('Plugins on')))}${stat(P.length - on, esc(SE.t('Plugins off')))}${stat(withSettings, esc(SE.t('With settings')))}</div>` ;
   }
 
   function paintItem(v, bar) {
@@ -446,7 +449,7 @@
       ph.dataset.key = key;
       ph.querySelector('.se-lmx-ph-tile').innerHTML = item ? tile(kind) : '';
       setText(ph.querySelector('b'), nameOf(item));
-      const chips = [kind === 'theme' ? 'Theme' : 'Plugin', item?.data?.version && `v${item.data.version}`, item?.data?.author && `by ${item.data.author}`];
+      const chips = [kind === 'theme' ? SE.t('Theme') : SE.t('Plugin'), item?.data?.version && `v${item.data.version}`, item?.data?.author && SE.t('by {name}', { name: item.data.author })];
       ph.querySelector('.se-lmx-chips').innerHTML = chips
         .filter(Boolean)
         .map((c, i) => `<span class="se-lmx-chip"${i ? '' : ' data-kind'}>${esc(c)}</span>`)
@@ -621,7 +624,7 @@
     if (n < dismissedAt) dismissedAt = n; // a setting moved back: the next change shows again
     const show = open && n > dismissedAt;
     if (parts.notice.hidden === show) parts.notice.hidden = !show;
-    if (show) setText(parts.notice.querySelector('span'), `${SE.plural(n, 'setting')} changed · some apply after Steam reloads`);
+    if (show) setText(parts.notice.querySelector('span'), SE.t.n(n, '{n} setting changed · some apply after Steam reloads', '{n} settings changed · some apply after Steam reloads'));
   }
 
   function place(bar) {

@@ -13,8 +13,7 @@
   const ns = window.__seGamePageParts;
   if (!ns) return;
   const { frState, listed, own } = ns;
-  const { plural } = SE;
-  const { C, mark, run, unmark } = SE;
+  const { C, mark, run, t, unmark } = SE;
 
   const SUMMARY = `.${C.GamePlaySummaryContainer}`;
   const ITEM = `.${C.SummaryContainer}`;
@@ -23,10 +22,10 @@
   const SUB = 'se-pgs-sub';
   // Kinds in the order a day shows them; each item's kind told by Steam's own part in it
   const KINDS = [
-    { kind: 'clips', label: 'Recording and clips', find: `.${C.PostGameSummaryClip}, .${C.PostGameSummaryHighlightGroup}` },
-    { kind: 'achievements', label: 'Achievements', find: `.${C.SummaryAchievementStack}, .${C.SummaryAchievement}` },
-    { kind: 'screenshots', label: 'Screenshots', find: `.${C.SummaryScreenshot}` },
-    { kind: 'cards', label: 'Trading cards', find: `.${C.SummaryTradingCard}` },
+    { kind: 'clips', label: t('Recording and clips'), find: `.${C.PostGameSummaryClip}, .${C.PostGameSummaryHighlightGroup}` },
+    { kind: 'achievements', label: t('Achievements'), find: `.${C.SummaryAchievementStack}, .${C.SummaryAchievement}` },
+    { kind: 'screenshots', label: t('Screenshots'), find: `.${C.SummaryScreenshot}` },
+    { kind: 'cards', label: t('Trading cards'), find: `.${C.SummaryTradingCard}` },
   ];
   // A day's places: its heading, then each kind's label and items (CSS order, whole numbers)
   const DAY_STEP = 100;
@@ -34,18 +33,19 @@
   const filed = new WeakMap(); // scroller → the key it was filed for
   const ordered = new Set(); // Steam's items given an order
 
-  // What a day held, as the feed says what a friend did
+  // What a day held, as the feed says what a friend did; after "You" (the [you] keys: a verb
+  // agreeing with it, where Home's friend activity has the same English for a friend)
   const said = (day) => {
     const n = day.counts;
     return listed(
       [
-        n.achievements && `unlocked ${plural(n.achievements, 'achievement')}`,
-        n.screenshots && `took ${plural(n.screenshots, 'screenshot')}`,
-        n.clips && `saved ${plural(n.clips, 'clip')}`,
-        n.recording && 'recorded gameplay',
-        n.cards && `got ${plural(n.cards, 'trading card')}`,
+        n.achievements && t.n(n.achievements, 'unlocked {n} achievement [you]', 'unlocked {n} achievements [you]'),
+        n.screenshots && t.n(n.screenshots, 'took {n} screenshot [you]', 'took {n} screenshots [you]'),
+        n.clips && t.n(n.clips, 'saved {n} clip [you]', 'saved {n} clips [you]'),
+        n.recording && t('recorded gameplay [you]'),
+        n.cards && t.n(n.cards, 'got {n} trading card [you]', 'got {n} trading cards [you]'),
       ].filter(Boolean),
-    ) || 'played';
+    ) || t('played [you]');
   };
 
   function readDays(items) {
@@ -81,7 +81,7 @@
     if (me) mark(pic, 'data-se-fr-state', frState(me));
     const line = document.createElement('span');
     line.className = 'se-pgs-line';
-    line.innerHTML = `<b>You</b> ${SE.esc(said(day))}`;
+    line.innerHTML = `<b>${SE.esc(t('You'))}</b> ${SE.esc(said(day))}`;
     const when = document.createElement('span');
     when.className = 'se-pgs-when';
     when.textContent = day.name;

@@ -77,7 +77,7 @@
 
   const clean = (text) => String(text ?? '').replace(/\s+/g, ' ').trim();
 
-  const { el, setText } = SE;
+  const { el, setText, t } = SE;
 
   const { icon } = SE.icons(ICONS);
 
@@ -361,7 +361,7 @@
     line.append(el('span', `${OURS}-dir`, dir), el('span', `${OURS}-file`, file || cmdline));
     if (args) line.append(el('span', `${OURS}-args`, args));
     const tag = el('span', `${OURS} ${OURS}-tag`);
-    tag.append(icon('library'), el('span', null, 'In Library'));
+    tag.append(icon('library'), el('span', null, t('In Library')));
     row.append(line, tag);
 
     SE.attr?.(row, 'tabindex', '-1');
@@ -428,14 +428,14 @@
 
     const sortGroup = el('div', `se-seg ${OURS}-seg`);
     sortGroup.setAttribute('role', 'group');
-    sortGroup.setAttribute('aria-label', 'Sort');
+    sortGroup.setAttribute('aria-label', t('Sort'));
     const sortButtons = [['name', C.name], ['path', C.path]].map(([key, selector]) => {
       const cell = header?.querySelector(`:scope > ${selector}`);
-      const label = clean(cell?.textContent) || (key === 'name' ? 'Program' : 'Location');
+      const label = clean(cell?.textContent) || (key === 'name' ? t('Program') : t('Location'));
       const node = button(`${OURS}-seg-btn`, () => cell?.click());
       node.dataset.key = key;
       node.dataset.label = label.toLocaleLowerCase();
-      node.setAttribute('aria-label', `Sort by ${node.dataset.label}`); // the label hides in narrow windows
+      node.setAttribute('aria-label', t('Sort by {column}', { column: node.dataset.label })); // the label hides in narrow windows
       const arrow = icon('arrowUp');
       arrow.classList.add(`${OURS}-arrow`);
       node.append(icon(key === 'name' ? 'sortName' : 'folder'), el('span', null, label.charAt(0) + label.slice(1).toLocaleLowerCase()), arrow);
@@ -445,8 +445,8 @@
 
     const viewGroup = el('div', `se-seg ${OURS}-seg`);
     viewGroup.setAttribute('role', 'group');
-    viewGroup.setAttribute('aria-label', 'Show');
-    const viewButtons = [['all', 'All'], ['selected', 'Selected']].map(([key, label]) => {
+    viewGroup.setAttribute('aria-label', t('Show'));
+    const viewButtons = [['all', t('All')], ['selected', t('Selected')]].map(([key, label]) => {
       const node = button(`${OURS}-seg-btn`, async () => {
         if (key === view) return;
         // Selected shows every pick, so a search that hides some of them goes
@@ -457,7 +457,7 @@
       });
       node.dataset.key = key;
       node.setAttribute('aria-label', label);
-      tips.set(node, key === 'all' ? 'Every program found' : 'Only the programs you picked');
+      tips.set(node, key === 'all' ? t('Every program found') : t('Only the programs you picked'));
       node.append(icon(key === 'all' ? 'apps' : 'check'), el('span', null, label), el('b', `${OURS}-count`));
       viewGroup.append(node);
       return node;
@@ -491,8 +491,8 @@
       if (selection && selection.size > visible) await clearSearch();
       for (const row of rows()) if (isSelected(row)) row.click();
     });
-    clearAll.textContent = 'Clear';
-    tips.set(clearAll, 'Clear the selection');
+    clearAll.textContent = t('Clear');
+    tips.set(clearAll, t('Clear the selection'));
     summary.append(summaryText, clearAll);
     summary.hidden = true;
 
@@ -504,10 +504,10 @@
       const query = clean(searchInput()?.value);
       const [name, title, text] =
         view === 'selected'
-          ? ['check', 'Nothing selected yet', 'Pick programs from All, or Browse for one that isn’t listed.']
+          ? ['check', t('Nothing selected yet'), t('Pick programs from All, or Browse for one that isn’t listed.')]
           : query
-            ? ['search', `No programs match “${query}”`, 'Try another name or folder, or Browse for the program.']
-            : ['apps', 'No programs found', 'Browse for the program you want to add.'];
+            ? ['search', t('No programs match “{query}”', { query }), t('Try another name or folder, or Browse for the program.')]
+            : ['apps', t('No programs found'), t('Browse for the program you want to add.')];
       if (emptyIcon.dataset.icon !== name) {
         emptyIcon.dataset.icon = name;
         emptyIcon.replaceChildren(icon(name));
@@ -541,8 +541,11 @@
           svg.dataset.dir = sort.dir;
           svg.innerHTML = ICONS[sort.dir === 'down' ? 'arrowDown' : 'arrowUp'];
         }
-        const order = sort.dir === 'down' ? 'Z to A' : 'A to Z';
-        tips.set(node, active ? `Sorted by ${node.dataset.label}, ${order} · click to reverse` : `Sort by ${node.dataset.label}`);
+        const column = node.dataset.label;
+        const sorted = sort.dir === 'down'
+          ? t('Sorted by {column}, Z to A · click to reverse', { column })
+          : t('Sorted by {column}, A to Z · click to reverse', { column });
+        tips.set(node, active ? sorted : t('Sort by {column}', { column }));
       }
 
       const helperCount = all.filter(row => rowInfo.get(row)?.helper).length;
@@ -556,8 +559,10 @@
       helpers.setAttribute('aria-pressed', String(hideHelpers));
       helpers.hidden = helperCount === 0 && !loading;
       setText(helpers.querySelector('b'), helperCount ? helperCount.toLocaleString() : '');
-      const helperTip = `${helperCount.toLocaleString()} uninstallers, updaters and setup tools`;
-      const tip = hideHelpers ? `Hiding ${helperTip} · click to show` : `Showing ${helperTip} · click to hide`;
+      const helperN = helperCount.toLocaleString();
+      const tip = hideHelpers
+        ? t.n(helperCount, 'Hiding {n} uninstaller, updater or setup tool · click to show', 'Hiding {n} uninstallers, updaters and setup tools · click to show', { n: helperN })
+        : t.n(helperCount, 'Showing {n} uninstaller, updater or setup tool · click to hide', 'Showing {n} uninstallers, updaters and setup tools · click to hide', { n: helperN });
       tips.set(helpers, tip);
       helpers.setAttribute('aria-label', tip);
 
@@ -586,11 +591,11 @@
         const info = rowInfo.get(row);
         if (!info) continue;
         tips.set(info.line, info.cmdline, isCut);
-        tips.set(info.tag, isOwned(row) ? 'Already in your Library. Adding it again makes a second shortcut.' : null);
+        tips.set(info.tag, isOwned(row) ? t('Already in your Library. Adding it again makes a second shortcut.') : null);
       }
 
       summary.hidden = selectedCount === 0;
-      setText(summaryText, `${selectedCount.toLocaleString()} selected`);
+      setText(summaryText, t.n(selectedCount, '{n} selected', '{n} selected', { n: selectedCount.toLocaleString() }));
       ensureIcon(browse, 'folderAdd');
       ensureIcon(addButton(), 'add');
       SE.attr?.(addButton(), 'data-se-count', selectedCount > 0 ? selectedCount.toLocaleString() : null);

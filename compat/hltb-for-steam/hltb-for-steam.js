@@ -25,8 +25,12 @@
       return /min/i.test(t) ? n / 60 : n;
     }
 
+    const { t } = SE;
     const fmt = (n) => (n >= 1000 ? n.toFixed(0) : n.toFixed(1)).replace(/\.0$/, '');
-    const shortLabel = (l) => l.replace(/^main story$/i, 'Main').replace(/^main \+ extras?$/i, 'Main + extras');
+    const hrs = (n) => t('{h} h', { h: fmt(n) });
+    // A stage's words by its kind (times[i][1]): its segment's label, its full name
+    const STAGE = () => ({ main: t('Main'), plus: t('+ Extras'), all: t('Completionist') });
+    const FULL = () => ({ main: t('Main story'), plus: t('Main + extras'), all: t('Completionist') });
     const TICK =
       '<svg class="se-hltb-tick" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="4"/><path d="M4.5 8.2l2.3 2.3 4.7-4.9"/></svg>';
 
@@ -43,25 +47,25 @@
       const last = vals[vals.length - 1];
       const beyond = you && played >= last;
       const k = you ? vals.findIndex((v) => played < v) : 0;
-      const stageName = (i) => {
-        const n = shortLabel(times[i][1]);
-        return /^main \+ extras$/i.test(n) ? '+ Extras' : n;
-      };
-      const goalName = (i) => {
-        const n = shortLabel(times[i][1]);
-        return /^main$/i.test(n) ? 'the main story' : n.toLowerCase();
-      };
+      const stage = STAGE();
+      const stageName = (i) => stage[times[i][1]];
+      const toGoal = (i, h) =>
+        ({
+          main: t('{h} h to the main story', { h }),
+          plus: t('{h} h to main + extras', { h }),
+          all: t('{h} h to completionist', { h }),
+        })[times[i][1]];
       let big;
       let sub;
       if (!you) {
-        big = `<b>${esc(fmt(vals[0]))} h</b><span class="se-hltb-of">to beat</span>`;
-        sub = `${esc(shortLabel(times[0][1]) === 'Main' ? 'Main story' : times[0][1])} · not played yet`;
+        big = `<b>${esc(hrs(vals[0]))}</b><span class="se-hltb-of">${esc(t('to beat'))}</span>`;
+        sub = esc(t('{name} · not played yet', { name: FULL()[times[0][1]] }));
       } else if (beyond) {
-        big = `<b>${esc(fmt(played))} h</b>`;
-        sub = `${esc(stageName(vals.length - 1))} +${esc(fmt(played - last))} h`;
+        big = `<b>${esc(hrs(played))}</b>`;
+        sub = esc(t('{stage} +{h} h', { stage: stageName(vals.length - 1), h: fmt(played - last) }));
       } else {
-        big = `<b>${esc(fmt(played))} h</b><span class="se-hltb-of">/ ${esc(fmt(vals[k]))} h</span>`;
-        sub = `${esc(fmt(vals[k] - played))} h to ${esc(goalName(k))}`;
+        big = `<b>${esc(hrs(played))}</b><span class="se-hltb-of">/ ${esc(hrs(vals[k]))}</span>`;
+        sub = esc(toGoal(k, fmt(vals[k] - played)));
       }
       let prev = 0;
       const stages = vals
@@ -74,13 +78,13 @@
             `<div class="se-hltb-stage" data-state="${state}" style="flex-grow: ${Math.sqrt(len).toFixed(3)}">` +
             `<span class="se-hltb-bar">${state === 'current' ? `<span class="se-hltb-fill" style="--se-fill: ${fill.toFixed(4)}"></span>` : ''}</span>` +
             `<span class="se-hltb-label"><span class="se-hltb-lab">${esc(stageName(i))}</span>` +
-            `<span class="se-hltb-val">${esc(fmt(v))} h${state === 'passed' ? TICK : ''}</span></span></div>`
+            `<span class="se-hltb-val">${esc(hrs(v))}${state === 'passed' ? TICK : ''}</span></span></div>`
           );
         })
         .join('');
       return (
-        '<div class="se-hltb-head"><span class="se-hltb-title">How long to beat</span>' +
-        (link ? '<button type="button" class="se-hltb-link" aria-label="View all times on HowLongToBeat">View all times</button>' : '') +
+        `<div class="se-hltb-head"><span class="se-hltb-title">${esc(t('How long to beat'))}</span>` +
+        (link ? `<button type="button" class="se-hltb-link" aria-label="${esc(t('View all times on HowLongToBeat'))}">${esc(t('View all times'))}</button>` : '') +
         '</div>' +
         `<div class="se-hltb-row"${beyond ? ' data-beyond' : ''}>` +
         `<div class="se-hltb-big"><span class="se-hltb-hours">${big}</span><span class="se-hltb-sub">${sub}</span></div>` +
@@ -90,9 +94,11 @@
 
     // A stage's tip: its time, and what it adds to the stage before it
     function stageTip(times, vals, i) {
-      const name = shortLabel(times[i][1]);
-      const total = `${name === 'Main' ? 'Main story' : name}: ${fmt(vals[i])} h`;
-      return i ? `${total}, ${fmt(vals[i] - vals[i - 1])} h after ${shortLabel(times[i - 1][1]).toLowerCase().replace(/^main$/, 'the main story')}` : total;
+      const vars = { name: FULL()[times[i][1]], h: fmt(vals[i]), more: i ? fmt(vals[i] - vals[i - 1]) : '' };
+      if (!i) return t('{name}: {h} h', vars);
+      return times[i - 1][1] === 'main'
+        ? t('{name}: {h} h, {more} h after the main story', vars)
+        : t('{name}: {h} h, {more} h after main + extras', vars);
     }
 
     const tips = SE.nativeTips?.({ direction: 'top' });
@@ -188,9 +194,9 @@
       // draw a negative stage, so it goes
       let floor = 0;
       const times = [
-        [cached?.data?.comp_main, 'Main Story'],
-        [cached?.data?.comp_plus, 'Main + Extras'],
-        [cached?.data?.comp_100, 'Completionist'],
+        [cached?.data?.comp_main, 'main'],
+        [cached?.data?.comp_plus, 'plus'],
+        [cached?.data?.comp_100, 'all'],
       ].filter(([value]) => typeof value === 'number' && isFinite(value) && value > floor && (floor = value));
       if (!times.length) {
         drop(card);

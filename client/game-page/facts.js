@@ -10,17 +10,17 @@
   if (!ns) return;
   const { appIdOf, CONTAINER, day, drop, own } = ns;
 
-  const { C, esc } = SE;
+  const { C, esc, t } = SE;
 
   const FEATURES = `.${C.FeaturesList}`;
   const DECK_BAR = `.${C.DeckVerifiedInfo}`;
   // Steam's review score, 1 to 9 (sort-labels.js reads the same)
   const REVIEWS = [
-    '', 'Overwhelmingly Negative', 'Very Negative', 'Negative', 'Mostly Negative', 'Mixed',
-    'Mostly Positive', 'Positive', 'Very Positive', 'Overwhelmingly Positive',
+    '', t('Overwhelmingly Negative'), t('Very Negative'), t('Negative'), t('Mostly Negative'), t('Mixed'),
+    t('Mostly Positive'), t('Positive'), t('Very Positive'), t('Overwhelmingly Positive'),
   ];
   // Steam Deck compatibility: 0 unknown, 1 unsupported, 2 playable, 3 verified
-  const DECK = ['', 'Unsupported', 'Playable', 'Verified'];
+  const DECK = ['', t('Unsupported'), t('Playable'), t('Verified')];
 
   // [label, value, tone] for each fact Steam has
   function factsOf(app) {
@@ -28,14 +28,14 @@
     const score = SE.run(() => app.review_score);
     const pct = SE.run(() => app.review_percentage);
     if (REVIEWS[score] && pct) {
-      out.push(['Reviews', `${REVIEWS[score]} · ${pct}%`, score >= 6 ? 'positive' : score === 5 ? 'mixed' : 'bad']);
+      out.push([t('Reviews'), `${REVIEWS[score]} · ${pct}%`, score >= 6 ? 'positive' : score === 5 ? 'mixed' : 'bad']);
     }
     const mc = SE.run(() => app.metacritic_score);
     if (mc > 0) out.push(['Metacritic', String(mc), mc >= 70 ? 'good' : mc >= 50 ? 'mixed' : 'bad']);
     const bought = SE.run(() => app.rt_purchased_time);
-    if (bought > 0) out.push(['In library since', day(bought), '']);
-    const deck = DECK[SE.run(() => app.steam_deck_compat_category)];
-    if (deck) out.push(['Steam Deck', deck, deck === 'Verified' ? 'good' : deck === 'Playable' ? 'mixed' : 'bad']);
+    if (bought > 0) out.push([t('In library since'), day(bought), '']);
+    const compat = SE.run(() => app.steam_deck_compat_category);
+    if (DECK[compat]) out.push(['Steam Deck', DECK[compat], compat === 3 ? 'good' : compat === 2 ? 'mixed' : 'bad']);
     return out;
   }
 

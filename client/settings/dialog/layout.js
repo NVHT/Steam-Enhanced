@@ -176,7 +176,7 @@
       }
       setAttr(field, 'data-se-row', icon);
       setAttr(field, 'data-se-nickname-preview', /^append nicknames/i.test(label) ? '' : null);
-      setAttr(field, 'data-se-name', !label && field.querySelector(`.${C.MicrophoneTest}`) ? 'Microphone test' : null);
+      setAttr(field, 'data-se-name', !label && field.querySelector(`.${C.MicrophoneTest}`) ? SE.t('Microphone test') : null);
 
       const lab = field.querySelector(LABEL);
       const hasSlider = Boolean(field.querySelector('.SliderControlPanelGroup'));
@@ -223,13 +223,13 @@
 
     const sort = content.querySelector(`.${C.AppHeader} .${C.LibraryImageBackgroundGlow_SortingDropDown}`);
     if (sort) {
-      setAttr(sort, 'data-se-sortlabel', /^items/i.test(text(content.querySelector(`.${C.AppHeader}`))) ? 'Sort' : null);
+      setAttr(sort, 'data-se-sortlabel', /^items/i.test(text(content.querySelector(`.${C.AppHeader}`))) ? SE.t('Sort') : null);
     }
 
     const selected = content.querySelector(`.${C.AppActionSelected}`);
     if (selected) {
       const m = /^\s*selected\s+(\d+)\s+apps?\s*\(\s*(.+?)\s*\)\s*$/i.exec(selected.textContent || '');
-      setAttr(selected, 'data-se-count', m ? `${m[1]} selected` : null);
+      setAttr(selected, 'data-se-count', m ? SE.t('{n} selected', { n: m[1] }) : null);
       setAttr(selected, 'data-se-size', m ? m[2] : null);
     }
 

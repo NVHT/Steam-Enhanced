@@ -10,7 +10,7 @@
   if (!ns) return;
   const { own } = ns;
   const { live } = ns;
-  const { C, mark, unmark } = SE;
+  const { C, mark, t, unmark } = SE;
 
   const CONTAINER = `.${C.PlayButtonContainer}`;
   const BUTTON = `.${C.ButtonChild_PlayButton}`;
@@ -87,7 +87,7 @@
     const { done = 0, total = 0 } = feed?.bytesOf(item) || {};
     const at = status.at ?? (total ? done / total : null);
     if (at == null) return '';
-    const left = total > done ? ` · ${SE.bytes(total - done, { short: true })} left` : '';
+    const left = total > done ? ` · ${t('{size} left', { size: SE.bytes(total - done, { short: true }) })}` : '';
     return `${Math.floor(at * 100)}%${left}`;
   }
 
@@ -96,8 +96,8 @@
     const now = feed?.overview;
     if (!now || now.paused || Number(now.update_appid) !== Number(overview?.appid)) return '';
     const rate = Number(now.update_network_bytes_per_second) || 0;
-    // The feed's "1 min left" without its last word: the speed beside it says it's still going
-    const left = feed.timeLeft(Number(now.overall_estimated_time_remaining_sec ?? now.update_seconds_remaining) || 0).replace(/ left$/, '');
+    // The time alone: the speed beside it says it's still going
+    const left = feed.timeLeft(Number(now.overall_estimated_time_remaining_sec ?? now.update_seconds_remaining) || 0, { bare: true });
     return [rate ? feed.speed(rate) : '', left].filter(Boolean).join(' · ');
   }
 
@@ -111,14 +111,14 @@
       if (downloading) return downloading;
     }
     // Short, as the rest (the button is one narrow width): Steam's own line for it runs long
-    if (status?.kind === 'queued') return 'In queue';
+    if (status?.kind === 'queued') return t('In queue');
     if (status) {
       if (status.detail) return status.detail;
       return status.word && status.word !== label ? status.word : '';
     }
     if (tone === 'stop') {
       const rt = overview?.rt_last_time_played;
-      return rt ? `Started ${new Date(rt * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : '';
+      return rt ? t('Started {time}', { time: new Date(rt * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) }) : '';
     }
     return '';
   }
@@ -148,9 +148,11 @@
   // A ready game's value, short: "Played today", "Played 3 days ago", "Never played" (also Home's)
   function lastPlayedValue(overview) {
     const rt = Number(overview?.rt_last_time_played) || 0;
-    if (!rt) return 'Never played';
+    if (!rt) return t('Never played');
     const day = SE.day(rt, { recent: true });
-    return `Played ${/^(Today|Yesterday)$/.test(day) ? day.toLowerCase() : day}`;
+    if (day === t('Today')) return t('Played today');
+    if (day === t('Yesterday')) return t('Played yesterday');
+    return t('Played {day}', { day });
   }
 
   // The icon: a glyph, or the spinner

@@ -7,7 +7,7 @@
  * client/dialogs/dialogs.css gives Steam's tooltips (.se-tip), so every tip looks the same.
  */
 ((SE) => {
-  const { C, railMode } = SE;
+  const { C, railMode, t } = SE;
   window.__seHeaderTooltips?.destroy();
   const layer = SE.layer;
 
@@ -37,7 +37,7 @@
     return pageIcons.has(icon) && !isRail;
   };
 
-  const RAIL_LABELS = { profile: 'Profile', community: 'Community' };
+  const RAIL_LABELS = { profile: t('Profile'), community: t('Community') };
 
   const labelFor = (node) =>
     node.getAttribute('data-se-tip') ||
@@ -46,10 +46,10 @@
 
   // Native header buttons whose built-in bottom tooltips are replaced with right-aligned rail tooltips.
   const NATIVE_TIPS = [
-    [`.${C.FocusNavigationRoot_TitleBarControls} .${C.GamepadUIToggle}`, 'Big Picture Mode'],
+    [`.${C.FocusNavigationRoot_TitleBarControls} .${C.GamepadUIToggle}`, t('Big Picture Mode')],
     [
       `.${C.FocusNavigationRoot_TitleBarControls} .${C.AnnouncementsButton}:not(.se-header-action):not(.se-native-header-button)`,
-      'Announcements',
+      t('Announcements'),
     ],
   ];
 
@@ -89,7 +89,7 @@
     }
     const bell = document.querySelector(`.${C.FocusNavigationRoot_TitleBarControls} .${C.NotificationsButton}`);
     // The bell opens on click (client/header/menu/hover.js): hovering it shows its tip
-    if (bell) SE.attr(bell, 'data-se-tip', 'Notifications');
+    if (bell) SE.attr(bell, 'data-se-tip', t('Notifications'));
   }
 
   const CANDIDATES = '.se-menu-icon, .se-header-action, .se-sidebar-tip, [data-se-tip]';

@@ -16,7 +16,7 @@
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
-  const { el, run } = SE;
+  const { el, run, t } = SE;
   const ROWS = [
     [/^privacy/i, 'privacy'],
     [/viewers.? chat/i, 'chat'],
@@ -42,10 +42,10 @@
       const chat = el('div', 'se-bc-chat');
       for (let i = 0; i < 3; i++) chat.append(el('i'));
       const stats = el('div', 'se-bc-stats', '2.4 Mbps ↑');
-      const mic = el('div', 'se-bc-mic', 'Mic');
+      const mic = el('div', 'se-bc-mic', t('Mic'));
       screen.append(chat, stats, mic);
       hero.body.append(screen);
-      hero.title('What viewers see');
+      hero.title(t('What viewers see'));
       return { root: hero.root, hero, screen };
     },
     read(page) {
@@ -58,7 +58,7 @@
       };
     },
     draw(v, s) {
-      v.hero.line(s.off ? 'Broadcasting is off' : s.chat ? 'Your game, their chat where you put it' : 'Your game, without their chat');
+      v.hero.line(s.off ? t('Broadcasting is off') : s.chat ? t('Your game, their chat where you put it') : t('Your game, without their chat'));
       SE.attr(v.screen, 'data-off', s.off ? '' : null);
       SE.attr(v.screen, 'data-chat', s.chat || null);
       SE.attr(v.screen, 'data-mic', s.mic ? '' : null);

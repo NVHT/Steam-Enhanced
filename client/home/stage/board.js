@@ -19,6 +19,7 @@
   const ns = window.__seHomeStageParts;
   if (!ns) return;
   const { live, menuSegment, schedule } = ns;
+  const { t } = SE;
 
 
   /* ---------- The layout ---------- */
@@ -278,9 +279,9 @@
     board.innerHTML =
       '<div class="se-hs-cells"></div>' +
       '<button type="button" class="se-hs-pickbtn se-hs-pages"><span></span></button>' +
-      `<button type="button" class="se-hs-pickbtn se-hs-add" title="Add panels" aria-label="Add panels" aria-haspopup="dialog" aria-expanded="false">${ICON_ADD}</button>` +
-      `<button type="button" class="se-hs-pickbtn se-hs-hide" title="Hide panels" aria-label="Hide panels">${ICON_FOLD}</button>` +
-      `<div class="se-hs-folded"><div class="se-hs-briefs"></div><button type="button" class="se-hs-show">Show panels${ICON_UNFOLD}</button></div>`;
+      `<button type="button" class="se-hs-pickbtn se-hs-add" title="${SE.esc(t('Add panels'))}" aria-label="${SE.esc(t('Add panels'))}" aria-haspopup="dialog" aria-expanded="false">${ICON_ADD}</button>` +
+      `<button type="button" class="se-hs-pickbtn se-hs-hide" title="${SE.esc(t('Hide panels'))}" aria-label="${SE.esc(t('Hide panels'))}">${ICON_FOLD}</button>` +
+      `<div class="se-hs-folded"><div class="se-hs-briefs"></div><button type="button" class="se-hs-show">${SE.esc(t('Show panels'))}${ICON_UNFOLD}</button></div>`;
     cellsEl = board.querySelector('.se-hs-cells');
     pager = board.querySelector('.se-hs-pages');
     // One button, folded or open: the menu it opened stays as a panel added opens the board
@@ -452,10 +453,10 @@
     SE.attr(board, 'data-pages', hide ? null : '');
     if (hide) return;
     pageNames = pages.map((row) => row.cells.map(({ type }) => PANELS[type].name).join(', '));
-    const next = `Next page: ${pageNames[(page + 1) % pageCount]}`;
+    const next = t('Next page: {names}', { names: pageNames[(page + 1) % pageCount] });
     SE.setText(pager.firstElementChild, `${page + 1} / ${pageCount}`);
     SE.attr(pager, 'title', next);
-    SE.attr(pager, 'aria-label', `Page ${page + 1} of ${pageCount}. ${next}`);
+    SE.attr(pager, 'aria-label', t('Page {page} of {pages}. {next}', { page: page + 1, pages: pageCount, next }));
   }
 
   // A right click on it: every page by its panels, the one showing ticked
@@ -493,7 +494,7 @@
     if (!raised) SE.attr(board, 'data-peek', null);
     else if (!board.hasAttribute('data-peek')) SE.attr(board, 'data-peek', '');
     const hide = board.querySelector('.se-hs-hide');
-    const hideLabel = raised ? 'Keep panels open' : 'Hide panels';
+    const hideLabel = raised ? t('Keep panels open') : t('Hide panels');
     if (hide.title !== hideLabel) {
       hide.title = hideLabel;
       hide.setAttribute('aria-label', hideLabel);
@@ -619,7 +620,7 @@
   // mark or a list
   function paintPanelMenu() {
     const p = panelOf(menuType);
-    if (!p) return '<span class="se-hs-empty">This panel isn’t on the board</span>';
+    if (!p) return '<span class="se-hs-empty">' + SE.esc(t('This panel isn’t on the board')) + '</span>';
     const { opts, icons, lists } = PANELS[menuType];
     return Object.entries(opts)
       .map(([k, choices]) => {
@@ -639,11 +640,11 @@
   function panelWidthControl() {
     const p = panelOf(menuType);
     if (!p) return '';
-    return `<div class="se-seg se-hs-mn-widths" role="group" aria-label="Width">${WIDTHS.map((n) => {
+    return `<div class="se-seg se-hs-mn-widths" role="group" aria-label="${SE.esc(t('Width'))}">${WIDTHS.map((n) => {
       const on = p.span === n;
       return (
         `<button type="button" data-set="span" data-val="${n}" aria-pressed="${on}"${on ? ' data-on' : ''} ` +
-        `title="${n} of 12 columns" aria-label="${n} of 12 columns" style="--se-hs-w: ${(n / 12) * 100}%"></button>`
+        `title="${SE.esc(t('{n} of 12 columns', { n }))}" aria-label="${SE.esc(t('{n} of 12 columns', { n }))}" style="--se-hs-w: ${(n / 12) * 100}%"></button>`
       );
     }).join('')}</div>`;
   }
@@ -658,7 +659,7 @@
 
   // The footer's rows: its links, then taking the panel off Home (the Panels menu adds it back)
   function footRows(type) {
-    return linksOf(type).map((link, i) => footRow(`link-${i}`, link.icon, link.name)).join('') + footRow('remove', 'eye-off', 'Remove from Home');
+    return linksOf(type).map((link, i) => footRow(`link-${i}`, link.icon, link.name)).join('') + footRow('remove', 'eye-off', t('Remove from Home'));
   }
 
   function onPanelMenuClick(e) {
@@ -737,9 +738,9 @@
   /** The Home switch's right-click menu: the + shown or not. */
   function openHomeMenu(button) {
     ns.openMenu(button, {
-      label: 'Home',
-      title: 'Home',
-      paint: () => switchRow('add', 'Add panels button', 'plus', boardLayout().add),
+      label: t('Home'),
+      title: t('Home'),
+      paint: () => switchRow('add', t('Add panels button'), 'plus', boardLayout().add),
       onClick(e) {
         if (!e.target.closest('[data-act="switch-add"]')) return;
         saveLayout({ ...boardLayout(), add: !boardLayout().add });
@@ -753,7 +754,7 @@
     menuButton = button;
     ns.openMenu(button, {
       side,
-      label: `${PANELS[type].name} settings`,
+      label: t('{name} settings', { name: PANELS[type].name }),
       title: PANELS[type].name,
       head: panelWidthControl,
       paint: paintPanelMenu,

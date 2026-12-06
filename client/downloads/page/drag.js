@@ -4,7 +4,7 @@
 ((SE) => {
   const ns = window.__seDownloadsParts;
   if (!ns) return;
-  const { C } = SE;
+  const { C, t } = SE;
   const { ITEM, PAGE_SELECTOR, QUEUE, RBD_HANDLE, ROW, ROW_ART, appIdFromArt, clickTarget, handlerOf, mountedNodes, press, setAttr, steamDownloads } = ns;
   const { live } = ns;
 
@@ -36,7 +36,7 @@
           grip = document.createElement('button');
           grip.type = 'button';
           grip.className = 'se-dl-grip';
-          grip.setAttribute('aria-label', 'Drag to reorder');
+          grip.setAttribute('aria-label', t('Drag to reorder'));
           grip.innerHTML = GRIP_ICON;
           grip.addEventListener('pointerdown', startDrag);
           grip.addEventListener('keydown', moveByKey);

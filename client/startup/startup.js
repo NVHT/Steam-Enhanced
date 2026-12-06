@@ -7,7 +7,7 @@
   window.__seStartup?.destroy();
   if (!document.body) return;
 
-  const { C } = SE;
+  const { C, t } = SE;
   const CLS = {
     animatedBg: C.LoginAnimatedBackground,
     china: C.SteamChina,
@@ -86,10 +86,10 @@
 
   // The status screen's title (Steam's own status line is often empty); none on a login screen.
   const HEADINGS = {
-    net: ['Connecting…', ''],
-    server: ['Signing in…', 'The Library opens next, in the main window.'],
-    lib: ['Signed in', 'Opening the Library…'],
-    off: ['Shutting down…', ''],
+    net: [t('Connecting…'), ''],
+    server: [t('Signing in…'), t('The Library opens next, in the main window.')],
+    lib: [t('Signed in'), t('Opening the Library…')],
+    off: [t('Shutting down…'), ''],
   };
 
   /*
@@ -98,21 +98,21 @@
    */
   const stepStates = (phase, account) => {
     const who = account?.name;
-    const signingIn = who ? `Signing in as ${who}…` : 'Signing in…';
+    const signingIn = who ? t('Signing in as {name}…', { name: who }) : t('Signing in…');
     // Each label names its step, a spinner while it runs and a tick once done; the heading
     // says what is happening.
     const net = phase === 'net'
-      ? { state: 'current', fill: 0, text: 'Network' }
-      : { state: 'done', fill: 1, text: 'Network' };
+      ? { state: 'current', fill: 0, text: t('Network') }
+      : { state: 'done', fill: 1, text: t('Network') };
     let server;
     if (phase === 'net') server = { state: 'waiting', fill: 0, text: signingIn };
     else if (phase === 'server') server = { state: 'current', fill: 0, text: signingIn };
-    else if (phase === 'lib') server = { state: 'done', fill: 1, text: who ? `Signed in as ${who}` : 'Signed in' };
-    else if (phase === 'off') server = { state: 'done', fill: 1, text: 'Shutting down' };
-    else server = { state: 'waiting', fill: 0, text: 'Waiting for sign-in' };
+    else if (phase === 'lib') server = { state: 'done', fill: 1, text: who ? t('Signed in as {name}', { name: who }) : t('Signed in') };
+    else if (phase === 'off') server = { state: 'done', fill: 1, text: t('Shutting down') };
+    else server = { state: 'waiting', fill: 0, text: t('Waiting for sign-in') };
     // A failed sign-in: no connection stops at the first step, anything else at the second.
-    if (phase === 'net-failed') return { net: { state: 'failed', fill: 1, text: 'No connection' }, server };
-    if (phase === 'failed') return { net, server: { state: 'failed', fill: 1, text: 'Sign-in failed' } };
+    if (phase === 'net-failed') return { net: { state: 'failed', fill: 1, text: t('No connection') }, server };
+    if (phase === 'failed') return { net, server: { state: 'failed', fill: 1, text: t('Sign-in failed') } };
     return { net, server };
   };
 

@@ -6,7 +6,7 @@
 ((SE) => {
   const ns = window.__seOverlayParts;
   if (!ns) return;
-  const { el } = SE;
+  const { el, t } = SE;
   const { ACH_TABS, VIEWS, achIcon, buildBar, button, fmtPct, formatDate, friendGroups, friendsInGame, friendsPlayedRecently, friendsState, guidesCache, newsCache, recentCache, renderAchievements, renderFriends, renderFriendsView, renderGuides, renderNews, renderNotesView, renderScreenshots, renderToolViews, scheduleRender, screenshotsCache, setText, tierOf } = ns;
   const { live } = ns;
 
@@ -123,7 +123,7 @@
         ...tiers.map(({ tier, unlocked, total }) => {
           const chip = button('se-ov-achl-chip', { achTier: tier.id, seTier: tier.id });
           chip.setAttribute('aria-pressed', String(listState.tier === tier.id));
-          chip.title = `${tier.name}: ${unlocked} of ${total} unlocked`;
+          chip.title = t('{tier}: {unlocked} of {total} unlocked', { tier: tier.name, unlocked, total });
           chip.append(el('i'), el('span', null, tier.name), el('b', null, `${unlocked}/${total}`));
           return chip;
         })
@@ -142,7 +142,7 @@
     part.list.replaceChildren(fragment);
     part.list.scrollTop = 0;
     part.empty.hidden = shown.length > 0;
-    setText(part.empty, query || listState.tier ? 'No achievements match.' : 'Nothing here yet.');
+    setText(part.empty, query || listState.tier ? t('No achievements match.') : t('Nothing here yet.'));
   };
 
   // The wrap's width inside its padding (it pads for clipped effects), kept from a ResizeObserver:

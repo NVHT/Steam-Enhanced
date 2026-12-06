@@ -12,7 +12,7 @@
   const ns = window.__seSettingsParts;
   if (!ns || !SE.downloadFeed) return;
 
-  const { run, el } = SE;
+  const { run, el, t } = SE;
   const feed = SE.downloadFeed;
 
   const ROWS = [[/rates in bits/i, 'bits']];
@@ -39,16 +39,16 @@
 
   const speedText = (bytes, bits) => {
     const value = bits ? bytes * 8 : bytes;
-    const unit = bits ? 'bit/s' : 'B/s';
-    return value >= 1e6 ? `${(value / 1e6).toFixed(1)} M${unit}` : `${Math.round(value / 1e3)} K${unit}`;
+    if (value >= 1e6) return bits ? t('{n} Mbit/s', { n: (value / 1e6).toFixed(1) }) : t('{n} MB/s', { n: (value / 1e6).toFixed(1) });
+    return bits ? t('{n} Kbit/s', { n: Math.round(value / 1e3) }) : t('{n} KB/s', { n: Math.round(value / 1e3) });
   };
 
   function timeText(seconds) {
     if (!(seconds > 0)) return '';
     const minutes = Math.ceil(seconds / 60);
-    if (minutes < 60) return `${minutes} min left`;
+    if (minutes < 60) return t('{n} min left', { n: minutes });
     const hours = Math.floor(minutes / 60);
-    return minutes % 60 ? `${hours} h ${minutes % 60} min left` : `${hours} h left`;
+    return minutes % 60 ? t('{h} h {m} min left', { h: hours, m: minutes % 60 }) : t('{n} h left', { n: hours });
   }
 
   // Subscribed while a view is open; make() can run inside pageView(), before `view` is set
@@ -87,10 +87,10 @@
     draw(v, { bits, dl }) {
       v.hero.setArt(dl?.urls || []);
       v.bar.hidden = !dl;
-      v.hero.title(dl ? dl.name || 'Downloading' : 'Nothing downloading');
+      v.hero.title(dl ? dl.name || t('Downloading') : t('Nothing downloading'));
       v.hero.line(
         dl
-          ? [`${Math.floor(dl.percent)}%`, dl.paused ? 'Paused' : dl.speed ? speedText(dl.speed, bits) : '', dl.paused ? '' : timeText(dl.seconds)]
+          ? [`${Math.floor(dl.percent)}%`, dl.paused ? t('Paused') : dl.speed ? speedText(dl.speed, bits) : '', dl.paused ? '' : timeText(dl.seconds)]
               .filter(Boolean)
               .join(' · ')
           : ''

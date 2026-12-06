@@ -12,7 +12,7 @@
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
-  const { run, el } = SE;
+  const { run, el, t } = SE;
   const ASKED = 16; // recent games asked about
   const SHOWN = 6; // covers in the strip (one row at the page's width)
   const ROWS = [[/^enable steam cloud/i, 'cloud']];
@@ -79,13 +79,13 @@
         SE.attr(game.cover, 'data-off', show && !game.on ? '' : null);
       }
       const count = [...v.games.values()].filter((g) => g.cloud).length;
-      v.hero.title(on ? 'Your saves follow you' : 'Steam Cloud is off');
+      v.hero.title(on ? t('Your saves follow you') : t('Steam Cloud is off'));
       v.hero.line(
         !on
-          ? 'Saves stay on this PC'
+          ? t('Saves stay on this PC')
           : count
-            ? `${count} of your recent games keep their saves in Steam Cloud`
-            : 'Games that support it keep their saves in Steam Cloud'
+            ? t.n(count, '{n} of your recent games keeps its saves in Steam Cloud', '{n} of your recent games keep their saves in Steam Cloud')
+            : t('Games that support it keep their saves in Steam Cloud')
       );
       SE.attr(v.strip, 'data-empty', shown ? null : '');
     },

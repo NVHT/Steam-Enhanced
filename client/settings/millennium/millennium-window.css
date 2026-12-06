@@ -240,7 +240,7 @@ html[data-se-qce] .DialogHeader:not(#se-none) {
 }
 
 html[data-se-qce] .DialogHeader::after {
-  content: 'Applies to every Steam window as you type, and saves on its own';
+  content: var(--se-t-applies-to-every-steam-window-as, 'Applies to every Steam window as you type, and saves on its own');
   display: block;
   margin-top: var(--se-space-half);
   font: 500 var(--se-fs-base)/18px var(--se-font);
@@ -339,7 +339,7 @@ html[data-se-qce] .DialogHeader::after {
 }
 
 .MillenniumQuickCss_CodeEditor .cm-line:only-child:has(> br:only-child)::before {
-  content: '/* Your own CSS goes here, on top of the theme */';
+  content: var(--se-t-your-own-css-goes-here-on, '/* Your own CSS goes here, on top of the theme */');
   position: absolute;
   pointer-events: none;
   color: var(--se-text-faint);

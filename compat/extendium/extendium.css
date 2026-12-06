@@ -170,7 +170,7 @@
 
 /* Empty state, under the header, when no extension is installed and enabled */
 .extendium-toolbar-manager-context-menu .contextMenuContents:not(:has(> .Field)) > .DialogHeader:not(#se-none)::after {
-  content: 'No extensions to show yet. Install one from the Chrome Web Store, or turn one on in the manager.';
+  content: var(--se-t-no-extensions-to-show-yet-install, 'No extensions to show yet. Install one from the Chrome Web Store, or turn one on in the manager.');
   display: block;
   margin-top: var(--se-space-2);
   padding: var(--se-space-3);

@@ -11,6 +11,7 @@
   const ns = window.__seHomeStageParts;
   if (!ns) return;
   const { imgTag, live, ownPanel, paged } = ns;
+  const { t } = SE;
 
   const KEEP_MS = 5000; // the board repaints on every Home change: the items are read at most this often
 
@@ -26,7 +27,7 @@
 
   // The kinds of post its ⋯ menu turns on and off: a live stream counts as an event, any other type
   // as news. By Steam's type alone, which the feed's list has before a post is loaded
-  const KINDS = { updates: 'Updates', releases: 'Releases', sales: 'Sales', events: 'Events', news: 'News' };
+  const KINDS = { updates: t('Updates'), releases: t('Releases'), sales: t('Sales'), events: t('Events'), news: t('News') };
   const kindOf = (type) => {
     const kind = SE.news.TYPE_KIND[type];
     return kind === 'streams' ? 'events' : KINDS[kind] ? kind : 'news';
@@ -114,11 +115,11 @@
     if (!choice) return;
     e.preventDefault();
     e.stopPropagation();
-    const name = it.game || 'this game';
+    const name = it.game || t('this game');
     const rows = [];
-    if (choice.less) rows.push({ label: `Show less from ${name}`, hint: 'Only its release, major updates and DLC', icon: '--se-icon-minus', run: choice.less });
-    if (choice.more) rows.push({ label: `Show more from ${name}`, hint: 'Its posts come sooner', icon: '--se-icon-plus', run: choice.more });
-    if (choice.usual) rows.push({ label: `Show ${name} as usual`, hint: 'No longer less or more', icon: '--se-icon-restore', run: choice.usual });
+    if (choice.less) rows.push({ label: t('Show less from {name}', { name }), hint: t('Only its release, major updates and DLC'), icon: '--se-icon-minus', run: choice.less });
+    if (choice.more) rows.push({ label: t('Show more from {name}', { name }), hint: t('Its posts come sooner'), icon: '--se-icon-plus', run: choice.more });
+    if (choice.usual) rows.push({ label: t('Show {name} as usual', { name }), hint: t('No longer less or more'), icon: '--se-icon-restore', run: choice.usual });
     // From the keyboard's menu key the event may have no pointer: the menu opens on the card
     const r = card.getBoundingClientRect();
     const [x, y] = e.clientX || e.clientY ? [e.clientX, e.clientY] : [r.left, r.bottom];
@@ -150,14 +151,14 @@
     // None loaded of the kinds on: the feed may have some listed
     if (!cards.length) more();
     const none = failed
-      ? "Couldn't load your games' news"
-      : kindsOff().length ? 'No news of the kinds turned on this week' : 'No news from your games this week';
-    const empty = cards.length ? '' : loading ? 'Loading news…' : none;
+      ? t("Couldn't load your games' news")
+      : kindsOff().length ? t('No news of the kinds turned on this week') : t('No news from your games this week');
+    const empty = cards.length ? '' : loading ? t('Loading news…') : none;
     if (empty && empty === entry.empty) return;
     entry.drawn = cards;
     entry.empty = empty;
     if (kept) track.insertAdjacentHTML('beforeend', cards.slice(before.length).join(''));
-    else track.innerHTML = cards.join('') || `<span class="se-hs-empty">${empty}</span>`;
+    else track.innerHTML = cards.join('') || `<span class="se-hs-empty">${SE.esc(empty)}</span>`;
     entry.near = false;
     paged.drawn(entry, (near) => onNear(entry, near));
   }
@@ -165,7 +166,7 @@
   function paintNews(cell) {
     listen();
     const entry = ownPanel(cell, 'se-hs-news se-hs-paged', (el, self) => {
-      el.innerHTML = paged.html("What's New", { prev: 'Newer news', next: 'Older news', back: 'Back to the newest' });
+      el.innerHTML = paged.html(t("What's New"), { prev: t('Newer news'), next: t('Older news'), back: t('Back to the newest') });
       paged.wire(self);
       el.addEventListener('click', (e) => {
         if (paged.onClick(self, e)) return;
@@ -209,7 +210,7 @@
   function settingsLink() {
     const row = steamRow();
     return row && {
-      name: "What's New settings",
+      name: t("What's New settings"),
       icon: 'sliders',
       run: () => row.OpenWhatsNewSettings({ currentTarget: document.body }),
     };
@@ -219,8 +220,8 @@
 
   ns.NEWS_PANELS = {
     whatsnew: {
-      name: "What's New",
-      desc: "Your games' news, as Steam's Home shows it",
+      name: t("What's New"),
+      desc: t("Your games' news, as Steam's Home shows it"),
       span: 4,
       opts: paged.switches(KINDS),
       labels: KINDS,

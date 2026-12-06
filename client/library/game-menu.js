@@ -28,41 +28,41 @@
 ((SE) => {
   const ns = window.__seSteamMenuParts;
   if (!ns) return;
-  const { C, run } = SE;
+  const { C, run, t } = SE;
   const { live } = ns;
 
   // The rows' hint lines (the bar's buttons have none)
   const HINTS = {
-    shortcut: 'Launch it from the desktop',
-    unlist: 'Its files stay on your PC',
-    backup: 'Save a copy to restore later',
-    private: 'Friends won’t see it',
-    cdkeys: 'Activation keys to copy',
-    manage: 'Shortcuts, hide, uninstall',
-    dismiss: 'Stop suggesting it',
-    properties: 'Updates, launch options, DLC',
-    controller: 'Buttons and sticks for this game',
-    dlremove: 'Off the download list',
-    library: 'Its page in the Library',
-    patchnotes: 'What this update changes',
-    workshop: 'Its updated Workshop items',
+    shortcut: t('Launch it from the desktop'),
+    unlist: t('Its files stay on your PC'),
+    backup: t('Save a copy to restore later'),
+    private: t('Friends won’t see it'),
+    cdkeys: t('Activation keys to copy'),
+    manage: t('Shortcuts, hide, uninstall'),
+    dismiss: t('Stop suggesting it'),
+    properties: t('Updates, launch options, DLC'),
+    controller: t('Buttons and sticks for this game'),
+    dlremove: t('Off the download list'),
+    library: t('Its page in the Library'),
+    patchnotes: t('What this update changes'),
+    workshop: t('Its updated Workshop items'),
   };
   // A non-Steam game's Properties has no updates or DLC
-  const SHORTCUT_PROPERTIES = 'Target, launch options, controller';
+  const SHORTCUT_PROPERTIES = t('Target, launch options, controller');
   // Set or Clear custom artwork, by whether the game has its own art now
-  const ARTWORK = { set: 'Your own cover, hero and logo', clear: 'Back to Steam’s art' };
+  const ARTWORK = { set: t('Your own cover, hero and logo'), clear: t('Back to Steam’s art') };
 
   // The bar's buttons, by kind, with their word under the icon (Play's comes from actionOf)
   const BAR = {
     primary: null,
-    favorite: 'Favorite',
-    unfavorite: 'Unfavorite',
-    browse: 'Files',
-    hide: 'Hide',
-    unhide: 'Unhide',
-    uninstall: 'Uninstall',
+    favorite: t('Favorite'),
+    unfavorite: t('Unfavorite'),
+    browse: t('Files'),
+    hide: t('Hide'),
+    unhide: t('Unhide'),
+    uninstall: t('Uninstall'),
   };
-  const ACTION_WORD = { play: 'Play', install: 'Install', stop: 'Stop' };
+  const ACTION_WORD = { play: t('Play'), install: t('Install'), stop: t('Stop') };
 
   /*
    * Manage's rows Steam gives a key: their onSelected is one shared closure (the action's name
@@ -264,7 +264,7 @@
     const minutes = apps.length === 1 ? apps[0].minutes_playtime_forever || 0 : 0;
     if (!minutes) return null;
     const h = minutes / 60;
-    return `${h < 10 ? h.toFixed(1) : Math.round(h).toLocaleString()} h`;
+    return t('{h} h', { h: h < 10 ? h.toFixed(1) : Math.round(h).toLocaleString() });
   }
 
   /* ---------- Layout ---------- */
@@ -414,7 +414,7 @@
     // Collections: the next part's (game-menu-collections.js)
     const picker = ns.gameMenuCollections;
     if (picker) {
-      const coll = own(panel, 'collections', (doc) => ownRow(doc, 'collections', 'Collections', instance, () => picker.open(panel, instance)));
+      const coll = own(panel, 'collections', (doc) => ownRow(doc, 'collections', t('Collections'), instance, () => picker.open(panel, instance)));
       SE.attr(coll, 'data-se-gm-hint', picker.hint(apps));
       keep(coll, container, true);
     }

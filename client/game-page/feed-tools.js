@@ -24,8 +24,8 @@
     live.feedMenu =
       SE.layer.menu(
         [
-          { label: 'View profile', icon: '--se-icon-user', run: () => SE.openPage(url) },
-          { label: 'Copy profile link', icon: '--se-icon-copy', run: () => SE.copy(url) },
+          { label: SE.t('View profile'), icon: '--se-icon-user', run: () => SE.openPage(url) },
+          { label: SE.t('Copy profile link'), icon: '--se-icon-copy', run: () => SE.copy(url) },
         ],
         (w, h) => ({
           left: Math.max(0, Math.min(x, innerWidth - w)),

@@ -43,7 +43,7 @@
 
   const attempt = SE.attempt('Install');
 
-  const { el, setText } = SE;
+  const { el, setText, t } = SE;
 
   const isOurs = SE.inside(`.${OURS}`);
 
@@ -94,16 +94,16 @@
         SE.attr(bar, 'hidden', null);
         SE.cssVar(used, '--w', pct(taken, capacity));
         SE.cssVar(need, '--w', pct(Math.min(required, free), capacity));
-        bar.setAttribute('aria-label', `${bytes(taken)} of ${bytes(capacity)} used`);
-        setText(captionUsed, `${bytes(taken)} of ${bytes(capacity)} used`);
+        bar.setAttribute('aria-label', t('{used} of {total} used', { used: bytes(taken), total: bytes(capacity) }));
+        setText(captionUsed, t('{used} of {total} used', { used: bytes(taken), total: bytes(capacity) }));
       } else {
         SE.attr(bar, 'hidden', '');
         setText(captionUsed, '');
       }
 
       if (free == null) setText(captionAfter, '');
-      else if (fits) setText(captionAfter, `${bytes(free - required)} left after install`);
-      else setText(captionAfter, `Needs ${bytes(required - free)} more`);
+      else if (fits) setText(captionAfter, t('{size} left after install', { size: bytes(free - required) }));
+      else setText(captionAfter, t('Needs {size} more', { size: bytes(required - free) }));
     };
 
     return {

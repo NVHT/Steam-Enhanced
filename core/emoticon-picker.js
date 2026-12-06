@@ -227,7 +227,7 @@
   };
 
   // The pane follows the pointer over the emoticons and keeps the last one when it leaves them
-  const HINT = 'Point at one to see its code';
+  const HINT = SE.t('Point at one to see its code');
   const onOver = (event) => {
     const item = event.target.closest?.(`[${ITEM}]`);
     const foot = event.currentTarget.querySelector(`:scope > .${FOOT}`);
@@ -265,7 +265,7 @@
     if (root.querySelector(`:scope > .${FOOT}`)) return;
     const foot = document.createElement('div');
     foot.className = FOOT;
-    foot.innerHTML = `<img alt="" hidden><div><span>${HINT}</span><span></span></div>`;
+    foot.innerHTML = `<img alt="" hidden><div><span>${SE.esc(HINT)}</span><span></span></div>`;
     foot.firstElementChild.addEventListener('error', onPreviewError);
     root.append(foot);
     root.addEventListener('pointerover', onOver);
@@ -327,7 +327,7 @@
     for (const g of others) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.title = g.name || 'Game';
+      b.title = g.name || SE.t('Game');
       b.setAttribute('aria-label', b.title);
       b.append(SE.art.img([...gameIcons(g.appid), g.art], ''));
       b.addEventListener('click', () => {
@@ -438,7 +438,7 @@
       body.prepend(section);
     }
     const [label, list] = section.children;
-    SE.setText(label, recentTab.getAttribute(TAB_NAME) || 'Recent');
+    SE.setText(label, recentTab.getAttribute(TAB_NAME) || SE.t('Recent'));
     section.hidden = !!root.querySelector(`[${SEARCH}]`)?.value;
     const key = recent.map((e) => e.name).join('|');
     if (section.__seKey === key) return;
@@ -774,7 +774,7 @@
         label.__seIcons = urls.join();
         label.firstElementChild.replaceWith(SE.art.img(urls, ''));
       }
-      SE.setText(label.lastElementChild, g.appid ? g.name || 'Game' : 'Other');
+      SE.setText(label.lastElementChild, g.appid ? g.name || SE.t('Game') : SE.t('Other'));
       label.__seApp = g.appid;
       label.__seLast = g.items.at(-1)[0];
       label.style.order = String(i * 2);

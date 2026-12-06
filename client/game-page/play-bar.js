@@ -235,9 +235,9 @@
       const path = shortcut ? unquote(props.details.strShortcutExe) : '';
       // Steam's Last Played needs a minute of play too; a shorter run still sets the date
       const { nPlaytimeForever: minutes, rtLastTimePlayed: last } = props?.details ?? {};
-      const played = last >= 31536000 ? SE.day(last, { recent: true }) : 'Never';
-      scStat(row, 'played', 'Last played', shortcut && !minutes ? played : '');
-      scStat(row, 'program', 'Program', path.split(/[\\/]/).pop(), path);
+      const played = last >= 31536000 ? SE.day(last, { recent: true }) : SE.t('Never');
+      scStat(row, 'played', SE.t('Last played'), shortcut && !minutes ? played : '');
+      scStat(row, 'program', SE.t('Program'), path.split(/[\\/]/).pop(), path);
     }
   }
 
@@ -305,7 +305,7 @@
         link.addEventListener('click', onMoreNames);
       }
       list.classList.add('se-assoc-collapsed');
-      const labelStr = `and ${hidden} more`;
+      const labelStr = SE.t('and {hidden} more', { hidden });
       if (link.textContent !== labelStr) link.textContent = labelStr;
       if (list.lastElementChild !== link) list.appendChild(link);
     }

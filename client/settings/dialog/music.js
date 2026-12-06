@@ -39,8 +39,8 @@
         strip.append(cover);
       }
       if (albums.length) hero.body.append(strip);
-      hero.title(albums.length ? `${albums.length} ${albums.length === 1 ? 'soundtrack' : 'soundtracks'}` : 'Soundtracks');
-      hero.line(albums.length ? '' : 'Soundtracks you own play here');
+      hero.title(albums.length ? SE.t.n(albums.length, '{n} soundtrack', '{n} soundtracks') : SE.t('Soundtracks'));
+      hero.line(albums.length ? '' : SE.t('Soundtracks you own play here'));
       return { root: hero.root };
     },
     // Nothing of the page's rows: drawn once

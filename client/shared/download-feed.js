@@ -7,12 +7,12 @@
  *   SE.downloadFeed  { overview, items, subscribe(fn) → unsubscribe, queue(fallback), bytesOf(item),
  *                      speed(bytesPerSecond), timeLeft(seconds) }
  *     queue: the games still to come, in queue order (fallback: a list to read while the feed has none)
- *     bytesOf: a queue item's { done, total } download bytes; speed / timeLeft: "12.4 MB/s", "1 min left"
+ *     bytesOf: a queue item's { done, total } download bytes; speed / timeLeft: "12.4 MB/s", "1 min left" (`{ bare }`: "1 min") (`{ bare }`: "1 min")
  */
 ((SE) => {
   window.__seDownloadFeed?.destroy?.();
   const state = (window.__seDownloadFeed = {});
-  const { run } = SE;
+  const { run, t } = SE;
 
   const listeners = new Set();
   let registrations = [];
@@ -37,17 +37,19 @@
 
   function speed(bytesPerSecond) {
     const n = Number(bytesPerSecond) || 0;
-    return n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB/s` : `${Math.round(n / 1e3)} KB/s`;
+    return n >= 1e6 ? t('{n} MB/s', { n: (n / 1e6).toFixed(1) }) : t('{n} KB/s', { n: Math.round(n / 1e3) });
   }
 
-  function timeLeft(seconds) {
+  // `bare`: the time alone ("1 min"), beside a speed that already says it's going
+  function timeLeft(seconds, { bare = false } = {}) {
     if (!(seconds > 0)) return '';
-    if (seconds < 60) return `${Math.ceil(seconds)} s left`;
+    if (seconds < 60) return bare ? t('{n} s', { n: Math.ceil(seconds) }) : t('{n} s left', { n: Math.ceil(seconds) });
     const minutes = Math.ceil(seconds / 60);
-    if (minutes < 60) return `${minutes} min left`;
+    if (minutes < 60) return bare ? t('{n} min', { n: minutes }) : t('{n} min left', { n: minutes });
     const hours = Math.floor(minutes / 60);
     const rest = minutes % 60;
-    return rest ? `${hours} h ${rest} min left` : `${hours} h left`;
+    if (rest) return bare ? t('{h} h {min} min', { h: hours, min: rest }) : t('{h} h {min} min left', { h: hours, min: rest });
+    return bare ? t('{n} h', { n: hours }) : t('{n} h left', { n: hours });
   }
 
   const notify = () => {

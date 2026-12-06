@@ -16,6 +16,7 @@
  */
 ((SE) => {
   window.__seExitGame?.destroy();
+  const { t } = SE;
 
   const OURS = 'se-exitgame';
   const ROOT = 'data-se-exitgame';
@@ -48,8 +49,8 @@
     // CSS draws the buttons' words over Steam's Confirm and Cancel: one name each for screen readers
     const ok = root.querySelector('.DialogFooter .DialogButton.Primary');
     const cancel = root.querySelector('.DialogFooter .DialogButton:not(.Primary)');
-    SE.attr(ok, 'aria-label', 'Exit game');
-    SE.attr(cancel, 'aria-label', 'Keep playing');
+    SE.attr(ok, 'aria-label', t('Exit game'));
+    SE.attr(cancel, 'aria-label', t('Keep playing'));
     const rows = SE.dialogArt.buttonBoxes(ok, cancel);
     // From the overlay it opens in its own window, sized to Steam's smaller dialog; that window's
     // body clears so the card's rounded corners show the overlay (exit-game.css)

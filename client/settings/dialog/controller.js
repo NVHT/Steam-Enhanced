@@ -150,8 +150,8 @@
     ps: ['triangle', 'circle', 'cross', 'square'],
     nintendo: ['X', 'A', 'B', 'Y'],
   };
-  const LAYOUT = { xbox: 'Xbox layout', ps: 'PlayStation layout', nintendo: 'Nintendo layout' };
-  const SWAPPED = { xbox: 'A and B, X and Y swapped', ps: 'Cross and circle, square and triangle swapped', nintendo: 'A and B, X and Y swapped' };
+  const LAYOUT = { xbox: SE.t('Xbox layout'), ps: SE.t('PlayStation layout'), nintendo: SE.t('Nintendo layout') };
+  const SWAPPED = { xbox: SE.t('A and B, X and Y swapped'), ps: SE.t('Cross and circle, square and triangle swapped'), nintendo: SE.t('A and B, X and Y swapped') };
 
   const readDetails = (page, fields) => {
     const rows = switchesRunning(fields, ['SetControllerRumbleSetting', 'SetUseNintendoButtonLayout', 'SetUseUniversalFaceButtonGlyphs']);
@@ -225,7 +225,7 @@
   // ---------- Advanced Settings ----------
 
   // The families, top to bottom, with each one's row as Steam builds it
-  const FAMILIES = ['Xbox', 'PlayStation', 'Switch Pro', 'Generic'];
+  const FAMILIES = ['Xbox', 'PlayStation', 'Switch Pro', SE.t('Generic')];
   const PS_OPTIONS = '0,1,2';
 
   const readAdvanced = (fields) => {
@@ -265,7 +265,7 @@
     };
     const input = node(196, 108, 'Steam Input');
     const out = svg('path', { d: 'M304 64H356', class: 'se-ctl-link' });
-    root.append(...links, out, input, node(356, 80, 'Game'), ...labels);
+    root.append(...links, out, input, node(356, 80, SE.t('Game')), ...labels);
     return { root, links, labels, input, out, key: '' };
   };
 
@@ -288,12 +288,12 @@
     map.out.dataset.state = any ? 'on' : 'off';
   };
 
-  const and = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
+  const and = (names) => (names.length < 2 ? names.join('') : SE.t('{list} and {last}', { list: names.slice(0, -1).join(', '), last: names.at(-1) }));
   const summary = (states) => {
     const on = FAMILIES.filter((_, i) => states[i] === 2);
     const part = FAMILIES.filter((_, i) => states[i] === 1);
-    if (!on.length && !part.length) return 'Off for every controller family';
-    return [on.length && `On for ${and(on)}`, part.length && `${and(part)} in games without support`]
+    if (!on.length && !part.length) return SE.t('Off for every controller family');
+    return [on.length && SE.t('On for {names}', { names: and(on) }), part.length && SE.t('{names} in games without support', { names: and(part) })]
       .filter(Boolean)
       .join(' · ');
   };
@@ -392,22 +392,22 @@
       }
       if (mode === 'list') {
         const { on, off } = state;
-        v.hero.title(on.length ? `${SE.plural(on.length, 'controller')} connected` : 'No controller connected');
-        v.hero.line(off ? `${off} disconnected` : on.length ? '' : 'Plug one in, or pair one over Bluetooth');
+        v.hero.title(on.length ? SE.t.n(on.length, '{n} controller connected', '{n} controllers connected') : SE.t('No controller connected'));
+        v.hero.line(off ? SE.t('{n} disconnected', { n: off }) : on.length ? '' : SE.t('Plug one in, or pair one over Bluetooth'));
         for (const [name, , re] of PIECES) {
           v.art.querySelector(`[data-piece="${name}"]`)?.toggleAttribute('data-lit', on.some((n) => re.test(n)));
         }
       } else if (mode === 'details') {
-        v.hero.title('Buttons as games show them');
+        v.hero.title(SE.t('Buttons as games show them'));
         v.hero.line(
-          [state.swapped ? SWAPPED[state.kind] : LAYOUT[state.kind], state.universal && 'Universal glyphs in Big Picture', state.rumble === false && 'Rumble off']
+          [state.swapped ? SWAPPED[state.kind] : LAYOUT[state.kind], state.universal && SE.t('Universal glyphs in Big Picture'), state.rumble === false && SE.t('Rumble off')]
             .filter(Boolean)
             .join(' · ')
         );
         drawFace(v.face, state);
       } else if (mode === 'add' || mode === 'add-any') {
-        v.hero.title('Connect a controller');
-        v.hero.line(state.puck || 'Plug one in with a USB cable');
+        v.hero.title(SE.t('Connect a controller'));
+        v.hero.line(state.puck || SE.t('Plug one in with a USB cable'));
         markAdd(state.pair, 'seCtlMoved');
         if (state.note) markAdd(state.note, 'seCtlMoved');
         if (state.bluetooth) markAdd(state.bluetooth, 'seCtlBluetooth');

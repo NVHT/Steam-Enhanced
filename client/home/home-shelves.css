@@ -58,15 +58,15 @@
 }
 
 ._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none)._3yGiLsl__NlNYprnB7rt14:is([data-se-hot], :hover)::before {
-  content: "Install";
+  content: var(--se-t-install, "Install");
 }
 
 ._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none)._2PhYbL3_EgtG5edPuoTVtq:is([data-se-hot], :hover)::before {
-  content: "Update";
+  content: var(--se-t-update, "Update");
 }
 
 ._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none)._1_Bo2Ied5s2Od4YKYTOsau:is([data-se-hot], :hover)::before {
-  content: "Play";
+  content: var(--se-t-play, "Play");
 }
 
 /* The boxes Steam keeps hidden around a cover button until hover / focus */
@@ -131,14 +131,14 @@
 /* Hovering the cover: the hover rule with the play bar's, above */
 ._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none):is([data-se-hot], :hover)::after,
 .WYgDg9NyCcMIVuMyZ_NBC:hover ._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none)::after {
-  content: "Install";
+  content: var(--se-t-install, "Install");
   font: 700 var(--se-fs-md)/1 var(--se-font), sans-serif;
   white-space: nowrap;
 }
 
 ._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn][data-se-act="stream"]:not(#se-none):is([data-se-hot], :hover)::after,
 .WYgDg9NyCcMIVuMyZ_NBC:hover ._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn][data-se-act="stream"]:not(#se-none)::after {
-  content: "Stream";
+  content: var(--se-t-stream, "Stream");
 }
 
 /* The shelf picker's Remove shelf (client/home/shelf-picker.js): red, as the theme's other removes,

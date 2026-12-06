@@ -28,7 +28,7 @@
 }
 
 ._2Ho8z58cxQIJljp55uGkdt > ._1dy2s5YuBOYnRrupJmLfRR::before {
-  content: "Arrange shelves";
+  content: var(--se-t-arrange-shelves, "Arrange shelves");
   grid-column: 1;
   grid-row: 1;
   font: 700 var(--se-fs-2xl)/1.3 var(--se-font);
@@ -36,7 +36,7 @@
 }
 
 ._2Ho8z58cxQIJljp55uGkdt > ._1dy2s5YuBOYnRrupJmLfRR::after {
-  content: "Drag a shelf, or move a focused one with the arrow keys.";
+  content: var(--se-t-drag-a-shelf-or-move-a, "Drag a shelf, or move a focused one with the arrow keys.");
   grid-column: 1;
   grid-row: 2;
   font: 400 var(--se-fs-base)/1.4 var(--se-font);

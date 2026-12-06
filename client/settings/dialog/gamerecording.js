@@ -16,7 +16,7 @@
   const ns = window.__seSettingsParts;
   if (!ns) return;
 
-  const { C, el, run } = SE;
+  const { C, el, run, t } = SE;
   const MODES = ['off', 'background', 'manual'];
 
   ns.pageView({
@@ -30,7 +30,7 @@
       const track = el('div', 'se-rec-track');
       track.append(el('span', 'se-rec-kept'), el('span', 'se-rec-clip'));
       const from = el('span', 'se-rec-from');
-      line.append(from, track, el('span', 'se-rec-now', 'Now'));
+      line.append(from, track, el('span', 'se-rec-now', t('Now')));
       hero.body.append(line);
       return { root: hero.root, hero, line, from };
     },
@@ -47,16 +47,16 @@
     },
     draw(v, s) {
       v.line.dataset.mode = s.mode;
-      v.from.textContent = s.minutes ? `${s.minutes} min ago` : '';
+      v.from.textContent = s.minutes ? t('{n} min ago', { n: s.minutes }) : '';
       if (s.mode === 'background') {
-        v.hero.title('Recording in the background');
-        v.hero.line(s.minutes ? `Keeps the last ${s.minutes} minutes, ready to clip` : 'Keeps your recent play, ready to clip');
+        v.hero.title(t('Recording in the background'));
+        v.hero.line(s.minutes ? t('Keeps the last {n} minutes, ready to clip', { n: s.minutes }) : t('Keeps your recent play, ready to clip'));
       } else if (s.mode === 'manual') {
-        v.hero.title('Recording when you ask');
-        v.hero.line(s.key ? `Press ${s.key} in a game to start and stop` : 'Start and stop it in a game');
+        v.hero.title(t('Recording when you ask'));
+        v.hero.line(s.key ? t('Press {key} in a game to start and stop', { key: s.key }) : t('Start and stop it in a game'));
       } else {
-        v.hero.title('Not recording');
-        v.hero.line("Steam won't record your games");
+        v.hero.title(t('Not recording'));
+        v.hero.line(t("Steam won't record your games"));
       }
     },
   });

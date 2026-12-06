@@ -39,13 +39,17 @@
 
   // A page at a time: Previous, "2 of 5", Next; hidden for one page, an arrow off at its end
   parts.pager = {
-    html: () =>
-      `<div class="se-mpager" role="group" aria-label="Pages"><button type="button" data-step="-1" aria-label="Previous page">${parts.icon('prev')}</button>` +
-      `<span aria-live="polite"></span><button type="button" data-step="1" aria-label="Next page">${parts.icon('next')}</button></div>`,
+    html: () => {
+      const { esc, t } = window.__se;
+      return (
+        `<div class="se-mpager" role="group" aria-label="${esc(t('Pages'))}"><button type="button" data-step="-1" aria-label="${esc(t('Previous page'))}">${parts.icon('prev')}</button>` +
+        `<span aria-live="polite"></span><button type="button" data-step="1" aria-label="${esc(t('Next page'))}">${parts.icon('next')}</button></div>`
+      );
+    },
     paint(pager, page, pages) {
       if (pages > 1) pager.removeAttribute('hidden');
       else pager.setAttribute('hidden', '');
-      const words = `${page + 1} of ${pages}`;
+      const words = window.__se.t('{page} of {pages}', { page: page + 1, pages });
       const count = pager.querySelector('span');
       if (count.textContent !== words) count.textContent = words;
       pager.querySelector('[data-step="-1"]').disabled = page === 0;

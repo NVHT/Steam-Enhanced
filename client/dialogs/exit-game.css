@@ -59,11 +59,11 @@ html[data-se-exitgame-window] body:not(#se-none) {
 
 /* Empty alt text: each button's aria-label carries its name (exit-game.js) */
 [data-se-exitgame] .DialogFooter .DialogButton:not(.Primary)::after {
-  content: 'Keep playing' / '';
+  content: var(--se-t-keep-playing, 'Keep playing') / '';
 }
 
 [data-se-exitgame] .DialogFooter .DialogButton.Primary::after {
-  content: 'Exit game' / '';
+  content: var(--se-t-exit-game, 'Exit game') / '';
 }
 
 /* Exit last; its red is the dialogs' danger Primary (client/dialogs/dialogs.css) */

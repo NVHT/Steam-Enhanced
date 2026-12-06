@@ -20,7 +20,7 @@
 ((SE) => {
   const ns = window.__seSteamMenuParts;
   if (!ns?.libraryMenus) return;
-  const { run } = SE;
+  const { run, t } = SE;
   const { live } = ns;
   const { add, layoutRows, source, kindByName, own, ownRow, divider, keep } = ns.libraryMenus;
 
@@ -42,24 +42,24 @@
   const OWN = new Set(['removeupdate', 'fewer', 'more', 'allcollections', 'gotocollection', 'unhideall', 'unhideone', 'removefromcollection']);
 
   const HINTS = {
-    details: 'Its page in your library',
-    removeupdate: 'Take it off your Home',
-    fewer: 'Fewer of its updates on Home',
-    more: 'More of its updates on Home',
-    homesettings: 'What Home shows you',
-    gotocollection: 'Open it in your library',
-    allcollections: 'Every collection, side by side',
-    unhideall: 'Suggest every dismissed game again',
-    unhideone: 'Suggest it again',
-    removefromcollection: 'The game stays in your library',
-    heroset: 'A picture of your own behind the game',
-    heroclear: 'Back to Steam’s background',
-    logoset: 'Your own logo over the art',
-    logoclear: 'Back to Steam’s logo',
-    logoedit: 'Move and size the logo',
-    logoreset: 'Back to where Steam puts it',
-    artworkset: 'Your own cover for the game',
-    artworkclear: 'Back to Steam’s cover',
+    details: t('Its page in your library'),
+    removeupdate: t('Take it off your Home'),
+    fewer: t('Fewer of its updates on Home'),
+    more: t('More of its updates on Home'),
+    homesettings: t('What Home shows you'),
+    gotocollection: t('Open it in your library'),
+    allcollections: t('Every collection, side by side'),
+    unhideall: t('Suggest every dismissed game again'),
+    unhideone: t('Suggest it again'),
+    removefromcollection: t('The game stays in your library'),
+    heroset: t('A picture of your own behind the game'),
+    heroclear: t('Back to Steam’s background'),
+    logoset: t('Your own logo over the art'),
+    logoclear: t('Back to Steam’s logo'),
+    logoedit: t('Move and size the logo'),
+    logoreset: t('Back to where Steam puts it'),
+    artworkset: t('Your own cover for the game'),
+    artworkclear: t('Back to Steam’s cover'),
   };
 
   // The art menus' rows, by Steam's localized name -> kind (set and clear apart: their hints differ)
@@ -118,8 +118,8 @@
       SE.attr(node, 'data-se-gm-hint', hint);
       keep(node, laid.container, true);
     };
-    row('logofree', 'Move the logo', 'Anywhere over the art', () => page.editLogo(), state.canEdit);
-    row('logofreereset', 'Back to the default place', 'Centred near the art’s foot', () => page.resetLogo(),
+    row('logofree', t('Move the logo'), t('Anywhere over the art'), () => page.editLogo(), state.canEdit);
+    row('logofreereset', t('Back to the default place'), t('Centred near the art’s foot'), () => page.resetLogo(),
       state.canEdit && state.placed);
   }
 

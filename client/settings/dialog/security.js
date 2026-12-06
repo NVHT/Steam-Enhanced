@@ -20,9 +20,9 @@
   const PRIVATE = 'data-se-private';
   const DANGER = 'data-se-danger';
   const STATES = {
-    app: ['Protected', 'Steam Guard'],
-    email: ['Partly protected', 'Steam Guard'],
-    off: ['Not protected', 'Steam Guard is off'],
+    app: [SE.t('Protected'), 'Steam Guard'],
+    email: [SE.t('Partly protected'), 'Steam Guard'],
+    off: [SE.t('Not protected'), SE.t('Steam Guard is off')],
   };
   // Deauthorize all devices, the same in every language: the last row of Steam Guard's section
   // (Steam Guard, Backup Codes with two-factor, Deauthorize), absent when Steam Guard is off and

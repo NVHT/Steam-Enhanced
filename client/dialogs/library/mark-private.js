@@ -21,6 +21,7 @@
  */
 ((SE) => {
   window.__seMarkPrivate?.destroy();
+  const { t } = SE;
 
   const OURS = 'se-private';
   const ROOT = 'data-se-private';
@@ -31,14 +32,14 @@
 
   // [icon token, text]: what others stop seeing, and what stays
   const HIDDEN = [
-    ['--se-icon-eye-off', 'Ownership'],
-    ['--se-icon-play', 'In-game status'],
-    ['--se-icon-activity', 'Playtime and activity'],
+    ['--se-icon-eye-off', t('Ownership')],
+    ['--se-icon-play', t('In-game status')],
+    ['--se-icon-activity', t('Playtime and activity')],
   ];
   const KEPT = [
-    ['--se-icon-grid', 'In your library'],
-    ['--se-icon-badge', 'Saves and achievements'],
-    ['--se-icon-restore', 'Undo from the game menu'],
+    ['--se-icon-grid', t('In your library')],
+    ['--se-icon-badge', t('Saves and achievements')],
+    ['--se-icon-restore', t('Undo from the game menu')],
   ];
 
   const attempt = SE.attempt('Mark as private');
@@ -77,10 +78,14 @@
     const game = el('div', `${OURS}-game`);
     const stack = SE.dialogArt.capsules(games.map((g) => g.appid));
     const single = games.length === 1;
-    const name = el('div', `${OURS}-name se-dialog-name`, single ? games[0].name : SE.dialogArt.count(games.length, 'game', 'games'));
+    const name = el('div', `${OURS}-name se-dialog-name`, single ? games[0].name : t.n(games.length, '{n} game', '{n} games', { n: games.length.toLocaleString() }));
     // Several: the first two names, then how many more (all of them in the tooltip)
-    const what = single ? 'Hidden everywhere outside your library' : SE.dialogArt.names(games.map((g) => g.name));
-    const sub = el('div', `${OURS}-sub`, dlc ? `${what} · ${single ? 'with its' : 'with their'} ${dlc.toLocaleString()} DLC` : what);
+    const what = single ? t('Hidden everywhere outside your library') : SE.dialogArt.names(games.map((g) => g.name));
+    const dlcVars = { what, n: dlc.toLocaleString() };
+    const withDlc = single
+      ? t.n(dlc, '{what} · with its {n} DLC', '{what} · with its {n} DLC', dlcVars)
+      : t.n(dlc, '{what} · with their {n} DLC', '{what} · with their {n} DLC', dlcVars);
+    const sub = el('div', `${OURS}-sub`, dlc ? withDlc : what);
     sub.title = single ? sub.textContent : games.map((g) => g.name).join('\n');
     game.append(stack, name, sub);
     return game;
@@ -101,7 +106,7 @@
   const buildBody = (apps) => {
     const body = el('div', `${OURS} ${OURS}-body`);
     const cards = el('div', `${OURS}-cards`);
-    cards.append(buildCard('Hidden from others', HIDDEN), buildCard('Still yours', KEPT));
+    cards.append(buildCard(t('Hidden from others'), HIDDEN), buildCard(t('Still yours'), KEPT));
     body.append(buildGame(apps), cards);
     return body;
   };

@@ -136,7 +136,7 @@
 
 /* The field's label, as every dialog's (dialogs.css .DialogLabel) */
 [data-se-friend="nickname"] .friend.editNickname .asNickName::before {
-  content: "Nickname";
+  content: var(--se-t-nickname, "Nickname");
   display: block;
   margin: 0 0 var(--se-space-2);
   font: var(--se-label-font);

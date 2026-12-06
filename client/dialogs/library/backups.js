@@ -57,7 +57,7 @@
 
   const attempt = SE.attempt('Backups');
 
-  const { el, setText } = SE;
+  const { el, setText, t } = SE;
 
   const { icon, setIcon } = SE.icons(ICONS);
 
@@ -105,7 +105,7 @@
 
   const overviewOf = (appid) => attempt(() => SE.appStore()?.GetAppOverviewByAppID(appid), null);
 
-  const appName = (appid) => overviewOf(appid)?.display_name || `App ${appid}`;
+  const appName = (appid) => overviewOf(appid)?.display_name || t('App {id}', { id: appid });
 
   /* Game names from Restore's strName: an array, or a string Steam joined */
   const gameNames = (value) => {
@@ -162,7 +162,7 @@
           setText(sub, parent);
         } else {
           setIcon(glyph, 'folderEmpty');
-          setText(title, 'No folder selected');
+          setText(title, t('No folder selected'));
           setText(sub, hint);
         }
       },
@@ -199,7 +199,7 @@
     /* Backup: the games it covers, before the folder label */
     const apps = el('div', `${OURS} ${OURS}-games ${OURS}-apps`);
     apps.setAttribute('role', 'list');
-    apps.setAttribute('aria-label', 'Games');
+    apps.setAttribute('aria-label', t('Games'));
 
     /* Backup: progress line under Steam's bar */
     const meta = el('div', `${OURS} ${OURS}-progress`);
@@ -220,7 +220,7 @@
       SE.attr(root, STEP, step);
       SE.attr(root, PICKED, state.strFolder ? '' : null);
 
-      syncCard('Steam creates the backup files in this folder', state.strFolder);
+      syncCard(t('Steam creates the backup files in this folder'), state.strFolder);
 
       const ids = Array.isArray(props?.apps) ? props.apps : [];
       // "Choose a directory…", the folder card's sibling while the card is mounted
@@ -244,9 +244,9 @@
         if (meta.parentElement !== holder) holder.append(meta);
         const done = Number(state.progress?.strBytesProcessed) || 0;
         const total = Number(state.progress?.strBytesToProcess) || 0;
-        setText(percent, total > 0 ? `${Math.floor((done * 100) / total)}%` : 'Preparing…');
-        setText(bytes, total > 0 ? `${formatBytes(done)} of ${formatBytes(total)}` : '');
-        setText(count, ids.length > 1 ? `Game ${Math.min(state.iCurrentApp + 1, ids.length)} of ${ids.length}` : '');
+        setText(percent, total > 0 ? `${Math.floor((done * 100) / total)}%` : t('Preparing…'));
+        setText(bytes, total > 0 ? t('{done} of {total}', { done: formatBytes(done), total: formatBytes(total) }) : '');
+        setText(count, ids.length > 1 ? t('Game {n} of {total}', { n: Math.min(state.iCurrentApp + 1, ids.length), total: ids.length }) : '');
       } else {
         meta.remove();
       }
@@ -255,7 +255,7 @@
     const updateRestore = (instance) => {
       const { state } = instance;
       SE.attr(root, PICKED, state.strFolder ? '' : null);
-      syncCard('Pick the folder that holds the backup’s sku.sis file', state.strFolder);
+      syncCard(t('Pick the folder that holds the backup’s sku.sis file'), state.strFolder);
 
       const holder = root.querySelector(C.found)?.parentElement;
       const names = gameNames(state.strName);

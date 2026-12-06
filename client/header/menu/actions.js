@@ -14,6 +14,7 @@
   const ns = window.__seSteamMenuParts;
   if (!ns) return;
   const { configurations, heading } = ns;
+  const { t } = SE;
   const { live } = ns;
 
   const h = (...args) => live.api.React.createElement(...args);
@@ -73,43 +74,43 @@
   let lists = null;
   const itemLists = () => (lists ??= {
     steam: [
-      row({ name: '#Menu_About', dialog: 'AboutSteam' }, { hint: 'Version and credits', icon: '--se-icon-info' }),
+      row({ name: '#Menu_About', dialog: 'AboutSteam' }, { hint: t('Version and credits'), icon: '--se-icon-info' }),
       row(
         { name: '#Menu_CheckForSteamUpdates', dialog: 'CheckForUpdates' },
-        { label: 'Check for Updates', hint: 'Get the latest client', icon: '--se-icon-install' }
+        { label: t('Check for Updates'), hint: t('Get the latest client'), icon: '--se-icon-install' }
       ),
       row(
         // The theme's settings window (client/settings/theme/), as the rail's Settings menu opens it
         { name: 'se-theme-settings', onClick: () => window.__seThemeSettings?.open() },
-        { label: 'Theme settings', hint: 'Look, startup, toasts, web pages', icon: '--se-icon-sliders', keys: 'Ctrl+Shift+`' }
+        { label: t('Theme settings'), hint: t('Look, startup, toasts, web pages'), icon: '--se-icon-sliders', keys: 'Ctrl+Shift+`' }
       ),
     ],
     client: [
       row(
         { name: '#Menu_BigPictureMode', steamURL: 'steam://open/bigpicture' },
-        { label: 'Big Picture Mode', hint: 'TV and controller mode', icon: '--se-icon-tv' }
+        { label: t('Big Picture Mode'), hint: t('TV and controller mode'), icon: '--se-icon-tv' }
       ),
       row(
         // The action and its shortcut, and Reload UI's: client/header/header-shortcuts.js
         { name: 'se-restart', onClick: () => SE.restartSteam() },
-        { label: 'Restart Steam', hint: 'Close and reopen Steam', icon: '--se-icon-restart', keys: 'Ctrl+Shift+R' }
+        { label: t('Restart Steam'), hint: t('Close and reopen Steam'), icon: '--se-icon-restart', keys: 'Ctrl+Shift+R' }
       ),
       row(
         { name: 'se-reload', onClick: () => SE.reloadUI() },
-        { label: 'Reload UI', hint: 'Refresh the interface', icon: '--se-icon-refresh', keys: 'Ctrl+R' }
+        { label: t('Reload UI'), hint: t('Refresh the interface'), icon: '--se-icon-refresh', keys: 'Ctrl+R' }
       ),
     ],
     exit: [
-      row({ name: '#Menu_Exit', steamURL: 'steam://exit' }, { hint: 'Quit Steam', icon: '--se-icon-power' }),
+      row({ name: '#Menu_Exit', steamURL: 'steam://exit' }, { hint: t('Quit Steam'), icon: '--se-icon-power' }),
     ],
   });
 
   // Help's rows, from Steam's own Help items (their names, dialogs and which ones show)
   const HELP_ROWS = {
-    '#Menu_Support': { hint: 'Get help with an issue', icon: '--se-icon-help' },
-    '#Menu_SystemInfo': { hint: "Your PC's hardware", icon: '--se-icon-cpu' },
-    '#Menu_SystemReport': { hint: 'Logs for troubleshooting', icon: '--se-icon-report' },
-    '#Menu_SRSI_Diagnostics': { hint: 'Runtime diagnostics', icon: '--se-icon-cpu' },
+    '#Menu_Support': { hint: t('Get help with an issue'), icon: '--se-icon-help' },
+    '#Menu_SystemInfo': { hint: t("Your PC's hardware"), icon: '--se-icon-cpu' },
+    '#Menu_SystemReport': { hint: t('Logs for troubleshooting'), icon: '--se-icon-report' },
+    '#Menu_SRSI_Diagnostics': { hint: t('Runtime diagnostics'), icon: '--se-icon-cpu' },
   };
   // Legal's rows: one line each (an icon and Steam's name), in the submenu's own window
   const LEGAL_ROWS = {
@@ -137,9 +138,9 @@
       { 'data-se-steam-menu': '', style: { display: 'contents' } },
       heading('Steam'),
       h(live.api.MenuItems, { menuItems: steam }),
-      heading('Client', true),
+      heading(t('Client'), true),
       h(live.api.MenuItems, { menuItems: client }),
-      heading('Help', true),
+      heading(t('Help'), true),
       h(live.api.MenuItems, { menuItems: helpItems }),
       legalItems.length > 0 &&
         live.api.SubMenu &&
@@ -152,8 +153,8 @@
             h(
               'span',
               { className: 'se-sm-text' },
-              h('span', { className: 'se-sm-label' }, 'Legal'),
-              h('span', { className: 'se-sm-hint' }, 'Privacy, terms, agreement')
+              h('span', { className: 'se-sm-label' }, t('Legal')),
+              h('span', { className: 'se-sm-hint' }, t('Privacy, terms, agreement'))
             )
           ),
           children: h(live.api.MenuItems, { menuItems: legalItems }),

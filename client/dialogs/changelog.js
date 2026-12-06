@@ -12,6 +12,7 @@
  */
 ((SE) => {
   window.__seChangelog?.destroy();
+  const { t } = SE;
   const SEEN = 'se-changelog-seen';
   // Raise to recommend the reset again with an update (se-settings-reset-asked keeps the last asked)
   const RESET_ASK = 1;
@@ -74,7 +75,7 @@
     const titles = make('div', 'se-chlog-titles');
     const title = make('h2', 'se-chlog-title', `Steam Enhanced ${entry.version}`);
     title.id = 'se-chlog-title';
-    titles.append(make('div', 'se-chlog-eyebrow', "What's new"), title);
+    titles.append(make('div', 'se-chlog-eyebrow', t("What's new")), title);
     head.append(mark, titles);
     if (entry.date) head.append(make('span', 'se-chlog-date', entry.date));
     box.setAttribute('aria-labelledby', title.id);
@@ -98,12 +99,12 @@
     }
 
     const foot = make('footer', 'se-chlog-foot');
-    const full = make('button', 'se-chlog-full', 'Full changelog');
+    const full = make('button', 'se-chlog-full', t('Full changelog'));
     full.type = 'button';
     full.addEventListener('click', () => {
       SE.steamCall('System', 'OpenInSystemBrowser', `${FULL}#v${entry.version.replace(/\./g, '-')}`);
     });
-    const ok = make('button', 'se-chlog-ok', 'Got it');
+    const ok = make('button', 'se-chlog-ok', t('Got it'));
     ok.type = 'button';
     ok.addEventListener('click', close);
     foot.append(full, ok);
@@ -118,14 +119,14 @@
     const card = SE.el('div', 'se-chlog-reset');
     const text = SE.el('div', 'se-chlog-reset-text');
     text.append(
-      SE.el('strong', '', 'Reset your theme settings?'),
-      SE.el('span', '', 'This update works best from the defaults. Home, the dock and your other choices stay.'),
+      SE.el('strong', '', t('Reset your theme settings?')),
+      SE.el('span', '', t('This update works best from the defaults. Home, the dock and your other choices stay.')),
     );
-    const button = SE.el('button', 'se-chlog-full se-chlog-reset-btn', 'Reset settings');
+    const button = SE.el('button', 'se-chlog-full se-chlog-reset-btn', t('Reset settings'));
     button.type = 'button';
     button.addEventListener('click', () => {
       SE.settings?.reset(SE.settings.changedKeys());
-      button.textContent = 'Settings reset';
+      button.textContent = t('Settings reset');
       button.disabled = true;
     });
     card.append(text, button);

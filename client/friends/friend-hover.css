@@ -48,7 +48,7 @@ body[data-se-playing-card] .FriendStatusHover:not([data-se-fh-own]) {
 }
 
 [data-se-fh]::before {
-  content: 'Playing now';
+  content: var(--se-t-playing-now, 'Playing now');
   padding: var(--se-space-half) var(--se-space-1) var(--se-space-1);
   font: var(--se-label-font);
   letter-spacing: var(--se-label-spacing);

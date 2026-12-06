@@ -17,7 +17,7 @@
 ((SE) => {
   window.__seGroupSettings?.destroy();
 
-  const { run } = SE;
+  const { run, t } = SE;
   const ROOT = 'data-se-groupset';
   const OURS = 'se-gs';
 
@@ -31,11 +31,10 @@
   function timeLeft(unixSeconds) {
     const secs = unixSeconds - Date.now() / 1000;
     if (secs > FAR_SECS) return '';
-    if (secs <= 0) return 'Expired';
-    if (secs < 3600) return `in ${Math.max(1, Math.round(secs / 60))} min`;
-    if (secs < 86400) return `in ${Math.round(secs / 3600)} hr`;
-    const days = Math.round(secs / 86400);
-    return `in ${days} ${days === 1 ? 'day' : 'days'}`;
+    if (secs <= 0) return t('Expired');
+    if (secs < 3600) return t.n(Math.max(1, Math.round(secs / 60)), 'in {n} min', 'in {n} min');
+    if (secs < 86400) return t.n(Math.round(secs / 3600), 'in {n} hr', 'in {n} hr');
+    return t.n(Math.round(secs / 86400), 'in {n} day', 'in {n} days');
   }
 
   // Invite Links: each row its time left and a Copy button before Delete
@@ -58,7 +57,7 @@
       // The theme's copy button (SE.copyButton), filled to sit beside Delete
       const copy = SE.copyButton({
         text: () => row.querySelector('.inviteURLLink')?.value || '',
-        label: 'Copy link',
+        label: t('Copy link'),
         doc,
         win: doc.defaultView,
       });

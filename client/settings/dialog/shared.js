@@ -65,35 +65,35 @@
   const PROPS_SIZE = { w: 1040, h: 840 };
 
   const PAGES = [
-    ['Account', 'account', 'Your profile, wallet and how others find you'],
-    ['Friends & Chat', 'friendsic', 'How your friends list and chats look and behave'],
-    ['Family', 'family', 'Library sharing, parental controls and purchase requests'],
-    ['Security', 'security', 'Sign-in, Steam Guard and devices'],
-    ['Notifications', 'notify', 'Toasts, sounds and where Steam reaches you'],
-    ['Interface', 'interface', 'Language, start-up and how Steam looks'],
-    ['Store', 'storeic', 'What the store shows you'],
-    ['Library', 'libic', 'Size, performance and what the list shows'],
-    ['Downloads', 'dl', 'Region, speed, updates and shaders'],
-    ['Storage', 'storage', 'Drives and what is installed on them'],
-    ['Cloud', 'cloud', 'Saves and screenshots'],
-    ['In Game', 'ingame', 'The Steam Overlay, performance monitor and screenshots'],
-    ['Accessibility', 'access', 'Size, contrast and motion'],
-    ['Controller', 'controller', 'Connected controllers and setup'],
-    ['Game Recording', 'rec', 'Record gameplay in the background or on demand'],
-    ['Voice', 'voice', 'Microphone, speakers and transmission'],
-    ['Remote Play', 'remote', 'Stream games between your devices'],
-    ['Broadcast', 'broadcast', 'Let friends watch you play'],
-    ['Music', 'music', 'Soundtrack playback in Steam'],
+    ['Account', 'account', SE.t('Your profile, wallet and how others find you')],
+    ['Friends & Chat', 'friendsic', SE.t('How your friends list and chats look and behave')],
+    ['Family', 'family', SE.t('Library sharing, parental controls and purchase requests')],
+    ['Security', 'security', SE.t('Sign-in, Steam Guard and devices')],
+    ['Notifications', 'notify', SE.t('Toasts, sounds and where Steam reaches you')],
+    ['Interface', 'interface', SE.t('Language, start-up and how Steam looks')],
+    ['Store', 'storeic', SE.t('What the store shows you')],
+    ['Library', 'libic', SE.t('Size, performance and what the list shows')],
+    ['Downloads', 'dl', SE.t('Region, speed, updates and shaders')],
+    ['Storage', 'storage', SE.t('Drives and what is installed on them')],
+    ['Cloud', 'cloud', SE.t('Saves and screenshots')],
+    ['In Game', 'ingame', SE.t('The Steam Overlay, performance monitor and screenshots')],
+    ['Accessibility', 'access', SE.t('Size, contrast and motion')],
+    ['Controller', 'controller', SE.t('Connected controllers and setup')],
+    ['Game Recording', 'rec', SE.t('Record gameplay in the background or on demand')],
+    ['Voice', 'voice', SE.t('Microphone, speakers and transmission')],
+    ['Remote Play', 'remote', SE.t('Stream games between your devices')],
+    ['Broadcast', 'broadcast', SE.t('Let friends watch you play')],
+    ['Music', 'music', SE.t('Soundtrack playback in Steam')],
   ];
   const BY_NAME = new Map(PAGES.map((p) => [p[0].toLowerCase(), p]));
 
   const MILL_PAGES = [
-    ['General', 'mgeneral', 'How Millennium starts, updates and loads themes', 'general'],
-    ['Themes', 'mthemes', 'Change how Steam looks. One theme runs at a time.', 'themes'],
-    ['Quick CSS', 'mcss', 'Your own tweaks, on top of the theme, in every Steam window as you type', 'quickcss'],
-    ['Plugins', 'mplugins', 'Turn plugins on or off; changes apply after you save', 'plugins'],
-    ['Updates', 'mupdates', 'Millennium, theme and plugin updates', 'updates'],
-    ['Logs', 'mlogs', 'What Millennium and its plugins report', 'logs'],
+    ['General', 'mgeneral', SE.t('How Millennium starts, updates and loads themes'), 'general'],
+    ['Themes', 'mthemes', SE.t('Change how Steam looks. One theme runs at a time.'), 'themes'],
+    ['Quick CSS', 'mcss', SE.t('Your own tweaks, on top of the theme, in every Steam window as you type'), 'quickcss'],
+    ['Plugins', 'mplugins', SE.t('Turn plugins on or off; changes apply after you save'), 'plugins'],
+    ['Updates', 'mupdates', SE.t('Millennium, theme and plugin updates'), 'updates'],
+    ['Logs', 'mlogs', SE.t('What Millennium and its plugins report'), 'logs'],
   ];
   /*
    * Pages plugins add to the Millennium sidebar that the theme designs (compat/), in the same
@@ -101,12 +101,12 @@
    * which a plugin that isn't installed would break.
    */
   const MILL_PLUGIN_PAGES = [
-    ['Brew Hub', 'mbrewhub', 'Themes and plugins from the community, ready to install', 'brewhub'],
+    ['Brew Hub', 'mbrewhub', SE.t('Themes and plugins from the community, ready to install'), 'brewhub'],
   ];
   const MILL_BY_NAME = new Map([...MILL_PAGES, ...MILL_PLUGIN_PAGES].map((p) => [p[0].toLowerCase(), p]));
   const MILL_BY_KEY = new Map([...MILL_PAGES, ...MILL_PLUGIN_PAGES].map((p) => [p[3], p]));
-  const MILL_GROUPS = ['Customize', 'Maintain'];
-  const GROUPS = ['Account', 'Steam', 'Devices & media'];
+  const MILL_GROUPS = [SE.t('Customize'), SE.t('Maintain')];
+  const GROUPS = [SE.t('Account'), 'Steam', SE.t('Devices & media')];
 
   const ROW_ICONS = [
     [/^family view/i, 'security'],
@@ -136,13 +136,13 @@
   ];
 
   const PRE_LABELS = [
-    [/^friend code/i, 'Account'],
-    [/^account name/i, 'Sign-in'],
-    [/^append nicknames/i, 'Friends list'],
-    [/^family view/i, 'Restrictions'],
-    [/^voice transmission type/i, 'Transmission'],
-    [/^pause music when starting/i, 'Playback'],
-    [/^download high quality audio/i, 'Downloads'],
+    [/^friend code/i, SE.t('Account')],
+    [/^account name/i, SE.t('Sign-in')],
+    [/^append nicknames/i, SE.t('Friends list')],
+    [/^family view/i, SE.t('Restrictions')],
+    [/^voice transmission type/i, SE.t('Transmission')],
+    [/^pause music when starting/i, SE.t('Playback')],
+    [/^download high quality audio/i, SE.t('Downloads')],
   ];
 
   const text = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim();
@@ -163,9 +163,9 @@
   // Steam draws a connected controller's icon inside its name (no CSS-module key in core's map).
   const CONTROLLER_ICON = `:is(.${C.ControllerLabel}, .${C.DongleLabel}, .${C.DisconnectedControllerLabel}) > .${C.AllControllersContainer_Icon}`;
   const TILE_SUBS = {
-    'add a non-steam game': 'Shortcuts to other programs',
-    'activate a product': 'Enter a product code',
-    'browse the steam store': 'Find something new',
+    'add a non-steam game': SE.t('Shortcuts to other programs'),
+    'activate a product': SE.t('Enter a product code'),
+    'browse the steam store': SE.t('Find something new'),
   };
   /* ---------- Page views: a theme part over a Steam page, redrawn from its rows ---------- */
 

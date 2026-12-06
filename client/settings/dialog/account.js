@@ -69,7 +69,7 @@
     // The wallet: its balance, and a click runs Steam's own Add Funds
     const wallet = SE.el('button', 'se-acct-wallet');
     wallet.type = 'button';
-    wallet.setAttribute('aria-label', 'Add funds');
+    wallet.setAttribute('aria-label', SE.t('Add funds'));
     const amount = SE.el('span');
     wallet.append(amount);
     wallet.addEventListener('click', () => field.closest(PAGE)?.querySelector(FUNDS)?.click());
@@ -77,7 +77,7 @@
     nodes.push(wallet);
     wallets.set(wallet, amount);
     const bucket = [];
-    tips.tip(wallet, 'Add funds', { bucket });
+    tips.tip(wallet, SE.t('Add funds'), { bucket });
     SE.attr(field, BANNER, '');
     // View Profile: the page's one primary action (the theme's primary button, controls.css)
     const view = field.querySelector('button.DialogButton');
@@ -114,7 +114,7 @@
       // The friend code is your account id
       const right = field.querySelector(':scope > .FieldRightColumn');
       if (self && value === self && right && !right.querySelector('.se-acct-copy')) {
-        const copy = SE.copyButton({ text: () => value, label: 'Copy friend code' });
+        const copy = SE.copyButton({ text: () => value, label: SE.t('Copy friend code') });
         copy.classList.add('se-acct-copy');
         right.prepend(copy);
       }

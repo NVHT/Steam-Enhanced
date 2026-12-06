@@ -96,7 +96,7 @@
   };
 
   const COPIED_MS = 1200;
-  SE.copyButton = ({ text, label = 'Copy', doc = document, win = window } = {}) => {
+  SE.copyButton = ({ text, label = SE.t('Copy'), doc = document, win = window } = {}) => {
     const button = doc.createElement('button');
     button.type = 'button';
     button.className = 'se-copy';

@@ -16,6 +16,7 @@
   const ns = window.__seHomeStageParts;
   if (!ns) return;
   const { imgTag, ownPanel, paged } = ns;
+  const { t } = SE;
 
   const GAP = 8; // stage-panels.css: between capsules (--se-space-2)
   // A portrait window has the height for more
@@ -47,7 +48,12 @@
   // The covers' chip settings (client/library/cover-state.js draws those)
   const showChips = () => SE.settings?.get('cover-chips') !== 'off';
   const COMING_SOON = 13; // Steam's display_status: nothing to play or install yet
-  const CHIPS = { ready: 'Play', install: 'Install', update: 'Downloading' };
+  const CHIPS = { ready: t('Play'), install: t('Install'), update: t('Downloading') };
+  const CHIP_LABELS = {
+    ready: (name) => t('Play {name}', { name }),
+    install: (name) => t('Install {name}', { name }),
+    update: (name) => t('Downloading {name}', { name }),
+  };
   const queuedApps = () => {
     const feed = SE.downloadFeed;
     const ids = (SE.run(() => feed.queue()) || []).map((item) => Number(item.appid));
@@ -57,10 +63,10 @@
   function chipHTML(app, queued) {
     if (Number(app.display_status) === COMING_SOON) return '';
     const state = queued.all.has(app.appid) ? 'update' : SE.isInstalled(app) ? 'ready' : 'install';
-    const label = SE.esc(`${CHIPS[state]} ${app.display_name || ''}`);
+    const label = SE.esc(CHIP_LABELS[state](app.display_name || ''));
     // The game downloading now keeps its chip in view, as on covers
     const active = app.appid === queued.active ? ' data-active' : '';
-    return `<button type="button" class="se-cover-chip" data-state="${state}"${active} aria-label="${label}" data-se-tip="${CHIPS[state]}" data-se-tip-dir="top"${state === 'update' ? ' disabled' : ''}></button>`;
+    return `<button type="button" class="se-cover-chip" data-state="${state}"${active} aria-label="${label}" data-se-tip="${SE.esc(CHIPS[state])}" data-se-tip-dir="top"${state === 'update' ? ' disabled' : ''}></button>`;
   }
 
   // Steam's own progress, as its covers say it (rounded down): -1 with none to get (it asks for a
@@ -93,7 +99,7 @@
     9: (app) => scored(app.metacritic_score),
     10: (app) => {
       const count = friendsIn(app);
-      return count ? { text: `${count} playing` } : null;
+      return count ? { text: t.n(count, '{n} playing', '{n} playing') } : null;
     },
     11: worded(11),
   };
@@ -227,7 +233,7 @@
 
     function paintGames(cell) {
       const entry = ownPanel(cell, 'se-hs-favs se-hs-paged', (el, self) => {
-        el.innerHTML = paged.html(title(), { prev: 'Previous games', next: 'More games', back: 'Back to the first' });
+        el.innerHTML = paged.html(title(), { prev: t('Previous games'), next: t('More games'), back: t('Back to the first') });
         paged.wire(self);
         const appOf = (e) => {
           const id = e.target.closest('[data-app]')?.dataset.app;
@@ -271,16 +277,16 @@
       // A collection renamed, or Steam's collections in since
       const name = title();
       SE.setText(entry.el.querySelector('.se-hs-nh'), name);
-      SE.attr(entry.el.querySelector('[data-panel-menu]'), 'aria-label', `${name} settings`);
+      SE.attr(entry.el.querySelector('[data-panel-menu]'), 'aria-label', t('{name} settings', { name }));
       SE.attr(cell, 'aria-label', name);
       const { apps, capsules, sig } = read();
       entry.apps = apps || [];
       entry.total = entry.apps.length;
       const none = panel()?.opts.installed === 'on' ? words.notInstalled : words.none;
       // Steam's collections are in (Favorites always exists), and this one isn't among them
-      const missing = ns.collectionApps('favorite') ? words.gone : 'Loading games…';
+      const missing = ns.collectionApps('favorite') ? words.gone : t('Loading games…');
       // Nothing yet: a button for it, where the panel has one (words.start, its link's)
-      const start = apps && words.start && !source()?.length ? `<button type="button" class="se-hs-start">${words.start}</button>` : '';
+      const start = apps && words.start && !source()?.length ? `<button type="button" class="se-hs-start">${SE.esc(words.start)}</button>` : '';
       paged.fill(entry, capsules, {
         empty: `<span class="se-hs-empty">${SE.esc(apps ? none : missing)}${start}</span>`,
         art: '.se-hs-cap-img',
@@ -307,13 +313,13 @@
       span: 4,
       // The first of each is the default (board.js panelOpts); a shuffled panel has no order to choose
       opts: shuffled
-        ? { installed: [['off', 'Off'], ['on', 'On']] }
+        ? { installed: [['off', t('Off')], ['on', t('On')]] }
         : {
           sort: [own, ...SE.sortOrder.ids.filter((order) => order !== own)].map((order) => [order]),
           hours: paged.ON_OFF,
-          installed: [['off', 'Off'], ['on', 'On']],
+          installed: [['off', t('Off')], ['on', t('On')]],
         },
-      labels: { sort: 'Sort by', hours: 'Sort value', installed: 'Installed only' },
+      labels: { sort: t('Sort by'), hours: t('Sort value'), installed: t('Installed only') },
       icons: { hours: 'corner-value', installed: 'drive' },
       // The Library's own orders, in the menu's place (board.js)
       lists: { sort: () => SE.sortOrder.rows() },
@@ -386,9 +392,9 @@
     });
     SE.picker.open(button, {
       key: PICKS_KEY,
-      title: 'Choose games',
-      placeholder: 'Search your library',
-      empty: 'Loading games…',
+      title: t('Choose games'),
+      placeholder: t('Search your library'),
+      empty: t('Loading games…'),
       clearable: true,
       defaults: () => [],
       onChange: refresh,
@@ -398,8 +404,8 @@
         const mine = found.filter((app) => chosen.has(String(app.appid)));
         const rest = found.filter((app) => !chosen.has(String(app.appid)));
         return [
-          { label: 'Chosen', rows: mine.map(row) },
-          { label: mine.length ? 'Library' : '', rows: rest.map(row) },
+          { label: t('Chosen'), rows: mine.map(row) },
+          { label: mine.length ? t('Library') : '', rows: rest.map(row) },
         ];
       },
     });
@@ -410,38 +416,38 @@
   ns.FAVORITES_PANELS = {
     fav: gamesPanel('fav', {
       id: 'favorite',
-      title: () => 'Favorites',
-      desc: () => 'Your favorite games as capsules',
-      words: { none: 'No favorites yet: right-click a game to add it', notInstalled: 'None of your favorites is installed' },
+      title: () => t('Favorites'),
+      desc: () => t('Your favorite games as capsules'),
+      words: { none: t('No favorites yet: right-click a game to add it'), notInstalled: t('None of your favorites is installed') },
     }),
     recent: gamesPanel('recent', {
       source: () => (libraryIn() ? ns.recentApps() : null),
       order: LAST_PLAYED,
-      title: () => 'Recent games',
-      desc: () => 'What you played last',
-      words: { none: 'No games played yet', notInstalled: 'None of your recent games is installed' },
+      title: () => t('Recent games'),
+      desc: () => t('What you played last'),
+      words: { none: t('No games played yet'), notInstalled: t('None of your recent games is installed') },
     }),
     added: gamesPanel('added', {
       source: () => (libraryIn() ? ns.addedApps() : null),
       order: DATE_ADDED,
-      title: () => 'Recently added',
-      desc: () => 'The newest games in your library',
-      words: { none: 'No games added yet', notInstalled: 'None of your newest games is installed' },
+      title: () => t('Recently added'),
+      desc: () => t('The newest games in your library'),
+      words: { none: t('No games added yet'), notInstalled: t('None of your newest games is installed') },
     }),
     random: gamesPanel('random', {
       source: randomGames,
       shuffled: true,
-      title: () => 'Random games',
-      desc: () => 'Your library shuffled, new each time you come back to Home',
-      words: { none: 'No games in your library yet', notInstalled: 'None of these games is installed' },
-      link: ({ refresh }) => ({ name: 'Shuffle', icon: 'refresh', run: () => { reshuffle(); refresh(); } }),
+      title: () => t('Random games'),
+      desc: () => t('Your library shuffled, new each time you come back to Home'),
+      words: { none: t('No games in your library yet'), notInstalled: t('None of these games is installed') },
+      link: ({ refresh }) => ({ name: t('Shuffle'), icon: 'refresh', run: () => { reshuffle(); refresh(); } }),
     }),
     picks: gamesPanel('picks', {
       source: chosenGames,
-      title: () => 'Your games',
-      desc: () => 'Games you choose yourself',
-      words: { none: 'No games chosen yet', notInstalled: 'None of your games is installed', start: 'Choose games' },
-      link: ({ button, refresh }) => ({ name: 'Choose games', icon: 'plus', run: () => chooseGames(button(), refresh) }),
+      title: () => t('Your games'),
+      desc: () => t('Games you choose yourself'),
+      words: { none: t('No games chosen yet'), notInstalled: t('None of your games is installed'), start: t('Choose games') },
+      link: ({ button, refresh }) => ({ name: t('Choose games'), icon: 'plus', run: () => chooseGames(button(), refresh) }),
     }),
   };
 
@@ -458,12 +464,12 @@
     const count = () => ns.collectionApps(id)?.length;
     return gamesPanel(type, {
       id,
-      title: () => ns.collectionName(id) || 'Collection',
-      desc: () => (count() == null ? 'Collection' : `Collection · ${count().toLocaleString()} ${count() === 1 ? 'game' : 'games'}`),
-      words: { gone: 'This collection is gone', none: 'No games in this collection yet', notInstalled: 'None of these games is installed' },
+      title: () => ns.collectionName(id) || t('Collection'),
+      desc: () => (count() == null ? t('Collection') : t.n(count(), 'Collection · {n} game', 'Collection · {n} games', { n: count().toLocaleString() })),
+      words: { gone: t('This collection is gone'), none: t('No games in this collection yet'), notInstalled: t('None of these games is installed') },
       link: () =>
         (ns.collectionName(id)
-          ? { name: 'Open collection', icon: 'folder', run: () => SE.navigate(`/library/collection/${encodeURIComponent(id)}`) }
+          ? { name: t('Open collection'), icon: 'folder', run: () => SE.navigate(`/library/collection/${encodeURIComponent(id)}`) }
           : null),
     });
   }

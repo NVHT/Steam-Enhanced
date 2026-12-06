@@ -8,7 +8,7 @@
  * source of truth, never opened.
  */
 ((SE) => {
-  const { C } = SE;
+  const { C, t } = SE;
   window.__seShelfPicker?.destroy();
 
   // A shelf's name, outside Arrange shelves (there it's a disabled label)
@@ -42,8 +42,8 @@
     const byId = new Map(options.map((o) => [o.id, o]));
 
     SE.picker.open(picker, {
-      title: picker.textContent.replace(/\(\s*[\d.,\s/]+\)/, '').trim() || 'Shelf',
-      placeholder: 'Find a collection',
+      title: picker.textContent.replace(/\(\s*[\d.,\s/]+\)/, '').trim() || t('Shelf'),
+      placeholder: t('Find a collection'),
       align: 'start',
       single: true,
       current: () => String(dropdown.selectedOption ?? ''),
@@ -56,9 +56,9 @@
           });
         return [
           { label: 'Steam', rows: rows(options.filter((o) => STEAM.includes(o.id))) },
-          { label: 'Your collections', rows: rows(options.filter((o) => own.has(o.id))) },
+          { label: t('Your collections'), rows: rows(options.filter((o) => own.has(o.id))) },
           {
-            label: 'Library',
+            label: t('Library'),
             rows: rows(options.filter((o) => o.id !== REMOVE && !STEAM.includes(o.id) && !own.has(o.id))),
           },
           { label: '', rows: rows(options.filter((o) => o.id === REMOVE)) },

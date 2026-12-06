@@ -479,6 +479,9 @@
       have.add(href);
       added.push(link);
     }
+    // The theme's words for CSS text (core/i18n.js), in a window that may run no theme script
+    const words = document.getElementById('se-i18n');
+    if (words && !doc.getElementById('se-i18n')) doc.head.append(words.cloneNode(true));
     return added;
   }
 

@@ -39,7 +39,7 @@
 
   const attempt = SE.attempt('Uninstall');
 
-  const { el } = SE;
+  const { el, t } = SE;
 
   const { icon } = SE.icons(ICONS);
 
@@ -154,7 +154,7 @@
     const game = el('div', `${OURS} ${OURS}-game`);
     const stack = SE.dialogArt.capsules(appids);
     const single = appids.length === 1;
-    const name = el('div', `${OURS}-name se-dialog-name`, single ? overview(appids[0])?.display_name ?? '' : SE.dialogArt.count(appids.length, 'game', 'games'));
+    const name = el('div', `${OURS}-name se-dialog-name`, single ? overview(appids[0])?.display_name ?? '' : t.n(appids.length, '{n} game', '{n} games', { n: appids.length.toLocaleString() }));
     game.append(stack, name);
     body.prepend(game);
     return game;
@@ -188,10 +188,10 @@
       readDisk(appids)
         .then(({ folder, size }) => {
           if (!size || !card.isConnected) return;
-          frees.textContent = `Frees ${bytes(size)}`;
+          frees.textContent = t('Frees {size}', { size: bytes(size) });
 
           const name = folder ? driveName(folder) : '';
-          drive.textContent = name ? `on ${name}` : '';
+          drive.textContent = name ? t('on {drive}', { drive: name }) : '';
           path.textContent = folder?.strFolderPath ?? '';
           path.title = folder?.strFolderPath ?? '';
           SE.attr(path, 'hidden', folder?.strFolderPath ? null : '');
@@ -202,12 +202,12 @@
             const taken = capacity - free;
             other.style.setProperty('--w', pct(Math.max(0, taken - size), capacity));
             game.style.setProperty('--w', pct(Math.min(size, taken), capacity));
-            bar.setAttribute('aria-label', `${bytes(taken)} of ${bytes(capacity)} used, ${bytes(size)} of it this install`);
-            used.textContent = `${bytes(taken)} of ${bytes(capacity)} used`;
+            bar.setAttribute('aria-label', t('{used} of {total} used, {size} of it this install', { used: bytes(taken), total: bytes(capacity), size: bytes(size) }));
+            used.textContent = t('{used} of {total} used', { used: bytes(taken), total: bytes(capacity) });
           } else {
             SE.attr(bar, 'hidden', '');
           }
-          after.textContent = free != null ? `${bytes(free + size)} free after` : '';
+          after.textContent = free != null ? t('{size} free after', { size: bytes(free + size) }) : '';
           SE.attr(caption, 'hidden', used.textContent || after.textContent ? null : '');
           SE.attr(card, 'hidden', null);
         })

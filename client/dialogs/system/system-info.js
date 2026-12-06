@@ -75,7 +75,7 @@
 
   const clean = (text) => String(text ?? '').replace(/\s+/g, ' ').trim();
 
-  const { el } = SE;
+  const { el, t } = SE;
 
   // Every icon is a core mask (core/icons-*.css), drawn by system-info.css (.se-sysinfo-icon)
   const icon = (name) => {
@@ -111,13 +111,13 @@
     const field = el('label', `${prefix}-filter`);
     const input = el('input');
     input.type = 'search';
-    input.placeholder = 'Filter';
+    input.placeholder = t('Filter');
     input.spellcheck = false;
     input.setAttribute('aria-label', label);
     const clear = button(`${prefix}-filter-clear`, [icon('clear')], () => {
       onClear();
       input.focus();
-    }, { label: 'Clear filter' });
+    }, { label: t('Clear filter') });
     field.append(icon('search'), input, clear);
     return { field, input, clear };
   };
@@ -132,7 +132,7 @@
         const text = el('span', `${prefix}-spec-text`);
         text.append(el('span', `${prefix}-spec-label`, tile.label), el('span', `${prefix}-spec-value`, tile.value), el('span', `${prefix}-spec-sub`, tile.sub));
         const node = button(`${prefix}-spec`, [chip, text, icon('check')], () => copy(tile.full || tile.value, node));
-        tip(node, tile.full && tile.full !== tile.value ? `${tile.full}. Click to copy` : 'Click to copy');
+        tip(node, tile.full && tile.full !== tile.value ? t('{name}. Click to copy', { name: tile.full }) : t('Click to copy'));
         return node;
       }),
     );
@@ -296,12 +296,12 @@
   const gb = (mb) => {
     const value = Number(mb) / 1024;
     if (!Number.isFinite(value) || value <= 0) return '';
-    return `${value >= 10 ? Math.round(value) : Number(value.toFixed(1))} GB`;
+    return t('{n} GB', { n: value >= 10 ? Math.round(value) : Number(value.toFixed(1)) });
   };
 
   const ghz = (mhz) => {
     const value = Number(mhz) / 1000;
-    return Number.isFinite(value) && value > 0 ? `${value.toFixed(2)} GHz` : '';
+    return Number.isFinite(value) && value > 0 ? t('{n} GHz', { n: value.toFixed(2) }) : '';
   };
 
   /* "AMD Ryzen 7 9800X3D 8-Core Processor" -> "AMD Ryzen 7 9800X3D"; trademarks and clocks go */
@@ -336,23 +336,23 @@
     const tiles = [
       {
         id: 'cpu',
-        label: 'Processor',
+        label: t('Processor'),
         value: tidyCPU(cpuName),
         full: cpuName,
-        sub: join(cores && `${cores} cores`, threads && `${threads} threads`, ghz(arg('CPUSpeed'))),
+        sub: join(cores && t.n(Number(cores), '{n} core', '{n} cores', { n: cores }), threads && t.n(Number(threads), '{n} thread', '{n} threads', { n: threads }), ghz(arg('CPUSpeed'))),
       },
       {
         id: 'gpu',
-        label: 'Graphics',
+        label: t('Graphics'),
         value: first('VideoDriverName', 'DirectXCard'),
-        sub: join(gb(arg('VRAMSize')), arg('VideoDriverVersion') && `Driver ${arg('VideoDriverVersion')}`),
+        sub: join(gb(arg('VRAMSize')), arg('VideoDriverVersion') && t('Driver {version}', { version: arg('VideoDriverVersion') })),
       },
-      { id: 'ram', label: 'Memory', value: gb(arg('RAM')), sub: arg('RAM') ? `${Number(arg('RAM')).toLocaleString()} MB` : '' },
+      { id: 'ram', label: t('Memory'), value: gb(arg('RAM')), sub: arg('RAM') ? t('{n} MB', { n: Number(arg('RAM')).toLocaleString() }) : '' },
       {
         id: 'display',
-        label: 'Display',
+        label: t('Display'),
         value: resolution,
-        sub: join(refresh && `${refresh} Hz`, monitors > 1 && `${monitors} displays`),
+        sub: join(refresh && t('{n} Hz', { n: refresh }), monitors > 1 && t.n(monitors, '{n} display', '{n} displays')),
       },
     ].filter(tile => tile.value);
 
@@ -361,7 +361,7 @@
     const vendor = [arg('ComputerManufacturer'), arg('ComputerModel') || arg('HardwareModel')].filter(part => part && !PLACEHOLDER.test(part));
     const form = byKey.get('DesktopSystem') ?? byKey.get('LaptopSystem');
     const meta = [
-      osName && { icon: 'os', text: join(osName, bits && `${bits}-bit`) },
+      osName && { icon: 'os', text: join(osName, bits && t('{n}-bit', { n: bits })) },
       form && { icon: 'pc', text: form.value },
       vendor.length && { icon: 'info', text: [...new Set(vendor)].join(' ') },
     ].filter(Boolean);
@@ -421,8 +421,8 @@
 
     /* Toolbar: section chips and the filter */
     const chips = el('nav', 'se-sysinfo-chips');
-    chips.setAttribute('aria-label', 'Sections');
-    const { field, input } = filterField('se-sysinfo', 'Filter hardware details', () => setFilter(''));
+    chips.setAttribute('aria-label', t('Sections'));
+    const { field, input } = filterField('se-sysinfo', t('Filter hardware details'), () => setFilter(''));
     const bar = el('div', 'se-sysinfo-bar');
     bar.append(chips, field);
 
@@ -434,7 +434,7 @@
 
     /* Loading: skeleton tiles and rows until Steam's survey returns */
     const loading = el('div', 'se-sysinfo-loading');
-    loading.append(el('span', 'se-sysinfo-loading-text', 'Detecting hardware…'));
+    loading.append(el('span', 'se-sysinfo-loading-text', t('Detecting hardware…')));
     for (let i = 0; i < 3; i++) loading.append(el('span', 'se-sysinfo-skeleton'));
 
     const view = el('div', 'se-sysinfo-view');
@@ -442,18 +442,18 @@
     list.append(loading);
 
     /* Copy specs, beside Steam's footer */
-    const copyLabel = el('span', null, 'Copy specs');
+    const copyLabel = el('span', null, t('Copy specs'));
     let sections = [];
     const copyAll = button('se-sysinfo-copyall', [icon('copy'), copyLabel], () => {
       if (!sections.length) return;
       SE.copy(specsText(sections));
       flash(copyAll);
-      copyLabel.textContent = 'Copied';
+      copyLabel.textContent = t('Copied');
       clearTimeout(copyAll.labelTimer);
-      copyAll.labelTimer = setTimeout(() => (copyLabel.textContent = 'Copy specs'), COPIED_MS);
+      copyAll.labelTimer = setTimeout(() => (copyLabel.textContent = t('Copy specs')), COPIED_MS);
     });
     cleanups.push(() => clearTimeout(copyAll.labelTimer));
-    tips.tip(copyAll,'Copy specs (Ctrl+C). IP and hardware IDs are left out.');
+    tips.tip(copyAll, t('Copy specs (Ctrl+C). IP and hardware IDs are left out.'));
 
     /* ---------- Render ---------- */
 
@@ -516,10 +516,10 @@
         iconChip.append(icon(kind));
         const title = el('h3', 'se-sysinfo-card-title', section.title);
         const count = el('span', 'se-sysinfo-card-count', String(section.rows.length));
-        const copy = SE.copyButton({ text: () => specsText([section]), label: 'Copy section' });
+        const copy = SE.copyButton({ text: () => specsText([section]), label: t('Copy section') });
         copy.classList.add('se-sysinfo-card-copy');
         copy.removeAttribute('title'); // Steam's own tooltip names it
-        tip(cardTips, copy, 'Copy section');
+        tip(cardTips, copy, t('Copy section'));
         const head = el('header', 'se-sysinfo-card-head');
         head.append(iconChip, title, count, copy);
 
@@ -589,7 +589,7 @@
       }
       field.toggleAttribute('data-filled', !!filter);
       empty.hidden = !query || shown > 0;
-      empty.textContent = query ? `Nothing matches “${filter}”` : '';
+      empty.textContent = query ? t('Nothing matches “{filter}”', { filter }) : '';
       spy.relayout();
     };
 

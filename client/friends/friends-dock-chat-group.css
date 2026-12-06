@@ -316,11 +316,11 @@
 }
 
 .se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group][data-se-group-panel="channels"] .chatRoomTextChannelsGroup .ChannelTypeLabel::before {
-  content: 'Text';
+  content: var(--se-t-text, 'Text');
 }
 
 .se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group][data-se-group-panel="channels"] .chatRoomVoiceChannelsGroup .ChannelTypeLabel::before {
-  content: 'Voice';
+  content: var(--se-t-voice, 'Voice');
 }
 
 .se-fdock[data-chat="1"] .chatWindow.MultiUserChat[data-se-flyout-group][data-se-group-panel="channels"] .ChatRoomAddRoomBtn {

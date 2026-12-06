@@ -669,7 +669,7 @@
 }
 
 ._3LE-6w1ItIAB4CKJFCa3Od .qX4kNo6O0M-mYntdErKSJ[data-se-rv-text]::before {
-  content: "You ";
+  content: var(--se-t-you, "You ");
   font-size: var(--se-fs-md);
   font-weight: 600;
   color: var(--se-accent);

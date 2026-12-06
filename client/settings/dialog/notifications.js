@@ -23,7 +23,7 @@
   const card = SE.toastCard;
   if (!ns || !card) return;
 
-  const { run, el } = SE;
+  const { run, el, t } = SE;
   const PAGE = '[id$="/settings/notifications_Content"]';
   const MAIN = 'data-se-ntf-main';
   // The sample a little smaller than the real toast (card.js TRAY_W), so the switches keep room
@@ -53,47 +53,47 @@
       const game = ns.lastGame();
       // The eyebrow already says what happened: the title is the game, the unlock a rare one so
       // the sample shows the rarity tiers when they're on
-      return card.entry('ach', { title: game?.name || 'Your game', text: 'A rare achievement, just unlocked', appid: game?.appid || 0, pct: 8.4 });
+      return card.entry('ach', { title: game?.name || t('Your game'), text: t('A rare achievement, just unlocked'), appid: game?.appid || 0, pct: 8.4 });
     }],
-    [/connect or disconnect a controller/i, () => card.entry('controller', { label: 'Controller', title: 'Controller connected', text: 'Ready to play' })],
-    [/battery is low/i, () => card.entry('battery', { title: 'Controller battery low', text: '10% left' })],
+    [/connect or disconnect a controller/i, () => card.entry('controller', { label: t('Controller'), title: t('Controller connected'), text: t('Ready to play') })],
+    [/battery is low/i, () => card.entry('battery', { title: t('Controller battery low'), text: t('{n}% left', { n: 10 }) })],
     [/friend joins a game/i, () => {
       const f = friendIn('ingame');
-      return card.entry('playing', { title: f?.name || 'A friend', text: f?.line || 'A game', ...from(f), appid: f?.appid || 0 });
+      return card.entry('playing', { title: f?.name || t('A friend'), text: f?.line || t('A game'), ...from(f), appid: f?.appid || 0 });
     }],
     [/friend comes online/i, () => {
       const f = friendIn('online');
-      return card.entry('online', { title: f?.name || 'A friend', text: 'Is now online', ...from(f) });
+      return card.entry('online', { title: f?.name || t('A friend'), text: t('Is now online'), ...from(f) });
     }],
     [/direct chat message/i, () => {
       const f = friendIn('online');
-      return card.entry('msg', { title: f?.name || 'A friend', text: 'gg, one more?', ...from(f) });
+      return card.entry('msg', { title: f?.name || t('A friend'), text: t('gg, one more?'), ...from(f) });
     }],
     [/chat room notification/i, () => {
       const f = friendIn('online');
-      return card.entry('msg', { title: f ? `${f.name} in your group` : 'Group chat', text: 'Are you joining tonight?', ...from(f) });
+      return card.entry('msg', { title: f ? t('{name} in your group', { name: f.name }) : t('Group chat'), text: t('Are you joining tonight?'), ...from(f) });
     }],
     // The Store tile's rows (Steam's SteamNotificationTypeDesc_* labels)
     [/receive a gift/i, () => {
       const f = friendIn('online');
-      return card.entry('gift', { title: 'You received a gift', text: f ? `from ${f.name}` : 'from a friend', ...from(f) });
+      return card.entry('gift', { title: t('You received a gift'), text: f ? t('from {name}', { name: f.name }) : t('from a friend'), ...from(f) });
     }],
-    [/discussion .* reply/i, () => card.entry('comment', { title: 'A new reply', text: 'In a discussion you follow' })],
-    [/new item in my inventory/i, () => card.entry('item', { title: 'New item', text: 'Added to your inventory' })],
-    [/friend invitation/i, () => card.entry('request', { title: 'Friend request', text: 'Someone wants to be your friend' })],
-    [/major sale/i, () => card.entry('sale', { label: 'Sale', title: 'A Steam sale has started', text: 'Deals across the store' })],
+    [/discussion .* reply/i, () => card.entry('comment', { title: t('A new reply'), text: t('In a discussion you follow') })],
+    [/new item in my inventory/i, () => card.entry('item', { title: t('New item'), text: t('Added to your inventory') })],
+    [/friend invitation/i, () => card.entry('request', { title: t('Friend request'), text: t('Someone wants to be your friend') })],
+    [/major sale/i, () => card.entry('sale', { label: t('Sale'), title: t('A Steam sale has started'), text: t('Deals across the store') })],
     [/wishlist is on sale/i, () => {
       const game = ns.lastGame();
-      return card.entry('sale', { title: 'A game on your wishlist is on sale', text: '-40%', appid: game?.appid || 0 });
+      return card.entry('sale', { title: t('A game on your wishlist is on sale'), text: '-40%', appid: game?.appid || 0 });
     }],
     [/trade offer/i, () => {
       const f = friendIn('online');
-      return card.entry('trade', { title: 'You received a trade offer', text: f ? `from ${f.name}` : 'from a friend', ...from(f) });
+      return card.entry('trade', { title: t('You received a trade offer'), text: f ? t('from {name}', { name: f.name }) : t('from a friend'), ...from(f) });
     }],
-    [/steam support/i, () => card.entry('system', { label: 'Steam Support', title: 'You have a new reply', text: 'About your request' })],
+    [/steam support/i, () => card.entry('system', { label: 'Steam Support', title: t('You have a new reply'), text: t('About your request') })],
     [/playtest|limited launch/i, () => {
       const game = ns.lastGame();
-      return card.entry('invite', { label: 'Playtest', title: 'You are invited to a playtest', text: game?.name || '', appid: game?.appid || 0 });
+      return card.entry('invite', { label: t('Playtest'), title: t('You are invited to a playtest'), text: game?.name || '', appid: game?.appid || 0 });
     }],
   ];
 
@@ -123,7 +123,7 @@
     const label = ns.fieldLabel(field);
     if (!kinds.has(label)) {
       const make = KINDS.find(([re]) => re.test(label))?.[1];
-      kinds.set(label, make ? make() : card.entry('system', { label: 'Notification', title: label }));
+      kinds.set(label, make ? make() : card.entry('system', { label: t('Notification'), title: label }));
     }
     return kinds.get(label);
   };
@@ -176,7 +176,7 @@
    * hidden.
    */
   const HIDDEN = 'data-se-ntf-hidden';
-  const TABS = [['client', 'Client'], ['friends', 'Friends'], ['store', 'Store'], ['email', 'Email']];
+  const TABS = [['client', t('Client')], ['friends', t('Friends')], ['store', t('Store')], ['email', t('Email')]];
   let chosen = 'client'; // the open tab, kept while Settings stays open
 
   const groupsOf = (body, main) => {
@@ -205,10 +205,14 @@
     const rows = group.sections.flatMap((s) => [...s.querySelectorAll('.Field .Toggles')]);
     if (rows.length) {
       const on = rows.filter((r) => r.firstElementChild?.classList.contains('On')).length;
-      return `${on} of ${rows.length} toasts on`;
+      return t('{on} of {total} toasts on', { on, total: rows.length });
     }
-    if (group.key === 'store') return SE.plural(group.sections.filter((s) => s.querySelector('.SettingsDialogSubHeader')).length, 'group');
-    return SE.plural(group.sections.reduce((n, s) => n + s.querySelectorAll('.Field').length, 0), 'setting');
+    if (group.key === 'store') {
+      const groups = group.sections.filter((s) => s.querySelector('.SettingsDialogSubHeader')).length;
+      return t.n(groups, '{n} group', '{n} groups');
+    }
+    const fields = group.sections.reduce((n, s) => n + s.querySelectorAll('.Field').length, 0);
+    return t.n(fields, '{n} setting', '{n} settings');
   };
 
   // The tiles and the shown group, kept in step with Steam's sections (some load late) and switches

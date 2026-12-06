@@ -6,7 +6,7 @@
 ((SE) => {
   const ns = window.__seOverlayParts;
   if (!ns) return;
-  const { el } = SE;
+  const { el, t } = SE;
   const { ACH_TABS, ICON, SEL, VIEW_ICON, openChat, openToolWidget, openUrl, openWidget } = ns;
 
   const button = (className, attrs = {}) => {
@@ -109,14 +109,14 @@
   const buildAchList = () => {
     const panel = el('section', 'se-ov-view se-ov-achl');
     panel.dataset.view = 'achievements';
-    panel.setAttribute('aria-label', 'Achievements');
+    panel.setAttribute('aria-label', t('Achievements'));
 
     const bar = buildBar(0);
     const chips = el('div', 'se-ov-achl-tiers');
     chips.setAttribute('role', 'group');
-    chips.setAttribute('aria-label', 'Filter by rarity');
+    chips.setAttribute('aria-label', t('Filter by rarity'));
 
-    const { box: searchBox, input: search } = searchField('achievements', 'Search achievements');
+    const { box: searchBox, input: search } = searchField('achievements', t('Search achievements'));
 
     const tabs = el('div', 'se-ov-achl-tabs');
     tabs.setAttribute('role', 'tablist');
@@ -141,7 +141,7 @@
   // flyout (`data-tip`, drawn by CSS) instead of the slow native tooltip.
   const buildTabs = () => {
     const rail = el('nav', 'se-ov-rail');
-    rail.setAttribute('aria-label', 'Overlay views');
+    rail.setAttribute('aria-label', t('Overlay views'));
     const tabs = new Map(
       ns.VIEWS.map(({ id, label }) => {
         const tab = button('se-ov-tab', { view: id, tip: label });
@@ -163,10 +163,10 @@
     back.setAttribute('aria-keyshortcuts', 'Shift+Tab');
     back.innerHTML = ICON.play;
     const backKey = el('kbd', 'se-ov-back-key', 'Shift+Tab');
-    back.append(el('span', 'se-ov-back-label', 'Back to game'), backKey);
+    back.append(el('span', 'se-ov-back-label', t('Back to game')), backKey);
     back.addEventListener('click', () => document.querySelector(SEL.backToGame)?.click());
-    const exit = button('se-ov-exit', { tip: 'Exit game' });
-    exit.setAttribute('aria-label', 'Exit game');
+    const exit = button('se-ov-exit', { tip: t('Exit game') });
+    exit.setAttribute('aria-label', t('Exit game'));
     exit.innerHTML = ICON.power;
     exit.addEventListener('click', () => document.querySelector(SEL.exitGame)?.click());
 
@@ -198,8 +198,8 @@
   const buildFriendsView = () => {
     const panel = el('section', 'se-ov-view se-ov-friends');
     panel.dataset.view = 'friends';
-    panel.setAttribute('aria-label', 'Friends');
-    const { box: searchBox } = searchField('friends', 'Search friends');
+    panel.setAttribute('aria-label', t('Friends'));
+    const { box: searchBox } = searchField('friends', t('Search friends'));
     const list = el('div', 'se-ov-friends-list');
     const listPane = el('div', 'se-ov-friends-pane');
     listPane.append(searchBox, list);
@@ -214,7 +214,7 @@
   const buildRemoteView = () => {
     const panel = el('section', 'se-ov-view se-ov-remote');
     panel.dataset.view = 'remote';
-    panel.setAttribute('aria-label', 'Remote Play Together');
+    panel.setAttribute('aria-label', t('Remote Play Together'));
 
     const host = el('div', 'se-ov-card-row');
     const hostAvatar = el('span', 'se-ov-avatar');
@@ -223,13 +223,13 @@
     const hostName = el('span', 'se-ov-friend-name');
     const hostStatus = el('span', 'se-ov-friend-status');
     hostText.append(hostName, hostStatus);
-    host.append(hostAvatar, hostText, el('span', 'se-ov-pill', 'Host'));
+    host.append(hostAvatar, hostText, el('span', 'se-ov-pill', t('Host')));
 
     // Friend and guest invites go through Steam's own window.
     const open = button('se-ov-btn', { tool: 'remote' });
     open.innerHTML = ICON.open;
-    open.prepend(el('span', null, 'Invite friends or a guest'));
-    open.title = "Steam's Remote Play Together window";
+    open.prepend(el('span', null, t('Invite friends or a guest')));
+    open.title = t("Steam's Remote Play Together window");
 
     const notice = el('p', 'se-ov-tool-text');
     notice.hidden = true;
@@ -242,13 +242,13 @@
   const buildControllerView = () => {
     const panel = el('section', 'se-ov-view se-ov-pad');
     panel.dataset.view = 'controller';
-    panel.setAttribute('aria-label', 'Controller');
+    panel.setAttribute('aria-label', t('Controller'));
 
     const toggle = button('se-ov-switch-row', { padSwitch: '' });
     toggle.setAttribute('role', 'switch');
     const toggleText = el('span', 'se-ov-friend-text');
     toggleText.append(
-      el('span', 'se-ov-friend-name', "Use the game's built-in support"),
+      el('span', 'se-ov-friend-name', t("Use the game's built-in support")),
       el('span', 'se-ov-switch-desc')
     );
     toggle.append(toggleText, el('span', 'se-ov-switch'));
@@ -257,8 +257,8 @@
     const pads = el('div', 'se-ov-pad-list');
     const layout = button('se-ov-btn', { padLayout: '' });
     layout.innerHTML = ICON.chevron;
-    layout.prepend(el('span', null, 'Controller layout'));
-    panel.append(toggle, sectionLabel('Game support'), support, sectionLabel('Connected'), pads, layout);
+    layout.prepend(el('span', null, t('Controller layout')));
+    panel.append(toggle, sectionLabel(t('Game support')), support, sectionLabel(t('Connected')), pads, layout);
     return { panel, toggle, desc: toggle.querySelector('.se-ov-switch-desc'), support, pads, sig: '' };
   };
 
@@ -267,33 +267,33 @@
   const buildNotesView = () => {
     const panel = el('section', 'se-ov-view se-ov-notes-view');
     panel.dataset.view = 'notes';
-    panel.setAttribute('aria-label', 'Notes');
+    panel.setAttribute('aria-label', t('Notes'));
 
     const bar = el('div', 'se-ov-notes-bar');
     const pickerBox = el('label', 'se-ov-select');
     const picker = el('select', 'se-ov-select-input');
-    picker.setAttribute('aria-label', 'Note');
+    picker.setAttribute('aria-label', t('Note'));
     picker.dataset.notePick = '';
     pickerBox.append(picker);
     const add = button('se-ov-btn', { noteNew: '' });
-    add.textContent = '+ New';
+    add.textContent = t('+ New');
     const remove = button('se-ov-btn se-ov-btn-icon', { noteDelete: '' });
-    remove.setAttribute('aria-label', 'Delete note');
-    remove.title = 'Delete note';
+    remove.setAttribute('aria-label', t('Delete note'));
+    remove.title = t('Delete note');
     remove.innerHTML = ICON.trash;
     bar.append(pickerBox, add, remove);
 
     const confirm = el('div', 'se-ov-confirm');
     confirm.hidden = true;
     const yes = button('se-ov-btn se-ov-btn-danger', { noteDeleteYes: '' });
-    yes.textContent = 'Delete';
+    yes.textContent = t('Delete');
     const no = button('se-ov-btn', { noteDeleteNo: '' });
-    no.textContent = 'Keep';
-    confirm.append(el('span', null, 'Delete this note? This can’t be undone.'), yes, no);
+    no.textContent = t('Keep');
+    confirm.append(el('span', null, t('Delete this note? This can’t be undone.')), yes, no);
 
     const tools = el('div', 'se-ov-format');
     tools.setAttribute('role', 'toolbar');
-    tools.setAttribute('aria-label', 'Formatting');
+    tools.setAttribute('aria-label', t('Formatting'));
     for (const [cmd, label, glyph] of ns.FORMAT_TOOLS) {
       const tool = button('se-ov-format-btn', { format: cmd });
       tool.setAttribute('aria-label', label);
@@ -309,13 +309,13 @@
     editor.spellcheck = true;
     editor.setAttribute('role', 'textbox');
     editor.setAttribute('aria-multiline', 'true');
-    editor.setAttribute('aria-label', 'Note');
+    editor.setAttribute('aria-label', t('Note'));
     editor.dataset.noteField = '';
 
     const foot = el('div', 'se-ov-notes-foot');
     const status = el('span', 'se-ov-notes-status');
     const steam = button('se-ov-link', { tool: 'notes' });
-    steam.textContent = 'Open in Steam’s editor';
+    steam.textContent = t('Open in Steam’s editor');
     foot.append(status, steam);
 
     const empty = el('p', 'se-ov-tool-text');
@@ -328,7 +328,7 @@
   const buildBrowserView = () => {
     const panel = el('section', 'se-ov-view se-ov-browser');
     panel.dataset.view = 'browser';
-    panel.setAttribute('aria-label', 'Browser');
+    panel.setAttribute('aria-label', t('Browser'));
 
     const form = el('form', 'se-ov-field se-ov-address');
     form.setAttribute('role', 'search');
@@ -336,13 +336,13 @@
     icon.innerHTML = ICON.search;
     const input = el('input', 'se-ov-field-input');
     input.type = 'text';
-    input.placeholder = 'Search or enter address';
+    input.placeholder = t('Search or enter address');
     input.autocomplete = 'off';
     input.spellcheck = false;
-    input.setAttribute('aria-label', 'Search or enter address');
+    input.setAttribute('aria-label', t('Search or enter address'));
     const go = button('se-ov-field-go');
     go.type = 'submit';
-    go.setAttribute('aria-label', 'Open');
+    go.setAttribute('aria-label', t('Open'));
     go.innerHTML = ICON.chevron;
     form.append(icon, input, go);
     form.addEventListener('submit', (event) => {
@@ -357,8 +357,8 @@
     const tabs = el('div', 'se-ov-web-tabs');
     const open = button('se-ov-btn', { webOpen: '' });
     open.innerHTML = ICON.open;
-    open.prepend(el('span', null, 'Open browser'));
-    panel.append(form, sectionLabel('This game'), links, sectionLabel('Open tabs'), tabs, open);
+    open.prepend(el('span', null, t('Open browser')));
+    panel.append(form, sectionLabel(t('This game')), links, sectionLabel(t('Open tabs')), tabs, open);
     return { panel, links, tabs, linksSig: '', tabsSig: '' };
   };
 
@@ -367,7 +367,7 @@
   const buildSettingsView = () => {
     const panel = el('section', 'se-ov-view se-ov-settings');
     panel.dataset.view = 'settings';
-    panel.setAttribute('aria-label', 'Settings');
+    panel.setAttribute('aria-label', t('Settings'));
 
     const sliders = {};
     const rows = Object.entries(ns.BACKDROP).map(([key, spec]) => {
@@ -387,27 +387,27 @@
 
     const steam = button('se-ov-btn', { steamSettings: '' });
     steam.innerHTML = ICON.open;
-    steam.prepend(el('span', null, 'Steam overlay settings'));
+    steam.prepend(el('span', null, t('Steam overlay settings')));
 
-    panel.append(sectionLabel('Backdrop'), ...rows, sectionLabel('Steam'), steam);
+    panel.append(sectionLabel(t('Backdrop')), ...rows, sectionLabel('Steam'), steam);
     return { panel, sliders };
   };
 
   const buildOverview = () => {
     const wrap = el('div', 'se-ov-overview');
     const parts = {
-      achievements: buildSection('achievements', 'Achievements', {
-        aria: 'Show all achievements',
+      achievements: buildSection('achievements', t('Achievements'), {
+        aria: t('Show all achievements'),
         action: { view: 'achievements' },
       }),
-      friends: buildSection('friends', 'Friends'),
-      screenshots: buildSection('screenshots', 'Your screenshots', {
-        text: 'View all',
-        aria: 'Open screenshots',
+      friends: buildSection('friends', t('Friends')),
+      screenshots: buildSection('screenshots', t('Your screenshots'), {
+        text: t('View all'),
+        aria: t('Open screenshots'),
         action: { widget: 'Screenshots' },
       }),
-      guides: buildSection('guides', 'Guides', { text: 'Browse', aria: 'Browse guides', action: { url: '' } }),
-      news: buildSection('news', 'Recent news', { text: 'All news', aria: 'Open all news', action: { url: '' } }),
+      guides: buildSection('guides', t('Guides'), { text: t('Browse'), aria: t('Browse guides'), action: { url: '' } }),
+      news: buildSection('news', t('Recent news'), { text: t('All news'), aria: t('Open all news'), action: { url: '' } }),
     };
 
     // One delegated handler: avatars open chat, `data-widget` opens an overlay
@@ -481,9 +481,9 @@
     logo.loading = 'eager';
     const name = el('div', 'se-ov-name');
     const time = buildTimeCell();
-    const session = buildStat('This session');
-    const total = buildStat('Total');
-    const recent = buildStat('Last 2 weeks');
+    const session = buildStat(t('This session'));
+    const total = buildStat(t('Total'));
+    const recent = buildStat(t('Last 2 weeks'));
     card.append(logo, name, time.cell, session, total, recent);
 
     const overview = buildOverview();

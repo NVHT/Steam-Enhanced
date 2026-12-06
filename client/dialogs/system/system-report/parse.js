@@ -7,6 +7,7 @@
   const ns = window.__seSystemReportParts;
   if (!ns) return;
   const { ACRONYM, CATEGORIES, OTHER, PLACEHOLDER, clean } = ns;
+  const { t } = SE;
 
   /*
    * "ComputerManufacturer" -> "Computer manufacturer", "CPUFamily" -> "CPU family", "IsLaptop" ->
@@ -161,14 +162,14 @@
       previous = cat;
       let section = byCategory.get(cat);
       if (!section) {
-        section = { id: `c:${cat.id}`, icon: cat.id, title: cat.title, key: '', entries: [] };
+        section = { id: `c:${cat.id}`, icon: cat.id, title: cat.label, short: cat.short, key: '', entries: [] };
         byCategory.set(cat, section);
         sections.push(section);
       }
       section.entries.push(node);
     }
-    // A block named like a category section ("Displays") joins it; its entries keep its key
-    const byTitle = new Map([...byCategory.values()].map(section => [section.title.toLowerCase(), section]));
+    // A block named like a category section ("Displays", the English title) joins it; its entries keep its key
+    const byTitle = new Map([...byCategory].map(([cat, section]) => [cat.title.toLowerCase(), section]));
     return sections.filter(section => {
       const host = section.key && byTitle.get(section.title.toLowerCase());
       if (!host) return true;
@@ -205,10 +206,10 @@
     const memory = /^\d+$/.test(ram) ? gb(ram) : ram;
 
     const tiles = [
-      { id: 'cpu', label: 'Processor', value: tidyCPU(cpuName), full: cpuName, sub: join(cores && `${cores} cores`, threads && `${threads} threads`, ghz(pick('CPUSpeed', 'CPUSpeedMHz'))) },
-      { id: 'gpu', label: 'Graphics', value: gpu, sub: /^\d+$/.test(vram) ? gb(vram) : vram },
-      { id: 'ram', label: 'Memory', value: memory, sub: /^\d+$/.test(ram) ? `${Number(ram).toLocaleString()} MB` : '' },
-      os ? { id: 'os', label: 'System', value: os, sub: kernel } : { id: 'display', label: 'Display', value: resolution.replace(/\s*x\s*/i, ' × '), sub: refresh && `${refresh} Hz` },
+      { id: 'cpu', label: t('Processor'), value: tidyCPU(cpuName), full: cpuName, sub: join(cores && t.n(Number(cores), '{n} core', '{n} cores', { n: cores }), threads && t.n(Number(threads), '{n} thread', '{n} threads', { n: threads }), ghz(pick('CPUSpeed', 'CPUSpeedMHz'))) },
+      { id: 'gpu', label: t('Graphics'), value: gpu, sub: /^\d+$/.test(vram) ? gb(vram) : vram },
+      { id: 'ram', label: t('Memory'), value: memory, sub: /^\d+$/.test(ram) ? t('{n} MB', { n: Number(ram).toLocaleString() }) : '' },
+      os ? { id: 'os', label: t('System'), value: os, sub: kernel } : { id: 'display', label: t('Display'), value: resolution.replace(/\s*x\s*/i, ' × '), sub: refresh && t('{n} Hz', { n: refresh }) },
     ].filter(tile => tile.value);
 
     const maker = [...new Set([pick('ComputerManufacturer', 'SystemManufacturer'), pick('ComputerModel', 'SystemProductName', 'SystemModel')].filter(Boolean))].join(' ');

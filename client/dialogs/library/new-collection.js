@@ -41,13 +41,13 @@
 
   // In Steam's Options' order: Create, then Create Dynamic
   const TYPES = [
-    { title: 'Collection', hint: 'Games you add yourself', icon: '--se-icon-folder' },
-    { title: 'Dynamic', hint: 'Filters you set next keep it up to date', icon: '--se-icon-dynamic' },
+    { title: SE.t('Collection'), hint: SE.t('Games you add yourself'), icon: '--se-icon-folder' },
+    { title: SE.t('Dynamic'), hint: SE.t('Filters you set next keep it up to date'), icon: '--se-icon-dynamic' },
   ];
 
   const attempt = SE.attempt('New collection');
   const isOurs = SE.inside(`.${OURS}`);
-  const { el } = SE;
+  const { el, esc, t } = SE;
 
   // The games it opens with, the one the menu was opened on first: [{ appid, name }]
   function readGames(root) {
@@ -69,7 +69,7 @@
     const block = el('div', `${OURS} ${OURS}-games`);
     const single = games.length === 1;
     const text = el('div', `${OURS}-games-text`);
-    text.append(el('div', `${OURS}-games-title se-dialog-name`, single ? games[0].name : SE.dialogArt.count(games.length, 'game', 'games')));
+    text.append(el('div', `${OURS}-games-title se-dialog-name`, single ? games[0].name : t.n(games.length, '{n} game', '{n} games', { n: games.length.toLocaleString() })));
     if (!single) {
       const names = el('div', `${OURS}-games-names`, SE.dialogArt.names(games.map((g) => g.name)));
       names.title = games.map((g) => g.name).join('\n');
@@ -83,19 +83,19 @@
     const block = doc.createElement('div');
     block.className = `${OURS} ${OURS}-block`;
     block.innerHTML =
-      `<div class="${OURS}-label" id="${OURS}-type">Type</div>` +
+      `<div class="${OURS}-label" id="${OURS}-type">${esc(t('Type'))}</div>` +
       `<div class="${OURS}-types" role="radiogroup" aria-labelledby="${OURS}-type">` +
       TYPES.map(
         (type, i) =>
           `<button type="button" class="${OURS}-type" role="radio" aria-checked="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-type="${i}">` +
           `<span class="${OURS}-icon" style="--se-nc-icon: var(${type.icon})" aria-hidden="true"></span>` +
-          `<span class="${OURS}-text"><span class="${OURS}-title">${type.title}</span>` +
-          `<span class="${OURS}-hint">${i === 0 && count ? `Starts with ${count === 1 ? 'this game' : `these ${count.toLocaleString()} games`}` : type.hint}</span></span></button>`
+          `<span class="${OURS}-text"><span class="${OURS}-title">${esc(type.title)}</span>` +
+          `<span class="${OURS}-hint">${esc(i === 0 && count ? t.n(count, 'Starts with this game', 'Starts with these {n} games', { n: count.toLocaleString() }) : type.hint)}</span></span></button>`
       ).join('') +
       '</div>' +
       `<div class="${OURS}-actions">` +
-      '<button type="button" class="DialogButton" data-nc-cancel>Cancel</button>' +
-      '<button type="button" class="DialogButton Primary" data-nc-create>Create</button>' +
+      `<button type="button" class="DialogButton" data-nc-cancel>${esc(t('Cancel'))}</button>` +
+      `<button type="button" class="DialogButton Primary" data-nc-create>${esc(t('Create'))}</button>` +
       '</div>';
     return block;
   }

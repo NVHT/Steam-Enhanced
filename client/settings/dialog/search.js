@@ -86,7 +86,7 @@
     live.cursor = Math.min(live.cursor, hits.length - 1);
     const head = document.createElement('div');
     head.className = 'se-settings-results-head';
-    head.textContent = 'Settings';
+    head.textContent = SE.t('Settings');
     live.results.append(head);
 
     hits.forEach(([, label, i], n) => {

@@ -491,12 +491,13 @@
   }
 
   // Achievement rarity tiers by global unlock rate (% of players). Colors: --se-tier-* in tokens.css.
+  // Names read when shown: this file runs before the language's words are in
   const TIERS = Object.freeze([
-    Object.freeze({ id: 'legendary', name: 'Legendary', max: 5, rank: 5 }),
-    Object.freeze({ id: 'epic', name: 'Epic', max: 15, rank: 4 }),
-    Object.freeze({ id: 'rare', name: 'Rare', max: 35, rank: 3 }),
-    Object.freeze({ id: 'uncommon', name: 'Uncommon', max: 60, rank: 2 }),
-    Object.freeze({ id: 'common', name: 'Common', max: Infinity, rank: 1 }),
+    Object.freeze({ id: 'legendary', get name() { return SE.t('Legendary'); }, max: 5, rank: 5 }),
+    Object.freeze({ id: 'epic', get name() { return SE.t('Epic'); }, max: 15, rank: 4 }),
+    Object.freeze({ id: 'rare', get name() { return SE.t('Rare'); }, max: 35, rank: 3 }),
+    Object.freeze({ id: 'uncommon', get name() { return SE.t('Uncommon'); }, max: 60, rank: 2 }),
+    Object.freeze({ id: 'common', get name() { return SE.t('Common'); }, max: Infinity, rank: 1 }),
   ]);
   /*
    * The Rarity tiers setting (client/shared/settings/settings.js keeps it here with setTiers): while off,

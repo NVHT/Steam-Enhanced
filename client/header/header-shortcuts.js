@@ -6,6 +6,7 @@
  */
 ((SE) => {
   window.__seHeaderShortcuts?.destroy();
+  const { t } = SE;
 
   // ExecuteSteamURL returns nothing: only a missing method or a throw falls back to the link
   function openSteamSettings() {
@@ -40,8 +41,8 @@
    * Shared with the Steam menu's rows (client/header/menu/actions.js).
    */
   const ASK = {
-    title: "You're in a voice call",
-    description: 'Reloading now can leave Steam not responding until it restarts. Leave the call first, or restart Steam (the call ends).',
+    title: t("You're in a voice call"),
+    description: t('Reloading now can leave Steam not responding until it restarts. Leave the call first, or restart Steam (the call ends).'),
   };
   const LEAVE_WAIT_MS = 5000;
   const voice = () => SE.global('g_FriendsUIApp', (app) => app.VoiceStore)?.VoiceStore;
@@ -72,21 +73,21 @@
     ask(
       ASK,
       // Short: Steam's buttons share one width, and a longer label wrapped
-      { ok: 'Leave and reload', middle: 'Restart Steam', cancel: 'Cancel', onOK: leaveThenReload, onMiddle: restartSteam },
+      { ok: t('Leave and reload'), middle: t('Restart Steam'), cancel: t('Cancel'), onOK: leaveThenReload, onMiddle: restartSteam },
       [
-        { label: 'Leave the call and reload', icon: '--se-icon-refresh', run: leaveThenReload },
-        { label: 'Restart Steam', hint: 'The call ends', icon: '--se-icon-restart', run: restartSteam },
-        { label: 'Cancel', icon: '--se-icon-close-sm', run: () => {} },
+        { label: t('Leave the call and reload'), icon: '--se-icon-refresh', run: leaveThenReload },
+        { label: t('Restart Steam'), hint: t('The call ends'), icon: '--se-icon-restart', run: restartSteam },
+        { label: t('Cancel'), icon: '--se-icon-close-sm', run: () => {} },
       ]
     );
   });
 
   // From the keys Restart Steam asks first: Ctrl+Shift+R is a browser's hard reload, pressed out of habit
-  const RESTART = { title: 'Restart Steam?', description: 'Steam closes and opens again: a call ends and downloads pause until it is back.' };
+  const RESTART = { title: t('Restart Steam?'), description: t('Steam closes and opens again: a call ends and downloads pause until it is back.') };
   const askRestart = () =>
-    ask(RESTART, { ok: 'Restart', cancel: 'Cancel', onOK: restartSteam }, [
-      { label: 'Restart Steam', icon: '--se-icon-restart', run: restartSteam },
-      { label: 'Cancel', icon: '--se-icon-close-sm', run: () => {} },
+    ask(RESTART, { ok: t('Restart'), cancel: t('Cancel'), onOK: restartSteam }, [
+      { label: t('Restart Steam'), icon: '--se-icon-restart', run: restartSteam },
+      { label: t('Cancel'), icon: '--se-icon-close-sm', run: () => {} },
     ]);
 
   /*

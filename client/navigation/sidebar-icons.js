@@ -10,7 +10,7 @@
  * title-bar.css places it).
  */
 ((SE) => {
-  const { C } = SE;
+  const { C, t } = SE;
   window.__seSidebarIcons?.destroy();
 
   const roots = new Map();
@@ -59,7 +59,7 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'se-sidebar-search se-sidebar-tip';
-    button.setAttribute('aria-label', 'Search games');
+    button.setAttribute('aria-label', t('Search games'));
     button.setAttribute('aria-expanded', 'false');
     const entry = { button, search, labels: new Map() };
 
@@ -128,11 +128,12 @@
       summary.append(SE.el('span', 'se-type-summary-title'), SE.el('span', 'se-type-summary-line'));
     }
     if (menu.firstElementChild !== summary) menu.prepend(summary);
-    SE.setText(summary.firstElementChild, `Showing ${shown.toLocaleString('en')}`);
+    SE.setText(summary.firstElementChild, t('Showing {n}', { n: shown.toLocaleString('en') }));
     SE.setText(
       summary.lastElementChild,
-      (ticked.length ? `${ticked.length} of ${types.length} types` : 'Games, by default') +
-        (grouped ? ' · grouped' : '')
+      [ticked.length ? t('{ticked} of {total} types', { ticked: ticked.length, total: types.length }) : t('Games, by default'), grouped && t('grouped')]
+        .filter(Boolean)
+        .join(' · ')
     );
   }
 
@@ -173,9 +174,9 @@
 
       const entry = roots.get(root) || mount(root, search);
       for (const [node, label] of [
-        [home, home.textContent.trim() || 'Home'],
+        [home, home.textContent.trim() || t('Home')],
         // The tip names the control and what it shows now: "Game type: Games"
-        [games, `Game type: ${games.textContent.trim() || 'Games'}`],
+        [games, t('Game type: {type}', { type: games.textContent.trim() || t('Games') })],
       ]) {
         if (!entry.labels.has(node)) entry.labels.set(node, node.getAttribute('aria-label'));
         node.classList.add('se-sidebar-tip');

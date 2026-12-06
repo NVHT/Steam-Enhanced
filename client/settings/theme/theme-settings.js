@@ -14,7 +14,7 @@
  */
 ((SE) => {
   window.__seThemeSettings?.destroy();
-  const { run } = SE;
+  const { run, t } = SE;
 
   const TITLE = 'Steam Enhanced';
   const WIDTH = 1120;
@@ -23,18 +23,33 @@
   // Each tab's icon (a mask token, core/icons-*.css) and the line under its title. The tabs run in
   // the order the schema first names them (client/shared/settings/settings-schema.js); this list follows it
   const TABS = {
-    Appearance: ['--se-icon-palette', 'How the theme looks, in every window and web page.'],
-    Navigation: ['--se-icon-rail', 'The rail, the title bar, menus and shortcuts.'],
-    Startup: ['--se-icon-power', 'What shows while Steam and its windows load.'],
-    Home: ['--se-icon-home', "The Library's Home: its stage and the games it features."],
-    Library: ['--se-icon-library', 'Game pages, the game list and covers.'],
-    Collections: ['--se-icon-folder', "A collection's page: its header and covers."],
-    Friends: ['--se-icon-friends', 'The Friends dock, chats and friend cards.'],
-    Toasts: ['--se-icon-bell', "Steam's notification toasts."],
-    Overlay: ['--se-icon-tv', 'The in-game Steam Overlay.'],
-    'Web pages': ['--se-icon-globe', 'Store, Community, Support and Checkout.'],
-    Millennium: ['--se-icon-millennium', "Millennium's own settings."],
+    Appearance: ['--se-icon-palette', t('How the theme looks, in every window and web page.')],
+    Navigation: ['--se-icon-rail', t('The rail, the title bar, menus and shortcuts.')],
+    Startup: ['--se-icon-power', t('What shows while Steam and its windows load.')],
+    Home: ['--se-icon-home', t("The Library's Home: its stage and the games it features.")],
+    Library: ['--se-icon-library', t('Game pages, the game list and covers.')],
+    Collections: ['--se-icon-folder', t("A collection's page: its header and covers.")],
+    Friends: ['--se-icon-friends', t('The Friends dock, chats and friend cards.')],
+    Toasts: ['--se-icon-bell', t("Steam's notification toasts.")],
+    Overlay: ['--se-icon-tv', t('The in-game Steam Overlay.')],
+    'Web pages': ['--se-icon-globe', t('Store, Community, Support and Checkout.')],
+    Millennium: ['--se-icon-millennium', t("Millennium's own settings.")],
   };
+
+  // The schema's tab and section names (kept in English as keys) as they're drawn
+  const NAMES = {
+    Appearance: t('Appearance'), Navigation: t('Navigation'), Startup: t('Startup'), Home: t('Home'),
+    Library: t('Library'), Collections: t('Collections'), Friends: t('Friends'), Toasts: t('Toasts'),
+    Overlay: t('Overlay'), 'Web pages': t('Web pages'), Millennium: 'Millennium',
+    'Background art': t('Background art'), Background: t('Background'), Chats: t('Chats'),
+    'Clicks and menus': t('Clicks and menus'), Covers: t('Covers'), Dock: t('Dock'), Downloads: t('Downloads'),
+    Entrance: t('Entrance'), 'Featured games': t('Featured games'), 'Friend cards': t('Friend cards'),
+    'Friend menu': t('Friend menu'), 'Game list': t('Game list'), 'Game page': t('Game page'), Header: t('Header'),
+    Keyboard: t('Keyboard'), Layout: t('Layout'), Loading: t('Loading'), Look: t('Look'), Opening: t('Opening'),
+    Overview: t('Overview'), Panels: t('Panels'), Rail: t('Rail'), Sites: t('Sites'),
+    'Switching games': t('Switching games'), Timing: t('Timing'), 'Title bar': t('Title bar'),
+  };
+  const nameOf = (key) => NAMES[key] || key;
 
 
   // Each setting's icon in its row's tile (a mask token, core/icons-*.css)
@@ -101,7 +116,7 @@
   const PICKERS = {
     // The Home stage's collections, as its menu lists them (client/home/stage/tray.js)
     collection: {
-      icon: 'folder', placeholder: 'Find a collection', none: 'Pick one', empty: 'No collections yet',
+      icon: 'folder', placeholder: t('Find a collection'), none: t('Pick one'), empty: t('No collections yet'),
       rows: () =>
         (window.__seHomeStageParts?.userCollections?.() || []).map((c) => ({
           id: String(c.id),
@@ -158,7 +173,7 @@
 
     /* Sidebar */
     const side = make('nav', 'se-ts-side');
-    side.setAttribute('aria-label', 'Settings');
+    side.setAttribute('aria-label', t('Settings'));
     const brand = make('div', 'se-ts-brand');
     const mark = make('span', 'se-ts-mark');
     mark.setAttribute('aria-hidden', 'true');
@@ -166,14 +181,14 @@
     // The version opens the changelog dialog over the main window (client/dialogs/changelog.js),
     // raised over this popup, or it opened unseen behind it
     const version = button('se-ts-version');
-    version.title = "What's new";
+    version.title = t("What's new");
     version.addEventListener('click', () => {
       if (window.__seChangelog?.open()) raise(window);
     });
     names.append(make('div', 'se-ts-name', TITLE), version);
     brand.append(mark, names);
     SE.themeVersion?.().then((v) => {
-      if (v) version.textContent = `Version ${v} · What's new`;
+      if (v) version.textContent = t("Version {v} · What's new", { v });
     });
 
     const search = make('label', 'se-ts-search');
@@ -181,8 +196,8 @@
     icon.setAttribute('aria-hidden', 'true');
     const input = make('input');
     input.type = 'search';
-    input.placeholder = 'Search settings';
-    input.setAttribute('aria-label', 'Search settings');
+    input.placeholder = t('Search settings');
+    input.setAttribute('aria-label', t('Search settings'));
     search.append(icon, input);
 
     const tabList = make('div', 'se-ts-tabs');
@@ -190,7 +205,7 @@
     tabList.setAttribute('aria-orientation', 'vertical');
     const tabButtons = new Map(
       tabNames.map((name) => {
-        const node = button('se-ts-tab', name);
+        const node = button('se-ts-tab', nameOf(name));
         node.setAttribute('role', 'tab');
         node.dataset.tab = name;
         node.style.setProperty('--se-ts-icon', `var(${TABS[name]?.[0] || '--se-icon-settings'})`);
@@ -230,7 +245,7 @@
         armed?.off();
         armed = { node, at: performance.now(), timer: setTimeout(disarm, ARMED_MS), off: disarm };
         node.setAttribute('data-armed', '');
-        words.textContent = `Reset ${n} ${n === 1 ? 'setting' : 'settings'}?`;
+        words.textContent = t.n(n, 'Reset {n} setting?', 'Reset {n} settings?');
       });
       node.addEventListener('blur', disarm);
       const update = () => {
@@ -239,7 +254,7 @@
       };
       return { node, update };
     };
-    const resetAll = resetButton('Reset all settings', () => settings.schema.map((item) => item.key));
+    const resetAll = resetButton(t('Reset all settings'), () => settings.schema.map((item) => item.key));
     resetAll.node.classList.add('se-ts-reset-all');
     side.append(brand, search, tabList, resetAll.node);
 
@@ -369,7 +384,7 @@
         const id = settings.get(item.key);
         const name = source.rows().find((r) => r.id === id)?.name || source.none;
         value.textContent = name;
-        node.setAttribute('aria-label', `${item.label}: ${name}`);
+        node.setAttribute('aria-label', t('{setting}: {value}', { setting: item.label, value: name }));
       });
       return node;
     };
@@ -382,7 +397,7 @@
       tile.style.setProperty('--se-ts-icon', `var(--se-icon-${ICONS[item.key] || 'settings'})`);
       node.append(tile);
       const text = make('div', 'se-ts-text');
-      if (withTab) text.append(make('div', 'se-ts-row-tab', item.tab));
+      if (withTab) text.append(make('div', 'se-ts-row-tab', nameOf(item.tab)));
       text.append(make('div', 'se-ts-label', item.label), make('div', 'se-ts-hint', item.hint));
       // Chips, or more than four choices: the control goes under the text, which keeps its line
       if (item.type === 'multi' || item.visual || item.values.length > 4) node.classList.add('se-ts-row-wide');
@@ -445,7 +460,7 @@
       return [...groups].flatMap(([name, list]) => {
         const rows = make('div', 'se-ts-rows');
         rows.append(...list.map((item) => row(item)));
-        const head = name ? heading(name) : null;
+        const head = name ? heading(nameOf(name)) : null;
         // A section whose every row is gone goes with them, its heading too
         if (list.some((item) => item.requires)) {
           let wasGone = null;
@@ -502,10 +517,10 @@
         return { tile, preset };
       });
       // Presets in their groups' first-seen order, Custom after the last
-      for (const { tile, preset } of tiles) if (preset) rowOf(preset.group || 'Other').append(tile);
-      const last = [...groups.values()].pop() || rowOf('Other');
+      for (const { tile, preset } of tiles) if (preset) rowOf(preset.group || t('Other')).append(tile);
+      const last = [...groups.values()].pop() || rowOf(t('Other'));
       for (const { tile, preset } of tiles) if (!preset) last.append(tile);
-      radios(box, 'Colours', 'palette', tiles.map(({ tile }) => tile), (value) => pick(item, value));
+      radios(box, t('Colours'), 'palette', tiles.map(({ tile }) => tile), (value) => pick(item, value));
       return box;
     };
 
@@ -515,11 +530,11 @@
       const head = make('div', 'se-ts-custom-head');
       const titles = make('div');
       titles.append(
-        make('div', 'se-ts-label', 'Custom colours'),
-        make('div', 'se-ts-hint', 'Every colour a preset sets. Type a colour to change it; text marked AA is hard to read on its surface.')
+        make('div', 'se-ts-label', t('Custom colours')),
+        make('div', 'se-ts-hint', t('Every colour a preset sets. Type a colour to change it; text marked AA is hard to read on its surface.'))
       );
       const starts = make('div', 'se-ts-starts');
-      starts.append(make('span', 'se-ts-hint', 'Start from'));
+      starts.append(make('span', 'se-ts-hint', t('Start from')));
       for (const preset of settings.presets) {
         const node = button('se-ts-start', preset.label);
         node.addEventListener('click', () => settings.setCustom(preset.colors));
@@ -541,7 +556,7 @@
         swatch.setAttribute('aria-hidden', 'true');
         const name = make('span', 'se-ts-colour-name', token.label);
         const warn = make('span', 'se-ts-aa', 'AA');
-        warn.title = 'Below 4.5:1 contrast on its surface';
+        warn.title = t('Below 4.5:1 contrast on its surface');
         name.append(warn);
         const hex = make('input', 'se-ts-hex');
         hex.type = 'text';
@@ -578,7 +593,7 @@
       if (line) words.append(make('p', 'se-ts-intro', line));
       head.append(words);
       if (items) {
-        const reset = resetButton('Reset this page', () => items.map((item) => item.key));
+        const reset = resetButton(t('Reset this page'), () => items.map((item) => item.key));
         head.append(reset.node);
         updates.push(reset.update);
       }
@@ -589,13 +604,13 @@
       const status = make('span', 'se-ts-hint');
       updates.push(() => {
         const value = settings.get('palette');
-        status.textContent = value === 'custom' ? 'Custom' : settings.presets.find((p) => p.v === value)?.label || '';
+        status.textContent = value === 'custom' ? t('Custom') : settings.presets.find((p) => p.v === value)?.label || '';
       });
-      const parts = [heading('Colours', status), paletteCards()];
+      const parts = [heading(t('Colours'), status), paletteCards()];
       if (settings.get('palette') === 'custom') parts.push(customEditor());
       const rows = make('div', 'se-ts-rows');
       rows.append(...items.filter((item) => item.key !== 'palette').map((item) => row(item)));
-      parts.push(heading('Fine-tune'), rows);
+      parts.push(heading(t('Fine-tune')), rows);
       return parts;
     };
 
@@ -605,7 +620,7 @@
       updates = [resetAll.update];
       const words = query.toLowerCase().split(/\s+/).filter(Boolean);
       const matches = (item) => {
-        const text = [item.label, item.hint, item.tab, ...item.values.map((c) => c.label)].join(' ').toLowerCase();
+        const text = [item.label, item.hint, nameOf(item.tab), ...item.values.map((c) => c.label)].join(' ').toLowerCase();
         return words.every((word) => text.includes(word));
       };
       for (const [name, node] of tabButtons) {
@@ -618,12 +633,12 @@
         const found = settings.schema.filter(matches);
         const rows = make('div', 'se-ts-rows');
         rows.append(...found.map((item) => row(item, true)));
-        if (!found.length) rows.append(make('p', 'se-ts-empty', 'No settings match.'));
-        parts = [header(`${found.length} ${found.length === 1 ? 'setting' : 'settings'}`), rows];
+        if (!found.length) rows.append(make('p', 'se-ts-empty', t('No settings match.')));
+        parts = [header(t.n(found.length, '{n} setting', '{n} settings')), rows];
       } else {
         const items = settings.schema.filter((item) => item.tab === tab);
         const body = tab === 'Appearance' ? appearance(items) : sections(items);
-        parts = [header(tab, TABS[tab]?.[1], items), ...body];
+        parts = [header(nameOf(tab), TABS[tab]?.[1], items), ...body];
       }
       const [head, ...body] = parts;
       pageHead.replaceChildren(head);

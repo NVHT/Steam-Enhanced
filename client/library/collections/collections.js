@@ -12,7 +12,7 @@
  * (schedule, getView, forcedView, viewSwitch) off the shared object when they run.
  */
 ((SE) => {
-  const { C, run, isInstalled, navigate, findDown, coverURLs, el, setText } = SE;
+  const { C, run, isInstalled, navigate, findDown, coverURLs, el, setText, t } = SE;
   /* A grid's games are re-read at most this often (friends playing, install state) */
   const GAMES_TTL = 3500;
   window.__seCollections?.destroy();
@@ -31,45 +31,45 @@
   const LONG_NAME = 26;
 
   const COPY = {
-    collections: 'Collections',
-    rename: 'Rename',
-    dynamic: 'Dynamic collection',
-    library: 'Library',
-    games: 'Games',
-    installed: 'Installed',
-    hours: 'Hours',
-    name: 'Name',
-    lastPlayed: 'Last played',
-    size: 'Size',
-    coll: 'Collection',
-    play: 'Play',
-    install: 'Install',
-    open: 'Open',
-    newColl: 'New collection',
-    filter: 'Filter',
-    notInstalled: 'Not installed',
-    friendsSub: (n) => `${n} friend${n === 1 ? '' : 's'} playing`,
-    gamesSub: (n) => `${num(n)} game${n === 1 ? '' : 's'}`,
-    installedSub: (n) => `${num(n)} installed`,
-    all: 'All',
-    nameTaken: (name) => `“${name}” is another collection's name: saving replaces that collection`,
-    lastPlayedOn: (day) => `last played ${/^(Today|Yesterday)$/.test(day) ? day.toLowerCase() : day}`,
-    played: (mins) => (mins < 60 ? `${mins} min played` : `${num(Math.round(mins / 60))} h played`),
-    friendsPlaying: 'Friends playing',
-    never: 'Not played',
-    az: 'A–Z',
-    bySize: 'Size',
-    recent: 'Recent',
-    grid: 'Grid',
-    wide: 'Wide',
-    list: 'List',
-    none: 'Nothing here yet',
-    sAch: 'Achievements',
-    sRelease: 'Released',
-    sAdded: 'Added',
+    collections: t('Collections'),
+    rename: t('Rename'),
+    dynamic: t('Dynamic collection'),
+    library: t('Library'),
+    games: t('Games'),
+    installed: t('Installed'),
+    hours: t('Hours'),
+    name: t('Name'),
+    lastPlayed: t('Last played'),
+    size: t('Size'),
+    coll: t('Collection'),
+    play: t('Play'),
+    install: t('Install'),
+    open: t('Open'),
+    newColl: t('New collection'),
+    filter: t('Filter'),
+    notInstalled: t('Not installed'),
+    friendsSub: (n) => t.n(n, '{n} friend playing', '{n} friends playing'),
+    gamesSub: (n) => t.n(n, '{n} game', '{n} games', { n: num(n) }),
+    installedSub: (n) => t('{n} installed', { n: num(n) }),
+    all: t('All'),
+    nameTaken: (name) => t("“{name}” is another collection's name: saving replaces that collection", { name }),
+    lastPlayedOn: (day) => t('last played {day}', { day: /^(Today|Yesterday)$/.test(day) ? day.toLowerCase() : day }),
+    played: (mins) => (mins < 60 ? t('{m} min played', { m: mins }) : t('{h} h played', { h: num(Math.round(mins / 60)) })),
+    friendsPlaying: t('Friends playing'),
+    never: t('Not played'),
+    az: t('A–Z'),
+    bySize: t('Size'),
+    recent: t('Recent'),
+    grid: t('Grid'),
+    wide: t('Wide'),
+    list: t('List'),
+    none: t('Nothing here yet'),
+    sAch: t('Achievements'),
+    sRelease: t('Released'),
+    sAdded: t('Added'),
     sMeta: 'Metacritic',
-    sFriends: 'Friends',
-    sReview: 'Review',
+    sFriends: t('Friends'),
+    sReview: t('Review'),
   };
 
   const collectionStore = () => SE.global('collectionStore');
@@ -321,7 +321,7 @@
     const can = !!pencilOf(name);
     SE.attr(name, 'tabindex', can ? '0' : null);
     SE.attr(name, 'role', can ? 'button' : null);
-    SE.attr(name, 'aria-label', can ? `${COPY.rename} ${name.textContent.trim()}` : null);
+    SE.attr(name, 'aria-label', can ? t('Rename {name}', { name: name.textContent.trim() }) : null);
   }
 
   // The hero's art: the lead game's hero; its cover, blurred, when no hero copy loads

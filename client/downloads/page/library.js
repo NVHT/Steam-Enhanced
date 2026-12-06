@@ -6,15 +6,16 @@
   const ns = window.__seDownloadsParts;
   if (!ns) return;
   const { live } = ns;
+  const { t, esc } = SE;
 
   // Keep a searchable fallback for Steam builds whose native router differs.
   const BATCH_SIZE = 100;
   const library = document.createElement('aside');
   library.className = 'se-dl-library';
-  library.setAttribute('aria-label', 'Game list');
-  library.innerHTML = '<h2>Games</h2><input type="search" aria-label="Search games" placeholder="Search games">' +
+  library.setAttribute('aria-label', t('Game list'));
+  library.innerHTML = `<h2>${esc(t('Games'))}</h2><input type="search" aria-label="${esc(t('Search games'))}" placeholder="${esc(t('Search games'))}">` +
     '<div class="se-dl-library-scroll"><div class="se-dl-library-rows"></div>' +
-    '<p class="se-dl-library-empty" role="status"></p><button type="button">Show more games</button></div>';
+    `<p class="se-dl-library-empty" role="status"></p><button type="button">${esc(t('Show more games'))}</button></div>`;
   const libraryInput = library.querySelector('input');
   const libraryScroll = library.querySelector('.se-dl-library-scroll');
   const libraryRows = library.querySelector('.se-dl-library-rows');
@@ -56,7 +57,7 @@
     live.matches = apps.filter((app) => app.searchName.includes(query));
     libraryRows.replaceChildren();
     libraryScroll.scrollTop = 0;
-    libraryEmpty.textContent = live.matches.length ? '' : query ? 'No matching games' : 'No games to show';
+    libraryEmpty.textContent = live.matches.length ? '' : query ? t('No matching games') : t('No games to show');
     addGameRows();
   }
 

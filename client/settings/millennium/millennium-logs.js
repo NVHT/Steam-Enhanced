@@ -12,12 +12,12 @@
  * it from its rAF pass (step, layout).
  */
 ((SE) => {
-  const { attr: setAttr, esc } = SE;
+  const { attr: setAttr, esc, t } = SE;
   const parts = (window.__seMillParts = window.__seMillParts || {});
   const icon = (name) => parts.icon?.(name) || '';
 
   const LEVEL = { 0: 'info', 1: 'warning', 2: 'error' };
-  const LEVEL_TEXT = { info: 'Info', warning: 'Warn', error: 'Error' };
+  const LEVEL_TEXT = { info: t('Info'), warning: t('Warn'), error: t('Error') };
   const MAX_ROWS = 2000; // the newest lines a view draws; the footer says when it cuts
   const FONT = { min: 11, max: 16, base: 13 };
 
@@ -94,17 +94,17 @@
     root = parts.make(
       'div',
       'se-logv',
-      '<div class="se-logv-tabs" role="tablist" aria-label="Sources"></div>' +
+      `<div class="se-logv-tabs" role="tablist" aria-label="${esc(t('Sources'))}"></div>` +
         '<div class="se-logv-tools">' +
-        '<label class="se-mfilter"><span class="se-search-icon" aria-hidden="true"></span><input type="search" placeholder="Search this log" aria-label="Search this log"></label>' +
-        '<span class="se-seg" role="group" aria-label="Level">' +
-        ['all', 'error', 'warning'].map((k) => `<button type="button" data-level="${k}">${k === 'all' ? 'All' : k === 'error' ? 'Errors' : 'Warnings'} <b></b></button>`).join('') +
+        `<label class="se-mfilter"><span class="se-search-icon" aria-hidden="true"></span><input type="search" placeholder="${esc(t('Search this log'))}" aria-label="${esc(t('Search this log'))}"></label>` +
+        `<span class="se-seg" role="group" aria-label="${esc(t('Level'))}">` +
+        ['all', 'error', 'warning'].map((k) => `<button type="button" data-level="${k}">${esc(k === 'all' ? t('All') : k === 'error' ? t('Errors') : t('Warnings'))} <b></b></button>`).join('') +
         '</span>' +
         '<span class="se-logv-icons">' +
-        `<button type="button" class="se-mbtn" data-size="icon" data-tone="ghost" data-act="smaller" aria-label="Smaller text" title="Smaller text">${icon('minus')}</button>` +
-        `<button type="button" class="se-mbtn" data-size="icon" data-tone="ghost" data-act="bigger" aria-label="Bigger text" title="Bigger text">${icon('plus')}</button>` +
+        `<button type="button" class="se-mbtn" data-size="icon" data-tone="ghost" data-act="smaller" aria-label="${esc(t('Smaller text'))}" title="${esc(t('Smaller text'))}">${icon('minus')}</button>` +
+        `<button type="button" class="se-mbtn" data-size="icon" data-tone="ghost" data-act="bigger" aria-label="${esc(t('Bigger text'))}" title="${esc(t('Bigger text'))}">${icon('plus')}</button>` +
         '</span></div>' +
-        '<section class="se-logv-panel"><div class="se-logv-body" role="table" aria-label="Log"></div><footer class="se-logv-foot"></footer></section>'
+        `<section class="se-logv-panel"><div class="se-logv-body" role="table" aria-label="${esc(t('Log'))}"></div><footer class="se-logv-foot"></footer></section>`
     );
 
     root.querySelector('.se-logv-tabs').addEventListener('click', (e) => {
@@ -146,7 +146,7 @@
     // The lines shown, through the theme's one copy button (SE.copyButton, client/shared/dialog-controls.js)
     const copy = SE.copyButton?.({
       text: () => (root.__shown || []).map((l) => `${l.time ? `${l.time} ` : ''}${l.message}${l.where ? ` (${l.where})` : ''}`).join('\n'),
-      label: 'Copy these lines',
+      label: t('Copy these lines'),
     });
     if (copy) root.querySelector('.se-logv-icons').append(copy);
     body.prepend(root);
@@ -172,8 +172,8 @@
         const on = l.name === source;
         return (
           `<button type="button" role="tab" data-src="${esc(l.name)}" aria-selected="${on}"${on ? ' data-on' : ''}>${esc(l.name)}` +
-          (n.error ? `<b data-k="error" aria-label="${n.error} errors">${n.error}</b>` : '') +
-          (n.warning ? `<b data-k="warning" aria-label="${n.warning} warnings">${n.warning}</b>` : '') +
+          (n.error ? `<b data-k="error" aria-label="${esc(t.n(n.error, '{n} error', '{n} errors'))}">${n.error}</b>` : '') +
+          (n.warning ? `<b data-k="warning" aria-label="${esc(t.n(n.warning, '{n} warning', '{n} warnings'))}">${n.warning}</b>` : '') +
           '</button>'
         );
       })
@@ -210,26 +210,26 @@
     if (bodyEl.dataset.sig !== sig) {
       bodyEl.dataset.sig = sig;
       bodyEl.innerHTML =
-        '<div class="se-logv-row" data-head role="row"><span role="columnheader">Time</span><span role="columnheader">Level</span><span role="columnheader">Message</span><span role="columnheader">Where</span></div>' +
+        `<div class="se-logv-row" data-head role="row"><span role="columnheader">${esc(t('Time'))}</span><span role="columnheader">${esc(t('Level'))}</span><span role="columnheader">${esc(t('Message'))}</span><span role="columnheader">${esc(t('Where'))}</span></div>` +
         (shown.length
           ? shown
               .map(
                 (l) =>
                   `<div class="se-logv-row" data-lv="${l.level}" role="row"><span role="cell" class="se-logv-time">${esc(l.time)}</span>` +
-                  `<span role="cell"><i class="se-logv-lv" data-lv="${l.level}">${LEVEL_TEXT[l.level]}</i></span>` +
+                  `<span role="cell"><i class="se-logv-lv" data-lv="${l.level}">${esc(LEVEL_TEXT[l.level])}</i></span>` +
                   `<span role="cell" class="se-logv-msg">${esc(l.message)}</span><span role="cell" class="se-logv-where">${esc(l.where)}</span></div>`
               )
               .join('')
-          : `<div class="se-logv-empty">${all.length ? 'No lines match.' : 'This source has no lines yet.'}</div>`);
+          : `<div class="se-logv-empty">${esc(all.length ? t('No lines match.') : t('This source has no lines yet.'))}</div>`);
       bodyEl.scrollTop = bodyEl.scrollHeight; // a log opens at its newest lines
     }
 
     const foot = root.querySelector('.se-logv-foot');
     const words =
       kept.length === all.length
-        ? `${all.length.toLocaleString()} ${all.length === 1 ? 'line' : 'lines'}`
-        : `${kept.length.toLocaleString()} of ${all.length.toLocaleString()} lines`;
-    const footText = kept.length > MAX_ROWS ? `${words} · showing the newest ${MAX_ROWS.toLocaleString()}` : words;
+        ? t.n(all.length, '{n} line', '{n} lines', { n: all.length.toLocaleString() })
+        : t.n(all.length, '{kept} of {n} line', '{kept} of {n} lines', { kept: kept.length.toLocaleString(), n: all.length.toLocaleString() });
+    const footText = kept.length > MAX_ROWS ? t('{lines} · showing the newest {n}', { lines: words, n: MAX_ROWS.toLocaleString() }) : words;
     SE.setText(foot, footText);
   }
 
@@ -248,7 +248,7 @@
     if (body.firstElementChild !== root) body.prepend(root);
     // Millennium's header shows a source's name once one is picked there; ours never picks one.
     const header = content.querySelector('.DialogHeader');
-    if (header && !header.querySelector('*') && header.textContent !== 'Logs') header.textContent = 'Logs';
+    if (header && !header.querySelector('*') && header.textContent !== t('Logs')) header.textContent = t('Logs');
     draw(body);
   }
 

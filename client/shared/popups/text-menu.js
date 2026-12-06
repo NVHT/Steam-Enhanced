@@ -16,19 +16,20 @@
   const ns = window.__seSteamMenuParts;
   if (!ns?.libraryMenus) return;
   const { add, layoutRows } = ns.libraryMenus;
+  const { t } = SE;
 
   // A bar's word under its icon, by kind (a menu has one bar or the other)
-  const BAR = { cut: 'Cut', copy: 'Copy', paste: 'Paste', back: 'Back', forward: 'Forward', reload: 'Reload' };
+  const BAR = { cut: t('Cut'), copy: t('Copy'), paste: t('Paste'), back: t('Back'), forward: t('Forward'), reload: t('Reload') };
 
   // The hint lines of rows (the bar's buttons show none)
   const HINTS = {
-    cut: 'Move it to the clipboard',
-    copy: 'Keep a copy on the clipboard',
-    paste: 'Put the clipboard here',
-    dictionary: 'Stop marking it as a typo',
-    newtab: 'This page stays open',
-    copylink: 'The link’s address to the clipboard',
-    copyurl: 'This page’s address to the clipboard',
+    cut: t('Move it to the clipboard'),
+    copy: t('Keep a copy on the clipboard'),
+    paste: t('Put the clipboard here'),
+    dictionary: t('Stop marking it as a typo'),
+    newtab: t('This page stays open'),
+    copylink: t('The link’s address to the clipboard'),
+    copyurl: t('This page’s address to the clipboard'),
   };
 
   // A Steam row key -> its kind

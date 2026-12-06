@@ -22,7 +22,7 @@
 ((SE) => {
   window.__seFriendPicker?.destroy();
 
-  const { run, esc } = SE;
+  const { run, esc, t } = SE;
   const ROOT = 'data-se-fpick';
   const OURS = 'se-fpick';
   const PICKER = '.FriendPicker';
@@ -31,7 +31,7 @@
   // The list's floor
   const MIN_LIST = 160;
   // Away and Snooze (EPersonaState 3, 4)
-  const AWAY = { 3: 'Away', 4: 'Snooze' };
+  const AWAY = { 3: t('Away'), 4: t('Snooze') };
   const RANK = { ingame: 0, online: 0, away: 1, offline: 2 };
 
   const attempt = SE.attempt('Friend picker');
@@ -56,14 +56,14 @@
     let line;
     if (run(() => p.is_ingame)) {
       state = 'ingame';
-      line = run(() => p.GetCurrentGameName()) || 'In game';
+      line = run(() => p.GetCurrentGameName()) || t('In game');
     } else if (run(() => p.is_online)) {
       const away = AWAY[p.m_ePersonaState];
       state = away ? 'away' : 'online';
-      line = away || 'Online';
+      line = away || t('Online');
     } else {
       const when = SE.ago(run(() => p.last_seen_online) || 0);
-      line = when ? `Last online ${when}` : 'Offline';
+      line = when ? t('Last online {when}', { when }) : t('Offline');
     }
     const url = run(() => p[`avatar_url_${size}`]) || '';
     return { name, state, line, avatar: url && !SE.isDefaultAvatar(url) ? url : '', initials: SE.initials(name) || '?' };
@@ -114,7 +114,7 @@
     block.innerHTML =
       `<div class="${OURS}-head"><span class="${OURS}-label" id="${id}">${esc(label)}</span><span class="${OURS}-count" aria-live="polite"></span></div>` +
       `<label class="${OURS}-search"><span class="se-search-icon" aria-hidden="true"></span>` +
-      `<input type="text" placeholder="Search friends" aria-label="Search friends" autocomplete="off" spellcheck="false"></label>` +
+      `<input type="text" placeholder="${esc(t('Search friends'))}" aria-label="${esc(t('Search friends'))}" autocomplete="off" spellcheck="false"></label>` +
       `<div class="${OURS}-list" role="listbox" aria-multiselectable="true" aria-labelledby="${id}">` +
       `<div class="${OURS}-note" role="presentation" hidden></div><i class="${OURS}-end" aria-hidden="true"></i></div>`;
     return block;
@@ -143,7 +143,7 @@
     };
     readPicked(props.rgPickedFriends);
 
-    const label = typeof props.label === 'string' && props.label ? props.label : 'Friends';
+    const label = typeof props.label === 'string' && props.label ? props.label : t('Friends');
     const block = build(picker.ownerDocument, label);
     const input = block.querySelector('input');
     const list = block.querySelector(`.${OURS}-list`);
@@ -164,7 +164,7 @@
       !query || (run(() => f.player.BMatchesSearchString(query, false)) ?? f.name.toLocaleLowerCase().includes(query));
 
     const paintCount = () => {
-      count.textContent = picked.size ? `${picked.size.toLocaleString()} chosen` : 'None chosen';
+      count.textContent = picked.size ? t.n(picked.size, '{n} chosen', '{n} chosen', { n: picked.size.toLocaleString() }) : t('None chosen');
     };
 
     // The next page of rows, before the end marker
@@ -186,7 +186,7 @@
       list.scrollTop = 0;
       active = list.querySelector(`.${OURS}-row`);
       if (active) active.tabIndex = 0;
-      const text = !byId.size ? 'Your friends show up here' : found.length ? '' : `No friends match “${input.value.trim()}”`;
+      const text = !byId.size ? t('Your friends show up here') : found.length ? '' : t('No friends match “{query}”', { query: input.value.trim() });
       note.textContent = text;
       note.hidden = !text;
     };

@@ -24,7 +24,7 @@
       const hero = ns.pageHero();
       const map = el('div', 'se-rp-map');
       const host = el('span', 'se-rp-host');
-      host.append(el('i', 'se-rp-device'), el('span', '', 'This computer'));
+      host.append(el('i', 'se-rp-device'), el('span', '', SE.t('This computer')));
       const devices = el('span', 'se-rp-devices');
       for (const kind of DEVICES) {
         const device = el('i', 'se-rp-device');
@@ -40,8 +40,8 @@
       return { on: ns.switchOn(rows.enabled) };
     },
     draw(v, s) {
-      v.hero.title(s.on ? 'Remote Play is on' : 'Remote Play is off');
-      v.hero.line(s.on ? 'Stream your games to a TV, phone or another computer' : 'Turn it on to stream between your devices');
+      v.hero.title(s.on ? SE.t('Remote Play is on') : SE.t('Remote Play is off'));
+      v.hero.line(s.on ? SE.t('Stream your games to a TV, phone or another computer') : SE.t('Turn it on to stream between your devices'));
       SE.attr(v.map, 'data-off', s.on ? null : '');
     },
   });

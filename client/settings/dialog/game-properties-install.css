@@ -300,7 +300,7 @@
 }
 
 [data-se-props] .DialogBody ._1LCoWsUrJmZHr7SVX0luaG.dB7T-kfL2b2b0jd9Zg9fa .a19KifKnB2YZP_hYoFsar::after {
-  content: 'Installed';
+  content: var(--se-t-installed, 'Installed');
   padding: 1px var(--se-space-2);
   border-radius: var(--se-radius-pill);
   background: color-mix(in srgb, var(--se-running) 15%, transparent);

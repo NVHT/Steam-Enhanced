@@ -50,7 +50,7 @@
 
   const attempt = SE.attempt('EULA');
 
-  const { el, setText } = SE;
+  const { el, setText, t } = SE;
 
   const { icon, setIcon } = SE.icons(ICONS);
 
@@ -120,7 +120,7 @@
     meter.setAttribute('role', 'progressbar');
     meter.setAttribute('aria-valuemin', '0');
     meter.setAttribute('aria-valuemax', '100');
-    meter.setAttribute('aria-label', 'Read so far');
+    meter.setAttribute('aria-label', t('Read so far'));
     const track = el('span', `${OURS}-meter-track`);
     const fill = el('i');
     track.append(fill);
@@ -182,7 +182,7 @@
       SE.attr(root, EDGE, edge);
       SE.attr(tools.jump, 'hidden', scrollable ? null : '');
       setIcon(tools.jumpIcon, atEnd ? 'up' : 'down');
-      setText(tools.jumpText, atEnd ? 'Back to top' : 'Jump to end');
+      setText(tools.jumpText, atEnd ? t('Back to top') : t('Jump to end'));
     };
 
     /*
@@ -332,8 +332,8 @@
         if (count !== words) {
           words = count;
           const minutes = Math.max(1, Math.round(count / WORDS_PER_MINUTE));
-          setText(tools.timeText, `${minutes} min read`);
-          tools.timeText.parentElement.title = `${count.toLocaleString()} words`;
+          setText(tools.timeText, t.n(minutes, '{n} min read', '{n} min read'));
+          tools.timeText.parentElement.title = t.n(count, '{n} word', '{n} words', { n: count.toLocaleString() });
         }
       }
       // A new toolbar is filled on the next frame; after that the ResizeObserver and scrolls keep

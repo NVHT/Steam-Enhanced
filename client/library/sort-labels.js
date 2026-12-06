@@ -10,12 +10,13 @@
  * ESortOption values (a showcase's or a collection grid's eSortBy).
  */
 ((SE) => {
+  const { t } = SE;
   const SORT = Object.freeze({ achievements: 2, hours: 4, size: 8, review: 11 });
 
   const hours = (app) => {
     const m = app.minutes_playtime_forever || 0;
-    if (!m) return { text: 'Not played', tone: 'muted' };
-    return { text: m < 60 ? `${m} min` : `${Math.round(m / 60).toLocaleString()} h` };
+    if (!m) return { text: t('Not played'), tone: 'muted' };
+    return { text: m < 60 ? t('{m} min', { m }) : t('{h} h', { h: Math.round(m / 60).toLocaleString() }) };
   };
 
   // Steam's own label holds the progress ("22%", or "No Achievements": no digit); without one, the

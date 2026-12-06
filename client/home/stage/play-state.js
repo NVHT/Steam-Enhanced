@@ -11,7 +11,7 @@
   const ns = window.__seHomeStageParts;
   if (!ns) return;
   const { live } = ns;
-  const { isInstalled, navigate, run } = SE;
+  const { isInstalled, navigate, run, t } = SE;
 
   // Steam's display_status (EDisplayStatus, sp.js)
   const LAUNCHING = 1;
@@ -25,7 +25,7 @@
   const PRELOAD = 10;
   // Update paused, queued, required, failed; the rest of those kinds are a download's
   const UPDATES = new Set([18, 19, 20, 38]);
-  const BUSY = { [LAUNCHING]: 'Launching', [UNINSTALLING]: 'Uninstalling', [VALIDATING]: 'Validating', [TERMINATING]: 'Closing' };
+  const BUSY = { [LAUNCHING]: t('Launching'), [UNINSTALLING]: t('Uninstalling'), [VALIDATING]: t('Validating'), [TERMINATING]: t('Closing') };
 
   const clientData = (app) => run(() => app.selected_per_client_data) || app;
 
@@ -39,38 +39,38 @@
   const percentText = (at) => `${Math.floor(at * 100)}%`;
 
   function playState(app) {
-    const state = { label: 'Play', value: '', tone: 'play', icon: 'play', at: null, still: false, act: 'run' };
+    const state = { label: t('Play'), value: '', tone: 'play', icon: 'play', at: null, still: false, act: 'run' };
     const status = Number(clientData(app).display_status) || 0;
     if (status !== TERMINATING && (status === RUNNING || SE.isRunning(app.appid))) {
-      return { ...state, label: 'Stop', value: 'Playing now', tone: 'stop', icon: 'stop', act: 'stop' };
+      return { ...state, label: t('Stop'), value: t('Playing now'), tone: 'stop', icon: 'stop', act: 'stop' };
     }
     if (BUSY[status]) {
       const tone = status === LAUNCHING ? 'play' : status === VALIDATING ? 'install' : 'neutral';
-      return { ...state, label: BUSY[status], value: 'One moment', tone, icon: 'spin', still: true, act: '' };
+      return { ...state, label: BUSY[status], value: t('One moment'), tone, icon: 'spin', still: true, act: '' };
     }
     if (status === SYNCING) return state;
 
     const kind = window.__seGamePageParts?.statusKindOf?.(app) ?? 'info';
     const install = { ...state, tone: 'install' };
-    const word = UPDATES.has(status) ? 'Update' : 'Install';
+    const update = UPDATES.has(status);
+    const word = update ? t('Update') : t('Install');
     const { active, at } = progressOf(app);
     if (status === UPDATING || status === DOWNLOADING) {
       const rate = Number(active?.update_network_bytes_per_second) || 0;
       const value = [at == null ? '' : percentText(at), rate ? SE.downloadFeed.speed(rate) : ''].filter(Boolean).join(' · ');
-      return { ...install, label: 'Pause', value: value || 'Downloading', icon: 'pause', at, act: 'pause' };
+      return { ...install, label: t('Pause'), value: value || t('Downloading'), icon: 'pause', at, act: 'pause' };
     }
-    if (kind === 'busy') return { ...install, label: 'Installing', value: 'One moment', icon: 'spin', still: true, act: '' };
-    if (kind === 'paused') return { ...install, label: 'Resume', value: at ? `Paused at ${percentText(at)}` : 'Paused', at, act: 'resume' };
-    if (kind === 'queued') return { ...install, label: word, value: 'In the queue', icon: 'clock', act: 'queue' };
+    if (kind === 'busy') return { ...install, label: t('Installing'), value: t('One moment'), icon: 'spin', still: true, act: '' };
+    if (kind === 'paused') return { ...install, label: t('Resume'), value: at ? t('Paused at {percent}', { percent: percentText(at) }) : t('Paused'), at, act: 'resume' };
+    if (kind === 'queued') return { ...install, label: word, value: t('In the queue'), icon: 'clock', act: 'queue' };
     if (kind === 'required') {
-      const update = word === 'Update';
-      return { ...install, label: word, value: update ? 'Update needed' : 'Not installed', icon: update ? 'refresh' : 'install', act: 'queue' };
+      return { ...install, label: word, value: update ? t('Update needed') : t('Not installed'), icon: update ? 'refresh' : 'install', act: 'queue' };
     }
-    if (kind === 'error') return { ...install, label: 'Retry', value: `${word} failed`, tone: 'error', icon: 'refresh', act: 'resume' };
-    if (kind === 'cloud') return { ...state, value: 'Cloud not in sync', tone: 'warn', icon: 'warning' };
-    if (kind === 'blocked') return { ...state, label: 'Unavailable', value: 'See its page', tone: 'neutral', icon: 'block', act: 'page' };
+    if (kind === 'error') return { ...install, label: t('Retry'), value: update ? t('Update failed') : t('Install failed'), tone: 'error', icon: 'refresh', act: 'resume' };
+    if (kind === 'cloud') return { ...state, value: t('Cloud not in sync'), tone: 'warn', icon: 'warning' };
+    if (kind === 'blocked') return { ...state, label: t('Unavailable'), value: t('See its page'), tone: 'neutral', icon: 'block', act: 'page' };
     if (isInstalled(app)) return { ...state, value: window.__seGamePageParts?.lastPlayedValue?.(app) || '', last: true };
-    return { ...install, label: status === PRELOAD ? 'Pre-load' : 'Install', value: 'Not installed', icon: 'install', act: 'install' };
+    return { ...install, label: status === PRELOAD ? t('Pre-load') : t('Install'), value: t('Not installed'), icon: 'install', act: 'install' };
   }
 
   /* ---------- A press ---------- */
@@ -94,10 +94,10 @@
       return true;
     })) return;
     const asked = SE.steamConfirm?.({
-      title: 'Exit game?',
-      description: `Unsaved progress in ${app.display_name} will be lost.`,
-      ok: 'Exit game',
-      cancel: 'Cancel',
+      title: t('Exit game?'),
+      description: t('Unsaved progress in {name} will be lost.', { name: app.display_name }),
+      ok: t('Exit game'),
+      cancel: t('Cancel'),
       onOK: () => SE.steamCall('Apps', 'TerminateApp', gameid, false),
     });
     if (!asked) navigate(`/library/app/${app.appid}`);

@@ -53,15 +53,15 @@
 
   // Each kind's line under its name (the Menu hints setting shows or hides it, like every menu's)
   const HINT_OF = {
-    store: "The game's store page",
-    dlc: 'Add-ons for this game',
-    points: 'Profile items for this game',
-    hub: 'News, art and broadcasts',
-    discussions: "Players' forums",
-    guides: 'Walkthroughs and tips',
-    workshop: 'Mods and community items',
-    market: 'Cards and items for sale',
-    support: 'Help with this game',
+    store: SE.t("The game's store page"),
+    dlc: SE.t('Add-ons for this game'),
+    points: SE.t('Profile items for this game'),
+    hub: SE.t('News, art and broadcasts'),
+    discussions: SE.t("Players' forums"),
+    guides: SE.t('Walkthroughs and tips'),
+    workshop: SE.t('Mods and community items'),
+    market: SE.t('Cards and items for sale'),
+    support: SE.t('Help with this game'),
   };
 
   // The Points Shop's address holds /app/ too, so it is told first
@@ -136,14 +136,14 @@
       if (!button) {
         button = own('button', MORE);
         button.type = 'button';
-        button.setAttribute('aria-label', 'Links');
+        button.setAttribute('aria-label', SE.t('Links'));
         button.setAttribute('aria-haspopup', 'menu');
         button.addEventListener('click', onMoreClick);
         // Above the button: the menu opens under it. One bar in the page at a time: the last
         // page's tip goes with its button
         live.linkTips ??= SE.nativeTips({ direction: 'top' });
         live.linkTips.drop(tipBucket);
-        live.linkTips.tip(button, 'Links', { bucket: tipBucket });
+        live.linkTips.tip(button, SE.t('Links'), { bucket: tipBucket });
       }
       // Appended last: React inserts its own children before ours
       if (row.lastElementChild !== button) row.appendChild(button);

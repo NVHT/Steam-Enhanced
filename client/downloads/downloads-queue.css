@@ -53,7 +53,7 @@
 
 /* No rows at all: a quiet note under the section titles */
 ._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa:not(:has(._1VNuYHM6BPBOJspC6zPf5r))::after {
-  content: 'Nothing queued';
+  content: var(--se-t-nothing-queued, 'Nothing queued');
   display: block;
   margin: var(--se-space-1) var(--se-space-1) 0;
   padding: var(--se-space-4) var(--se-space-3);
@@ -570,7 +570,7 @@
 }
 
 ._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .se-dlh[data-drop]::after {
-  content: 'Drop to download now';
+  content: var(--se-t-drop-to-download-now, 'Drop to download now');
   position: absolute;
   top: 6px;
   right: 0;

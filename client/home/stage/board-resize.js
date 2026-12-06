@@ -14,6 +14,7 @@
 ((SE) => {
   const ns = window.__seHomeStageParts;
   if (!ns) return;
+  const { t } = SE;
 
   const COLUMNS = 12;
   const LEAST = 3; // a panel's least columns
@@ -40,7 +41,7 @@
   function panelEdge(cell, edge, { own, row, set }) {
     const root = document.documentElement;
     // side: its chip's (placed by stage-tray.css)
-    const handle = SE.columnHandle(`panel-${edge}`, edge === 'start' ? 'right' : 'left', edge === 'between' ? 'Panel widths' : 'Panel width');
+    const handle = SE.columnHandle(`panel-${edge}`, edge === 'start' ? 'right' : 'left', edge === 'between' ? t('Panel widths') : t('Panel width'));
     const chip = handle.lastElementChild;
     let drag = null; // { x, from: the row as it was, column: px, by: the columns moved so far }
 
@@ -50,7 +51,7 @@
       const at = atOf(now);
       const left = now.spans[at - 1];
       const right = now.spans[at];
-      SE.setText(chip, edge === 'between' ? `${left} : ${right}` : `${edge === 'start' ? right : left} of ${COLUMNS}`);
+      SE.setText(chip, edge === 'between' ? `${left} : ${right}` : t('{n} of {total}', { n: edge === 'start' ? right : left, total: COLUMNS }));
       const place = now.open + now.spans.slice(0, at).reduce((sum, span) => sum + span, 0);
       SE.attr(handle, 'aria-valuemin', String(place + moveEdge(now, at, -COLUMNS).by));
       SE.attr(handle, 'aria-valuemax', String(place + moveEdge(now, at, COLUMNS).by));

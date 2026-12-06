@@ -26,7 +26,7 @@
   const FRESH = 30 * 60 * 1000;
 
   // A card's word for each of Steam's kinds of event (SE.news.TYPE_KIND)
-  const KIND = { updates: 'Update', events: 'Event', streams: 'Live stream', releases: 'Release', sales: 'Sale' };
+  const KIND = { updates: SE.t('Update [news]'), events: SE.t('Event'), streams: SE.t('Live stream'), releases: SE.t('Release'), sales: SE.t('Sale') };
 
   live.newsIOs ??= new Map(); // carousel → its ends' observer (Steam keeps the page you left mounted)
   live.newsCache = new Map(); // appid → { at, posts | null (loading) }
@@ -42,7 +42,7 @@
       ev,
       title,
       t,
-      kind: [KIND[SE.news.TYPE_KIND[Number(ev.type)]] || 'News', date].filter(Boolean).join(' · '),
+      kind: [KIND[SE.news.TYPE_KIND[Number(ev.type)]] || SE.t('News'), date].filter(Boolean).join(' · '),
       picture: run(() => ev.GetImageURL('capsule', lang)) || run(() => ev.GetImageURL('header', lang)) || '',
     };
   }
@@ -87,7 +87,7 @@
       : fallback.length
         ? SE.art.tag(fallback, `${ROOT}-img ${ROOT}-img-game`)
         : '';
-    const tag = i === 0 ? `<span class="${ROOT}-tag">Latest</span>` : '';
+    const tag = i === 0 ? `<span class="${ROOT}-tag">${esc(SE.t('Latest'))}</span>` : '';
     return (
       `<button type="button" class="${ROOT}-card" data-i="${i}">` +
       `<span class="${ROOT}-art">${art}${tag}</span>` +
@@ -99,10 +99,10 @@
 
   function headHtml(canViewAll) {
     return (
-      `<span class="${ROOT}-label">News</span>` +
-      (canViewAll ? `<button type="button" class="se-ach-view ${ROOT}-all">View all news</button>` : '') +
-      `<button type="button" class="${ROOT}-page" data-dir="-1" aria-label="Previous news"></button>` +
-      `<button type="button" class="${ROOT}-page" data-dir="1" aria-label="Next news"></button>`
+      `<span class="${ROOT}-label">${esc(SE.t('News'))}</span>` +
+      (canViewAll ? `<button type="button" class="se-ach-view ${ROOT}-all">${esc(SE.t('View all news'))}</button>` : '') +
+      `<button type="button" class="${ROOT}-page" data-dir="-1" aria-label="${esc(SE.t('Previous news'))}"></button>` +
+      `<button type="button" class="${ROOT}-page" data-dir="1" aria-label="${esc(SE.t('Next news'))}"></button>`
     );
   }
 
@@ -162,7 +162,7 @@
     hideFeedNews(container, true);
     if (!root) {
       root = own('section', ROOT);
-      root.setAttribute('aria-label', 'News');
+      root.setAttribute('aria-label', SE.t('News'));
       root.innerHTML = `<div class="${ROOT}-head"></div><div class="${ROOT}-track"></div>`;
       root.addEventListener('click', onClick);
       // A game art copy that fails moves on to the next (SE.art); load and error don't bubble

@@ -8,7 +8,7 @@
 ((SE) => {
   const ns = window.__seSteamMenuParts;
   if (!ns) return;
-  const { C, owners } = SE;
+  const { C, owners, t } = SE;
   const {
     SIDE_HOVER, avatarLayouts, configurations, contextManager, exportNames, heading, isLabel,
     normalizeMenuLabel, patched, sidebarManagers,
@@ -92,7 +92,7 @@
           setChecked(Boolean(store.GetUserDoNotDisturb()));
         },
       },
-      h('span', { className: 'se-acct-text' }, 'Do Not Disturb', h('span', { className: 'se-acct-hint' }, 'Mute chat and notifications')),
+      h('span', { className: 'se-acct-text' }, t('Do Not Disturb'), h('span', { className: 'se-acct-hint' }, t('Mute chat and notifications'))),
       h('span', { className: 'se-acct-switch', 'aria-hidden': true })
     );
   }
@@ -229,8 +229,8 @@
       live.api.React.createElement(
         'span',
         { className: 'se-acct-text' },
-        error ? 'Rename dialog unavailable' : 'Edit Profile Name',
-        live.api.React.createElement('span', { className: 'se-acct-hint' }, 'Your name and picture')
+        error ? t('Rename dialog unavailable') : t('Edit Profile Name'),
+        live.api.React.createElement('span', { className: 'se-acct-hint' }, t('Your name and picture'))
       )
     );
   }
@@ -249,7 +249,7 @@
       null,
       section(
         'status',
-        heading('Status'),
+        heading(t('Status')),
         h(
           'div',
           { 'data-se-account-status': 'choices', className: 'se-acct-seg', role: 'group', ref: trimAccountStatus },
@@ -261,9 +261,9 @@
         ),
         h(DoNotDisturbItem)
       ),
-      section('profile', heading('Profile', true)),
+      section('profile', heading(t('Profile'), true)),
       section('edit', h(EditProfileNameItem)),
-      section('account', heading('Account', true))
+      section('account', heading(t('Account'), true))
     );
   }
 
@@ -280,11 +280,11 @@
   // Steam's rows' hint lines, by icon (drawn under the label from data-se-acct-hint, account-menu.css;
   // Account Details has its account name there instead)
   const ROW_HINTS = {
-    profile: 'Your page on Steam Community',
-    store: 'What the Store shows you',
-    wallet: 'Your balance and its history',
-    switch: 'Sign in with another account',
-    signout: 'Steam asks for your sign-in next time',
+    profile: t('Your page on Steam Community'),
+    store: t('What the Store shows you'),
+    wallet: t('Your balance and its history'),
+    switch: t('Sign in with another account'),
+    signout: t('Steam asks for your sign-in next time'),
   };
 
   // Steam's rows and their icons (account-menu.css), by label

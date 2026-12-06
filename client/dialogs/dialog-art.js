@@ -17,7 +17,6 @@
  *                                               rebuilt dialog, taller or wider (shrink: or
  *                                               sheds the height it doesn't use); returns
  *                                               the cancel
- *   SE.dialogArt.count(n, one, many)            "1 game", "1,204 games"
  *   SE.dialogArt.names(names)                   several games' names: "A and B", "A, B and 3 more"
  *   SE.dialogArt.buttonBoxes(...buttons)        marks the boxes holding a footer's buttons
  *                                               [data-se-dlg-buttons] (not the footer itself);
@@ -25,7 +24,7 @@
  */
 ((SE) => {
   const MAX_CAPSULES = 3;
-  const { el } = SE;
+  const { el, t } = SE;
 
   // An image through its copies inside `box`, which is marked ready on load; on failure onFail
   // (by default, the box dropped)
@@ -134,13 +133,13 @@
     return () => cancelAnimationFrame(frame);
   };
 
-  const count = (n, one, many) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
-
   // The first two names, then how many more
   const names = (list) => {
     const shown = list.slice(0, 2).filter(Boolean);
     const more = list.length - shown.length;
-    return more ? `${shown.join(', ')} and ${more.toLocaleString()} more` : shown.join(' and ');
+    const vars = { first: shown[0] ?? '', second: shown[1], n: more.toLocaleString() };
+    if (shown.length < 2) return more ? t.n(more, '{first} and {n} more', '{first} and {n} more', vars) : vars.first;
+    return more ? t.n(more, '{first}, {second} and {n} more', '{first}, {second} and {n} more', vars) : t('{first} and {second}', vars);
   };
 
   // The box a footer's buttons sit in, marked for a rule keyed by it: as `.DialogFooter :has(>
@@ -155,5 +154,5 @@
     return [...boxes];
   };
 
-  SE.dialogArt = { hero, friend, picture, capsules, fitWindow, count, names, buttonBoxes };
+  SE.dialogArt = { hero, friend, picture, capsules, fitWindow, names, buttonBoxes };
 })(window.__se);

@@ -14,7 +14,7 @@
   window.__seChat?.destroy();
   if (!document.body) return;
 
-  const { C, run } = SE;
+  const { C, run, t } = SE;
   const TAB_CLS = C.ChatTab;
   const TAB_ACTIVE_CLS = C.ChatTab_Active;
   const TEXTAREA_CLS = C.chatTextarea;
@@ -126,13 +126,13 @@
     if (run(() => persona.is_ingame)) {
       return {
         cls: run(() => persona.is_awayOrSnooze) ? 'ingame-away' : 'ingame',
-        text: run(() => persona.GetCurrentGameName()) || 'In game',
+        text: run(() => persona.GetCurrentGameName()) || t('In game'),
       };
     }
-    if (run(() => persona.is_awayOrSnooze)) return { cls: 'awayOrSnooze', text: 'Away' };
-    if (run(() => persona.is_online)) return { cls: 'online', text: 'Online' };
+    if (run(() => persona.is_awayOrSnooze)) return { cls: 'awayOrSnooze', text: t('Away') };
+    if (run(() => persona.is_online)) return { cls: 'online', text: t('Online') };
     const when = SE.ago(run(() => persona.last_seen_online) || 0);
-    return { cls: 'offline', text: when ? `Last online ${when}` : 'Offline' };
+    return { cls: 'offline', text: when ? t('Last online {when}', { when }) : t('Offline') };
   };
 
   const { setText } = SE;
@@ -182,11 +182,11 @@
 
     const actions = SE.el('div', 'se-chat-actions');
     actions.append(
-      createHeaderTile('voice', 'Start voice chat', () => toggleVoiceCall(win)),
-      createHeaderTile('invite', 'Invite to a group chat', () =>
+      createHeaderTile('voice', t('Start voice chat'), () => toggleVoiceCall(win)),
+      createHeaderTile('invite', t('Invite to a group chat'), () =>
         win.querySelector('.inviteAnotherFriendButton')?.click()
       ),
-      createHeaderTile('more', 'More', (btn) => openActiveTabContextMenu(win, btn))
+      createHeaderTile('more', t('More'), (btn) => openActiveTabContextMenu(win, btn))
     );
 
     head.append(avatarBox, whoBox, actions);
@@ -227,7 +227,7 @@
     SE.attr(head, 'data-se-voice', isVoiceActive ? '' : null);
 
     const voiceBtn = head.querySelector('.se-chat-voice');
-    const voiceLabel = isVoiceActive ? 'End voice chat' : 'Start voice chat';
+    const voiceLabel = isVoiceActive ? t('End voice chat') : t('Start voice chat');
     SE.mark(voiceBtn, 'data-se-chat-tip', voiceLabel);
     SE.mark(voiceBtn, 'aria-label', voiceLabel);
     return displayName;
@@ -297,8 +297,8 @@
       const onlineCount = parseDigits(stats.querySelector('.statMembersOnline'));
       const totalCount = parseDigits(stats.querySelector('.statMembersTotal'));
       const parts = [];
-      if (onlineCount != null) parts.push(`${compactNum(onlineCount)} online`);
-      if (totalCount != null) parts.push(`${compactNum(totalCount)} members`);
+      if (onlineCount != null) parts.push(t.n(onlineCount, '{n} online', '{n} online', { n: compactNum(onlineCount) }));
+      if (totalCount != null) parts.push(t.n(totalCount, '{n} member', '{n} members', { n: compactNum(totalCount) }));
       SE.attr(stats, 'data-se-stats', parts.join(' · ') || null);
     }
   };
@@ -406,7 +406,7 @@
     if (!rail) {
       rail = dialog.ownerDocument.createElement('nav');
       rail.className = RAIL;
-      rail.setAttribute('aria-label', 'Open chats');
+      rail.setAttribute('aria-label', t('Open chats'));
       rail.addEventListener('click', onRailClick);
       dialog.append(rail);
     }
@@ -457,7 +457,7 @@
         if (isDirectChat) {
           syncCallTools(win);
           const partnerName = syncDirectChatHeader(win);
-          syncComposerPlaceholder(win, partnerName ? `Message ${partnerName}` : '');
+          syncComposerPlaceholder(win, partnerName ? t('Message {name}', { name: partnerName }) : '');
         } else {
           markGroupPicture(win);
           const channelName = win
@@ -465,7 +465,7 @@
             ?.textContent.trim()
             .replace(/^#\s*/, '');
           syncGroupChatLayout(win, channelName);
-          syncComposerPlaceholder(win, channelName ? `Message #${channelName}` : 'Message');
+          syncComposerPlaceholder(win, channelName ? t('Message #{channel}', { channel: channelName }) : t('Message'));
         }
       }
       for (const dialog of doc.querySelectorAll(`.se-fdock .multiChatDialog[${DIALOG}]`)) syncRail(dialog);

@@ -27,7 +27,7 @@
 ((SE) => {
   const ns = window.__seSteamMenuParts;
   if (!ns?.libraryMenus) return;
-  const { run, attr } = SE;
+  const { run, attr, t } = SE;
   const { live } = ns;
   const { add, layoutRows, own, divider, keep } = ns.libraryMenus;
 
@@ -49,21 +49,21 @@
   // Trading's two rows, in its order: View Inventory, Send Trade Offer
   const TRADING = ['se-inventory', 'se-tradeoffer'];
   // The bar: the friend's quick actions, with the word under each icon
-  const BAR = { chat: 'Message', voice: 'Voice', profile: 'Profile', quickaccess: 'Favorite', removefriend: 'Remove' };
+  const BAR = { chat: t('Message'), voice: t('Voice'), profile: t('Profile'), quickaccess: t('Favorite'), removefriend: t('Remove') };
   // The rows' hint lines (the bar's buttons have none)
   const HINTS = {
-    nickname: 'A name only you see',
-    categorize: 'Sort them into your groups',
-    notifications: 'Sounds and alerts for them',
-    inventory: 'Their items on Steam',
-    tradeoffer: 'Swap items with them',
-    report: 'Tell Steam about this player',
-    block: 'No messages, invites or requests',
-    closetab: 'Close this chat',
-    accept: 'Add them to your friends',
-    ignore: 'Dismiss their request',
-    add: 'Send a friend request',
-    cancel: 'Take back your request',
+    nickname: t('A name only you see'),
+    categorize: t('Sort them into your groups'),
+    notifications: t('Sounds and alerts for them'),
+    inventory: t('Their items on Steam'),
+    tradeoffer: t('Swap items with them'),
+    report: t('Tell Steam about this player'),
+    block: t('No messages, invites or requests'),
+    closetab: t('Close this chat'),
+    accept: t('Add them to your friends'),
+    ignore: t('Dismiss their request'),
+    add: t('Send a friend request'),
+    cancel: t('Take back your request'),
   };
   // Hidden: Recent Names, Find games to play together, and the game sections' title rows (the
   // rows say what they act on)
@@ -321,7 +321,7 @@
       bar: Object.keys(BAR),
       hints: HINTS,
       danger: DANGER,
-      word: (kind) => (kind === 'quickaccess' && favorite ? 'Unfavorite' : BAR[kind]),
+      word: (kind) => (kind === 'quickaccess' && favorite ? t('Unfavorite') : BAR[kind]),
     });
     if (!laid) return;
     const { container, rows } = laid;

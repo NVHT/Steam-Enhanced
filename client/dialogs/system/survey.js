@@ -19,6 +19,7 @@
  */
 ((SE) => {
   window.__seSurvey?.destroy();
+  const { t } = SE;
 
   const OURS = 'se-survey';
   const ROOT = 'data-se-survey';
@@ -29,9 +30,9 @@
 
   // [step, title, line under it]: the step bar's order
   const STEPS = [
-    ['ask', 'Share your hardware', 'Each month Steam asks which hardware and software players use, to guide what Valve builds.'],
-    ['review', 'What will be sent', ''],
-    ['sent', 'Thanks for taking part', 'See how your PC compares with other players in the monthly results.'],
+    ['ask', t('Share your hardware'), t('Each month Steam asks which hardware and software players use, to guide what Valve builds.')],
+    ['review', t('What will be sent'), ''],
+    ['sent', t('Thanks for taking part'), t('See how your PC compares with other players in the monthly results.')],
   ];
 
   const attempt = SE.attempt('Hardware survey');
@@ -90,7 +91,7 @@
       nodes.push(lede);
     }
     if (step === 'ask') {
-      const note = el('div', `${OURS} ${OURS}-note`, 'Anonymous, never tied to your account');
+      const note = el('div', `${OURS} ${OURS}-note`, t('Anonymous, never tied to your account'));
       body.append(note);
       nodes.push(note);
     }
@@ -118,7 +119,7 @@
         });
         body.append(more);
       }
-      more.firstChild.textContent = `All details · ${built.count} sections`;
+      more.firstChild.textContent = t.n(built.count, 'All details · {n} section', 'All details · {n} sections');
     };
     placeReview();
 

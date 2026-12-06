@@ -46,7 +46,7 @@
 
 /* The lit dot means the controller is plugged in: said in words beside the name */
 [data-se-props] .DialogBody ._3lj3-GDYOlcoIFB3fFo1ko .nsJRdcmwAO0dIk0dR87fv:has(._11Gq_4A3cMXdDfUnoeM14v)::after {
-  content: 'Connected';
+  content: var(--se-t-connected, 'Connected');
   font: 500 var(--se-fs-sm) var(--se-font);
   color: var(--se-text-faint);
 }
@@ -73,7 +73,7 @@
 }
 
 [data-se-props] .DialogBody ._3lj3-GDYOlcoIFB3fFo1ko > :nth-child(2n):empty::after {
-  content: 'Off';
+  content: var(--se-t-off, 'Off');
   padding: var(--se-space-half) var(--se-space-2);
   border-radius: var(--se-radius-pill);
   background: var(--se-surface-2);

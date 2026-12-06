@@ -161,7 +161,7 @@
         const more = rest > 0 && i === shown.length - 1 ? `<span class="se-shot-more">+${rest}</span>` : '';
         const cap = x.cap ? `<span class="se-shot-cap">${esc(x.cap)}</span>` : '';
         return (
-          `<div class="se-shot-cell"><button type="button" class="se-shot" data-i="${i}" aria-label="Open screenshot ${i + 1} of ${shots.length}">` +
+          `<div class="se-shot-cell"><button type="button" class="se-shot" data-i="${i}" aria-label="${esc(SE.t('Open screenshot {at} of {count}', { at: i + 1, count: shots.length }))}">` +
           `<img alt="" loading="lazy" decoding="async">${more}</button>${cap}</div>`
         );
       })
@@ -393,7 +393,7 @@
       if (!cancel) {
         cancel = own('button', 'se-post-cancel');
         cancel.type = 'button';
-        cancel.textContent = 'Cancel';
+        cancel.textContent = SE.t('Cancel');
         cancel.addEventListener('click', (e) => {
           e.stopPropagation();
           cancelPost(box);

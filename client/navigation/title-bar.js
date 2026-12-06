@@ -7,7 +7,7 @@
 ((SE) => {
   const ns = window.__seNavParts;
   if (!ns) return;
-  const { C } = SE;
+  const { C, t } = SE;
 
   /*
    * Geometry (the list's edges, the title bar's lockup and status buttons, the view toggles) is
@@ -91,7 +91,7 @@
     }
     listResize ??= SE.columnResize?.({
       ...SE.columns.list,
-      label: 'Resize game list',
+      label: t('Resize game list'),
       // The host it sits on now: Steam remounts the list, and the handle moves with it
       measure: () => listResize.handle.parentElement?.getBoundingClientRect().width || 0,
     });
@@ -320,7 +320,7 @@
       topBtn = document.createElement('button');
       topBtn.type = 'button';
       topBtn.className = 'se-list-top se-sidebar-tip';
-      topBtn.setAttribute('aria-label', 'Scroll to top');
+      topBtn.setAttribute('aria-label', t('Scroll to top'));
       topBtn.addEventListener('click', () => {
         const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
         topScroller?.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
@@ -356,7 +356,7 @@
     placeListToggle(topBar);
     placeTopButton(topBar, onLibraryRoute, isVisible);
 
-    SE.mark(listToggleBtn, 'aria-label', hidden ? 'Show game list' : 'Hide game list');
+    SE.mark(listToggleBtn, 'aria-label', hidden ? t('Show game list') : t('Hide game list'));
     SE.mark(listToggleBtn, 'aria-pressed', String(hidden));
     applyListEdgeVars();
     // A new total changes the lockup's width

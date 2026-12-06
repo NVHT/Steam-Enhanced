@@ -10,7 +10,7 @@
  */
 ((SE) => {
   const ns = (window.__seNavParts = {});
-  const { C, railMode } = SE;
+  const { C, railMode, esc, t } = SE;
 
   const SEARCH_INPUT = `.${C.GameListHomeAndSearch_Container} .${C.ContainerHide_Container} input`;
   const FILTERS = `.${C.GameListHomeAndSearch_Container} .${C.AdvancedSearchButton}`;
@@ -155,10 +155,10 @@
     // The views slot holds the view toggles' place: the native toggles are fixed over it.
     searchBar.innerHTML =
       '<span class="se-search-icon" aria-hidden="true"></span>' +
-      '<input type="text" spellcheck="false" placeholder="Search your library" aria-label="Search your library">' +
+      `<input type="text" spellcheck="false" placeholder="${esc(t('Search your library'))}" aria-label="${esc(t('Search your library'))}">` +
       '<span class="se-title-views" aria-hidden="true"></span>' +
       // Filters: an icon tile like the view toggles beside it (duotone sliders, "Filters" its tip)
-      '<button type="button" class="se-title-filters se-sidebar-tip" aria-label="Filters" aria-pressed="false">' +
+      `<button type="button" class="se-title-filters se-sidebar-tip" aria-label="${esc(t('Filters'))}" aria-pressed="false">` +
         '<svg viewBox="0 0 24 24" aria-hidden="true">' +
           '<path d="M4 7h8.6M17.4 7H20M4 17h2.6M11.4 17H20"/>' +
           '<circle cx="15" cy="7" r="2.4" fill="currentColor" fill-opacity=".32"/>' +

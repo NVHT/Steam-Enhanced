@@ -425,7 +425,7 @@
 }
 
 [data-se-inst] .Oo5JPcEk_erKEYAzYp2nY ._VEHWl9XgUCHDV7oGKSW4::after {
-  content: "Default";
+  content: var(--se-t-default, "Default");
   font: 700 var(--se-fs-xs)/1 var(--se-font), sans-serif;
   color: var(--se-text-dim);
 }
@@ -525,7 +525,7 @@
 }
 
 [data-se-inst] ._27EB_QZeH3i0zloLWPdw84::before {
-  content: "Shortcuts";
+  content: var(--se-t-shortcuts, "Shortcuts");
   grid-column: 1 / -1;
   margin-bottom: 0;
   font: var(--se-label-font);

@@ -8,7 +8,7 @@
  * client/navigation/filters-panel.css styles both.
  */
 ((SE) => {
-  const { C } = SE;
+  const { C, t } = SE;
   SE.filtersPanel?.destroy?.();
 
   const layer = SE.layer;
@@ -63,14 +63,14 @@
       button = doc.createElement('button');
       button.type = 'button';
       button.className = 'se-filters-clear';
-      button.append(doc.createTextNode('Clear'), Object.assign(doc.createElement('span'), { className: 'se-filters-clear-count' }));
+      button.append(doc.createTextNode(t('Clear')), Object.assign(doc.createElement('span'), { className: 'se-filters-clear-count' }));
       button.addEventListener('click', onClear);
       header.append(button);
     }
     clears.set(button, { pane: paneEl, props });
     const count = activeCount(props.appFilter);
     const text = String(count);
-    const label = `Clear ${count} ${count === 1 ? 'filter' : 'filters'}`;
+    const label = t.n(count, 'Clear {n} filter', 'Clear {n} filters');
     const countEl = button.lastElementChild;
     if (countEl.textContent !== text) countEl.textContent = text;
     if (button.hidden !== !count) button.hidden = !count;

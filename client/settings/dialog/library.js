@@ -86,7 +86,7 @@
       row.append(icon, el('span', 'se-lib-name', game.name));
       list.append(row);
     }
-    const stream = part(el('div', 'se-lib-stream', 'Streamable games count as ready'), 'streaming');
+    const stream = part(el('div', 'se-lib-stream', SE.t('Streamable games count as ready')), 'streaming');
     list.append(stream);
     for (const game of shown) {
       const cover = el('div', 'se-lib-cover');

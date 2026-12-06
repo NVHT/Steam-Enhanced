@@ -6,7 +6,7 @@
 ((SE) => {
   const ns = window.__seOverlayParts;
   if (!ns) return;
-  const { el } = SE;
+  const { el, t } = SE;
   const { GUIDES_URL, ICON, NEWS_URL, WIDGET, button, desktopOverlay, openToolWidget, root, scheduleRender, setText } = ns;
 
   /* ---------- Browser ---------- */
@@ -38,11 +38,11 @@
   };
 
   const gameLinks = (appid) => [
-    ['Store page', `https://store.steampowered.com/app/${appid}/`],
-    ['Community hub', `https://steamcommunity.com/app/${appid}/`],
-    ['Discussions', `https://steamcommunity.com/app/${appid}/discussions/`],
-    ['Guides', GUIDES_URL(appid)],
-    ['News', NEWS_URL(appid)],
+    [t('Store page'), `https://store.steampowered.com/app/${appid}/`],
+    [t('Community hub'), `https://steamcommunity.com/app/${appid}/`],
+    [t('Discussions'), `https://steamcommunity.com/app/${appid}/discussions/`],
+    [t('Guides'), GUIDES_URL(appid)],
+    [t('News'), NEWS_URL(appid)],
   ];
 
   const tabLabel = (url) => {
@@ -82,12 +82,12 @@
             text.append(el('span', 'se-ov-friend-name', host), el('span', 'se-ov-friend-status', path));
             open.append(badge, text);
             const close = button('se-ov-web-close', { webClose: String(tab.id) });
-            close.setAttribute('aria-label', `Close ${host}`);
+            close.setAttribute('aria-label', t('Close {host}', { host }));
             close.innerHTML = ICON.close;
             row.append(open, close);
             return row;
           })
-        : [el('p', 'se-ov-tool-text', 'No open tabs.')])
+        : [el('p', 'se-ov-tool-text', t('No open tabs.'))])
     );
   };
 
@@ -100,7 +100,7 @@
   // hides the game entirely (alphas over 1 clamp).
   const BACKDROP = Object.freeze({
     dim: {
-      label: 'Darkness',
+      label: t('Darkness'),
       cssVar: '--se-overlay-dim',
       storageKey: 'se-overlay-dim',
       min: 40,

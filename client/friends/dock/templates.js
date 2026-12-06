@@ -153,9 +153,9 @@
   }
 
   const header = () =>
-    `<div class="se-fd-me"><button type="button" class="se-fd-icon" data-act="search" data-se-tip="${ns.COPY.search}" aria-label="${ns.COPY.search}">${svg('search', 20)}</button>` +
+    `<div class="se-fd-me"><button type="button" class="se-fd-icon" data-act="search" data-se-tip="${esc(ns.COPY.search)}" aria-label="${esc(ns.COPY.search)}">${svg('search', 20)}</button>` +
     // Collapsing is the title bar's button, beside Friends & Chat (client/header/header-actions.js)
-    `<button type="button" class="se-fd-icon" data-act="add" data-se-tip="${ns.COPY.add}" aria-label="${ns.COPY.add}"><span class="se-fd-mask" data-icon="invite" aria-hidden="true"></span></button></div>` +
+    `<button type="button" class="se-fd-icon" data-act="add" data-se-tip="${esc(ns.COPY.add)}" aria-label="${esc(ns.COPY.add)}"><span class="se-fd-mask" data-icon="invite" aria-hidden="true"></span></button></div>` +
     (ns.state.steamError ? `<div class="se-fd-error">${esc(ns.state.steamError)}</div>` : '');
 
   function panelHTML(d) {
@@ -171,10 +171,10 @@
     return (
       header() +
       (ns.state.searching
-        ? `<label class="se-fd-search">${svg('search', 14)}<input type="search" spellcheck="false" placeholder="${ns.COPY.search}" value="${esc(ns.state.searchText)}"></label>`
+        ? `<label class="se-fd-search">${svg('search', 14)}<input type="search" spellcheck="false" placeholder="${esc(ns.COPY.search)}" value="${esc(ns.state.searchText)}"></label>`
         : '') +
       '<div class="se-fd-scroll">' +
-      (games ? `<div class="se-fd-label se-fd-pad">${ns.COPY.playing}</div>${games}` : '') +
+      (games ? `<div class="se-fd-label se-fd-pad">${esc(ns.COPY.playing)}</div>${games}` : '') +
       section('online', ns.COPY.online, on.length, on.map((f) => friendRow(f, statusLabel(f.state))).join('')) +
       // Offline friends, Hidden: no section (Steam's list: options/friends/offline-hidden.css)
       (SE.settings?.get('offline-friends') === 'hidden'

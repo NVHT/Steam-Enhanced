@@ -26,7 +26,7 @@
   const ns = window.__seSettingsParts;
   if (!ns || !SE.wireframe) return;
 
-  const { el } = SE;
+  const { el, t } = SE;
 
   // A row's label → the part of the preview it changes
   const ROWS = [
@@ -103,7 +103,7 @@
     const win = el('div', 'se-ifc-window');
     win.dataset.part = 'bigpicture';
     const bar = el('div', 'se-ifc-bar');
-    const beta = part('se-ifc-beta', 'beta', 'Beta');
+    const beta = part('se-ifc-beta', 'beta', t('Beta'));
     const bell = part('se-ifc-bell', 'notify');
     const clock = part('se-ifc-clock', 'clock');
     bar.append(beta, bell, clock);
@@ -145,11 +145,14 @@
     const name = s.lang || '';
     const hello = HELLO.find(([re]) => re.test(name))?.[1];
     SE.setText(v.lang, [name, hello].filter(Boolean).join(' · '));
-    SE.setText(v.title, s.bigpicture ? 'Opens in Big Picture' : `Opens on ${s.start || 'the Library'}`);
-    SE.setText(v.boot, [s.boot ? 'When your computer starts' : 'When you start it', s.account ? 'asks which account' : '']
-      .filter(Boolean)
-      .join(', '));
-    SE.setText(v.scale, `Drawn at ${s.scale ? Math.round((window.devicePixelRatio || 1) * 100) : 100}%`);
+    SE.setText(v.title, s.bigpicture ? t('Opens in Big Picture') : s.start ? t('Opens on {place}', { place: s.start }) : t('Opens on the Library'));
+    SE.setText(
+      v.boot,
+      s.account
+        ? s.boot ? t('When your computer starts, asks which account') : t('When you start it, asks which account')
+        : s.boot ? t('When your computer starts') : t('When you start it')
+    );
+    SE.setText(v.scale, t('Drawn at {n}%', { n: s.scale ? Math.round((window.devicePixelRatio || 1) * 100) : 100 }));
   }
 
   // Before the page's first paint, so the rows never jump down; redrawn as Steam's switches move

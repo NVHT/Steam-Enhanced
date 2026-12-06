@@ -11,7 +11,7 @@
   } = ns;
   const { live } = ns;
 
-  const { run } = SE;
+  const { run, t } = SE;
 
   const browserClickListeners = new Map();
   const BROWSER_MESSAGES = new Set(['SteamEnhanced.ChatBrowserFocus', 'SteamEnhanced.OpenClanChat']);
@@ -36,14 +36,14 @@
     const clan = run(() => a.FriendStore.ClanStore.GetOrCreateClan(Number(accountId)));
     const chats = run(() => a.ChatStore);
     if (typeof clan?.GetChatRoomGroupID !== 'function' || !chats) {
-      ns.reportChatError("Unable to open this group chat: Steam's chat isn't ready.");
+      ns.reportChatError(t("Unable to open this group chat: Steam's chat isn't ready."));
       return;
     }
     const browser = run(() => a.UIStore.GetRootChatPerContextData().browser_context) || run(() => a.GetDefaultBrowserContext());
     Promise.resolve(run(() => clan.GetChatRoomGroupID()))
       .then((groupId) => {
         if (state.destroyed) return null;
-        if (!groupId) throw new Error('This group has no chat.');
+        if (!groupId) throw new Error(t('This group has no chat.'));
         const group = run(() => chats.GetChatRoomGroup(groupId));
         if (group && run(() => group.BIsCurrentUserAMember())) {
           a.UIStore.ShowAndOrActivateChatRoomGroup(browser, group, true);
@@ -56,12 +56,12 @@
         // A game's group chat takes its group's members, and following the game is how you join
         // that group: Steam refuses anyone else
         ns.reportChatError(joined.result === RESULT_ACCESS_DENIED
-          ? 'Only followers can join this game\'s group chat. Follow it, then open Group Chat again.'
-          : `Steam couldn't join this group chat (error ${joined.result}).`);
+          ? t('Only followers can join this game\'s group chat. Follow it, then open Group Chat again.')
+          : t("Steam couldn't join this group chat (error {code}).", { code: joined.result }));
       })
       .catch((error) => {
         console.warn('[Steam Enhanced] group chat', error);
-        if (!state.destroyed) ns.reportChatError(`Unable to open this group chat: ${error?.message || error}`);
+        if (!state.destroyed) ns.reportChatError(t('Unable to open this group chat: {reason}', { reason: error?.message || error }));
       });
   }
 
@@ -151,7 +151,7 @@
     SE.attr(win, 'data-se-in-call', !!active);
     if (bar.hidden !== !active) bar.hidden = !active;
     if (!active) return;
-    SE.setText(bar.querySelector('.se-fd-call-name'), active.querySelector('.chatRoomVoiceChannelName')?.textContent.trim() || 'Voice');
+    SE.setText(bar.querySelector('.se-fd-call-name'), active.querySelector('.chatRoomVoiceChannelName')?.textContent.trim() || t('Voice'));
     // The faces in the call: their pictures, or their initials for Steam's "?"
     const faces = bar.querySelector('.se-fd-call-faces');
     const people = [...active.querySelectorAll('.VoiceChannelParticipants .friend')].slice(0, CALL_FACES).map((friend) => ({
@@ -190,9 +190,11 @@
   function buildGroupTools(doc) {
     const tools = doc.createElement('span');
     tools.className = 'se-fd-group-tools';
+    const channels = SE.esc(t('Channels'));
+    const members = SE.esc(t('Members'));
     tools.innerHTML =
-      '<button type="button" class="se-call-tool" data-tool="channels" aria-expanded="false" aria-label="Channels" title="Channels"></button>' +
-      '<button type="button" class="se-call-tool" data-tool="members" aria-expanded="false" aria-label="Members" title="Members"></button>';
+      `<button type="button" class="se-call-tool" data-tool="channels" aria-expanded="false" aria-label="${channels}" title="${channels}"></button>` +
+      `<button type="button" class="se-call-tool" data-tool="members" aria-expanded="false" aria-label="${members}" title="${members}"></button>`;
     // A press doesn't focus them: Steam's focus handling then marked them focus-visible, a ring on
     // every click. Tab still reaches them, with the ring.
     tools.addEventListener('mousedown', keepFocus);
@@ -259,7 +261,7 @@
         groupFlyouts.set(win, entry);
       }
 
-      const membersLabel = headerEl.querySelector('.statMembersTotal')?.textContent.trim() || 'Members';
+      const membersLabel = headerEl.querySelector('.statMembersTotal')?.textContent.trim() || t('Members');
       SE.mark(entry.members, 'title', membersLabel);
       SE.mark(entry.members, 'aria-label', membersLabel);
       syncCallBar(win, entry.callBar);

@@ -55,11 +55,11 @@
       'border-radius:var(--se-radius-ml);background:var(--se-surface);box-shadow:var(--se-shadow-pop);' +
       'color:var(--se-text);font:var(--se-fs-md)/1.5 var(--se-font)';
     const text = document.createElement('div');
-    text.textContent = `Millennium popup: ${failure || 'Popup runtime unavailable.'}`;
+    text.textContent = SE.t('Millennium popup: {reason}', { reason: failure || SE.t('Popup runtime unavailable.') });
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'DialogButton'; // Steam's button, as the theme restyles it
-    close.textContent = 'Dismiss';
+    close.textContent = SE.t('Dismiss');
     close.style.marginTop = 'var(--se-space-3)';
     close.addEventListener('click', () => {
       box.remove();
@@ -98,7 +98,7 @@
     const list = root?.querySelector(`.${C.PagedSettingsDialog_PageList}`);
     const page = root?.querySelector(`.${C.PagedSettingsDialog_PageContent}`);
     if (!list || !page) return;
-    if (list.querySelector('.se-mill-label[data-se-label="Extend"]')) return;
+    if (list.querySelector('.se-mill-label')) return;
 
     const pages = [...list.querySelectorAll(`.${C.PagedSettingsDialog_PageListItem}`)];
     // Found as the sidebar finds its pages (client/settings/dialog/sidebar.js): by route, so a
@@ -107,7 +107,7 @@
     const plugins = pages.find((item) => pageOf?.(item, pages)?.[3] === 'plugins') || null;
     const extend = doc.createElement('div');
     extend.className = `${C.PageListSeparator} se-mill-label`;
-    extend.setAttribute('data-se-label', 'Extend');
+    extend.setAttribute('data-se-label', SE.t('Extend'));
     if (plugins) plugins.before(extend);
     managerEmbeds.set(doc, () => {
       extend.remove();
@@ -806,8 +806,8 @@
     const close = React.createElement('button', {
       type: 'button',
       className: 'se-mill-overlay-close',
-      'aria-label': 'Close',
-      title: 'Close',
+      'aria-label': SE.t('Close'),
+      title: SE.t('Close'),
       onClick: () => record.Close(),
     });
     // Steam's own close icon hidden: the box draws the theme's

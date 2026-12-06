@@ -17,7 +17,7 @@
  * - stopVideos(root): a friend's looping profile video stopped
  */
 ((SE) => {
-  const { esc, run } = SE;
+  const { esc, run, t } = SE;
 
   // Size: the tray is laid out at BASE_W (card.css) and zoomed as a whole to TRAY_W
   const BASE_W = 420;
@@ -30,27 +30,27 @@
    * `pri` toasts play next instead of joining the end of the queue.
    */
   const KINDS = Object.freeze({
-    msg: { label: 'Message', accent: 'msg', ms: 6000, art: 'avatar', icon: 'chat' },
-    online: { label: 'Online', accent: 'on', ms: 4000, art: 'avatar', icon: 'dot' },
-    playing: { label: 'Now playing', accent: 'play', ms: 6000, art: 'app', icon: 'play' },
-    invite: { label: 'Invite', accent: 'inv', ms: 12000, art: 'app', icon: 'pad' },
-    request: { label: 'Friend request', accent: 'inv', ms: 12000, art: 'avatar', icon: 'plus' },
-    call: { label: 'Voice call', accent: 'play', ms: 0, pri: true, art: 'avatar', icon: 'phone' },
-    ach: { label: 'Achievement unlocked', accent: 'ach', ms: 5000, art: 'app', icon: 'trophy' },
-    ready: { label: 'Ready to play', accent: 'play', ms: 8000, art: 'app', icon: 'check', play: true },
-    update: { label: 'Updated', accent: 'dl', ms: 6000, art: 'app', icon: 'down' },
-    shot: { label: 'Screenshot saved', accent: 'dl', ms: 4000, art: 'image', icon: 'camera' },
-    clip: { label: 'Game Recording', accent: 'dl', ms: 4000, art: 'app', icon: 'rec' },
-    sale: { label: 'Wishlist', accent: 'shop', ms: 6000, art: 'app', icon: 'tag' },
-    gift: { label: 'Gift received', accent: 'ach', ms: 6000, art: 'app', icon: 'gift' },
-    item: { label: 'New item', accent: 'shop', ms: 6000, art: 'app', icon: 'cube' },
-    trade: { label: 'Trade offer', accent: 'shop', ms: 6000, art: 'avatar', icon: 'trade' },
-    comment: { label: 'Comment', accent: 'msg', ms: 6000, art: 'avatar', icon: 'chat' },
+    msg: { label: t('Message'), accent: 'msg', ms: 6000, art: 'avatar', icon: 'chat' },
+    online: { label: t('Online'), accent: 'on', ms: 4000, art: 'avatar', icon: 'dot' },
+    playing: { label: t('Now playing'), accent: 'play', ms: 6000, art: 'app', icon: 'play' },
+    invite: { label: t('Invite'), accent: 'inv', ms: 12000, art: 'app', icon: 'pad' },
+    request: { label: t('Friend request'), accent: 'inv', ms: 12000, art: 'avatar', icon: 'plus' },
+    call: { label: t('Voice call'), accent: 'play', ms: 0, pri: true, art: 'avatar', icon: 'phone' },
+    ach: { label: t('Achievement unlocked'), accent: 'ach', ms: 5000, art: 'app', icon: 'trophy' },
+    ready: { label: t('Ready to play'), accent: 'play', ms: 8000, art: 'app', icon: 'check', play: true },
+    update: { label: t('Updated'), accent: 'dl', ms: 6000, art: 'app', icon: 'down' },
+    shot: { label: t('Screenshot saved'), accent: 'dl', ms: 4000, art: 'image', icon: 'camera' },
+    clip: { label: t('Game Recording'), accent: 'dl', ms: 4000, art: 'app', icon: 'rec' },
+    sale: { label: t('Wishlist'), accent: 'shop', ms: 6000, art: 'app', icon: 'tag' },
+    gift: { label: t('Gift received'), accent: 'ach', ms: 6000, art: 'app', icon: 'gift' },
+    item: { label: t('New item'), accent: 'shop', ms: 6000, art: 'app', icon: 'cube' },
+    trade: { label: t('Trade offer'), accent: 'shop', ms: 6000, art: 'avatar', icon: 'trade' },
+    comment: { label: t('Comment'), accent: 'msg', ms: 6000, art: 'avatar', icon: 'chat' },
     family: { label: 'Steam Family', accent: 'sys', ms: 12000, art: 'app', icon: 'home' },
-    battery: { label: 'Battery low', accent: 'ach', ms: 6000, art: 'ambient', icon: 'battery' },
-    error: { label: 'Needs attention', accent: 'err', ms: 0, pri: true, art: 'app', icon: 'alert' },
-    overlay: { label: 'Steam overlay', accent: 'sys', ms: 4000, art: 'app', icon: 'screen' },
-    controller: { label: 'Controller', accent: 'sys', ms: 5000, art: 'ambient', icon: 'pad' },
+    battery: { label: t('Battery low'), accent: 'ach', ms: 6000, art: 'ambient', icon: 'battery' },
+    error: { label: t('Needs attention'), accent: 'err', ms: 0, pri: true, art: 'app', icon: 'alert' },
+    overlay: { label: t('Steam overlay'), accent: 'sys', ms: 4000, art: 'app', icon: 'screen' },
+    controller: { label: t('Controller'), accent: 'sys', ms: 5000, art: 'ambient', icon: 'pad' },
     system: { label: 'Steam', accent: 'sys', ms: 5000, art: 'app', icon: 'steam' },
   });
 
@@ -237,7 +237,7 @@
   function detailHTML(m) {
     if (m.kind === 'ach' && m.mastered) {
       // With Rarity tiers off no achievement has a tier: the count alone
-      if (!m.mastered.counts.length) return `<div class="se-tst-ds">${m.mastered.total} achievements</div>`;
+      if (!m.mastered.counts.length) return `<div class="se-tst-ds">${esc(t.n(m.mastered.total, '{n} achievement', '{n} achievements'))}</div>`;
       const chips = m.mastered.counts
         .map(c => `<i data-se-tier="${c.t.id}">${c.t.name[0]} ${c.n}</i>`)
         .join('');
@@ -275,7 +275,7 @@
     el.insertAdjacentHTML(
       'beforeend',
       '<div class="se-tst-grade"></div><div class="se-tst-ct"></div>' +
-        '<button type="button" class="se-tst-sweep" aria-label="Dismiss">' +
+        `<button type="button" class="se-tst-sweep" aria-label="${esc(t('Dismiss'))}">` +
         '<svg class="se-tst-ring" viewBox="0 0 30 30" aria-hidden="true">' +
         '<circle class="se-tst-trk" cx="15" cy="15" r="13.5"/><circle class="se-tst-arc" cx="15" cy="15" r="13.5"/></svg>' +
         `<span class="se-tst-lead"></span><span class="se-tst-kdot"></span>${icon('close', 'se-tst-x')}</button>`
@@ -289,7 +289,7 @@
     const tier = e.kind === 'ach' && !e.mastered ? SE.rarity.tierOf(e.pct) : null;
     const tierId = (e.mastered ? 'legendary' : tier?.id) || null;
     SE.attr(el, 'data-se-tier', tierId);
-    const label = e.kind === 'ach' && e.mastered ? 'Game mastered' : e.label;
+    const label = e.kind === 'ach' && e.mastered ? t('Game mastered') : e.label;
     el.querySelector('.se-tst-ct').innerHTML =
       `<div class="se-tst-tile"${PRESENCE[e.kind] ? ` data-presence="${PRESENCE[e.kind]}"` : ''}>${tileHTML(e, tier)}</div>` +
       `<div class="se-tst-tx"><div class="se-tst-ey">${esc(label)}</div>` +

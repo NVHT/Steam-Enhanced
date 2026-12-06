@@ -19,7 +19,7 @@
   const { collectionApps, collectionStore, schedule, sorted, userCollections } = ns;
   const { live } = ns;
 
-  const { run } = SE;
+  const { run, t } = SE;
 
   const DETAIL_KEYS = ['logo', 'by', 'reviews', 'live', 'desc', 'hours', 'ach', 'last'];
   const DEFAULTS = {
@@ -333,9 +333,9 @@
     ns.closeMenu();
     SE.picker.open(button, {
       ...from,
-      title: 'Collections',
-      placeholder: 'Find a collection',
-      empty: 'No collections yet',
+      title: t('Collections'),
+      placeholder: t('Find a collection'),
+      empty: t('No collections yet'),
       items: (q) => [{
         label: '',
         rows: userCollections()
@@ -347,7 +347,7 @@
           .filter(({ name }) => name.toLowerCase().includes(q)),
       }],
       checked: (id) => chosen().some((p) => p.type === typeOf(id)),
-      count: () => (chosen().length ? `${chosen().length} on Home` : 'None'),
+      count: () => (chosen().length ? t('{n} on Home', { n: chosen().length }) : t('None')),
       onToggle: (id, on) => ns.setPanelOn(typeOf(id), on),
       back: (at) => openPanelsMenu(button, at),
     });
@@ -372,7 +372,7 @@
   const COLLECTIONS_ROW =
     '<button type="button" class="se-mn-row" data-act="collections">' +
     '<span class="se-mn-icon" style="--se-mn-icon: var(--se-icon-folder-plus)"></span>' +
-    '<span class="se-mn-name">Collections</span><span class="se-mn-chev"></span></button>';
+    '<span class="se-mn-name">' + SE.esc(t('Collections')) + '</span><span class="se-mn-chev"></span></button>';
 
   let panelsButton = null;
   function openPanelsMenu(button, side = null) {
@@ -380,8 +380,8 @@
     ns.openMenu(button, {
       side,
       foot: COLLECTIONS_ROW,
-      label: 'Home panels',
-      title: 'Panels',
+      label: t('Home panels'),
+      title: t('Panels'),
       paint: panelRows,
       onClick: onMenuClick,
       onKeyDown: onPanelKey,

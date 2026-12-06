@@ -56,6 +56,7 @@
   /* ---------- Steam and storage access ---------- */
 
   const attempt = SE.attempt('About Steam');
+  const { el, t } = SE;
 
   /**
    * A bound SteamClient method from the first window that has it, or null. This dialog's own
@@ -158,7 +159,7 @@
           return {
             gid: String(latest.gid),
             url: `${LINKS.steamNews}view/${latest.gid}`,
-            title: String(latest.event_name || '').trim() || 'Steam Client Update',
+            title: String(latest.event_name || '').trim() || t('Steam Client Update'),
             time: Number(latest.rtime32_start_time) * 1000 || null,
             body: typeof latest.announcement_body?.body === 'string' ? latest.announcement_body.body : '',
           };
@@ -333,7 +334,7 @@
   // A build's age as a tile's sub line (time in ms): "Today", "Yesterday", "3 days ago"
   const buildAge = (time) => {
     if (time == null) return '';
-    if (Date.now() - time < 86400000) return 'Today';
+    if (Date.now() - time < 86400000) return t('Today');
     const when = SE.ago(time / 1000);
     return when.charAt(0).toUpperCase() + when.slice(1);
   };
@@ -361,7 +362,7 @@
     flash.hint.textContent = flash.text;
   };
 
-  const flash = (button, hint, message = 'Copied') => {
+  const flash = (button, hint, message = t('Copied')) => {
     for (const other of [...flashes.keys()]) if (other !== button) restoreFlash(other);
     const text = flashes.get(button)?.text ?? hint.textContent;
     clearTimeout(flashes.get(button)?.timer);
@@ -370,7 +371,6 @@
     flashes.set(button, { hint, text, timer: setTimeout(() => restoreFlash(button), COPIED_MS) });
   };
 
-  const { el } = SE;
 
   // Every icon is a core mask (core/icons-*.css), drawn by about-steam.css (.se-about-icon)
   const icon = (name) => {
@@ -410,16 +410,16 @@
       el('span', 'se-about-logo'),
       name,
       el('span', 'se-about-theme-version', versionText()),
-      el('span', 'se-about-credit-by', `· by ${AUTHOR}`),
+      el('span', 'se-about-credit-by', t('· by {name}', { name: AUTHOR })),
     );
 
     /* Hero: Steam's version, click to copy */
-    const heroHint = el('span', 'se-about-hero-label', version ? heroLabel(version.label) : 'Steam version');
+    const heroHint = el('span', 'se-about-hero-label', version ? heroLabel(version.label) : t('Steam version'));
     const hero = button('se-about-hero', [heroHint, el('span', 'se-about-hero-value', version?.value ?? '')], () => {
       SE.copy(version?.value ?? '');
       flash(hero, heroHint);
     });
-    tip(hero, 'Click to copy');
+    tip(hero, t('Click to copy'));
 
     /* Update status pill */
     const status = el('div', 'se-about-status');
@@ -428,30 +428,30 @@
     const statusWhen = el('span', 'se-about-status-when');
     const statusLabel = el('span', 'se-about-status-label');
     statusLabel.append(statusText, ' ', statusWhen);
-    const refresh = button('se-about-refresh', [icon('refresh')], () => runCheck(), { label: 'Check for updates' });
-    tip(refresh, 'Check for updates');
+    const refresh = button('se-about-refresh', [icon('refresh')], () => runCheck(), { label: t('Check for updates') });
+    tip(refresh, t('Check for updates'));
 
     /* Once an update is ready, the pill offers Restart; the first click arms it for a few seconds. */
-    const restartLabel = el('span', null, 'Restart');
+    const restartLabel = el('span', null, t('Restart'));
     const restart = button('se-about-restart-chip', [restartLabel], () => {
       if (restart.hasAttribute('data-armed')) {
         disarm();
-        restartLabel.textContent = 'Restarting…';
+        restartLabel.textContent = t('Restarting…');
         steamFn('User', 'StartRestart')?.(false);
         return;
       }
       restart.setAttribute('data-armed', '');
-      restartLabel.textContent = 'Click again';
+      restartLabel.textContent = t('Click again');
       armTimer = setTimeout(disarm, RESTART_ARM_MS);
     });
     let armTimer = null;
     const disarm = () => {
       clearTimeout(armTimer);
       restart.removeAttribute('data-armed');
-      restartLabel.textContent = 'Restart';
+      restartLabel.textContent = t('Restart');
     };
     cleanups.push(disarm);
-    tip(restart, 'Restart Steam to install the update');
+    tip(restart, t('Restart Steam to install the update'));
     status.append(dot, statusLabel, refresh, restart);
 
     const renderStatus = () => {
@@ -462,24 +462,24 @@
       let when = '';
       if (checking || update?.state === UPDATE.CHECKING) {
         kind = 'checking';
-        text = 'Checking for updates';
+        text = t('Checking for updates');
       } else if (update?.state === UPDATE.READY) {
         kind = 'ready';
-        text = 'Update ready';
+        text = t('Update ready');
       } else if (update?.state === UPDATE.APPLYING) {
         kind = 'pending';
-        text = 'Downloading update';
+        text = t('Downloading update');
       } else if (update && (update.available || update.state === UPDATE.AVAILABLE)) {
         kind = 'pending';
-        text = 'Update available';
+        text = t('Update available');
       } else if (update?.checkedAt) {
         kind = 'current';
-        text = 'Up to date';
+        text = t('Up to date');
         when = SE.ago(update.checkedAt);
       } else {
         kind = 'unknown';
-        text = 'Steam updates';
-        when = localCheck ? `checked ${SE.ago(localCheck / 1000)}` : 'not checked yet';
+        text = t('Steam updates');
+        when = localCheck ? t('checked {when}', { when: SE.ago(localCheck / 1000) }) : t('not checked yet');
       }
       SE.mark(status, 'data-state', kind);
       statusText.textContent = text;
@@ -513,53 +513,53 @@
     /* Facts as icon tiles */
     const tiles = el('div', 'se-about-tiles');
     const tile = (fact, iconName, { date = false, action = null } = {}) => {
-      const parts = fact && date ? splitDate(fact.value) : { main: fact?.value ?? 'None', sub: '', time: null };
+      const parts = fact && date ? splitDate(fact.value) : { main: fact?.value ?? t('None'), sub: '', time: null };
       const sub = el('span', 'se-about-tile-sub', action ? action.label : date ? buildAge(parts.time) : '');
       const text = el('span', 'se-about-tile-text');
-      text.append(el('span', 'se-about-tile-label', fact ? tileLabel(fact.label) : 'Branch'), el('span', 'se-about-tile-value', parts.main));
+      text.append(el('span', 'se-about-tile-label', fact ? tileLabel(fact.label) : t('Branch')), el('span', 'se-about-tile-value', parts.main));
       const chip = el('span', 'se-about-tile-icon');
       chip.append(icon(iconName));
       const node = button('se-about-tile', [chip, text, sub], () => {
         if (action) {
-          if (action.run()) flash(node, sub, 'Opening…');
+          if (action.run()) flash(node, sub, t('Opening…'));
           return;
         }
         SE.copy(fact?.value ?? '');
         flash(node, sub);
       });
-      tip(node, action ? action.title : date && parts.sub ? `${parts.main} at ${parts.sub}` : 'Click to copy', 'top');
+      tip(node, action ? action.title : date && parts.sub ? t('{date} at {time}', { date: parts.main, time: parts.sub }) : t('Click to copy'), 'top');
       tiles.append(node);
     };
     tile(client, 'calendar', { date: true });
     tile(web, 'globe', { date: true });
     tile(api, 'code');
     tile(branch, 'branch', {
-      action: { label: 'Change ›', title: 'Change in Settings › Interface', run: () => openSettings('Interface') },
+      action: { label: t('Change ›'), title: t('Change in Settings › Interface'), run: () => openSettings('Interface') },
     });
 
     /* Footer: Report an issue and the latest patch notes on the left */
     const tools = el('div', 'se-about-tools');
-    const issue = button('se-about-tool', [icon('flag')], () => openLink(LINKS.issues), { label: 'Report an issue' });
-    const notes = button('se-about-tool', [icon('notes')], () => openNotes(), { label: 'Patch notes' });
-    tip(issue, 'Report an issue on GitHub', 'top');
-    tip(notes, 'Latest Steam patch notes', 'top');
+    const issue = button('se-about-tool', [icon('flag')], () => openLink(LINKS.issues), { label: t('Report an issue') });
+    const notes = button('se-about-tool', [icon('notes')], () => openNotes(), { label: t('Patch notes') });
+    tip(issue, t('Report an issue on GitHub'), 'top');
+    tip(notes, t('Latest Steam patch notes'), 'top');
     tools.append(issue, notes);
 
     /* Patch notes panel: covers the dialog, Back returns to the facts */
     const panel = el('section', 'se-about-notes');
     panel.hidden = true;
-    panel.setAttribute('aria-label', 'Patch notes');
-    const back = button('se-about-notes-back', [icon('back')], () => closeNotes(), { label: 'Back' });
-    const notesTitle = el('span', 'se-about-notes-title', 'Patch notes');
+    panel.setAttribute('aria-label', t('Patch notes'));
+    const back = button('se-about-notes-back', [icon('back')], () => closeNotes(), { label: t('Back') });
+    const notesTitle = el('span', 'se-about-notes-title', t('Patch notes'));
     const notesDate = el('span', 'se-about-notes-date');
     const heading = el('div', 'se-about-notes-heading');
     heading.append(notesTitle, notesDate);
     let shownPost = null;
     const openInSteam = button('se-about-tool', [icon('external')], () => openNewsPost(shownPost), {
-      label: 'Open in Steam',
+      label: t('Open in Steam'),
     });
-    tip(back, 'Back', 'bottom');
-    tip(openInSteam, 'Open in Steam', 'bottom');
+    tip(back, t('Back'), 'bottom');
+    tip(openInSteam, t('Open in Steam'), 'bottom');
     const bar = el('div', 'se-about-notes-bar');
     bar.append(back, heading, openInSteam);
     const notesBody = el('div', 'se-about-notes-body');
@@ -578,12 +578,12 @@
       setNotesOpen(true);
       back.focus();
       if (shownPost) return;
-      notesTitle.textContent = 'Patch notes';
+      notesTitle.textContent = t('Patch notes');
       notesDate.textContent = '';
-      showMessage('Loading the latest patch notes…');
+      showMessage(t('Loading the latest patch notes…'));
       const post = await latestPatchNotes();
       if (!post) {
-        showMessage("Couldn't load the patch notes. Open in Steam to read them there.");
+        showMessage(t("Couldn't load the patch notes. Open in Steam to read them there."));
         return;
       }
       shownPost = post;
@@ -593,7 +593,7 @@
         notesBody.replaceChildren(renderBBCode(post.body, openLink));
         notesBody.scrollTop = 0;
       } else {
-        showMessage('This post has no text here. Open in Steam to read it.');
+        showMessage(t('This post has no text here. Open in Steam to read it.'));
       }
     };
 
@@ -604,12 +604,12 @@
     };
 
     /* Copy all */
-    const copyAllLabel = el('span', null, 'Copy all');
+    const copyAllLabel = el('span', null, t('Copy all'));
     const copyAll = button('se-about-copyall', [icon('copy'), copyAllLabel], () => {
       SE.copy([`Steam Enhanced ${versionText()}`.trim(), ...facts.map(fact => `${fact.label}: ${fact.value}`)].join('\n'));
       flash(copyAll, copyAllLabel);
     });
-    tip(copyAll, 'Copy all (Ctrl+C)', 'top');
+    tip(copyAll, t('Copy all (Ctrl+C)'), 'top');
 
     /* Keys: Esc closes the notes, then the dialog; Ctrl+C with nothing selected copies all. */
     listen(doc, 'keydown', (event) => {

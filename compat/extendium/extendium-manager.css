@@ -215,7 +215,7 @@ form:not(.se-none):has(> .extension-manager-popup, > form > .extension-manager-p
 
 /* Nothing installed */
 .extension-manager-popup .card-container:empty::before {
-  content: 'No extensions yet. Use Install extension to add one from the Chrome Web Store.';
+  content: var(--se-t-no-extensions-yet-use-install-extension, 'No extensions yet. Use Install extension to add one from the Chrome Web Store.');
   grid-column: 1 / -1;
   padding: var(--se-space-6) var(--se-space-5);
   border-radius: var(--se-radius-lg);

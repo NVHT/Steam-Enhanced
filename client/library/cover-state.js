@@ -15,7 +15,7 @@
  */
 ((SE) => {
   window.__seCoverState?.destroy();
-  const { C } = SE;
+  const { C, t } = SE;
 
   // Not a Downloads row's art (InDownloads): the row says its state and has its own buttons
   const BOX = `.${C.LibraryItemBox}:not(.${C.InDownloads})`;
@@ -30,7 +30,7 @@
   const PRELOAD = 10;
   const COMING_SOON = 13;
   const covers = new Map(); // a cover → { app, chip, release: the top chip, banner: Steam's }
-  const TIPS = { ready: 'Play', install: 'Install' };
+  const TIPS = { ready: t('Play'), install: t('Install') };
   // A cover's tips open off its top or bottom edge, whichever their chip sits on: its hover card
   // opens beside it at its height (on the rail's side for tips, client/header/header-tooltips.js,
   // or the other), over them
@@ -41,10 +41,10 @@
   // Every cover's, a hover card's too (Home's shelves), whether or not its game was found.
   const DECK = `${BOX} .${C.SteamDeckCompatIcon}`;
   const DECK_TIPS = [
-    [C.SteamDeckCompatVerified, 'Verified on Steam Deck'],
-    [C.SteamDeckCompatPlayable, 'Playable on Steam Deck'],
-    [C.SteamDeckCompatUnsupported, 'Unsupported on Steam Deck'],
-    [C.SteamDeckCompatUnknown, 'Unknown on Steam Deck'],
+    [C.SteamDeckCompatVerified, t('Verified on Steam Deck')],
+    [C.SteamDeckCompatPlayable, t('Playable on Steam Deck')],
+    [C.SteamDeckCompatUnsupported, t('Unsupported on Steam Deck')],
+    [C.SteamDeckCompatUnknown, t('Unknown on Steam Deck')],
   ];
   const tipDecks = () => {
     for (const deck of document.querySelectorAll(DECK)) {
@@ -84,12 +84,12 @@
     if (status === COMING_SOON) {
       const date = Number(app.rt_steam_release_date) || 0;
       const label = date * 1000 > Date.now()
-        ? `Coming ${new Date(date * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}`
-        : 'Coming soon';
+        ? t('Coming {date}', { date: new Date(date * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) })
+        : t('Coming soon');
       return { kind: 'soon', label };
     }
-    if (status === PRELOAD) return { kind: 'preload', label: 'Pre-load available' };
-    if (SE.run(() => app.BIsNewToLibrary())) return { kind: 'new', label: 'New to library' };
+    if (status === PRELOAD) return { kind: 'preload', label: t('Pre-load available') };
+    if (SE.run(() => app.BIsNewToLibrary())) return { kind: 'new', label: t('New to library') };
     return null;
   };
 

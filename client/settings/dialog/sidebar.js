@@ -71,7 +71,7 @@
 
     const title = document.querySelector(TITLE);
     if (title && steam && /^steam settings$/i.test(text(title))) {
-      setAttr(title, 'data-se-title', 'Settings');
+      setAttr(title, 'data-se-title', SE.t('Settings'));
     }
     // Millennium Settings and Game Properties have no search box: their pages are few.
     const searchable = !mill && !props;
@@ -85,7 +85,7 @@
       live.search = document.createElement('label');
       live.search.className = 'se-settings-search';
       live.search.innerHTML =
-        '<span class="se-search-icon" aria-hidden="true"></span><input type="text" placeholder="Search settings" aria-label="Search settings" spellcheck="false">';
+        `<span class="se-search-icon" aria-hidden="true"></span><input type="text" placeholder="${SE.esc(SE.t('Search settings'))}" aria-label="${SE.esc(SE.t('Search settings'))}" spellcheck="false">`;
       const input = live.search.querySelector('input');
       live.results = document.createElement('div');
       live.results.className = 'se-settings-results';

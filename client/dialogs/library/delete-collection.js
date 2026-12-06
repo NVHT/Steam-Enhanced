@@ -18,6 +18,7 @@
  */
 ((SE) => {
   window.__seDeleteCollection?.destroy();
+  const { t } = SE;
 
   /* CollectionDeleteContainer CSS module (sp.js 83628) */
   const C = {
@@ -73,13 +74,13 @@
     text.className = `${OURS}-text ${OURS}`;
     const title = doc.createElement('div');
     title.className = `${OURS}-title`;
-    title.textContent = `Delete “${name}”?`;
+    title.textContent = t('Delete “{name}”?', { name });
     const body = doc.createElement('p');
     body.className = `${OURS}-body`;
     const n = apps.length;
     body.textContent = n
-      ? `${SE.dialogArt.count(n, 'game', 'games')}. They stay in your library; only the collection goes.`
-      : 'It has no games. Only the collection goes.';
+      ? t.n(n, '{n} game. They stay in your library; only the collection goes.', '{n} games. They stay in your library; only the collection goes.', { n: n.toLocaleString() })
+      : t('It has no games. Only the collection goes.');
     text.append(title, body);
     return text;
   }
@@ -109,7 +110,7 @@
       SE.attr(box, ROOT, '');
       // CSS draws "Delete" over Steam's "Remove": one name for screen readers
       button = box.querySelector('.DialogFooter .DialogButton.Primary');
-      SE.attr(button, 'aria-label', 'Delete');
+      SE.attr(button, 'aria-label', t('Delete'));
       rows = SE.dialogArt.buttonBoxes(...box.querySelectorAll('.DialogFooter .DialogButton'));
     };
 

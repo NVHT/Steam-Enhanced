@@ -313,7 +313,7 @@
 }
 
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"]:not([data-se-solo]):not(:has(._2L6IIbLCMWUJcOhliUVqKb)) ._5uvIN6jXDXzzck59F-nhv::before {
-  content: "No notes yet";
+  content: var(--se-t-no-notes-yet, "No notes yet");
   font: 500 var(--se-fs-sm)/18px var(--se-font);
   color: var(--se-text-faint);
 }

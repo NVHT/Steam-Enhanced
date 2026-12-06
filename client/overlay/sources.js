@@ -8,15 +8,16 @@
   if (!ns) return;
   const { LOAD_TIMEOUT_MS, accountIdOf, callService, contextGlobal, contextWindows, defineApi, exportOf, requestPart, selfSteamId, servicePart } = ns;
   const { live } = ns;
+  const { t } = SE;
 
   /* ---------- Achievements ---------- */
 
   const ACH_ROWS = 2;
   const EOK = 1;
   const ACH_TABS = Object.freeze([
-    { id: 'progress', label: 'In progress' },
-    { id: 'unlocked', label: 'Unlocked' },
-    { id: 'locked', label: 'Locked' },
+    { id: 'progress', label: t('In progress') },
+    { id: 'unlocked', label: t('Unlocked') },
+    { id: 'locked', label: t('Locked') },
   ]);
 
   // Same maths as Steam's own progress bars: current / max, from zero.
@@ -30,8 +31,8 @@
     const tracked = !a.bAchieved && !a.bHidden && hasProgress(a);
     return {
       id: String(a.strID),
-      name: secret ? 'Hidden achievement' : String(a.strName || ''),
-      desc: secret ? 'Details are revealed once you unlock it.' : String(a.strDescription || ''),
+      name: secret ? t('Hidden achievement') : String(a.strName || ''),
+      desc: secret ? t('Details are revealed once you unlock it.') : String(a.strDescription || ''),
       icon: a.strImage || '',
       achieved: !!a.bAchieved,
       unlockedAt: a.bAchieved ? Number(a.rtUnlocked) || 0 : 0,
@@ -352,7 +353,7 @@
   const NEWS_URL = (appid, gid = '') =>
     `https://steamcommunity.com/ogg/${appid}/announcements/${gid ? `detail/${gid}` : ''}`;
   // EProtoClanEventType, the ones a game posts as news.
-  const EVENT_LABEL = Object.freeze({ 12: 'Patch notes', 13: 'Update', 14: 'Major update', 15: 'Release', 28: 'News' });
+  const EVENT_LABEL = Object.freeze({ 12: t('Patch notes'), 13: t('Update [news]'), 14: t('Major update'), 15: t('Release'), 28: t('News') });
 
   const parseJson = (text) => {
     try {
@@ -372,7 +373,7 @@
     return {
       id: String(body.gid || event.gid),
       title,
-      label: EVENT_LABEL[event.event_type] || 'News',
+      label: EVENT_LABEL[event.event_type] || t('News'),
       time: Number(event.rtime32_start_time || body.posttime) || 0,
       image: file && clan ? `${CLAN_IMAGES}${clan}/${file}` : '',
       url: NEWS_URL(appid, body.gid || event.gid),

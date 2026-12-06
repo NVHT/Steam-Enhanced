@@ -125,7 +125,7 @@
 }
 
 .multiChatDialog[data-se-chat] .chatWindow.MultiUserChat[data-se-grouplayout] > .chatHeader .chatRoomGroupStats .statMembersOnline::after {
-  content: "\00a0online";
+  content: "\00a0" var(--se-t-online, "online");
 }
 
 .multiChatDialog[data-se-chat] .chatWindow.MultiUserChat[data-se-grouplayout] > .chatHeader .chatRoomGroupStats .statMembersTotal {

@@ -42,7 +42,8 @@
   const day = (rt) => formatTime(rt, DAY);
 
   // "3 clips"; "2 clips, 1 card and 4 screenshots"
-  const listed = (parts) => (parts.length < 2 ? parts[0] || '' : `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`);
+  const listed = (parts) =>
+    parts.length < 2 ? parts[0] || '' : SE.t('{list} and {last}', { list: parts.slice(0, -1).join(', '), last: parts.at(-1) });
 
   // A 64-bit Steam ID less its account ID
   const STEAM_ID_BASE = 76561197960265728n;

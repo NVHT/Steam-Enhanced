@@ -51,9 +51,9 @@
    * so an exact Standard key wins over being the start of an Extended one.
    */
   const FORMATS = [
-    { id: 'standard', label: 'Standard key', template: 'XXXXX-XXXXX-XXXXX' },
-    { id: 'extended', label: 'Extended key', template: 'XXXXX-XXXXX-XXXXX-XXXXX-XXXXX' },
-    { id: 'retail', label: 'Retail CD/DVD', template: 'XXXXXXXXXXXXXXX XX' },
+    { id: 'standard', label: SE.t('Standard key'), ok: SE.t('Standard key format'), like: SE.t('Looks like a standard key'), template: 'XXXXX-XXXXX-XXXXX' },
+    { id: 'extended', label: SE.t('Extended key'), ok: SE.t('Extended key format'), like: SE.t('Looks like an extended key'), template: 'XXXXX-XXXXX-XXXXX-XXXXX-XXXXX' },
+    { id: 'retail', label: SE.t('Retail CD/DVD'), ok: SE.t('Retail CD/DVD format'), like: SE.t('Looks like a retail CD/DVD'), template: 'XXXXXXXXXXXXXXX XX' },
   ];
 
   /* Sample codes in Steam's localized examples ("AAAAA-BBBBB-CCCCC", "237ABCDGHJLPRST 23") */
@@ -75,7 +75,7 @@
 
   const clean = (text) => String(text ?? '').replace(/\s+/g, ' ').trim();
 
-  const { el, setText } = SE;
+  const { el, setText, t } = SE;
 
   const { icon, setIcon } = SE.icons(ICONS);
 
@@ -183,7 +183,7 @@
     const clear = el('button', `${OURS} ${OURS}-clear`);
     clear.type = 'button'; // the dialog is a form: a bare button would submit it
     clear.tabIndex = -1;
-    clear.setAttribute('aria-label', 'Clear');
+    clear.setAttribute('aria-label', t('Clear'));
     clear.append(icon('clear'));
     field.prepend(glyph);
     field.append(clear);
@@ -207,7 +207,7 @@
     const statusText = el('span', `${OURS}-status-text`);
     const statusMeta = el('span', `${OURS}-status-meta`);
     const hint = el('span', `${OURS}-hint`);
-    hint.append(el('kbd', null, 'Enter'), el('span', null, 'to activate'));
+    hint.append(el('kbd', null, 'Enter'), el('span', null, t('to activate')));
     status.append(statusIcon, statusText, statusMeta, hint);
     container.append(status);
     nodes.push(status);
@@ -222,10 +222,10 @@
         const format = formatOfSample(sample);
         const card = el('div', `${OURS}-format`);
         card.setAttribute('role', 'listitem');
-        card.append(el('span', `${OURS}-format-label`, format?.label ?? 'Product code'), el('span', `${OURS}-format-code`, sample));
+        card.append(el('span', `${OURS}-format-label`, format?.label ?? t('Product code')), el('span', `${OURS}-format-code`, sample));
         if (format) {
           const len = el('span', `${OURS}-format-len`, String(charsIn(format.template)));
-          len.title = `${charsIn(format.template)} letters and digits`;
+          len.title = t.n(charsIn(format.template), '{n} letter or digit', '{n} letters and digits');
           card.append(len);
         }
         card.addEventListener('click', () => input.focus());
@@ -246,21 +246,21 @@
 
       if (tone === 'idle') {
         setIcon(statusIcon, 'type');
-        setText(statusText, 'Type or paste the code exactly as it’s printed');
+        setText(statusText, t('Type or paste the code exactly as it’s printed'));
         setText(statusMeta, '');
       } else if (tone === 'ok') {
         setIcon(statusIcon, 'check');
-        setText(statusText, `${format.label} format`);
-        setText(statusMeta, `${count} characters`);
+        setText(statusText, format.ok);
+        setText(statusMeta, t.n(count, '{n} character', '{n} characters'));
       } else if (tone === 'partial') {
         const target = Math.min(...possible.map(f => charsIn(f.template)));
         setIcon(statusIcon, 'progress');
-        setText(statusText, possible.length > 1 ? 'Keep going' : `Looks like a ${possible[0].label.toLowerCase()}`);
-        setText(statusMeta, `${count} of ${target}`);
+        setText(statusText, possible.length > 1 ? t('Keep going') : possible[0].like);
+        setText(statusMeta, t('{n} of {total}', { n: count, total: target }));
       } else {
         setIcon(statusIcon, 'alert');
-        setText(statusText, 'Unusual format. Steam will still check it');
-        setText(statusMeta, `${count} characters`);
+        setText(statusText, t('Unusual format. Steam will still check it'));
+        setText(statusMeta, t.n(count, '{n} character', '{n} characters'));
       }
 
       for (const { card, format: cardFormat } of cards) {

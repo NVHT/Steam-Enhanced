@@ -22,6 +22,7 @@
 ((SE) => {
   const ns = window.__seHomeStageParts;
   if (!ns) return;
+  const { t } = SE;
 
   const trackOf = (entry) => entry.el.querySelector('.se-news-track');
   const watched = new Map(); // entry → its observers
@@ -44,7 +45,7 @@
     at.hidden = pages < 2;
     at.disabled = page === 1;
     SE.setText(at, `${page} / ${pages}`);
-    SE.attr(at, 'aria-label', `Page ${page} of ${pages}. ${at.title}`);
+    SE.attr(at, 'aria-label', t('Page {page} of {pages}. {next}', { page, pages, next: at.title }));
   }
 
   // A notch of the wheel is one page; a trackpad's many small steps add up to one first
@@ -212,7 +213,7 @@
   const rowsMost = (rows, px) => (innerHeight > innerWidth ? Math.max(rows * 2, Math.floor(innerHeight / px)) : rows);
   const height = (rows, row, gap) => rows * row + (rows - 1) * gap;
   const fits = (H, row, gap) => Math.max(1, Math.floor((H + 1 + gap) / (row + gap)));
-  const ON_OFF = [['on', 'On'], ['off', 'Off']];
+  const ON_OFF = [['on', t('On')], ['off', t('Off')]];
   const switches = (kinds) => Object.fromEntries(Object.keys(kinds).map((kind) => [kind, ON_OFF]));
 
   ns.paged = { html, wire, onClick, place, drawn, fill, toStart, drop, restartOn, rowsMost, height, fits, ON_OFF, switches };

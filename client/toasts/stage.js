@@ -21,7 +21,7 @@
     live.dock.id = 'se-tst';
     live.dock.style.setProperty('--se-tst-zoom', String(Math.round(ZOOM * 10000) / 10000));
     live.dock.setAttribute('role', 'region');
-    live.dock.setAttribute('aria-label', 'Notifications');
+    live.dock.setAttribute('aria-label', SE.t('Notifications'));
     live.dock.setAttribute('aria-live', 'polite');
     live.dock.innerHTML =
       '<div class="se-tst-tray"><div class="se-tst-stage"></div>' +
@@ -186,7 +186,7 @@
     SE.attr(live.tray, 'data-accent', cur?.accent || null);
     const i = waiting.indexOf(cur);
     SE.attr(live.tray, 'data-queue', waiting.length > 1 && !h.closing ? '' : null);
-    const where = i >= 0 && waiting.length > 1 ? `${i + 1} of ${waiting.length}` : '';
+    const where = i >= 0 && waiting.length > 1 ? SE.t('{at} of {count}', { at: i + 1, count: waiting.length }) : '';
     SE.setText(pos, where);
   }
 

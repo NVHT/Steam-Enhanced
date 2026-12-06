@@ -126,7 +126,7 @@
     if (key === 'dlc' && details?.vecDLC) {
       const n = details.vecDLC.length;
       const on = details.vecDLC.filter((d) => d.bEnabled).length;
-      sub = `${on} of ${n} DLC installed`;
+      sub = SE.t('{on} of {total} DLC installed', { on, total: n });
     }
     if (key === 'dlc') {
       const grid = content.querySelector(P.dlcGrid);
@@ -134,7 +134,7 @@
       if (grid) dlcSizes(grid);
     }
     if (key === 'controller') noColon(content.querySelectorAll(`.${DLC.inputHead}`));
-    if (key === 'custom') sub = 'Artwork for this game in your library';
+    if (key === 'custom') sub = SE.t('Artwork for this game in your library');
     if (key === 'workshop') {
       propsWorkshopPage(content);
       noColon(content.querySelectorAll(`${P.wsTop} label`));

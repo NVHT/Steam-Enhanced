@@ -16,7 +16,7 @@
   window.__seDownloadsCard?.destroy();
   const layer = SE.layer;
   if (!layer || !document.body) return;
-  const { run, esc } = SE;
+  const { run, esc, t } = SE;
 
   const BUTTON = '.se-header-action[data-se-action="downloads"]';
   const SHEETS = ['client/header/downloads-card.css'];
@@ -74,8 +74,8 @@
   function detailText(state) {
     const parts = [];
     if (state.percent != null) parts.push(`${Math.floor(state.percent)}%`);
-    if (state.state === 'paused') parts.push('Paused');
-    else if (state.state === 'queued') parts.push('Queued');
+    if (state.state === 'paused') parts.push(t('Paused'));
+    else if (state.state === 'queued') parts.push(t('Queued'));
     else {
       if (state.speed) parts.push(feed?.speed(state.speed));
       const left = feed?.timeLeft(state.seconds) || '';
@@ -84,7 +84,7 @@
     return parts.join(' · ');
   }
 
-  const queueText = (count) => (count ? `${count} ${count === 1 ? 'game' : 'games'} queued` : 'Nothing queued');
+  const queueText = (count) => (count ? t.n(count, '{n} game queued', '{n} games queued') : t('Nothing queued'));
 
   /*
    * Steam's live feeds (SE.downloadFeed, client/shared/download-feed.js), watched from the start:
@@ -100,27 +100,27 @@
   function cardHTML(state) {
     const open = '<div class="se-dlc-sep" role="separator"></div>' +
       '<button type="button" class="se-dlc-row" data-act="open"><span class="se-dlc-icon"></span>' +
-      '<span class="se-dlc-label">Open Downloads</span></button>';
+      `<span class="se-dlc-label">${esc(t('Open Downloads'))}</span></button>`;
     if (!state.appid) {
-      return `<div class="se-dlc-heading">Downloads</div><div class="se-dlc-empty">No downloads</div>${open}`;
+      return `<div class="se-dlc-heading">${esc(t('Downloads'))}</div><div class="se-dlc-empty">${esc(t('No downloads'))}</div>${open}`;
     }
-    const HEADING = { downloading: 'Downloading', paused: 'Paused', queued: 'Up next' };
+    const HEADING = { downloading: t('Downloading'), paused: t('Paused'), queued: t('Up next') };
     const waiting = state.state !== 'downloading';
     const art = SE.heroURLs(state.appid);
     const percent = state.percent == null ? 0 : state.percent;
-    return `<div class="se-dlc-heading">${HEADING[state.state]}</div>` +
+    return `<div class="se-dlc-heading">${esc(HEADING[state.state])}</div>` +
       '<div class="se-dlc-now">' +
       `<img class="se-dlc-art" alt="" src="${esc(art[0] || '')}" data-fallbacks="${esc(art.slice(1).join(' '))}">` +
       '<div class="se-dlc-text">' +
-      `<div class="se-dlc-game">${esc(state.name || `App ${state.appid}`)}</div>` +
+      `<div class="se-dlc-game">${esc(state.name || t('App {id}', { id: state.appid }))}</div>` +
       `<div class="se-dlc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(percent)}">` +
       `<span style="transform: scaleX(${(percent / 100).toFixed(3)})"></span></div>` +
       `<span class="se-dlc-detail">${esc(detailText(state))}</span>` +
       '</div></div>' +
       '<div class="se-dlc-next">' +
-      `<div class="se-dlc-text"><span class="se-dlc-hint">${waiting ? 'After it' : 'Up next'}</span><span class="se-dlc-queue">${esc(queueText(state.queued))}</span></div>` +
+      `<div class="se-dlc-text"><span class="se-dlc-hint">${esc(waiting ? t('After it') : t('Up next'))}</span><span class="se-dlc-queue">${esc(queueText(state.queued))}</span></div>` +
       `<button type="button" class="se-dlc-toggle" data-act="toggle" data-paused="${waiting}" ` +
-      `aria-label="${waiting ? 'Resume downloads' : 'Pause downloads'}"><span></span></button>` +
+      `aria-label="${esc(waiting ? t('Resume downloads') : t('Pause downloads'))}"><span></span></button>` +
       `</div>${open}`;
   }
 

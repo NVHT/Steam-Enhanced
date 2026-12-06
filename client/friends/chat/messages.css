@@ -304,7 +304,7 @@
 }
 
 .multiChatDialog[data-se-chat] .msg.timeDivision.new_messages::after {
-  content: "New";
+  content: var(--se-t-new, "New");
   flex: none;
   margin-inline-start: var(--se-space-3);
   font: 800 var(--se-fs-xs)/14px var(--se-font), sans-serif;

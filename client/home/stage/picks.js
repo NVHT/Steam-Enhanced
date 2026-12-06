@@ -7,7 +7,7 @@
   if (!ns) return;
   const { appStore, collectionStore, hours } = ns;
 
-  const { run } = SE;
+  const { run, t } = SE;
 
   /** A game's wide capsule: its header copies (SE.headerURLs: Steam's own list first), then its hero art. */
   function wideURLs(app) {
@@ -29,7 +29,7 @@
   };
   const hoursText = (app) => {
     const { forever } = ns.playtimeOf(app);
-    return forever ? hours(forever) : 'Not played';
+    return forever ? hours(forever) : t('Not played');
   };
 
   const libraryGames = () => run(() => appStore().allApps.filter((a) => SE.isLibraryGame(a))) || [];

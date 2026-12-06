@@ -122,7 +122,7 @@
       const pages = el('div', 'se-jl-pages');
       const exit = el('span', 'se-jl-row se-jl-exit');
       menu.append(head, pages, exit);
-      const note = el('div', 'se-jl-note', "Exit changes only the taskbar's right-click list: the tray always ends with it");
+      const note = el('div', 'se-jl-note', SE.t("Exit changes only the taskbar's right-click list: the tray always ends with it"));
       root.append(menu, note);
       block.prepend(root);
       SE.mark(block, 'data-se-jl');

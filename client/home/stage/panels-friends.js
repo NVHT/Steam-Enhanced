@@ -19,7 +19,7 @@
   const ns = window.__seHomeStageParts;
   if (!ns) return;
   const { imgTag, ownPanel, paged } = ns;
-  const { esc, navigate, run } = SE;
+  const { esc, navigate, run, t } = SE;
 
   // Run again (a dev reload): the last run's card, menu and poll go
   ns.stopFriendPanel?.();
@@ -70,7 +70,7 @@
   // A game for the board's own card (game-card.js)
   function cardGame(appid) {
     const { name, art } = gameOf(appid);
-    return appOf(appid) || { appid, display_name: name || 'A game', art };
+    return appOf(appid) || { appid, display_name: name || t('A game'), art };
   }
 
   /* ---------- Friends ---------- */
@@ -86,7 +86,7 @@
     return {
       id: id || 0,
       sid: run(() => steamID.ConvertTo64BitString()) || '',
-      name: status.name || 'A friend',
+      name: status.name || t('A friend'),
       avatar: status.avatar,
       // online, away, offline; in game: ingame, or ingame-away
       state: status.state === 'ingame' && away ? 'ingame-away' : status.state,
@@ -129,12 +129,12 @@
     [FIRST_PLAY]: 'firstplays',
   };
   const KINDS = {
-    achievements: 'Achievements',
-    firstplays: 'First plays',
-    purchases: 'New games',
-    wishlists: 'Wishlists',
-    recommended: 'Recommendations',
-    shots: 'Screenshots and videos',
+    achievements: t('Achievements'),
+    firstplays: t('First plays'),
+    purchases: t('New games'),
+    wishlists: t('Wishlists'),
+    recommended: t('Recommendations'),
+    shots: t('Screenshots and videos'),
   };
   const MERGES = new Set([ACHIEVEMENT, SCREENSHOT, FIRST_PLAY]);
   const kindsOff = () => Object.keys(KINDS).filter((kind) => panel()?.opts[kind] === 'off');
@@ -218,26 +218,42 @@
 
   /* ---------- A row ---------- */
 
+  // A translated phrase as markup: its words escaped, then its {places} filled with markup
+  const fillHTML = (text, vars) => esc(text).replace(/\{(\w+)\}/g, (all, key) => (key in vars ? vars[key] : all));
+
   // What they did, the game in bold
   function sentence(row, game) {
-    const g = `<b>${esc(game.name || 'a game')}</b>`;
+    const g = `<b>${esc(game.name || t('a game'))}</b>`;
     const others = row.apps.length - 1;
-    const more = others > 0 ? ` and <span class="se-hs-fothers" data-card="more">${others} more</span>` : '';
+    const more = `<span class="se-hs-fothers" data-card="more">${esc(t.n(others, '{n} more', '{n} more'))}</span>`;
     const { types, ach, shots } = row;
-    if (types.has(PURCHASE)) return `got ${g}${more}`;
-    if (types.has(WISHLIST)) return `wishlisted ${g}${more}`;
-    if (types.has(RECOMMENDATION)) return `recommended ${g}`;
-    if (types.has(VIDEO)) return `shared a video of ${g}`;
-    const parts = types.has(FIRST_PLAY) ? [`started ${g}`] : [];
-    const where = (word) => (parts.length ? '' : ` ${word} ${g}`);
-    if (ach.length === 1) parts.push(`unlocked <b>${esc(ach[0].strName)}</b>${where('in')}`);
-    else if (ach.length) parts.push(`unlocked ${ach.length} achievements${where('in')}`);
-    if (shots.length) parts.push(`${shots.length === 1 ? 'shared a screenshot' : `shared ${shots.length} screenshots`}${where('of')}`);
-    return parts.join(' and ') || `played ${g}`;
+    if (types.has(PURCHASE)) return others > 0 ? fillHTML(t('got {game} and {more}'), { game: g, more }) : fillHTML(t('got {game}'), { game: g });
+    if (types.has(WISHLIST)) return others > 0 ? fillHTML(t('wishlisted {game} and {more}'), { game: g, more }) : fillHTML(t('wishlisted {game}'), { game: g });
+    if (types.has(RECOMMENDATION)) return fillHTML(t('recommended {game}'), { game: g });
+    if (types.has(VIDEO)) return fillHTML(t('shared a video of {game}'), { game: g });
+    const parts = types.has(FIRST_PLAY) ? [fillHTML(t('started {game}'), { game: g })] : [];
+    // The game named in the first part only
+    const named = !parts.length;
+    const achievement = `<b>${esc(ach[0]?.strName || '')}</b>`;
+    if (ach.length === 1) {
+      parts.push(named
+        ? fillHTML(t('unlocked {achievement} in {game}'), { achievement, game: g })
+        : fillHTML(t('unlocked {achievement}'), { achievement }));
+    } else if (ach.length) {
+      parts.push(named
+        ? fillHTML(t.n(ach.length, 'unlocked {n} achievement in {game}', 'unlocked {n} achievements in {game}'), { game: g })
+        : esc(t.n(ach.length, 'unlocked {n} achievement', 'unlocked {n} achievements')));
+    }
+    if (shots.length) {
+      parts.push(!parts.length
+        ? fillHTML(t.n(shots.length, 'shared a screenshot of {game}', 'shared {n} screenshots of {game}'), { game: g })
+        : esc(t.n(shots.length, 'shared a screenshot', 'shared {n} screenshots')));
+    }
+    return parts.reduce((a, b) => fillHTML(t('{a} and {b}'), { a, b })) || fillHTML(t('played {game}'), { game: g });
   }
 
   // Its age, as What's New has it: without "ago"
-  const ageOf = (t) => SE.ago(t).replace(/ ago$/, '');
+  const ageOf = (time) => SE.ago(time, { bare: true });
 
   function rowItem(row) {
     const friend = friendOf(row.steamID);
@@ -249,7 +265,7 @@
     const plain = esc(friend.name) + ' ' + text.replace(/<[^>]+>/g, '');
     const html =
       `<div class="se-hs-item" data-key="${esc(row.key)}">` +
-      `<button type="button" class="se-hs-iicon" data-profile aria-label="${esc(friend.name)}’s profile">` +
+      `<button type="button" class="se-hs-iicon" data-profile aria-label="${esc(t('{name}’s profile', { name: friend.name }))}">` +
       `${friend.avatar ? `<img src="${esc(friend.avatar)}" alt="" draggable="false">` : `<span>${esc(SE.initials(friend.name))}</span>`}</button>` +
       // No title: the client shows one as its own tooltip, over the hover cards
       `<button type="button" class="se-hs-fmain" aria-label="${plain}">` +
@@ -287,7 +303,7 @@
 
   const CARD_MOST = 8;
   const cardHead = (name, note) => `<div class="se-hs-fcard-head">${esc(name)}<span>${esc(note)}</span></div>`;
-  const cardFoot = (rest) => (rest > 0 ? `<div class="se-hs-fcard-foot">+${rest} more</div>` : '');
+  const cardFoot = (rest) => (rest > 0 ? `<div class="se-hs-fcard-foot">${esc(t.n(rest, '+{n} more', '+{n} more'))}</div>` : '');
 
   function achCard(row) {
     const list = row.ach.slice(0, CARD_MOST).map((a) => {
@@ -301,7 +317,7 @@
         `${tier || pct ? `<span class="se-hs-fcard-rare"${mark}>${tier ? esc(tier.name) : ''}${pct}</span>` : ''}</div>`
       );
     });
-    return cardHead(gameOf(row.apps[0]).name || 'Achievements', `${row.ach.length} unlocked`) + list.join('') + cardFoot(row.ach.length - CARD_MOST);
+    return cardHead(gameOf(row.apps[0]).name || t('Achievements'), t.n(row.ach.length, '{n} unlocked', '{n} unlocked')) + list.join('') + cardFoot(row.ach.length - CARD_MOST);
   }
 
   function shotCard(row) {
@@ -320,10 +336,10 @@
       const game = gameOf(id);
       return (
         `<div class="se-hs-fcard-row"><span class="se-hs-fpic">${game.art.length ? imgTag(game.art, 'se-hs-fart') : ''}</span>` +
-        `<span class="se-hs-fcard-text"><b>${esc(game.name || 'A game')}</b></span></div>`
+        `<span class="se-hs-fcard-text"><b>${esc(game.name || t('A game'))}</b></span></div>`
       );
     });
-    return cardHead('Also', `${others.length} more`) + list.join('') + cardFoot(others.length - CARD_MOST);
+    return cardHead(t('Also'), t.n(others.length, '{n} more', '{n} more')) + list.join('') + cardFoot(others.length - CARD_MOST);
   }
 
   const CARDS = { ach: achCard, shot: shotCard, more: moreCard };
@@ -380,8 +396,8 @@
     const at = e.clientX || e.clientY ? { left: e.clientX, top: e.clientY } : { left: r.left, top: r.bottom };
     menu?.release();
     menu = SE.layer.menu([
-      { label: 'View profile', icon: '--se-icon-friends', run: () => openProfile(sid) },
-      { label: `Hide ${name}’s activity`, hint: 'Back from the panel’s ⋯ menu', icon: '--se-icon-eye-off', run: () => hideFriends(hiddenFriends().add(id)) },
+      { label: t('View profile'), icon: '--se-icon-friends', run: () => openProfile(sid) },
+      { label: t('Hide {name}’s activity', { name }), hint: t('Back from the panel’s ⋯ menu'), icon: '--se-icon-eye-off', run: () => hideFriends(hiddenFriends().add(id)) },
     ], at);
   }
 
@@ -435,9 +451,9 @@
     paged.place(entry, { W, cols: across(W), rows, row: ROW, gap: COL_GAP });
   }
 
-  const WAITING = `<span class="se-hs-empty se-hs-fwait" role="status" aria-label="Loading friend activity">${'<i></i>'.repeat(5)}</span>`;
+  const WAITING = `<span class="se-hs-empty se-hs-fwait" role="status" aria-label="${esc(t('Loading friend activity'))}">${'<i></i>'.repeat(5)}</span>`;
   const emptyText = () =>
-    (kindsOff().length || hiddenFriends().size ? 'Nothing to show from the friends and kinds turned on' : 'Nothing from your friends this week');
+    (kindsOff().length || hiddenFriends().size ? t('Nothing to show from the friends and kinds turned on') : t('Nothing from your friends this week'));
 
   // Until Steam's activity store is there (a start on Home): no event says so
   let waitPoll = null;
@@ -451,7 +467,7 @@
 
   function paintActivity(cell) {
     const entry = ownPanel(cell, 'se-hs-friends se-hs-paged', (el, self) => {
-      el.innerHTML = paged.html('Friend activity', { prev: 'Newer activity', next: 'Older activity', back: 'Back to the newest' });
+      el.innerHTML = paged.html(t('Friend activity'), { prev: t('Newer activity'), next: t('Older activity'), back: t('Back to the newest') });
       paged.wire(self);
       wire(el, self);
     });
@@ -461,7 +477,7 @@
     if (loading) waitForFeed(entry);
     else stopWaiting();
     paged.fill(entry, items, {
-      empty: loading ? WAITING : `<span class="se-hs-empty">${emptyText()}</span>`,
+      empty: loading ? WAITING : `<span class="se-hs-empty">${esc(emptyText())}</span>`,
       art: '.se-hs-fart',
       onMove: dropCards,
     });
@@ -491,17 +507,17 @@
 
   function links() {
     const hidden = hiddenFriends().size;
-    const list = [{ name: 'View all activity', icon: 'activity', run: () => SE.openPage(ACTIVITY_URL) }];
+    const list = [{ name: t('View all activity'), icon: 'activity', run: () => SE.openPage(ACTIVITY_URL) }];
     if (hidden) {
-      list.push({ name: `Show ${hidden} hidden ${hidden === 1 ? 'friend' : 'friends'}`, icon: 'restore', run: () => hideFriends(new Set()) });
+      list.push({ name: t.n(hidden, 'Show {n} hidden friend', 'Show {n} hidden friends'), icon: 'restore', run: () => hideFriends(new Set()) });
     }
     return list;
   }
 
   ns.FRIENDS_PANELS = {
     factivity: {
-      name: 'Friend activity',
-      desc: 'What your friends did this week',
+      name: t('Friend activity'),
+      desc: t('What your friends did this week'),
       span: 4,
       opts: paged.switches(KINDS),
       labels: KINDS,

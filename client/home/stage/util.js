@@ -4,6 +4,7 @@
 ((SE) => {
   const ns = (window.__seHomeStageParts = { live: {} });
 
+  const { t } = SE;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   // Steam's stores live as long as the window: found once (each lookup walks every Steam window,
@@ -39,13 +40,13 @@
 
   // Play time as the shelves say it (client/library/sort-labels.js): "12 min", "493 h"
   const hours = (minutes) =>
-    (minutes < 60 ? `${Math.round(minutes || 0)} min` : `${Math.round(minutes / 60).toLocaleString()} h`);
+    (minutes < 60 ? t('{n} min', { n: Math.round(minutes || 0) }) : t('{n} h', { n: Math.round(minutes / 60).toLocaleString() }));
 
   const ICON_DOTS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
 
   /** A panel's ⋯ button: its settings (stage/board.js opens the menu). */
   const panelMenuButton = (name) =>
-    `<button type="button" class="se-hs-pickbtn" data-panel-menu aria-label="${SE.esc(name)} settings" title="Settings" aria-haspopup="dialog" aria-expanded="false">${ICON_DOTS}</button>`;
+    `<button type="button" class="se-hs-pickbtn" data-panel-menu aria-label="${SE.esc(t('{name} settings', { name }))}" title="${SE.esc(t('Settings'))}" aria-haspopup="dialog" aria-expanded="false">${ICON_DOTS}</button>`;
 
   // The stage goes narrow at this width of its own (not the window's: the game list and the
   // Friends dock take a share of it). stage.js reads the Home's width after a resize.

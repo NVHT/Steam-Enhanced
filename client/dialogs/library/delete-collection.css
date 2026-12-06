@@ -137,6 +137,6 @@
 
 [data-se-delcoll] .DialogFooter .DialogButton.Primary::after {
   /* Empty alt text: the button's aria-label carries the name (delete-collection.js) */
-  content: 'Delete' / '';
+  content: var(--se-t-delete, 'Delete') / '';
   font: 600 var(--se-fs-base) var(--se-font);
 }

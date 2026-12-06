@@ -198,7 +198,7 @@
 }
 
 .se-ntf-sample[data-off]::after {
-  content: "Toast off";
+  content: var(--se-t-toast-off, "Toast off");
   position: absolute;
   right: var(--se-space-3);
   bottom: var(--se-space-3); /* the corner the toast leaves empty */

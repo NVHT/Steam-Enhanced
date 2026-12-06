@@ -7,7 +7,7 @@
  * (client/library/sort-segments.css).
  */
 ((SE) => {
-  const { C, fromProps } = SE;
+  const { C, fromProps, t } = SE;
   window.__seSortSegments?.destroy();
 
   const SORT_HOST_SELECTOR = `.${C.DragInProgress_SortingDropDown}, .${C.LibraryImageBackgroundGlow_SortingDropDown}`;
@@ -55,7 +55,7 @@
       const now = readSortState(host);
       if (!now) return;
       SE.picker.open(button, {
-        title: 'Sort by',
+        title: t('Sort by'),
         single: true,
         current: () => String(currentIndex(readSortState(host) || now)),
         items: () => [{ label: '', rows: now.options.map((option, i) => ({ id: String(i), name: option.label, icon: ICONS[option.data] })) }],
@@ -77,22 +77,22 @@
     const value = button.querySelector('.se-pick-btn-value');
     if (value.textContent !== name) value.textContent = name;
     SE.cssVar(button, '--se-pick-btn-icon', `var(--se-icon-${ICONS[option?.data] || 'sort-az'})`);
-    SE.mark(button, 'aria-label', `Sort by ${name}`);
+    SE.mark(button, 'aria-label', t('Sort by {name}', { name }));
   };
 
   // Steam's ten orders as its sort menu lists them, for a list of the theme's own (Home's Favorites):
   // Steam's words for each, the theme's English while Steam has none
   const ORDERS = [
-    [1, '#Library_SortByAlphabetical', 'Alphabetical'],
-    [10, '#Library_SortByFriendsPlaying', 'Friends Playing'],
-    [2, '#Library_SortByPctAchievementsComplete', '% of Achievements Complete'],
-    [4, '#Library_SortByHoursPlayed', 'Hours Played'],
-    [5, '#Library_SortByLastPlayed', 'Last Played'],
-    [6, '#Library_SortByReleaseDate', 'Release Date'],
-    [7, '#Library_SortByAddedToLibrary', 'Date Added to Library'],
-    [8, '#Library_SortBySizeOnDisk', 'Size on Disk'],
-    [9, '#Library_SortByMetacriticScore', 'Metacritic Score'],
-    [11, '#Library_SortBySteamReview', 'Steam Review'],
+    [1, '#Library_SortByAlphabetical', t('Alphabetical')],
+    [10, '#Library_SortByFriendsPlaying', t('Friends Playing')],
+    [2, '#Library_SortByPctAchievementsComplete', t('% of Achievements Complete')],
+    [4, '#Library_SortByHoursPlayed', t('Hours Played')],
+    [5, '#Library_SortByLastPlayed', t('Last Played')],
+    [6, '#Library_SortByReleaseDate', t('Release Date')],
+    [7, '#Library_SortByAddedToLibrary', t('Date Added to Library')],
+    [8, '#Library_SortBySizeOnDisk', t('Size on Disk')],
+    [9, '#Library_SortByMetacriticScore', t('Metacritic Score')],
+    [11, '#Library_SortBySteamReview', t('Steam Review')],
   ];
   const wordsOf = (token) =>
     SE.run(() => SE.global('LocalizationManager', (m) => typeof m.LocalizeString === 'function')?.LocalizeString(token, true));

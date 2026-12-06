@@ -471,7 +471,7 @@
 }
 
 ._2bF7XkQZA1M7jTj6txLFp-:has(.ZvLzhhMhwBLr1gcbVh52G)::after {
-  content: 'DLC';
+  content: var(--se-t-dlc, 'DLC');
   position: absolute;
   top: var(--se-space-2);
   inset-inline-start: var(--se-space-2);

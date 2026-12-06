@@ -71,12 +71,12 @@
   // Library with Home on Steam's (the Home setting) is Steam's Home: no stage, no game's art
   const homeOn = SE.settings?.get('home') !== 'steam';
   const VIEWS = {
-    library: { box: '.se-wf-stage', step: 'Loading your library' },
-    steamhome: { box: '.se-wf-sh-news', step: 'Loading your library' },
-    store: { box: '.se-wf-cinema', step: 'Opening the Store' },
-    activity: { box: '.se-wf-event', step: 'Opening Friend Activity' },
-    community: { box: '.se-wf-masonry', step: 'Opening Community' },
-    news: { box: '.se-wf-hub-list', step: 'Opening News' },
+    library: { box: '.se-wf-stage', step: SE.t('Loading your library') },
+    steamhome: { box: '.se-wf-sh-news', step: SE.t('Loading your library') },
+    store: { box: '.se-wf-cinema', step: SE.t('Opening the Store') },
+    activity: { box: '.se-wf-event', step: SE.t('Opening Friend Activity') },
+    community: { box: '.se-wf-masonry', step: SE.t('Opening Community') },
+    news: { box: '.se-wf-hub-list', step: SE.t('Opening News') },
   };
   const START_KEY = 'se-start-view';
   const viewOf = (name) => (name === 'library' && !homeOn ? 'steamhome' : name);
@@ -110,7 +110,7 @@
     '<div class="se-ent-progress"><div class="se-ent-bar"><span></span></div>' +
     // The step as in the startup window: the theme's spinner while it runs, a tick once done
     '<div class="se-ent-meta"><span class="se-ent-status"><i class="se-ent-spin se-spin-arc"></i><b class="se-ent-tick"></b>' +
-    `<span class="se-ent-step">${VIEWS[view].step}</span></span>` +
+    `<span class="se-ent-step">${SE.esc(VIEWS[view].step)}</span></span>` +
     '<span class="se-ent-count"></span></div></div></div>';
   // Outside <body>: the loader watches the body's DOM to tell when the Library is built
   root.append(el);
@@ -313,7 +313,7 @@
       logo.append(img);
     }
     el.querySelector('.se-ent-name').textContent = game.name || '';
-    el.querySelector('.se-ent-eyebrow').textContent = 'Welcome back';
+    el.querySelector('.se-ent-eyebrow').textContent = SE.t('Welcome back');
     el.dataset.game = 'back';
   }
 
@@ -324,7 +324,7 @@
 
   const firstRun = () => {
     if (el.dataset.game) return;
-    el.querySelector('.se-ent-eyebrow').textContent = 'Welcome';
+    el.querySelector('.se-ent-eyebrow').textContent = SE.t('Welcome');
     el.dataset.game = 'new';
   };
 
@@ -337,14 +337,14 @@
     if (!SE.run(() => store.allApps.length)) return;
     // The library's size beside the bar: the games it lists, as the game list counts them
     const games = SE.run(() => store.allApps.filter((a) => a && (a.app_type === 1 || SE.isShortcut(a))).length);
-    if (games) el.querySelector('.se-ent-count').textContent = `${games.toLocaleString()} ${games === 1 ? 'game' : 'games'}`;
+    if (games) el.querySelector('.se-ent-count').textContent = SE.t.n(games, '{n} game', '{n} games', { n: games.toLocaleString() });
     const game = pickGame(store);
     if (game === undefined) return; // not told yet: asked again
     // The remembered game stands unless the list names another, or its art no longer loads
     const stale = !shown || game?.appid !== shown || layer.querySelector('.se-hs-hero')?.hidden;
     if (game && ART === 'none') {
       // A returning player, with no game's art: the greeting alone over the wireframe
-      el.querySelector('.se-ent-eyebrow').textContent = 'Welcome back';
+      el.querySelector('.se-ent-eyebrow').textContent = SE.t('Welcome back');
       el.dataset.game = 'back';
     } else if (game && stale) {
       paintGame({
@@ -452,7 +452,7 @@
       fill: 'forwards',
     });
     later(() => {
-      status.textContent = 'Ready';
+      status.textContent = SE.t('Ready');
       el.dataset.phase = 'ready';
     }, FILL_MS);
     later(leaveWhenStyled, FILL_MS + READY_HOLD_MS);

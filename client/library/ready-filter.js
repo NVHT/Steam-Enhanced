@@ -10,18 +10,18 @@
  */
 ((SE) => {
   window.__seReadyFilter?.destroy();
-  const { C, run } = SE;
+  const { C, run, t } = SE;
 
   const PLAY_STATE = 1;
   const READY_TO_PLAY = 2;
   const PAGE_LINE = `.${C.ShowingReadyToPlay}`;
   const SHELF_HEADER = `.${C.ShowcaseHeader}`;
   const MARK = 'data-se-ready-off';
-  const LABEL = 'Show every game';
+  const LABEL = t('Show every game');
   // The page line's tip: the theme's window-wide tips read it (client/header/header-tooltips.js);
   // the shelf's icon keeps Steam's own
   const TIP_ATTR = 'data-se-tip';
-  const TIP = 'Showing ready to play only · click to show every game';
+  const TIP = t('Showing ready to play only · click to show every game');
 
   // Scans Steam's modules once (a long task): only on the first click
   const store = () =>
