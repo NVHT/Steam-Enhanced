@@ -1,11 +1,13 @@
 /*
  * The runtime, part 2 of 3 (core/runtime.js names the parts), listed right after it: theme
- * elements and text (el, setText, the inline icons, esc) and the labels for dates, sizes,
- * amounts and initials, added to window.__se before any feature runs (runtime-art.js uses esc).
+ * elements and text (el, setText, the inline icons, esc; t from core/i18n.js) and the labels for
+ * dates, sizes, amounts and initials, added to window.__se before any feature runs (runtime-art.js
+ * uses esc).
  */
 (() => {
   const SE = window.__se;
   if (!SE || SE.esc) return;
+  const { t, locale } = window.__seI18n;
 
   // A theme element: tag, optional class, optional text.
   const el = (tag, className, text) => {
@@ -55,37 +57,38 @@
   };
 
   // How long ago a Unix time (seconds) was: "just now", "5 min ago", "3 h ago", "yesterday",
-  // "12 days ago", then weeks, months and years
-  const ago = (t) => {
-    if (!t) return '';
-    const s = Date.now() / 1000 - t;
-    if (s < 45) return 'just now';
-    if (s < 3600) return `${Math.max(1, Math.round(s / 60))} min ago`;
-    if (s < 86400) return `${Math.round(s / 3600)} h ago`;
-    if (s < 172800) return 'yesterday';
+  // "12 days ago", then weeks, months and years; `bare`: without "ago" ("5 min", "12 days")
+  const ago = (time, { bare = false } = {}) => {
+    if (!time) return '';
+    const s = Date.now() / 1000 - time;
+    if (s < 45) return t('just now');
+    if (s < 172800 && s >= 86400) return t('yesterday');
     const day = Math.round(s / 86400);
-    if (day < 14) return `${day} days ago`;
-    if (day < 60) return `${Math.round(day / 7)} wk ago`;
-    if (day < 365) return `${Math.round(day / 30)} mo ago`;
-    return `${Math.round(day / 365)} yr ago`;
+    const n = s < 3600 ? Math.max(1, Math.round(s / 60)) : s < 86400 ? Math.round(s / 3600) : day < 14 ? day : day < 60 ? Math.round(day / 7) : day < 365 ? Math.round(day / 30) : Math.round(day / 365);
+    if (s < 3600) return bare ? t('{n} min', { n }) : t('{n} min ago', { n });
+    if (s < 86400) return bare ? t('{n} h', { n }) : t('{n} h ago', { n });
+    if (day < 14) return bare ? t.n(n, '{n} day', '{n} days') : t.n(n, '{n} day ago', '{n} days ago');
+    if (day < 60) return bare ? t('{n} wk', { n }) : t('{n} wk ago', { n });
+    if (day < 365) return bare ? t('{n} mo', { n }) : t('{n} mo ago', { n });
+    return bare ? t('{n} yr', { n }) : t('{n} yr ago', { n });
   };
 
   // One formatter each: toLocaleDateString with options builds a new one per call (a list's
   // thousand dates)
-  const DAY = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
-  const DAY_YEAR = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  const DAY = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' });
+  const DAY_YEAR = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric' });
 
   // A Unix time's day: "Today", "Yesterday", then the date (with its year when not this one's);
   // `recent` says "3 days ago" within the week
-  const dayLabel = (t, { recent = false } = {}) => {
-    if (!t) return '';
-    const d = new Date(t * 1000);
+  const dayLabel = (time, { recent = false } = {}) => {
+    if (!time) return '';
+    const d = new Date(time * 1000);
     const now = new Date();
     const midnight = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
     const days = Math.round((midnight(now) - midnight(d)) / 864e5);
-    if (days <= 0) return 'Today';
-    if (days === 1) return 'Yesterday';
-    if (recent && days < 7) return `${days} days ago`;
+    if (days <= 0) return t('Today');
+    if (days === 1) return t('Yesterday');
+    if (recent && days < 7) return t.n(days, '{n} day ago', '{n} days ago');
     return (d.getFullYear() === now.getFullYear() ? DAY : DAY_YEAR).format(d);
   };
 
@@ -99,7 +102,7 @@
     for (; n >= 1024 && unit < BYTE_UNITS.length - 1; unit++) n /= 1024;
     if (short) return `${!unit || n >= 100 ? Math.round(n) : n.toFixed(1)} ${BYTE_UNITS[unit]}`;
     const digits = unit >= 3 ? 2 : unit ? 1 : 0;
-    return `${n.toLocaleString(undefined, { minimumFractionDigits: digits, maximumFractionDigits: digits })} ${BYTE_UNITS[unit]}`;
+    return `${n.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits })} ${BYTE_UNITS[unit]}`;
   };
 
   // A size or count Steam reports: a number 0 or more, else null
@@ -125,12 +128,9 @@
 
   const esc = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => HTML_ENTITIES[ch]);
 
-  // "1 theme", "3 themes"; many for a plural that isn't one + s
-  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-
   // Motion held still: the system's reduced motion or the theme's Motion setting
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const still = () => reducedMotion.matches || SE.settings?.get('motion') === 'reduced';
 
-  Object.assign(SE, { el, setText, icons, ago, day: dayLabel, bytes, amount, percent, initials, esc, plural, still });
+  Object.assign(SE, { el, setText, icons, ago, day: dayLabel, bytes, amount, percent, initials, esc, still, t });
 })();

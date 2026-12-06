@@ -213,7 +213,9 @@
     // The profiler, once armed on this site (Ctrl+Shift+P, dev/perf.js): first, so it times
     // everything the theme starts, as client/loader.js does in a client window
     if (read('se-perf') === '1') add('../dev/perf.js').catch(() => {});
-    Promise.all([add(SITE_LOADER), add(loader)])
+    // The theme's words in the page's language (core/i18n.js) are in before any page script runs
+    Promise.all([add('i18n.js'), add(SITE_LOADER), add(loader)])
+      .then(() => window.__seI18n?.ready)
       .then(() => window.__seWeb.start(site.global))
       .catch((error) => {
         console.error('[Steam Enhanced] site loader failed:', error);

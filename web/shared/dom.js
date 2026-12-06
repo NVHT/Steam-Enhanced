@@ -444,5 +444,5 @@
     };
   };
 
-  web.dom = { OWN, mark, unmark, setText, setVar, cssURL, slidePill, squash, el, isOwn, ready, copy, tagPrice, untagPrice, artURLs, firstLoaded, observe, perFrame, afterLayout, scope };
+  web.dom = { OWN, mark, unmark, setText, setVar, cssURL, slidePill, squash, el, isOwn, ready, copy, tagPrice, untagPrice, artURLs, firstLoaded, observe, perFrame, afterLayout, scope, t: window.__seI18n.t };
 })();

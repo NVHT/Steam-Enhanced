@@ -803,11 +803,12 @@
   };
 
   /*
-   * Stylesheets go in at once. Scripts wait for the runtime (window.__se): core/classmap.js,
-   * core/runtime.js and its parts runtime-text.js and runtime-art.js, which this loader adds
-   * first, in order; the wait holds the cover like any pending file.
+   * Stylesheets go in at once. Scripts wait for the runtime (window.__se): core/i18n.js,
+   * core/classmap.js, core/runtime.js and its parts runtime-text.js and runtime-art.js, which this
+   * loader adds first, in order; the wait holds the cover like any pending file. i18n.js adds the
+   * language's words as it runs (async = false), so they run before any feature added after it.
    */
-  const RUNTIME = ['core/classmap.js', 'core/runtime.js', 'core/runtime-text.js', 'core/runtime-art.js'];
+  const RUNTIME = ['core/i18n.js', 'core/classmap.js', 'core/runtime.js', 'core/runtime-text.js', 'core/runtime-art.js'];
   const load = () => {
     const scripts = [];
     for (const [group, file] of FILES) {
