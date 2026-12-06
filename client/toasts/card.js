@@ -215,7 +215,7 @@
     const img = m.icon ? `<img class="se-tst-tile-img" src="${esc(m.icon)}" alt="" draggable="false">` : icon(m.glyph);
     if (m.kind !== 'ach') return img;
     if (m.mastered) return icon('cup') + sparkles(5);
-    return tier ? img + sparkles(tier.rank) + `<b class="se-tst-initial">${tier.name[0]}</b>` : img;
+    return tier ? img + sparkles(tier.rank) + `<b class="se-tst-initial">${esc(tier.name[0])}</b>` : img;
   }
 
   function rightHTML(m, tier) {
@@ -224,7 +224,7 @@
     }
     // With Rarity tiers off: the rate alone
     if (m.kind === 'ach' && (tier || Number.isFinite(m.pct))) {
-      return `<div class="se-tst-stat"><b>${esc(SE.rarity.fmtPct(m.pct))}%</b>${tier ? `<em class="se-tst-pill">${tier.name}</em>` : ''}</div>`;
+      return `<div class="se-tst-stat"><b>${esc(SE.rarity.fmtPct(m.pct))}%</b>${tier ? `<em class="se-tst-pill">${esc(tier.name)}</em>` : ''}</div>`;
     }
     return m.buttons
       .map((b, i) => {
@@ -239,7 +239,7 @@
       // With Rarity tiers off no achievement has a tier: the count alone
       if (!m.mastered.counts.length) return `<div class="se-tst-ds">${esc(t.n(m.mastered.total, '{n} achievement', '{n} achievements'))}</div>`;
       const chips = m.mastered.counts
-        .map(c => `<i data-se-tier="${c.t.id}">${c.t.name[0]} ${c.n}</i>`)
+        .map(c => `<i data-se-tier="${c.t.id}">${esc(c.t.name[0])} ${c.n}</i>`)
         .join('');
       return `<div class="se-tst-chips">${chips}</div>`;
     }

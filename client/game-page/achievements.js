@@ -95,7 +95,7 @@
         : `<div class="se-ach-tip-mine"${a.mine ? ' data-got' : ''}>${esc(a.mine ? (a.mine.rt ? SE.t('You unlocked it {when}', { when: day(a.mine.rt) }) : SE.t('You unlocked it')) : SE.t('You haven’t unlocked it yet'))}</div>`) +
       `<div class="se-ach-tip-info"><div class="se-ach-tip-when">${whenStr}</div>` +
       (tier
-        ? `<div class="se-ach-tip-pct" data-se-tier="${tier.id}">${tier.name} · ${esc(SE.t('{pct}% of players', { pct: fmtPct(pct) }))}</div>`
+        ? `<div class="se-ach-tip-pct" data-se-tier="${tier.id}">${esc(tier.name)} · ${esc(SE.t('{pct}% of players', { pct: fmtPct(pct) }))}</div>`
         : Number.isFinite(pct)
           ? `<div class="se-ach-tip-pct">${esc(SE.t('{pct}% of players', { pct: fmtPct(pct) }))}</div>` // Rarity tiers off
           : '') +
@@ -704,7 +704,7 @@
       text.innerHTML =
         `<span class="se-ach-recent-name">${esc(a.name)}</span>` +
         (a.rt ? `<span class="se-ach-recent-when">${esc(day(a.rt))}</span>` : '') +
-        `<span class="se-ach-recent-meta">${t ? `<b>${t.name}</b>${rate ? ' · ' : ''}` : ''}${esc(rate)}</span>`;
+        `<span class="se-ach-recent-meta">${t ? `<b>${esc(t.name)}</b>${rate ? ' · ' : ''}` : ''}${esc(rate)}</span>`;
       row.append(achButton(a, open), text);
       box.appendChild(row);
     }
