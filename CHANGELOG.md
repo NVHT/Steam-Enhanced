@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.9**](#v1-7-9) | Dec 6, 2026 | Achievements counted as Steam counts them, menus over the Store, fixes |
 | [**1.7.8**](#v1-7-8) | Dec 6, 2026 | The theme in Steam's language, square progress traces, one chip on the Store |
 | [**1.7.7**](#v1-7-7) | Dec 5, 2026 | One game card everywhere, a new Downloads page, Library Manager where you want it |
 | [**1.7.6**](#v1-7-6) | Dec 4, 2026 | A smoother client on game pages, collection tags back, a settings reset offered |
@@ -50,11 +51,39 @@
 
 <br>
 
+<a name="v1-7-9"></a>
+
+## 1.7.9 · Dec 6, 2026
+
+> Achievements are counted the way Steam counts them, menus open over Store pages instead of under them, and a run of fixes from your reports.
+
+**Achievements**
+- **Steam's numbers**: a game page, Home's stage, the overlay and the Mastered toast count only the achievements you can earn, so a game whose DLC you don't own reads 40/40, not 40 of 100.
+- **Achievement sets**: "1 base game set" and "11 DLC sets" are chips on one line, and the icons never run out of the card.
+- **Overlay**: its list, tabs and rarity chips leave out unowned DLC's achievements too.
+
+**Home and Library**
+- **Friend activity** loads: one post without its details stopped Home's panels updating.
+- **Panels** keep their columns and height after Home is shown before it's laid out.
+- **Back to top** on the game list scrolls the list.
+
+**Store and Community**
+- **Menus**: right-click menus from the Library, the game list and the Friends dock open over a Store or Community page instead of under it, and so does the Home switch's menu.
+- **Personal Calendar** and **Interactive Recommender** in the theme's look.
+- **Game hover card**: tags, price, review score and Ignore / Wishlist buttons in the theme's look, the price in the screenshot's corner.
+- **Front page**: an event's "Up to -90%" chip fits its caption, and the Steam Deck row's heading is its words alone.
+- **Platform icons** in the theme's duotone glyphs, and the store bar's wishlist count centred.
+
+**Millennium**
+- **Brew Hub**: the Unofficial tab's Plugin / Theme filter as a segmented control, the tabs even, version lines whole.
+
+<br>
+
 <a name="v1-7-8"></a>
 
-## 1.7.8 · Dec 6, 2026
-
-> Steam Enhanced now speaks Steam's language: every word the theme adds follows the language Steam is set to, in all of Steam's 29 languages.
+<details>
+<summary><b>1.7.8</b> · Dec 6, 2026 · Steam Enhanced now speaks Steam's language: every word the theme adds follows the language Steam is set to, in all of Steam's 29 languages.</summary>
+<br>
 
 **Languages**
 - **Steam's language**: the theme's own words (Home, game pages, dialogs, Friends, the overlay, toasts, Theme settings, Store and Community pages) show in the language Steam is set to. Steam's own words stay as Steam writes them.
@@ -76,7 +105,7 @@
 **Fixes**
 - **Toasts in game** show a live game's current art, not a past season's.
 
-<br>
+</details>
 
 <a name="v1-7-7"></a>
 
