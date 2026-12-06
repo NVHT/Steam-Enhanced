@@ -421,11 +421,14 @@
   flex-wrap: initial;
 }
 
-/* Steam's DLC grid (hidden behind the theme's, .se-dlc-grid) and the recordings four across,
-   like the DLC; trading cards six across (below) */
-[data-se-sec="dlc"] [data-se-cgrid]:not(#se-none),
-[data-se-sec="screenshots"] [data-se-cgrid]:not(#se-none) {
+/* Steam's DLC grid (hidden behind the theme's, .se-dlc-grid) four across; the recordings two
+   across, big enough to read; trading cards six across (below) */
+[data-se-sec="dlc"] [data-se-cgrid]:not(#se-none) {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+[data-se-sec="screenshots"] [data-se-cgrid]:not(#se-none) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* Trading cards six across */
