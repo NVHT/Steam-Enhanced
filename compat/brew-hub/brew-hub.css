@@ -262,6 +262,12 @@
   grid-row: 2;
 }
 
+/* Unofficial's pills are its Plugin | Theme filter, shown as they are (below), not a sort: the
+   dropdown made from them goes (left to the grid, it took the first column and widened the Themes tab) */
+.MillenniumSettings .bh-root[data-se-bh="unofficial"] .se-bh-sort {
+  display: none;
+}
+
 .MillenniumSettings .bh-root[data-se-bh="grid"] .bh-filter {
   grid-column: 6;
   grid-row: 2;
@@ -745,6 +751,7 @@
 .MillenniumSettings .bh-root .bh-addinput:not(.se-none)::placeholder,
 .MillenniumSettings .bh-root .bh-card .bh-input::placeholder {
   color: var(--se-search-placeholder);
+  font-style: normal;
 }
 
 .MillenniumSettings .bh-root .bh-addinput:not(.se-none):hover,
@@ -771,6 +778,58 @@
   color: var(--se-on-accent) !important;
 }
 
+/*
+ * Plugin | Theme, Unofficial's filter (the plugin's .bh-pills, in its second bar: a grid item of the
+ * root's): a row of its own, not the first column under the toolbar (its width stretched that column,
+ * the Themes tab's, so the tab sat in empty space), as the segmented control (client/shared/
+ * segmented.css), as the tabs above.
+ */
+.MillenniumSettings .bh-root[data-se-bh="unofficial"] .bh-pills {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  gap: var(--se-space-half);
+  margin: 0;
+  padding: var(--se-space-half);
+  border-radius: var(--se-radius-md);
+  background: var(--se-field);
+  box-shadow: var(--se-search-edge);
+}
+
+.MillenniumSettings .bh-root[data-se-bh="unofficial"] .bh-pills > .bh-pill {
+  display: inline-flex;
+  align-items: center;
+  height: var(--se-control-h-sm);
+  margin: 0;
+  padding: 0 var(--se-space-3);
+  border: 0;
+  border-radius: var(--se-radius-sm);
+  background: transparent;
+  box-shadow: none;
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-base) / 1 var(--se-font);
+  cursor: pointer;
+  transition: background var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
+}
+
+.MillenniumSettings .bh-root[data-se-bh="unofficial"] .bh-pills > .bh-pill:hover {
+  background: var(--se-hairline);
+  color: var(--se-text-strong);
+}
+
+.MillenniumSettings .bh-root[data-se-bh="unofficial"] .bh-pills > .bh-pill.bh-on {
+  background: var(--se-selected);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  color: var(--se-text-strong);
+}
+
+.MillenniumSettings .bh-root[data-se-bh="unofficial"] .bh-pills > .bh-pill:focus-visible {
+  outline: var(--se-focus-outline);
+  outline-offset: var(--se-focus-offset);
+}
+
 /* "Installed, not on steambrew.app": a section heading over its note and cards */
 .MillenniumSettings .bh-root[data-se-bh="unofficial"] > .bh-name {
   margin-top: var(--se-space-4);
@@ -789,8 +848,10 @@
   padding-left: var(--se-space-1);
 }
 
+/* Its lines (by, versions, the release state) wrap, not cut: they're what the card is for */
 .MillenniumSettings .bh-root[data-se-bh="unofficial"] .bh-card .bh-meta {
   display: block;
+  white-space: normal;
 }
 
 .MillenniumSettings .bh-root[data-se-bh="unofficial"] .bh-card .bh-desc {
