@@ -245,6 +245,77 @@ html.se-store-recommender:not(#se-none) .jj84PVz-aow-::placeholder {
   color: var(--se-text-faint);
 }
 
+/* A tag field's suggestions (react-autosuggest, open only while it has some): the theme's dropdown
+   list (web/shared/select.css .se-select__list); Steam fixes it at 150px under the field */
+html.se-store-recommender:not(#se-none) .xZ1wrYelcdM- {
+  z-index: var(--se-z-raised-3);
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  max-height: var(--se-menu-max-h);
+  margin-top: var(--se-space-1);
+  padding: var(--se-menu-pad);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--se-menu-radius);
+  background: var(--se-panel-bg);
+  box-shadow: var(--se-panel-shadow);
+  backdrop-filter: var(--se-blur-panel);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.se-store-recommender:not(#se-none) .xZ1wrYelcdM- {
+    animation: se-drop-in var(--se-dur) var(--se-ease);
+  }
+}
+
+html.se-store-recommender:not(#se-none) .xZ1wrYelcdM- .no41XCSeF8s- {
+  margin: 0;
+}
+
+html.se-store-recommender:not(#se-none) .xZ1wrYelcdM- .no41XCSeF8s- .Odlw2GyGOnM- {
+  padding: var(--se-menu-item-pad);
+  border-radius: var(--se-menu-item-radius);
+  color: var(--se-text-dim);
+  font: var(--se-menu-item-font);
+  white-space: nowrap;
+}
+
+/* Hovered, or reached with the arrow keys (react-autosuggest marks it aria-selected) */
+html.se-store-recommender:not(#se-none) .xZ1wrYelcdM- .no41XCSeF8s- .Odlw2GyGOnM-:hover,
+html.se-store-recommender:not(#se-none) .xZ1wrYelcdM- .no41XCSeF8s- .Odlw2GyGOnM-[aria-selected="true"] {
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  color: var(--se-white);
+}
+
+/* A chosen tag under its field: the theme's chip, its × shown on hover as Steam does */
+html.se-store-recommender:not(#se-none) .IMvXhuWNDnU- .BtFXtvDA-EY- {
+  align-items: center;
+  gap: var(--se-space-2);
+  margin: var(--se-space-1) 0;
+  padding: var(--se-space-half) var(--se-space-2);
+  border-radius: var(--se-radius-xs);
+  background: var(--se-chip-bg);
+  color: var(--se-text-muted);
+  font-size: var(--se-fs-xs);
+  font-weight: 600;
+  transition: background-color var(--se-dur) var(--se-ease);
+}
+
+html.se-store-recommender:not(#se-none) .IMvXhuWNDnU- .BtFXtvDA-EY-:hover {
+  background: var(--se-hover);
+  color: var(--se-text);
+}
+
+html.se-store-recommender:not(#se-none) .IMvXhuWNDnU- .BtFXtvDA-EY- .CUCBfxUFSzM- {
+  color: var(--se-danger);
+  transition: transform var(--se-dur) var(--se-ease);
+}
+
 /* The toggles' labels (the switch itself: web/shared/switch.css) */
 html.se-store-recommender:not(#se-none) .iIs9LpqEoTk- {
   gap: var(--se-space-3);
