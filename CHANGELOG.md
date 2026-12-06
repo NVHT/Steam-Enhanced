@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.11**](#v1-7-11) | Dec 6, 2026 | A splash that opens sooner, its art and logo at once |
 | [**1.7.10**](#v1-7-10) | Dec 6, 2026 | Every Store and Community page in the theme's look, a Full trailer on Home |
 | [**1.7.9**](#v1-7-9) | Dec 6, 2026 | Achievements counted as Steam counts them, menus over the Store, fixes |
 | [**1.7.8**](#v1-7-8) | Dec 6, 2026 | The theme in Steam's language, square progress traces, one chip on the Store |
@@ -52,11 +53,27 @@
 
 <br>
 
+<a name="v1-7-11"></a>
+
+## 1.7.11 · Dec 6, 2026
+
+> The splash opens sooner after a Reload UI and shows its game's art and logo from the start, even when they're large custom images.
+
+**Splash**
+- **Art and logo at once**: the splash keeps small copies of its game's hero and logo and draws those straight away, so a custom picture of many MB no longer arrives after the splash has gone.
+- **The logo shows**: a logo that loaded late, or on an HDR screen, is no longer lost for the next start, and one that fails is fetched again from Steam's copies.
+- **Sooner**: the splash's own files load first, ahead of the rest of the theme, so it opens earlier after a Reload UI.
+
+**Home**
+- **A lighter first build**: Home measures before it changes anything and finds Steam's scroll box once the page is laid out, taking a long stall out of a Reload UI.
+
+<br>
+
 <a name="v1-7-10"></a>
 
-## 1.7.10 · Dec 6, 2026
-
-> Every Store and Community page now wears the theme's look, the inventory goes back to Steam's own layout, and Home's stage keeps one steady time, with a Full trailer background to choose.
+<details>
+<summary><b>1.7.10</b> · Dec 6, 2026 · Every Store and Community page now wears the theme's look, the inventory goes back to Steam's own layout, and Home's stage keeps one steady time, with a Full trailer background to choose.</summary>
+<br>
 
 **Community**
 - **Every page** takes the theme's frame, buttons, avatars, menus, comments and footer, not only the redesigned ones (Steam's web chat, mini profiles and broadcasts stay Steam's).
@@ -74,7 +91,7 @@
 - **Full trailer**: a new Background art choice playing the game's whole trailer up to 1080p, the game switching when it ends. Micro-trailer is the short loop as before.
 - **Splash**: its panels match the board Home last settled on.
 
-<br>
+</details>
 
 <a name="v1-7-9"></a>
 
