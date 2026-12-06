@@ -150,7 +150,8 @@ html.se-store:not(#se-none) .SaleOuterContainer .footer_default_social_share > :
    and the tabs jumped. One mode, the same box, pinned or not. */
 /* !important: left, margin, max-width, padding, position, right, top, transform, translate, width,
    z-index can come inline from Steam's markup or scripts */
-html.se-store:not(#se-none) .i8Nz35tfmTA- {
+html.se-store:not(#se-none) .i8Nz35tfmTA-,
+html.se-store:not(#se-none) .AcHzmR1IR4s- {
   position: sticky !important;
   /* Below the floating store bar: its 46px capsule (--se-nav-h, shared/nav.css) in a strip
      with 6px above and below, then a 12px gap. Steam's own offset variable stays 0 here,
@@ -172,7 +173,8 @@ html.se-store:not(#se-none) .i8Nz35tfmTA- {
 }
 
 /* !important: display, margin, padding, width can come inline from Steam's markup or scripts */
-html.se-store:not(#se-none) .i8Nz35tfmTA- .nVdaSJgIKUI- {
+html.se-store:not(#se-none) .i8Nz35tfmTA- .nVdaSJgIKUI-,
+html.se-store:not(#se-none) .AcHzmR1IR4s- .o8J4U4-0GSY- {
   display: flex !important;
   /* safe: when the tabs overflow, the row scrolls from its start instead of clipping it. */
   justify-content: safe center;
@@ -184,7 +186,8 @@ html.se-store:not(#se-none) .i8Nz35tfmTA- .nVdaSJgIKUI- {
 
 /* !important: display, margin, max-width, padding, width can come inline from Steam's markup or
    scripts */
-html.se-store:not(#se-none) .i8Nz35tfmTA- .N0K1kaLyXQ0- {
+html.se-store:not(#se-none) .i8Nz35tfmTA- .N0K1kaLyXQ0-,
+html.se-store:not(#se-none) .AcHzmR1IR4s- .HuTGLn5ZtYo- {
   flex: none;
   /* Sized to its tabs (some hubs stretch it across the page, leaving the tabs at its start). */
   width: max-content !important;
@@ -203,19 +206,22 @@ html.se-store:not(#se-none) .i8Nz35tfmTA- .N0K1kaLyXQ0- {
 
 /* Steam spaces its tabs with margins and stretches them; the track's gap does the spacing. */
 /* !important: margin can come inline from Steam's markup or scripts */
-html.se-store:not(#se-none) .i8Nz35tfmTA- .N0K1kaLyXQ0- > * {
+html.se-store:not(#se-none) .i8Nz35tfmTA- .N0K1kaLyXQ0- > *,
+html.se-store:not(#se-none) .AcHzmR1IR4s- .HuTGLn5ZtYo- > * {
   flex: none;
   margin: 0 !important;
 }
 
 /* !important: padding can come inline from Steam's markup or scripts */
-html.se-store:not(#se-none) .i8Nz35tfmTA- .N0K1kaLyXQ0- > :not(.lCddIzY8s9c-) {
+html.se-store:not(#se-none) .i8Nz35tfmTA- .N0K1kaLyXQ0- > :not(.lCddIzY8s9c-),
+html.se-store:not(#se-none) .AcHzmR1IR4s- .HuTGLn5ZtYo- > :not(.mjvoyO5dJhY-) {
   padding: 0 !important;
 }
 
 /* !important: another rule in this file sets color, display, font-weight with !important; height,
    margin, min-width, padding, width can come inline from Steam's markup or scripts */
-html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c- {
+html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-,
+html.se-store:not(#se-none) .AcHzmR1IR4s- .mjvoyO5dJhY- {
   box-sizing: border-box;
   display: inline-flex !important;
   align-items: center;
@@ -238,12 +244,14 @@ html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c- {
 
 /* Steam's underline. */
 /* !important: another rule in this file sets display with !important */
-html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-::after {
+html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-::after,
+html.se-store:not(#se-none) .AcHzmR1IR4s- .mjvoyO5dJhY-::after {
   display: none !important;
 }
 
 /* !important: another rule in this file sets color with !important */
-html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-:not(.f1tg24vfjWA-):hover {
+html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-:not(.f1tg24vfjWA-):hover,
+html.se-store:not(#se-none) .AcHzmR1IR4s- .mjvoyO5dJhY-:not(.NlLylsVWbrQ-):hover {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -253,7 +261,8 @@ html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-:not(.f1tg24vfjWA-):hover
 
 /* The current tab: the accent pill, the one strong mark in the track. */
 /* !important: another rule in this file sets color, font-weight with !important */
-html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-.f1tg24vfjWA- {
+html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-.f1tg24vfjWA-,
+html.se-store:not(#se-none) .AcHzmR1IR4s- .mjvoyO5dJhY-.NlLylsVWbrQ- {
   background: var(--se-accent);
   box-shadow: none;
   color: var(--se-on-accent) !important;
@@ -272,31 +281,39 @@ html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-.f1tg24vfjWA- {
    web/store/account/page.css, web/store/account/parental/page.css) set display with !important */
 html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- > a,
 html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- > a > div:not(.CapsuleBottomBar),
-html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- > a > div:not(.CapsuleBottomBar) > .Panel {
+html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- > a > div:not(.CapsuleBottomBar) > .Panel,
+html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- > a,
+html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- > a > div:not(.CapsuleBottomBar),
+html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- > a > div:not(.CapsuleBottomBar) > .Panel {
   display: flex !important;
   flex: 1 1 auto;
   flex-direction: column;
   min-height: 0;
 }
 
-html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- > a > div:not(.CapsuleBottomBar) > .Panel {
+html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- > a > div:not(.CapsuleBottomBar) > .Panel,
+html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- > a > div:not(.CapsuleBottomBar) > .Panel {
   position: relative;
 }
 
 html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- .HeroCapsuleImageContainer,
-html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- .CapsuleImageCtn {
+html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- .CapsuleImageCtn,
+html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- .HeroCapsuleImageContainer,
+html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- .CapsuleImageCtn {
   flex: 1 1 auto;
 }
 
 /* !important: Steam's own rules (contenthub.css, home.css, news.css) set height at equal or higher
    weight; the theme's shared rules (web/store/account/redeem/page.css, web/store/agecheck/page.css,
    web/store/awards/archive.css) set height with !important */
-html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- :is(.HeroCapsuleImageContainer, .CapsuleImageCtn) > img:not([src*="/capsule_dlc"]) {
+html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- :is(.HeroCapsuleImageContainer, .CapsuleImageCtn) > img:not([src*="/capsule_dlc"]),
+html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- :is(.HeroCapsuleImageContainer, .CapsuleImageCtn) > img:not([src*="/capsule_dlc"]) {
   height: 100% !important;
   object-fit: cover;
 }
 
-html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- .CapsuleBottomBar {
+html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- .CapsuleBottomBar,
+html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- .CapsuleBottomBar {
   flex: none;
 }
 

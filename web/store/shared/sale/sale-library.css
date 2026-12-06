@@ -509,13 +509,16 @@ html.se-store:not(#se-none) .K2PjXmYWvSg- .VGzHGCF3I5o- .fNtXEMzHz58- {
 
 /* !important: height, width can come inline from Steam's markup or scripts */
 html.se-store:not(#se-none) .K2PjXmYWvSg- .fNtXEMzHz58- .aCttqIa8NC4- img,
-html.se-store:not(#se-none) .K2PjXmYWvSg- .fNtXEMzHz58- .aCttqIa8NC4- svg {
+html.se-store:not(#se-none) .K2PjXmYWvSg- .fNtXEMzHz58- .aCttqIa8NC4- svg,
+html.se-store:not(#se-none) .K2PjXmYWvSg- .fNtXEMzHz58- .h4I2XLB3R1g- img,
+html.se-store:not(#se-none) .K2PjXmYWvSg- .fNtXEMzHz58- .h4I2XLB3R1g- svg {
   width: 16px !important;
   height: 16px !important;
   fill: var(--se-text-faint);
   color: var(--se-text-faint);
 }
 
-html.se-store:not(#se-none) .K2PjXmYWvSg- .fNtXEMzHz58- .aCttqIa8NC4- img {
+html.se-store:not(#se-none) .K2PjXmYWvSg- .fNtXEMzHz58- .aCttqIa8NC4- img,
+html.se-store:not(#se-none) .K2PjXmYWvSg- .fNtXEMzHz58- .h4I2XLB3R1g- img {
   opacity: .55;
 }

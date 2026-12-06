@@ -579,7 +579,7 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .game
 /*
  * The trailer player's control bar (trailertitlebar.css .EE0MOLi31qY-), shared by the sale
  * trailer carousels and the game page's media carousel (.gamehighlight_desktopcarousel, laid
- * out by app/about.css): a soft scrim instead of a hard edge, a rounded seek track (played in
+ * out by app/steam-player.css): a soft scrim instead of a hard edge, a rounded seek track (played in
  * the accent, buffered faint), round icon buttons that light up, and the time in tabular
  * figures. Parts by role where Steam gives one.
  */

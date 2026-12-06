@@ -1,6 +1,6 @@
 /*
  * Continues sale.css (in order, see web/store/loader.js): Capsule carousels on the monthly page;
- * Event cards; One edge for every section.
+ * Event cards; One edge for every section; The newer sale build.
  */
 
 /*
@@ -356,19 +356,23 @@ html.se-store:not(#se-none) .SaleOuterContainer .CapsuleBottomBar {
   box-shadow: none;
 }
 
-html.se-store:not(#se-none) .SaleOuterContainer .CapsuleBottomBar .aCttqIa8NC4- {
+html.se-store:not(#se-none) .SaleOuterContainer .CapsuleBottomBar .aCttqIa8NC4-,
+html.se-store:not(#se-none) .SaleOuterContainer .CapsuleBottomBar .h4I2XLB3R1g- {
   display: inline-flex;
   gap: var(--se-space-2);
   margin-inline-end: auto;
   color: var(--se-text-faint);
 }
 
-html.se-store:not(#se-none) .SaleOuterContainer .CapsuleBottomBar .aCttqIa8NC4-:empty {
+html.se-store:not(#se-none) .SaleOuterContainer .CapsuleBottomBar .aCttqIa8NC4-:empty,
+html.se-store:not(#se-none) .SaleOuterContainer .CapsuleBottomBar .h4I2XLB3R1g-:empty {
   display: none;
 }
 
 html.se-store:not(#se-none) .SaleOuterContainer .CapsuleBottomBar .aCttqIa8NC4- svg,
-html.se-store:not(#se-none) .SaleOuterContainer .CapsuleBottomBar .aCttqIa8NC4- img {
+html.se-store:not(#se-none) .SaleOuterContainer .CapsuleBottomBar .aCttqIa8NC4- img,
+html.se-store:not(#se-none) .SaleOuterContainer .CapsuleBottomBar .h4I2XLB3R1g- svg,
+html.se-store:not(#se-none) .SaleOuterContainer .CapsuleBottomBar .h4I2XLB3R1g- img {
   width: 14px;
   height: 14px;
   fill: currentColor;
@@ -376,11 +380,157 @@ html.se-store:not(#se-none) .SaleOuterContainer .CapsuleBottomBar .aCttqIa8NC4- 
 }
 
 /* Tiles lift a little on hover, like the front page's. */
-html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionCarousel .iwrzh-mg8hE- {
+html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionCarousel .iwrzh-mg8hE-,
+html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionCarousel .hAT7-qU1HuU- {
   transition: transform var(--se-dur-slow) var(--se-ease), box-shadow var(--se-dur);
 }
 
 /* !important: the theme's shared rules (web/store/awards/archive.css) set transform with !important */
-html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionCarousel .iwrzh-mg8hE-:hover {
+html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionCarousel .iwrzh-mg8hE-:hover,
+html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionCarousel .hAT7-qU1HuU-:hover {
   transform: translateY(-3px) !important;
+}
+
+/*
+ * The store's newer sale build (store/ssr, first seen on Discounts & Events, STEAM-NOTES.md
+ * "Web"): the same parts under new hashes. The rules above name both builds where a part was
+ * matched; these are the parts that build draws its own way, in the front page's language.
+ */
+
+/* Every section on the page column, its title over its row's first tile (Steam caps a section
+   at 1200px and pads it, while its carousels run 1760px or 1168px wide). */
+/* !important: margin-inline, max-width, padding-inline, width can come inline from Steam's markup
+   or scripts */
+html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionForCustomCSS {
+  box-sizing: border-box;
+  width: var(--se-page-width) !important;
+  max-width: none !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+
+/* A row's outer tiles on the column's edges: the newer build spaces its tiles with 8px margins
+   (.hAT7-qU1HuU-), so its carousels (.QraU7TZ5eaY-) reach 8px past the column on each side. */
+/* !important: margin-inline, width can come inline from Steam's markup or scripts; another rule
+   in this file sets them with !important */
+html.se-store:not(#se-none) .SaleOuterContainer .QraU7TZ5eaY-.SaleSectionCarousel {
+  width: calc(100% + 2 * var(--se-space-2)) !important;
+  margin-inline: calc(-1 * var(--se-space-2)) !important;
+}
+
+/* A capsule: one rounded card, the art to its edges, the bar with the price chip laid over the
+   art's foot (as the front page's tiles) instead of a strip under it. */
+html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- {
+  border-radius: var(--se-radius-card);
+  background: var(--se-surface);
+  box-shadow: var(--se-edge);
+  transition: transform var(--se-dur-slow) var(--se-ease), box-shadow var(--se-dur);
+}
+
+html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU-:hover {
+  box-shadow: var(--se-shadow-lift);
+}
+
+html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- > a {
+  position: relative;
+}
+
+/* !important: the rule above in this file sets background, padding with !important */
+html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- .CapsuleBottomBar {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: var(--se-z-raised);
+  padding: var(--se-space-3) !important;
+  background: none !important;
+  pointer-events: none;
+}
+
+/* Platform icons on the art: white over a soft shadow, as the art behind them varies. */
+html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- .h4I2XLB3R1g- {
+  color: var(--se-white);
+  filter: drop-shadow(0 1px 2px var(--se-black-80));
+}
+
+/* The reason a game is shown ("Hot Deal", "Based On What You Play": .vpJFPf5ue1U-.YQgxN5IHWtE-,
+   Steam's dark tag with a coloured edge): the glass corner chip of the flags and deal tags. */
+/* !important: margin can come inline from Steam's markup or scripts */
+html.se-store:not(#se-none) .SaleOuterContainer .vpJFPf5ue1U-.YQgxN5IHWtE- {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: var(--se-corner-h);
+  margin: 0 !important;
+  padding: 0 var(--se-space-3);
+  border: 0;
+  border-radius: var(--se-radius-control);
+  background: var(--se-glass-chip);
+  backdrop-filter: var(--se-blur-chip);
+  box-shadow: var(--se-edge-glass);
+  color: var(--se-white);
+  font-size: var(--se-fs-xs);
+  font-weight: 700;
+  letter-spacing: .06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* The rows' slide dots (.OxReLviRCNM- buttons, each a .BICJP8bfi6E- bar, the current one
+   ._45ytcmY12UE-): the front page's, small dots and the current one a wide accent pill. */
+html.se-store:not(#se-none) .SaleOuterContainer .OxReLviRCNM- {
+  padding: 6px 3px;
+}
+
+html.se-store:not(#se-none) .SaleOuterContainer .BICJP8bfi6E- {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--se-radius-control);
+  background: var(--se-white-18);
+  transition: width var(--se-dur-slow) var(--se-ease), background-color var(--se-dur-slow);
+}
+
+html.se-store:not(#se-none) .SaleOuterContainer .OxReLviRCNM-:hover .BICJP8bfi6E- {
+  background: var(--se-white-40);
+}
+
+html.se-store:not(#se-none) .SaleOuterContainer .BICJP8bfi6E-._45ytcmY12UE- {
+  width: 26px;
+  background: var(--se-accent);
+}
+
+/* The page's heading (._76NeacAPkGM-: Steam's huge centred caps title over a mosaic of covers,
+   .Jbs3MFBU9Fs-.G2h363QjDxo-): the page title on the column's edge, the mosaic a faint wash
+   fading into the page. */
+/* !important: margin, max-width, width can come inline from Steam's markup or scripts */
+html.se-store:not(#se-none) ._76NeacAPkGM- {
+  box-sizing: border-box;
+  width: var(--se-page-width) !important;
+  max-width: none !important;
+  margin: var(--se-space-6) auto !important;
+}
+
+html.se-store:not(#se-none) ._76NeacAPkGM- .hgMhSScvawg- {
+  padding: 0;
+  color: var(--se-text);
+  font-size: var(--se-fs-display);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+  text-align: start;
+  text-transform: none;
+}
+
+/* !important: margin, max-width can come inline from Steam's markup or scripts */
+html.se-store:not(#se-none) ._76NeacAPkGM- .xH7JbJBRcuY- {
+  max-width: 60ch !important;
+  margin: var(--se-space-3) 0 0 !important;
+  color: var(--se-text-muted);
+  font-size: var(--se-fs-md);
+  line-height: 1.5;
+  text-align: start;
+}
+
+html.se-store:not(#se-none) .Jbs3MFBU9Fs-.G2h363QjDxo- {
+  opacity: .35;
+  -webkit-mask: linear-gradient(#000 0, transparent 70%);
+  mask: linear-gradient(#000 0, transparent 70%);
 }

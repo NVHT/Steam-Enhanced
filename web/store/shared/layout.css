@@ -45,7 +45,7 @@ html.se-store #StoreTemplate {
    higher weight; the theme's shared rules (web/store/awards/results.css, web/store/dlc/page.css,
    web/store/legal/legal.css) set margin-inline, max-width, width with !important. With any other
    centered page column shared/nav.js finds ([data-se-column]: React pages, hubs, sale pages), whose
-   max-width can also come inline (web/store/app/about.css, web/store/charts/page.css) */
+   max-width can also come inline (web/store/app/steam-player.css, web/store/charts/page.css) */
 html.se-store body.v6 .page_content,
 html.se-store body.v6.narrowstore .page_content,
 html.se-store div#store_header .content,
