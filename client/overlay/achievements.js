@@ -104,7 +104,9 @@
       listState.tab = first === 'progress' && !counts.progress ? 'unlocked' : first;
     }
 
-    part.bar.firstChild.style.width = `${((data.unlocked / data.total) * 100).toFixed(1)}%`;
+    // The summary's bar as Steam counts it (live.achCounts); the tabs and tier chips count the list they filter
+    const summary = live.achCounts || { got: data.unlocked, total: data.total };
+    part.bar.firstChild.style.width = `${SE.percent(summary.got, summary.total)}`;
 
     for (const { id, label } of ACH_TABS) {
       const tab = part.tabButtons.get(id);

@@ -71,7 +71,7 @@
     const inGame = stats.appid ? friendsInGame(stats.appid).length : 0;
     const online = (SE.run(() => friendStore().allFriends) || []).filter(f => SE.run(() => f.persona.is_online)).length;
     renderTabs(live.ui.tabs, {
-      achievements: live.achData?.total ? `${live.achData.unlocked} / ${live.achData.total} · ${Math.round((live.achData.unlocked / live.achData.total) * 100)}%` : '',
+      achievements: live.achCounts ? `${live.achCounts.got} / ${live.achCounts.total} · ${Math.round((live.achCounts.got / live.achCounts.total) * 100)}%` : '',
       friends: [inGame && SE.t.n(inGame, '{n} in game', '{n} in game'), SE.t.n(online, '{n} online', '{n} online')].filter(Boolean).join(' · '),
     });
     fitOverview(live.ui.body, live.ui.overview.wrap);

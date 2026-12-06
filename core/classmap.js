@@ -300,6 +300,7 @@
     GraphLine: '_3H2JWLH8rucdSC1XVZ7Xdk',
     Green: '_3cI5TXsFX3bvpR-7EBOtxq',
     GridWithControls: 'rz1mrOnj9WN6UErES7qsq',
+    GroupsSection: '_3RNWlqbjgrjY8dgjfUoJvY',
     HardwareSurveyDialog: '_3v2Gg_GCpLHpHQDLFQ7cvI',
     HardwareSurveySection: 'RRhNQ2haTbK9z71YoH2R3',
     HardwareSurveySections: '_3f3VJUtyLXUf_JDFE-BaQ6',

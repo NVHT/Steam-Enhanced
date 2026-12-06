@@ -70,7 +70,69 @@
           .sort((a, b) => b.rtUnlocked - a.rtUnlocked)
           .slice(0, ACH_ROWS)
           .map(a => ({ id: a.strID, name: a.strName, icon: a.strImage, pct: a.flAchieved, unlockedAt: a.rtUnlocked }));
-    return { unlocked: unlocked.length, total: list.length, rows, items: list.map(toItem) };
+    return { unlocked: unlocked.length, total: list.length, rows, items: list.map(toItem), raw: list };
+  };
+
+  /*
+   * The achievements the player can earn, by name (strID), as Steam's pages split them (sp.js
+   * module 15777 `ay`): the game's sets (Player.GetGameAchievements) and which of them the player
+   * can earn (Player.GetUserAchievements: not a DLC they don't own). A locked achievement stays
+   * while its set is earnable and neither is archived; an unlocked one always does. null until both
+   * answer, and for a game without sets or when either fails: every achievement shows then.
+   */
+  const BASE_SET = 0; // the set of an achievement that names none (sp.js module 76045)
+  const resolveSetsApi = defineApi('overlay:achievement-sets', {
+    service: servicePart('Player', ['GetGameAchievements', 'GetUserAchievements']),
+    Game: requestPart('CPlayer_GetGameAchievements_Request'),
+    User: requestPart('CPlayer_GetUserAchievements_Request'),
+  });
+  const earnable = new Map(); // appid → { names: Set | null }, asked once a session
+
+  const earnableOf = (appid) => {
+    const had = earnable.get(appid);
+    if (had) return had.names;
+    const entry = { names: null };
+    earnable.set(appid, entry);
+    const steamid = selfSteamId();
+    if (!steamid) return null;
+    Promise.all([
+      callService(resolveSetsApi, 'GetGameAchievements', 'Game', (req) => {
+        req.set_appid(appid);
+        req.set_language('english'); // names aren't read, only the sets
+      }),
+      callService(resolveSetsApi, 'GetUserAchievements', 'User', (req) => {
+        req.set_appid(appid);
+        req.set_steamid(steamid);
+      }),
+    ])
+      .then(([game, user]) => {
+        // One set or none: every achievement is the game's own. No progress for its sets: unknown
+        if (new Set((game.achievements || []).map(a => a.groupid ?? BASE_SET)).size < 2 || !user.groups?.length) return;
+        // A set the progress doesn't name is one the player can't earn, as Steam reads it
+        const sets = new Map(user.groups.map(set => [set.groupid ?? BASE_SET, set.is_achievable === true]));
+        const archived = new Set((game.groups || []).filter(set => set.archived).map(set => set.groupid ?? BASE_SET));
+        const names = new Set();
+        for (const a of game.achievements || []) {
+          const set = a.groupid ?? BASE_SET;
+          if (sets.get(set) && !archived.has(set) && !a.archived) names.add(String(a.internal_name));
+        }
+        entry.names = names;
+        ns.scheduleRender?.();
+      })
+      .catch(() => { /* Steam's calls failed or moved: every achievement shows */ });
+    return null;
+  };
+
+  // A summary cut to what the player can earn (the same one while nothing changes)
+  const earnableViews = new WeakMap(); // summary → { names, view }
+  const earnableView = (data, appid) => {
+    const names = data?.raw && earnableOf(appid);
+    if (!names) return data;
+    const had = earnableViews.get(data);
+    if (had?.names === names) return had.view;
+    const view = summarizeAchievements(data.raw.filter(a => a.bAchieved || names.has(String(a.strID))));
+    earnableViews.set(data, { names, view });
+    return view;
   };
 
   // Steam's AchievementStore: the source of Game Overview's achievements. It
@@ -390,5 +452,5 @@
     return data.events.map(toNews(appid)).filter(Boolean).slice(0, NEWS_COUNT);
   };
 
-  Object.assign(ns, { ACH_TABS, GUIDES_URL, GUIDE_URL, HEADER_ART, NEWS_URL, achievementsFromStore, checkNewScreenshot, friendStore, friendsInGame, friendsPlayedRecently, loadAchievements, loadGuides, loadNews, loadRecentPlayers, loadScreenshots, resolveAchievementStore, toFriend });
+  Object.assign(ns, { ACH_TABS, GUIDES_URL, GUIDE_URL, HEADER_ART, NEWS_URL, achievementsFromStore, earnableView, checkNewScreenshot, friendStore, friendsInGame, friendsPlayedRecently, loadAchievements, loadGuides, loadNews, loadRecentPlayers, loadScreenshots, resolveAchievementStore, toFriend });
 })(window.__se);

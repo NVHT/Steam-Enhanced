@@ -319,10 +319,16 @@
       all.filter(a => a.bAchieved).sort((a, b) => (b.rtUnlocked || 0) - (a.rtUnlocked || 0))[0];
     if (hit && !Number.isFinite(m.pct)) m.pct = Number(hit.flAchieved);
     if (hit && !m.icon && hit.strImage) m.icon = hit.strImage;
-    if (all.every(a => a.bAchieved)) {
+    /*
+     * Mastered as Steam counts it: every achievement the player can earn, not unowned DLC's (Steam's
+     * total; its unlocked count can lag this unlock, the fresh list's doesn't)
+     */
+    const got = all.filter(a => a.bAchieved);
+    const total = SE.rarity.counts(m.appid)?.total || all.length;
+    if (got.length >= total) {
       m.mastered = {
-        total: all.length,
-        counts: rarity.TIERS.map(t => ({ t, n: all.filter(a => rarity.tierOf(a.flAchieved) === t).length })).filter(c => c.n),
+        total,
+        counts: rarity.TIERS.map(t => ({ t, n: got.filter(a => rarity.tierOf(a.flAchieved) === t).length })).filter(c => c.n),
       };
     }
     m.rev++;

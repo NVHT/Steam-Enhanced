@@ -42,6 +42,9 @@
   const { C } = SE;
   const { live } = ns;
   live.achData = null;
+  // The game's achievement counts as Steam has them ({ got, total }: not unowned DLC's), else
+  // achData's own (its list cut the same way once Steam's sets answer, sources.js earnableView)
+  live.achCounts = null;
   live.ui = null;
   live.view = 'overview'; // main.js sets the "Opens on" view as the overlay opens
   live.instance = null;

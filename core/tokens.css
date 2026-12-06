@@ -129,6 +129,8 @@
   --se-tier-rare: #5fb2ff;
   --se-tier-uncommon: #7bc46a;
   --se-tier-common: #8d97a2;
+  /* DLC: what comes from a game's DLC (an achievement set), Steam's plum */
+  --se-dlc: #c98bd9;
 
   /* Spacing scale: a 4px base (half a step for hairline gaps inside a stacked label) */
   --se-space-half: 2px;

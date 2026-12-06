@@ -234,6 +234,7 @@
       .reduce((best, a) => (!best || a.flAchieved < best.flAchieved ? a : best), null);
 
     return {
+      all,
       unlocked,
       locked,
       pct: new Map(all.map((a) => [a.strID, a.flAchieved])),
@@ -445,11 +446,13 @@
 
   /*
    * The height the icons have: the band's (layout.js measures it, live.bandH) under the heading,
-   * the banner and the recent unlocks, as tall as they are (in a narrow column, 1080p's, the
+   * the banner, the recent unlocks and Steam's set rows ("1 base game set", "11 DLC sets": a game
+   * whose achievements come in sets), as tall as they are (in a narrow column, 1080p's, the
    * banner's tiers take a line of their own). 0 without a band.
    */
   const ACH_FRAME = 96; // the heading, the banner's and the recent unlocks' margins, the grid's padding
-  const ACH_ABOVE = '.se-ach-banner, .se-ach-recent';
+  const ACH_GROUPS = C.GroupsSection;
+  const ACH_ABOVE = `.se-ach-banner, .se-ach-recent, .${ACH_GROUPS}`;
 
   function iconRoom(row) {
     const sec = row.closest('[data-se-sec="achievements"]');
@@ -549,6 +552,12 @@
       // The grid in the locked section itself (nothing unlocked in Steam's rows): it sits as the
       // merged grid does, without the section's label and divider (achievements.css)
       SE.attr(lockedSec, 'data-se-ach-alone', locked ? '' : null);
+      const groups = sec.querySelector(`.${ACH_GROUPS}`);
+      // Watched once per observer (a JS reload makes a new one)
+      if (groups && groups.__seSizer !== live.achSizer) {
+        watchAchSize(groups);
+        groups.__seSizer = live.achSizer;
+      }
       const room = iconRoom(row);
       let mine = achRows.get(row);
       if (!list?.length) {
@@ -742,10 +751,39 @@
     }
   }
 
+  /*
+   * The achievements Steam's card counts: its "by status" query (sp.js `ay`: every unlocked one, and
+   * the locked ones of sets the player can earn, so not those of DLC they don't own), the result of
+   * a QueryObserver in the card's hooks. null when not found: every achievement counts then.
+   */
+  const steamCounted = (hl) =>
+    fromProps(hl, 30, (p, f) => {
+      for (let h = f.memoizedState; h && typeof h === 'object' && 'next' in h; h = h.next) {
+        const d = h.memoizedState?.getCurrentResult?.()?.data;
+        if (Array.isArray(d?.unlocked) && Array.isArray(d.locked)) return [...d.unlocked, ...d.locked];
+      }
+      return null;
+    }, { live: true });
+
+  // The player's data cut to what Steam counts, digested once per data and list size
+  const counted = new WeakMap(); // data → { size, data }
+  function countedData(data, hl) {
+    const list = data && steamCounted(hl);
+    if (!list?.length || list.length >= data.all.length) return data;
+    const had = counted.get(data);
+    if (had?.size === list.length) return had.data;
+    const keys = new Set(list.map((a) => a.api_name));
+    const kept = data.all.filter((a) => keys.has(a.strID));
+    // Steam's names not the player data's (a schema change): every achievement counts
+    const cut = kept.length === list.length ? digest(kept) : data;
+    counted.set(data, { size: list.length, data: cut });
+    return cut;
+  }
+
   function placeAchBanner() {
     const seen = new Set();
     for (const hl of document.querySelectorAll(`[data-se-sec="achievements"] .${C.HighlightDiv}`)) {
-      const s = achData(appIdOf(hl), achKey(hl))?.summary;
+      const s = countedData(achData(appIdOf(hl), achKey(hl)), hl)?.summary;
       let el = banners.get(hl);
       if (!s?.total) {
         if (el) {

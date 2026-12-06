@@ -68,7 +68,8 @@
   }
 
   /*
-   * A game's achievement count ({ got, total }), or null. Asked again once ACH_AGAIN_MS old (a
+   * A game's achievement count ({ got, total }), or null: Steam's (SE.rarity.counts), else every
+   * achievement the player's list has. Asked again once ACH_AGAIN_MS old (a
    * failure too): the counts move as the user plays, and Home stays open meanwhile; the last count
    * shows while the new one comes. A non-Steam game has none Steam's server knows of.
    */
@@ -76,6 +77,8 @@
   const achievements = new Map(); // appid → { counts, at, asking }
 
   function achievementsOf(id) {
+    const steam = SE.rarity.counts(id);
+    if (steam) return steam;
     const had = achievements.get(id);
     if (had && (had.asking || performance.now() - had.at < ACH_AGAIN_MS)) return had.counts;
     const sc = client();

@@ -528,7 +528,20 @@
     const k = Math.min(1, Math.max(0, done)) ** 3;
     return `color-mix(in srgb, var(--se-accent), var(--se-gold) ${Math.round(k * 100)}%)`;
   };
-  const rarity = Object.freeze({ TIERS, tierOf, fmtPct, fx: tierFx, setTiers, progressTone });
+  /*
+   * A game's achievement counts as Steam's covers and cards have them ({ got, total }, null when
+   * Steam has none yet): only the sets the player can earn, so not those of DLC they don't own
+   * (GetMyAchievementsForApp lists every one). Asking has Steam fetch a missing or stale count.
+   */
+  const counts = (appid) => {
+    const cache = global('appAchievementProgressCache', (c) => typeof c.GetAchievementProgress === 'function');
+    const entry = run(() => {
+      cache.GetAchievementProgress(appid);
+      return cache.m_achievementProgress.mapCache.get(appid);
+    });
+    return entry?.total > 0 ? { got: entry.unlocked, total: entry.total } : null;
+  };
+  const rarity = Object.freeze({ TIERS, tierOf, fmtPct, fx: tierFx, setTiers, progressTone, counts });
 
   // A game's name by appid ('' when Steam doesn't know it); store: an app store already found
   const gameName = (appid, store) =>

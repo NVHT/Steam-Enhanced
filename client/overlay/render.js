@@ -7,7 +7,7 @@
   const ns = window.__seOverlayParts;
   if (!ns) return;
   const { el, t } = SE;
-  const { GUIDES_URL, GUIDE_URL, HEADER_ART, ICON, NEWS_URL, achIcon, achievementsFromStore, buildBar, button, createCache, duration, img, loadAchievements, loadGuides, loadNews, loadRecentPlayers, loadScreenshots, resolveAchievementStore } = ns;
+  const { GUIDES_URL, GUIDE_URL, HEADER_ART, ICON, NEWS_URL, achIcon, achievementsFromStore, earnableView, buildBar, button, createCache, duration, img, loadAchievements, loadGuides, loadNews, loadRecentPlayers, loadScreenshots, resolveAchievementStore } = ns;
   const { live } = ns;
 
   /* ---------- Render ---------- */
@@ -63,12 +63,14 @@
 
   const renderAchievements = (part, appid) => {
     const store = appid ? resolveAchievementStore() : null;
-    const data = !appid ? null : store ? achievementsFromStore(store, appid) : achievementsCache.get(appid);
+    // Cut to what the player can earn (sources.js earnableView), as Steam's pages show it
+    const data = earnableView(!appid ? null : store ? achievementsFromStore(store, appid) : achievementsCache.get(appid), appid);
     if (data !== undefined) live.achData = data;
+    const counts = (live.achCounts = live.achData?.total ? SE.rarity.counts(appid) || { got: live.achData.unlocked, total: live.achData.total } : null);
     const visible = !!data && data.total > 0;
-    const signature = visible ? JSON.stringify([data.unlocked, data.total, data.rows]) : '';
+    const signature = visible ? JSON.stringify([counts.got, counts.total, data.rows]) : '';
     commit(part, visible, signature, (body) => {
-      setText(part.meta, `${data.unlocked} / ${data.total}`);
+      setText(part.meta, `${counts.got} / ${counts.total}`);
       const list = el('ul', 'se-ov-ach-list');
       for (const row of data.rows) {
         const item = el('li', 'se-ov-ach');

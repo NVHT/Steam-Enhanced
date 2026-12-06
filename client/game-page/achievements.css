@@ -791,6 +791,36 @@
 }
 
 /*
+ * Steam's set rows, a game whose achievements come in sets (GroupsSection ._3RNWlqbjgrjY8dgjfUoJvY:
+ * "1 base game set", its DLC row .DLC ._3rlhwEkKW72fm952pZicBK): two chips on one line instead of
+ * Steam's full-width bars (sp.css: a column, a blue wash and a plum gradient). achievements.js
+ * takes their height off the icon grid's room.
+ */
+[data-se-sec="achievements"] ._3RNWlqbjgrjY8dgjfUoJvY {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--se-space-2);
+  margin: 0 0 var(--se-space-4);
+}
+
+[data-se-sec="achievements"] ._3RNWlqbjgrjY8dgjfUoJvY > div {
+  --se-set: var(--se-accent);
+  display: inline-flex;
+  align-items: center;
+  height: var(--se-chip-h);
+  padding: var(--se-chip-pad);
+  border-radius: var(--se-radius-control);
+  background: color-mix(in srgb, var(--se-set) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-set) 30%, transparent);
+  font: var(--se-chip-font);
+  color: var(--se-set);
+}
+
+[data-se-sec="achievements"] ._3RNWlqbjgrjY8dgjfUoJvY > div._3rlhwEkKW72fm952pZicBK {
+  --se-set: var(--se-dlc);
+}
+
+/*
  * Recent unlocks under the banner (achievements.js): the eyebrow in the newest one's tier colour
  * (gold without a tier), then a line each: a 32 px icon, the name, the date, the tier and rarity.
  */
