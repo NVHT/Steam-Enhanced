@@ -1402,6 +1402,7 @@ window.__seI18n?.add(
  "Steam's": "Του Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Δεν ήταν δυνατή η εμφάνιση των Φίλων & Συνομιλίας του Steam εδώ ({reason}).",
  "Steam's Remote Play Together window": "Το παράθυρο Remote Play Together του Steam",
+ "Steam's friend activity didn't load": "Η δραστηριότητα φίλων του Steam δεν φορτώθηκε",
  "Steam's notification toasts in the theme's design.": "Οι ειδοποιήσεις του Steam στη σχεδίαση του θέματος.",
  "Steam's notification toasts.": "Οι ειδοποιήσεις του Steam.",
  "Steam's suggestions": "Προτάσεις του Steam",

@@ -1386,6 +1386,7 @@ window.__seI18n?.add(
  "Steam's": "Steam 的",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "无法在此处显示 Steam 的好友与聊天（{reason}）。",
  "Steam's Remote Play Together window": "Steam 的远程同乐窗口",
+ "Steam's friend activity didn't load": "Steam 的好友动态未能加载",
  "Steam's notification toasts in the theme's design.": "以主题设计显示 Steam 的通知。",
  "Steam's notification toasts.": "Steam 的通知。",
  "Steam's suggestions": "Steam 的推荐",

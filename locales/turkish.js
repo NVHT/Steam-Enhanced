@@ -1402,6 +1402,7 @@ window.__seI18n?.add(
  "Steam's": "Steam'inki",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Steam'in Arkadaşlar ve Sohbet'i burada gösterilemedi ({reason}).",
  "Steam's Remote Play Together window": "Steam'in Remote Play Together penceresi",
+ "Steam's friend activity didn't load": "Steam'deki arkadaş etkinliği yüklenemedi",
  "Steam's notification toasts in the theme's design.": "Steam'in bildirimleri temanın tasarımında.",
  "Steam's notification toasts.": "Steam'in bildirimleri.",
  "Steam's suggestions": "Steam'in önerileri",

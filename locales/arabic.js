@@ -1466,6 +1466,7 @@ window.__seI18n?.add(
  "Steam's": "الخاص بـ Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "تعذر عرض «الأصدقاء والدردشة» في Steam هنا ({reason}).",
  "Steam's Remote Play Together window": "نافذة «اللعب معًا عن بعد» في Steam",
+ "Steam's friend activity didn't load": "تعذّر تحميل نشاط الأصدقاء من Steam",
  "Steam's notification toasts in the theme's design.": "إشعارات Steam بتصميم السمة.",
  "Steam's notification toasts.": "إشعارات Steam.",
  "Steam's suggestions": "اقتراحات Steam",

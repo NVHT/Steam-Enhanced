@@ -1402,6 +1402,7 @@ window.__seI18n?.add(
  "Steam's": "Steams",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Steams Venner og chat kunne ikke vises her ({reason}).",
  "Steam's Remote Play Together window": "Steams Remote Play Together-vindu",
+ "Steam's friend activity didn't load": "Venneaktiviteten fra Steam ble ikke lastet inn",
  "Steam's notification toasts in the theme's design.": "Steams varsler i temaets design.",
  "Steam's notification toasts.": "Steams varsler.",
  "Steam's suggestions": "Steams forslag",

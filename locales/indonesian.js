@@ -1386,6 +1386,7 @@ window.__seI18n?.add(
  "Steam's": "Milik Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Teman & Obrolan Steam tidak dapat ditampilkan di sini ({reason}).",
  "Steam's Remote Play Together window": "Jendela Remote Play Together Steam",
+ "Steam's friend activity didn't load": "Aktivitas teman Steam tidak dapat dimuat",
  "Steam's notification toasts in the theme's design.": "Notifikasi Steam dalam desain tema.",
  "Steam's notification toasts.": "Notifikasi Steam.",
  "Steam's suggestions": "Saran Steam",

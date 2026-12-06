@@ -1434,6 +1434,7 @@ window.__seI18n?.add(
  "Steam's": "Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Не вдалося показати тут «Друзі та чат» Steam ({reason}).",
  "Steam's Remote Play Together window": "Вікно Remote Play Together Steam",
+ "Steam's friend activity didn't load": "Не вдалося завантажити активність друзів Steam",
  "Steam's notification toasts in the theme's design.": "Спливні сповіщення Steam в оформленні теми.",
  "Steam's notification toasts.": "Спливні сповіщення Steam.",
  "Steam's suggestions": "Пропозиції Steam",

@@ -571,6 +571,9 @@
     // then the page of panels and their fit.
     if (!geo) geo = measureStage();
     const dims = geo;
+    // Read while Home wasn't laid out (no width: a 4-column board at its least height): not kept, so
+    // the next pass reads again; kept, it held until a resize, every panel on a page of its own
+    if (!(dims.boardW > 0)) geo = null;
     const boardRoom = applyStageDimensions(dims, folded);
     const fits = ns.paintBoard(dims.boardW);
     fitGrids(fits);

@@ -1402,6 +1402,7 @@ window.__seI18n?.add(
  "Steam's": "A Steamé",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "A Steam Barátok és csevegés nem jeleníthető meg itt ({reason}).",
  "Steam's Remote Play Together window": "A Steam Távoli közös játék ablaka",
+ "Steam's friend activity didn't load": "A Steam ismerőstevékenysége nem töltődött be",
  "Steam's notification toasts in the theme's design.": "A Steam értesítései a téma kinézetében.",
  "Steam's notification toasts.": "A Steam értesítései.",
  "Steam's suggestions": "A Steam javaslatai",

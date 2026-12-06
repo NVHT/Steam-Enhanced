@@ -1386,6 +1386,7 @@ window.__seI18n?.add(
  "Steam's": "Steam 기본",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Steam 친구 및 채팅을 여기에 표시할 수 없습니다({reason}).",
  "Steam's Remote Play Together window": "Steam의 Remote Play Together 창",
+ "Steam's friend activity didn't load": "Steam 친구 활동을 불러오지 못했습니다",
  "Steam's notification toasts in the theme's design.": "테마 디자인으로 표시되는 Steam 알림.",
  "Steam's notification toasts.": "Steam 알림.",
  "Steam's suggestions": "Steam 제안",

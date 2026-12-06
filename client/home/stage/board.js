@@ -552,7 +552,8 @@
     const fits = [];
     for (const cell of order) {
       const type = cell.dataset.panel;
-      const job = PANELS[type].paint(cell, panelOf(type)?.opts || panelOpts(type));
+      // One panel failing (Steam's data in a shape it didn't expect) leaves the others and the stage drawn
+      const job = SE.run(() => PANELS[type].paint(cell, panelOf(type)?.opts || panelOpts(type)));
       if (job) fits.push(job);
     }
     // An open menu follows its button when the board moves it (a panel moved, a new page)

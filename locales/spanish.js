@@ -1402,6 +1402,7 @@ window.__seI18n?.add(
  "Steam's": "El de Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "No se ha podido mostrar aquí Amigos y chat de Steam ({reason}).",
  "Steam's Remote Play Together window": "Ventana de Remote Play Together de Steam",
+ "Steam's friend activity didn't load": "No se ha podido cargar la actividad de amigos de Steam",
  "Steam's notification toasts in the theme's design.": "Los avisos de notificación de Steam con el diseño del tema.",
  "Steam's notification toasts.": "Los avisos de notificación de Steam.",
  "Steam's suggestions": "Sugerencias de Steam",

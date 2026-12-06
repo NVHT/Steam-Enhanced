@@ -1418,6 +1418,7 @@ window.__seI18n?.add(
  "Steam's": "Al Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Prieteni și chat Steam nu a putut fi afișat aici ({reason}).",
  "Steam's Remote Play Together window": "Fereastra Remote Play Together a Steam",
+ "Steam's friend activity didn't load": "Activitatea prietenilor de pe Steam nu s-a încărcat",
  "Steam's notification toasts in the theme's design.": "Notificările Steam în designul temei.",
  "Steam's notification toasts.": "Notificările Steam.",
  "Steam's suggestions": "Sugestiile Steam",

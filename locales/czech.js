@@ -1434,6 +1434,7 @@ window.__seI18n?.add(
  "Steam's": "Od Steamu",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Přátele a chat Steamu zde nelze zobrazit ({reason}).",
  "Steam's Remote Play Together window": "Okno Remote Play Together od Steamu",
+ "Steam's friend activity didn't load": "Aktivitu přátel ze Steamu se nepodařilo načíst",
  "Steam's notification toasts in the theme's design.": "Oznámení Steamu v designu motivu.",
  "Steam's notification toasts.": "Oznámení Steamu.",
  "Steam's suggestions": "Návrhy Steamu",

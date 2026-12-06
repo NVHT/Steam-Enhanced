@@ -1386,6 +1386,7 @@ window.__seI18n?.add(
  "Steam's": "Steam標準",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Steamのフレンド＆チャットをここに表示できませんでした（{reason}）。",
  "Steam's Remote Play Together window": "SteamのRemote Play Togetherウィンドウ",
+ "Steam's friend activity didn't load": "Steam のフレンドのアクティビティを読み込めませんでした",
  "Steam's notification toasts in the theme's design.": "Steamの通知トーストをテーマのデザインで表示。",
  "Steam's notification toasts.": "Steamの通知トースト。",
  "Steam's suggestions": "Steamのおすすめ",

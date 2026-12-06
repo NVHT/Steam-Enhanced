@@ -1386,6 +1386,7 @@ window.__seI18n?.add(
  "Steam's": "ของ Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "ไม่สามารถแสดงเพื่อนและแชทของ Steam ที่นี่ได้ ({reason})",
  "Steam's Remote Play Together window": "หน้าต่าง Remote Play Together ของ Steam",
+ "Steam's friend activity didn't load": "ไม่สามารถโหลดกิจกรรมของเพื่อนใน Steam ได้",
  "Steam's notification toasts in the theme's design.": "ป้ายแจ้งเตือนของ Steam ในดีไซน์ของธีม",
  "Steam's notification toasts.": "ป้ายแจ้งเตือนของ Steam",
  "Steam's suggestions": "คำแนะนำของ Steam",

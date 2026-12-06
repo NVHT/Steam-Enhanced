@@ -183,8 +183,12 @@
     return rows.slice(0, MOST);
   }
 
-  const cache = { at: -Infinity, off: '', rows: [], items: [], loading: true };
+  // The longest the panel waits on Steam's feed (no store, or a fetch that never answers): then it says so
+  const WAIT_MS = 15000;
+  let firstRead = null;
+  const cache = { at: -Infinity, off: '', rows: [], items: [], loading: true, failed: false };
   function read() {
+    firstRead ??= performance.now();
     const offKinds = kindsOff();
     const off = offKinds.join();
     if (cache.off === off && performance.now() - cache.at < KEEP_MS) return cache;
@@ -208,7 +212,9 @@
     events.sort((a, b) => b.t - a.t);
     const rows = mergeRows(events);
     requestGames(rows.flatMap((row) => row.apps).filter((id) => !appOf(id)));
-    return Object.assign(cache, { at: performance.now(), off, rows, items: rows.map(rowItem), loading: !rows.length && !(model && fetched) });
+    const waiting = !rows.length && !(model && fetched);
+    const loading = waiting && performance.now() - firstRead < WAIT_MS;
+    return Object.assign(cache, { at: performance.now(), off, rows, items: rows.map(rowItem), loading, failed: waiting && !loading });
   }
 
   function refresh() {
@@ -249,7 +255,8 @@
         ? fillHTML(t.n(shots.length, 'shared a screenshot of {game}', 'shared {n} screenshots of {game}'), { game: g })
         : esc(t.n(shots.length, 'shared a screenshot', 'shared {n} screenshots')));
     }
-    return parts.reduce((a, b) => fillHTML(t('{a} and {b}'), { a, b })) || fillHTML(t('played {game}'), { game: g });
+    // Nothing said yet (an achievement or screenshot post whose list came empty): that they played it
+    return parts.length ? parts.reduce((a, b) => fillHTML(t('{a} and {b}'), { a, b })) : fillHTML(t('played {game}'), { game: g });
   }
 
   // Its age, as What's New has it: without "ago"
@@ -452,13 +459,18 @@
   }
 
   const WAITING = `<span class="se-hs-empty se-hs-fwait" role="status" aria-label="${esc(t('Loading friend activity'))}">${'<i></i>'.repeat(5)}</span>`;
-  const emptyText = () =>
-    (kindsOff().length || hiddenFriends().size ? t('Nothing to show from the friends and kinds turned on') : t('Nothing from your friends this week'));
+  const emptyText = (failed) =>
+    (failed ? t("Steam's friend activity didn't load")
+      : kindsOff().length || hiddenFriends().size ? t('Nothing to show from the friends and kinds turned on') : t('Nothing from your friends this week'));
 
-  // Until Steam's activity store is there (a start on Home): no event says so
+  /*
+   * Until Steam's activity store is there (a start on Home): no event says so. Kept while the feed
+   * loads (at most WAIT_MS), not while the first panel drawn stays: the board makes a new one
+   * (a page turned), and a poll held to the old one stopped for good, the panel left loading
+   */
   let waitPoll = null;
-  function waitForFeed(entry) {
-    waitPoll ??= SE.poll(refresh, 1000, { active: () => cache.loading && entry.el.isConnected });
+  function waitForFeed() {
+    waitPoll ??= SE.poll(refresh, 1000, { active: () => cache.loading });
   }
   function stopWaiting() {
     waitPoll?.disconnect();
@@ -471,13 +483,13 @@
       paged.wire(self);
       wire(el, self);
     });
-    const { rows, items, loading, off } = read();
+    const { rows, items, loading, failed, off } = read();
     entry.items = new Map(items.map((item) => [item.id, item]));
     entry.total = rows.length;
-    if (loading) waitForFeed(entry);
+    if (loading) waitForFeed();
     else stopWaiting();
     paged.fill(entry, items, {
-      empty: loading ? WAITING : `<span class="se-hs-empty">${esc(emptyText())}</span>`,
+      empty: loading ? WAITING : `<span class="se-hs-empty">${esc(emptyText(failed))}</span>`,
       art: '.se-hs-fart',
       onMove: dropCards,
     });

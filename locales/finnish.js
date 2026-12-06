@@ -1402,6 +1402,7 @@ window.__seI18n?.add(
  "Steam's": "Steamin",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Steamin Kaverit ja keskustelu -näkymää ei voitu näyttää tässä ({reason}).",
  "Steam's Remote Play Together window": "Steamin Remote Play Together -ikkuna",
+ "Steam's friend activity didn't load": "Steamin kaverien toimintaa ei voitu ladata",
  "Steam's notification toasts in the theme's design.": "Steamin ilmoitukset teeman tyylillä.",
  "Steam's notification toasts.": "Steamin ilmoitukset.",
  "Steam's suggestions": "Steamin ehdotukset",

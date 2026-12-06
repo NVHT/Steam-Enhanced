@@ -1386,6 +1386,7 @@ window.__seI18n?.add(
  "Steam's": "Của Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Không thể hiển thị Bạn bè & Trò chuyện của Steam ở đây ({reason}).",
  "Steam's Remote Play Together window": "Cửa sổ Remote Play Together của Steam",
+ "Steam's friend activity didn't load": "Không tải được hoạt động của bạn bè trên Steam",
  "Steam's notification toasts in the theme's design.": "Thông báo bật lên của Steam theo thiết kế của giao diện.",
  "Steam's notification toasts.": "Thông báo bật lên của Steam.",
  "Steam's suggestions": "Gợi ý của Steam",
