@@ -67,7 +67,7 @@ html.se-store-awards-archive:not(#se-none) .text_section .SaleTextCtn > br {
 
 /* Eyebrow over the title, in the accent, from the title's own word. */
 html.se-store-awards-archive:not(#se-none) .text_section .SaleTextCtn::before {
-  content: "Archive";
+  content: var(--se-t-archive, "Archive");
   display: inline-flex;
   align-items: center;
   height: 26px;

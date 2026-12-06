@@ -264,12 +264,12 @@ html.se-store-wishlist:not(#se-none) [data-se-wl-opt="price"]::after {
 }
 
 html.se-store-wishlist:not(#se-none) [data-se-wl-opt="price"]::before {
-  content: "Free";
+  content: var(--se-t-free, "Free");
   flex: 1;
 }
 
 html.se-store-wishlist:not(#se-none) [data-se-wl-opt="price"]::after {
-  content: "Any";
+  content: var(--se-t-any, "Any");
 }
 
 html.se-store-wishlist:not(#se-none) [data-se-wl-opt="price"] > input {
@@ -518,13 +518,13 @@ html.se-store-wishlist:not(#se-none) :is([data-se-wl-opt="deck"], [data-se-wl-op
   font: var(--se-label-font);
 }
 
-html.se-store-wishlist:not(#se-none) [data-se-wl-opt="discount"] > label:has(> input[value=""])::after { content: "All"; }
-html.se-store-wishlist:not(#se-none) [data-se-wl-opt="discount"] > label:has(> input[value="any"])::after { content: "On sale"; }
+html.se-store-wishlist:not(#se-none) [data-se-wl-opt="discount"] > label:has(> input[value=""])::after { content: var(--se-t-all, "All"); }
+html.se-store-wishlist:not(#se-none) [data-se-wl-opt="discount"] > label:has(> input[value="any"])::after { content: var(--se-t-on-sale, "On sale"); }
 html.se-store-wishlist:not(#se-none) [data-se-wl-opt="discount"] > label:has(> input[value="50"])::after { content: "50%+"; }
 html.se-store-wishlist:not(#se-none) [data-se-wl-opt="discount"] > label:has(> input[value="75"])::after { content: "75%+"; }
-html.se-store-wishlist:not(#se-none) [data-se-wl-opt="demo"] > label::after { content: "Has a demo"; }
+html.se-store-wishlist:not(#se-none) [data-se-wl-opt="demo"] > label::after { content: var(--se-t-has-a-demo, "Has a demo"); }
 html.se-store-wishlist:not(#se-none) [data-se-wl-opt="deck"] > h3::after { content: "Steam Deck"; }
-html.se-store-wishlist:not(#se-none) [data-se-wl-opt="exclude"] > h3::after { content: "Hide"; }
+html.se-store-wishlist:not(#se-none) [data-se-wl-opt="exclude"] > h3::after { content: var(--se-t-hide, "Hide"); }
 
 /* ---------- Tags (page.js, from the wishlist's store data) ---------- */
 
@@ -613,7 +613,7 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="own-tag-list"] {
 }
 
 html.se-store-wishlist:not(#se-none) [data-se-wl="own-tag-list"]:empty::before {
-  content: "No tags match";
+  content: var(--se-t-no-tags-match, "No tags match");
   color: var(--se-text-faint);
   font: var(--se-type-small);
 }

@@ -152,7 +152,7 @@
       }
       copy.className = `se-app-dialog ${className}`;
       if (extra) copy.append(extra);
-      window.ShowAlertDialog(title, copy, 'Close');
+      window.ShowAlertDialog(title, copy, dom.t('Close'));
     };
 
     /* ---------- Early Access chip ---------- */

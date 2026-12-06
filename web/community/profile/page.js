@@ -43,7 +43,7 @@
 
   const WIDE = '(min-width: 911px)';
   const COPIED_MS = 1400;
-  const COPIED_TEXT = 'Copied';
+  const COPIED_TEXT = web.dom.t('Copied');
   // Any of Steam's store art files (capsule_184x69.jpg, capsule_231x87.jpg, header.jpg...)
   const STORE_ART = /\/(?:capsule_[\w]+|header(?:_alt_assets_\d+)?)(\.(?:jpg|png|webp))/i;
   // Steam's unhashed store art path, by app ID. Newer art lives in per-file hashed folders, where
@@ -68,7 +68,7 @@
   web.define(async (dom) => {
     const { iconFor, duoIcon } = await Promise.resolve(web.parts.icons);
     const $ = dom.scope();
-    const { el, mark, unmark, squash, setText, setVar } = dom;
+    const { el, mark, unmark, squash, setText, setVar, t } = dom;
     const wide = window.matchMedia(WIDE);
     const root = document.documentElement;
 
@@ -179,8 +179,8 @@
     /* ---------- Chips: badge, IDs, counts and links ---------- */
 
     const ids = el('div', { class: 'se-profile-ids' });
-    const counts = el('nav', { class: 'se-profile-bar', 'data-se-bar': 'counts', 'aria-label': 'Profile stats', hidden: true });
-    const sections = el('nav', { class: 'se-profile-bar', 'data-se-bar': 'links', 'aria-label': 'Profile sections', hidden: true });
+    const counts = el('nav', { class: 'se-profile-bar', 'data-se-bar': 'counts', 'aria-label': t('Profile stats'), hidden: true });
+    const sections = el('nav', { class: 'se-profile-bar', 'data-se-bar': 'links', 'aria-label': t('Profile sections'), hidden: true });
     const medal = el('div', { class: 'se-profile-medal' });
     const about = el('div', { class: 'se-profile-about' });
     const chips = el('div', { class: 'se-profile-chips' }, [
@@ -252,9 +252,9 @@
 
     // The whole chip is the copy button. "Copied" shows over the value for a moment (CSS, from
     // [data-se-copied]): the value stays in place, so the chip keeps its width
-    const chip = (label, shown, value) => {
+    const chip = (label, copy, shown, value) => {
       const text = el('span', { class: 'se-profile-chip-value', text: shown });
-      const node = el('button', { class: 'se-profile-chip', type: 'button', 'aria-label': `Copy ${label}`, title: `Copy ${label}` }, [
+      const node = el('button', { class: 'se-profile-chip', type: 'button', 'aria-label': copy, title: copy }, [
         el('b', { text: label }),
         text,
       ]);
@@ -283,11 +283,11 @@
     const placeIds = () => {
       const profile = window.g_rgProfileData;
       if (!ids.querySelector('.se-profile-chip') && profile) {
-        if (profile.steamid) ids.append(chip('Steam ID', String(profile.steamid), String(profile.steamid)));
+        if (profile.steamid) ids.append(chip('Steam ID', t('Copy Steam ID'), String(profile.steamid), String(profile.steamid)));
         if (profile.url) {
           const url = String(profile.url);
           const path = url.replace(/^https?:\/\/(?:www\.)?steamcommunity\.com/i, '').replace(/\/$/, '');
-          ids.append(chip('Profile link', path || url, url));
+          ids.append(chip(t('Profile link'), t('Copy profile link'), path || url, url));
         }
       }
     };
@@ -305,7 +305,7 @@
     levelCard.append(
       el('span', { class: 'se-level-card-head' }, [levelTitle, levelNext]),
       levelBar,
-      el('span', { class: 'se-level-card-foot' }, [levelXp, el('span', { class: 'se-level-card-open', text: 'View badges' })]),
+      el('span', { class: 'se-level-card-foot' }, [levelXp, el('span', { class: 'se-level-card-open', text: t('View badges') })]),
     );
     let levelLink = null;
     let levelLoad = null;
@@ -352,7 +352,7 @@
         $.listen(link, 'pointerenter', loadLevel);
         $.listen(link, 'focus', loadLevel);
       }
-      setText(levelTitle, `Level ${level}`);
+      setText(levelTitle, t('Level {level}', { level }));
       if (levelCard.parentElement !== link) link.append(levelCard);
     };
 
@@ -361,7 +361,7 @@
     // Steam's arrow (.namehistory_link, onclick ShowAliasPopup) is stretched over the name in
     // CSS, so clicking the name opens Steam's own popup under it. It's a bare span: it gets a
     // role, a name and Enter / Space.
-    const HISTORY_ATTRS = { role: 'button', tabindex: '0', 'aria-label': 'Name history', 'data-se-history': '' };
+    const HISTORY_ATTRS = { role: 'button', tabindex: '0', 'aria-label': t('Name history'), 'data-se-history': '' };
     let historyLink = null;
 
     const onHistoryKey = (event) => {
@@ -491,7 +491,7 @@
         {
           class: 'se-ach-ring',
           role: 'progressbar',
-          'aria-label': 'Achievement progress',
+          'aria-label': t('Achievement progress'),
           'aria-valuemin': '0',
           'aria-valuemax': '100',
           'aria-valuenow': String(pct),
@@ -504,7 +504,7 @@
       record.parts.push(ring);
 
       if (complete) {
-        const chip = el('span', { class: 'se-ach-perfect', text: 'Perfect' });
+        const chip = el('span', { class: 'se-ach-perfect', text: t('Perfect') });
         summary.append(chip);
         record.parts.push(chip);
       }

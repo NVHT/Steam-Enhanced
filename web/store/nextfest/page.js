@@ -16,7 +16,7 @@
   const web = window.__seWeb;
 
   web.define((dom) => {
-    const { el, setText, setVar, scope } = dom;
+    const { el, setText, setVar, scope, t } = dom;
     const life = scope();
 
     const DATE_LINE = '.SaleOuterContainer .text_section .SaleTextCtn .SaveDate';
@@ -81,7 +81,7 @@
 
     const buildHeading = (range) =>
       el('div', { 'data-se-nf-heading': true }, [
-        el('span', { 'data-se-nf-eyebrow': true, text: 'Save the dates' }),
+        el('span', { 'data-se-nf-eyebrow': true, text: t('Save the dates') }),
         el('time', { 'data-se-nf-range': true, dateTime: new Date(range.start).toISOString(), text: formatRange(range) }),
       ]);
 
@@ -104,7 +104,7 @@
         if (now >= range.end) return false;
         const live = now >= range.start;
         node.toggleAttribute('data-se-nf-live', live);
-        setText(status, live ? 'Live now · ends in' : 'Starts in');
+        setText(status, live ? t('Live now · ends in') : t('Starts in'));
         let rest = Math.max(0, Math.floor(((live ? range.end : range.start) - now) / 1000));
         for (const { unit, size, value, label } of values) {
           const amount = Math.floor(rest / size);

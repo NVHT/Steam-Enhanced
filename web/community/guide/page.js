@@ -55,7 +55,7 @@
       const link = option.querySelector('a');
       if (!link || dom.squash(link.textContent)) continue;
       const title = dom.squash(section.querySelector(':scope > .subSectionTitle')?.textContent);
-      $.mark(link, 'data-se-label', title || 'Untitled section');
+      $.mark(link, 'data-se-label', title || dom.t('Untitled section'));
     }
   };
 

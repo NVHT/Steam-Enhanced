@@ -19,6 +19,7 @@
   const ITEMS_SHOWN = 4; // item lines before a row folds
 
   web.define(async (dom) => {
+    const { t } = dom;
     const [{ mountTable }] = await Promise.all([Promise.resolve(web.parts.table), dom.ready()]);
     const table = document.querySelector('#main_content table.wallet_history_table');
     const body = table?.tBodies[0];
@@ -34,12 +35,12 @@
       if (lines.length <= ITEMS_SHOWN + 1) return; // folding one line away saves nothing
       const rest = lines.length - ITEMS_SHOWN;
       for (const line of lines.slice(ITEMS_SHOWN)) $.mark(line, 'data-se-history-extra');
-      const more = dom.el('button', { class: 'se-history-more', type: 'button', 'aria-expanded': 'false', text: `+${rest} more` });
+      const more = dom.el('button', { class: 'se-history-more', type: 'button', 'aria-expanded': 'false', text: t.n(rest, '+{n} more', '+{n} more') });
       more.addEventListener('click', (event) => {
         event.stopPropagation(); // rows open Steam's help page on click
         const open = more.getAttribute('aria-expanded') !== 'true';
         more.setAttribute('aria-expanded', String(open));
-        more.textContent = open ? 'Show less' : `+${rest} more`;
+        more.textContent = open ? t('Show less') : t.n(rest, '+{n} more', '+{n} more');
         if (open) $.mark(cell, 'data-se-history-open');
         else dom.unmark(cell, 'data-se-history-open');
       });
@@ -65,11 +66,11 @@
         tagChange(row);
       },
       watch: body, // "Load More Transactions" inserts rows in front of tr#more_history
-      placeholder: 'Search items, types and payments',
-      searchLabel: 'Search purchase history',
-      typesLabel: 'Transaction type',
-      emptyText: 'No transactions match.',
-      countText: (total) => `${total} transactions`,
+      placeholder: t('Search items, types and payments'),
+      searchLabel: t('Search purchase history'),
+      typesLabel: t('Transaction type'),
+      emptyText: t('No transactions match.'),
+      countText: (total) => t.n(total, '{n} transaction', '{n} transactions'),
     });
 
     $.mark(document.documentElement, 'data-se-history-ready');

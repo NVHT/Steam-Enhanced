@@ -37,7 +37,7 @@
   const ROOT_FLAG = 'se-app-summary-on';
 
   web.define(async (dom) => {
-    const { el, squash, ready, scope } = dom;
+    const { el, squash, ready, scope, t } = dom;
     const [{ createViewer }, { readTrailers, readTrailerMedia, openTrailer }, { createPlayer }, { createHighlights }, { createDetails }] = await Promise.all([
       Promise.resolve(web.parts.viewer),
       Promise.resolve(web.parts.trailers),
@@ -71,11 +71,11 @@
       .map((tag) => el('a', { class: 'se-app-summary__tag', href: tag.href, text: tag.label }));
     const steamPlus = glance.querySelector('.glance_tags .app_tag.add_button');
     const tagButton = steamPlus
-      ? el('button', { class: 'se-app-summary__tag se-app-summary__tag--more', type: 'button', text: '+', 'aria-label': 'Tags', title: 'Tags' })
+      ? el('button', { class: 'se-app-summary__tag se-app-summary__tag--more', type: 'button', text: '+', 'aria-label': t('Tags'), title: t('Tags') })
       : null;
     if (tagButton) life.listen(tagButton, 'click', () => steamPlus.click());
     const tags = tagLinks.length || tagButton
-      ? el('div', { class: 'se-app-summary__tags', 'aria-label': 'Popular tags' }, [...tagLinks, tagButton])
+      ? el('div', { class: 'se-app-summary__tags', 'aria-label': t('Popular tags') }, [...tagLinks, tagButton])
       : null;
 
     /*
@@ -104,7 +104,7 @@
 
     // "About this game" is Steam's description section further down, so this is the overview.
     const leftCell = el('div', { class: 'se-app-summary__cell' }, [
-      description || tags ? el('h2', { class: 'se-app-summary__heading', text: 'Overview' }) : null,
+      description || tags ? el('h2', { class: 'se-app-summary__heading', text: t('Overview') }) : null,
       description ? el('p', { class: 'se-app-summary__desc', text: description }) : null,
       tags,
     ]);
@@ -146,7 +146,7 @@
 
     const viewer = createViewer(dom, { createPlayer });
     let shotList = [];
-    const shots = el('div', { class: 'se-app-summary__shots', role: 'list', 'aria-label': 'Screenshots' });
+    const shots = el('div', { class: 'se-app-summary__shots', role: 'list', 'aria-label': t('Screenshots') });
     /* ---------- Middle, under the screenshots: trailers ---------- */
 
     /*
@@ -178,11 +178,11 @@
       });
     };
     const TRAILERS = 3;
-    const trailerTiles = el('div', { class: 'se-app-summary__shots se-app-summary__shots--trailers', role: 'list', 'aria-label': 'Trailers' });
+    const trailerTiles = el('div', { class: 'se-app-summary__shots se-app-summary__shots--trailers', role: 'list', 'aria-label': t('Trailers') });
     const trailersCount = el('span', { class: 'se-app-summary__count' });
     const trailerGroup = el('div', { class: 'se-app-summary__group', role: 'region', 'aria-labelledby': 'se-app-trailers-title' }, [
       el('div', { class: 'se-app-summary__head' }, [
-        el('h2', { class: 'se-app-summary__heading', id: 'se-app-trailers-title', text: 'Trailers' }),
+        el('h2', { class: 'se-app-summary__heading', id: 'se-app-trailers-title', text: t('Trailers') }),
         trailersCount,
       ]),
       trailerTiles,
@@ -192,7 +192,7 @@
     const shotsCount = el('span', { class: 'se-app-summary__count' });
     const gallery = el('div', { class: 'se-app-summary__group', role: 'region', 'aria-labelledby': 'se-app-shots-title' }, [
       el('div', { class: 'se-app-summary__head' }, [
-        el('h2', { class: 'se-app-summary__heading', id: 'se-app-shots-title', text: 'Screenshots' }),
+        el('h2', { class: 'se-app-summary__heading', id: 'se-app-shots-title', text: t('Screenshots') }),
         shotsCount,
       ]),
       shots,
@@ -209,7 +209,9 @@
             type: 'button',
             role: 'listitem',
             title: trailer.title,
-            'aria-label': more ? `Play ${trailer.title}, and ${more - 1} more trailers` : `Play ${trailer.title}`,
+            'aria-label': more
+              ? t.n(more - 1, 'Play {title}, and {n} more trailer', 'Play {title}, and {n} more trailers', { title: trailer.title })
+              : t('Play {title}', { title: trailer.title }),
           }, [
             el('img', { src: trailer.thumb, alt: '', loading: 'lazy', decoding: 'async' }),
             more
@@ -257,7 +259,9 @@
             class: 'se-app-summary__shot',
             type: 'button',
             role: 'listitem',
-            'aria-label': more ? `Screenshot ${i + 1}, and ${more - 1} more` : `Screenshot ${i + 1} of ${list.length}`,
+            'aria-label': more
+              ? t.n(more - 1, 'Screenshot {at}, and {n} more', 'Screenshot {at}, and {n} more', { at: i + 1 })
+              : t('Screenshot {at} of {count}', { at: i + 1, count: list.length }),
           }, [
             el('img', { src: shot.tile, alt: '', loading: 'lazy', decoding: 'async' }),
             more ? el('span', { class: 'se-app-summary__shot-more', text: `+${more}`, 'aria-hidden': 'true' }) : null,
@@ -321,7 +325,7 @@
 
       // Owned: the button plays (or installs) through Steam's own link instead of buying.
       if (play && row) {
-        const label = text(play) || 'Play';
+        const label = text(play) || t('Play');
         const key = `play:${label}`;
         if (buyButton.dataset.seKey !== key) {
           buyButton.dataset.seKey = key;
@@ -349,14 +353,17 @@
         buyButton.replaceChildren(
           ...[
             // A free game (Steam's "Free to Play", "Free"): "Play" and a Free badge, as "Buy" and its discount
-            el('span', { class: 'se-app-buy__label', text: priced || !offer?.price ? 'Buy' : 'Play' }),
-            !priced && offer?.price ? el('span', { class: 'se-app-buy__pct', text: 'Free' }) : null,
+            el('span', { class: 'se-app-buy__label', text: priced || !offer?.price ? t('Buy') : t('Play') }),
+            !priced && offer?.price ? el('span', { class: 'se-app-buy__pct', text: t('Free') }) : null,
             priced && offer.pct ? el('span', { class: 'se-app-buy__pct', text: offer.pct }) : null,
             priced && offer.was ? el('s', { class: 'se-app-buy__was', text: offer.was }) : null,
             priced ? el('span', { class: 'se-app-buy__price', text: offer.price }) : null,
           ].filter(Boolean),
         );
-        buyButton.setAttribute('aria-label', priced ? `Buy, ${offer.price}${offer.was ? `, was ${offer.was}` : ''}` : offer?.price ? `Play, ${offer.price}` : 'Buy');
+        const { price, was } = offer ?? {};
+        buyButton.setAttribute('aria-label', priced
+          ? (was ? t('Buy, {price}, was {was}', { price, was }) : t('Buy, {price}', { price }))
+          : price ? t('Play, {price}', { price }) : t('Buy'));
       }
       if (row.firstElementChild !== buyButton) row.prepend(buyButton);
       document.documentElement.classList.add('se-app-has-buy');
@@ -388,7 +395,7 @@
 
     leftCell.append(detailsRow.node);
     const strip = el('div', { class: 'se-app-summary__strip', 'data-se-cols': '1' }, [leftCell, middleCell]);
-    const section = el('section', { class: 'se-app-summary', 'aria-label': 'Summary' }, [strip]);
+    const section = el('section', { class: 'se-app-summary', 'aria-label': t('Summary') }, [strip]);
     media.before(section);
     document.documentElement.classList.add(ROOT_FLAG);
 

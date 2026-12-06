@@ -34,6 +34,7 @@
    */
   const mountTable = (dom, $, opts) => {
     const { table, head, rows, typeOf, onRow, watch } = opts;
+    const { t } = dom;
     const tagged = new Set();
     const data = new WeakMap(); // row → { type, text }
     const types = new Map(); // type → chip
@@ -52,11 +53,11 @@
       autocomplete: 'off',
       spellcheck: false,
     });
-    const clear = dom.el('button', { class: 'se-table-search-clear', type: 'button', 'aria-label': 'Clear search', hidden: true });
+    const clear = dom.el('button', { class: 'se-table-search-clear', type: 'button', 'aria-label': t('Clear search'), hidden: true });
     const search = dom.el('label', { class: 'se-table-search' }, [field, clear]);
     // The shared search field (web/shared/search-field.css): its look and magnifier
     $.search(field, search);
-    const all = dom.el('button', { class: 'se-table-chip', type: 'button', text: 'All', 'aria-pressed': 'true' });
+    const all = dom.el('button', { class: 'se-table-chip', type: 'button', text: t('All'), 'aria-pressed': 'true' });
     const chips = dom.el('div', { class: 'se-table-chips', role: 'group', 'aria-label': opts.typesLabel }, all);
     const count = dom.el('span', { class: 'se-table-count', 'aria-live': 'polite' });
     const toolbar = $.owned(dom.el('div', { class: 'se-table-toolbar', 'data-se-table': 'toolbar' }, [search, chips, count]));
@@ -98,7 +99,7 @@
         }
       }
       const filtered = Boolean(words.length || state.type);
-      dom.setText(count, filtered ? `${shown} of ${total} shown` : opts.countText(total));
+      dom.setText(count, filtered ? t('{shown} of {total} shown', { shown, total }) : opts.countText(total));
       empty.hidden = !(filtered && total && !shown);
       chips.hidden = types.size < 2; // one type is no choice
       for (const chip of [all, ...types.values()]) {

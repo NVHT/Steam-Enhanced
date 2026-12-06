@@ -127,6 +127,7 @@
 
     const $ = dom.scope();
     const { mark, move } = $;
+    const { t } = dom;
 
     // What the sidebar and header replace (the contents list, Steam's own heading)
     for (const node of read.hidden) mark(node, 'data-se-ssa-hidden');
@@ -152,7 +153,7 @@
       const { heading, number } = entry;
       if (heading) mark(heading, 'data-se-ssa-hidden');
 
-      const link = dom.el('button', { class: 'se-ssa-link', type: 'button', 'aria-label': 'Copy link to this section', title: 'Copy link' }, icon('link'));
+      const link = dom.el('button', { class: 'se-ssa-link', type: 'button', 'aria-label': t('Copy link to this section'), title: t('Copy link') }, icon('link'));
       $.listen(link, 'click', () => copyLink(link, entry.name));
       const head = dom.el('header', { class: 'se-ssa-head' }, [
         dom.el('span', { class: 'se-ssa-num', text: number }),
@@ -179,7 +180,7 @@
 
     const progressBar = dom.el('span', { class: 'se-ssa-progress-bar' });
     const progressText = dom.el('span', { class: 'se-ssa-progress-text', text: '0%' });
-    const nav = dom.el('nav', { class: 'se-ssa-toc', 'aria-label': 'Contents' });
+    const nav = dom.el('nav', { class: 'se-ssa-toc', 'aria-label': t('Contents') });
     for (const section of sections) {
       const item = dom.el('a', { class: 'se-ssa-toc-item', href: `#${section.name}` }, [
         dom.el('span', { class: 'se-ssa-toc-num', text: section.number }),
@@ -194,7 +195,7 @@
     }
     const aside = dom.el('aside', { class: 'se-ssa-aside', 'data-se-ssa': 'aside' }, [
       dom.el('div', { class: 'se-ssa-aside-head' }, [
-        dom.el('span', { class: 'se-ssa-aside-title', text: read.tocLabel || 'Contents' }),
+        dom.el('span', { class: 'se-ssa-aside-title', text: read.tocLabel || t('Contents') }),
         progressText,
       ]),
       dom.el('div', { class: 'se-ssa-progress' }, progressBar),
@@ -240,8 +241,8 @@
 
     const minutes = Math.max(1, Math.round(words(body.textContent) / WPM));
     const meta = dom.el('div', { class: 'se-ssa-meta', 'data-se-ssa': 'meta' }, [
-      dom.el('span', { class: 'se-ssa-meta-item' }, [icon('report'), dom.el('span', { text: `${sections.length} sections` })]),
-      dom.el('span', { class: 'se-ssa-meta-item' }, [icon('clock'), dom.el('span', { text: `${minutes} min read` })]),
+      dom.el('span', { class: 'se-ssa-meta-item' }, [icon('report'), dom.el('span', { text: t.n(sections.length, '{n} section', '{n} sections') })]),
+      dom.el('span', { class: 'se-ssa-meta-item' }, [icon('clock'), dom.el('span', { text: t.n(minutes, '{n} min read', '{n} min read') })]),
     ]);
     const languages = document.getElementById('languages');
     if (languages) {

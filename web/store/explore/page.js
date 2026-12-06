@@ -25,7 +25,7 @@
   const web = window.__seWeb;
 
   web.define((dom) => {
-    const { mark, el, scope, tagPrice } = dom;
+    const { mark, el, scope, tagPrice, t } = dom;
     const life = scope();
 
     const HEADER = '.page_header_ctn';
@@ -35,7 +35,7 @@
     const CAP = '.newonsteam_headercap, .comingsoon_headercap, :scope > a[href]';
     const QUEUE = '.discovery_queue_ctn';
     const PRICE = '.discount_block:not(.empty)'; // empty: no price yet (upcoming)
-    const LABEL_FALLBACK = 'Popular this month';
+    const LABEL_FALLBACK = t('Popular this month');
     const TAB_COLUMN = '.home_tab_col, .home_leftcol';
     const BUCKET_ROW = '.bucket > * > .bucket_contents';
     const MAX_TAGS = 3;
@@ -145,7 +145,7 @@
         type: 'button',
         class: `se-explore__arrow se-explore__arrow--${side}`,
         'data-se-arrow': side,
-        'aria-label': side === 'prev' ? 'Previous' : 'Next',
+        'aria-label': side === 'prev' ? t('Previous') : t('Next'),
       });
       button.addEventListener('click', () => {
         // One page: the visible width, less a sliver so the edge tile stays in view as context.

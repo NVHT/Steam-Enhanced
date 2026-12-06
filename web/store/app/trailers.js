@@ -20,7 +20,7 @@
 
   const findCarousel = () => document.querySelector('.gamehighlight_desktopcarousel');
 
-  const { squash } = web.dom; // web/shared/dom.js, loaded first
+  const { squash, t } = web.dom; // web/shared/dom.js, loaded first
   const pickString = (object, keys) => keys.map((key) => object?.[key]).find((value) => typeof value === 'string' && value.trim()) ?? '';
 
   const propsTrailers = (carousel) => {
@@ -44,7 +44,7 @@
     return trailers.map((item, i) => ({
       item,
       selected: items.length > 1 && item.classList.length > base,
-      title: squash(pickString(props[i], ['name', 'title', 'strName', 'label'])) || `Trailer ${i + 1}`,
+      title: squash(pickString(props[i], ['name', 'title', 'strName', 'label'])) || t('Trailer {at}', { at: i + 1 }),
       thumb: pickString(props[i], ['thumbnail', 'poster', 'screenshot']) || item.querySelector('img')?.src || '',
     }));
   };

@@ -20,8 +20,12 @@
   const web = window.__seWeb;
 
   const createViewer = (dom, { createPlayer } = {}) => {
-    const { el, scope } = dom;
+    const { el, scope, t } = dom;
     const life = scope();
+    // The noun is data ('Screenshot' or 'Trailer'): each one's words, whole
+    const wordsOf = (kind) => (kind === 'Trailer'
+      ? { all: t('Trailers'), prev: t('Previous trailer'), next: t('Next trailer'), one: (at) => t('Trailer {at}', { at }), at: (at, count) => t('Trailer {at} of {count}', { at, count }) }
+      : { all: t('Screenshots'), prev: t('Previous screenshot'), next: t('Next screenshot'), one: (at) => t('Screenshot {at}', { at }), at: (at, count) => t('Screenshot {at} of {count}', { at, count }) });
     let shots = [];
     let index = 0;
     let noun = 'Screenshot';
@@ -36,7 +40,7 @@
     const button = (mod, label) => el('button', { class: `se-viewer__btn se-viewer__btn--${mod}`, type: 'button', 'aria-label': label });
     const prev = button('prev');
     const next = button('next');
-    const close = button('close', 'Close');
+    const close = button('close', t('Close'));
 
     const dialog = el('dialog', { class: 'se-viewer' }, [
       el('div', { class: 'se-viewer__top' }, [counter, close]),
@@ -99,7 +103,7 @@
       };
       image.onload = () => delete image.dataset.seLoading;
       image.src = shot.full;
-      image.alt = `${noun} ${index + 1} of ${shots.length}`;
+      image.alt = wordsOf(noun).at(index + 1, shots.length);
       preload(index + 1);
       preload(index - 1);
     };
@@ -112,7 +116,7 @@
             type: 'button',
             role: 'listitem',
             title: shot.title || null,
-            'aria-label': shot.title || `${noun} ${n + 1}`,
+            'aria-label': shot.title || wordsOf(noun).one(n + 1),
             'data-se-video': shot.video ? '' : null,
           }, [el('img', { src: shot.tile, alt: '', loading: 'lazy', decoding: 'async' })]);
           thumb.addEventListener('click', () => show(n));
@@ -161,11 +165,11 @@
         noun = options.noun ?? 'Screenshot';
         onFail = options.onFail ?? null;
         shots = list.map(({ full, tile, video, title }) => ({ full, tile, video, title }));
-        const label = `${noun}s`;
-        dialog.setAttribute('aria-label', label);
-        rail.setAttribute('aria-label', label);
-        prev.setAttribute('aria-label', `Previous ${noun.toLowerCase()}`);
-        next.setAttribute('aria-label', `Next ${noun.toLowerCase()}`);
+        const words = wordsOf(noun);
+        dialog.setAttribute('aria-label', words.all);
+        rail.setAttribute('aria-label', words.all);
+        prev.setAttribute('aria-label', words.prev);
+        next.setAttribute('aria-label', words.next);
         if (!dialog.isConnected) document.body.append(dialog);
         fillRail();
         if (!dialog.open) dialog.showModal();

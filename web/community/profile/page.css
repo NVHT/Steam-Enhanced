@@ -328,7 +328,7 @@ html.se-community-profile .namehistory_link > * {
 }
 
 html.se-community-profile .persona_name:not(.persona_level):has(> .namehistory_link)::after {
-  content: "Name history";
+  content: var(--se-t-name-history, "Name history");
   flex: none;
   color: var(--se-text-faint);
   font: var(--se-type-small);
@@ -691,7 +691,7 @@ html.se-community-profile .se-profile-medal .favorite_badge_description .xp {
 }
 
 html.se-community-profile .se-profile-medal .favorite_badge_description .xp::before {
-  content: "Featured badge · ";
+  content: var(--se-t-featured-badge, "Featured badge · ");
 }
 
 /* Summary (in the info row's second column) */

@@ -28,7 +28,7 @@
 
   web.define((dom) => {
     const $ = dom.scope();
-    const { el, mark, unmark, setText, setVar, squash } = dom;
+    const { el, mark, unmark, setText, setVar, squash, t } = dom;
 
     /* ---------- Hero: move the action buttons into the header card ---------- */
 
@@ -69,7 +69,8 @@
       const count = tab.querySelector('.games_list_tab_number')?.getAttribute('data-se-count') ?? '';
       const icon = tab.querySelector('.games_list_tab_icon img')?.src ?? '';
       setText(headName, name);
-      setText(headCount, count ? `${count} ${count === '1' ? 'item' : 'items'}` : '');
+      const items = Number(count.replace(/\D/g, ''));
+      setText(headCount, count ? t.n(items, '{n} item', '{n} items', { n: count }) : '');
       if (headIcon.getAttribute('src') !== icon) headIcon.src = icon;
       headIcon.hidden = !icon;
     };
@@ -159,8 +160,8 @@
     const filter = document.getElementById('filter_control');
     if (filter) {
       const before = filter.getAttribute('placeholder');
-      filter.placeholder = 'Search items';
-      filter.setAttribute('aria-label', 'Search items');
+      filter.placeholder = t('Search items');
+      filter.setAttribute('aria-label', t('Search items'));
       // The shared search field (web/shared/search-field.css), its magnifier on Steam's wrapper
       $.search(filter, filter.closest('.filter_control_ctn'));
       $.add(() => {
@@ -172,8 +173,8 @@
 
     const empty = el('div', { class: 'se-inv-empty' }, [
       el('span', { class: 'se-inv-empty-icon', 'aria-hidden': 'true' }),
-      el('strong', { text: 'No item selected' }),
-      el('span', { text: 'Pick an item to see its details, tags and actions.' }),
+      el('strong', { text: t('No item selected') }),
+      el('span', { text: t('Pick an item to see its details, tags and actions.') }),
     ]);
     $.add(() => empty.remove());
 

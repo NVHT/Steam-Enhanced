@@ -523,8 +523,8 @@
       const isEmpty = !grid && document.readyState !== 'loading';
       if (isEmpty && !empty?.isConnected) {
         empty = $.owned(dom.el('div', { class: 'se-hub-empty', role: 'status' }, [
-          dom.el('p', { class: 'se-hub-empty__title', text: 'Nothing here yet' }),
-          dom.el('p', { class: 'se-hub-empty__text', text: 'Try another sort or filter.' }),
+          dom.el('p', { class: 'se-hub-empty__title', text: dom.t('Nothing here yet') }),
+          dom.el('p', { class: 'se-hub-empty__text', text: dom.t('Try another sort or filter.') }),
         ]));
       }
       if (isEmpty) {

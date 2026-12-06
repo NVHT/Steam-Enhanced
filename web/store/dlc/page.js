@@ -24,9 +24,6 @@
   const HERO = '#curator_header_area_ctn_id';
   const PRICE = '.discount_block:not(.empty)';
 
-  const plural = new Intl.PluralRules('en');
-  const addOns = (count) => `${count.toLocaleString()} ${plural.select(count) === 'one' ? 'add-on' : 'add-ons'}`;
-
   /**
    * Hero: art wash, a stats line under the title ("3 add-ons · 1,103,465 followers"; the
    * follower count is re-read whenever Steam rewrites it after Follow / Unfollow), and a Store
@@ -47,9 +44,9 @@
     // Stats line.
     const stats = dom.el('p', { class: 'se-dlc-hero__stats' });
     const count = Number.parseInt(document.querySelector('#filter_tagid_num_all')?.textContent.replace(/\D/g, ''), 10);
-    if (Number.isFinite(count)) stats.append(dom.el('span', { text: addOns(count) }));
+    if (Number.isFinite(count)) stats.append(dom.el('span', { text: dom.t.n(count, '{n} add-on', '{n} add-ons', { n: count.toLocaleString() }) }));
     const followers = hero.querySelector('.num_followers');
-    const followersLabel = dom.squash(hero.querySelector('.num_followers_text')?.textContent).toLowerCase() || 'followers';
+    const followersLabel = dom.squash(hero.querySelector('.num_followers_text')?.textContent).toLowerCase() || dom.t('followers');
     const followersOut = followers ? dom.el('span') : null;
     if (followersOut) stats.append(followersOut);
     const syncFollowers = () => {
@@ -72,7 +69,7 @@
     const store = title.querySelector('a[href]');
     const anchor = hero.querySelector('.follow_controls') ?? stats;
     if (store && anchor.isConnected) {
-      const link = dom.el('a', { class: 'se-dlc-hero__store', href: store.href, text: 'Store Page' });
+      const link = dom.el('a', { class: 'se-dlc-hero__store', href: store.href, text: dom.t('Store Page') });
       anchor.after(scope.owned(link));
     }
   };
@@ -278,7 +275,7 @@
     thumbs.forEach((thumb, index) => {
       dom.mark(thumb, 'role', 'button');
       dom.mark(thumb, 'tabindex', '0');
-      dom.mark(thumb, 'aria-label', `Screenshot ${index + 1} of ${thumbs.length}`);
+      dom.mark(thumb, 'aria-label', dom.t('Screenshot {index} of {count}', { index: index + 1, count: thumbs.length }));
       local.listen(thumb, 'pointerenter', () => current !== index && pick(index));
       local.listen(thumb, 'focus', () => current !== index && pick(index));
       local.add(() => {

@@ -112,7 +112,7 @@
       Promise.resolve(web.parts.select),
     ]);
     const $ = dom.scope();
-    const { el, mark, unmark, setVar, squash } = dom;
+    const { el, mark, unmark, setVar, squash, t } = dom;
 
     const tips = titleTips(dom, TIP_TARGETS);
     $.add(() => tips.destroy());
@@ -122,7 +122,7 @@
     const field = el('input', { type: 'text', class: 'se-dsc-search-input', autocomplete: 'off', enterKeyHint: 'search' });
     field.spellcheck = false; // el() skips false values
     const hint = el('kbd', { class: 'se-dsc-key', text: '/', 'aria-hidden': 'true' });
-    const go = el('button', { type: 'submit', 'aria-label': 'Search' });
+    const go = el('button', { type: 'submit', 'aria-label': t('Search') });
     const search = $.owned(el('form', { class: 'se-dsc-search', role: 'search' }, [field, hint, go]));
     $.search(field, search, go);
 
@@ -148,7 +148,7 @@
         ctn.before(search);
         if (!field.value) field.value = input.value;
       }
-      const label = input.getAttribute('placeholder') || 'Search discussions';
+      const label = input.getAttribute('placeholder') || t('Search discussions');
       if (field.placeholder !== label) field.placeholder = label;
       mark(field, 'aria-label', label);
       mark(ctn, 'data-se-dsc-search');
@@ -355,16 +355,16 @@
 
       const top = [...rows].sort((a, b) => b.threads - a.threads).slice(0, POPULAR_MAX);
       popular.replaceChildren(
-        el('span', { class: 'se-dsc-popular-label', text: 'Popular' }),
+        el('span', { class: 'se-dsc-popular-label', text: t('Popular') }),
         ...top.map((row) => el('a', { class: 'se-dsc-chip', href: row.href, text: row.name })),
       );
 
       const total = rows.reduce((sum, row) => sum + row.threads, 0);
       const newest = rows.reduce((best, row) => (ageOf(row.last) < ageOf(best.last) ? row : best), rows[0]);
       stats.replaceChildren(
-        stat(String(rows.length), 'Steam forums'),
-        stat(compact.format(total), 'Discussions', whole.format(total)),
-        stat(newest.last || '—', 'Latest post', newest.name),
+        stat(String(rows.length), t('Steam forums')),
+        stat(compact.format(total), t('Discussions'), whole.format(total)),
+        stat(newest.last || '—', t('Latest post'), newest.name),
       );
     };
 

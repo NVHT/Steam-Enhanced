@@ -19,7 +19,7 @@
   const web = window.__seWeb;
 
   web.define((dom) => {
-    const { el, scope, squash } = dom;
+    const { el, scope, squash, t } = dom;
     const life = scope();
 
     const AUTOPLAY_MS = 7000;
@@ -50,7 +50,7 @@
       }
 
       const tags = [...main.querySelectorAll('.tags > *')].map((node) => squash(node.textContent)).filter(Boolean);
-      if (tags.length) return { kind: 'tags', lead: 'Because you play', tags };
+      if (tags.length) return { kind: 'tags', lead: t('Because you play'), tags };
 
       const clone = main.cloneNode(true);
       clone.querySelectorAll('img').forEach((node) => node.remove());
@@ -386,9 +386,9 @@
           el('span', { class: 'se-cinema__tab-name', text: slide.title }),
         ]),
       );
-      const tabBar = el('nav', { class: 'se-cinema__tabs', 'aria-label': 'Featured games' }, tabs);
+      const tabBar = el('nav', { class: 'se-cinema__tabs', 'aria-label': t('Featured games') }, tabs);
       const counter = el('span', { class: 'se-cinema__count' });
-      const label = el('div', { class: 'se-cinema__label' }, ['Featured & Recommended', counter]);
+      const label = el('div', { class: 'se-cinema__label' }, [t('Featured & Recommended'), counter]);
       const top = el('div', { class: 'se-cinema__top' }, [label, tabBar]);
       // Lives inside the active tab's track; moved on every slide change.
       const progress = el('span', { class: 'se-cinema__progress', 'aria-hidden': 'true' });
@@ -404,10 +404,10 @@
       /* Bottom: one glass bar with facts, screenshots and the buy controls. */
       const meta = el('div', { class: 'se-cinema__meta' });
       const description = el('p', { class: 'se-cinema__desc' });
-      const shots = el('div', { class: 'se-cinema__shots', role: 'group', 'aria-label': 'Screenshots' });
+      const shots = el('div', { class: 'se-cinema__shots', role: 'group', 'aria-label': t('Screenshots') });
       const price = el('div', { class: 'se-cinema__price' });
       const cta = el('a', { class: 'se-cinema__cta' }, [
-        el('span', { text: 'View in store' }),
+        el('span', { text: t('View in store') }),
         el('span', { class: 'se-arrow-icon', 'aria-hidden': 'true' }),
       ]);
       const heart = el('button', { type: 'button', class: 'se-cinema__wish', 'aria-pressed': 'false', hidden: !wishlist.available() });
@@ -420,8 +420,8 @@
 
       const hero = el('section', {
         class: 'se-cinema',
-        'aria-roledescription': 'carousel',
-        'aria-label': 'Featured & Recommended',
+        'aria-roledescription': t('carousel'),
+        'aria-label': t('Featured & Recommended'),
         tabIndex: 0,
       }, [artA, artB, el('div', { class: 'se-cinema__scrim' }), top, head, bar]);
 
@@ -469,7 +469,7 @@
         if (!canWish) return;
         const on = wished.get(slide.appid) ?? wishlist.has(slide.appid);
         heart.setAttribute('aria-pressed', String(on));
-        heart.setAttribute('aria-label', on ? `Remove ${slide.title} from wishlist` : `Add ${slide.title} to wishlist`);
+        heart.setAttribute('aria-label', on ? t('Remove {title} from wishlist', { title: slide.title }) : t('Add {title} to wishlist', { title: slide.title }));
       };
       life.listen(heart, 'click', async () => {
         const slide = slides[current];
@@ -499,7 +499,7 @@
             class: 'se-cinema__shot',
             href: slide.href,
             'data-shot': String(i),
-            'aria-label': `${slide.title} screenshot ${i + 1}`,
+            'aria-label': t('{title} screenshot {at}', { title: slide.title, at: i + 1 }),
           }, img);
           loadFirst(img, [shot.thumb, ...shot.art.filter((url) => url !== shot.thumb)]).then((ok) => {
             if (ok || slideTicket !== token) return;
@@ -508,7 +508,7 @@
             tile.remove();
             shots.querySelectorAll('.se-cinema__shot').forEach((node, k) => {
               node.dataset.shot = String(k);
-              node.setAttribute('aria-label', `${slide.title} screenshot ${k + 1}`);
+              node.setAttribute('aria-label', t('{title} screenshot {at}', { title: slide.title, at: k + 1 }));
             });
             shots.hidden = !slide.shots.length;
           });
@@ -536,7 +536,7 @@
         title.textContent = slide.title;
         under.textContent = slide.under;
         cta.href = slide.href;
-        cta.setAttribute('aria-label', `View ${slide.title} in store`);
+        cta.setAttribute('aria-label', t('View {title} in store', { title: slide.title }));
 
         if (slide.promo) {
           // A promotion's bar names the event over its line (the takeover's tagline, else the

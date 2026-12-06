@@ -156,14 +156,15 @@
     const $ = dom.scope();
     const root = document.documentElement;
     const { mark, move, owned: add } = $;
+    const { t } = dom;
 
     /* ---------- Header: Steam ID chip, on every account page ---------- */
 
     const makeChip = (account) => {
       const { id: steamId } = account;
-      const label = account.label ?? 'Steam ID';
+      const label = account.label ?? t('Steam ID');
       const copyIcon = icon('copy');
-      const copy = dom.el('button', { class: 'se-account-id-btn', type: 'button', 'aria-label': `Copy ${label}`, title: `Copy ${label}` }, copyIcon);
+      const copy = dom.el('button', { class: 'se-account-id-btn', type: 'button', 'aria-label': t('Copy {label}', { label }), title: t('Copy {label}', { label }) }, copyIcon);
       let reset = 0;
       $.listen(copy, 'click', async () => {
         if (!(await dom.copy(steamId)) || !$.alive) return;
@@ -179,7 +180,7 @@
 
       const profile = dom.el(
         'a',
-        { class: 'se-account-id-btn', href: `https://steamcommunity.com/profiles/${steamId}`, 'aria-label': 'Open profile', title: 'Open profile' },
+        { class: 'se-account-id-btn', href: `https://steamcommunity.com/profiles/${steamId}`, 'aria-label': t('Open profile'), title: t('Open profile') },
         icon('external'),
       );
       return add(dom.el('div', { class: 'se-account-id', 'data-se-account': 'id' }, [

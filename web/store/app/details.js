@@ -24,7 +24,7 @@
    * text(node): a node's squashed text; roomBesideMedia(columns): the room beside the media, or null.
    */
   const createDetails = (dom, { render, text, roomBesideMedia }) => {
-    const { el, squash } = dom;
+    const { el, squash, t } = dom;
 
     /* "Is this game relevant to you?" */
 
@@ -101,19 +101,19 @@
 
     const syncRelevance = () => {
       const found = steamRelevance();
-      relevanceTitle.textContent = text(found?.heading) || 'Is this game relevant to you?';
+      relevanceTitle.textContent = text(found?.heading) || t('Is this game relevant to you?');
       render(relevanceBody, found ? found.block.innerHTML : '', () => buildRelevance(found.block));
       relevance.hidden = relevanceBody.hidden || !relevanceBody.childElementCount;
     };
 
     /* Features */
 
-    const featureList = el('ul', { class: 'se-app-summary__features se-app-summary__features--single', 'aria-label': 'Features' });
+    const featureList = el('ul', { class: 'se-app-summary__features se-app-summary__features--single', 'aria-label': t('Features') });
     const notices = el('div', { class: 'se-app-summary__notices' });
     const access = el('div', { class: 'se-app-summary__group' });
     const controller = el('div', { class: 'se-app-summary__group' });
     const features = el('div', { class: 'se-app-summary__group', role: 'region', 'aria-labelledby': 'se-app-features-title' }, [
-      el('h2', { class: 'se-app-summary__heading', id: 'se-app-features-title', text: 'Features' }),
+      el('h2', { class: 'se-app-summary__heading', id: 'se-app-features-title', text: t('Features') }),
       notices, // first: a column cut to the room (balanceDetails) never hides them
       featureList,
       access,
@@ -166,7 +166,7 @@
               class: 'se-app-summary__lang-mark',
               role: 'cell',
               'data-se-on': on ? '' : null,
-              'aria-label': `${columns[k]}: ${on ? 'yes' : 'no'}`,
+              'aria-label': on ? t('{column}: yes', { column: columns[k] }) : t('{column}: no', { column: columns[k] }),
             }),
           ),
         ]),
@@ -181,7 +181,7 @@
         ]),
         ...rowNodes,
       ]);
-      const label = (open) => (open ? 'Show fewer' : `Show all ${rows.length} languages`);
+      const label = (open) => (open ? t('Show fewer') : t.n(rows.length, 'Show all {n} languages', 'Show all {n} languages'));
       const more = el('button', { class: 'se-app-summary__lang-more', type: 'button', 'aria-expanded': 'false', text: label(false) });
       more.addEventListener('click', () => {
         const open = !grid.hasAttribute('data-se-open');
@@ -222,7 +222,7 @@
       const found = steamLanguages();
       const table = found?.table.querySelector('table');
       const data = table ? readLanguages(table) : null;
-      languagesTitle.textContent = text(found?.title).replace(/:\s*$/, '') || 'Languages';
+      languagesTitle.textContent = text(found?.title).replace(/:\s*$/, '') || t('Languages');
       if (!data?.rows.length) languageView = null;
       render(languageTable, data?.rows.length ? JSON.stringify(data) : '', () => buildLanguages(data));
       languages.hidden = languageTable.hidden;
@@ -366,7 +366,7 @@
     const opened = new WeakSet();
 
     const columnToggle = (column) => {
-      const toggle = el('button', { class: 'se-app-summary__more', type: 'button', text: 'Show all', 'aria-expanded': 'false' });
+      const toggle = el('button', { class: 'se-app-summary__more', type: 'button', text: t('Show all'), 'aria-expanded': 'false' });
       toggle.hidden = true;
       toggle.addEventListener('click', () => {
         if (opened.has(column)) opened.delete(column);
@@ -419,7 +419,7 @@
         column.toggleAttribute('data-se-cut', cut);
         if (cut) column.style.setProperty('--se-cut', `${target}px`);
         toggle.hidden = !tall;
-        toggle.textContent = cut ? 'Show all' : 'Show less';
+        toggle.textContent = cut ? t('Show all') : t('Show less');
         toggle.setAttribute('aria-expanded', String(!cut));
       });
       alignColumns(columns);

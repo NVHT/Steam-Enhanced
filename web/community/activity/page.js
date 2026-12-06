@@ -25,21 +25,22 @@
 (() => {
   'use strict';
   const web = window.__seWeb;
+  const { t } = web.dom;
 
   const WIDE = '(min-width: 911px)';
   const ART_WIDTH = 1520; // the feed's width at 2x
   const ART_HEIGHT = 1120;
 
   const KINDS = [
-    ['blotter_gamepurchase', 'purchase', 'Purchase'],
-    ['blotter_recommendation', 'review', 'Review'],
-    ['blotter_screenshot', 'screenshot', 'Screenshot'],
-    ['blotter_video', 'video', 'Video'],
-    ['blotter_workshopitem', 'workshop', 'Workshop'],
-    ['blotter_userstats', 'achievement', 'Achievements'],
-    ['blotter_userstatus', 'status', 'Status'],
-    ['blotter_group', 'group', 'Group'],
-    ['blotter_daily_rollup', 'rollup', 'Activity'],
+    ['blotter_gamepurchase', 'purchase', t('Purchase')],
+    ['blotter_recommendation', 'review', t('Review')],
+    ['blotter_screenshot', 'screenshot', t('Screenshot')],
+    ['blotter_video', 'video', t('Video')],
+    ['blotter_workshopitem', 'workshop', t('Workshop')],
+    ['blotter_userstats', 'achievement', t('Achievements')],
+    ['blotter_userstatus', 'status', t('Status')],
+    ['blotter_group', 'group', t('Group')],
+    ['blotter_daily_rollup', 'rollup', t('Activity')],
   ];
 
   web.define(async (dom) => {
@@ -49,9 +50,9 @@
 
     /* ---------- Rails ---------- */
 
-    const rail = el('aside', { class: 'se-activity-rail', 'aria-label': 'Your shortcuts' });
-    const side = el('aside', { class: 'se-activity-side', 'aria-label': 'Friends and events' });
-    const friends = el('section', { class: 'se-activity-friends', 'aria-label': 'Friends in-game' });
+    const rail = el('aside', { class: 'se-activity-rail', 'aria-label': t('Your shortcuts') });
+    const side = el('aside', { class: 'se-activity-side', 'aria-label': t('Friends and events') });
+    const friends = el('section', { class: 'se-activity-friends', 'aria-label': t('Friends in-game') });
     const moves = []; // [node, comment holding its place], in move order
     const wide = window.matchMedia(WIDE);
 

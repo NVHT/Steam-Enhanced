@@ -31,7 +31,7 @@
 
   web.define((dom) => {
     const $ = dom.scope();
-    const { el, mark, unmark, setText, setVar, squash } = dom;
+    const { el, mark, unmark, setText, setVar, squash, t } = dom;
 
     /* ---------- Hero: "Sell an item" joins the wallet card ---------- */
 
@@ -81,7 +81,7 @@
     $.add(() => unmark(document.getElementById('BG_bottom'), 'data-se-mkt-view'));
 
     const pill = el('span', { class: 'se-mkt-tabs-pill', 'aria-hidden': 'true' });
-    const bar = el('div', { class: 'se-mkt-tabs', role: 'tablist', 'aria-label': 'Market' }, [pill]);
+    const bar = el('div', { class: 'se-mkt-tabs', role: 'tablist', 'aria-label': t('Market') }, [pill]);
     const buttons = new Map(); // tab id -> { button, label, count }
     $.add(() => bar.remove());
 
@@ -274,15 +274,15 @@
     const field = el('input', {
       type: 'search',
       class: 'se-mkt-filter-input',
-      placeholder: 'Filter games',
+      placeholder: t('Filter games'),
       autocomplete: 'off',
       spellcheck: false,
-      'aria-label': 'Filter games',
+      'aria-label': t('Filter games'),
       'data-se-search': true,
     });
     // The shared search field (web/shared/search-field.css), its magnifier drawn on the label
     const filter = el('label', { class: 'se-mkt-filter', 'data-se-search-box': true }, [field]);
-    const none = el('p', { class: 'se-mkt-filter-none', text: 'No games match.', hidden: true });
+    const none = el('p', { class: 'se-mkt-filter-none', text: t('No games match.'), hidden: true });
     const names = new WeakMap(); // game button -> lower-case name
     let group = null;
 

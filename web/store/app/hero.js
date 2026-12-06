@@ -112,7 +112,7 @@
   const TITLE_OVERRIDES = {};
 
   web.define(async (dom) => {
-    const { el, setText, mark, squash, ready, scope } = dom;
+    const { el, setText, mark, squash, ready, scope, t } = dom;
     const overrides = TITLE_OVERRIDES;
     const [{ readDeck, findLearnMore }, { createChipReaders }] = await Promise.all([
       Promise.resolve(web.parts.deck),
@@ -183,7 +183,7 @@
     // (app/summary.css); this chip opens its player there and scrolls to it
     const liveTitle = el('span', { class: 'se-app-hero__live-title' });
     const live = el('button', { class: 'se-app-hero__chip se-app-hero__live', type: 'button', hidden: true }, [
-      el('span', { class: 'se-app-hero__live-word', text: 'Live' }),
+      el('span', { class: 'se-app-hero__live-word', text: t('Live') }),
       liveTitle,
     ]);
     live.addEventListener('click', () => {
@@ -397,7 +397,9 @@
         nodes.push(node);
       }
       if (deck) {
-        nodes.push(chip(`Deck ${deck}`, {
+        // deck is the status in English (app/deck.js): its words here, whole
+        const DECK = { Verified: t('Deck Verified'), Playable: t('Deck Playable'), Unsupported: t('Deck Unsupported'), Unknown: t('Deck Unknown') };
+        nodes.push(chip(DECK[deck] ?? `Deck ${deck}`, {
           tone: deck.toLowerCase(),
           kind: 'deck',
           onClick: canOpen ? openDeckDetails : undefined,
@@ -405,11 +407,11 @@
       }
       if (achievements) {
         // "Achievements · 1,234", as the review chip writes its count
-        const label = achievements.count ? `Achievements · ${achievements.count.toLocaleString()}` : 'Achievements';
+        const label = achievements.count ? t('Achievements · {count}', { count: achievements.count.toLocaleString() }) : t('Achievements');
         nodes.push(chip(label, { href: achievements.href, tone: 'achievements', kind: 'achievements' }));
       }
       if (points) {
-        nodes.push(chip('Points Shop', { href: points.href, kind: 'points' }));
+        nodes.push(chip(t('Points Shop'), { href: points.href, kind: 'points' }));
       }
       if (rating) {
         const node = chip(rating, { kind: 'rating', tone: ratingTone(rating) });
@@ -429,11 +431,11 @@
      * dialog) from href or onclick, so ours click them rather than re-implement them.
      */
     const TOOLS = [
-      { kind: 'share', label: 'Share', find: () => document.querySelector('a[href*="ShowShareDialog"], a[onclick*="ShowShareDialog"]') },
-      { kind: 'embed', label: 'Embed', find: () => document.querySelector('a[href*="ShowEmbedWidget"], a[onclick*="ShowEmbedWidget"]') },
-      { kind: 'report', label: 'Report', find: () => document.getElementById('ReportAppBtn') },
+      { kind: 'share', label: t('Share'), find: () => document.querySelector('a[href*="ShowShareDialog"], a[onclick*="ShowShareDialog"]') },
+      { kind: 'embed', label: t('Embed'), find: () => document.querySelector('a[href*="ShowEmbedWidget"], a[onclick*="ShowEmbedWidget"]') },
+      { kind: 'report', label: t('Report'), find: () => document.getElementById('ReportAppBtn') },
     ];
-    const tools = el('div', { class: 'se-app-hero__tools', role: 'group', 'aria-label': 'Share and report' });
+    const tools = el('div', { class: 'se-app-hero__tools', role: 'group', 'aria-label': t('Share and report') });
     life.add(() => tools.remove());
 
     let toolsKey = '';

@@ -22,10 +22,12 @@
   const countInTip = (tip) => /(\d[\d,.]*)\s+user reviews/i.exec(tip ?? '')?.[1] ?? '';
 
   const chip = ({ tone, label, count, href }) => {
-    const { el } = web.dom;
+    const { el, t } = web.dom;
+    // count is Steam's formatted number ("1,234"): its digits pick the plural, its text is shown
+    const reviews = Number(String(count).replace(/\D/g, ''));
     return el(href ? 'a' : 'span', { class: 'se-review', 'data-se-tone': tone, href }, [
       label,
-      count && el('span', { class: 'se-review__count', text: `${count} reviews` }),
+      count && el('span', { class: 'se-review__count', text: t.n(reviews, '{n} review', '{n} reviews', { n: count }) }),
     ]);
   };
 

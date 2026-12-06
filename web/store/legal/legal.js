@@ -81,7 +81,7 @@
 
     const header = document.querySelector('.page_header_ctn .page_content');
     const meta = header && titled > 1
-      ? dom.el('div', { class: 'se-legal-meta', 'data-se-legal': 'meta' }, [glyph('report'), dom.el('span', { text: `${titled} sections` })])
+      ? dom.el('div', { class: 'se-legal-meta', 'data-se-legal': 'meta' }, [glyph('report'), dom.el('span', { text: dom.t.n(titled, '{n} section', '{n} sections') })])
       : null;
     if (meta) header.append(meta);
 

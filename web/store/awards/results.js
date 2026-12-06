@@ -21,7 +21,7 @@
   const web = window.__seWeb;
 
   web.define(async (dom) => {
-    const { scope } = dom;
+    const { scope, t } = dom;
     const life = scope();
     const root = document.documentElement;
 
@@ -72,7 +72,7 @@
       life.mark(card, 'data-se-award-index', String(index + 1).padStart(2, '0'));
       const winner = card.querySelector('.results_carousel .winner');
       if (winner && !winner.querySelector('[data-se-award-winner-chip]')) {
-        winner.append(life.owned(dom.el('span', { 'data-se-award-winner-chip': true, 'aria-hidden': 'true', text: 'Winner' })));
+        winner.append(life.owned(dom.el('span', { 'data-se-award-winner-chip': true, 'aria-hidden': 'true', text: t('Winner') })));
       }
     });
 

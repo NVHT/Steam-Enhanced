@@ -28,7 +28,7 @@
 
     const face = dom.el('span', { class: 'se-top-face' });
     face.insertAdjacentHTML('beforeend', TRACE);
-    const button = dom.el('button', { class: 'se-top', type: 'button', 'aria-label': 'Scroll to top', title: 'Scroll to top' }, face);
+    const button = dom.el('button', { class: 'se-top', type: 'button', 'aria-label': dom.t('Scroll to top'), title: dom.t('Scroll to top') }, face);
     $.listen(button, 'click', () => {
       const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
       scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });

@@ -19,7 +19,7 @@
   'use strict';
   const web = window.__seWeb;
 
-  const createHighlights = ({ el, squash }, appId) => {
+  const createHighlights = ({ el, squash, t }, appId) => {
     const text = (node) => squash(node?.textContent);
     const node = el('div', { class: 'se-app-highlights', hidden: true });
     let key = '';
@@ -53,9 +53,9 @@
       el('a', { class: 'se-app-highlight se-app-highlight--news', href: news.href }, [
         news.image ? el('img', { class: 'se-app-highlight__thumb', src: news.image, alt: '', loading: 'lazy' }) : null,
         el('span', { class: 'se-app-highlight__body' }, [
-          el('span', { class: 'se-app-highlight__kicker', text: ['Latest news', news.date].filter(Boolean).join(' · ') }),
+          el('span', { class: 'se-app-highlight__kicker', text: [t('Latest news'), news.date].filter(Boolean).join(' · ') }),
           el('span', { class: 'se-app-highlight__title', text: news.title }),
-          el('span', { class: 'se-app-highlight__meta', text: [news.kind, news.more ? `+${news.more} more` : ''].filter(Boolean).join(' · ') }),
+          el('span', { class: 'se-app-highlight__meta', text: [news.kind, news.more ? t.n(news.more, '+{n} more', '+{n} more') : ''].filter(Boolean).join(' · ') }),
         ]),
       ]);
 

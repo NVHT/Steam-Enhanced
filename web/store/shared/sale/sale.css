@@ -28,7 +28,7 @@ html.se-store:not(#se-none) img[src*="/capsule_dlc"] {
 }
 
 html.se-store:not(#se-none) [data-se-dlc]::after {
-  content: "DLC";
+  content: var(--se-t-dlc, "DLC");
   position: absolute;
   left: 10px;
   bottom: 10px;

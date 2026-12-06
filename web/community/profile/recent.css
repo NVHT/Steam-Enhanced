@@ -160,7 +160,7 @@ html.se-community-profile .se-recent-meta span:first-child {
 }
 
 html.se-community-profile .recent_game_now_playing .game_name::after {
-  content: "Now playing";
+  content: var(--se-t-now-playing, "Now playing");
   margin-left: var(--se-space-3);
   padding: var(--se-space-1) var(--se-space-2);
   border-radius: var(--se-radius-control);

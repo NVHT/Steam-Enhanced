@@ -797,13 +797,13 @@ html.se-community-ui :is(.commentthread_author_valve, .commentthread_author_deve
 }
 
 html.se-community-ui .commentthread_author_valve .commentthread_author_link::after { content: "Valve"; }
-html.se-community-ui .commentthread_author_developer .commentthread_author_link::after { content: "Developer"; }
-html.se-community-ui .commentthread_author_globalmoderator .commentthread_author_link::after { content: "Moderator"; }
-html.se-community-ui .commentthread_author_officer .commentthread_author_link::after { content: "Officer"; }
+html.se-community-ui .commentthread_author_developer .commentthread_author_link::after { content: var(--se-t-developer, "Developer"); }
+html.se-community-ui .commentthread_author_globalmoderator .commentthread_author_link::after { content: var(--se-t-moderator, "Moderator"); }
+html.se-community-ui .commentthread_author_officer .commentthread_author_link::after { content: var(--se-t-officer, "Officer"); }
 
 /* "OP" chip on the topic starter's replies (discussions/page.js) */
 html.se-community-ui [data-se-op] .commentthread_author_link::before {
-  content: "OP";
+  content: var(--se-t-op, "OP");
   margin-right: var(--se-space-2);
   padding: var(--se-space-half) var(--se-space-2);
   border-radius: var(--se-radius-control);

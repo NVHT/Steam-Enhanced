@@ -112,7 +112,7 @@
         ]);
       }
       if (own.previousElementSibling !== source) source.after(own);
-      const label = source.textContent.replace(/[\d,.\s]+$/, '').trim() || kind;
+      const label = source.textContent.replace(/[\d,.\s]+$/, '').trim() || (kind === 'cart' ? dom.t('Cart') : dom.t('Wishlist'));
       const count = countOf(source);
       if (own.href !== source.href) own.href = source.href;
       const aria = count ? `${label} (${count})` : label;

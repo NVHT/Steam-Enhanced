@@ -75,7 +75,7 @@
   };
 
   const createPlayer = (dom) => {
-    const { el, scope } = dom;
+    const { el, scope, t } = dom;
     const life = scope();
     let hls = null;
     let ticket = 0;
@@ -85,14 +85,14 @@
     const video = el('video', { class: 'se-player__video', playsInline: true, preload: 'metadata' });
     const button = (mod, label) => el('button', { class: `se-player__btn se-player__btn--${mod}`, type: 'button', 'aria-label': label, title: label });
 
-    const play = button('play', 'Play');
-    const mute = button('mute', 'Mute');
-    const volume = el('input', { class: 'se-player__volume', type: 'range', min: '0', max: '1', step: '0.05', value: '1', 'aria-label': 'Volume' });
+    const play = button('play', t('Play'));
+    const mute = button('mute', t('Mute'));
+    const volume = el('input', { class: 'se-player__volume', type: 'range', min: '0', max: '1', step: '0.05', value: '1', 'aria-label': t('Volume') });
     const clock = el('span', { class: 'se-player__time', 'aria-hidden': 'true' });
-    const seek = el('input', { class: 'se-player__seek', type: 'range', min: '0', max: '1000', step: '1', value: '0', 'aria-label': 'Seek' });
-    const quality = el('select', { class: 'se-player__quality', 'aria-label': 'Quality' });
-    const full = button('full', 'Fullscreen');
-    const big = button('big', 'Play');
+    const seek = el('input', { class: 'se-player__seek', type: 'range', min: '0', max: '1000', step: '1', value: '0', 'aria-label': t('Seek') });
+    const quality = el('select', { class: 'se-player__quality', 'aria-label': t('Quality') });
+    const full = button('full', t('Fullscreen'));
+    const big = button('big', t('Play'));
     const status = el('div', { class: 'se-player__status', role: 'status' });
 
     const bar = el('div', { class: 'se-player__bar' }, [
@@ -121,7 +121,7 @@
     const renderPlay = () => {
       const paused = video.paused;
       element.toggleAttribute('data-se-paused', paused);
-      const label = paused ? 'Play' : 'Pause';
+      const label = paused ? t('Play') : t('Pause');
       play.setAttribute('aria-label', label);
       play.title = label;
     };
@@ -140,7 +140,7 @@
     const renderSound = () => {
       const silent = video.muted || video.volume === 0;
       element.toggleAttribute('data-se-muted', silent);
-      const label = silent ? 'Unmute' : 'Mute';
+      const label = silent ? t('Unmute') : t('Mute');
       mute.setAttribute('aria-label', label);
       mute.title = label;
       volume.value = String(video.muted ? 0 : video.volume);
@@ -162,7 +162,7 @@
         .filter((level) => level.height)
         .sort((a, b) => b.height - a.height);
       quality.replaceChildren(
-        el('option', { value: '-1', text: 'Auto' }),
+        el('option', { value: '-1', text: t('Auto') }),
         ...options.map((level) => el('option', { value: String(level.i), text: `${level.height}p` })),
       );
       quality.value = String(hls.autoLevelEnabled ? -1 : hls.currentLevel);
@@ -371,11 +371,11 @@
       unload();
       const mine = ticket;
       if (poster) video.poster = poster;
-      element.setAttribute('aria-label', title ? `Trailer: ${title}` : 'Trailer');
+      element.setAttribute('aria-label', title ? t('Trailer: {title}', { title }) : t('Trailer'));
 
       const sources = [];
       const next = async (at, going) => {
-        setStatus('Loading…');
+        setStatus(t('Loading…'));
         while (sources.length) {
           const ok = await sources.shift()();
           if (mine !== ticket) return false;

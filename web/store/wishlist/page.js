@@ -203,6 +203,7 @@
   };
 
   web.define(async (dom) => {
+    const { t } = dom;
     const $ = dom.scope();
     await dom.ready();
 
@@ -212,19 +213,19 @@
     let options = null;
 
     /* The header's own row: Share, notification settings, and how ranking works. */
-    const shareLabel = dom.el('span', { text: 'Share' });
-    const share = dom.el('button', { type: 'button', [ROLE]: 'own-share', title: 'Copy a link to this wishlist' }, [
+    const shareLabel = dom.el('span', { text: t('Share') });
+    const share = dom.el('button', { type: 'button', [ROLE]: 'own-share', title: t('Copy a link to this wishlist') }, [
       dom.el('span', { [ROLE]: 'own-icon', 'aria-hidden': 'true' }),
       shareLabel,
     ]);
-    const notify = dom.el('a', { href: NOTIFY_URL, [ROLE]: 'own-notify', title: 'Notification settings', 'aria-label': 'Notification settings' }, [
+    const notify = dom.el('a', { href: NOTIFY_URL, [ROLE]: 'own-notify', title: t('Notification settings'), 'aria-label': t('Notification settings') }, [
       dom.el('span', { [ROLE]: 'own-icon', 'aria-hidden': 'true' }),
     ]);
     const meta = $.owned(dom.el('div', { [ROLE]: 'own-meta' }, [
       share,
       notify,
       dom.el('span', { [ROLE]: 'own-sep', 'aria-hidden': 'true' }),
-      dom.el('span', { [ROLE]: 'own-hint', text: 'Ranked by you. Drag a game, or type a number, to move it.' }),
+      dom.el('span', { [ROLE]: 'own-hint', text: t('Ranked by you. Drag a game, or type a number, to move it.') }),
     ]));
 
     /* The owner's name as the page title has it ("NVHT's wishlist"); Steam's heading stays if
@@ -232,7 +233,7 @@
     const pageTitle = dom.squash(document.title.split(/\s[|–—-]\s/)[0]);
     const heading = /wishlist/i.test(pageTitle)
       ? $.owned(dom.el('div', { [ROLE]: 'own-heading' }, [
-        dom.el('span', { [ROLE]: 'own-label', text: 'Wishlist' }),
+        dom.el('span', { [ROLE]: 'own-label', text: t('Wishlist') }),
         dom.el('h1', { [ROLE]: 'own-name', text: pageTitle }),
       ]))
       : null;
@@ -244,21 +245,21 @@
       const node = dom.el('div', { [ROLE]: 'own-stat', hidden: true }, [dom.el('span', { [ROLE]: 'own-label', text: label }), value]);
       return { node, value };
     };
-    const items = tile('Items');
-    const onSale = tile('On sale', '-sale');
-    const comingSoon = tile('Coming soon');
+    const items = tile(t('Items'));
+    const onSale = tile(t('On sale'), '-sale');
+    const comingSoon = tile(t('Coming soon'));
     const stats = $.owned(dom.el('div', { [ROLE]: 'own-stats' }, [items.node, onSale.node, comingSoon.node]));
 
     /* The column's "Display" head, over View and Sort, and Sort's own label. */
-    const display = $.owned(dom.el('div', { [ROLE]: 'own-display', text: 'Display' }));
-    const sortLabel = $.owned(dom.el('div', { [ROLE]: 'own-sort-label', text: 'Sort by' }));
+    const display = $.owned(dom.el('div', { [ROLE]: 'own-display', text: t('Display') }));
+    const sortLabel = $.owned(dom.el('div', { [ROLE]: 'own-sort-label', text: t('Sort by') }));
 
     /* List or Grid: an icon switch leading the View row, shown once the store data (which the grid is
        drawn from) has loaded. The choice is kept for next time. */
     const layoutButton = (value, label) => dom.el('button', { type: 'button', [ROLE]: 'own-layout-btn', 'data-se-wl-layout-option': value, 'aria-pressed': 'false', 'aria-label': label, title: label });
-    const layoutList = layoutButton('list', 'List');
-    const layoutGrid = layoutButton('grid', 'Grid');
-    const layoutSwitch = $.owned(dom.el('div', { [ROLE]: 'own-layout', role: 'group', 'aria-label': 'Layout', hidden: true }, [layoutList, layoutGrid]));
+    const layoutList = layoutButton('list', t('List'));
+    const layoutGrid = layoutButton('grid', t('Grid'));
+    const layoutSwitch = $.owned(dom.el('div', { [ROLE]: 'own-layout', role: 'group', 'aria-label': t('Layout'), hidden: true }, [layoutList, layoutGrid]));
     let layout = 'list';
     try {
       if (localStorage.getItem(LAYOUT_KEY) === 'grid') layout = 'grid';
@@ -286,9 +287,9 @@
 
     /* The column's "Filters" head: how many are on, and Reset. */
     const count = dom.el('span', { [ROLE]: 'own-count', hidden: true });
-    const reset = dom.el('button', { type: 'button', [ROLE]: 'own-reset', text: 'Reset', disabled: true });
+    const reset = dom.el('button', { type: 'button', [ROLE]: 'own-reset', text: t('Reset'), disabled: true });
     const head = $.owned(dom.el('div', { [ROLE]: 'own-filters' }, [
-      dom.el('span', { [ROLE]: 'own-title', text: 'Filters' }),
+      dom.el('span', { [ROLE]: 'own-title', text: t('Filters') }),
       count,
       reset,
     ]));
@@ -301,17 +302,17 @@
     let tagData = [];
     let listTotal = null;
     let showAll = false;
-    const tagFind = dom.el('input', { type: 'search', placeholder: 'Find a tag', 'aria-label': 'Find a tag', [ROLE]: 'own-tag-find' });
-    const tagList = dom.el('div', { [ROLE]: 'own-tag-list', role: 'group', 'aria-label': 'Tags' });
+    const tagFind = dom.el('input', { type: 'search', placeholder: t('Find a tag'), 'aria-label': t('Find a tag'), [ROLE]: 'own-tag-find' });
+    const tagList = dom.el('div', { [ROLE]: 'own-tag-list', role: 'group', 'aria-label': t('Tags') });
     const tagMore = dom.el('button', { type: 'button', [ROLE]: 'own-tag-more' });
     const tagField = dom.el('label', { [ROLE]: 'own-tag-field' }, [tagFind]);
-    const tagRetry = dom.el('button', { type: 'button', [ROLE]: 'own-tag-more', text: 'Retry' });
+    const tagRetry = dom.el('button', { type: 'button', [ROLE]: 'own-tag-more', text: t('Retry') });
     const tagError = dom.el('div', { [ROLE]: 'own-tag-error', hidden: true }, [
-      dom.el('span', { text: 'Couldn’t load your tags.' }),
+      dom.el('span', { text: t('Couldn’t load your tags.') }),
       tagRetry,
     ]);
     const tags = $.owned(dom.el('section', { [ROLE]: 'own-tags', hidden: true }, [
-      dom.el('h3', { [ROLE]: 'own-tags-title', text: 'Tags' }),
+      dom.el('h3', { [ROLE]: 'own-tags-title', text: t('Tags') }),
       tagField,
       tagList,
       tagMore,
@@ -341,7 +342,7 @@
         'aria-pressed': 'false',
       }, [tag.name, dom.el('span', { [ROLE]: 'own-tag-count', text: String(tag.count) })])));
       tagMore.hidden = Boolean(query) || tagData.length <= TOP_TAGS;
-      dom.setText(tagMore, showAll ? 'Show fewer' : `Show all ${tagData.length} tags`);
+      dom.setText(tagMore, showAll ? t('Show fewer') : t.n(tagData.length, 'Show all {n} tags', 'Show all {n} tags'));
       syncTags();
     };
 
@@ -564,9 +565,9 @@
     $.listen(share, 'click', async () => {
       const copied = await dom.copy(`${location.origin}${location.pathname}`);
       if (!$.alive) return;
-      dom.setText(shareLabel, copied ? 'Link copied' : 'Couldn’t copy');
+      dom.setText(shareLabel, copied ? t('Link copied') : t('Couldn’t copy'));
       clearTimeout(shareReset);
-      shareReset = $.timeout(() => dom.setText(shareLabel, 'Share'), 2000);
+      shareReset = $.timeout(() => dom.setText(shareLabel, t('Share')), 2000);
     });
     $.listen(reset, 'click', () => {
       for (const section of keyed) {

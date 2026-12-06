@@ -24,7 +24,7 @@
   const web = window.__seWeb;
 
   web.define((dom) => {
-    const { mark, unmark, setText, el, scope, tagPrice } = dom;
+    const { mark, unmark, setText, el, scope, tagPrice, t } = dom;
     const life = scope();
 
     const MAX_TAGS = 3;
@@ -81,10 +81,10 @@
     // The badge and button sit beside Steam's container, not in it: Steam marks every sibling of
     // the focused preview inert, which would make the button unclickable.
     const buildUi = (section, menu, container) => {
-      const more = el('a', { class: 'se-tabs__more' }, ['See more', arrow()]);
+      const more = el('a', { class: 'se-tabs__more' }, [t('See more'), arrow()]);
       menu.append(more);
       const badge = el('span', { class: 'se-tabs__badge' });
-      const view = el('a', { class: 'se-tabs__view' }, ['View in store', arrow()]);
+      const view = el('a', { class: 'se-tabs__view' }, [t('View in store'), arrow()]);
       const foot = el('div', { class: 'se-tabs__foot' }, view);
       container.after(badge, foot);
       return { section, container, more, badge, foot, view };
