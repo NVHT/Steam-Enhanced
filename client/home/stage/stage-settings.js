@@ -37,9 +37,10 @@
     count: [4, 6, 8, 10],
     nav: ['thumbs', 'dots', 'none'],
     cycle: ['off', 'slow', 'normal', 'fast'],
-    motion: ['zoom', 'parallax', 'shots', 'trailer', 'still'],
+    motion: ['zoom', 'parallax', 'shots', 'trailer', 'trailer-full', 'still'],
   };
-  const CYCLE_SECONDS = { off: 0, slow: 15, normal: 9, fast: 5 };
+  // Multiples of a screenshot's 5 s (stage-art.js SHOT_IN_TURN), but Fast: one screenshot, one look
+  const CYCLE_SECONDS = { off: 0, slow: 20, normal: 10, fast: 6 };
 
   /* ---------- The settings ---------- */
 

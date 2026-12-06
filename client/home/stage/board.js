@@ -379,10 +379,14 @@
    * How the board was last drawn, for the splash to draw before Home exists (client/entrance/
    * entrance.js): the room it took under the stage (px, its margin too), folded or
    * not, the page's panels and their columns, the art's widest (stage.js) and the most of the room
-   * the board may take (boardShare). Written on a change.
+   * the board may take (boardShare). Written once a change has held KEEP_AFTER_MS: a passing board
+   * (its panels still loading, or half taken down as Steam closes or reloads its UI) was the last
+   * one written, and the splash drew one short panel in place of the three.
    */
   const DRAWN_KEY = 'se-home-board-drawn';
+  const KEEP_AFTER_MS = 2000;
   let drawn = null;
+  let keepTimer = 0;
   function keepDrawn(height, heroMax, share) {
     const { panels } = boardLayout();
     const folded = panels.length > 0 && boardLine(); // with no panel on: no names, no cells
@@ -395,11 +399,17 @@
       ]);
     const cols = Number(cellsEl?.style.getPropertyValue('--se-hs-cols')) || 12;
     const next = JSON.stringify({ height, folded, cols, cells, heroMax, share });
+    clearTimeout(keepTimer);
+    keepTimer = 0;
     if (next === drawn) return;
-    drawn = next;
-    try {
-      localStorage.setItem(DRAWN_KEY, next);
-    } catch { /* storage refused: the splash draws its own board */ }
+    // A one-off write after the board has held still, not a poll
+    keepTimer = setTimeout(() => {
+      keepTimer = 0;
+      drawn = next;
+      try {
+        localStorage.setItem(DRAWN_KEY, next);
+      } catch { /* storage refused: the splash draws its own board */ }
+    }, KEEP_AFTER_MS);
   }
 
   // Its height; raised, how far over the stage it reaches past its line (stage-tray.css)
@@ -564,6 +574,9 @@
   /** teardown(): the board goes; a full teardown (not leaving Home) forgets its cells too. */
   function dropBoard(leaving) {
     clearPeekTimer();
+    // The board going is no board to keep (keepDrawn)
+    clearTimeout(keepTimer);
+    keepTimer = 0;
     peek = false;
     document.removeEventListener('pointerdown', onPeekPress, true);
     ns.dragPanel.cancel();

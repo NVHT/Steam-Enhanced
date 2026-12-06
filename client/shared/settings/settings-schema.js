@@ -270,7 +270,7 @@
     {
       key: 'stage-cycle', section: 'Switching games', requires: [['home', 'theme']], tab: 'Home', label: t('Auto-switch'),
       hint: t('How long each game stays before the next.'),
-      values: [opt('off', t('Off')), opt('slow', t('15 s')), opt('normal', t('9 s')), opt('fast', t('5 s'))],
+      values: [opt('off', t('Off')), opt('slow', t('20 s')), opt('normal', t('10 s')), opt('fast', t('6 s'))],
       def: 'normal',
     },
     {
@@ -293,7 +293,8 @@
     {
       key: 'stage-motion', section: 'Background art', visual: true, requires: [['home', 'theme']], tab: 'Home', label: t('Background'),
       hint: t('The art behind the featured game; always still when motion is reduced.'),
-      values: [opt('zoom', t('Zoom')), opt('parallax', t('Parallax')), opt('shots', t('Screenshots')), opt('trailer', t('Trailer')), opt('still', t('Still'))],
+      values: [opt('zoom', t('Zoom')), opt('parallax', t('Parallax')), opt('shots', t('Screenshots')), opt('trailer', t('Micro-trailer')),
+        opt('trailer-full', t('Full trailer')), opt('still', t('Still'))],
     },
     {
       key: 'game-sections', section: 'Game page', tab: 'Library', label: t('Game page sections'), type: 'multi',

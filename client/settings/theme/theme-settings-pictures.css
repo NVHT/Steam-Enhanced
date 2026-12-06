@@ -404,7 +404,8 @@
 
 /*
  * Background: the stage's art and what it does. Zoom: corner marks pushing in; Parallax: the art's
- * foreground offset from its ghost; Screenshots: three shots; Trailer: a play button; Still: the art.
+ * foreground offset from its ghost; Screenshots: three shots; Micro-trailer: a play button; Full
+ * trailer: the play button over a long timeline; Still: the art.
  */
 .se-ts-pick-art[data-setting="stage-motion"] {
   background-image: var(--se-ts-art);
@@ -446,6 +447,17 @@
     var(--se-ts-art);
   background-position: 54px 25px, center, center;
   background-size: 9px 10px, 24px 24px, 100% 100%;
+}
+
+.se-ts-pick-art[data-setting="stage-motion"][data-value="trailer-full"] {
+  background-image:
+    conic-gradient(from 240deg at 100% 50%, var(--se-text-strong) 0 60deg, transparent 60deg),
+    radial-gradient(circle, color-mix(in srgb, var(--se-bg-ink) 70%, transparent) 11px, transparent 11.5px),
+    linear-gradient(var(--se-accent), var(--se-accent)),
+    linear-gradient(var(--se-white-32), var(--se-white-32)),
+    var(--se-ts-art);
+  background-position: 54px 20px, center 13px, left 10px bottom 9px, left 10px bottom 9px, center;
+  background-size: 9px 10px, 24px 24px, 38px 3px, calc(100% - 20px) 3px, 100% 100%;
 }
 
 /*

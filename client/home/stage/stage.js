@@ -23,9 +23,10 @@
   live.apps = [];
   live.selected = 0;
   let appsSig = '';
-  let hovering = false;
   let paused = false; // the player paused switching (pressing the showing game's thumbnail)
-  let cycleTimer = 0;
+  let cycling = false; // the beat runs: each turn ends when its bar has filled (cycleTurn)
+  let turnMs = 0; // a turn's length while the beat runs
+  let turnAt = 0; // when the showing game's turn began (its bar placed)
   let cycleDue = false;
   const logos = new Map();
 
@@ -47,11 +48,17 @@
       '</div>' +
       '<div class="se-hs-strip" role="group" aria-label="' + SE.esc(t('Featured games')) + '"></div>';
     el.addEventListener('click', onClick);
-    el.addEventListener('pointerenter', () => {
-      hovering = true;
+    // The bar's fill is the beat's clock: the turn ends when it has filled, so the switch, the bar and
+    // the art's push-in (stage-hero.css) keep one time, holds included (they pause the fill)
+    el.addEventListener('animationend', (e) => {
+      // A full trailer's bar only shows its progress: the trailer's end ends the turn (endTurn)
+      if (e.animationName === 'se-hs-fill' && !e.target.hasAttribute('data-se-hs-media-turn')) SE.settled(cycleTurn);
     });
-    el.addEventListener('pointerleave', () => {
-      hovering = false;
+    // The art that faded out lets go of its push-in once gone (select)
+    el.addEventListener('transitionend', (e) => {
+      if (e.propertyName === 'opacity' && e.target.matches('.se-hs-layer[data-se-hs-out]:not([data-on])')) {
+        e.target.removeAttribute('data-se-hs-out');
+      }
     });
     return el;
   }
@@ -244,7 +251,11 @@
     const next = (live.selected + 1) % live.apps.length;
     ensureLayerArt(layers[live.selected], live.apps[live.selected]);
     ensureLayerArt(layers[next], live.apps[next]);
-    layers.forEach((l, n) => l.toggleAttribute('data-on', n === live.selected));
+    layers.forEach((l, n) => {
+      // The art going keeps where its push-in got to while it fades (stage-hero.css), not snapping back
+      if (n !== live.selected && l.hasAttribute('data-on')) l.setAttribute('data-se-hs-out', '');
+      l.toggleAttribute('data-on', n === live.selected);
+    });
     const switching = cycles();
     SE.attr(live.stage, 'data-se-hs-paused', switching && paused ? '' : null);
     live.stage.querySelectorAll('.se-hs-thumb').forEach((thumb, n) => {
@@ -253,14 +264,8 @@
       thumb.toggleAttribute('data-on', on);
       thumb.setAttribute('aria-pressed', on ? 'true' : 'false');
       thumb.setAttribute('aria-label', on && switching ? (paused ? t('{name}: resume switching games', { name }) : t('{name}: pause switching games', { name })) : name);
-      thumb.querySelector('.se-hs-prog')?.remove();
-      if (on && switching && !paused) {
-        const bar = document.createElement('span');
-        bar.className = 'se-hs-prog';
-        // Under the thumbnail as its own track; inside the dot when the strip is dots
-        (stageSettings().nav === 'dots' ? thumb.querySelector('.se-hs-pic') : thumb).appendChild(bar);
-      }
     });
+    placeBar();
     paintGame();
     // Screenshots or the trailer behind the game now on show (stage-art.js)
     ns.paintArtMedia?.();
@@ -309,33 +314,83 @@
   // Games switch on their own: a beat set, motion allowed, more than one game, a strip to show it
   const cycles = () => cycleSeconds() > 0 && !SE.still() && live.apps.length > 1 && stageSettings().nav !== 'none';
 
+  /*
+   * The turn's bar, filling from empty over --se-hs-cycle: under the thumbnail as its own track,
+   * inside the dot when the strip is dots, unseen with no strip or one game (it still keeps the time)
+   */
+  function placeBar() {
+    live.stage?.querySelectorAll('.se-hs-prog').forEach((bar) => bar.remove());
+    if (!live.stage || !cycling) return;
+    // Shown only where the player can see games switch (cycles: a strip, more than one game)
+    const thumb = cycles() ? live.stage.querySelectorAll('.se-hs-thumb')[live.selected] : null;
+    turnAt = performance.now();
+    const bar = document.createElement('span');
+    bar.className = 'se-hs-prog';
+    if (!thumb) bar.setAttribute('data-se-hs-clock', '');
+    if (mediaTurn()) timeBar(bar, ns.mediaLeft?.());
+    (!thumb ? live.stage : stageSettings().nav === 'dots' ? thumb.querySelector('.se-hs-pic') : thumb).appendChild(bar);
+  }
+
+  /*
+   * Full trailer (Background art, stage-art.js): the game's turn lasts its trailer. Its bar fills over
+   * what's left of it (mediaLeft: seconds), waits unfilled while that isn't known yet (null) or the
+   * stream stalls (holdTurn), and the trailer's end ends the turn (endTurn); a game with no full
+   * trailer (0) keeps the setting's beat.
+   */
+  const mediaTurn = () => stageSettings().motion === 'trailer-full' && !SE.still();
+
+  function timeBar(bar, left) {
+    if (left === 0) return;
+    bar.setAttribute('data-se-hs-media-turn', '');
+    if (left == null) bar.setAttribute('data-se-hs-wait', '');
+    else bar.style.setProperty('--se-hs-cycle', `${left.toFixed(2)}s`);
+  }
+
+  // The trailer playing or known missing, or the background changed: the bar starts over, timed again
+  function timeTurn() {
+    if (cycling) placeBar();
+  }
+
+  function holdTurn(on) {
+    live.stage?.querySelector('.se-hs-prog[data-se-hs-media-turn]')?.toggleAttribute('data-se-hs-wait', on);
+  }
+
+  // The trailer has ended: the next game, unless nothing switches now (false: it plays again)
+  function endTurn() {
+    if (!cycling || !live.stage?.isConnected || live.stage.querySelector(':focus-visible')) return false;
+    SE.settled(cycleTurn);
+    return true;
+  }
+
   function restartCycle() {
-    clearInterval(cycleTimer);
-    cycleTimer = 0;
     SE.attr(live.stage, 'data-se-hs-idle', null);
     // At rest a slower beat, where they switch at all (stage-rest.js)
     const seconds = cycleSeconds() && (ns.restSeconds?.() || cycleSeconds());
     // The Motion setting as well as the system's (SE.still), and the player's pause
-    if (!seconds || SE.still() || paused) return;
-    live.stage?.style.setProperty('--se-hs-cycle', `${seconds}s`);
-    // A fixed beat, not SE.poll: it keeps time with the thumbnail's progress bar (--se-hs-cycle),
-    // which a poll's re-arming after each run would drift from; a hidden stage skips its turn
-    // (cycleTurn). Its visibility and strip reads wait for the next layout (SE.settled): on the
-    // timer alone they landed mid-build and paid the style pass
-    const id = setInterval(() => SE.settled(() => cycleTurn(id)), seconds * 1000);
-    cycleTimer = id;
+    cycling = Boolean(seconds) && !SE.still() && !paused;
+    // The art's push-in runs over each game's turn while the beat runs (stage-hero.css)
+    SE.attr(live.stage, 'data-se-hs-cycling', cycling ? '' : null);
+    turnMs = cycling ? seconds * 1000 : 0;
+    if (cycling) live.stage?.style.setProperty('--se-hs-cycle', `${seconds}s`);
+    placeBar();
   }
 
-  function cycleTurn(id) {
-    if (cycleTimer !== id || !live.stage?.isConnected) return;
-    // Out of sight (another page over Home, or the window hidden): the art's push-in pauses too.
+  /*
+   * A turn's bar has filled (its animationend, read after the next layout: SE.settled). The hold
+   * pauses the fill in CSS (stage-hero.css): the keyboard's focus in the stage (Enter on Play would
+   * launch the next game otherwise); the pointer never holds (the thumbnail's press pauses).
+   * Out of sight (another page over Home, or the window hidden) the next bar waits paused
+   * (data-se-hs-idle, cleared by layout() back on Home) and the art's push-in with it.
+   */
+  function cycleTurn() {
+    if (!cycling || !live.stage?.isConnected) return;
     const idle = document.visibilityState !== 'visible' || !SE.visible(live.stage);
     SE.attr(live.stage, 'data-se-hs-idle', idle ? '' : null);
     const shown = stageSettings().nav === 'none' ? live.apps.length : stripCount();
-    // The pointer left over the stage holds the game, but not at rest: it's only lying there.
-    // A keyboard's focus inside it always holds: Enter on Play would launch the next game otherwise
-    // (only the keyboard's: a thumbnail clicked keeps the focus, and held the stage until a click elsewhere)
-    if (idle || (hovering && !ns.restSeconds?.()) || live.stage.querySelector(':focus-visible') || shown < 2) return;
+    if (idle || shown < 2) {
+      placeBar();
+      return;
+    }
     select((live.selected + 1) % shown);
   }
 
@@ -394,10 +449,8 @@
     ns.stopPlay?.();
     if (!leaving) appsSig = '';
     live.stage?.remove();
-    clearInterval(cycleTimer);
-    cycleTimer = 0;
+    cycling = false;
     cycleDue = true;
-    hovering = false;
     live.scope = null;
     live.scroller = null;
     appliedVh = 0;
@@ -561,7 +614,7 @@
 
     if (cycleDue) {
       cycleDue = false;
-      if (!cycleTimer) restartCycle();
+      if (!cycling) restartCycle();
     }
     setOn(true);
     ns.startPlay?.();
@@ -583,12 +636,16 @@
     paintBackdrop();
   }
 
+  // What's left of the showing game's turn (ms), 0 while games don't switch: the screenshots share it (stage-art.js)
+  const turnLeft = () => (cycling && turnMs ? Math.max(0, turnMs - (performance.now() - turnAt)) : 0);
+
   /** destroy(): let go of the stage element. */
   function forgetStage() {
     live.stage = null;
   }
 
   Object.assign(ns, {
-    backdropApp, forgetStage, layout, paintGame, restartCycle, select, setOn, staleGeometry, teardown,
+    backdropApp, endTurn, forgetStage, holdTurn, layout, paintGame, restartCycle, select, setOn, staleGeometry, teardown,
+    timeTurn, turnLeft,
   });
 })(window.__se);

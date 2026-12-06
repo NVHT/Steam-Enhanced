@@ -102,9 +102,50 @@
   mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
 }
 
-/* A slow push-in on the art that is showing; held while the stage is out of sight */
-.se-hs-layer[data-on] .se-hs-hero {
+/*
+ * A slow push-in on the art that is showing; held while the stage is out of sight. The art fading
+ * out keeps where its push got to (data-se-hs-out, stage.js select) instead of snapping back as it
+ * goes; let go once it has faded.
+ */
+.se-hs-layer[data-on] .se-hs-hero,
+.se-hs-layer[data-se-hs-out] .se-hs-hero {
   animation: se-hs-push 26s var(--se-ease-inout) infinite alternate;
+}
+
+.se-hs-layer[data-se-hs-out]:not([data-on]) .se-hs-hero {
+  animation-play-state: paused;
+}
+
+/*
+ * While games switch: the push in over each game's turn, in time with its thumbnail's bar (both
+ * --se-hs-cycle, stage.js), eased out so it moves from the start (at 26 s a 9 s turn showed only
+ * the slow start of the ease); a game held past its turn drifts back out and in again.
+ */
+.se-hs-stage[data-se-hs-cycling] .se-hs-layer[data-on] .se-hs-hero,
+.se-hs-stage[data-se-hs-cycling] .se-hs-layer[data-se-hs-out] .se-hs-hero {
+  animation-duration: var(--se-hs-cycle);
+  animation-timing-function: var(--se-ease-standard);
+}
+
+/*
+ * Holds the game (the pointer doesn't: pressing the showing game's thumbnail pauses, stage.js):
+ * the keyboard's focus in the stage, so Enter on Play never launches the next game, and the stage
+ * out of sight. Its bar stops; the art keeps moving.
+ */
+.se-hs-stage[data-se-hs-cycling]:has(:focus-visible) .se-hs-prog::before,
+.se-hs-stage[data-se-hs-idle] .se-hs-prog::before,
+.se-hs-prog[data-se-hs-wait]::before {
+  animation-play-state: paused;
+}
+
+/*
+ * Under the splash (client/entrance/, a child of <html>): the first turn and its push wait for it
+ * to go, so the art it hands over (held at the push's first frame, entrance.css) lands on a push not
+ * yet begun and the first game gets its whole turn
+ */
+html:has(> #se-entrance) .se-hs-prog::before,
+html:has(> #se-entrance) .se-hs-layer[data-on] .se-hs-hero {
+  animation-play-state: paused;
 }
 
 .se-hs-stage[data-se-hs-idle] .se-hs-hero,
@@ -674,6 +715,12 @@
   animation: se-hs-fill var(--se-hs-cycle, 9s) linear forwards;
 }
 
+/* With no strip to show it in, the bar still keeps the turn's time, unseen (stage.js placeBar) */
+.se-hs-prog[data-se-hs-clock] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 @keyframes se-hs-fill {
   to {
     transform: translateX(0);
@@ -736,7 +783,8 @@
 }
 
 /* Background art (stage-settings.js): the push-in is Slow zoom's alone */
-.se-hs-stage:not([data-motion="zoom"]) .se-hs-layer[data-on] .se-hs-hero {
+.se-hs-stage:not([data-motion="zoom"]) .se-hs-layer[data-on] .se-hs-hero,
+.se-hs-stage:not([data-motion="zoom"]) .se-hs-layer[data-se-hs-out] .se-hs-hero {
   animation: none;
 }
 
@@ -779,6 +827,12 @@
   mask-image: linear-gradient(to bottom, #000 55%, transparent 96%);
 }
 
+/* One screenshot into the next: a lighter, quicker fade than one game into the next (the layer's,
+   above), so a game's change reads as the bigger step */
+.se-hs-shot {
+  transition-duration: var(--se-dur-crossfade);
+}
+
 .se-hs-shot[data-on],
 .se-hs-layer[data-media] .se-hs-video {
   opacity: 1;
@@ -787,7 +841,7 @@
 /* Each screenshot drifts in a little while it shows, from its top edge, so all of it stays in view */
 .se-hs-shot[data-on] {
   transform-origin: center top;
-  animation: se-hs-shot 8s var(--se-ease) both;
+  animation: se-hs-shot var(--se-hs-shot-s, 8s) var(--se-ease) both;
 }
 
 @keyframes se-hs-shot {
@@ -900,6 +954,7 @@
     transition: none;
   }
   .se-hs-layer[data-on] .se-hs-hero,
+  .se-hs-layer[data-se-hs-out] .se-hs-hero,
   .se-hs-shot[data-on] {
     animation: none;
   }
