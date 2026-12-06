@@ -82,6 +82,8 @@
       { css: 'shared/ui-flags.css' },
       { css: 'shared/ui-price.css' },
       { css: 'shared/ui-hover.css' },
+      // Every review score's chip (web.parts.review), before the pages that build one
+      { js: 'shared/review.js' },
       { css: 'shared/modals.css' },
       { css: 'shared/nav.css', js: 'shared/nav.js' },
       { css: 'shared/nav-panel.css' },

@@ -73,6 +73,7 @@ html.se-store:not(#se-none) .sT2QLMTaLYc-,
 html.se-store:not(#se-none) .DfVfulWxy6w-,
 html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options_tooltip,
 html.se-store:not(#se-none) .l39SV-qhMqE-,
+html.se-store:not(#se-none) .JFSzUCtMXFw-,
 html.se-store-wishlist:not(#se-none) [data-se-wl="menu"],
 html.se-store-search:not(#se-none) #sort_by_droplist,
 html.se-store-search:not(#se-none) #term_options,
@@ -132,10 +133,12 @@ html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_hover
   inset-inline-end: var(--se-space-2);
 }
 
-/* Menus: the options menu, and the newer store build's dropdown / context menus
-   (.l39SV-qhMqE-, rows ._3YQBiPw99ow-, the highlighted row .bXBe68p03Eg-). */
+/* Menus: the options menu, the newer store build's dropdown / context menus (.l39SV-qhMqE-,
+   rows ._3YQBiPw99ow-, the highlighted row .bXBe68p03Eg-) and React's context menu (a React
+   tile's "•••": .JFSzUCtMXFw-, rows ._76JQCA2LSJ0-, the highlighted row ._1Zkw8Hwe0PE-). */
 html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options_tooltip,
 html.se-store:not(#se-none) .l39SV-qhMqE-,
+html.se-store:not(#se-none) .JFSzUCtMXFw-,
 html.se-store-search:not(#se-none) #sort_by_droplist {
   padding: var(--se-space-2);
   color: var(--se-text-dim);
@@ -143,6 +146,7 @@ html.se-store-search:not(#se-none) #sort_by_droplist {
 
 html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options_tooltip > .option,
 html.se-store:not(#se-none) .l39SV-qhMqE- ._3YQBiPw99ow-,
+html.se-store:not(#se-none) .JFSzUCtMXFw- ._76JQCA2LSJ0-,
 html.se-store-search:not(#se-none) #sort_by_droplist a {
   display: block;
   margin: 0;
@@ -156,6 +160,7 @@ html.se-store-search:not(#se-none) #sort_by_droplist a {
 
 html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options_tooltip > .option:hover,
 html.se-store:not(#se-none) .l39SV-qhMqE- ._3YQBiPw99ow-:is(:hover, .bXBe68p03Eg-),
+html.se-store:not(#se-none) .JFSzUCtMXFw- ._76JQCA2LSJ0-:not(.disabled):is(:hover, ._1Zkw8Hwe0PE-),
 html.se-store-search:not(#se-none) #sort_by_droplist a:is(:hover, .active) {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
@@ -166,8 +171,39 @@ html.se-store-search:not(#se-none) #sort_by_droplist a:is(:hover, .active) {
 
 html:is(.se-store-rows, .se-store-dlc, .se-store-search):not(#se-none) .ds_options_tooltip > .option:active,
 html.se-store:not(#se-none) .l39SV-qhMqE- ._3YQBiPw99ow-:active,
+html.se-store:not(#se-none) .JFSzUCtMXFw- ._76JQCA2LSJ0-:not(.disabled):active,
 html.se-store-search:not(#se-none) #sort_by_droplist a:active {
   transform: scale(var(--se-press-scale));
+}
+
+/*
+ * A React tile's "•••" menu (._653656tCiGM-): a glyph before each row. Its rows carry no key or
+ * mark, and the wishlist row is left out for a game you own, so they are told from the end:
+ * Preferences last, Ignore before it, the wishlist row before that.
+ */
+html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0- {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-3);
+}
+
+html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0-::before {
+  content: "";
+  flex: none;
+  width: var(--se-icon-glyph);
+  height: var(--se-icon-glyph);
+  background: currentColor;
+  -webkit-mask: var(--se-row-icon) center / contain no-repeat;
+  mask: var(--se-row-icon) center / contain no-repeat;
+}
+
+html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0-:nth-last-child(3) { --se-row-icon: var(--se-icon-heart); }
+html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0-:nth-last-child(2) { --se-row-icon: var(--se-icon-eye-off); }
+html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0-:last-child { --se-row-icon: var(--se-icon-settings); }
+
+/* A row Steam turns off (a React menu's .disabled) */
+html.se-store:not(#se-none) .JFSzUCtMXFw- ._76JQCA2LSJ0-.disabled {
+  color: var(--se-text-faint);
 }
 
 /* ==========================================================================
@@ -276,4 +312,60 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="tag"]:hover {
 html.se-store:not(#se-none) a:is(.WidgetTag, .IX0d42JL3W4- ._5F2vJItlDB0-):active,
 html.se-store-wishlist:not(#se-none) [data-se-wl="tag"]:active {
   transform: scale(var(--se-press-scale));
+}
+
+/* ==========================================================================
+ * Review score (shared/review.js, web.parts.review): a chip with the score in its tone's colour
+ * and a muted "· 1,234 reviews". Steam's own summaries it stands for ([data-se-review]) keep
+ * only it: their title, words and count (bare text too) are hidden.
+ * ========================================================================== */
+html.se-store .se-review {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--se-space-2);
+  box-sizing: border-box;
+  max-width: 100%;
+  height: var(--se-chip-h);
+  padding: var(--se-chip-pad);
+  border-radius: var(--se-radius-control);
+  background: var(--se-chip-bg);
+  color: var(--se-text-dim);
+  font-size: var(--se-fs-sm);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--se-dur);
+}
+
+html.se-store .se-review[data-se-tone="positive"] { color: var(--se-review-positive); }
+html.se-store .se-review[data-se-tone="mixed"] { color: var(--se-gold); }
+html.se-store .se-review[data-se-tone="negative"] { color: var(--se-danger); }
+
+html.se-store .se-review__count {
+  overflow: hidden;
+  color: var(--se-text-muted);
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+
+html.se-store .se-review__count::before {
+  content: "·";
+  margin-inline-end: var(--se-space-2);
+}
+
+html.se-store a.se-review:hover {
+  background: var(--se-hover);
+}
+
+html.se-store a.se-review:hover .se-review__count {
+  color: var(--se-text-dim); /* muted fails AA on the hover fill */
+}
+
+html.se-store:not(#se-none) [data-se-review] {
+  font-size: 0;
+}
+
+html.se-store:not(#se-none) [data-se-review] > :not(.se-review) {
+  display: none;
 }

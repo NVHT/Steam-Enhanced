@@ -48,8 +48,15 @@ html.se-store:not(#se-none) .game_hover_box .hover_screenshots {
   border-radius: var(--se-radius-md);
 }
 
-/* Blocks (reviews, friends who recommend): theme wells. */
-html.se-store:not(#se-none) .game_hover_box .hover_review_summary,
+/* The review summary: only the shared review chip it holds (shared/review.js). */
+html.se-store:not(#se-none) .game_hover_box .hover_review_summary {
+  height: auto;
+  margin: var(--se-space-3) 0;
+  padding: 0;
+  background: none;
+}
+
+/* Blocks (friends who recommend): theme wells. */
 html.se-store:not(#se-none) .game_hover_box .hover_details_block_full,
 html.se-store:not(#se-none) .game_hover_box .hover_details_block {
   height: auto;
@@ -87,13 +94,6 @@ html.se-store:not(#se-none) .game_hover_box .hover_details_block {
   margin-inline-end: var(--se-space-2);
 }
 
-html.se-store:not(#se-none) .game_hover_box .hover_review_summary .game_review_summary {
-  font-weight: 700;
-}
-
-html.se-store:not(#se-none) .game_hover_box .hover_body .positive {
-  color: var(--se-review-positive);
-}
 
 /* User tags: the shared chips (ui.css). */
 html.se-store:not(#se-none) .game_hover_box .hover_tag_row {
@@ -101,7 +101,8 @@ html.se-store:not(#se-none) .game_hover_box .hover_tag_row {
   flex-wrap: wrap;
   gap: var(--se-space-2);
   height: auto;
-  max-height: 56px;
+  max-height: calc(2 * var(--se-chip-h) + var(--se-space-2)); /* two whole rows of tags, never a cut one */
+  overflow: hidden;
   margin-top: var(--se-space-2);
 }
 

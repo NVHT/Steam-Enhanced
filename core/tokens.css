@@ -112,7 +112,7 @@
   --se-blur-mini: blur(1.5px) saturate(.8); /* a blurred picture drawn small (Theme settings' Startup background tiles: the Wall); not glass, so Glass effects Off keeps it */
   /* Glass round buttons on art ("•••" options, share): the dots, light at rest, ink on accent */
   --se-icon-dots-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='6' cy='12' r='1.8'/%3E%3Ccircle cx='12' cy='12' r='1.8'/%3E%3Ccircle cx='18' cy='12' r='1.8'/%3E%3C/svg%3E");
-  --se-icon-dots-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230f1115'%3E%3Ccircle cx='6' cy='12' r='1.8'/%3E%3Ccircle cx='12' cy='12' r='1.8'/%3E%3Ccircle cx='18' cy='12' r='1.8'/%3E%3C/svg%3E");
+  --se-icon-dots-duo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cg fill='%23000' fill-opacity='.32' stroke='none'%3E%3Ccircle cx='5.5' cy='12' r='2.6'/%3E%3Ccircle cx='12' cy='12' r='2.6'/%3E%3Ccircle cx='18.5' cy='12' r='2.6'/%3E%3C/g%3E%3Ccircle cx='5.5' cy='12' r='2.6'/%3E%3Ccircle cx='12' cy='12' r='2.6'/%3E%3Ccircle cx='18.5' cy='12' r='2.6'/%3E%3C/svg%3E"); /* duotone mask: the "•••" options button on web pages (web/shared/base.css) */
   /* Icon and glyph sizes */
   --se-dot: 8px; /* a status dot */
   --se-icon-xs: 12px;
@@ -197,6 +197,7 @@
    * badge is as tall as one without. A host can set a larger variant (the front page's hero).
    */
   --se-price-h: 36px;
+  --se-corner-h: var(--se-ctl-sm); /* every chip on a capsule's corners (flags, tags, LIVE, the "•••" button) */
   /* The chip's own surface: a lifted slate on cards, still frosted (with the glass blur) over art */
   --se-price-bg: color-mix(in srgb, var(--se-surface-2) 82%, transparent);
   --se-price-edge: inset 0 0 0 1px var(--se-white-10);
@@ -291,8 +292,6 @@
      backdrop's fine grain, still, so the stretched art doesn't band in its long blends
      (options/appearance/backdrop-art.css, web/shared/backdrop.css). */
   --se-backdrop-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-  --se-event-pink: #ff5fa2;
-  --se-event-teal: #3ddbd0;
   /* Steam's in-game performance monitor's labels, as it draws them (Settings › In Game's preview) */
   --se-perf-fps: #f06a6a;
   --se-perf-cpu: #c2d25e;

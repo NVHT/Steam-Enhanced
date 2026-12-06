@@ -98,6 +98,15 @@ html.se-store :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) :is(.QHiQcR8jG10-, .cO0trRuLfzA-
   background: var(--se-surface-2);
 }
 
+/* A result's flag (On Wishlist, In Library: the shared flag chip, shared/ui-flags.css; Steam
+   shows its words only on hover) on the art's top-left corner, off the price. Its place is
+   the row's 8px padding and a 4px inset into the art; the id weight beats the rows' flag
+   placement (shared/rows.css). */
+html.se-store:not(#se-none) :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) .QHiQcR8jG10- > .UcrgejVf5aA- {
+  top: 12px;
+  inset-inline: 12px auto;
+}
+
 html.se-store :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) :is(.QHiQcR8jG10-, .cO0trRuLfzA-) :is(.cchAfQhDUvE-, ._6iY2YwtsQR0-) .-sYwJqKAVvw-,
 html.se-store :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) :is(.QHiQcR8jG10-, .cO0trRuLfzA-) :is(.cchAfQhDUvE-, ._6iY2YwtsQR0-) .kNeH7jZB5vg- {
   color: var(--se-text);
@@ -161,7 +170,8 @@ html.se-store :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) :is(.YmtQkHMBLzw-, .OEygWxUcrLo-
 }
 
 /* !important: Steam's own rules (js.css) set text-decoration at equal or higher weight; another
-   rule in this file sets display, font-size with !important */
+   rule in this file sets display, font-size with !important; the panel's tiles
+   ([data-se-p="button"], nav-panel.css) set background with !important, which hid the art */
 html.se-store :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) :is(.YmtQkHMBLzw-, .OEygWxUcrLo-) a.KKRHY2AccFo- {
   position: relative;
   flex: 1 1 140px;
@@ -175,7 +185,7 @@ html.se-store :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) :is(.YmtQkHMBLzw-, .OEygWxUcrLo-
   box-sizing: border-box;
   overflow: hidden;
   border-radius: var(--se-radius-sm);
-  background: var(--se-recent-art, none) center / cover no-repeat, var(--se-surface-2);
+  background: var(--se-recent-art, none) center / cover no-repeat, var(--se-surface-2) !important;
   box-shadow: var(--se-menu-ring);
   color: var(--se-text);
   font-size: var(--se-fs-sm) !important;
@@ -210,7 +220,7 @@ html.se-store :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) :is(.YmtQkHMBLzw-, .OEygWxUcrLo-
 /*
  * Top genres: art tiles with the label on a scrim, like the Categories menu. The tiles are
  * .fGs1iLkUXjA- (Steam: 63px, a tiny 10px white caps label centred at the bottom); the art
- * shows through brighter, under a bottom scrim, with the name in the theme's type.
+ * shows through brighter, under a scrim, with the name centred in the theme's type.
  */
 /* !important: another rule in this file sets gap with !important */
 html.se-store :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) :is(.-s4I8IVD21k-, .pHdGM3zPw30-) ._6udfJIcyaRc-,
@@ -224,9 +234,9 @@ html.se-store :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) .fGs1iLkUXjA-,
 html.se-store :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) .btPcx-NCU20- {
   box-sizing: border-box;
   height: 64px !important;
-  padding: 0 var(--se-space-4) var(--se-space-3) !important;
+  padding: 0 var(--se-space-4) !important;
   display: flex !important;
-  align-items: flex-end;
+  align-items: center;
   overflow: hidden;
   border-radius: var(--se-radius-md);
   background: var(--se-surface-2);
@@ -276,7 +286,7 @@ html.se-store :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) :is(.fGs1iLkUXjA-, .btPcx-NCU20-
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0;
-  text-align: left;
+  text-align: center;
   text-overflow: ellipsis;
   text-transform: none;
   text-decoration: none;
