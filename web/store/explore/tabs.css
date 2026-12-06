@@ -286,11 +286,11 @@ html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item > div[style
   display: none !important;
 }
 
-/* The "•••" options button: on the art's top-right corner. Art starts at 8 + 28 + 16px. */
+/* The "•••" options button: on the art's top-right corner. Art starts at 8 + 28 + 16px and is 152px wide. */
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .ds_options {
   position: absolute !important;
   top: 12px !important;
-  left: calc(52px + 152px - 30px) !important;
+  left: calc(52px + 152px - var(--se-corner-h) - 4px) !important; /* 4px in, as the flag on the other corner */
   right: auto !important;
   z-index: var(--se-z-raised-2);
   margin: 0 !important;
@@ -300,7 +300,6 @@ html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .ds_flag {
   top: 12px !important;
   left: 56px !important;
   z-index: var(--se-z-raised-2);
-  padding: var(--se-space-half) var(--se-space-2) !important;
 }
 
 /* A bucket heading's "Browse All" (span.right): the same pill, at the row's far end. */
@@ -411,32 +410,14 @@ html.se-store-explore:not(#se-none) #tab_preview_container .tab_title {
   text-overflow: ellipsis;
 }
 
-/* Reviews: the label muted, the verdict in its colour. */
+/* Reviews: only the shared review chip the summary holds (shared/review.js). */
+/* !important: margin, padding can come inline from Steam's markup or scripts */
 html.se-store-explore:not(#se-none) #tab_preview_container .tab_review_summary {
   display: flex;
-  align-items: baseline;
-  gap: var(--se-space-2);
   margin: 0 !important;
   padding: 0 !important;
   background: none !important;
-  color: var(--se-text-muted) !important;
-  font-size: var(--se-fs-sm) !important;
 }
-
-html.se-store-explore:not(#se-none) #tab_preview_container .tab_review_summary .title {
-  color: var(--se-text-faint) !important;
-  font-size: var(--se-fs-sm) !important;
-}
-
-html.se-store-explore:not(#se-none) #tab_preview_container .game_review_summary {
-  font-size: var(--se-fs-base) !important;
-  font-weight: 600;
-}
-
-html.se-store-explore:not(#se-none) #tab_preview_container .game_review_summary.positive { color: var(--se-review-positive) !important; }
-html.se-store-explore:not(#se-none) #tab_preview_container .game_review_summary.mixed { color: var(--se-gold) !important; }
-html.se-store-explore:not(#se-none) #tab_preview_container .game_review_summary.negative { color: var(--se-danger) !important; }
-html.se-store-explore:not(#se-none) #tab_preview_container .game_review_summary.no_reviews { color: var(--se-text-muted) !important; }
 
 /* Tags: the list rows' chips, as links. */
 html.se-store-explore:not(#se-none) #tab_preview_container .tags {

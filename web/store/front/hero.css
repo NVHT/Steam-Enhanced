@@ -51,8 +51,7 @@ html.se-store-front .home_pagecontent_ctn {
    web/store/shared/nav.css) set max-width, width with !important */
 html.se-store-front .home_pagecontent_ctn > div,
 html.se-store-front .home_page_content,
-html.se-store-front .personal_calendar_ctn,
-html.se-store-front .personal_calendar_background {
+html.se-store-front .personal_calendar_ctn {
   width: 100% !important;
   max-width: none !important;
 }
@@ -506,45 +505,12 @@ html.se-cinema-on.se-takeover .has_takeover .home_page_gutter {
   display: inline-flex;
   align-items: center;
   height: 22px;
-  padding: 0 var(--se-space-2);
+  padding: var(--se-chip-pad); /* the review chip's (shared/ui.css .se-review), so their text lines up */
   border-radius: var(--se-radius-sm);
   background: var(--se-gold-surface);
   color: var(--se-gold);
   font-size: var(--se-fs-sm);
 }
-
-.se-cinema .se-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--se-space-2);
-  height: var(--se-chip-h);
-  padding: var(--se-chip-pad);
-  border-radius: var(--se-radius-control);
-  background: var(--se-chip-bg);
-  font-size: var(--se-fs-sm);
-  color: var(--se-on-art);
-  white-space: nowrap;
-}
-
-.se-cinema .se-chip__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.se-cinema .se-chip__muted {
-  color: var(--se-text-muted);
-}
-
-.se-cinema .se-chip__muted::before {
-  content: "·";
-  margin-right: var(--se-space-2);
-}
-
-.se-cinema .se-chip--review.is-positive { color: var(--se-review-positive); }
-.se-cinema .se-chip--review.is-mixed { color: var(--se-gold); }
-.se-cinema .se-chip--review.is-negative { color: var(--se-danger); }
 
 /*
  * Screenshots: hover previews one as the hero art. Fixed-size 16:9 tiles; a slide with

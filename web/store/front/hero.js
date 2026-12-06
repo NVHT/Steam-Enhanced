@@ -337,13 +337,8 @@
 
     const renderReview = (slide) => {
       if (!slide.review) return null;
-      const tone = ['positive', 'mixed', 'negative'].find((name) => slide.review.classList.contains(name)) ?? 'neutral';
-      const count = slide.reviewCount.replace(/[()]/g, '').replace(/\s*Reviews?$/i, '');
-      return el('span', { class: `se-chip se-chip--review is-${tone}` }, [
-        el('span', { class: 'se-chip__dot', 'aria-hidden': 'true' }),
-        squash(slide.review.textContent),
-        count && el('span', { class: 'se-chip__muted', text: `${count} reviews` }),
-      ]);
+      const { chip, toneOf, countIn } = web.parts.review;
+      return chip({ tone: toneOf(slide.review), label: squash(slide.review.textContent), count: countIn(slide.reviewCount) });
     };
 
     const renderPrice = (node, price) => {

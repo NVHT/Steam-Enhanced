@@ -7,7 +7,7 @@
  *  - Toolbar: one card with the search field (and the theme's search glyph), Search as the
  *    accent pill and the sort picker; the "titles excluded" notice as a quiet card under it.
  *  - Each result as a card: the capsule rounded, the name over its platforms, then aligned
- *    columns for the release date, the review summary (a tone dot and its words) and the
+ *    columns for the release date, the review score (the shared review chip) and the
  *    shared price chip. Library / wishlist flags ride the capsule.
  *  - Filters as a column of cards: a small caps header with a chevron that turns as the block
  *    folds, check rows that light up on hover, the counts quiet at the end.
@@ -15,15 +15,15 @@
  * search.css is classic and server-rendered, so its classes are stable (SteamTracking
  * store/public/css/v6/search.css); rules use html.se-store-search:not(#se-none) for ID-level
  * weight over it. The shared looks (cards, field, pills, accent pill and chips, checkboxes,
- * menus, the price chip, flags) are shared/ui.css; search/page.js tags the prices and writes
- * each review summary's words.
+ * menus, the price chip, the review chip, flags) are shared/ui.css; search/page.js tags the
+ * prices and puts a review chip in each review summary.
  */
 
 html.se-store-search {
   --se-search-side: 22rem;
   --se-search-cap: 12rem;
   --se-search-col-date: 7.5em;
-  --se-search-col-review: 12em;
+  --se-search-col-review: 17em;
   --se-search-col-price: 11em;
 }
 
@@ -359,49 +359,18 @@ html.se-store-search:not(#se-none) .search_result_row .search_released {
   font: var(--se-type-small);
 }
 
-/* Review summary: a tone dot, then its words (written by search/page.js from Steam's tooltip). */
+/* Review summary: the shared review chip search/page.js puts in it (shared/ui.css .se-review). */
 html.se-store-search:not(#se-none) .search_result_row .search_reviewscore {
   grid-area: review;
   overflow: hidden;
 }
 
 html.se-store-search:not(#se-none) .search_result_row .search_review_summary {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--se-space-2);
+  display: flex;
   max-width: 100%;
   width: auto;
   height: auto;
   background: none;
-  color: var(--se-text-dim);
-  font: var(--se-type-small);
-  white-space: nowrap;
-}
-
-html.se-store-search:not(#se-none) .search_result_row .search_review_summary::before {
-  content: "";
-  flex: none;
-  width: var(--se-space-2);
-  height: var(--se-space-2);
-  border-radius: 50%;
-  background: var(--se-text-faint);
-}
-
-html.se-store-search:not(#se-none) .search_result_row .search_review_summary.positive::before {
-  background: var(--se-review-positive);
-}
-
-html.se-store-search:not(#se-none) .search_result_row .search_review_summary.mixed::before {
-  background: var(--se-warning);
-}
-
-html.se-store-search:not(#se-none) .search_result_row .search_review_summary.negative::before {
-  background: var(--se-danger);
-}
-
-html.se-store-search:not(#se-none) .search_result_row .se-search-review {
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 html.se-store-search:not(#se-none) .search_result_row .search_price_discount_combined {
@@ -428,7 +397,7 @@ html.se-store-search:not(#se-none) .search_result_row .ds_flag {
 html.se-store-search:not(#se-none) .search_result_row .ds_options,
 html.se-store-search:not(#se-none) .search_result_row:hover > .ds_options {
   top: calc(var(--se-space-2) + var(--se-space-2));
-  inset-inline: calc(var(--se-space-2) + var(--se-search-cap) - var(--se-hit) - var(--se-space-2)) auto;
+  inset-inline: calc(var(--se-space-2) + var(--se-search-cap) - var(--se-corner-h) - var(--se-space-2)) auto;
 }
 
 /* ---------- Filters ---------- */
@@ -629,7 +598,7 @@ html.se-store-search:not(#se-none) #additional_search_options #deck_compat_learn
   transform: scale(var(--se-press-scale));
 }
 
-/* ---------- Narrow results column: the review words go, the dot stays ---------- */
+/* ---------- Narrow results column: the review count goes, its words stay ---------- */
 
 @container (width < 760px) {
   html.se-store-search:not(#se-none) .search_result_row .responsive_search_name_combined {
@@ -639,7 +608,7 @@ html.se-store-search:not(#se-none) #additional_search_options #deck_compat_learn
       "platforms date   price";
   }
 
-  html.se-store-search:not(#se-none) .search_result_row .se-search-review {
+  html.se-store-search:not(#se-none) .search_result_row .se-review__count {
     display: none;
   }
 }

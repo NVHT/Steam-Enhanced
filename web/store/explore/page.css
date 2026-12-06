@@ -558,7 +558,6 @@ html.se-store-explore:not(#se-none) .bucket .store_capsule .ds_flag {
   right: 10px !important;
   left: auto !important;
   z-index: var(--se-z-raised-3);
-  padding: var(--se-space-1) var(--se-space-2) !important;
 }
 
 /* The "•••" options button: on the art's top-left corner instead of a strip under it. */
