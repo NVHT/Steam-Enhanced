@@ -1143,9 +1143,7 @@ window.__seI18n?.add(
  "Request failed": "요청 실패",
  "Reset": "초기화",
  "Reset all settings": "모든 설정 초기화",
- "Reset settings": "설정 초기화",
  "Reset this page": "이 페이지 초기화",
- "Reset your theme settings?": "테마 설정을 초기화할까요?",
  "Reset {n} setting?": {
   "other": "설정 {n}개를 초기화할까요?"
  },
@@ -1238,7 +1236,6 @@ window.__seI18n?.add(
  "Setting groups": "설정 그룹",
  "Settings": "설정",
  "Settings open in": "설정 열기 위치",
- "Settings reset": "설정 초기화됨",
  "Shadowed": "그림자",
  "Share": "공유",
  "Share and report": "공유 및 신고",
@@ -1494,7 +1491,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "이 게시물은 여기에 텍스트가 없습니다. Steam에서 열어 읽으세요.",
  "This session": "이번 세션",
  "This source has no lines yet.": "이 출처에는 아직 내용이 없습니다.",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "이 업데이트는 기본 설정에서 가장 잘 작동합니다. 홈, 도크 및 다른 선택은 유지됩니다.",
  "Thumbnails": "미리 보기 이미지",
  "Tighter rows in the list and chats": "목록과 채팅의 행 간격 좁게",
  "Time": "시간",

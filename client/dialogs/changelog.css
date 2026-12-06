@@ -70,40 +70,6 @@
   font: var(--se-type-body-lg);
 }
 
-/* The reset this update recommends: a card under the summary, its button at the end */
-.se-chlog-reset {
-  display: flex;
-  align-items: center;
-  gap: var(--se-space-4);
-  margin-top: var(--se-space-4);
-  padding: var(--se-space-3) var(--se-space-4);
-  border-radius: var(--se-radius-md);
-  background: var(--se-surface-2);
-}
-
-.se-chlog-reset-text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--se-space-1);
-  min-width: 0;
-  color: var(--se-text-dim);
-  font: var(--se-type-body);
-}
-
-.se-chlog-reset-text strong {
-  color: var(--se-text-strong);
-}
-
-.se-chlog-reset-btn {
-  flex: none;
-}
-
-.se-chlog-reset-btn:disabled {
-  color: var(--se-text-muted);
-  pointer-events: none; /* done: no hover or press */
-}
-
 .se-chlog-group {
   margin-top: var(--se-space-4);
 }

@@ -1143,9 +1143,7 @@ window.__seI18n?.add(
  "Request failed": "Permintaan gagal",
  "Reset": "Atur ulang",
  "Reset all settings": "Atur ulang semua pengaturan",
- "Reset settings": "Atur ulang pengaturan",
  "Reset this page": "Atur ulang halaman ini",
- "Reset your theme settings?": "Atur ulang pengaturan tema Anda?",
  "Reset {n} setting?": {
   "other": "Atur ulang {n} pengaturan?"
  },
@@ -1238,7 +1236,6 @@ window.__seI18n?.add(
  "Setting groups": "Grup pengaturan",
  "Settings": "Pengaturan",
  "Settings open in": "Pengaturan terbuka di",
- "Settings reset": "Pengaturan diatur ulang",
  "Shadowed": "Berbayang",
  "Share": "Bagikan",
  "Share and report": "Bagikan dan laporkan",
@@ -1494,7 +1491,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "Postingan ini tidak memiliki teks di sini. Buka di Steam untuk membacanya.",
  "This session": "Sesi ini",
  "This source has no lines yet.": "Sumber ini belum memiliki baris.",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "Pembaruan ini paling baik dari pengaturan bawaan. Beranda, dok, dan pilihan Anda yang lain tetap.",
  "Thumbnails": "Gambar mini",
  "Tighter rows in the list and chats": "Baris lebih rapat di daftar dan obrolan",
  "Time": "Waktu",

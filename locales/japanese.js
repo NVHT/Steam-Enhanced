@@ -1143,9 +1143,7 @@ window.__seI18n?.add(
  "Request failed": "リクエストに失敗しました",
  "Reset": "リセット",
  "Reset all settings": "すべての設定をリセット",
- "Reset settings": "設定をリセット",
  "Reset this page": "このページをリセット",
- "Reset your theme settings?": "テーマの設定をリセットしますか？",
  "Reset {n} setting?": {
   "other": "{n}件の設定をリセットしますか？"
  },
@@ -1238,7 +1236,6 @@ window.__seI18n?.add(
  "Setting groups": "設定グループ",
  "Settings": "設定",
  "Settings open in": "設定を開く場所",
- "Settings reset": "設定をリセットしました",
  "Shadowed": "影付き",
  "Share": "共有",
  "Share and report": "共有と報告",
@@ -1494,7 +1491,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "この投稿にはここで表示できるテキストがありません。Steamで開いて読んでください。",
  "This session": "このセッション",
  "This source has no lines yet.": "このソースにはまだ行がありません。",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "このアップデートはデフォルト設定で最適に動作します。ホーム、ドック、その他の選択は維持されます。",
  "Thumbnails": "サムネイル",
  "Tighter rows in the list and chats": "リストとチャットの行間を詰める",
  "Time": "時間",

@@ -1143,9 +1143,7 @@ window.__seI18n?.add(
  "Request failed": "请求失败",
  "Reset": "重置",
  "Reset all settings": "重置所有设置",
- "Reset settings": "重置设置",
  "Reset this page": "重置此页面",
- "Reset your theme settings?": "要重置你的主题设置吗？",
  "Reset {n} setting?": {
   "other": "要重置 {n} 项设置吗？"
  },
@@ -1238,7 +1236,6 @@ window.__seI18n?.add(
  "Setting groups": "设置分组",
  "Settings": "设置",
  "Settings open in": "设置打开于",
- "Settings reset": "设置已重置",
  "Shadowed": "带阴影",
  "Share": "分享",
  "Share and report": "分享和举报",
@@ -1494,7 +1491,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "此帖子在此处没有文字。请在 Steam 中打开阅读。",
  "This session": "本次会话",
  "This source has no lines yet.": "此来源暂无内容。",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "此更新在默认设置下效果最佳。主页、停靠栏和你的其他选择会保留。",
  "Thumbnails": "缩略图",
  "Tighter rows in the list and chats": "列表和聊天中的行更紧凑",
  "Time": "时间",

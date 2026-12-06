@@ -1143,9 +1143,7 @@ window.__seI18n?.add(
  "Request failed": "คำขอล้มเหลว",
  "Reset": "รีเซ็ต",
  "Reset all settings": "รีเซ็ตการตั้งค่าทั้งหมด",
- "Reset settings": "รีเซ็ตการตั้งค่า",
  "Reset this page": "รีเซ็ตหน้านี้",
- "Reset your theme settings?": "รีเซ็ตการตั้งค่าธีมของคุณไหม?",
  "Reset {n} setting?": {
   "other": "รีเซ็ตการตั้งค่า {n} รายการไหม?"
  },
@@ -1238,7 +1236,6 @@ window.__seI18n?.add(
  "Setting groups": "กลุ่มการตั้งค่า",
  "Settings": "การตั้งค่า",
  "Settings open in": "การตั้งค่าเปิดใน",
- "Settings reset": "รีเซ็ตการตั้งค่าแล้ว",
  "Shadowed": "มีเงา",
  "Share": "แชร์",
  "Share and report": "แชร์และรายงาน",
@@ -1494,7 +1491,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "โพสต์นี้ไม่มีข้อความที่นี่ เปิดใน Steam เพื่ออ่าน",
  "This session": "เซสชันนี้",
  "This source has no lines yet.": "แหล่งนี้ยังไม่มีบรรทัด",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "อัปเดตนี้ทำงานได้ดีที่สุดเมื่อใช้ค่าเริ่มต้น หน้าหลัก ด็อก และตัวเลือกอื่นของคุณจะยังคงอยู่",
  "Thumbnails": "ภาพย่อ",
  "Tighter rows in the list and chats": "แถวที่แน่นขึ้นในรายการและแชท",
  "Time": "เวลา",

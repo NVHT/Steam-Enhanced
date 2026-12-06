@@ -1151,9 +1151,7 @@ window.__seI18n?.add(
  "Request failed": "A kérés sikertelen",
  "Reset": "Visszaállítás",
  "Reset all settings": "Minden beállítás visszaállítása",
- "Reset settings": "Beállítások visszaállítása",
  "Reset this page": "Az oldal visszaállítása",
- "Reset your theme settings?": "Visszaállítod a téma beállításait?",
  "Reset {n} setting?": {
   "one": "Visszaállítasz {n} beállítást?",
   "other": "Visszaállítasz {n} beállítást?"
@@ -1248,7 +1246,6 @@ window.__seI18n?.add(
  "Setting groups": "Beállításcsoportok",
  "Settings": "Beállítások",
  "Settings open in": "A beállítások itt nyílnak meg",
- "Settings reset": "Beállítások visszaállítva",
  "Shadowed": "Árnyékolt",
  "Share": "Megosztás",
  "Share and report": "Megosztás és jelentés",
@@ -1510,7 +1507,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "Ennek a bejegyzésnek itt nincs szövege. Nyisd meg a Steamben, hogy elolvasd.",
  "This session": "Ez a munkamenet",
  "This source has no lines yet.": "Ennek a forrásnak még nincsenek sorai.",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "Ez a frissítés az alapértelmezésekkel működik a legjobban. A Kezdőlap, a dokk és a többi választásod megmarad.",
  "Thumbnails": "Bélyegképek",
  "Tighter rows in the list and chats": "Szorosabb sorok a listában és a csevegésekben",
  "Time": "Idő",

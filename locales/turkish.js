@@ -1151,9 +1151,7 @@ window.__seI18n?.add(
  "Request failed": "İstek başarısız",
  "Reset": "Sıfırla",
  "Reset all settings": "Tüm ayarları sıfırla",
- "Reset settings": "Ayarları sıfırla",
  "Reset this page": "Bu sayfayı sıfırla",
- "Reset your theme settings?": "Tema ayarların sıfırlansın mı?",
  "Reset {n} setting?": {
   "one": "{n} ayar sıfırlansın mı?",
   "other": "{n} ayar sıfırlansın mı?"
@@ -1248,7 +1246,6 @@ window.__seI18n?.add(
  "Setting groups": "Ayar grupları",
  "Settings": "Ayarlar",
  "Settings open in": "Ayarlar şurada açılır",
- "Settings reset": "Ayarlar sıfırlandı",
  "Shadowed": "Gölgeli",
  "Share": "Paylaş",
  "Share and report": "Paylaş ve bildir",
@@ -1510,7 +1507,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "Bu gönderinin burada metni yok. Okumak için Steam'de aç.",
  "This session": "Bu oturum",
  "This source has no lines yet.": "Bu kaynağın henüz satırı yok.",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "Bu güncelleme en iyi varsayılanlarla çalışır. Ana Sayfa, panel ve diğer seçimlerin korunur.",
  "Thumbnails": "Küçük resimler",
  "Tighter rows in the list and chats": "Listede ve sohbetlerde daha sıkı satırlar",
  "Time": "Süre",

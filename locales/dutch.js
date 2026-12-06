@@ -1151,9 +1151,7 @@ window.__seI18n?.add(
  "Request failed": "Verzoek mislukt",
  "Reset": "Resetten",
  "Reset all settings": "Alle instellingen resetten",
- "Reset settings": "Instellingen resetten",
  "Reset this page": "Deze pagina resetten",
- "Reset your theme settings?": "Je thema-instellingen resetten?",
  "Reset {n} setting?": {
   "one": "{n} instelling resetten?",
   "other": "{n} instellingen resetten?"
@@ -1248,7 +1246,6 @@ window.__seI18n?.add(
  "Setting groups": "Instellingsgroepen",
  "Settings": "Instellingen",
  "Settings open in": "Instellingen openen in",
- "Settings reset": "Instellingen gereset",
  "Shadowed": "Met schaduw",
  "Share": "Delen",
  "Share and report": "Delen en rapporteren",
@@ -1510,7 +1507,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "Dit bericht heeft hier geen tekst. Open in Steam om het te lezen.",
  "This session": "Deze sessie",
  "This source has no lines yet.": "Deze bron heeft nog geen regels.",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "Deze update werkt het best vanaf de standaardinstellingen. Home, het dock en je andere keuzes blijven.",
  "Thumbnails": "Miniaturen",
  "Tighter rows in the list and chats": "Strakkere rijen in de lijst en chats",
  "Time": "Tijd",

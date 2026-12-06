@@ -1143,9 +1143,7 @@ window.__seI18n?.add(
  "Request failed": "請求失敗",
  "Reset": "重設",
  "Reset all settings": "重設所有設定",
- "Reset settings": "重設設定",
  "Reset this page": "重設此頁面",
- "Reset your theme settings?": "要重設你的主題設定嗎？",
  "Reset {n} setting?": {
   "other": "要重設 {n} 項設定嗎？"
  },
@@ -1238,7 +1236,6 @@ window.__seI18n?.add(
  "Setting groups": "設定群組",
  "Settings": "設定",
  "Settings open in": "設定開啟於",
- "Settings reset": "已重設設定",
  "Shadowed": "有陰影",
  "Share": "分享",
  "Share and report": "分享與檢舉",
@@ -1494,7 +1491,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "此貼文在此處沒有文字。請在 Steam 中開啟閱讀。",
  "This session": "此工作階段",
  "This source has no lines yet.": "此來源尚無內容。",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "此更新以預設值運作最佳。首頁、停靠欄與你的其他選擇會保留。",
  "Thumbnails": "縮圖",
  "Tighter rows in the list and chats": "清單與聊天中的列更緊密",
  "Time": "時間",

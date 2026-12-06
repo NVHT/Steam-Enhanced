@@ -1151,9 +1151,7 @@ window.__seI18n?.add(
  "Request failed": "Anmodning mislykkedes",
  "Reset": "Nulstil",
  "Reset all settings": "Nulstil alle indstillinger",
- "Reset settings": "Nulstil indstillinger",
  "Reset this page": "Nulstil denne side",
- "Reset your theme settings?": "Nulstil dine temaindstillinger?",
  "Reset {n} setting?": {
   "one": "Nulstil {n} indstilling?",
   "other": "Nulstil {n} indstillinger?"
@@ -1248,7 +1246,6 @@ window.__seI18n?.add(
  "Setting groups": "Indstillingsgrupper",
  "Settings": "Indstillinger",
  "Settings open in": "Indstillinger åbner i",
- "Settings reset": "Indstillinger nulstillet",
  "Shadowed": "Med skygge",
  "Share": "Del",
  "Share and report": "Del og rapportér",
@@ -1510,7 +1507,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "Dette opslag har ingen tekst her. Åbn i Steam for at læse det.",
  "This session": "Denne session",
  "This source has no lines yet.": "Denne kilde har ingen linjer endnu.",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "Denne opdatering fungerer bedst fra standarderne. Hjem, docken og dine andre valg bliver.",
  "Thumbnails": "Miniaturer",
  "Tighter rows in the list and chats": "Tættere rækker i listen og chats",
  "Time": "Tid",

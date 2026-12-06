@@ -1151,9 +1151,7 @@ window.__seI18n?.add(
  "Request failed": "Το αίτημα απέτυχε",
  "Reset": "Επαναφορά",
  "Reset all settings": "Επαναφορά όλων των ρυθμίσεων",
- "Reset settings": "Επαναφορά ρυθμίσεων",
  "Reset this page": "Επαναφορά αυτής της σελίδας",
- "Reset your theme settings?": "Επαναφορά των ρυθμίσεων του θέματος;",
  "Reset {n} setting?": {
   "one": "Επαναφορά {n} ρύθμισης;",
   "other": "Επαναφορά {n} ρυθμίσεων;"
@@ -1248,7 +1246,6 @@ window.__seI18n?.add(
  "Setting groups": "Ομάδες ρυθμίσεων",
  "Settings": "Ρυθμίσεις",
  "Settings open in": "Οι ρυθμίσεις ανοίγουν σε",
- "Settings reset": "Επαναφορά ρυθμίσεων",
  "Shadowed": "Με σκιά",
  "Share": "Κοινοποίηση",
  "Share and report": "Κοινοποίηση και αναφορά",
@@ -1510,7 +1507,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "Αυτή η ανάρτηση δεν έχει κείμενο εδώ. Ανοίξτε την στο Steam για να τη διαβάσετε.",
  "This session": "Αυτή η συνεδρία",
  "This source has no lines yet.": "Αυτή η πηγή δεν έχει ακόμα γραμμές.",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "Αυτή η ενημέρωση λειτουργεί καλύτερα με τις προεπιλογές. Η Αρχική, η βάση και οι άλλες επιλογές σας μένουν.",
  "Thumbnails": "Μικρογραφίες",
  "Tighter rows in the list and chats": "Πιο σφιχτές γραμμές στη λίστα και στις συνομιλίες",
  "Time": "Χρόνος",

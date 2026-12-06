@@ -6,17 +6,12 @@
  * and Got it. Opens by itself once after the theme updates to a new version (localStorage
  * se-changelog-seen; a first install only notes the version), once the window shows (the
  * startup cover and the splash gone), and from Theme settings' version line
- * (window.__seChangelog.open()). An update that raises RESET_ASK also recommends resetting Theme
- * settings to their defaults (a card under the summary, its Reset settings button; never forced),
- * once, to a user with any setting changed, opening the dialog for them first install or not.
+ * (window.__seChangelog.open()).
  */
 ((SE) => {
   window.__seChangelog?.destroy();
   const { t } = SE;
   const SEEN = 'se-changelog-seen';
-  // Raise to recommend the reset again with an update (se-settings-reset-asked keeps the last asked)
-  const RESET_ASK = 1;
-  const ASKED = 'se-settings-reset-asked';
   const FULL = 'https://github.com/NVHT/Steam-Enhanced/blob/main/CHANGELOG.md';
   const FILE = document.currentScript?.src ? new URL('../../CHANGELOG.md', document.currentScript.src).href : null;
 
@@ -82,10 +77,6 @@
 
     const body = make('div', 'se-chlog-body');
     if (entry.summary) body.append(make('p', 'se-chlog-summary', entry.summary));
-    if (resetDue()) {
-      asked();
-      body.append(resetCard());
-    }
     for (const group of entry.groups) {
       const section = make('section', 'se-chlog-group');
       const list = make('ul', 'se-chlog-list');
@@ -113,26 +104,6 @@
     ok.focus({ preventScroll: true });
   }
 
-  // The reset recommended: Theme settings back to their defaults on a press, Home's panels and the
-  // rest kept
-  function resetCard() {
-    const card = SE.el('div', 'se-chlog-reset');
-    const text = SE.el('div', 'se-chlog-reset-text');
-    text.append(
-      SE.el('strong', '', t('Reset your theme settings?')),
-      SE.el('span', '', t('This update works best from the defaults. Home, the dock and your other choices stay.')),
-    );
-    const button = SE.el('button', 'se-chlog-full se-chlog-reset-btn', t('Reset settings'));
-    button.type = 'button';
-    button.addEventListener('click', () => {
-      SE.settings?.reset(SE.settings.changedKeys());
-      button.textContent = t('Settings reset');
-      button.disabled = true;
-    });
-    card.append(text, button);
-    return card;
-  }
-
   let open = null; // the dialog on screen
   function show() {
     if (open) return true;
@@ -157,18 +128,6 @@
       return null; /* storage refused: treated as a first install, nothing shown */
     }
   };
-  const resetDue = () => {
-    try {
-      return Number(localStorage.getItem(ASKED)) < RESET_ASK && (SE.settings?.changedKeys?.() || []).length > 0;
-    } catch {
-      return false; /* storage refused: nothing recommended */
-    }
-  };
-  const asked = () => {
-    try {
-      localStorage.setItem(ASKED, String(RESET_ASK));
-    } catch { /* storage refused: recommended again next time */ }
-  };
   const note = (version) => {
     try {
       localStorage.setItem(SEEN, version);
@@ -184,10 +143,9 @@
   SE.themeVersion?.().then((version) => {
     if (!version || !alive) return;
     const last = seen();
-    const reset = resetDue();
-    if (last === version && !reset) return;
+    if (last === version) return;
     note(version);
-    if (!last && !reset) return; // a first install: nothing changed for this user
+    if (!last) return; // a first install: nothing changed for this user
     const go = () => {
       watcher?.disconnect();
       watcher = null;

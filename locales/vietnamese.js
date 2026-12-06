@@ -1143,9 +1143,7 @@ window.__seI18n?.add(
  "Request failed": "Yêu cầu thất bại",
  "Reset": "Đặt lại",
  "Reset all settings": "Đặt lại mọi cài đặt",
- "Reset settings": "Đặt lại cài đặt",
  "Reset this page": "Đặt lại trang này",
- "Reset your theme settings?": "Đặt lại cài đặt giao diện?",
  "Reset {n} setting?": {
   "other": "Đặt lại {n} cài đặt?"
  },
@@ -1238,7 +1236,6 @@ window.__seI18n?.add(
  "Setting groups": "Nhóm cài đặt",
  "Settings": "Cài đặt",
  "Settings open in": "Cài đặt mở trong",
- "Settings reset": "Đã đặt lại cài đặt",
  "Shadowed": "Có bóng",
  "Share": "Chia sẻ",
  "Share and report": "Chia sẻ và báo cáo",
@@ -1494,7 +1491,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "Bài đăng này không có nội dung ở đây. Mở trong Steam để đọc.",
  "This session": "Phiên này",
  "This source has no lines yet.": "Nguồn này chưa có dòng nào.",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "Bản cập nhật này hoạt động tốt nhất với mặc định. Trang chủ, thanh bạn bè và các lựa chọn khác vẫn được giữ.",
  "Thumbnails": "Ảnh thu nhỏ",
  "Tighter rows in the list and chats": "Hàng sát hơn trong danh sách và trò chuyện",
  "Time": "Thời gian",

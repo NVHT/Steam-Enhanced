@@ -1151,9 +1151,7 @@ window.__seI18n?.add(
  "Request failed": "O pedido falhou",
  "Reset": "Repor",
  "Reset all settings": "Repor todas as definições",
- "Reset settings": "Repor definições",
  "Reset this page": "Repor esta página",
- "Reset your theme settings?": "Repor as definições do tema?",
  "Reset {n} setting?": {
   "one": "Repor {n} definição?",
   "other": "Repor {n} definições?"
@@ -1248,7 +1246,6 @@ window.__seI18n?.add(
  "Setting groups": "Grupos de definições",
  "Settings": "Definições",
  "Settings open in": "As definições abrem em",
- "Settings reset": "Definições repostas",
  "Shadowed": "Com sombra",
  "Share": "Partilhar",
  "Share and report": "Partilhar e denunciar",
@@ -1510,7 +1507,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "Esta publicação não tem texto aqui. Abre no Steam para a ler.",
  "This session": "Esta sessão",
  "This source has no lines yet.": "Esta fonte ainda não tem linhas.",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "Esta atualização funciona melhor a partir das predefinições. O Início, a doca e as tuas outras escolhas ficam.",
  "Thumbnails": "Miniaturas",
  "Tighter rows in the list and chats": "Linhas mais compactas na lista e nas conversas",
  "Time": "Tempo",

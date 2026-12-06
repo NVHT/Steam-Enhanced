@@ -1151,9 +1151,7 @@ window.__seI18n?.add(
  "Request failed": "Заявката е неуспешна",
  "Reset": "Нулиране",
  "Reset all settings": "Нулиране на всички настройки",
- "Reset settings": "Нулиране на настройките",
  "Reset this page": "Нулиране на тази страница",
- "Reset your theme settings?": "Да се нулират ли настройките на темата?",
  "Reset {n} setting?": {
   "one": "Да се нулира ли {n} настройка?",
   "other": "Да се нулират ли {n} настройки?"
@@ -1248,7 +1246,6 @@ window.__seI18n?.add(
  "Setting groups": "Групи настройки",
  "Settings": "Настройки",
  "Settings open in": "Настройките се отварят в",
- "Settings reset": "Нулиране на настройките",
  "Shadowed": "Със сянка",
  "Share": "Сподели",
  "Share and report": "Споделяне и докладване",
@@ -1510,7 +1507,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "Тази публикация няма текст тук. Отворете я в Steam, за да я прочетете.",
  "This session": "Тази сесия",
  "This source has no lines yet.": "Този източник още няма редове.",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "Това обновление работи най-добре с настройките по подразбиране. Начало, панелът и другите ви избори остават.",
  "Thumbnails": "Миниатюри",
  "Tighter rows in the list and chats": "По-сбити редове в списъка и чатовете",
  "Time": "Време",

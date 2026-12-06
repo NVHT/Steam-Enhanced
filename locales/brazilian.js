@@ -1151,9 +1151,7 @@ window.__seI18n?.add(
  "Request failed": "Falha na solicitação",
  "Reset": "Redefinir",
  "Reset all settings": "Redefinir todas as configurações",
- "Reset settings": "Redefinir configurações",
  "Reset this page": "Redefinir esta página",
- "Reset your theme settings?": "Redefinir as configurações do tema?",
  "Reset {n} setting?": {
   "one": "Redefinir {n} configuração?",
   "other": "Redefinir {n} configurações?"
@@ -1248,7 +1246,6 @@ window.__seI18n?.add(
  "Setting groups": "Grupos de configurações",
  "Settings": "Configurações",
  "Settings open in": "Configurações abrem em",
- "Settings reset": "Configurações redefinidas",
  "Shadowed": "Com sombra",
  "Share": "Compartilhar",
  "Share and report": "Compartilhar e denunciar",
@@ -1510,7 +1507,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "Esta publicação não tem texto aqui. Abra na Steam para lê-la.",
  "This session": "Esta sessão",
  "This source has no lines yet.": "Esta fonte ainda não tem linhas.",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "Esta atualização funciona melhor a partir dos padrões. O Início, o painel e as suas outras escolhas ficam.",
  "Thumbnails": "Miniaturas",
  "Tighter rows in the list and chats": "Linhas mais justas na lista e nos chats",
  "Time": "Hora",

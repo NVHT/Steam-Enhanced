@@ -1151,9 +1151,7 @@ window.__seI18n?.add(
  "Request failed": "Pyyntö epäonnistui",
  "Reset": "Palauta",
  "Reset all settings": "Palauta kaikki asetukset",
- "Reset settings": "Palauta asetukset",
  "Reset this page": "Palauta tämä sivu",
- "Reset your theme settings?": "Palautetaanko teeman asetukset?",
  "Reset {n} setting?": {
   "one": "Palautetaanko {n} asetus?",
   "other": "Palautetaanko {n} asetusta?"
@@ -1248,7 +1246,6 @@ window.__seI18n?.add(
  "Setting groups": "Asetusryhmät",
  "Settings": "Asetukset",
  "Settings open in": "Asetukset avautuvat",
- "Settings reset": "Asetukset palautettu",
  "Shadowed": "Varjostettu",
  "Share": "Jaa",
  "Share and report": "Jaa ja ilmoita",
@@ -1510,7 +1507,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "Tällä julkaisulla ei ole tekstiä täällä. Avaa Steamissa lukeaksesi sen.",
  "This session": "Tämä istunto",
  "This source has no lines yet.": "Tässä lähteessä ei ole vielä rivejä.",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "Tämä päivitys toimii parhaiten oletusasetuksista. Koti, telakka ja muut valintasi säilyvät.",
  "Thumbnails": "Pikkukuvat",
  "Tighter rows in the list and chats": "Tiiviimmät rivit listassa ja keskusteluissa",
  "Time": "Aika",

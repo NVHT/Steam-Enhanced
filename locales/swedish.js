@@ -1151,9 +1151,7 @@ window.__seI18n?.add(
  "Request failed": "Begäran misslyckades",
  "Reset": "Återställ",
  "Reset all settings": "Återställ alla inställningar",
- "Reset settings": "Återställ inställningar",
  "Reset this page": "Återställ den här sidan",
- "Reset your theme settings?": "Återställa dina temainställningar?",
  "Reset {n} setting?": {
   "one": "Återställa {n} inställning?",
   "other": "Återställa {n} inställningar?"
@@ -1248,7 +1246,6 @@ window.__seI18n?.add(
  "Setting groups": "Inställningsgrupper",
  "Settings": "Inställningar",
  "Settings open in": "Inställningar öppnas i",
- "Settings reset": "Inställningar återställda",
  "Shadowed": "Skuggad",
  "Share": "Dela",
  "Share and report": "Dela och rapportera",
@@ -1510,7 +1507,6 @@ window.__seI18n?.add(
  "This post has no text here. Open in Steam to read it.": "Det här inlägget har ingen text här. Öppna i Steam för att läsa det.",
  "This session": "Den här sessionen",
  "This source has no lines yet.": "Den här källan har inga rader ännu.",
- "This update works best from the defaults. Home, the dock and your other choices stay.": "Den här uppdateringen fungerar bäst från standardinställningarna. Hem, dockan och dina andra val behålls.",
  "Thumbnails": "Miniatyrer",
  "Tighter rows in the list and chats": "Tätare rader i listan och chattarna",
  "Time": "Tid",
