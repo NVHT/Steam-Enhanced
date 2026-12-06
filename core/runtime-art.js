@@ -107,13 +107,57 @@
   const urlList = (list) => (Array.isArray(list) ? list.filter((url) => typeof url === 'string' && url) : []);
   const STORE_ART = 'https://shared.steamstatic.com/store_item_assets/steam/apps';
 
+  /*
+   * A window that can't reach Steam's art lists (a game's overlay: no window it can read has
+   * found libraryArt) knows a game's hero only by its bare name, a live-service game's past
+   * season. The Store's API names the current file (its hashed path): asked once per game per
+   * window, kept a week in localStorage for every window, and this window's bare heroes of the
+   * game swap to it once it answers (refreshArt).
+   */
+  const STORE_HERO_KEY = 'se-store-hero';
+  const STORE_HERO_MS = 7 * 864e5;
+  const STORE_HERO_MOST = 100; // games kept
+  const storeHeroes = (() => {
+    try {
+      return JSON.parse(localStorage.getItem(STORE_HERO_KEY)) || {};
+    } catch {
+      return {}; /* storage refused or unreadable: asked afresh */
+    }
+  })();
+  const heroAsked = new Set();
+  const storeHero = (appid) => {
+    const hit = storeHeroes[appid];
+    if ((hit && Date.now() - hit.at < STORE_HERO_MS) || heroAsked.has(appid)) return hit?.url || '';
+    heroAsked.add(appid);
+    // GetItems answers nothing without a country and the Steam realm; any country has the same art
+    const input = { ids: [{ appid }], context: { country_code: 'US', steam_realm: 1 }, data_request: { include_assets: true } };
+    fetch(`https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=${encodeURIComponent(JSON.stringify(input))}`, { credentials: 'omit' })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        const assets = data?.response?.store_items?.[0]?.assets;
+        if (!assets?.library_hero || !assets.asset_url_format) return;
+        const url = `https://shared.steamstatic.com/store_item_assets/${assets.asset_url_format.replace('${FILENAME}', assets.library_hero)}`;
+        storeHeroes[appid] = { at: Date.now(), url };
+        for (const old of Object.keys(storeHeroes).sort((a, b) => storeHeroes[b].at - storeHeroes[a].at).slice(STORE_HERO_MOST)) delete storeHeroes[old];
+        try {
+          localStorage.setItem(STORE_HERO_KEY, JSON.stringify(storeHeroes));
+        } catch { /* storage refused (full or blocked): kept in memory only */ }
+        refreshArt(appid);
+      })
+      .catch(() => { /* the Store didn't answer: the bare names stay */ });
+    return hit?.url || '';
+  };
+
   // Hero art for an app: Steam's list, the user's custom hero, the local copy, then the CDN (header last).
   const heroURLs = (appid, store) => {
     if (!appid) return [];
     const { appStore, app } = overviewOf(appid, store);
     refreshOnDetails(app);
     const urls = app ? urlList(run(() => libraryArt({ scan: false })?.GetHeroImages(app)?.rgHeroImages)) : [];
+    // No Steam list in this window: the Store's current file goes before the bare names
+    const current = !urls.length && !isShortcut(app) ? storeHero(Number(appid)) : '';
     if (app?.rt_custom_image_mtime) urls.push(...urlList(run(() => appStore.GetCustomHeroImageURLs(app))));
+    if (current) urls.push(current);
     urls.push(
       `/assets/${appid}/library_hero.jpg`,
       `${STORE_ART}/${appid}/library_hero.jpg`,
