@@ -79,12 +79,15 @@
       const words = summary.firstElementChild;
       if (!words?.classList.contains(NEWER_WORDS)) return;
       const own = summary.querySelector(':scope > .se-review');
-      const label = squash(words.querySelector(NEWER_LABEL)?.textContent ?? '');
+      const count = words.querySelector(NEWER_COUNT);
+      // Its label element, else the row's own words but the count (a card whose label has no class of its own)
+      const label = squash(words.querySelector(NEWER_LABEL)?.textContent
+        ?? [...words.childNodes].filter((node) => node !== count).map((node) => node.textContent).join(' '));
       if (!label) return;
       const tone = newerTone(words);
       const key = `${tone}|${label}`;
       if (own?.getAttribute('data-se-review-key') === key) return;
-      const next = chip({ tone, label, count: countIn(words.querySelector(NEWER_COUNT)?.textContent) });
+      const next = chip({ tone, label, count: countIn(count?.textContent) });
       next.setAttribute('data-se-review-key', key);
       if (own) own.replaceWith(next);
       else summary.append(next);

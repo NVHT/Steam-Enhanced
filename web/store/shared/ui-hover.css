@@ -153,14 +153,25 @@ html.se-store:not(#se-none) .tWdu3iqQbcE- .paMIcy5ZYKQ- {
   display: none;
 }
 
-/* The row it shared with the price: drawn up over the screenshot's foot, the price at its end (as
-   on the capsules), not a strip of its own under the screenshot */
+/* The row it shared with the price: no height of its own, at the screenshot's foot, the price hanging
+   up from it into the screenshot's corner, 10px in from its right and its foot as the corner chips
+   are from the top (below), whatever the price's height; not a strip of its own under the screenshot */
 html.se-store:not(#se-none) .tWdu3iqQbcE- .K8E3-d-usmQ- {
   position: relative;
   z-index: var(--se-z-raised);
   justify-content: flex-end;
-  margin-top: calc(-1 * (var(--se-price-h) + var(--se-space-3)));
-  padding: 0 var(--se-space-3) var(--se-space-3);
+  align-items: flex-end;
+  height: 0;
+  min-height: 0;
+  /* Out of the panel's padding (.XYegsy7Crd8- below: 8px over it, 16px each side), so its top is the
+     screenshot's foot and its right the card's edge */
+  margin: calc(-1 * var(--se-space-2)) calc(-1 * var(--se-space-4)) 0;
+  padding: 0 10px;
+}
+
+html.se-store:not(#se-none) .tWdu3iqQbcE- .K8E3-d-usmQ- > * {
+  flex: none;
+  margin: 0 0 10px;
 }
 
 /* Steam's blurred gradient panel under the screenshot: the card's own surface */
