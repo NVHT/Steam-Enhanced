@@ -252,7 +252,7 @@
     ensureLayerArt(layers[live.selected], live.apps[live.selected]);
     ensureLayerArt(layers[next], live.apps[next]);
     layers.forEach((l, n) => {
-      // The art going keeps where its push-in got to while it fades (stage-hero.css), not snapping back
+      // The art going keeps its push-in while it fades (stage-hero.css), not snapping back
       if (n !== live.selected && l.hasAttribute('data-on')) l.setAttribute('data-se-hs-out', '');
       l.toggleAttribute('data-on', n === live.selected);
     });

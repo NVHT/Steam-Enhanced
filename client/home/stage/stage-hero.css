@@ -104,27 +104,29 @@
 
 /*
  * A slow push-in on the art that is showing; held while the stage is out of sight. The art fading
- * out keeps where its push got to (data-se-hs-out, stage.js select) instead of snapping back as it
- * goes; let go once it has faded.
+ * out (data-se-hs-out, stage.js select) keeps its push rather than snapping back as it goes; let
+ * go once it has faded.
  */
 .se-hs-layer[data-on] .se-hs-hero,
 .se-hs-layer[data-se-hs-out] .se-hs-hero {
   animation: se-hs-push 26s var(--se-ease-inout) infinite alternate;
 }
 
-.se-hs-layer[data-se-hs-out]:not([data-on]) .se-hs-hero {
+/* With no switch to carry it into, it holds where it got to */
+.se-hs-stage:not([data-se-hs-cycling]) .se-hs-layer[data-se-hs-out]:not([data-on]) .se-hs-hero {
   animation-play-state: paused;
 }
 
 /*
- * While games switch: the push in over each game's turn, in time with its thumbnail's bar (both
- * --se-hs-cycle, stage.js), eased out so it moves from the start (at 26 s a 9 s turn showed only
- * the slow start of the ease); a game held past its turn drifts back out and in again.
+ * While games switch: one even push (linear: no easing in or settling) over each game's turn,
+ * in time with its thumbnail's bar (both --se-hs-cycle, stage.js), and on through the art's fade
+ * into the next game (--se-dur-ambient, .se-hs-layer's), so it is still moving as it goes. A game
+ * held past its turn drifts back out and in again.
  */
 .se-hs-stage[data-se-hs-cycling] .se-hs-layer[data-on] .se-hs-hero,
 .se-hs-stage[data-se-hs-cycling] .se-hs-layer[data-se-hs-out] .se-hs-hero {
-  animation-duration: var(--se-hs-cycle);
-  animation-timing-function: var(--se-ease-standard);
+  animation-duration: calc(var(--se-hs-cycle) + var(--se-dur-ambient));
+  animation-timing-function: linear;
 }
 
 /*
