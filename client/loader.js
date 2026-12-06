@@ -75,6 +75,17 @@
     ['all', 'client/shared/', ['popups/popup-layer.css', 'search-field.css', 'segmented.css']],
     // The theme's settings, kept in step in every window (their stylesheets: applyOptions below)
     ['all', 'client/shared/', ['settings/settings-palette.js', 'settings/settings-schema.js', 'settings/settings.js']],
+    /*
+     * The splash next (main window: client/entrance/), with only what it needs: the spinner (it also
+     * holds the mark), the Library wireframe and the columns' sizes (SE.columns). Listed later, it
+     * mounted only once the shared parts before it had loaded and run, which on a Reload UI (Steam
+     * busy with its own reload) showed as a late splash. Scripts run in list order, stylesheets
+     * import in it
+     */
+    ['content', 'core/', ['spinner.css']],
+    ['content', 'client/shared/', ['wireframe.css', 'wireframe.js']],
+    ['main', 'client/shared/', ['column-resize.js']],
+    ['main', 'client/entrance/', ['entrance.css', 'entrance.js']],
     // A friend's profile background and Steam's "?" picture (toasts, tray, chat, friend dialogs)
     ['content', 'client/shared/', ['mini-profile.js']],
     ['toasts', 'client/shared/', ['mini-profile.js']],
@@ -83,7 +94,7 @@
     ['content', 'client/shared/', ['open-page.js']],
     // Steam's own confirm dialog for a theme prompt (Reload UI during a call)
     ['main', 'client/shared/', ['steam-confirm.js']],
-    ['main', 'client/shared/', ['plugin-rpc.js', 'popups/popup-layer.js', 'popups/popup-layer-panel.js', 'popups/popup-layer-menu.js', 'popups/see-through.js', 'popups/picker.js', 'popups/menu.js', 'popups/menu.css', 'popups/picker.css', 'news-feed.js', 'news-cards.js', 'column-resize.css', 'column-resize.js', 'window-fold.js', 'game-card.css', 'game-card.js']],
+    ['main', 'client/shared/', ['plugin-rpc.js', 'popups/popup-layer.js', 'popups/popup-layer-panel.js', 'popups/popup-layer-menu.js', 'popups/see-through.js', 'popups/picker.js', 'popups/menu.js', 'popups/menu.css', 'popups/picker.css', 'news-feed.js', 'news-cards.js', 'column-resize.css', 'window-fold.js', 'game-card.css', 'game-card.js']],
     // Steam's live download feed: the rail's card and the Downloads page (main), Settings ›
     // Downloads (the settings window)
     ['desktop', 'client/shared/', ['download-feed.js']],
@@ -100,11 +111,8 @@
       'card.css', 'toasts.css', 'card.js', 'context.js', 'config.js', 'steam.js', 'stage.js', 'hub.js', 'placement.js',
       'scan.js', 'compact.js', 'main.js',
     ]],
-    // Loading spinner (also holds the mark), the Library wireframe, then startup, sign-in, entrance
-    ['content', 'core/', ['spinner.css']],
-    ['content', 'client/shared/', ['wireframe.css', 'wireframe.js']],
+    // Startup and sign-in (the spinner and the wireframe they use: above, with the splash)
     ['content', 'client/startup/', ['startup.css', 'startup.js', 'sign-in.css']],
-    ['main', 'client/entrance/', ['entrance.css', 'entrance.js']],
     ['desktop', 'client/shared/', ['native-tooltips.js']],
     // Library, title bar and navigation
     ['main', 'client/library/', ['artwork.css']],
