@@ -155,6 +155,9 @@ html.se-store-itemstore:not(#se-none) .dselect_container button.activetrigger {
 
 html.se-store-itemstore:not(#se-none) .dselect_container button.trigger:hover {
   background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
 }
 
 html.se-store-itemstore:not(#se-none) .dropcontainer ul {
@@ -172,5 +175,8 @@ html.se-store-itemstore:not(#se-none) .dropcontainer ul li a {
 
 html.se-store-itemstore:not(#se-none) .dselect_container .dropcontainer a.highlighted_selection {
   background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
   color: var(--se-white);
 }

@@ -363,6 +363,9 @@ html.se-store .se-review__count::before {
 
 html.se-store a.se-review:hover {
   background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
 }
 
 html.se-store a.se-review:hover .se-review__count {

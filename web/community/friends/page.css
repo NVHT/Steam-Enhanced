@@ -155,6 +155,9 @@ html.se-community-friends .groups_search_text_box {
 html.se-community-friends .profile_friends.manage_link.active {
   border-radius: var(--se-radius-control);
   background: var(--se-selected);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
 }
 
 /* ---------- Friends ---------- */

@@ -174,11 +174,17 @@ html.se-store-recommender:not(#se-none) .jJc8HOWfyXU- input[type="range"]::-webk
   height: var(--se-space-1);
   border-radius: var(--se-radius-xs);
   background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
   box-shadow: none;
 }
 
 html.se-store-recommender:not(#se-none) .jJc8HOWfyXU- input[type="range"]:focus::-webkit-slider-runnable-track {
   background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
 }
 
 html.se-store-recommender:not(#se-none) .jJc8HOWfyXU- input[type="range"]::-webkit-slider-thumb {
@@ -308,6 +314,9 @@ html.se-store-recommender:not(#se-none) .IMvXhuWNDnU- .BtFXtvDA-EY- {
 
 html.se-store-recommender:not(#se-none) .IMvXhuWNDnU- .BtFXtvDA-EY-:hover {
   background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
   color: var(--se-text);
 }
 
@@ -367,6 +376,9 @@ html.se-store-recommender:not(#se-none) .htPc-GmCgHs- .mx34DIPgjfo- {
   margin: var(--se-space-2) 0 var(--se-space-3);
   border-radius: var(--se-radius-pill);
   background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
 }
 
 html.se-store-recommender:not(#se-none) .htPc-GmCgHs- .PryOzZThxkI- {

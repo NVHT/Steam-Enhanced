@@ -161,6 +161,9 @@ html.se-community-inventory .dselect_container .dropcontainer ul li a {
 
 html.se-community-inventory .dselect_container .dropcontainer ul li a:hover {
   background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
   color: var(--se-white);
 }
 
@@ -310,6 +313,9 @@ html.se-community-inventory a.newitem {
 html.se-community-inventory a.newitem:hover {
   border: 0;
   background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
 }
 
 /* Gifts waiting to be accepted */
