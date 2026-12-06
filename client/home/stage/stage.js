@@ -462,7 +462,35 @@
     lockedChain = [];
   }
 
+  /*
+   * Once Home is laid out (SE.afterLayout: its reads free): Steam's scroll box found and kept, and
+   * the geometry read again (a board measured by Home's width, a stage against the window)
+   */
+  let scrollerWait = null;
+  let geometryWait = null;
+  function findScroller(home) {
+    scrollerWait?.cancel();
+    scrollerWait = SE.afterLayout(home, () => {
+      scrollerWait = null;
+      if (live.scope !== home) return;
+      live.scroller = keptScroller = scrollerOf(home);
+      geo = null;
+      schedule();
+    });
+  }
+  function settleGeometry(el) {
+    geometryWait?.cancel();
+    geometryWait = SE.afterLayout(el.isConnected ? el : live.scope, () => {
+      geometryWait = null;
+      geo = null;
+      schedule();
+    });
+  }
+
   function teardown(leaving) {
+    scrollerWait?.cancel();
+    geometryWait?.cancel();
+    scrollerWait = geometryWait = null;
     closeMenu();
     unlockScroller();
     clearMarks();
@@ -561,7 +589,8 @@
     SE.cssVar(live.stage, '--se-hs-h', `${stageH}px`);
     SE.cssVar(live.stage, '--se-hs-hero-max', boardBox && !folded ? null : HERO_FULL);
     if (live.scope.hasAttribute('data-se-hs-event')) unlockScroller();
-    else lockScroll();
+    // Its reads (a computed style per ancestor) once Steam's scroll box is found: the pass after the build
+    else if (live.scroller) lockScroll();
     // The splash draws the board at the foot: an open one from where the stage ends
     return boardBox && !folded ? Math.max(boardH, vh - stageH) : boardH;
   }
@@ -590,37 +619,47 @@
       setOn(false);
       return;
     }
-    // A new Home (each return to it): its width is read with scrollerOf's reads, before this
-    // pass writes; read after the writes below, it forced a style pass of its own
-    let scopeW = null;
     if (live.scope !== home) {
       if (live.scope) teardown(true);
       live.scope = home;
-      // Steam's scroll box outlives each Home: kept, its search (a computed style per ancestor,
-      // read while Steam is still building the page) runs once
-      live.scroller = keptScroller?.isConnected && keptScroller.contains(home) ? keptScroller : scrollerOf(home);
-      keptScroller = live.scroller;
-      if (!geo) scopeW = home.clientWidth;
+      /*
+       * Steam's scroll box outlives each Home: kept. Its search reads a computed style per
+       * ancestor, which while Steam is still building the page paid for that build's style pass
+       * (17 ms on a Reload UI): looked for once the page is laid out (findScroller), the pass
+       * measuring against the window till then
+       */
+      live.scroller = keptScroller?.isConnected && keptScroller.contains(home) ? keptScroller : null;
+      if (!live.scroller) findScroller(home);
     }
-    if (!live.stage) live.stage = buildStage();
-    if (live.stage.parentElement !== live.scope) live.scope.prepend(live.stage);
 
     // The board; with every panel removed, its line with Add panels (nothing with that hidden too)
     const folded = ns.boardLine();
-    const board = ns.boardEl();
-    if (board.previousElementSibling !== live.stage) live.stage.after(board);
-
-    clearMarks(new Set([live.scope]));
-    mark(live.scope, 'data-se-hs');
     // A news post open over Home (Library route state event_to_show): Steam's Home shows it
     const eventOpen = newsOpen();
-    SE.attr(live.scope, 'data-se-hs-event', eventOpen ? '' : null);
     const key = `${folded}|${ns.boardGone()}|${eventOpen}|${stageSettings().nav}`;
     if (key !== geoKey) {
       geoKey = key;
       geo = null;
     }
-    if (!geo) isNarrow = (scopeW ?? live.scope.clientWidth) <= NARROW_AT;
+    /*
+     * Reads before this pass writes anything: measured after the stage and board went in, they
+     * forced a style pass of their own (25 ms in Home's first pass on a Reload UI). A board not in
+     * the page yet is measured by Home's width: read again once laid out (settleGeometry)
+     */
+    const board = ns.boardEl();
+    if (!geo) {
+      geo = measureStage();
+      isNarrow = live.scope.clientWidth <= NARROW_AT;
+      if (!board.isConnected || !live.scroller) settleGeometry(board);
+    }
+
+    if (!live.stage) live.stage = buildStage();
+    if (live.stage.parentElement !== live.scope) live.scope.prepend(live.stage);
+    if (board.previousElementSibling !== live.stage) live.stage.after(board);
+
+    clearMarks(new Set([live.scope]));
+    mark(live.scope, 'data-se-hs');
+    SE.attr(live.scope, 'data-se-hs-event', eventOpen ? '' : null);
     SE.attr(live.scope, 'data-se-hs-narrow', isNarrow ? '' : null);
 
     const sig = live.apps.map((a) => a.appid).join(',');
@@ -644,9 +683,8 @@
     ns.startPlay?.();
     ns.startRest?.();
 
-    // Reads (kept from the last pass unless stale), then the writes they decide: sizes first,
-    // then the page of panels and their fit.
-    if (!geo) geo = measureStage();
+    // The reads (above, kept from the last pass unless stale), then the writes they decide: sizes
+    // first, then the page of panels and their fit.
     const dims = geo;
     // Read while Home wasn't laid out (no width: a 4-column board at its least height): not kept, so
     // the next pass reads again; kept, it held until a resize, every panel on a page of its own
