@@ -307,6 +307,18 @@
       ],
     },
     {
+      key: 'play-bar-style', section: 'Game page', tab: 'Library', label: t('Play bar'),
+      hint: t('Play, the stats and the buttons under the logo: in a frosted card, or open on the art.'),
+      values: [opt('open', t('Open [state]'), 'options/library/play-bar-open.css'), opt('card', t('Card'))],
+      def: 'card',
+    },
+    {
+      key: 'play-button', section: 'Game page', tab: 'Library', label: t('Play button'),
+      hint: t("The main button's face, on a game page and Home: solid in its state's colour, or a faint tint of it."),
+      values: [opt('solid', t('Solid')), opt('tint', t('Tint'), 'options/library/play-button-tint.css')],
+      def: 'solid',
+    },
+    {
       key: 'section-style', section: 'Game page', tab: 'Library', label: t('Section style'),
       hint: t("A game page's sections: open on the page with thin lines between, or each in a card."),
       values: [opt('open', t('Open [state]')), opt('cards', t('Cards'), 'options/library/sections-cards.css')],
