@@ -136,6 +136,8 @@
    * is the only one (Steam paints its own on one of those wrappers). Never the list itself, which
    * holds only the image too when one emoticon is left in it (a search, a first recent one): the
    * theme's Recent list, or Steam's, drawn right under the component given its renderItem.
+   * Images counted, not children: Steam adds a child to the hovered EmoticonItem, and stopping
+   * below it moved the list's mark there, every tile losing its size (the picker flickered).
    */
   const isList = (node) => {
     if (node.parentElement?.classList.contains(RECENTS)) return true;
@@ -149,7 +151,7 @@
     let tile = img;
     for (let i = 0; i < TILE_CLIMB; i++) {
       const parent = tile.parentElement;
-      if (!parent || parent.childElementCount !== 1 || parent.hasAttribute(ROOT) || isList(parent)) break;
+      if (!parent || parent.hasAttribute(ROOT) || parent.querySelectorAll('img').length !== 1 || isList(parent)) break;
       tile = parent;
     }
     return tile;
