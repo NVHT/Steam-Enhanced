@@ -831,6 +831,11 @@
   margin: 0 0 var(--se-space-4);
 }
 
+/* Stepped aside so the icons get the rows the setting asks for (achievements.js fitRecent) */
+.se-ach-recent[data-se-ach-crowded] {
+  display: none;
+}
+
 .se-ach-recent-eyebrow {
   margin-bottom: var(--se-space-1);
   font: var(--se-eyebrow-font);

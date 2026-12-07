@@ -418,7 +418,7 @@
     const list = mine.__seList || [];
     const w = mine.__seW;
     if (!w) return;
-    const { cols: fits, rows } = iconGrid(list.length, w, mine.__seRoom || 0);
+    const { cols: fits, rows } = iconGrid(list.length, w, fitRecent(mine, list.length, w));
     const room = fits * rows;
     const n = list.length > room ? room - 1 : list.length;
     const key = `${n}/${fits}/${list.length}/${mine.__seSig}`;
@@ -446,9 +446,10 @@
 
   /*
    * The height the icons have: the band's (layout.js measures it, live.bandH) under the heading,
-   * the banner, the recent unlocks and Steam's set rows ("1 base game set", "11 DLC sets": a game
+   * the banner and Steam's set rows ("1 base game set", "11 DLC sets": a game
    * whose achievements come in sets), as tall as they are (in a narrow column, 1080p's, the
-   * banner's tiers take a line of their own). 0 without a band.
+   * banner's tiers take a line of their own). 0 without a band. The recent unlocks are left out:
+   * fitRecent takes them off it, or hides them.
    */
   const ACH_FRAME = 96; // the heading, the banner's and the recent unlocks' margins, the grid's padding
   const ACH_GROUPS = C.GroupsSection;
@@ -460,8 +461,26 @@
     if (!band) return 0;
     // The section as it's drawn, whatever the band was measured at
     const height = sec.__seAchH || band;
-    const above = [...sec.querySelectorAll(ACH_ABOVE)].reduce((sum, el) => sum + (el.__seH || 0), 0);
+    let above = 0;
+    for (const el of sec.querySelectorAll(ACH_ABOVE)) if (!el.matches('.se-ach-recent')) above += el.__seH || 0;
     return Math.max(1, height - ACH_FRAME - above);
+  }
+
+  /*
+   * The room the icons get: the recent unlocks step aside (data-se-ach-crowded, achievements.css)
+   * when that buys the grid a row the Achievement rows setting asks for (a short card, 1080p's);
+   * else they stay and the icons take what's under them. Decided from their height as last shown,
+   * so hiding them doesn't undo the choice.
+   */
+  function fitRecent(mine, count, w) {
+    const room = mine.__seRoom || 0;
+    const recent = mine.closest('[data-se-sec="achievements"]')?.querySelector('.se-ach-recent');
+    const h = recent?.__seShownH || 0;
+    if (!room || !h) return room;
+    const kept = Math.max(1, room - h);
+    const hide = iconGrid(count, w, room).rows > iconGrid(count, w, kept).rows;
+    SE.attr(recent, 'data-se-ach-crowded', hide ? '' : null);
+    return hide ? room : kept;
   }
 
   /*
@@ -475,6 +494,7 @@
       if (!target.isConnected) continue;
       if (target.matches(ACH_ABOVE)) {
         target.__seH = borderBoxSize?.[0]?.blockSize ?? contentRect.height;
+        if (target.__seH > 0) target.__seShownH = target.__seH;
         const sec = target.closest('[data-se-sec="achievements"]');
         for (const mine of sec?.querySelectorAll('.se-ach-row') || []) grids.add(mine);
       } else if (target.matches('[data-se-sec="achievements"]')) {
