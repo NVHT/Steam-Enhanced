@@ -652,3 +652,47 @@
   opacity: 0;
   transition: none;
 }
+
+/*
+ * Steam Families' copy row under the bar (SharedLibrary, its "Change preferred copy"), once the
+ * bar holds it as a stat (play-bar-copy.js): kept laid out but not drawn, out of flow, so the
+ * bar keeps one height; its button stays live for the stat's Change to click.
+ */
+.z8GYwNt_nbBZrf7OVjs-s[data-se-copy-row] {
+  /* SharedLibrary */
+  position: absolute;
+  inset-inline: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* The copy stat: Steam's words for whose copy it is, kept to one line, then a quiet Change */
+.se-copy-stat .se-copy-value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--se-space-2);
+  white-space: nowrap;
+}
+
+.se-copy-stat .se-copy-words {
+  overflow: hidden;
+  max-width: 22ch;
+  text-overflow: ellipsis;
+}
+
+.se-copy-stat .se-copy-change {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--se-accent);
+  font: var(--se-type-small);
+  cursor: pointer;
+}
+
+.se-copy-stat .se-copy-change:hover {
+  color: var(--se-text-strong);
+  text-decoration: underline;
+}

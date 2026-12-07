@@ -27,7 +27,7 @@
     placeAchFeatured, placeAchIcons, placeAchRings, placeBadge, placeDlcAll, placeEmoDot, placeBackdrop, placeGameColour,
     onFriendOut, onFriendOver, onFriendsSignIn, onRowCapsule, onRowPage, placeEmptyFeed, placeFacts, placeFeedAchAll, placeFeedEvents, placeFeedGroups, placeNews, placeFeedShots, placeFeedVideos, placeFriends,
     placeGameHero, placeGameName,
-    placeHeadingLinks, placeLinks, onFeedMenu, sizeStatOpen, stopFeedTools,
+    placeHeadingLinks, placeLinks, placeCopy, onFeedMenu, sizeStatOpen, stopFeedTools,
     placeHideCommunity, placeLabels, placeLeftCards, placeMoreNames, placePostBox, onPostFocus, onPostKey, onPostPress,
     placePlayAction, placePlayBarIcons, placeRatings, placeReviewPrompt, placeShortcutStats, placeSummary, clearSummary,
     placePlayButton, placeReveal, placeStatKinds, placeStatus, onRevealLoad, stopReveal,
@@ -78,6 +78,7 @@
     [placeSummary],
     [placePlayBarIcons],
     [placeLinks],
+    [placeCopy],
     [placePlayAction],
     [placeStatKinds],
     [placeShortcutStats],
@@ -142,12 +143,14 @@
     // A card Steam adds (a page building in stages: DLC, achievements, the feed) is tagged and
     // measured in the same task, before it paints: through the throttled pass it showed a frame
     // or more on one grid row, over the others. Only childList inside the game pages' holder.
-    // The links go into the bar in that task too: Steam's row under it otherwise showed a frame.
+    // The links and the copy stat go into the bar in that task too: Steam's rows under it otherwise
+    // showed a frame.
     // So do the page's holds (page-reveal.js): the play bar showed a frame before its own; and a
     // logo-less game's name, over Steam's.
     placer = SE.watch(() => {
       layout({ sync: true });
       placeLinks();
+      placeCopy();
       placeGameName();
       placeReveal();
     }, { sync: true, scope: `.${C.AppDetailsTransitionGroup}` });
@@ -224,6 +227,7 @@
     'data-se-has-link',
     'data-se-icon',
     'data-se-links',
+    'data-se-copy-row',
     'data-se-stat',
     'data-se-status',
     'data-se-action',
