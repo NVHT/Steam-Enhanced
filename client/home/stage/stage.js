@@ -28,6 +28,7 @@
   let turnMs = 0; // a turn's length while the beat runs
   let turnAt = 0; // when the showing game's turn began (its bar placed)
   let cycleDue = false;
+  let backstop = 0; // the turn's backstop timer (armBackstop)
   const logos = new Map();
 
   function buildStage() {
@@ -52,7 +53,7 @@
     // the art's push-in (stage-hero.css) keep one time, holds included (they pause the fill)
     el.addEventListener('animationend', (e) => {
       // A full trailer's bar only shows its progress: the trailer's end ends the turn (endTurn)
-      if (e.animationName === 'se-hs-fill' && !e.target.hasAttribute('data-se-hs-media-turn')) SE.settled(cycleTurn);
+      if (e.animationName === 'se-hs-fill' && !e.target.hasAttribute('data-se-hs-media-turn')) endBar(e.target);
     });
     // The art that faded out lets go of its push-in once gone (select)
     el.addEventListener('transitionend', (e) => {
@@ -321,6 +322,8 @@
    * inside the dot when the strip is dots, unseen with no strip or one game (it still keeps the time)
    */
   function placeBar() {
+    clearTimeout(backstop);
+    backstop = 0;
     live.stage?.querySelectorAll('.se-hs-prog').forEach((bar) => bar.remove());
     if (!live.stage || !cycling) return;
     // Shown only where the player can see games switch (cycles: a strip, more than one game)
@@ -331,6 +334,41 @@
     if (!thumb) bar.setAttribute('data-se-hs-clock', '');
     if (mediaTurn()) timeBar(bar, ns.mediaLeft?.());
     (!thumb ? live.stage : stageSettings().nav === 'dots' ? thumb.querySelector('.se-hs-pic') : thumb).appendChild(bar);
+    // A full trailer's turn ends with the trailer (endTurn), its bar only shows how far it got
+    if (!bar.hasAttribute('data-se-hs-media-turn')) armBackstop(bar, turnMs);
+  }
+
+  // The turn whose bar has filled ends, unless another bar took its place first (a game picked)
+  const endBar = (bar) => SE.settled(() => bar.isConnected && cycleTurn());
+
+  /*
+   * The bar's fill ends the turn, so a fill that never ended (stopped or paused by another
+   * stylesheet, its animationend missed) held one game for good. Not a poll: one timer per turn
+   * looks at the fill once its time is up. Still running: the rest of it. Held by the stage's own
+   * holds (the keyboard's focus, out of sight, the splash, a trailer's wait): again a second later,
+   * as the fill waits too. Otherwise the turn ends here.
+   */
+  const BACKSTOP_SLACK_MS = 1000;
+  function armBackstop(bar, ms) {
+    clearTimeout(backstop);
+    backstop = setTimeout(() => checkTurn(bar), Math.max(0, ms) + BACKSTOP_SLACK_MS);
+  }
+
+  // Out of sight it stops looking; layout() arms it again back on Home (rearmBackstop)
+  function checkTurn(bar) {
+    backstop = 0;
+    if (!cycling || !bar.isConnected || live.stage.hasAttribute('data-se-hs-idle')) return;
+    const fill = bar.getAnimations({ subtree: true }).find((a) => a.animationName === 'se-hs-fill');
+    const length = fill?.effect?.getComputedTiming().duration;
+    const at = fill?.currentTime;
+    if (fill?.playState === 'running' && at < length) return armBackstop(bar, length - at);
+    if (document.getElementById('se-entrance') || live.stage.querySelector(':focus-visible')) return armBackstop(bar, 0);
+    endBar(bar);
+  }
+
+  function rearmBackstop() {
+    const bar = live.stage?.querySelector('.se-hs-prog:not([data-se-hs-media-turn])');
+    if (cycling && bar && !backstop) armBackstop(bar, 0);
   }
 
   /*
@@ -507,6 +545,8 @@
     if (!leaving) appsSig = '';
     live.stage?.remove();
     cycling = false;
+    clearTimeout(backstop);
+    backstop = 0;
     cycleDue = true;
     live.scope = null;
     live.scroller = null;
@@ -611,6 +651,7 @@
     // Back on Home: resume the art's push-in now rather than at the next cycle tick.
     if (live.stage?.hasAttribute('data-se-hs-idle') && document.visibilityState === 'visible') {
       SE.attr(live.stage, 'data-se-hs-idle', null);
+      rearmBackstop();
     }
     const lib = document.querySelector('.LibraryHome');
     const home = lib?.parentElement;
