@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.13**](#v1-7-13) | Dec 6, 2026 | Window backdrop off Store pages, Steam Families' copy row in the play bar, more achievement rows |
 | [**1.7.12**](#v1-7-12) | Dec 6, 2026 | Play bar and Play button styles, a lighter client and Store, a calmer Downloads page |
 | [**1.7.11**](#v1-7-11) | Dec 6, 2026 | A splash that opens sooner, its art and logo at once |
 | [**1.7.10**](#v1-7-10) | Dec 6, 2026 | Every Store and Community page in the theme's look, a Full trailer on Home |
@@ -54,11 +55,25 @@
 
 <br>
 
+<a name="v1-7-13"></a>
+
+## 1.7.13 · Dec 6, 2026
+
+> Window backdrop can leave Store and Community pages their own look, and Steam Families' copy row no longer makes the game page's play bar taller.
+
+**Window backdrop**
+- **Backdrop on web pages**: Browser look keeps the game's art around the page and on the client, and leaves a Store or Community page its own ground (Theme settings › Appearance).
+
+**Game page**
+- **Copy**: in a Steam Family with more than one copy of a game, whose copy you play shows as a stat in the play bar, with a Change that opens Steam's own chooser. The bar keeps one height, so the achievements card keeps the room for its rows.
+- **Achievement rows**: in a short card the recent unlocks step aside when that makes room for another row of icons.
+
+<br>
+
 <a name="v1-7-12"></a>
 
-## 1.7.12 · Dec 6, 2026
-
-> Two new looks for the game page's play bar and main button, fewer whole-page restyles in the client and on Store and Community pages, and a Downloads page that stays quiet when nothing is downloading.
+<details>
+<summary><b>1.7.12</b> · Dec 6, 2026 · Two new looks for the game page's play bar and main button, fewer whole-page restyles in the client and on Store and Community pages, and a Downloads page that stays quiet when nothing is downloading.</summary>
 
 **Game page**
 - **Play bar**: in its frosted card as before, or Open, straight on the game's art (Theme settings › Library).
@@ -76,7 +91,7 @@
 - **Readable hover rows**: faint text on hovered and selected rows of the inventory, item store, recommender, friends pages and review chips meets AA contrast.
 - **Achievement tiers**: their names are escaped in the theme's markup, so no translation can break it.
 
-<br>
+</details>
 
 <a name="v1-7-11"></a>
 
