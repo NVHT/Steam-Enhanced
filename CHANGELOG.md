@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.14**](#v1-7-14) | Dec 7, 2026 | The play bar's Copy stat drawn like the others, Steam's row gone |
 | [**1.7.13**](#v1-7-13) | Dec 6, 2026 | Window backdrop off Store pages, Steam Families' copy row in the play bar, more achievement rows |
 | [**1.7.12**](#v1-7-12) | Dec 6, 2026 | Play bar and Play button styles, a lighter client and Store, a calmer Downloads page |
 | [**1.7.11**](#v1-7-11) | Dec 6, 2026 | A splash that opens sooner, its art and logo at once |
@@ -55,11 +56,21 @@
 
 <br>
 
+<a name="v1-7-14"></a>
+
+## 1.7.14 · Dec 7, 2026
+
+> The game page's Copy stat looks like the play bar's other stats, and Steam's own copy row no longer shows under the bar.
+
+**Game page**
+- **Copy**: a family icon, its label over whose copy it is, as the other stats; Steam's "Change preferred copy" row under the bar is hidden for good.
+
+<br>
+
 <a name="v1-7-13"></a>
 
-## 1.7.13 · Dec 6, 2026
-
-> Window backdrop can leave Store and Community pages their own look, and Steam Families' copy row no longer makes the game page's play bar taller.
+<details>
+<summary><b>1.7.13</b> · Dec 6, 2026 · Window backdrop can leave Store and Community pages their own look, and Steam Families' copy row no longer makes the game page's play bar taller.</summary>
 
 **Window backdrop**
 - **Backdrop on web pages**: Browser look keeps the game's art around the page and on the client, and leaves a Store or Community page its own ground (Theme settings › Appearance).
@@ -68,7 +79,7 @@
 - **Copy**: in a Steam Family with more than one copy of a game, whose copy you play shows as a stat in the play bar, with a Change that opens Steam's own chooser. The bar keeps one height, so the achievements card keeps the room for its rows.
 - **Achievement rows**: in a short card the recent unlocks step aside when that makes room for another row of icons.
 
-<br>
+</details>
 
 <a name="v1-7-12"></a>
 
