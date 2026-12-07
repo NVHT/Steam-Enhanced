@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.12**](#v1-7-12) | Dec 6, 2026 | Play bar and Play button styles, a lighter client and Store, a calmer Downloads page |
 | [**1.7.11**](#v1-7-11) | Dec 6, 2026 | A splash that opens sooner, its art and logo at once |
 | [**1.7.10**](#v1-7-10) | Dec 6, 2026 | Every Store and Community page in the theme's look, a Full trailer on Home |
 | [**1.7.9**](#v1-7-9) | Dec 6, 2026 | Achievements counted as Steam counts them, menus over the Store, fixes |
@@ -53,11 +54,35 @@
 
 <br>
 
+<a name="v1-7-12"></a>
+
+## 1.7.12 · Dec 6, 2026
+
+> Two new looks for the game page's play bar and main button, fewer whole-page restyles in the client and on Store and Community pages, and a Downloads page that stays quiet when nothing is downloading.
+
+**Game page**
+- **Play bar**: in its frosted card as before, or Open, straight on the game's art (Theme settings › Library).
+- **Play button**: Solid as before, or Tint, a faint wash of its state's colour with the icon in that colour, on game pages and Home's stage alike.
+- **Recordings and Screenshots**: two across, big enough to see, their length chips in the corner.
+
+**Faster**
+- **No whole-page restyles**: rules that made the browser restyle a whole window every time anything was added to it now key on the parts they style, in the client (chats, the game list, Library Home, game pages, dialogs) and on Store account pages, Community hubs, guides, discussions, profiles and the wishlist.
+- **Home and scroll bars**: Home's stage no longer forces a layout while Steam builds the page, and scroll bars read every box before changing any.
+
+**Downloads**
+- **Nothing downloading**: just the empty state, in a rounded square with the title bar's downloads icon, without the zeroed speed figures and empty graph.
+
+**Fixes**
+- **Readable hover rows**: faint text on hovered and selected rows of the inventory, item store, recommender, friends pages and review chips meets AA contrast.
+- **Achievement tiers**: their names are escaped in the theme's markup, so no translation can break it.
+
+<br>
+
 <a name="v1-7-11"></a>
 
-## 1.7.11 · Dec 6, 2026
-
-> The splash opens sooner after a Reload UI and shows its game's art and logo from the start, even when they're large custom images.
+<details>
+<summary><b>1.7.11</b> · Dec 6, 2026 · The splash opens sooner after a Reload UI and shows its game's art and logo from the start, even when they're large custom images.</summary>
+<br>
 
 **Splash**
 - **Art and logo at once**: the splash keeps small copies of its game's hero and logo and draws those straight away, so a custom picture of many MB no longer arrives after the splash has gone.
@@ -67,7 +92,7 @@
 **Home**
 - **A lighter first build**: Home measures before it changes anything and finds Steam's scroll box once the page is laid out, taking a long stall out of a Reload UI.
 
-<br>
+</details>
 
 <a name="v1-7-10"></a>
 
