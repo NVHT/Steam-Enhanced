@@ -152,6 +152,12 @@ html.se-community-friends .groups_search_text_box {
   margin: 0;
 }
 
+/* Add a Friend: Steam's icon image (friendsv2.css .manage_link img) left a blank space before
+   the label, off centre on the theme's button; the label alone, as Manage Friends List */
+html.se-community-friends #add_friends_button img {
+  display: none;
+}
+
 html.se-community-friends .profile_friends.manage_link.active {
   border-radius: var(--se-radius-control);
   background: var(--se-selected);
