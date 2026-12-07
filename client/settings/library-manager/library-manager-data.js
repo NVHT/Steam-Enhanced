@@ -38,9 +38,14 @@
   const plugins = (v) => (v.plugins || []).filter((p) => p && p.data?.name !== 'core');
   const themes = (v) => (v.themes || []).filter(Boolean);
   const isSelf = (theme) => theme?.data?.name === SELF;
+  /*
+   * A main-window global, also from the Library Manager's own window (library-manager-window.js):
+   * Steam's popups are opened by its shared context, so the main window isn't in a popup's
+   * opener chain (SE.global) and is reached through Steam's main window instance
+   */
+  const fromMain = (name) => SE.global(name) || SE.run(() => SE.mainWindow()?.BrowserWindow?.[name]) || null;
   // This theme's settings live in its own window (client/settings/theme/), not Millennium's editor
-  // From the main window's (the Library Manager can run in a window of its own: library-manager-window.js)
-  const openThemeSettings = () => SE.global('__seThemeSettings')?.open();
+  const openThemeSettings = () => fromMain('__seThemeSettings')?.open();
   const hasThemeSettings = (theme) => isSelf(theme) || configurable(theme);
 
   // Plugin editability, from Millennium's registry of settings panels or, failing that, the
@@ -55,7 +60,7 @@
     if (panelsFound || performance.now() < panelsRetry) return panelsFound;
     const isPanels = (p) => Boolean(p) && typeof p === 'object';
     panelsFound = SE.global(PANELS, isPanels);
-    for (const w of panelsFound ? [] : SE.run(() => SE.global('__seMillenniumWindow')?.windows?.()) || []) {
+    for (const w of panelsFound ? [] : SE.run(() => fromMain('__seMillenniumWindow')?.windows?.()) || []) {
       const p = SE.run(() => w[PANELS]);
       if (isPanels(p)) {
         panelsFound = p;
@@ -184,6 +189,7 @@
     plugins,
     themes,
     isSelf,
+    fromMain,
     openThemeSettings,
     hasThemeSettings,
     hasSettings,

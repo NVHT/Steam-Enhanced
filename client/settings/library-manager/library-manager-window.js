@@ -50,7 +50,7 @@
     if (handle) {
       const win = popupWindow();
       if (win) {
-        SE.run(() => win.focus()); // behind Steam: brought forward
+        window.__seMillenniumWindow?.raise?.(win); // behind Steam or another window: brought forward
         return true;
       }
       // Gone without a close callback: let go of it and open anew
@@ -70,7 +70,10 @@
       const value = React.useContext(context);
       const opened = React.useRef(false);
       const markWindow = React.useCallback((node) => {
-        node?.ownerDocument?.documentElement.setAttribute('data-se-lm-window', '');
+        if (!node) return;
+        node.ownerDocument.documentElement.setAttribute('data-se-lm-window', '');
+        // Opened from another popup (Millennium's): over it, not behind
+        window.__seMillenniumWindow?.raise?.(node.ownerDocument.defaultView);
       }, []);
       React.useEffect(() => {
         if (value.isOpen) opened.current = true;

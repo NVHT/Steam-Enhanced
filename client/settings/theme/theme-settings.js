@@ -705,16 +705,8 @@
 
   /* ---------- The popup ---------- */
 
-  /*
-   * Already open, maybe behind another window or minimized: shown and raised as Steam raises its
-   * own windows, each call in the popup's own window (focus() alone leaves it where it is)
-   */
-  function raise(win) {
-    const client = win.SteamClient?.Window;
-    run(() => client?.ShowWindow?.());
-    run(() => client?.BringToFront?.());
-    run(() => win.focus());
-  }
+  // Already open, maybe behind another window or minimized: raised (millennium-window.js)
+  const raise = (win) => window.__seMillenniumWindow?.raise?.(win);
 
   function open() {
     if (popup && view?.doc) {
@@ -730,7 +722,10 @@
     // The page, mounted into the popup's document once React has put it there
     const Host = () => {
       const ref = React.useRef(null);
-      React.useEffect(() => mount(ref.current), []);
+      React.useEffect(() => {
+        raise(ref.current.ownerDocument.defaultView); // opened from another popup (the Library Manager's): over it
+        return mount(ref.current);
+      }, []);
       return React.createElement('div', { ref, className: 'se-ts' });
     };
     window.__seFriendsDock?.prepareModal?.();

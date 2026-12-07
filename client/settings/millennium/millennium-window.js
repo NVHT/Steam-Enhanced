@@ -289,6 +289,18 @@
     SE.run(() => window.SteamClient?.Window?.BringToFront?.());
   }
 
+  /*
+   * A theme popup window (this one, the Library Manager's, the theme's settings) shown and raised
+   * as Steam raises its own: each call in the popup's own window (focus() alone leaves it behind
+   * another window, or under the one it was opened from)
+   */
+  function raise(win) {
+    const client = SE.run(() => win.SteamClient?.Window);
+    SE.run(() => client?.ShowWindow?.());
+    SE.run(() => client?.BringToFront?.());
+    SE.run(() => win.focus());
+  }
+
   function popupDialogParent() {
     for (const doc of popupDocuments) {
       const win = doc.defaultView;
@@ -362,6 +374,7 @@
           SE.run(() => { doc.defaultView.__seMillBridge = millBridge; });
           if (popupDocuments.has(doc)) continue;
           popupDocuments.add(doc);
+          raise(doc.defaultView); // opened from another popup, it can come up behind that one
           try {
             installManagerTab(doc);
           } catch (error) {
@@ -888,12 +901,8 @@
     if (popup) {
       beforeOpen?.();
       scanPopupDocuments();
-      for (const doc of popupDocuments) {
-        try {
-          doc.defaultView?.focus();
-          break;
-        } catch { /* a field gone or not focusable: nothing to restore */ }
-      }
+      const [doc] = popupDocuments;
+      if (doc?.defaultView) raise(doc.defaultView);
       return true;
     }
 
@@ -995,6 +1004,8 @@
     openDirect,
     // Steam's React and popup modal, for the theme's own popup windows (client/settings/theme/)
     popupRuntime: () => findRuntime(),
+    // A theme popup window brought forward (client/settings/theme/, library-manager-window.js)
+    raise,
     // A theme dialog over the main window in Steam's frame (client/dialogs/changelog.js)
     themeDialog,
     showError,

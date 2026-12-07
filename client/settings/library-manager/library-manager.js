@@ -40,6 +40,7 @@
     plugins,
     themes,
     isSelf,
+    fromMain,
     openThemeSettings,
     hasThemeSettings,
     hasSettings,
@@ -204,8 +205,8 @@
       const v = context(bar);
       if (!act || !v) return;
       v.closeMenu?.();
-      if (act === 'settings' && !SE.global('__seMillenniumWindow')?.openDirect?.()) {
-        SE.global('__seMillenniumWindow')?.showError?.();
+      if (act === 'settings' && !fromMain('__seMillenniumWindow')?.openDirect?.()) {
+        fromMain('__seMillenniumWindow')?.showError?.();
       }
     });
 
@@ -664,6 +665,7 @@
     }
     const st = stateOf(bar);
     // Opened from Millennium's own buttons in the settings window: that window would cover it.
+    // SE.global, not fromMain: in the Library Manager's own window it finds none, and both stay open
     if (st.open && !bar.hasAttribute('data-se-open')) {
       SE.run(() => SE.global('__seMillenniumWindow')?.yieldToManager?.());
       SE.run(() => SE.global('__seLibraryManagerWindow')?.placePage?.()); // Page: where Steam's page sits
