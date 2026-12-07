@@ -194,10 +194,11 @@
   // Over a web page: its game, else the last one shown
   const browserApp = () => (BROWSER.test(path()) ? (pageApp && !missed.has(pageApp) ? pageApp : shown) : 0);
 
-  // The picture shown, to the page in the browser view, once per game (and again for a page that asks)
+  // The picture shown, to the page in the browser view, once per game (and again for a page that asks);
+  // none while Backdrop on web pages is Browser look: the client keeps it, the page its own ground
   function sendToPage() {
     const canvas = !leaving && layer?.isConnected && document.documentElement.hasAttribute(ON) && layer.querySelector('[data-on]');
-    const appid = canvas && BROWSER.test(path()) ? shown : 0;
+    const appid = canvas && BROWSER.test(path()) && SE.settings?.get('backdrop-web') !== 'browser' ? shown : 0;
     if (appid === sent) return;
     sent = appid;
     const image = appid ? SE.run(() => canvas.toDataURL('image/jpeg', 0.92)) || '' : '';
