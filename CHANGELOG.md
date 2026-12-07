@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.16**](#v1-7-16) | Dec 7, 2026 | Community fixes: Add a Friend centred, achievement rows that fit |
 | [**1.7.15**](#v1-7-15) | Dec 7, 2026 | Fixes from your reports: Home's switching, settings windows, the emoji picker |
 | [**1.7.14**](#v1-7-14) | Dec 7, 2026 | The play bar's Copy stat drawn like the others, Steam's row gone |
 | [**1.7.13**](#v1-7-13) | Dec 6, 2026 | Window backdrop off Store pages, Steam Families' copy row in the play bar, more achievement rows |
@@ -57,11 +58,22 @@
 
 <br>
 
+<a name="v1-7-16"></a>
+
+## 1.7.16 · Dec 7, 2026
+
+> Two Community fixes from your reports: the Friends page's Add a Friend button is centred, and a friend's many achievements stay inside their card in the Activity feed.
+
+**Community**
+- **Friends**: Add a Friend's label sits centred in its button.
+- **Activity**: a long row of unlocked achievements wraps onto more lines instead of running off the card.
+
+<br>
+
 <a name="v1-7-15"></a>
 
-## 1.7.15 · Dec 7, 2026
-
-> Fixes from your reports: Home's stage keeps switching games, the settings windows come forward when asked for, and the emoji picker no longer flickers.
+<details>
+<summary><b>1.7.15</b> · Dec 7, 2026 · Fixes from your reports: Home's stage keeps switching games, the settings windows come forward when asked for, and the emoji picker no longer flickers.</summary>
 
 **Home**
 - **Auto-switch**: games keep switching even when the timer under the thumbnail stalls, which could leave one game up for good.
@@ -76,7 +88,7 @@
 **Community**
 - **Profile**: on your own profile with no featured badge, Steam's text fits inside its box.
 
-<br>
+</details>
 
 <a name="v1-7-14"></a>
 
