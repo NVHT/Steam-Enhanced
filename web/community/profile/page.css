@@ -622,6 +622,12 @@ html.se-community-profile .se-profile-medal .profile_header_badge {
   box-shadow: none !important;
 }
 
+/* No featured badge (own profile): the box grows with Steam's instructions (profilev2.css
+   .profile_header_badge's fixed 70px cut them off) */
+html.se-community-profile .profile_header_badge:has(.profile_header_badge_instructions) {
+  height: auto;
+}
+
 html.se-community-profile .se-profile-medal .favorite_badge {
   display: flex !important;
   align-items: center;
