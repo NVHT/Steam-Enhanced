@@ -36,19 +36,23 @@
     stat?.seRow?.querySelector(CHOOSE)?.click();
   }
 
-  // Steam's stat classes after ours: own() counts its first class as the theme's
+  // Steam's stat class after ours: own() counts its first class as the theme's. Inside it, plain
+  // elements (own() would list Steam's label classes for destroy() to remove), label over value
+  // as Steam's stats draw them
   function build() {
     const stat = own('div', `${STAT} ${C.GameStat}`);
-    const label = own('div', `se-copy-label ${C.PlayBarLabel}`);
+    const text = SE.el('div', 'se-copy-text');
+    const label = SE.el('div', C.PlayBarLabel);
     label.textContent = SE.t('Copy [game copy]');
-    const value = own('div', `se-copy-value ${C.PlayBarDetailLabel}`);
-    const words = own('span', 'se-copy-words');
-    const change = own('button', 'se-copy-change');
+    const value = SE.el('div', `se-copy-value ${C.PlayBarDetailLabel}`);
+    const words = SE.el('span', 'se-copy-words');
+    const change = SE.el('button', 'se-copy-change');
     change.type = 'button';
     change.textContent = SE.t('Change');
     change.addEventListener('click', onChange);
     value.append(words, change);
-    stat.append(label, value);
+    text.append(label, value);
+    stat.append(text);
     return stat;
   }
 

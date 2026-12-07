@@ -246,7 +246,8 @@
   outline-offset: var(--se-focus-offset);
 }
 
-.se-sc-stat-text {
+.se-sc-stat-text,
+.se-copy-text {
   display: flex;
   flex-direction: column;
   gap: var(--se-space-half);
@@ -663,12 +664,18 @@
   position: absolute;
   inset-inline: 0;
   height: 0;
+  /* sp.css gives the row min-height: 36px */
+  min-height: 0;
   margin: 0;
   padding: 0;
   overflow: hidden;
 }
 
-/* The copy stat: Steam's words for whose copy it is, kept to one line, then a quiet Change */
+/* The copy stat: a family's icon; Steam's words for whose copy it is, kept to one line, then a quiet Change */
+._1U7LKpx70kEsz3jJwAFOi- .se-copy-stat {
+  --se-stat-icon: var(--se-ic-family);
+}
+
 .se-copy-stat .se-copy-value {
   display: flex;
   align-items: baseline;
