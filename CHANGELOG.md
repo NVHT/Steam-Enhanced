@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.15**](#v1-7-15) | Dec 7, 2026 | Fixes from your reports: Home's switching, settings windows, the emoji picker |
 | [**1.7.14**](#v1-7-14) | Dec 7, 2026 | The play bar's Copy stat drawn like the others, Steam's row gone |
 | [**1.7.13**](#v1-7-13) | Dec 6, 2026 | Window backdrop off Store pages, Steam Families' copy row in the play bar, more achievement rows |
 | [**1.7.12**](#v1-7-12) | Dec 6, 2026 | Play bar and Play button styles, a lighter client and Store, a calmer Downloads page |
@@ -56,16 +57,36 @@
 
 <br>
 
+<a name="v1-7-15"></a>
+
+## 1.7.15 · Dec 7, 2026
+
+> Fixes from your reports: Home's stage keeps switching games, the settings windows come forward when asked for, and the emoji picker no longer flickers.
+
+**Home**
+- **Auto-switch**: games keep switching even when the timer under the thumbnail stalls, which could leave one game up for good.
+
+**Settings windows**
+- **Brought forward**: asking for Millennium Settings or the Library Manager while its window is open brings it to the front, and a window opened from another now opens on top of it.
+- **Library Manager window**: Steam Enhanced's row, Customize and the Millennium settings button work there again.
+
+**Chat**
+- **Emoji picker**: pointing at an emoticon no longer makes the emoticons shrink and the picker flicker.
+
+**Community**
+- **Profile**: on your own profile with no featured badge, Steam's text fits inside its box.
+
+<br>
+
 <a name="v1-7-14"></a>
 
-## 1.7.14 · Dec 7, 2026
-
-> The game page's Copy stat looks like the play bar's other stats, and Steam's own copy row no longer shows under the bar.
+<details>
+<summary><b>1.7.14</b> · Dec 7, 2026 · The game page's Copy stat looks like the play bar's other stats, and Steam's own copy row no longer shows under the bar.</summary>
 
 **Game page**
 - **Copy**: a family icon, its label over whose copy it is, as the other stats; Steam's "Change preferred copy" row under the bar is hidden for good.
 
-<br>
+</details>
 
 <a name="v1-7-13"></a>
 
