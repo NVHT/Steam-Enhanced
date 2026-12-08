@@ -37,7 +37,7 @@
     ['--se-icon-activity', t('Playtime and activity')],
   ];
   const KEPT = [
-    ['--se-icon-grid', t('In your library')],
+    ['--se-icon-library', t('In your library')],
     ['--se-icon-badge', t('Saves and achievements')],
     ['--se-icon-restore', t('Undo from the game menu')],
   ];

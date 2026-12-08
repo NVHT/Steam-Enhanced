@@ -86,7 +86,9 @@
    * An image whose boxes outgrow a popup before reaching one (a chat message) is remembered.
    */
   const pickerOf = (img) => {
-    if (img.closest(MESSAGES)) {
+    // A chat message's, or the theme's own (a web page's theme markup carries [data-se-own]:
+    // the live viewer's chat and its picker, web/store/app/broadcast-chat.js)
+    if (img.closest(MESSAGES) || img.closest('[data-se-own]')) {
       elsewhere.add(img);
       return null;
     }
@@ -247,7 +249,7 @@
     // The game it comes with, once its list is read (stickers have none)
     const appid = itemApps.get(itemKey(img));
     const game = appid ? gameName(appid) : '';
-    SE.setText(from, game ? `from ${game}` : '');
+    SE.setText(from, game ? SE.t('from {game}', { game }) : '');
   };
 
   // The pane's art: Steam's large copy of an emoticon (54 px, /emoticonlarge/), not the small one
