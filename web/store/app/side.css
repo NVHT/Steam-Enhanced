@@ -137,7 +137,7 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .recommendation_rea
 html.se-store-app .page_content > .rightcol.game_meta_data > .recommendation_reasons p.reason {
   position: relative;
   margin: 0;
-  padding-inline-start: 30px;
+  padding-inline-start: calc(18px + var(--se-space-3)); /* clear of the 18 px icon and its gap */
   color: var(--se-text);
   font-size: var(--se-fs-base);
   line-height: 1.5;
@@ -174,7 +174,7 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .recommendation_rea
   gap: var(--se-space-1);
   height: auto;
   margin: 0;
-  padding: 0 0 0 30px;
+  padding: 0 0 0 calc(18px + var(--se-space-3)); /* under the words, clear of the 18 px icon */
   overflow: hidden;
 }
 
@@ -547,7 +547,7 @@ html.se-store-app #category_block [data-featuretarget="store-sidebar-accessibili
   flex-direction: column;
   gap: var(--se-space-3);
   margin: var(--se-space-2) 0 0;
-  padding: 0 0 0 30px;
+  padding: 0 0 0 calc(18px + var(--se-space-3)); /* under the words, clear of the 18 px icon */
 }
 
 html.se-store-app #category_block [data-featuretarget="store-sidebar-accessibility-info"] > details > ul > li > span {
@@ -631,7 +631,8 @@ html.se-store-app #languageTable table {
   font-size: var(--se-fs-sm);
 }
 
-html.se-store-app #languageTable tr > :is(th, td) {
+html.se-store-app #languageTable tr > th,
+html.se-store-app #languageTable tr > td {
   height: 28px;
   padding: 0 var(--se-space-2);
   border: 0;
