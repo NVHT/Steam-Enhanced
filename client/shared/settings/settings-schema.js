@@ -642,6 +642,15 @@
       def: 'cards',
     },
     {
+      // The Store game page's hero (web/store/app/hero.js)
+      key: 'store-title', section: 'Layout', scope: 'web', tab: 'Web pages', label: t('Game title'),
+      hint: t("A game page's title over its art: its name in the theme's type, the game's own logo, or the logo with the name under it. A game with no logo keeps its name."),
+      values: [
+        opt('name', t('Name')), opt('logo', t('Logo'), 'options/web/store-title-logo.css'),
+        opt('both', t('Logo and name'), 'options/web/store-title-both.css'),
+      ],
+    },
+    {
       // client/settings/theme/theme-settings.js
       key: 'theme-settings-open', tab: 'Millennium', label: t('Theme settings open in'),
       hint: t('Window: a window of its own. Overlay: a dialog over the client. Page: filling the main window beside the rail.'),

@@ -347,6 +347,34 @@ html.se-app-hero-on .apphub_AppIcon {
   display: none !important;
 }
 
+/*
+ * Game title (Web pages; app/hero.js marks the hero data-se-title "logo" or "both" and
+ * data-se-logo as the logo comes): the game's logo, in place of the set name or over it as one
+ * gold line (hero.js). While the logo comes the name is out; a game with none keeps it. Hidden,
+ * the name stays the heading for screen readers.
+ */
+.se-app-hero__logo {
+  display: none;
+  max-width: min(640px, 100%);
+  max-height: clamp(96px, 12vw, 200px);
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px var(--se-black-50));
+}
+
+.se-app-hero[data-se-title][data-se-logo="ready"] .se-app-hero__logo {
+  display: block;
+}
+
+.se-app-hero[data-se-title][data-se-logo="wait"] .se-app-hero__title,
+.se-app-hero[data-se-title="logo"][data-se-logo="ready"] .se-app-hero__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .se-app-hero__title {
   display: flex;
   flex-direction: column;
@@ -404,6 +432,19 @@ html.se-app-hero-on .apphub_AppIcon {
 .se-app-hero__tail[data-se-long] {
   letter-spacing: .18em;
   padding-left: .18em;
+}
+
+/* Under the logo (Game title: Logo and name), the whole name in it: a subtitle set as the credits
+   line (.se-app-hero__meta above), in soft white so it belongs to the logo, not the credits */
+.se-app-hero[data-se-title="both"][data-se-logo="ready"] .se-app-hero__tail {
+  margin-top: 0;
+  padding-left: .24em;
+  color: var(--se-text-dim);
+  font-size: calc(var(--se-fs-md) * var(--se-fit, 1));
+  font-weight: 800;
+  line-height: 18px;
+  letter-spacing: .24em;
+  text-shadow: 0 1px 12px var(--se-black-60);
 }
 
 /* ---------- The live chip (a broadcast, app/hero.js) ---------- */

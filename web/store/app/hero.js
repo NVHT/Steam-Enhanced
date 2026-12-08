@@ -13,7 +13,12 @@
  *
  * Title: the name is set on one line, or on a big line and a gold line (with a maker's
  * possessive, "Sid Meier's", as a small line above), by splitTitle() below; per-game
- * exceptions live in TITLE_OVERRIDES (below).
+ * exceptions live in TITLE_OVERRIDES (below). Game title (Web pages) can show the game's own
+ * logo instead, or over the name as one gold line (options/web/store-title-*.css set
+ * --se-title-logo on the hero to "logo" or "both", copied to its data-se-title): the logo is looked
+ * up (dom.logoURL) only then, the hero marked data-se-logo "wait" while it comes (the name out,
+ * LOGO_WAIT_MS at most), "ready" once it has loaded, "none" when the game has none (its name
+ * stays; app/hero.css). The name's set lines stay the hero's heading for screen readers.
  *
  * Also over the art: Steam's Share / Embed / Report buttons as round glass icons beside
  * Community Hub (they click Steam's own, in the right column), and a live broadcast's chip.
@@ -141,6 +146,7 @@
     const lead = el('span', { class: 'se-app-hero__lead' });
     const tail = el('span', { class: 'se-app-hero__tail' });
     const title = el('h1', { class: 'se-app-hero__title', id: 'se-app-hero-title' }, [prefixLine, lead, tail]);
+    const logo = el('img', { class: 'se-app-hero__logo', alt: '', decoding: 'async' });
     // A live broadcast: Steam's bar (#broadcast) stays where Steam mounts it, folded and hidden
     // (app/summary.css); this chip opens the stream in the theme's viewer
     const liveTitle = el('span', { class: 'se-app-hero__live-title' });
@@ -202,7 +208,60 @@
       const root = broadcastRoot();
       if (root?.hasAttribute(VIEWER)) viewerOn(root, false);
     });
-    const hero = el('section', { class: 'se-app-hero', 'aria-labelledby': 'se-app-hero-title' }, [art, live, meta, title]);
+    const hero = el('section', { class: 'se-app-hero', 'aria-labelledby': 'se-app-hero-title' }, [art, live, meta, logo, title]);
+
+    // Game title's choice (its sheet sets --se-title-logo), and the logo once it asks for one:
+    // looked up once a page; the name comes back if it hasn't loaded in LOGO_WAIT_MS, the logo
+    // still taking its place if it loads later
+    const LOGO_WAIT_MS = 2500;
+    let logoAsked = false;
+    let logoTimer = 0;
+    // The name's lines set again: Logo and name makes it one gold line once the logo is in
+    const refitTitle = () => {
+      titleKey = '';
+      syncTitle();
+    };
+    const setLogo = (state) => {
+      if (!life.alive) return;
+      hero.dataset.seLogo = state;
+      refitTitle();
+    };
+    const askLogo = async () => {
+      const mode = getComputedStyle(hero).getPropertyValue('--se-title-logo').trim();
+      if (mode !== 'logo' && mode !== 'both') {
+        if (hero.dataset.seTitle) {
+          delete hero.dataset.seTitle;
+          refitTitle();
+        }
+        return;
+      }
+      if (hero.dataset.seTitle !== mode) {
+        hero.dataset.seTitle = mode;
+        refitTitle();
+      }
+      if (logoAsked) return;
+      logoAsked = true;
+      setLogo('wait');
+      logoTimer = setTimeout(() => hero.dataset.seLogo === 'wait' && setLogo('none'), LOGO_WAIT_MS);
+      const url = await dom.logoURL(appId);
+      if (!life.alive) return;
+      if (!url) {
+        setLogo('none');
+        return;
+      }
+      life.listen(logo, 'load', async () => {
+        if (dom.isCroppedLogo(logo)) return; // the cut, in by dom.cropLogo below
+        if (logo.naturalWidth <= 1) {
+          setLogo('none');
+          return;
+        }
+        await dom.cropLogo(logo);
+        setLogo('ready');
+      });
+      life.listen(logo, 'error', () => setLogo('none'));
+      logo.src = url;
+    };
+    life.add(() => clearTimeout(logoTimer));
 
     top.prepend(hero);
     document.documentElement.classList.add(ROOT_FLAG);
@@ -310,10 +369,13 @@
       const key = `${name}|${heroWidth}`;
       if (key === titleKey) return;
       titleKey = key;
-      const { prefix, big, gold } = splitTitle(name);
+      // Under the logo (Logo and name): the whole name as one gold line
+      const underLogo = hero.dataset.seTitle === 'both' && hero.dataset.seLogo === 'ready';
+      const { prefix, big, gold } = underLogo ? { prefix: '', big: '', gold: name } : splitTitle(name);
       setText(prefixLine, prefix);
       prefixLine.hidden = !prefix;
       setText(lead, big);
+      lead.hidden = !big;
       setText(tail, gold);
       tail.hidden = !gold;
       tail.toggleAttribute('data-se-long', gold.length > LONG_TAIL);
@@ -333,6 +395,10 @@
       titleKey = '';
       syncTitle();
     });
+
+    // Game title, now and on a settings change's sheet (<style id="se-options">, core/core.js)
+    askLogo();
+    life.listen(document, 'load', (event) => event.target.id === 'se-options' && askLogo(), { capture: true });
 
 
     const sync = () => {
