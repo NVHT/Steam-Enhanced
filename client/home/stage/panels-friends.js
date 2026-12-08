@@ -458,7 +458,8 @@
     paged.place(entry, { W, cols: across(W), rows, row: ROW, gap: COL_GAP });
   }
 
-  const WAITING = `<span class="se-hs-empty se-hs-fwait" role="status" aria-label="${esc(t('Loading friend activity'))}">${'<i></i>'.repeat(5)}</span>`;
+  // data-se-loading: the board isn't kept for the splash while it shows (board.js keepDrawn)
+  const WAITING = `<span class="se-hs-empty se-hs-fwait" data-se-loading role="status" aria-label="${esc(t('Loading friend activity'))}">${'<i></i>'.repeat(5)}</span>`;
   const emptyText = (failed) =>
     (failed ? t("Steam's friend activity didn't load")
       : kindsOff().length || hiddenFriends().size ? t('Nothing to show from the friends and kinds turned on') : t('Nothing from your friends this week'));

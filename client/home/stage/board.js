@@ -379,15 +379,32 @@
    * How the board was last drawn, for the splash to draw before Home exists (client/entrance/
    * entrance.js): the room it took under the stage (px, its margin too), folded or
    * not, the page's panels and their columns, the art's widest (stage.js) and the most of the room
-   * the board may take (boardShare). Written once a change has held KEEP_AFTER_MS: a passing board
-   * (its panels still loading, or half taken down as Steam closes or reloads its UI) was the last
-   * one written, and the splash drew one short panel in place of the three.
+   * the board may take (boardShare). Written once a change has held KEEP_AFTER_MS, never while a
+   * panel still loads (its placeholder marked data-se-loading: panels-friends.js, panels-news.js)
+   * or the window goes (pagehide: Steam closing or reloading its UI): a passing board, held that
+   * long, was the one written, and the splash drew its panels short.
    */
   const DRAWN_KEY = 'se-home-board-drawn';
   const KEEP_AFTER_MS = 2000;
   let drawn = null;
   let keepTimer = 0;
+  let leavingPage = false;
+  let hearingPageHide = false; // added with the first record, gone with a full teardown (dropBoard)
+  const onPageHide = () => {
+    leavingPage = true;
+    clearTimeout(keepTimer);
+    keepTimer = 0;
+  };
   function keepDrawn(height, heroMax, share) {
+    if (!hearingPageHide) {
+      hearingPageHide = true;
+      addEventListener('pagehide', onPageHide);
+    }
+    if (leavingPage || cellsEl?.querySelector('[data-se-loading]')) {
+      clearTimeout(keepTimer);
+      keepTimer = 0;
+      return;
+    }
     const { panels } = boardLayout();
     const folded = panels.length > 0 && boardLine(); // with no panel on: no names, no cells
     const cells = !panels.length || folded || !cellsEl
@@ -405,6 +422,8 @@
     // A one-off write after the board has held still, not a poll
     keepTimer = setTimeout(() => {
       keepTimer = 0;
+      // A panel that went back to loading since (a page turned to one not fetched): not this board
+      if (leavingPage || cellsEl?.querySelector('[data-se-loading]')) return;
       drawn = next;
       try {
         localStorage.setItem(DRAWN_KEY, next);
@@ -584,6 +603,8 @@
     pagesMenu?.release();
     board?.remove();
     if (!leaving) {
+      removeEventListener('pagehide', onPageHide);
+      hearingPageHide = false;
       refresh?.disconnect();
       refresh = null;
       cells.clear();

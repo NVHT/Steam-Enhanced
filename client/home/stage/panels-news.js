@@ -158,7 +158,8 @@
     entry.drawn = cards;
     entry.empty = empty;
     if (kept) track.insertAdjacentHTML('beforeend', cards.slice(before.length).join(''));
-    else track.innerHTML = cards.join('') || `<span class="se-hs-empty">${SE.esc(empty)}</span>`;
+    // data-se-loading: the board isn't kept for the splash while it shows (board.js keepDrawn)
+    else track.innerHTML = cards.join('') || `<span class="se-hs-empty"${loading && !cards.length ? ' data-se-loading' : ''}>${SE.esc(empty)}</span>`;
     entry.near = false;
     paged.drawn(entry, (near) => onNear(entry, near));
   }
