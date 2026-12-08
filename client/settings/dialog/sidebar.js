@@ -51,7 +51,7 @@
     );
   }
 
-  function sidebar(list, steam, mill, props) {
+  function sidebar(list, steam, mill) {
     const items = [...list.querySelectorAll(ITEM)];
     if (mill) {
       [...list.querySelectorAll(SEP)]
@@ -73,8 +73,9 @@
     if (title && steam && /^steam settings$/i.test(text(title))) {
       setAttr(title, 'data-se-title', SE.t('Settings'));
     }
-    // Millennium Settings and Game Properties have no search box: their pages are few.
-    const searchable = !mill && !props;
+    // Steam's Settings only: Millennium Settings and Game Properties have few pages, and a plugin's
+    // own paged dialog (Easy SteamGrid's picker) has no settings to search.
+    const searchable = steam;
     if (!searchable && live.search) {
       live.search.remove();
       live.results?.remove();

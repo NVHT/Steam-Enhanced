@@ -101,7 +101,7 @@
     setAttr(root, 'data-se-mill', mill ? '' : null);
     setAttr(root, 'data-se-props', isProps ? '' : null);
     live.observer?.takeRecords();
-    sidebar(list, steam, mill, isProps);
+    sidebar(list, steam, mill);
 
     if (isProps) {
       propsSidebar(list, content);
