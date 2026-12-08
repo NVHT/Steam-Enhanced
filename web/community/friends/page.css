@@ -6,8 +6,8 @@
  *   - Nav: the left column as list rows, the open tab selected, section headings as labels.
  *   - Title bar: Steam's blue bar as a plain row; its search box is the shared search field
  *     (friends/page.js tags it).
- *   - Friends: each a card row with the shared avatar ring (shared/ui.css .playerAvatar), its
- *     state in the theme's status colours; the state groups (In-Game, Online, Offline) as labels.
+ *   - Friends: each a card row, the theme's avatar with its status ring; the state groups
+ *     (Playing, Online, Offline) as labels.
  *   - Manage: the panel as a card, a selected friend outlined in the accent.
  *
  * Classes are Steam's (SteamTracking: steamcommunity.com/public/css/friendsv2.css). Buttons are
@@ -115,6 +115,41 @@ html.se-community-friends .friends_nav a .title {
   min-width: 0;
 }
 
+/* A row's icon: the theme's duotone in place of Steam's sprite (friendsv2.css
+   .friends_nav a.icon_item .title, its 35 px of padding); a row Steam gives no icon of its own
+   (Broadcast Moderators, its sprite's first, a person) takes the person */
+html.se-community-friends .friends_nav a.icon_item .title {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-3);
+  padding-inline-start: 0;
+  background-image: none;
+  line-height: inherit;
+}
+
+html.se-community-friends .friends_nav a.icon_item .title::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--se-fr-nav-icon, var(--se-icon-user)) center / contain no-repeat;
+  mask: var(--se-fr-nav-icon, var(--se-icon-user)) center / contain no-repeat;
+}
+
+html.se-community-friends .friends_nav .icon_all_friends { --se-fr-nav-icon: var(--se-icon-friends); }
+html.se-community-friends .friends_nav .icon_add_friends { --se-fr-nav-icon: var(--se-icon-invite); }
+html.se-community-friends .friends_nav .icon_pending_friends,
+html.se-community-friends .friends_nav .icon_pending_groups { --se-fr-nav-icon: var(--se-icon-mail); }
+html.se-community-friends .friends_nav .icon_blocked_friends { --se-fr-nav-icon: var(--se-icon-exclude); }
+html.se-community-friends .friends_nav .icon_recent_friends { --se-fr-nav-icon: var(--se-icon-clock); }
+html.se-community-friends .friends_nav a[href*="broadcast_moderators"] { --se-fr-nav-icon: var(--se-icon-broadcast); }
+html.se-community-friends .friends_nav .icon_all_following { --se-fr-nav-icon: var(--se-icon-heart); }
+html.se-community-friends .friends_nav .icon_games_following { --se-fr-nav-icon: var(--se-icon-games); }
+html.se-community-friends .friends_nav .icon_all_groups { --se-fr-nav-icon: var(--se-icon-group); }
+html.se-community-friends .friends_nav .icon_find_group { --se-fr-nav-icon: var(--se-icon-search); }
+html.se-community-friends .friends_nav .icon_create_group { --se-fr-nav-icon: var(--se-icon-plus); }
+
 html.se-community-friends .friends_nav .count {
   color: var(--se-text-faint);
   font: var(--se-type-caption);
@@ -152,9 +187,11 @@ html.se-community-friends .groups_search_text_box {
   margin: 0;
 }
 
-/* Add a Friend: Steam's icon image (friendsv2.css .manage_link img) left a blank space before
-   the label, off centre on the theme's button; the label alone, as Manage Friends List */
-html.se-community-friends #add_friends_button img {
+/* Add a Friend: Steam's icon (an <i class="add_friend_icon">, a sprite in 24 px of padding,
+   friendsv2.css; an <img> before) left a blank space before the label, off centre on the theme's
+   button; the label alone, as Manage Friends List */
+html.se-community-friends #add_friends_button img,
+html.se-community-friends #add_friends_button .add_friend_icon {
   display: none;
 }
 
@@ -204,14 +241,52 @@ html.se-community-friends .friend_block_v2.in-game:hover {
   box-shadow: var(--se-edge-lift);
 }
 
+/*
+ * A row's avatar and words, centred in it. Steam's avatar is now a floated div.player_avatar
+ * (48 px, no top margin; friendsv2.css), the theme's rules having been for .playerAvatar: the
+ * name sat lower than the avatar, which had no status ring. It is the theme's avatar here: a
+ * rounded square, its status a ring clear of it (shared/ui.css's status colours) */
+html.se-community-friends .friend_block_v2 {
+  display: flex;
+  align-items: center;
+}
+
 html.se-community-friends .friend_block_v2 .playerAvatar {
-  margin-block: var(--se-space-2) 0;
+  margin-block: 0;
   margin-inline: var(--se-space-2) var(--se-space-3);
 }
 
+/* The theme's avatar: its rounded square, the status ring 2 px out, a 2 px line
+   (core/tokens.css --se-avatar-radius) */
+html.se-community-friends .friend_block_v2 .player_avatar {
+  --se-status: var(--se-status-offline);
+  flex: none;
+  float: none;
+  width: 36px;
+  height: 36px;
+  margin: 0 var(--se-space-3) 0 var(--se-space-3);
+  padding: 0;
+  border: 0; /* Steam's 4 px status stripe on its end (friendsv2.css .friend_block_link_overlay): the ring says it */
+  border-radius: var(--se-avatar-radius);
+  outline: 2px solid var(--se-status);
+  outline-offset: 2px;
+  line-height: 0;
+}
+
+html.se-community-friends .friend_block_v2 .player_avatar.online { --se-status: var(--se-status-online); }
+html.se-community-friends .friend_block_v2 .player_avatar.in-game { --se-status: var(--se-status-ingame); }
+
+html.se-community-friends .friend_block_v2 .player_avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--se-avatar-radius);
+}
+
 html.se-community-friends .friend_block_v2 .friend_block_content {
-  margin-block: var(--se-space-2) 0;
-  margin-inline: 0 var(--se-space-3);
+  min-width: 0;
+  margin: 0;
+  margin-inline-end: var(--se-space-3);
   color: var(--se-text);
   font: var(--se-type-control);
   line-height: 1.3;
