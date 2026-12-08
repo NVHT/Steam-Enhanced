@@ -508,6 +508,29 @@
     ],
   ]);
 
+  // The profiler's Store visits (dev/perf.js) scroll the page in the main window's browser view,
+  // which runs apart from the client: down a page at a time and back. Only while
+  // dev/live-reload.json is on
+  if (onWeb) {
+    addEventListener('se-client-message', async (event) => {
+      if (event.detail?.message !== 'SteamEnhanced.PerfScroll' || !stored(DEV_KEY)) return;
+      let ask = null;
+      try {
+        ask = JSON.parse(event.detail.args);
+      } catch { /* not JSON: not the profiler's */ }
+      const steps = Math.min(Number(ask?.steps) || 0, 20);
+      const gap = Math.min(Number(ask?.gap) || 400, 2000);
+      const box = document.scrollingElement;
+      const pause = () => new Promise((resolve) => setTimeout(resolve, gap));
+      for (const sign of [1, -1]) {
+        for (let i = 0; i < steps; i++) {
+          box.scrollBy({ top: sign * Math.round(innerHeight * 0.9), behavior: 'instant' });
+          await pause();
+        }
+      }
+    });
+  }
+
   addEventListener(
     'keydown',
     (event) => {
