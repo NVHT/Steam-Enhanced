@@ -618,6 +618,13 @@
       ],
     },
     {
+      // The Store game page (web/store/app/); the Library's is section-style
+      key: 'store-section-style', section: 'Layout', scope: 'web', tab: 'Web pages', label: t('Section style'),
+      hint: t("A game page's sections: open on the page with thin lines between, or each in a card."),
+      values: [opt('open', t('Open [state]'), 'options/web/store-sections-open.css'), opt('cards', t('Cards'))],
+      def: 'cards',
+    },
+    {
       key: 'millennium-open', tab: 'Millennium', label: t('Settings open in'),
       hint: t('Window: a window of its own. Overlay: a dialog over the client. Page: inside the main window, as Millennium does.'),
       values: [opt('window', t('Window')), opt('overlay', t('Overlay')), opt('page', t('Page'))],

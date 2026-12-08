@@ -10,6 +10,7 @@
  *     (web/store/account/newer.css)
  *   - Family View setup (web/store/account/parental/page.css): its checkbox rows
  *   - Store dialogs (web/store/shared/modals.css): the discovery queue's settings rows
+ *   - A game's review form, as its dialog (web/store/app/review.css): its settings' checkboxes
  *   - Friend Activity Settings (web/community/activity-settings/page.css): each setting's input,
  *     checkbox or radio
  *   - Interactive Recommender (web/store/recommender/page.css): Exclude Wishlisted Games, Only
@@ -22,6 +23,7 @@
 html.se-store-account .se-account-card .account_settings_container input[type="checkbox"],
 html.se-store-parental .feature_row > input[type="checkbox"]:not(.se-none),
 html.se-store-recommender .iIs9LpqEoTk- > input[type="checkbox"],
+html.se-store-app .se-review-dialog #writeReviewTable .controlblock > input[type="checkbox"],
 html.se-store .newmodal .dq_settings_checkrow > input[type="checkbox"],
 html.se-store-calendar .VjNCePsQmsc- > .KDP8ul6OEiY-,
 html.se-community-activity-settings .permissionRadio input:is([type="checkbox"], [type="radio"]):not(.se-none) {
@@ -45,6 +47,7 @@ html.se-community-activity-settings .permissionRadio input:is([type="checkbox"],
 html.se-store-account .se-account-card .account_settings_container input[type="checkbox"]::after,
 html.se-store-parental .feature_row > input[type="checkbox"]:not(.se-none)::after,
 html.se-store-recommender .iIs9LpqEoTk- > input[type="checkbox"]::after,
+html.se-store-app .se-review-dialog #writeReviewTable .controlblock > input[type="checkbox"]::after,
 html.se-store .newmodal .dq_settings_checkrow > input[type="checkbox"]::after,
 html.se-store-calendar .VjNCePsQmsc- > .KDP8ul6OEiY-::after,
 html.se-community-activity-settings .permissionRadio input:is([type="checkbox"], [type="radio"]):not(.se-none)::after {
@@ -62,6 +65,7 @@ html.se-community-activity-settings .permissionRadio input:is([type="checkbox"],
 html.se-store-account .se-account-card .account_settings_container input[type="checkbox"]:hover:not(:checked, :disabled),
 html.se-store-parental .feature_row > input[type="checkbox"]:not(.se-none):hover:not(:checked, :disabled),
 html.se-store-recommender .iIs9LpqEoTk- > input[type="checkbox"]:hover:not(:checked, :disabled),
+html.se-store-app .se-review-dialog #writeReviewTable .controlblock > input[type="checkbox"]:hover:not(:checked, :disabled),
 html.se-store .newmodal .dq_settings_checkrow > input[type="checkbox"]:hover:not(:checked, :disabled),
 html.se-store-calendar .VjNCePsQmsc-:not([aria-checked="true"]):hover > .KDP8ul6OEiY-,
 html.se-community-activity-settings .permissionRadio input:is([type="checkbox"], [type="radio"]):not(.se-none):hover:not(:checked, :disabled) {
@@ -71,6 +75,7 @@ html.se-community-activity-settings .permissionRadio input:is([type="checkbox"],
 html.se-store-account .se-account-card .account_settings_container input[type="checkbox"]:checked,
 html.se-store-parental .feature_row > input[type="checkbox"]:not(.se-none):checked,
 html.se-store-recommender .iIs9LpqEoTk- > input[type="checkbox"]:checked,
+html.se-store-app .se-review-dialog #writeReviewTable .controlblock > input[type="checkbox"]:checked,
 html.se-store .newmodal .dq_settings_checkrow > input[type="checkbox"]:checked,
 html.se-store-calendar .VjNCePsQmsc-[aria-checked="true"] > .KDP8ul6OEiY-,
 html.se-community-activity-settings .permissionRadio input:is([type="checkbox"], [type="radio"]):not(.se-none):checked {
@@ -81,6 +86,7 @@ html.se-community-activity-settings .permissionRadio input:is([type="checkbox"],
 html.se-store-account .se-account-card .account_settings_container input[type="checkbox"]:checked:hover:not(:disabled),
 html.se-store-parental .feature_row > input[type="checkbox"]:not(.se-none):checked:hover:not(:disabled),
 html.se-store-recommender .iIs9LpqEoTk- > input[type="checkbox"]:checked:hover:not(:disabled),
+html.se-store-app .se-review-dialog #writeReviewTable .controlblock > input[type="checkbox"]:checked:hover:not(:disabled),
 html.se-store .newmodal .dq_settings_checkrow > input[type="checkbox"]:checked:hover:not(:disabled),
 html.se-store-calendar .VjNCePsQmsc-[aria-checked="true"]:hover > .KDP8ul6OEiY-,
 html.se-community-activity-settings .permissionRadio input:is([type="checkbox"], [type="radio"]):not(.se-none):checked:hover:not(:disabled) {
@@ -90,6 +96,7 @@ html.se-community-activity-settings .permissionRadio input:is([type="checkbox"],
 html.se-store-account .se-account-card .account_settings_container input[type="checkbox"]:checked::after,
 html.se-store-parental .feature_row > input[type="checkbox"]:not(.se-none):checked::after,
 html.se-store-recommender .iIs9LpqEoTk- > input[type="checkbox"]:checked::after,
+html.se-store-app .se-review-dialog #writeReviewTable .controlblock > input[type="checkbox"]:checked::after,
 html.se-store .newmodal .dq_settings_checkrow > input[type="checkbox"]:checked::after,
 html.se-store-calendar .VjNCePsQmsc-[aria-checked="true"] > .KDP8ul6OEiY-::after,
 html.se-community-activity-settings .permissionRadio input:is([type="checkbox"], [type="radio"]):not(.se-none):checked::after {
@@ -100,6 +107,7 @@ html.se-community-activity-settings .permissionRadio input:is([type="checkbox"],
 html.se-store-account .se-account-card .account_settings_container input[type="checkbox"]:focus-visible,
 html.se-store-parental .feature_row > input[type="checkbox"]:not(.se-none):focus-visible,
 html.se-store-recommender .iIs9LpqEoTk- > input[type="checkbox"]:focus-visible,
+html.se-store-app .se-review-dialog #writeReviewTable .controlblock > input[type="checkbox"]:focus-visible,
 html.se-store .newmodal .dq_settings_checkrow > input[type="checkbox"]:focus-visible,
 html.se-store-calendar .VjNCePsQmsc-:focus-visible > .KDP8ul6OEiY-,
 html.se-community-activity-settings .permissionRadio input:is([type="checkbox"], [type="radio"]):not(.se-none):focus-visible {
@@ -110,6 +118,7 @@ html.se-community-activity-settings .permissionRadio input:is([type="checkbox"],
 html.se-store-account .se-account-card .account_settings_container input[type="checkbox"]:disabled,
 html.se-store-parental .feature_row > input[type="checkbox"]:not(.se-none):disabled,
 html.se-store-recommender .iIs9LpqEoTk- > input[type="checkbox"]:disabled,
+html.se-store-app .se-review-dialog #writeReviewTable .controlblock > input[type="checkbox"]:disabled,
 html.se-store .newmodal .dq_settings_checkrow > input[type="checkbox"]:disabled,
 html.se-community-activity-settings .permissionRadio input:is([type="checkbox"], [type="radio"]):not(.se-none):disabled {
   opacity: var(--se-btn-disabled-opacity);

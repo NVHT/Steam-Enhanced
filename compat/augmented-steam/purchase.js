@@ -5,8 +5,9 @@
  *   - IsThereAnyDeal's prices (.itad-pricing, put before each box's wrapper: per row a label link,
  *     .itad-pricing__price, then .itad-pricing__main with the cut, a voucher, "at <shop>" and, for
  *     the historical low, its day in the browser's short date; the current best's main is a link
- *     to the shop through ITAD's redirect) become a strip under the box: "Lowest price ever" in one line when Steam's
- *     price now is the low, else Best now and Lowest. Its own block is hidden.
+ *     to the shop through ITAD's redirect) become one quiet line under the box: "Lowest price
+ *     ever" in green when Steam's price now is the low, else Best now · Lowest. Its own block is
+ *     hidden.
  *   - SteamDB's ID tags (a.steamdb_link, its extension, put first in .game_purchase_action: a
  *     sub's, a free licence's, a bundle's, a demo's or joined playtest's app ID, its link to /sub/,
  *     /bundle/ or /app/) join the strip, each still opening SteamDB; its own tags are hidden.
@@ -34,6 +35,11 @@
       bundle: (id) => t('Bundle {id}', { id }),
       sub: (id) => t('Sub {id}', { id }),
     };
+    /** A tag's words with its number as the bright part, as a deal's price ("Sub **734193**"). */
+    const idWords = (kind, id) => {
+      const [before, after = ''] = ID_LABEL[kind]('\u0000').split('\u0000');
+      return [before, el('span', { class: 'se-deal-strip__id', text: id }), after];
+    };
     const strips = new Map(); // box → { strip, key }
     const days = new Map(); // ITAD's low line → its day, found once
 
@@ -48,7 +54,12 @@
       for (const price of block.querySelectorAll(':scope > .itad-pricing__price')) {
         const main = price.nextElementSibling;
         const cut = text(main?.querySelector('.itad-pricing__cut'));
-        const row = { block, label: price.previousElementSibling, link: main?.matches('a') ? main : null, price: text(price), cut, where: squash(text(main).replace(cut, '')) };
+        let where = squash(text(main).replace(cut, ''));
+        // Its DRM in brackets ("at Microsoft Store (Microsoft Store)") goes when it only repeats the shop
+        const drm = text(main?.querySelector('.itad-pricing__drm'));
+        const drmName = drm.replace(/^\((.*)\)$/, '$1').trim();
+        if (drm && squash(where.replace(drm, '')).endsWith(drmName)) where = squash(where.replace(drm, ''));
+        const row = { block, label: price.previousElementSibling, link: main?.matches('a') ? main : null, price: text(price), cut, where };
         if (row.link) rows.best = row;
         else rows.low = row;
       }
@@ -70,30 +81,26 @@
       return link;
     };
 
-    const priceOf = (row) => el('span', { class: 'se-deal-strip__price' }, [
-      row.price,
-      row.cut ? el('span', { class: 'se-deal-strip__cut', text: row.cut }) : null,
+    // The price alone: its cut repeats what the box's own price chip shows; kept as its tooltip
+    const priceOf = (row) => el('span', { class: 'se-deal-strip__price', title: row.cut || null, text: row.price });
+
+    /** A deal: its label (ITAD's page), price, then where ("at GOG · Jun 17"). */
+    const chip = (deal, label, attrs = {}) => el('span', { class: 'se-deal-strip__chip', ...attrs }, [
+      relay(deal.label, 'se-deal-strip__label', label),
+      priceOf(deal),
+      deal.link ? relay(deal.link, 'se-deal-strip__where', deal.where) : el('span', { class: 'se-deal-strip__where', text: deal.where }),
     ]);
 
     const dealsPart = ({ best, low }) => {
-      // Steam's price now is the lowest ever: one line, the low's shop and day after it. The
+      // Steam's price now is the lowest ever: one green chip, the low's shop and day in it. The
       // best's link goes through ITAD's redirect, so its shop is told by name ("at Steam").
       const steamNow = best && /(^|\s)Steam$/.test(best.where);
       if (steamNow && low && amount(best.price) <= amount(low.price)) {
-        return el('div', { class: 'se-deal-strip__part', 'data-se-at-low': '' }, [
-          relay(low.label, 'se-deal-strip__best', t('Lowest price ever')),
-          priceOf(low),
-          el('span', { class: 'se-deal-strip__where', text: low.where }),
-        ]);
+        return el('span', { class: 'se-deal-strip__part' }, [chip(low, t('Lowest price ever'), { 'data-se-at-low': '' })]);
       }
-      const row = (deal, label) => [
-        relay(deal.label, 'se-deal-strip__label', label),
-        priceOf(deal),
-        deal.link ? relay(deal.link, 'se-deal-strip__where', deal.where) : el('span', { class: 'se-deal-strip__where', text: deal.where }),
-      ];
-      return el('div', { class: 'se-deal-strip__part se-deal-strip__rows' }, [
-        ...(best ? row(best, t('Best now')) : []),
-        ...(low ? row(low, t('Lowest')) : []),
+      return el('span', { class: 'se-deal-strip__part' }, [
+        best ? chip(best, t('Best now')) : null,
+        low ? chip(low, t('Lowest')) : null,
       ]);
     };
 
@@ -117,7 +124,7 @@
           deals ? dealsPart(deals) : null,
           tags.length
             ? el('span', { class: 'se-deal-strip__ids' }, tags.map(({ tag, id, kind }) =>
-              relay(tag, 'se-deal-strip__sub', ID_LABEL[kind](id))))
+              relay(tag, 'se-deal-strip__sub', idWords(kind, id))))
             : null,
         ]);
         box.after(strip);

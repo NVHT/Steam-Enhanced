@@ -3,8 +3,7 @@
  * Follow, Ignore and View Your Queue buttons: a band of two columns (the overview card: the
  * game's wide cover, the short description, the glance block's facts and the popular tags; the
  * screenshots and trailers), ending with the window's first screen (the hero gives up the
- * height), then a row of three details under it: "Is this game relevant to you?", the game's
- * features and its languages.
+ * height).
  *
  * Read from Steam's page (the glance's originals are hidden; the right column's further down stay):
  *   description         the glance block (.glance_ctn): its snippet, then its popular tags as
@@ -17,14 +16,6 @@
  *                       Steam's buttons and scrolls down to the purchase boxes; for an owned
  *                       game it becomes Steam's "Play Now" / "Install" and clicks that link
  *   screenshots         the highlight player (it stays; the tiles open app/viewer.js)
- *   relevance           .game_meta_data: a .block.heading over .recommendation_reasons (p.reason
- *                       .for / .against / .info lines, links kept, similar-game capsules) or,
- *                       with nothing to go on, .recommendation_noinfo
- *   features            #category_block: the classic feature rows (icon + label), then two React
- *                       blocks that render after load: Accessibility Features (a <details>) and
- *                       controller support (a heading over icon rows)
- *   languages           #languageTable: a name column and Interface / Full Audio / Subtitles
- *                       check columns; Steam shows the first few and hides the rest
  * Late parts fill in when they arrive; each part is rebuilt only when its content changes.
  * The buttons stay where Steam put them (.queue_and_playtime): Steam places their menus from
  * their own ancestors, so moving them misplaces the menus. app/summary.css reorders the page
@@ -39,11 +30,10 @@
 
   web.define(async (dom) => {
     const { el, squash, ready, scope, t } = dom;
-    const [{ createViewer }, { readTrailers, readTrailerMedia, openTrailer }, { createPlayer }, { createDetails }] = await Promise.all([
+    const [{ createViewer }, { readTrailers, readTrailerMedia, openTrailer }, { createPlayer }] = await Promise.all([
       Promise.resolve(web.parts.viewer),
       Promise.resolve(web.parts.trailers),
       Promise.resolve(web.parts.player),
-      Promise.resolve(web.parts.appDetails),
       ready(),
     ]);
 
@@ -346,11 +336,9 @@
 
     /** Rebuild `target` from `build()` only when `key` changed since last time. */
     const keys = new WeakMap();
-    let rebuilt = false; // a part rebuilt since the last balance: the row needs measuring again
     const render = (target, key, build) => {
       if (keys.get(target) === key) return;
       keys.set(target, key);
-      rebuilt = true;
       target.replaceChildren(...(key ? build() : []));
       target.hidden = !key;
     };
@@ -379,9 +367,6 @@
       );
       syncMiddle();
     };
-
-    /* The details row under the band (relevance · features · languages: app/details.js). */
-    const detailsRow = createDetails(dom, { render, text });
 
     /* ---------- Buy: joins Steam's buttons, scrolls to the purchase boxes ---------- */
 
@@ -562,10 +547,6 @@
       ['trailers', syncTrailers],
       ['buy', syncBuy],
       ['facts', syncFacts],
-      ['relevance', detailsRow.syncRelevance],
-      ['features', detailsRow.syncFeatures],
-      ['languages', detailsRow.syncLanguages],
-      ['details', detailsRow.syncRow],
     ];
     const sync = () => {
       for (const [name, part] of PARTS) {
@@ -580,38 +561,12 @@
     /* ---------- Assemble ---------- */
 
     const strip = el('div', { class: 'se-app-summary__strip', 'data-se-cols': '1' }, [leftCell, middleCell]);
-    // The details (relevance · features · languages) under the band, a card each, across the page.
-    const section = el('section', { class: 'se-app-summary', 'aria-label': t('Summary') }, [strip, detailsRow.node]);
+    const section = el('section', { class: 'se-app-summary', 'aria-label': t('Summary') }, [strip]);
     media.before(section);
     document.documentElement.classList.add(ROOT_FLAG);
 
-    // The balance reads the columns' geometry, so it never runs in the observer's pass: a frame
-    // later, and only after a part was rebuilt or the row or the media beside it resized.
-    const balanceRow = () => {
-      rebuilt = false;
-      try {
-        detailsRow.balance();
-      } catch (error) {
-        console.error('[Steam Enhanced] app/summary.js balance:', error);
-      }
-    };
-    // After the next layout (dom.afterLayout): its measures, in a frame callback, paid the style
-    // pass of Steam's latest render
-    const rebalance = dom.afterLayout(balanceRow);
-    life.add(rebalance.cancel);
-    life.add(() => detailsRow.destroy());
-
     sync();
-    balanceRow(); // before first paint, so the columns never show uncut
-    life.observe(() => {
-      sync();
-      if (rebuilt) rebalance();
-    });
-
-    // Re-balance when the row resizes (window, fonts, images).
-    const balance = new ResizeObserver(rebalance);
-    balance.observe(detailsRow.node);
-    life.add(() => balance.disconnect());
+    life.observe(sync);
 
     /*
      * The first screen ends with the strip, as the client's game page ends at its achievements
@@ -679,7 +634,8 @@
      */
     const ownedHome = actions?.parentElement;
     const ownedParts = ownedHome
-      ? [...ownedHome.children].filter((child) => child !== actions && !child.matches('.game_background_lighten, script, style'))
+      // .se-app-banner: app/owned.js's own banner, there when it ran first
+      ? [...ownedHome.children].filter((child) => child !== actions && !child.matches('.game_background_lighten, .se-app-banner, script, style'))
       : [];
     for (const part of ownedParts) life.mark(part, 'data-se-owned-part');
 

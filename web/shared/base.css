@@ -97,6 +97,22 @@ html:is(.se-store, .se-community, .se-help, .se-checkout):not(.se-app-hero-on, #
   color: var(--se-text-dim) !important;
 }
 
+/* ---------- Text links ----------
+ * Every text link on the theme's sites hovers as the client's do (client/game-page/achievements.css
+ * .se-ach-view): its words bright, underlined 3px below, on hover and keyboard focus. A text link
+ * is an <a> holding no picture or block (not a cover, a row or a card) and not dressed as a button,
+ * tab, tag, chip, pill or menu item (by its class or role), nor the review score's pill, nor one
+ * of Steam's links the theme draws as a chip or button (a game page's link bar, "See all
+ * languages", Points Shop's View all, the Deck block's Learn more, Accessibility Features'
+ * chips), nor a
+ * bar's link (the site's header, the store bar, breadcrumbs), which keep their own hover.
+ * !important: Steam's and the theme's own link colours and no-underline rules on each page. */
+html:is(.se-store, .se-community, .se-help, .se-checkout):not(#se-none) a[href]:not([class*="btn"], [class*="button"], [class*="tab"], [class*="tag"], [class*="chip"], [class*="pill"], [class*="menu"], [role="button"], [role="tab"], [role="menuitem"], .se-review, .linkbar, .all_languages, .communitylink_achivement_plusmore, [data-featuretarget="deck-verified-results"] a, [data-featuretarget="store-sidebar-accessibility-info"] a, :has(img, svg, picture, video, canvas, div, ul)):not(nav a, header a, #global_header a, #store_nav_area a, [data-se-nav] a, .breadcrumbs a):is(:hover, :focus-visible) {
+  color: var(--se-text-strong) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Footer ----------
  * Steam's footer (#footer; its hashed React classes vary, the id and the --footer-bg-color
  * hook it reads don't): the theme's page colour under a hairline, instead of Steam's

@@ -212,7 +212,7 @@ html.se-app-summary-on [data-se-owned-part] input[type="checkbox"] {
 .se-app-summary {
   box-sizing: border-box;
   width: var(--se-page-width);
-  margin: 0 auto var(--se-space-5);
+  margin: 0 auto var(--se-space-4); /* the cards' own gap, to the next card (the owned banner, the columns) */
   color: var(--se-text);
 }
 
@@ -223,26 +223,27 @@ html.se-app-summary-on [data-se-owned-part] input[type="checkbox"] {
 }
 
 /*
- * The page under the strip (Steam's .page_content.middle_page, as wide as the strip: an 11px pad,
- * then .leftcol 1144px and .rightcol 581px past a 14px margin) takes the strip's columns, so the
- * purchase boxes and what follows line up under the game's card and the side column under the
- * media's. Only while the cards sit side by side (the narrow-window query stacks them).
+ * The page under the strip (Steam's .page_content.middle_page): the right column keeps Steam's
+ * width (581px), the left takes the rest of the row less the cards' gap between them (Steam centres
+ * a 1144px one with 35px to spare), so both columns' outer edges sit on the cards' above; their
+ * tops a card gap under the card above (Steam's 16px margin goes). Only while side by side (a
+ * narrow window stacks them).
  */
 @media (min-width: 1101px) {
-  html.se-app-summary-on .page_content.middle_page:has(> .leftcol.game_description_column) {
-    padding-inline: 0;
-  }
-
   html.se-app-summary-on .page_content.middle_page > .leftcol.game_description_column {
-    flex: none;
-    width: calc((100% - var(--se-space-4)) * 1.25 / 2.25);
-  }
-
-  html.se-app-summary-on .page_content.middle_page > .rightcol.game_meta_data {
     flex: 1 1 0;
     min-width: 0;
     width: auto;
-    margin-inline-start: var(--se-space-4);
+    margin-inline-end: var(--se-space-4);
+  }
+
+  html.se-app-summary-on .page_content.middle_page > .rightcol.game_meta_data {
+    margin-inline-start: 0;
+  }
+
+  html.se-app-summary-on .page_content.middle_page > .leftcol.game_description_column,
+  html.se-app-summary-on .page_content.middle_page > .rightcol.game_meta_data {
+    margin-top: 0;
   }
 }
 
@@ -310,7 +311,7 @@ html.se-app-summary-on [data-se-owned-part] input[type="checkbox"] {
 
 /* Two columns of cards: the overview (its heading, the game's cover, its description, facts and tags); the
    screenshots and the trailers. The overview stretches to end level with the media, its cover
-   taking the room left. The details (app/details.js) follow under the band, a card each. */
+   taking the room left. */
 .se-app-summary__cell {
   display: flex;
   flex-direction: column;
@@ -326,14 +327,11 @@ html.se-app-summary-on [data-se-owned-part] input[type="checkbox"] {
   flex: 1 0 auto;
 }
 
-/* Border-box: the details' cut (max-height) and shared height (min-height) are measured from
-   whole cards, padding and all. */
 .se-app-summary__overview,
-.se-app-summary__cell > .se-app-summary__group,
-.se-app-summary__details > .se-app-summary__group {
+.se-app-summary__cell > .se-app-summary__group {
   box-sizing: border-box;
-  padding: var(--se-space-5);
-  border-radius: var(--se-radius-card);
+  padding: var(--se-space-5) var(--se-card-pad);
+  border-radius: var(--se-card-radius);
   background: var(--se-card-bg);
   box-shadow: var(--se-card-edge);
 }
@@ -432,6 +430,9 @@ html.se-app-summary-on [data-se-owned-part] input[type="checkbox"] {
 /* A review or rating fact: the review chip's words, tone and count, without its pill, as the
    other facts' plain values (shared/ui.css .se-review). */
 html.se-store .se-app-summary__fact > .se-review {
+  align-self: flex-start; /* its words' width, not the fact's: the hover line below ends with them */
+  justify-self: start;
+  width: fit-content;
   height: auto;
   padding: 0;
   border-radius: 0;
@@ -440,9 +441,17 @@ html.se-store .se-app-summary__fact > .se-review {
   line-height: 20px; /* as the other facts' values */
 }
 
-html.se-store .se-app-summary__fact > a.se-review:hover {
-  background: none;
-  text-decoration: underline;
+/* Its hover as the other text links': bright words, underlined (client/game-page/achievements.css
+   .se-ach-view), the tone and the count alike. One line under the whole fact: its parts are flex
+   items, and a text underline would break at the gaps and under the "·" between them. */
+html.se-store .se-app-summary__fact > a.se-review:is(:hover, :focus-visible) {
+  background: linear-gradient(currentColor, currentColor) left calc(100% - 2px) / 100% 1px no-repeat; /* about a text underline's 3px under the words */
+  color: var(--se-text-strong) !important; /* !important: a rating's inline colour, SteamDB's own (app/summary.js) */
+  text-decoration: none;
+}
+
+html.se-store .se-app-summary__fact > a.se-review:is(:hover, :focus-visible) .se-review__count {
+  color: var(--se-text-strong);
 }
 
 .se-app-summary__fact-value a {
@@ -450,8 +459,10 @@ html.se-store .se-app-summary__fact > a.se-review:hover {
   text-decoration: none;
 }
 
-.se-app-summary__fact-value a:hover {
-  color: var(--se-accent-hover) !important; /* !important: as above */
+.se-app-summary__fact-value a:is(:hover, :focus-visible) {
+  color: var(--se-text-strong) !important;
+  text-decoration: underline !important; /* the client's text-link hover (client/game-page/achievements.css .se-ach-view) */
+  text-underline-offset: 3px;
 }
 
 .se-app-summary__desc {
@@ -463,76 +474,6 @@ html.se-store .se-app-summary__fact > a.se-review:hover {
 
 .se-app-summary [hidden] {
   display: none !important;
-}
-
-/* ---------- Details row (left column, under the tags) ----------
- * Relevance · features · languages side by side, a card each; columns with nothing to show are
- * hidden and the rest share the row ([data-se-count]).
- */
-.se-app-summary__details {
-  display: grid;
-  grid-template-columns: repeat(var(--se-cols, 3), minmax(0, 1fr));
-  /* Columns keep their content's height, so app/summary.js can measure and even them out. */
-  align-items: start;
-  gap: var(--se-space-4);
-  margin-top: var(--se-space-4); /* under the band */
-}
-
-.se-app-summary__details[data-se-count="2"] { --se-cols: 2; }
-.se-app-summary__details[data-se-count="1"] { --se-cols: 1; }
-
-.se-app-summary__details > .se-app-summary__group {
-  position: relative;
-  gap: var(--se-space-3);
-}
-
-/*
- * Equal columns (app/summary.js): the tallest is cut to the next tallest's height and fades
- * out over its "Show all"; opened, the button follows the content as "Show less".
- */
-.se-app-summary__details > [data-se-cut] {
-  max-height: var(--se-cut);
-  overflow: hidden;
-}
-
-.se-app-summary__details > [data-se-cut]::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 112px; /* opaque from 60px up: the card's padding and "Show all" over the clipped lines */
-  border-radius: 0 0 var(--se-radius-card) var(--se-radius-card); /* the card's foot */
-  background: linear-gradient(transparent, var(--se-card-bg) 46%); /* the card's own colour */
-  pointer-events: none;
-}
-
-.se-app-summary__more {
-  align-self: flex-start;
-  height: 28px;
-  padding: 0 var(--se-space-3);
-  border: 0;
-  border-radius: var(--se-radius-control);
-  background: var(--se-pill);
-  color: var(--se-text-dim);
-  font: inherit;
-  font-size: var(--se-fs-sm);
-  font-weight: 600;
-  cursor: pointer;
-  transition: background var(--se-dur), color var(--se-dur);
-}
-
-.se-app-summary__more:hover {
-  background: var(--se-hover);
-  --se-text-faint: var(--se-text-muted);
-  --se-label-color: var(--se-text-muted);
-  --se-offline: var(--se-text-muted);
-  color: var(--se-text);
-}
-
-.se-app-summary__details > [data-se-cut] > .se-app-summary__more {
-  position: absolute;
-  left: var(--se-space-5); /* inside the card's padding */
-  bottom: var(--se-space-5);
-  z-index: var(--se-z-raised);
 }
 
 /* ---------- Live broadcast (Steam's React bar, #broadcast) ----------

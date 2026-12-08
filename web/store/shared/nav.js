@@ -568,7 +568,7 @@
       document.querySelectorAll(`[${ATTR}="band"]`).forEach((node) => node.style.removeProperty('--se-nav-bar-x'));
       document.querySelectorAll(`[${ATTR}="panel"] > div`).forEach((node) => node.style.removeProperty('--se-nav-panel-w'));
       document.querySelectorAll('[data-se-recent-art]').forEach((node) => node.style.removeProperty('--se-recent-art'));
-      // Its bar items' icons only: other features mark data-se-icon too (app/details.js)
+      // Its bar items' icons only: other features mark data-se-icon too (app/hero.js)
       document.querySelectorAll(`[${ATTR}="item"][data-se-icon]`).forEach((node) => node.removeAttribute('data-se-icon'));
       for (const name of [ATTR, PANEL_ATTR, INNER_ATTR, 'data-se-price-text', 'data-se-recent-art']) {
         document.querySelectorAll(`[${name}]`).forEach((node) => node.removeAttribute(name));

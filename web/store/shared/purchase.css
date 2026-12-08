@@ -78,12 +78,45 @@ html.se-store-package .se-buy-meta > .game_purchase_discount_countdown {
   line-height: 1.3;
 }
 
-/* zoom: Steam's icons are 20px, and it shrinks whatever draws them (images or sprites) as one. */
+/* The platforms: the theme's duotone icons (as search results draw them, web/store/search/page.css),
+   in place of Steam's sprites; Linux is SteamOS's mark, a soundtrack's the music note. */
 html.se-store-app .se-buy-meta > .game_area_purchase_platform,
 html.se-store-package .se-buy-meta > .game_area_purchase_platform {
+  display: flex;
+  gap: var(--se-space-2);
   float: none;
-  opacity: .6;
-  zoom: .7;
+}
+
+/* !important: Steam's sprite rule (store.css span.platform_img) sizes and places each */
+html.se-store-app .se-buy-meta .platform_img:is(.win, .mac, .linux, .music),
+html.se-store-package .se-buy-meta .platform_img:is(.win, .mac, .linux, .music) {
+  flex: none;
+  width: var(--se-icon-md) !important;
+  height: var(--se-icon-md) !important;
+  margin: 0 !important;
+  background: var(--se-text-muted) !important;
+  -webkit-mask: var(--se-buy-platform) center / contain no-repeat;
+  mask: var(--se-buy-platform) center / contain no-repeat;
+}
+
+html.se-store-app .se-buy-meta .platform_img.win,
+html.se-store-package .se-buy-meta .platform_img.win {
+  --se-buy-platform: var(--se-icon-windows);
+}
+
+html.se-store-app .se-buy-meta .platform_img.mac,
+html.se-store-package .se-buy-meta .platform_img.mac {
+  --se-buy-platform: var(--se-icon-apple);
+}
+
+html.se-store-app .se-buy-meta .platform_img.linux,
+html.se-store-package .se-buy-meta .platform_img.linux {
+  --se-buy-platform: var(--se-icon-steam);
+}
+
+html.se-store-app .se-buy-meta .platform_img.music,
+html.se-store-package .se-buy-meta .platform_img.music {
+  --se-buy-platform: var(--se-icon-music);
 }
 
 /* The included games, on the card itself */
@@ -197,6 +230,13 @@ html.se-store-package:not(#se-none) .game_purchase_action_qty {
   padding: 0;
   background: none;
   font-size: inherit;
+}
+
+/* Augmented Steam's Add selected DLC (#es_selected_btn, one of these bars) starts hidden by its own
+   stylesheet (an id rule, lighter than the one above) until its script sets an inline display:
+   it stays hidden until then. */
+html.se-store-app:not(#se-none) #es_selected_btn:not([style*="block"]) {
+  display: none;
 }
 
 html.se-store-app:not(#se-none) .game_purchase_action_bg > *,
@@ -390,4 +430,124 @@ html.se-store-app:not(#se-none) .franchise_notice::after {
   -webkit-mask: var(--se-icon-chevron) center / contain no-repeat;
   mask: var(--se-icon-chevron) center / contain no-repeat;
   rotate: -90deg; /* the chevron points down */
+}
+
+/* ---------- A box with a purchase-option dropdown (an in-game currency's, "Madden Points") ----------
+ * Steam's .game_area_purchase_game_dropdown_subscription (game.css): its left panel (a discount)
+ * and right panel (the "Select a purchase option" picker and its Select button) hang over the
+ * box's foot like the action bar; here they sit in the box's grid as the action bar does, the
+ * picker as the theme's field-like dropdown button, its menu (a table of options) as the theme's
+ * panel; the "not eligible for refund" band under the box a muted line. Classes are Steam's.
+ * !important: Steam's absolute placement and its own colours (game.css). */
+html.se-store-app #game_area_purchase .game_area_purchase_game_dropdown_subscription h1,
+html.se-store-app #game_area_purchase .game_area_purchase_game_dropdown_subscription h2,
+html.se-store-package .game_area_purchase_game_dropdown_subscription h1,
+html.se-store-package .game_area_purchase_game_dropdown_subscription h2 {
+  text-align: start;
+}
+
+html.se-store-app #game_area_purchase .game_area_purchase_game_dropdown_left_panel,
+html.se-store-app #game_area_purchase .game_area_purchase_game_dropdown_right_panel,
+html.se-store-package .game_area_purchase_game_dropdown_left_panel,
+html.se-store-package .game_area_purchase_game_dropdown_right_panel {
+  position: static !important;
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-2);
+  height: auto !important;
+}
+
+html.se-store-app #game_area_purchase .game_area_purchase_game_dropdown_right_panel,
+html.se-store-package .game_area_purchase_game_dropdown_right_panel {
+  grid-column: 2;
+  grid-row: 1 / span 12;
+  align-self: center;
+}
+
+html.se-store-app #game_area_purchase .game_area_purchase_game_dropdown_panel,
+html.se-store-package .game_area_purchase_game_dropdown_panel {
+  position: relative;
+  float: none !important;
+  margin: 0 !important;
+}
+
+html.se-store-app #game_area_purchase .game_area_purchase_game_dropdown_selection,
+html.se-store-package .game_area_purchase_game_dropdown_selection {
+  float: none !important;
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-2);
+  box-sizing: border-box;
+  height: var(--se-btn-h) !important;
+  padding: 0 var(--se-space-3) !important;
+  border-radius: var(--se-radius-control);
+  background-color: var(--se-field-bg) !important;
+  box-shadow: var(--se-field-edge);
+  color: var(--se-text) !important;
+  font: var(--se-type-control) !important;
+  line-height: var(--se-btn-h) !important;
+  transition: box-shadow var(--se-dur);
+}
+
+html.se-store-app #game_area_purchase .game_area_purchase_game_dropdown_selection:hover,
+html.se-store-package .game_area_purchase_game_dropdown_selection:hover {
+  box-shadow: var(--se-field-edge-hover);
+}
+
+html.se-store-app #game_area_purchase .game_area_purchase_game_dropdown_menu_container,
+html.se-store-package .game_area_purchase_game_dropdown_menu_container {
+  z-index: var(--se-z-dropdown) !important;
+  padding: var(--se-menu-pad) !important;
+  border-radius: var(--se-menu-radius) !important;
+  background: var(--se-panel-bg) !important;
+  box-shadow: var(--se-panel-shadow) !important;
+  font-family: var(--se-font) !important;
+}
+
+html.se-store-app #game_area_purchase .game_area_purchase_game_dropdown_menu_items_container_background,
+html.se-store-app #game_area_purchase .game_area_purchase_game_dropdown_menu_item_no_discount,
+html.se-store-package .game_area_purchase_game_dropdown_menu_items_container_background,
+html.se-store-package .game_area_purchase_game_dropdown_menu_item_no_discount {
+  background: none !important;
+}
+
+html.se-store-app #game_area_purchase .game_area_purchase_game_dropdown_menu_items_container tr,
+html.se-store-package .game_area_purchase_game_dropdown_menu_items_container tr {
+  color: var(--se-text-dim) !important;
+}
+
+html.se-store-app #game_area_purchase .game_area_purchase_game_dropdown_menu_items_container tr:hover,
+html.se-store-package .game_area_purchase_game_dropdown_menu_items_container tr:hover {
+  background: var(--se-hover) !important;
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  color: var(--se-text) !important;
+}
+
+html.se-store-app #game_area_purchase .game_area_purchase_game_dropdown_menu_item_text,
+html.se-store-package .game_area_purchase_game_dropdown_menu_item_text {
+  border: 0 !important;
+  border-radius: var(--se-menu-item-radius);
+  font: var(--se-menu-item-font);
+}
+
+html.se-store-app #game_area_purchase .game_area_purchase_game_dropdown_menu_item_savings,
+html.se-store-package .game_area_purchase_game_dropdown_menu_item_savings {
+  color: var(--se-cart) !important;
+}
+
+html.se-store-app #game_area_purchase .game_area_purchase_not_refundable,
+html.se-store-package .game_area_purchase_not_refundable {
+  height: auto !important;
+  padding: var(--se-space-2) 0 0 !important;
+  background: none !important;
+  color: var(--se-text-muted) !important;
+  font: inherit !important;
+  font-size: var(--se-fs-sm) !important;
+}
+
+html.se-store-app #game_area_purchase .game_area_purchase_not_refundable a,
+html.se-store-package .game_area_purchase_not_refundable a {
+  color: var(--se-text-dim) !important;
 }

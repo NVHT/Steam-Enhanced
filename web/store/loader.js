@@ -139,11 +139,12 @@
       { js: 'app/player.js', on: ['app'] },
       { js: 'app/viewer.js', on: ['app'] },
       { js: 'app/trailers.js', on: ['app'] },
-      { js: 'app/details.js', on: ['app'] },
       { css: 'app/summary.css', js: 'app/summary.js', on: ['app'] },
       { css: 'app/summary-details.css', on: ['app'] },
       { css: 'app/summary-actions.css', on: ['app'] },
       { css: 'app/summary-viewer.css', on: ['app'] },
+      { css: 'app/review.css', js: 'app/review.js', on: ['app'] },
+      { css: 'app/owned.css', js: 'app/owned.js', on: ['app'] },
       { css: 'app/broadcast-chat.css', js: 'app/broadcast-chat.js', on: ['app'] },
       { css: 'app/broadcast.css', js: 'app/broadcast.js', on: ['app'] },
       { css: 'app/steam-player.css', js: 'app/steam-player.js', on: ['app'] },
@@ -155,6 +156,11 @@
       { css: 'labs/page.css', js: 'labs/page.js', on: ['labs'] },
       { css: 'shared/purchase.css', js: 'shared/purchase.js', on: ['app', 'package'] },
       { css: '../../compat/augmented-steam/purchase.css', js: '../../compat/augmented-steam/purchase.js', on: ['app'] },
+      { css: 'app/buy.css', js: 'app/buy.js', on: ['app'] }, // after the purchase boxes' own rules
+      { css: 'app/dlc.css', js: 'app/dlc.js', on: ['app'] }, // after buy.css: its art's flag glyphs
+      { css: 'app/events.css', on: ['app'] },
+      { css: 'app/about.css', js: 'app/about.js', on: ['app'] },
+      { css: 'app/side.css', on: ['app'] }, // after summary.css: the right column's order
       { css: 'package/page.css', on: ['package'] },
       { css: 'curators/page.css', js: 'curators/page.js', on: ['curators'] },
       { css: 'giftcards/page.css', on: ['giftcards'] },

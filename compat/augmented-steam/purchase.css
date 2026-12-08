@@ -22,7 +22,7 @@ html.se-store-app .se-deal-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--se-space-2) var(--se-space-6);
+  gap: var(--se-space-1) var(--se-space-5); /* the deals' own: the dots sit midway */
   margin-bottom: 28px; /* the box's own, which it gives up (above) */
   padding: var(--se-space-3) var(--se-space-4);
   border-radius: 0 0 var(--se-radius-card) var(--se-radius-card);
@@ -37,15 +37,24 @@ html.se-store-app .se-deal-strip__part {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--se-space-1) var(--se-space-3);
+  gap: var(--se-space-1) var(--se-space-5);
   min-width: 0;
 }
 
-/* Best now and Lowest: label, price, where, in columns. */
-html.se-store-app .se-deal-strip__rows {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: start;
+/* A deal: muted words, its price the one bright thing; a dot between the two. */
+html.se-store-app .se-deal-strip__chip {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--se-space-1);
+  white-space: nowrap;
+}
+
+html.se-store-app .se-deal-strip__chip + .se-deal-strip__chip::before {
+  content: "·";
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--se-space-5) / 2 - .25em);
+  color: var(--se-text-faint);
 }
 
 html.se-store-app .se-deal-strip a {
@@ -55,36 +64,51 @@ html.se-store-app .se-deal-strip a {
   transition: color var(--se-dur);
 }
 
-html.se-store-app .se-deal-strip a:hover {
-  color: var(--se-accent-hover);
-}
-
-html.se-store-app .se-deal-strip .se-deal-strip__best {
-  color: var(--se-cart);
-  font-weight: 700;
+html.se-store-app .se-deal-strip a:is(:hover, :focus-visible) {
+  color: var(--se-text-strong) !important;
+  text-decoration: underline !important; /* the client's text-link hover (client/game-page/achievements.css .se-ach-view) */
+  text-underline-offset: 3px;
 }
 
 html.se-store-app .se-deal-strip__price {
-  display: inline-flex;
-  gap: var(--se-space-2);
   color: var(--se-text);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-html.se-store-app .se-deal-strip__cut {
+/* Steam's price now is the lowest ever: the line in the store's green. */
+html.se-store-app .se-deal-strip__chip[data-se-at-low],
+html.se-store-app .se-deal-strip__chip[data-se-at-low] .se-deal-strip__price {
   color: var(--se-cart);
 }
 
+html.se-store-app .se-deal-strip__chip[data-se-at-low] .se-deal-strip__label {
+  font-weight: 700;
+}
+
+/* SteamDB's tags: at the line's end, set as a deal (muted words, the number bright), a dot
+   between two. */
 html.se-store-app .se-deal-strip__ids {
   display: flex;
-  gap: var(--se-space-3);
+  gap: var(--se-space-5);
   margin-inline-start: auto;
 }
 
 html.se-store-app .se-deal-strip__sub {
-  font-family: var(--se-font-mono);
-  font-size: var(--se-fs-xs);
+  position: relative;
+}
+
+html.se-store-app .se-deal-strip__sub + .se-deal-strip__sub::before {
+  content: "·";
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--se-space-5) / 2 - .25em);
+  color: var(--se-text-faint);
+}
+
+html.se-store-app .se-deal-strip__id {
+  color: var(--se-text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 /* The extensions' own blocks, now in the strip. */

@@ -82,8 +82,9 @@ html.se-app-summary-on #ignoreBtn:not([style*="none"]) {
   display: flex;
 }
 
-/* Every button: a pill on the raised surface. */
+/* Every button: a pill on the raised surface (the right column's Embed and Report too, side.css). */
 html.se-app-summary-on #queueActionsCtn .btnv6_blue_hoverfade,
+html.se-app-summary-on #shareEmbedRow .btnv6_blue_hoverfade,
 html.se-app-summary-on #queueActionsCtn .queue_menu_arrow {
   /* The words centred both ways (Steam's inline display: none still hides a button); top-aligned,
      so a button in Steam's wrapper div doesn't sit lower on its line of text */
@@ -103,11 +104,13 @@ html.se-app-summary-on #queueActionsCtn .queue_menu_arrow {
 }
 
 html.se-app-summary-on #queueActionsCtn .btnv6_blue_hoverfade:hover,
+html.se-app-summary-on #shareEmbedRow .btnv6_blue_hoverfade:hover,
 html.se-app-summary-on #queueActionsCtn .queue_menu_arrow:hover {
   background: var(--se-btn-bg-hover) !important;
 }
 
-html.se-app-summary-on #queueActionsCtn .btnv6_blue_hoverfade > span {
+html.se-app-summary-on #queueActionsCtn .btnv6_blue_hoverfade > span,
+html.se-app-summary-on #shareEmbedRow .btnv6_blue_hoverfade > span {
   display: flex !important;
   align-items: center;
   justify-content: center; /* View Your Queue is wider than its words */
@@ -291,8 +294,10 @@ html.se-app-summary-on .queue_ctn .queue_reason_description a {
   text-decoration: none !important;
 }
 
-html.se-app-summary-on .queue_ctn .queue_reason_description a:hover {
-  color: var(--se-accent-hover) !important;
+html.se-app-summary-on .queue_ctn .queue_reason_description a:is(:hover, :focus-visible) {
+  color: var(--se-text-strong) !important;
+  text-decoration: underline !important; /* the client's text-link hover (client/game-page/achievements.css .se-ach-view) */
+  text-underline-offset: 3px;
 }
 
 /* "Customize your queue": a link with small sliders, after the reason. */
@@ -715,31 +720,3 @@ html.se-app-summary-on [data-featuretarget="wishlist-item-categories"] button sv
     grid-template-columns: minmax(0, 1fr);
   }
 }
-
-/* ---------- Feature icons ----------
- * The theme's duotone icons, drawn as masks in the text colour. app/summary.js picks the key
- * from Steam's icon file name (ico_cloud.png -> cloud...), so the match works in any store
- * language; unknown features get the sparkle (summary-details.css).
- */
-.se-app-summary__feature-icon[data-se-icon="single"] { --se-ico: var(--se-icon-user); }
-.se-app-summary__feature-icon[data-se-icon="multi"] { --se-ico: var(--se-icon-friends); }
-.se-app-summary__feature-icon[data-se-icon="coop"] { --se-ico: var(--se-icon-coop); }
-.se-app-summary__feature-icon[data-se-icon="versus"] { --se-ico: var(--se-icon-versus); }
-.se-app-summary__feature-icon[data-se-icon="screen"] { --se-ico: var(--se-icon-split-screen); }
-.se-app-summary__feature-icon[data-se-icon="trophy"] { --se-ico: var(--se-icon-trophy); }
-.se-app-summary__feature-icon[data-se-icon="cards"] { --se-ico: var(--se-icon-cards); }
-.se-app-summary__feature-icon[data-se-icon="cloud"] { --se-ico: var(--se-icon-cloud); }
-.se-app-summary__feature-icon[data-se-icon="stats"] { --se-ico: var(--se-icon-chart); }
-.se-app-summary__feature-icon[data-se-icon="podium"] { --se-ico: var(--se-icon-podium); }
-.se-app-summary__feature-icon[data-se-icon="remote"] { --se-ico: var(--se-icon-remote-play); }
-.se-app-summary__feature-icon[data-se-icon="family"] { --se-ico: var(--se-icon-family); }
-.se-app-summary__feature-icon[data-se-icon="gamepad"] { --se-ico: var(--se-icon-gamepad); }
-.se-app-summary__feature-icon[data-se-icon="vr"] { --se-ico: var(--se-icon-vr); }
-.se-app-summary__feature-icon[data-se-icon="workshop"] { --se-ico: var(--se-icon-workshop); }
-.se-app-summary__feature-icon[data-se-icon="hdr"] { --se-ico: var(--se-icon-sun); }
-.se-app-summary__feature-icon[data-se-icon="shield"] { --se-ico: var(--se-icon-shield); }
-.se-app-summary__feature-icon[data-se-icon="cart"] { --se-ico: var(--se-icon-cart); }
-.se-app-summary__feature-icon[data-se-icon="captions"] { --se-ico: var(--se-icon-captions); }
-.se-app-summary__feature-icon[data-se-icon="lan"] { --se-ico: var(--se-icon-lan); }
-.se-app-summary__feature-icon[data-se-icon="access"] { --se-ico: var(--se-icon-accessibility); }
-.se-app-summary__feature-icon[data-se-icon="spark"] { --se-ico: var(--se-icon-sparkle); }

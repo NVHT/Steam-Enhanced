@@ -70,6 +70,7 @@
     'toast-hover': 'pause', 'overlay-open': 'open-on', 'overlay-ach-tab': 'badge', 'overlay-panels': 'grid',
     'overlay-views': 'rail', 'overlay-clock': 'clock', 'overlay-playtime': 'activity',
     'web-sites': 'globe', 'page-width': 'view-expanded',
+    'store-section-style': 'cards-row',
     'game-sections': 'grid', 'play-bar-style': 'play', 'play-button': 'palette', 'section-style': 'cards-row', 'game-list-icons': 'list-icons', 'dim-uninstalled': 'drive-download', 'cover-chips': 'check-circle', 'cover-chips-show': 'eye', 'cover-friends': 'friends', 'deck-badge-show': 'deck', 'release-chips': 'sparkle', 'rarity-tiers': 'badge', 'logo-place': 'move',
     'collection-header': 'fold', 'collection-art': 'motion', 'ach-rows': 'trophy', 'downloads-style': 'cards-row',
     'game-list-store': 'store', 'game-list-community': 'community', 'game-list-downloads': 'drive-download',

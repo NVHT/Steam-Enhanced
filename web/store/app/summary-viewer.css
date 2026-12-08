@@ -941,10 +941,3 @@ button.se-viewer__tool[aria-pressed="true"] {
 @media (prefers-reduced-motion: reduce) {
   .se-viewer[open] { animation: none; }
 }
-
-/* Narrow strip: the details row's columns stack. */
-@media (max-width: 1400px) {
-  .se-app-summary__details {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}

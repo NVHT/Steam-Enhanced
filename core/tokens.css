@@ -535,6 +535,8 @@
   --se-card-glass: color-mix(in srgb, var(--se-bg) 84%, transparent); /* a card over a profile's art */
   --se-card-edge: var(--se-edge);
   --se-card-radius: var(--se-radius-card);
+  --se-card-pad: var(--se-space-5); /* a card's inline padding (the Store game page's Open style: 0) */
+  --se-card-line: var(--se-hairline); /* a card's outer edge where it is drawn in parts (Open: none) */
 
   /* In-game overlay backdrop dim: 0.4-1.4 (edges black at 1, all black at 1.4) */
   --se-overlay-dim: 1.2;

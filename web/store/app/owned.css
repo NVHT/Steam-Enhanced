@@ -1,0 +1,221 @@
+/*
+ * Game page: an owned game's banner (app/owned.js), a card of the page column after the strip:
+ * "In library", the hours played, then your review and its buttons. Tokens: core/tokens.css.
+ */
+
+.se-app-banner {
+  box-sizing: border-box;
+  width: var(--se-page-width);
+  max-width: 100%;
+  margin: 0 auto var(--se-space-4);
+  border-radius: var(--se-radius-card);
+  background: var(--se-surface);
+  box-shadow: var(--se-card-edge);
+  color: var(--se-text);
+}
+
+.se-app-banner__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--se-space-5) var(--se-space-6);
+  padding: var(--se-space-6);
+}
+
+.se-app-banner__play {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--se-space-1);
+  padding-inline-end: var(--se-space-6);
+  border-inline-end: 1px solid var(--se-white-10);
+}
+
+.se-app-banner__flag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--se-space-2);
+  height: var(--se-chip-h);
+  margin-bottom: var(--se-space-1);
+  padding: var(--se-chip-pad);
+  border-radius: var(--se-radius-control);
+  background: var(--se-accent-tint);
+  box-shadow: inset 0 0 0 1px var(--se-accent-line);
+  color: var(--se-accent) !important; /* !important: Steam's link colour on the page */
+  font: var(--se-eyebrow-font);
+  letter-spacing: var(--se-eyebrow-spacing);
+  text-decoration: none !important;
+  text-transform: uppercase;
+}
+
+.se-app-banner__flag::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: var(--se-icon-library) center / contain no-repeat;
+  mask: var(--se-icon-library) center / contain no-repeat;
+}
+
+.se-app-banner__flag:hover {
+  background: var(--se-accent-surface);
+}
+
+.se-app-banner__hours {
+  color: var(--se-white);
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.se-app-banner__line {
+  color: var(--se-text);
+  font-size: var(--se-fs-lg);
+  font-weight: 600;
+}
+
+.se-app-banner__sub {
+  color: var(--se-text-dim);
+  font-size: var(--se-fs-base);
+  line-height: 1.4;
+}
+
+.se-app-banner__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--se-space-1) var(--se-space-4);
+  margin-top: var(--se-space-1);
+}
+
+.se-app-banner__link {
+  color: var(--se-accent) !important; /* !important: Steam's link colour on the page */
+  font-size: var(--se-fs-base);
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.se-app-banner__link:is(:hover, :focus-visible) {
+  color: var(--se-text-strong) !important;
+  text-decoration: underline !important; /* the client's text-link hover (client/game-page/achievements.css .se-ach-view) */
+  text-underline-offset: 3px;
+}
+
+/* Your review: the thumb as a badge, then what Steam says of it. */
+.se-app-banner__review {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-4);
+  min-width: 0;
+}
+
+.se-app-banner__thumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--se-radius-ml);
+  background: var(--se-accent-tint);
+  box-shadow: inset 0 0 0 1px var(--se-accent-line);
+  color: var(--se-accent);
+}
+
+.se-app-banner__thumb::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  background: currentColor;
+  -webkit-mask: var(--se-icon-thumb) center / contain no-repeat;
+  mask: var(--se-icon-thumb) center / contain no-repeat;
+}
+
+.se-app-banner__thumb[data-se-down] {
+  background: color-mix(in srgb, var(--se-danger) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-danger) 30%, transparent);
+  color: var(--se-danger);
+}
+
+.se-app-banner__thumb[data-se-down]::before {
+  transform: rotate(180deg);
+}
+
+.se-app-banner__said {
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-half);
+  min-width: 0;
+}
+
+.se-app-banner__verdict {
+  color: var(--se-white);
+  font-size: var(--se-fs-xl);
+  font-weight: 700;
+}
+
+.se-app-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--se-space-2);
+  margin-inline-start: auto;
+}
+
+.se-app-banner__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--se-btn-gap);
+  box-sizing: border-box;
+  height: var(--se-btn-h);
+  padding: var(--se-btn-pad);
+  border: 0;
+  border-radius: var(--se-radius-control);
+  background: var(--se-btn-bg);
+  box-shadow: var(--se-btn-edge);
+  color: var(--se-btn-color) !important; /* !important: Steam's link colour on the page */
+  font: var(--se-btn-font);
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--se-dur), color var(--se-dur);
+}
+
+.se-app-banner__btn:hover {
+  background: var(--se-btn-bg-hover);
+  color: var(--se-btn-color-hover) !important;
+}
+
+.se-app-banner__btn[data-se-primary] {
+  background: var(--se-btn-primary-bg);
+  box-shadow: none;
+  color: var(--se-btn-primary-color) !important;
+}
+
+.se-app-banner__btn[data-se-primary]:hover {
+  background: var(--se-btn-primary-bg-hover);
+  color: var(--se-btn-primary-color) !important;
+}
+
+/* Steam's parts the banner shows: the library bar, the stats row and the posted review. */
+html.se-app-banner-on [data-se-in-banner] {
+  display: none !important; /* !important: Steam's block and the owned parts' card (summary.css) */
+}
+
+/* The stats card then holds only the review form: hidden while Steam keeps that hidden too
+   (a review posted, until Edit review shows the form; jQuery's inline display). */
+html.se-app-banner-on .game_area_play_stats:not(:has(> #review_container:not([style*="none"]))) {
+  display: none !important; /* !important: the owned parts' card (summary.css) */
+}
+
+/* Not reviewed yet: the thumb quiet, Steam's form folded until Write a review (app/owned.js). */
+.se-app-banner__thumb[data-se-none] {
+  background: var(--se-surface-2);
+  box-shadow: inset 0 0 0 1px var(--se-hairline);
+  color: var(--se-text-muted);
+}
+
+html.se-app-banner-on .se-app-banner[data-se-review-folded] ~ .game_area_play_stats {
+  display: none !important; /* !important: the owned parts' card (summary.css) */
+}
