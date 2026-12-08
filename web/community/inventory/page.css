@@ -60,8 +60,15 @@ html.se-community-inventory .games_list_tab_separator {
   background-image: none;
 }
 
+/* A tab's icon, name and count centred in one row: Steam centres them with a 54 px line-height
+   (economy_inventory.css .games_list_tab and its parts), which the name's and count's theme font
+   (its own line-height) undid, leaving them at the tab's top */
 html.se-community-inventory .games_list_tab,
 html.se-community-inventory a.games_list_tab {
+  display: flex;
+  align-items: center;
+  height: 54px;
+  line-height: normal;
   border-top: 0;
   border-radius: var(--se-radius-md);
   background-color: var(--se-surface-2);
@@ -86,11 +93,22 @@ html.se-community-inventory .games_list_tab.active {
   box-shadow: var(--se-edge-accent);
 }
 
+html.se-community-inventory .games_list_tab_icon,
+html.se-community-inventory .games_list_tab_failed {
+  flex: none;
+  line-height: 0;
+}
+
+html.se-community-inventory .games_list_tab_failed {
+  margin-inline-start: auto;
+}
+
 html.se-community-inventory .games_list_tab_icon img {
   border-radius: var(--se-radius-sm);
 }
 
 html.se-community-inventory .games_list_tab_name {
+  min-width: 0;
   font: var(--se-type-label);
 }
 
