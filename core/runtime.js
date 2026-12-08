@@ -266,7 +266,6 @@
 
   // A token's value from core/tokens.css, read off the root: px as a number, a duration in ms.
   const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const px = (name) => parseFloat(token(name)) || 0;
 
   /*
    * Where a tip (a w × h box) goes beside its anchor's rect: on `side` ('top', 'bottom', 'left',
@@ -291,31 +290,37 @@
     const clamp = (v, size, room) => Math.round(Math.max(TIP_EDGE, Math.min(room - size - TIP_EDGE, v)));
     return { left: clamp(at[0], w, vw), top: clamp(at[1], h, vh), side };
   };
-  // Duration tokens read in ms, kept per name (each read restyles <html>); a theme setting can
-  // re-point one (options/navigation/hover-*.css), so the settings store's changes clear them
-  const delays = new Map();
-  let delaysFor = null;
-  const ms = (name) => {
+  // Tokens read as numbers, kept per name: each read restyles <html>, the whole document after a
+  // <body> class change (a menu opening paid ~47 ms). Only a theme setting re-points one
+  // (options/: hover delays, Solid's popup room), so the settings store's changes clear them
+  const kept = new Map();
+  let keptFor = null;
+  const keptToken = (name, parse) => {
     const settings = window.__se?.settings;
-    if (settings !== delaysFor) {
+    if (settings !== keptFor) {
       // A new store (first use, or settings.js reloaded): its listeners start empty
-      delaysFor = settings;
-      delays.clear();
+      keptFor = settings;
+      kept.clear();
       settings?.on(() => {
-        delays.clear();
+        kept.clear();
         // The new options sheet loads after this (client/loader.js applyOptions): again once it has
         const latest = [...document.querySelectorAll('style#se-options')].pop();
-        latest?.addEventListener('load', () => delays.clear(), { once: true });
+        latest?.addEventListener('load', () => kept.clear(), { once: true });
       });
     }
-    if (delays.has(name)) return delays.get(name);
+    if (kept.has(name)) return kept.get(name);
     const value = token(name);
-    const n = parseFloat(value) || 0;
-    const out = /ms$/.test(value) ? n : n * 1000;
+    const out = parse(value);
     // Empty: the stylesheet isn't in yet, so read again next time
-    if (value) delays.set(name, out);
+    if (value) kept.set(name, out);
     return out;
   };
+  // A length token in px; a duration token in ms
+  const px = (name) => keptToken(name, (value) => parseFloat(value) || 0);
+  const ms = (name) => keptToken(name, (value) => {
+    const n = parseFloat(value) || 0;
+    return /ms$/.test(value) ? n : n * 1000;
+  });
 
   /*
    * Hover intent: a popup that opens after the pointer rests on its trigger, so a pointer

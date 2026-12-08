@@ -24,7 +24,7 @@
   const mount = (win) => {
     const document = win.document;
 
-    /** box → { box, page, axes: { y, x }, rect, cw, ch, cl, ct, sw, sh, sl, st, dirty, hover, drag, timer } */
+    /** box → { box, page, axes: { y, x }, rect, cw, ch, cl, ct, sw, sh, sl, st, dirty, hover, drag, fading, timer } */
     const bars = new Map();
     /** thumb element → [state, axis] */
     const thumbs = new WeakMap();
@@ -105,17 +105,19 @@
       if (state.hover || state.drag) return;
       state.y?.removeAttribute('data-on');
       state.x?.removeAttribute('data-on');
+      state.fading = true;
       state.timer = setTimeout(() => drop(state), FADE_MS);
     };
 
     const arm = (state) => {
+      state.fading = false;
       clearTimeout(state.timer);
       state.timer = setTimeout(() => fade(state), HIDE_DELAY_MS);
     };
 
     const start = (box) => {
       const page = box === pageBox();
-      const state = { box, page, axes: axesOf(box, page), y: null, x: null, dirty: true, hover: false, drag: false, timer: 0 };
+      const state = { box, page, axes: axesOf(box, page), y: null, x: null, dirty: true, hover: false, drag: false, fading: false, timer: 0 };
       bars.set(box, state);
       if (!page) resized.observe(box);
       return state;
@@ -177,7 +179,8 @@
 
     const draw = () => {
       frame = 0;
-      const live = [...bars.values()].filter((state) => state.box.isConnected);
+      // A fading thumb stays where it was: its reads could only pay Steam's pending layout
+      const live = [...bars.values()].filter((state) => state.box.isConnected && !state.fading);
       for (const state of live) read(state);
       for (const state of live) {
         place(state, 'y', measure(state.ch, state.sh, state.st));

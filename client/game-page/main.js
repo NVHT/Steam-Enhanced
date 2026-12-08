@@ -127,9 +127,11 @@
    * popups (in <body>), and a class changing on the page itself (changesIn). A class change
    * anywhere (a game list row's hover, the Friends dock) ran the whole pass, up to 20 a second
    * while the page stood still. Nor does the achievements list over the page (Steam's own page,
-   * whose scrolling ran every step of this one's).
+   * whose scrolling ran every step of this one's), nor the overlays Steam opens over the page (its
+   * achievements panel: its arrival and drawing ran the whole pass about 12 times).
    */
-  const NOT_OURS = `${SE.SIDE}, .se-ach-tip, .se-tip-label, .se-sv, .${C.AchievementsTable}`;
+  const OVERLAYS = `.${C.AppDetailsOverlayTransitionGroup}`;
+  const NOT_OURS = `${SE.SIDE}, .se-ach-tip, .se-tip-label, .se-sv, .${C.AchievementsTable}, ${OVERLAYS}`;
 
   function start() {
     addEventListener('se-hltb-ready', attachHltb, { signal: listening.signal });
@@ -153,7 +155,7 @@
       placeCopy();
       placeGameName();
       placeReveal();
-    }, { sync: true, scope: `.${C.AppDetailsTransitionGroup}` });
+    }, { sync: true, scope: `.${C.AppDetailsTransitionGroup}`, ignore: SE.inside(OVERLAYS) });
     // The page's listeners, as [type, handler] on the document (in the capture phase), let go of
     // at once by destroy()
     const { signal } = listening;

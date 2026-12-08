@@ -234,7 +234,8 @@
       shownAt: instance.visible ? performance.now() : -Infinity,
     });
 
-    refreshPosition(instance);
+    // Only a menu already showing is placed now (settlePosition); a hidden one is placed as it
+    // opens (wrapShow): placing all of them on a repatch paid a layout each (~150 ms)
     settlePosition(instance);
     document.body.classList.add('se-steam-menu-ready');
     const owner = instanceManager(instance) || live.manager;

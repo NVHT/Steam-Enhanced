@@ -71,6 +71,7 @@
     AppCount: '_3A3N3EnrSNMQLL058Qbzsn',
     AppDetailsCollapsed: '_3yfoeR7q8sXXS2UyFcIK1K',
     AppDetailsMain: '_2Nq6ov7A1hGcHXVOXNt_OE',
+    AppDetailsOverlayTransitionGroup: '_37MAYpIjl0IDA1xVhhsuX8',
     AppDetailsOverviewPanel_Header: '_2gZXhRmKUk68pA28-5ZmGQ',
     AppDetailsSection: '_2r4TK4BAuU-J4FuF_O7v_5',
     AppDetailsTransitionGroup: '_2Dd4T78PcCTUVgOtDGFY5j',
