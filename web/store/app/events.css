@@ -13,6 +13,12 @@ html.se-store-app [data-featuretarget="events-row"] {
   margin: 0 0 var(--se-space-4) !important; /* !important: Steam's spacing around the block */
 }
 
+/* No events (Steam mounts the block empty): no gap of its own, the cards around it a gap apart */
+/* !important: the rule above sets margin with !important */
+html.se-store-app [data-featuretarget="events-row"]:not(:has(.early_access_announcements)) {
+  margin: 0 !important;
+}
+
 html.se-store-app [data-featuretarget="events-row"] .early_access_announcements {
   display: flex;
   flex-direction: column;

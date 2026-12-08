@@ -38,13 +38,17 @@ html.se-app-summary-on .page_content > .rightcol.game_meta_data > .appPage {
 
 /* ---------- Cards ---------- */
 
+/* A React block is a card only once it holds something (a picture, an icon or a link): Steam
+   mounts some with an empty wrapper inside for a game that has none (no achievements, no rating),
+   which :not(:empty) took for content and drew as an empty card */
+
 html.se-store-app .page_content > .rightcol.game_meta_data > #category_block,
 html.se-store-app .page_content > .rightcol.game_meta_data > .block:has(> #languageTable),
 html.se-store-app .page_content > .rightcol.game_meta_data > #appDetailsUnderlinedLinks .details_block,
-html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="deck-verified-results"]:not(:empty),
-html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="game-rating-block"]:not(:empty),
-html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="achievements"]:not(:empty),
-html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="points-shop-items"]:not(:empty),
+html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="deck-verified-results"]:has(img, svg, a),
+html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="game-rating-block"]:has(img, svg, a),
+html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="achievements"]:has(img, svg, a),
+html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="points-shop-items"]:has(img, svg, a),
 html.se-store-app .page_content > .rightcol.game_meta_data > #achievement_block,
 html.se-store-app .page_content > .rightcol.game_meta_data > #shareEmbedRow {
   box-sizing: border-box;
