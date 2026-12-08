@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.20**](#v1-7-20) | Dec 8, 2026 | Store game pages in cards, games' own logos, Community fixes, your choice of themed pages |
 | [**1.7.19**](#v1-7-19) | Dec 8, 2026 | Live broadcasts on game pages, an Avatars setting, new Store pages, a lighter client |
 | [**1.7.18**](#v1-7-18) | Dec 8, 2026 | The scroll-to-top ring follows a Corners change at once |
 | [**1.7.17**](#v1-7-17) | Dec 8, 2026 | The scroll-to-top ring follows the Corners setting |
@@ -61,11 +62,38 @@
 
 <br>
 
+<a name="v1-7-20"></a>
+
+## 1.7.20 · Dec 8, 2026
+
+> Store game pages are now built of cards, and can show the game's own logo instead of its name. Pick which Store and Community pages the theme restyles, and find a batch of fixes from your reports on Community pages, in the tray and on the game page.
+
+**Store**
+- **Game pages in cards**: below the media, the page reads as two columns of cards: the Buy card, DLC, events, About, requirements and the right column's blocks. Blocks Steam leaves empty no longer leave a gap or a blank card.
+- **Game title**: a new setting (Theme settings › Web pages) shows a game page's title as its name, the game's own logo, or the logo with the name under it.
+- **Front page**: the featured slides show each game's logo, trimmed of its empty margins, or its title when it has none.
+- **Faster**: price chips cost the page less work each time it restyles.
+
+**Community**
+- **Discussions**: a topic's first post keeps its author and date beside the avatar; its Quote and Award buttons use the theme's icons, and replies are cards like the first post.
+- **Friends**: the side menu has the theme's icons and no underline on hover; Add a Friend is centred and each friend's picture has its status ring.
+- **Inventory**: the game tabs centre their icon, name and count.
+
+**Client**
+- **Themed pages**: Theme settings › Web pages › Sites picks which Store and Community page groups the theme restyles; the rest look as Steam draws them.
+- **Theme settings**: open in a window, an overlay or a panel beside the rail (Millennium › Theme settings open in); Settings search appears only in Steam's Settings window, not in plugins' windows.
+- **Fixes**: the tray's Friends opens the Friends window with Steam closed to the tray; a long collection name in the game list shows whole on hover, its count centred; the splash's panels match Home's.
+
+**Plugins**
+- **Easy SteamGrid**: its buttons sit among the tools in the theme's look instead of over Home's Add shelf, its Home menu gathers collections into one submenu that scrolls, and its picker window has the theme's look.
+- **HowLongToBeat**: the plugin's empty placeholder no longer shows over a game's art when HowLongToBeat has no times for it.
+
+<br>
+
 <a name="v1-7-19"></a>
 
-## 1.7.19 · Dec 8, 2026
-
-> Watch a game's live broadcast right on its Store page, pick the shape of profile pictures, and find more of the Store in the theme's look. The client also does less work opening menus and game page panels.
+<details>
+<summary><b>1.7.19</b> · Dec 8, 2026 · Watch a game's live broadcast right on its Store page, pick the shape of profile pictures, and find more of the Store in the theme's look. The client also does less work opening menus and game page panels.</summary>
 
 **Store**
 - **Live broadcasts**: the LIVE chip on a game page plays the stream in the theme's viewer, with its chat beside it, Share and Pop out, picture-in-picture and a stats panel; with several streamers, a dropdown picks one. Steam's own player takes over when a stream can't play here.
@@ -80,7 +108,7 @@
 - **Faster**: opening a menu, Steam rebuilding its menus and opening a game's achievements panel no longer make the window lay itself out again for nothing.
 - **Fixes**: Mark as private's In your library line has the Library icon; the emoticon picker's "from" line is in your language.
 
-<br>
+</details>
 
 <a name="v1-7-18"></a>
 
