@@ -241,6 +241,17 @@ html.se-app-hero-on .apphub_OtherSiteInfo > a > span {
   line-height: 32px !important;
 }
 
+/* An extension's icon-only link there (app/hero.js marks it): the tools' square. */
+html.se-app-hero-on .apphub_OtherSiteInfo > a[data-se-icon-only] {
+  justify-content: center;
+  width: 32px;
+}
+
+/* !important: the label rule above sets padding with !important (against Steam's own) */
+html.se-app-hero-on .apphub_OtherSiteInfo > a[data-se-icon-only] > span {
+  padding: 0 !important;
+}
+
 /* ---------- Hero ---------- */
 
 .se-app-hero {
@@ -307,6 +318,10 @@ html.se-app-hero-on .apphub_OtherSiteInfo > a > span {
 }
 
 .se-app-hero__meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--se-space-3);
   margin: 0;
   color: var(--se-gold);
   font-size: var(--se-fs-xs);
@@ -315,6 +330,21 @@ html.se-app-hero-on .apphub_OtherSiteInfo > a > span {
   letter-spacing: .24em;
   text-transform: uppercase;
   text-shadow: 0 1px 12px var(--se-black-60);
+}
+
+/* The game's community icon before the credits (Steam's own, floated in the title row, goes) */
+.se-app-hero__icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--se-radius-xs);
+  box-shadow: var(--se-shadow-sm);
+}
+
+/* !important: Steam's own rules (apphub.css and its gamepad copies) set display at equal or higher
+   weight, as for .apphub_OtherSiteInfo above */
+html.se-app-hero-on .apphub_AppIcon {
+  display: none !important;
 }
 
 .se-app-hero__title {
@@ -376,116 +406,42 @@ html.se-app-hero-on .apphub_OtherSiteInfo > a > span {
   padding-left: .18em;
 }
 
-/* ---------- Chips ---------- */
+/* ---------- The live chip (a broadcast, app/hero.js) ---------- */
 
-/* The row under the name: the game's standing (reviews, Metacritic, Deck, age rating...). The
-   release date is the credits line's (app/hero.js); the buttons are the bar along the hero's foot
-   (app/summary-actions.css). */
-.se-app-hero__chips {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--se-space-2);
-  margin-top: var(--se-space-half);
-}
-
-.se-app-hero__chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--se-space-2);
-}
-
-/* !important: another rule in this file sets color with !important */
 .se-app-hero__chip {
   display: inline-flex;
   align-items: center;
   gap: var(--se-space-2);
-  /* Same size as the summary strip's pills (app/summary.css .se-app-summary__pill). */
   height: 28px;
   padding: 0 var(--se-space-3);
-  border-radius: var(--se-radius-control);
-  background: var(--se-glass-chip); /* frosted: the art behind can be light (the review chip too, below) */
-  backdrop-filter: var(--se-blur-chip);
-  color: var(--se-text-dim) !important;
-  font-size: var(--se-fs-sm);
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background var(--se-dur), color var(--se-dur);
-}
-
-/* !important: another rule in this file sets color with !important */
-a.se-app-hero__chip:hover {
-  background: var(--se-hover);
-  --se-text-faint: var(--se-text-muted);
-  --se-label-color: var(--se-text-muted);
-  --se-offline: var(--se-text-muted);
-  color: var(--se-text) !important;
-}
-
-/* The review score (shared/ui.css .se-review) on the hero's art: the chips' frosted ground. */
-html.se-store .se-app-hero .se-review {
-  background: var(--se-glass-chip);
-  backdrop-filter: var(--se-blur-chip);
-}
-
-/* Deck status, Metacritic and the other toned chips: their tone's colour on the chips' one
-   background, as the review score beside them. */
-/* !important: another rule in this file sets color with !important */
-.se-app-hero__chip[data-se-tone] {
-  --tone: var(--se-text-dim);
-  color: var(--tone) !important;
-  font-weight: 700;
-}
-
-
-.se-app-hero__chip[data-se-kind="metacritic"][data-se-tone="positive"] { --tone: var(--se-cart); }
-
-/* Age rating: plain text, but toned once it limits who may play (app/hero-chips.js ratingTone);
-   gold is the achievements'. */
-.se-app-hero__chip[data-se-tone="mature"] { --tone: color-mix(in srgb, var(--se-gold) 45%, var(--se-danger)); }
-.se-app-hero__chip[data-se-tone="adult"] { --tone: var(--se-danger); }
-.se-app-hero__chip[data-se-tone="mixed"],
-.se-app-hero__chip[data-se-tone="playable"] { --tone: var(--se-gold); }
-.se-app-hero__chip[data-se-tone="negative"],
-.se-app-hero__chip[data-se-tone="unsupported"] { --tone: var(--se-danger); }
-.se-app-hero__chip[data-se-tone="verified"] { --tone: var(--se-cart); }
-.se-app-hero__chip[data-se-tone="achievements"] { --tone: var(--se-gold); }
-.se-app-hero__chip[data-se-tone="early-access"] { --tone: var(--se-accent-hover); }
-
-
-/* A chip that opens something (the Deck chip): a button dressed as the link chips. */
-button.se-app-hero__chip {
   border: 0;
+  border-radius: var(--se-radius-control);
+  background: var(--se-glass-chip); /* frosted: the art behind can be light */
+  backdrop-filter: var(--se-blur-chip);
   font: inherit;
-  font-size: var(--se-fs-sm);
-  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background var(--se-dur);
 }
 
-/* !important: another rule in this file sets color with !important */
-button.se-app-hero__chip:hover {
+.se-app-hero__chip:hover {
   background: var(--se-hover);
-  --se-text-faint: var(--se-text-muted);
-  --se-label-color: var(--se-text-muted);
-  --se-offline: var(--se-text-muted);
-  color: var(--se-text) !important;
-}
-
-/* !important: another rule in this file sets color with !important */
-button.se-app-hero__chip[data-se-tone]:hover {
-  color: var(--tone) !important;
 }
 
 /* A live broadcast (app/hero.js): above the credits line, a pulsing dot, "LIVE · <Steam's title>" */
 button.se-app-hero__live {
   max-width: 100%;
-  color: var(--se-white) !important; /* !important: the chip's colour rule above */
+  color: var(--se-white);
   font-size: var(--se-fs-xs);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
+}
+
+/* Asking Steam for the stream (app/broadcast.js): held until the viewer opens */
+button.se-app-hero__live[data-se-busy] {
+  opacity: .7;
+  cursor: progress;
 }
 
 .se-app-hero__live-word {

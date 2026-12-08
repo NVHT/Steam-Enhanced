@@ -129,8 +129,17 @@ html.se-app-summary-on .se-app-summary .se-app-summary__heading {
   font-size: var(--se-fs-xl) !important;
   font-weight: 800 !important;
   letter-spacing: -.01em !important;
-  line-height: 1.25 !important;
+  line-height: 1 !important; /* no leading over the letters */
   text-transform: none !important;
+  text-box: trim-both cap alphabetic; /* and none of the face's space over its capitals: a card's top padding reads as its side's */
+}
+
+/* Where text-box isn't supported: a top margin of about that space (~.2em). */
+@supports not (text-box: trim-both cap alphabetic) {
+  /* !important: the heading rule above sets margin with !important (against Steam's h2) */
+  html.se-app-summary-on .se-app-summary .se-app-summary__heading {
+    margin-top: -.2em !important;
+  }
 }
 
 .se-app-summary__features {
@@ -397,7 +406,7 @@ html.se-app-summary-on .se-app-summary .se-app-summary__heading {
 
 .se-app-summary__head {
   display: flex;
-  align-items: center;
+  align-items: baseline; /* the heading leads: its top is the card's, as a lone heading's (Overview) */
   gap: var(--se-space-3);
 }
 
@@ -407,6 +416,7 @@ html.se-app-summary-on .se-app-summary .se-app-summary__heading {
   font-size: var(--se-fs-md);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  line-height: 1; /* never taller than the heading beside it */
 }
 
 /* A dot between the heading and its count (Screenshots · 27), as the review chip's (shared/ui.css) */

@@ -15,8 +15,9 @@
  *               account.css: the account pages' cards, chips, icons, row links, green buttons;
  *               rows.css/js: the game rows of the front page and Explore
  *   front/      the store front (/)
- *   app/        game pages (/app/<id>/...); the parts summary.js and hero.js use (player,
- *               viewer, trailers, highlights, details, deck) are listed before them
+ *   app/        game pages (/app/<id>/...); the parts summary.js uses (player, viewer,
+ *               trailers, details) are listed before it; hero.js reaches its LIVE chip's
+ *               (player, viewer, broadcast.js) only on a click, so they come after it
  *   explore/    New On Steam (/explore/new/), Upcoming (/explore/upcoming/), the Discovery
  *               Queue page (/explore/)
  *   charts/     Steam Charts (/charts/...)
@@ -133,19 +134,18 @@
       { css: 'shared/rows.css', js: 'shared/rows.js', on: ['rows'] },
       { css: 'front/sections.css', js: 'front/sections.js', on: ['front'] },
       { css: 'front/tabs.css', js: 'front/tabs.js', on: ['front'] },
-      { js: 'app/deck.js', on: ['app'] },
-      { js: 'app/hero-chips.js', on: ['app'] },
       { css: 'app/hero.css', js: 'app/hero.js', on: ['app'] },
       { js: '../shared/select.js', on: ['app', 'wishlist'] },
       { js: 'app/player.js', on: ['app'] },
       { js: 'app/viewer.js', on: ['app'] },
       { js: 'app/trailers.js', on: ['app'] },
-      { js: 'app/highlights.js', on: ['app'] },
       { js: 'app/details.js', on: ['app'] },
       { css: 'app/summary.css', js: 'app/summary.js', on: ['app'] },
       { css: 'app/summary-details.css', on: ['app'] },
       { css: 'app/summary-actions.css', on: ['app'] },
       { css: 'app/summary-viewer.css', on: ['app'] },
+      { css: 'app/broadcast-chat.css', js: 'app/broadcast-chat.js', on: ['app'] },
+      { css: 'app/broadcast.css', js: 'app/broadcast.js', on: ['app'] },
       { css: 'app/steam-player.css', js: 'app/steam-player.js', on: ['app'] },
       { css: 'explore/page.css', js: 'explore/page.js', on: ['explore'] },
       { css: 'explore/tabs.css', on: ['explore'] },

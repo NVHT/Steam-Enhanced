@@ -1,18 +1,17 @@
 /*
- * Game page details row (a part: web.parts.appDetails, used by app/summary.js): three columns
- * under the overview's tags, read from Steam's page (its originals stay, in the right column):
+ * Game page details row (a part: web.parts.appDetails, used by app/summary.js): three cards
+ * under the band, read from Steam's page (its originals stay, in the right column):
  *   relevance   "Is this game relevant to you?" (.game_meta_data's reasons or no-info note)
  *   features    #category_block: its notices (DRM, anti-cheat, third-party accounts and EULAs), the
  *               feature rows, Accessibility Features, controller support
  *   languages   #languageTable, as a grid with "Show all N languages"
- * A column taller than the room beside the media (or than the next tallest, alone) is cut over
- * a "Show all".
+ * A column taller than the next tallest is cut over a "Show all".
  *
- *   const row = createDetails(dom, { render, text, roomBesideMedia });
- *   row.node                                         the row, for the strip's left cell
+ *   const row = createDetails(dom, { render, text });
+ *   row.node                                         the row, under the strip
  *   row.syncRelevance / syncFeatures / syncLanguages  re-read Steam's page (cheap when unchanged)
  *   row.syncRow()                                    show the columns that have content
- *   row.balance()                                    cut the columns to the room
+ *   row.balance()                                    even the columns out
  *   row.destroy()                                    cancel a pending re-balance
  */
 (() => {
@@ -21,9 +20,9 @@
 
   /**
    * render(target, key, build): rebuild target only when key changed (shared with the strip);
-   * text(node): a node's squashed text; roomBesideMedia(columns): the room beside the media, or null.
+   * text(node): a node's squashed text.
    */
-  const createDetails = (dom, { render, text, roomBesideMedia }) => {
+  const createDetails = (dom, { render, text }) => {
     const { el, squash, t } = dom;
 
     /* "Is this game relevant to you?" */
@@ -124,15 +123,10 @@
 
     /* Languages */
 
-    /**
-     * Rows shown before "Show all": about as many as Steam's own table shows, or, beside the
-     * media, as many as fit above the trailers' bottom (balanceDetails), never fewer than
-     * LANGUAGE_ROWS_MIN.
-     */
+    /** Rows shown before "Show all": about as many as Steam's own table shows. */
     const LANGUAGE_ROWS = 6;
-    const LANGUAGE_ROWS_MIN = 2;
     const LANGUAGE_COLUMNS = ['interface', 'audio', 'subtitles'];
-    /** The built table's row control ({ total, show(n), open(), tops() }), or null. */
+    /** The built table's row control ({ show(n), open() }), or null. */
     let languageView = null;
 
     const languagesTitle = el('h2', { class: 'se-app-summary__heading', id: 'se-app-languages-title' });
@@ -192,18 +186,12 @@
       });
 
       languageView = {
-        total: rows.length,
         open: () => grid.hasAttribute('data-se-open'),
         /** Show the first `count` rows; the rest wait behind "Show all". */
         show(count) {
           rowNodes.forEach((node, i) => node.toggleAttribute('data-se-extra', i >= count));
           more.hidden = count >= rows.length;
         },
-        /**
-         * Each row's top in the grid (read with every row shown), from its name cell: a row is
-         * display: contents (summary-details.css), which has no box and an offsetTop of 0.
-         */
-        tops: () => rowNodes.map((node) => node.firstElementChild.offsetTop),
       };
       languageView.show(LANGUAGE_ROWS);
       return [grid, more];
@@ -354,12 +342,10 @@
     };
 
     /*
-     * Column heights. Beside the screenshots and trailers, the row ends where they end: any
-     * column taller than the room left under the overview is cut to it (Languages instead shows
-     * fewer rows, fitLanguages). Alone (no media, or the
-     * strip stacked on narrow windows), the tallest is cut to the next tallest. A cut column
-     * fades out over a "Show all" that opens it in full ("Show less" closes it). Measured from
-     * the content's own height (scrollHeight), so cutting a column never changes what it measures.
+     * Column heights: the tallest is cut to the next tallest (Languages, which keeps its own
+     * "Show all N languages", never is). A cut column fades out over a "Show all" that opens it
+     * in full ("Show less" closes it). Measured from the content's own height (scrollHeight), so
+     * cutting a column never changes what it measures.
      */
     const CUT_SLACK = 48; // equal columns: a column only this much taller is left alone
     const CUT_FLOOR = 260; // equal columns: never cut shorter than this
@@ -377,29 +363,6 @@
     };
 
 
-    /**
-     * Languages keeps its own "Show all N languages", so it is never cut: beside the media it
-     * shows as many rows as fit the room instead (fewest LANGUAGE_ROWS_MIN), else LANGUAGE_ROWS.
-     */
-    // Two reads, not one per row: every row shown (its height, and each row's top), then the
-    // fewest rows (the height with "Show all" under them); each row more adds its step.
-    const fitLanguages = (room) => {
-      const view = languageView;
-      if (!view || languages.hidden) return;
-      if (!room || view.open()) return view.show(LANGUAGE_ROWS);
-      view.show(view.total);
-      if (view.total <= LANGUAGE_ROWS_MIN || languages.scrollHeight <= room) return;
-      const tops = view.tops();
-      view.show(LANGUAGE_ROWS_MIN);
-      let height = languages.scrollHeight;
-      let count = LANGUAGE_ROWS_MIN;
-      while (count < view.total - 1 && height + tops[count + 1] - tops[count] <= room) {
-        height += tops[count + 1] - tops[count];
-        count++;
-      }
-      view.show(count);
-    };
-
     const balanceDetails = () => {
       const columns = [relevance, features, languages].filter((column) => !column.hidden);
       if (!columns.length) return;
@@ -407,14 +370,12 @@
         column.style.removeProperty('--se-cut');
         column.style.removeProperty('min-height');
       }
-      const room = roomBesideMedia(columns);
-      fitLanguages(room);
+      if (languageView && !languages.hidden) languageView.show(LANGUAGE_ROWS);
       const heights = columns.map((column) => column.scrollHeight);
-      const target = room ?? (columns.length > 1 ? Math.max([...heights].sort((a, b) => b - a)[1], CUT_FLOOR) : Infinity);
-      const slack = room ? 0 : CUT_SLACK;
+      const target = columns.length > 1 ? Math.max([...heights].sort((a, b) => b - a)[1], CUT_FLOOR) : Infinity;
       columns.forEach((column, i) => {
         const toggle = column.lastElementChild;
-        const tall = (column !== languages || !languageView) && heights[i] > target + slack;
+        const tall = (column !== languages || !languageView) && heights[i] > target + CUT_SLACK;
         const cut = tall && !opened.has(column);
         column.toggleAttribute('data-se-cut', cut);
         if (cut) column.style.setProperty('--se-cut', `${target}px`);

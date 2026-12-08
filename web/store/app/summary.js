@@ -1,14 +1,16 @@
 /*
- * Game page summary strip (/app/<id>/...), right under the hero: one band of two columns
- * (the short description and popular tags, then a row of three details under them:
- * "Is this game relevant to you?", the game's features and its languages; six screenshots)
- * over a centred row of Steam's own Wishlist, Follow, Ignore and View Your
- * Queue buttons. The review score, Deck status, credits and release date live in the hero, so
- * the strip doesn't repeat them.
+ * Game page summary (/app/<id>/...), right under the hero and its row of Steam's own Wishlist,
+ * Follow, Ignore and View Your Queue buttons: a band of two columns (the overview card: the
+ * game's wide cover, the short description, the glance block's facts and the popular tags; the
+ * screenshots and trailers), ending with the window's first screen (the hero gives up the
+ * height), then a row of three details under it: "Is this game relevant to you?", the game's
+ * features and its languages.
  *
  * Read from Steam's page (the glance's originals are hidden; the right column's further down stay):
  *   description         the glance block (.glance_ctn): its snippet, then its popular tags as
  *                       chips under it, the last a "+" that opens Steam's tag dialog
+ *   facts               the glance block's review and date rows (Steam's and the extensions')
+ *   cover               the game's wide header art (dom.artURLs), cropped to the band's room
  *   trailers            Steam's media carousel (app/trailers.js): tiles under the screenshots
  *                       that open Steam's own fullscreen player on that trailer
  *   buy                 #game_area_purchase: a Buy button with the first offer's price joins
@@ -23,7 +25,6 @@
  *                       controller support (a heading over icon rows)
  *   languages           #languageTable: a name column and Interface / Full Audio / Subtitles
  *                       check columns; Steam shows the first few and hides the rest
- *   news                under the overview: the latest event (app/highlights.js)
  * Late parts fill in when they arrive; each part is rebuilt only when its content changes.
  * The buttons stay where Steam put them (.queue_and_playtime): Steam places their menus from
  * their own ancestors, so moving them misplaces the menus. app/summary.css reorders the page
@@ -38,11 +39,10 @@
 
   web.define(async (dom) => {
     const { el, squash, ready, scope, t } = dom;
-    const [{ createViewer }, { readTrailers, readTrailerMedia, openTrailer }, { createPlayer }, { createHighlights }, { createDetails }] = await Promise.all([
+    const [{ createViewer }, { readTrailers, readTrailerMedia, openTrailer }, { createPlayer }, { createDetails }] = await Promise.all([
       Promise.resolve(web.parts.viewer),
       Promise.resolve(web.parts.trailers),
       Promise.resolve(web.parts.player),
-      Promise.resolve(web.parts.highlights),
       Promise.resolve(web.parts.appDetails),
       ready(),
     ]);
@@ -102,18 +102,125 @@
       life.add(() => tagFit.disconnect());
     }
 
+    /*
+     * The glance block's facts, as Steam and the extensions write them there: every row with a
+     * .subtitle label beside its value (its review list's rows, #userReviews: recent, all or
+     * English, SteamDB's rating; the release date; the developer and publisher, .dev_row; an
+     * extension's last update and support), in the block's order. Review rows outside its list
+     * (other scopes) are left out, and only the first row of each label is kept (the block
+     * repeats some). A review's words become the store's review chip (shared/review.js); a value
+     * of links keeps them; any other value, its text. They run under the cover in lined-up
+     * columns (summary.css).
+     */
+    const { chip, toneOf, countIn } = web.parts.review;
+    const facts = el('div', { class: 'se-app-summary__facts' });
+    let factsKey = '';
+    const syncFacts = () => {
+      const seen = new Set();
+      // A rating as "86.27% (1,024,977)" (SteamDB's): the review chip too, in the colour its
+      // extension gives the share (a style read, no layout; only on rows that are ratings)
+      const rating = (value) => /^(\d+(?:[.,]\d+)?)\s*%\s*\(([\d.,\s]+)\)$/.exec(value);
+      const rows = [...glance.querySelectorAll('.subtitle')].map((subtitle) => {
+        const row = subtitle.parentElement;
+        if (!row || row.closest('.glance_tags_ctn') || (row.matches('.user_reviews_summary_row') && !row.closest('#userReviews'))) return null;
+        const label = text(subtitle).replace(/:$/, '');
+        const value = row.querySelector('.summary, .date') ?? subtitle.nextElementSibling;
+        if (!value) return null;
+        const words = row.querySelector('.game_review_summary');
+        if (!label || !text(value) || seen.has(label.toLowerCase())) return null;
+        seen.add(label.toLowerCase());
+        const links = [...value.querySelectorAll('a[href]')]
+          .map((link) => ({ href: link.href, label: text(link) }))
+          .filter((link) => /^https?:/.test(link.href) && link.label);
+        // A value that is a link as a whole (a last update to its history, a review row to its
+        // reviews): the same link on what's drawn, where it is
+        const whole = value.closest('a[href]');
+        const href = whole && row.contains(whole) && /^https?:/.test(whole.href) ? whole.href : null;
+        const share = words ? null : rating(text(value));
+        const colour = share ? getComputedStyle(value.querySelector('*') ?? value).color : '';
+        return { label, value: text(value), links, href, review: words ? text(words) : '', tone: words ? toneOf(words) : '', share, colour };
+      }).filter(Boolean);
+      const key = JSON.stringify(rows);
+      if (key === factsKey) return;
+      factsKey = key;
+      const fact = (row) => {
+        const { share } = row;
+        let value;
+        if (share) {
+          value = chip({ tone: 'none', label: `${share[1]}%`, count: share[2].trim(), href: row.href });
+          if (row.colour) value.style.color = row.colour; // SteamDB's own (its count stays muted)
+        }
+        else if (row.review) value = chip({ tone: row.tone, label: row.review, count: countIn(row.value.replace(row.review, '')), href: row.href });
+        // A value of links (Support's Website, Get Help) keeps them, a comma between each
+        else if (row.links.length) {
+          value = el('span', { class: 'se-app-summary__fact-value' }, row.links.flatMap((link, i) => [
+            i ? ', ' : null,
+            el('a', { href: link.href, text: link.label }),
+          ]));
+        } else if (row.href) {
+          value = el('span', { class: 'se-app-summary__fact-value' }, [el('a', { href: row.href, text: row.value })]);
+        } else value = el('span', { class: 'se-app-summary__fact-value', text: row.value });
+        return el('div', { class: 'se-app-summary__fact' }, [
+          el('span', { class: 'se-app-summary__fact-label', text: row.label }),
+          value,
+        ]);
+      };
+      // Each kind on a row of its own: the facts of links (developer, publisher, support) on top,
+      // then the ratings, then the dates; the first of a kind starts its row ([data-se-row-start],
+      // summary.css)
+      const kindOf = (row) => (row.review || row.share ? 'rating' : row.links.length ? 'links' : 'plain');
+      const KINDS = ['links', 'rating', 'plain'];
+      const ordered = KINDS.flatMap((kind) => rows.filter((row) => kindOf(row) === kind));
+      facts.replaceChildren(...ordered.map((row, i) => {
+        const node = fact(row);
+        if (i && kindOf(row) !== kindOf(ordered[i - 1])) node.setAttribute('data-se-row-start', '');
+        return node;
+      }));
+      facts.hidden = !rows.length;
+    };
+
+    // The game's wide cover, whole at its own shape, as large as the card's room allows (summary.css).
+    const appId = /^\/app\/(\d+)/i.exec(location.pathname)?.[1] ?? '';
+    const coverImg = el('img', { alt: '', decoding: 'async' });
+    const cover = el('div', { class: 'se-app-summary__cover', 'aria-hidden': 'true', hidden: true }, [coverImg]);
+    if (appId) {
+      dom.firstLoaded(dom.artURLs(appId, 'header2x')).then((url) => url ?? dom.firstLoaded(dom.artURLs(appId, 'header'))).then((url) => {
+        if (!url || !life.alive) return;
+        coverImg.src = url;
+        cover.hidden = false;
+      });
+    }
+
+    /*
+     * The cover beside the description, at the art's own shape (460×215) and never cropped: 65%
+     * of the row's width, the description keeping the rest. Its height follows from its width,
+     * set from the row's size (its ResizeObserver entry, no layout read).
+     */
+    const COVER_RATIO = 460 / 215;
+    const COVER_SHARE = 0.65;
+    const overviewTop = el('div', { class: 'se-app-summary__overview-top' }, [
+      cover,
+      el('div', { class: 'se-app-summary__overview-side' }, [
+        description ? el('p', { class: 'se-app-summary__desc', text: description }) : null,
+      ]),
+    ]);
+    const coverFit = new ResizeObserver(([entry]) => {
+      const coverHeight = Math.floor((entry.contentRect.width * COVER_SHARE) / COVER_RATIO);
+      dom.setVar(cover, '--se-cover-h', `${coverHeight}px`);
+      dom.setVar(cover, '--se-cover-w', `${Math.floor(coverHeight * COVER_RATIO)}px`);
+    });
+    coverFit.observe(overviewTop);
+    life.add(() => coverFit.disconnect());
+
     // "About this game" is Steam's description section further down, so this is the overview.
     const leftCell = el('div', { class: 'se-app-summary__cell' }, [
-      description || tags ? el('h2', { class: 'se-app-summary__heading', text: t('Overview') }) : null,
-      description ? el('p', { class: 'se-app-summary__desc', text: description }) : null,
-      tags,
+      el('div', { class: 'se-app-summary__overview' }, [
+        el('h2', { class: 'se-app-summary__heading', text: t('Overview') }),
+        overviewTop,
+        facts,
+        tags,
+      ]),
     ]);
-
-    /* Under the overview: the latest news (app/highlights.js). */
-    const appId = /^\/app\/(\d+)/i.exec(location.pathname)?.[1] ?? '';
-    const highlights = createHighlights(dom, appId);
-    life.add(() => highlights.destroy());
-    leftCell.append(highlights.node);
 
     /* ---------- Middle: screenshots ---------- */
 
@@ -273,21 +380,8 @@
       syncMiddle();
     };
 
-    /*
-     * The details row under the tags (relevance · features · languages: app/details.js), cut to
-     * the room the screenshots and trailers leave beside it.
-     */
-    /** The room beside the media: from the columns' top to the media's last row, or null. */
-    const ROOM_FLOOR = 120; // beside the media: less room than this and the row is left as is
-    const roomBesideMedia = (columns) => {
-      if (middleCell.hidden || middleCell.offsetTop !== leftCell.offsetTop) return null;
-      const last = [...middleCell.children].filter((child) => !child.hidden).at(-1);
-      if (!last) return null;
-      const room = Math.floor(last.getBoundingClientRect().bottom - columns[0].getBoundingClientRect().top);
-      return room >= ROOM_FLOOR ? room : null;
-    };
-
-    const detailsRow = createDetails(dom, { render, text, roomBesideMedia });
+    /* The details row under the band (relevance · features · languages: app/details.js). */
+    const detailsRow = createDetails(dom, { render, text });
 
     /* ---------- Buy: joins Steam's buttons, scrolls to the purchase boxes ---------- */
 
@@ -295,12 +389,66 @@
      * The first offer's price (the game itself; Steam lists demos and free weekends above it in
      * their own boxes): "-20% $23.99", "$29.99", or Steam's own words for free games ("Free to
      * Play"). With no purchase area (unreleased, delisted) there is no Buy button.
+     * Two controls: the store's price chip (shared/ui-price.css: badge, was over now, then SteamDB's
+     * low), which opens SteamDB's page as its own block does, else scrolls to the purchase boxes;
+     * then the filled Buy. An owned game's Play Now keeps the chip, its price to gift it at.
      */
-    const buyButton = el('button', { class: 'se-app-buy', type: 'button' });
+    const priceChip = el('button', { class: 'se-app-buy__chip', type: 'button', 'data-se-price': '' });
+    const buyButton = el('button', { class: 'se-app-buy__label', type: 'button' });
+    const buyGroup = el('span', { class: 'se-app-buy' }, [priceChip, buyButton]);
+
+    /*
+     * Its tip is Steam's own (jQuery v_tooltip, the store's .store_tooltip) when the page has it,
+     * else a plain title. Steam reads data-tooltip-text each time it shows (destroyWhenDone) and
+     * shows nothing while it's empty; placed from the document, so it hangs off <body>.
+     */
+    const $J = window.$J;
+    let steamTip = typeof $J?.fn?.v_tooltip === 'function';
+    if (steamTip) {
+      try {
+        $J(priceChip).v_tooltip({ tooltipClass: 'store_tooltip', dataAttr: 'data-tooltip-text', defaultType: 'text', tooltipParent: document.body });
+      } catch {
+        steamTip = false; // Steam's tooltip changed: the title below
+      }
+    }
+    const setTip = (tip) => {
+      const name = steamTip ? 'data-tooltip-text' : 'title';
+      if (tip) priceChip.setAttribute(name, tip);
+      else priceChip.removeAttribute(name);
+    };
+    const toPurchase = () => document.getElementById('game_area_purchase')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     buyButton.addEventListener('click', () => {
-      if (buyButton.dataset.seMode === 'play') findPlay()?.click();
-      else document.getElementById('game_area_purchase')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (buyGroup.dataset.seMode === 'play') findPlay()?.click();
+      else toPurchase();
     });
+    priceChip.addEventListener('click', () => {
+      const steamdb = document.querySelector('#game_area_purchase a.steamdb_prices');
+      if (steamdb) steamdb.click();
+      else toPurchase();
+    });
+
+    /** The first offer's price, and SteamDB's low when it shows one: { offer, priced, low, atLow, lowText }. */
+    const readPrice = (purchase) => {
+      const offer = purchase ? readOffer() : null;
+      const priced = /\d/.test(offer?.price ?? '');
+      const low = priced ? readLow() : null;
+      const atLow = low ? atLowest(low, offer.price) : false;
+      return { offer, priced, low, atLow, lowText: low ? lowLabel(low, atLow) : '' };
+    };
+
+    /** The chip: badge, was over now, then the low; empty draws nothing (ui-price.css). */
+    const fillChip = ({ offer, priced, low, atLow }, label) => {
+      priceChip.replaceChildren(...(offer?.price ? [
+        priced && offer.pct ? el('span', { 'data-se-price-pct': '', text: offer.pct }) : null,
+        el('span', { 'data-se-price-amounts': '' }, [
+          priced && offer.was ? el('span', { 'data-se-price-was': '', text: offer.was }) : null,
+          el('span', { 'data-se-price-now': '', text: offer.price }),
+        ]),
+        low ? lowPair(low, atLow) : null,
+      ].filter(Boolean) : []));
+      priceChip.setAttribute('aria-label', low?.full || label); // SteamDB's line: the chip opens its page
+      setTip(low?.full ?? ''); // SteamDB's whole line, also where the low is cut (narrow windows)
+    };
 
     const readOffer = () => {
       const box = document.querySelector('#game_area_purchase .game_area_purchase_game:not(.demo_above_purchase):not(.free_weekend)');
@@ -313,6 +461,43 @@
       };
     };
 
+    /*
+     * SteamDB's lowest recorded price, when its extension is installed: a.steamdb_prices above the
+     * purchase boxes, .steamdb_prices_top ("… lowest recorded price is <b>$19.59</b> …") and
+     * .steamdb_prices_bottom ("Price seen on Nov 24, 2026 (12 days ago)", Intl's medium date), both
+     * "…" until its API answers.
+     */
+    const lowDates = new Map(); // SteamDB's date line → its day, found once
+    const readLow = () => {
+      const top = document.querySelector('#game_area_purchase .steamdb_prices_top');
+      const price = text(top?.querySelector('b'));
+      if (!/\d/.test(price)) return null;
+      const line = text(top.parentElement?.querySelector('.steamdb_prices_bottom'));
+      if (!lowDates.has(line)) lowDates.set(line, dom.findDate(line, { dateStyle: 'medium' })?.day ?? null);
+      const day = lowDates.get(line);
+      const date = day ? dom.shortDay(day) : '';
+      return { price, date, full: [text(top), line].filter(Boolean).join(' · ') };
+    };
+
+    /** Today's price at or under the low; same currency, so the digits compare. */
+    const atLowest = (low, price) => {
+      const digits = (value) => Number(value.replace(/\D/g, ''));
+      return digits(price) <= digits(low.price);
+    };
+
+    /** The low read out: "Lowest ever · Nov 24", or "Low $19.59 · Nov 24" above it. */
+    const lowLabel = (low, atLow) => {
+      if (low.date) return atLow ? t('Lowest ever · {date}', { date: low.date }) : t('Low {price} · {date}', { price: low.price, date: low.date });
+      return atLow ? t('Lowest ever') : t('Low {price}', { price: low.price });
+    };
+
+    /** The low as the price chip's last pair: "Lowest ever" over its date, or "Low" over its price. */
+    const lowPair = (low, atLow) =>
+      el('span', { class: 'se-app-buy__low', 'data-se-at-low': atLow ? '' : null }, [
+        el('span', { text: atLow ? t('Lowest ever') : t('Low') }),
+        atLow && !low.date ? null : el('span', { text: atLow ? low.date : low.price }),
+      ]);
+
     /** An owned game's launch / install link (Steam's "Play Now" / "Install"), if the page has one. */
     const findPlay = () =>
       document.querySelector('.queue_and_playtime a[href^="steam://run/"], .queue_and_playtime a[href^="steam://install/"], .queue_and_playtime a[href^="steam://launch/"]') ??
@@ -323,59 +508,60 @@
       const row = document.getElementById('queueActionsCtn');
       const play = findPlay();
 
-      // Owned: the button plays (or installs) through Steam's own link instead of buying.
+      // Owned: the button plays (or installs) through Steam's own link instead of buying; the
+      // chip stays only for a price (a free game's words say nothing to an owner).
       if (play && row) {
         const label = text(play) || t('Play');
-        const key = `play:${label}`;
-        if (buyButton.dataset.seKey !== key) {
-          buyButton.dataset.seKey = key;
-          buyButton.replaceChildren(el('span', { class: 'se-app-buy__label', text: label }));
-          buyButton.setAttribute('aria-label', label);
+        const shown = readPrice(purchase);
+        if (!shown.priced) shown.offer = null;
+        const key = JSON.stringify(['play', label, shown.offer, shown.lowText]);
+        if (buyGroup.dataset.seKey !== key) {
+          buyGroup.dataset.seKey = key;
+          fillChip(shown, shown.offer?.price ?? '');
+          buyButton.replaceChildren(label);
+          buyButton.dataset.seIcon = 'play';
+          buyButton.removeAttribute('aria-label');
         }
-        buyButton.dataset.seMode = 'play';
-        if (row.firstElementChild !== buyButton) row.prepend(buyButton);
+        buyGroup.dataset.seMode = 'play';
+        if (row.firstElementChild !== buyGroup) row.prepend(buyGroup);
         document.documentElement.classList.add('se-app-has-buy', 'se-app-owned');
         return;
       }
-      delete buyButton.dataset.seMode;
+      delete buyGroup.dataset.seMode;
       document.documentElement.classList.remove('se-app-owned');
 
-      const offer = purchase ? readOffer() : null;
       if (!purchase || !row) {
-        buyButton.remove();
+        buyGroup.remove();
         document.documentElement.classList.remove('se-app-has-buy');
         return;
       }
-      const priced = /\d/.test(offer?.price ?? '');
-      const key = JSON.stringify(offer);
-      if (buyButton.dataset.seKey !== key) {
-        buyButton.dataset.seKey = key;
-        buyButton.replaceChildren(
-          ...[
-            // A free game (Steam's "Free to Play", "Free"): "Play" and a Free badge, as "Buy" and its discount
-            el('span', { class: 'se-app-buy__label', text: priced || !offer?.price ? t('Buy') : t('Play') }),
-            !priced && offer?.price ? el('span', { class: 'se-app-buy__pct', text: t('Free') }) : null,
-            priced && offer.pct ? el('span', { class: 'se-app-buy__pct', text: offer.pct }) : null,
-            priced && offer.was ? el('s', { class: 'se-app-buy__was', text: offer.was }) : null,
-            priced ? el('span', { class: 'se-app-buy__price', text: offer.price }) : null,
-          ].filter(Boolean),
-        );
+      const shown = readPrice(purchase);
+      const { offer, priced } = shown;
+      const key = JSON.stringify([offer, shown.lowText]);
+      if (buyGroup.dataset.seKey !== key) {
+        buyGroup.dataset.seKey = key;
+        // A free game's chip holds Steam's words ("Free to Play"), and Buy reads Play.
+        const buys = priced || !offer?.price;
+        buyButton.replaceChildren(buys ? t('Buy') : t('Play'));
+        buyButton.dataset.seIcon = buys ? 'cart' : 'play';
         const { price, was } = offer ?? {};
-        buyButton.setAttribute('aria-label', priced
+        const label = priced
           ? (was ? t('Buy, {price}, was {was}', { price, was }) : t('Buy, {price}', { price }))
-          : price ? t('Play, {price}', { price }) : t('Buy'));
+          : price ? t('Play, {price}', { price }) : t('Buy');
+        buyButton.setAttribute('aria-label', label);
+        fillChip(shown, label);
       }
-      if (row.firstElementChild !== buyButton) row.prepend(buyButton);
+      if (row.firstElementChild !== buyGroup) row.prepend(buyGroup);
       document.documentElement.classList.add('se-app-has-buy');
     };
 
 
     /** Each part syncs on its own: one failing (Steam changed its markup) leaves the rest working. */
     const PARTS = [
-      ['highlights', () => highlights.sync()],
       ['screenshots', syncShots],
       ['trailers', syncTrailers],
       ['buy', syncBuy],
+      ['facts', syncFacts],
       ['relevance', detailsRow.syncRelevance],
       ['features', detailsRow.syncFeatures],
       ['languages', detailsRow.syncLanguages],
@@ -393,9 +579,9 @@
 
     /* ---------- Assemble ---------- */
 
-    leftCell.append(detailsRow.node);
     const strip = el('div', { class: 'se-app-summary__strip', 'data-se-cols': '1' }, [leftCell, middleCell]);
-    const section = el('section', { class: 'se-app-summary', 'aria-label': t('Summary') }, [strip]);
+    // The details (relevance · features · languages) under the band, a card each, across the page.
+    const section = el('section', { class: 'se-app-summary', 'aria-label': t('Summary') }, [strip, detailsRow.node]);
     media.before(section);
     document.documentElement.classList.add(ROOT_FLAG);
 
@@ -422,12 +608,35 @@
       if (rebuilt) rebalance();
     });
 
-    // Re-balance when the row or the media beside it resizes (window, fonts, images).
+    // Re-balance when the row resizes (window, fonts, images).
     const balance = new ResizeObserver(rebalance);
     balance.observe(detailsRow.node);
-    balance.observe(middleCell); // the room beside the media follows its height
-    balance.observe(highlights.node); // the cards above the row move it down as they fill in
     life.add(() => balance.disconnect());
+
+    /*
+     * The first screen ends with the strip, as the client's game page ends at its achievements
+     * panel: the hero takes the height the window leaves above the strip (--se-app-hero-fit,
+     * app/summary.css, between a floor and its own default), so the trailers show in full
+     * unscrolled; its title, chips and action bar sit at its foot, so they rise with the cards.
+     * Read after layout when the strip or the window resizes; the hero's own change moves the
+     * strip without resizing it, so it settles in one step.
+     */
+    const FIT_GAP = 16; // under the strip to the window's foot: the cards' own gap (--se-space-4)
+    const fitHost = document.querySelector('.page_content_ctn') ?? document.documentElement;
+    const fitHero = dom.afterLayout(() => {
+      const hero = document.querySelector('.se-app-hero');
+      if (!hero || !strip.isConnected) return;
+      const gap = window.innerHeight - FIT_GAP - (strip.getBoundingClientRect().bottom + window.scrollY);
+      if (Math.abs(gap) >= 1) dom.setVar(fitHost, '--se-app-hero-fit', `${Math.round(hero.offsetHeight + gap)}px`);
+    });
+    const fitWatch = new ResizeObserver(fitHero);
+    fitWatch.observe(strip);
+    life.listen(window, 'resize', fitHero);
+    life.add(() => {
+      fitHero.cancel();
+      fitWatch.disconnect();
+      fitHost.style.removeProperty('--se-app-hero-fit');
+    });
 
     /*
      * The buttons' own wrapper in .queue_and_playtime (which also holds an owned game's library
@@ -478,7 +687,8 @@
       life.destroy();
       viewer.destroy();
       section.remove();
-      buyButton.remove();
+      if (steamTip) $J(priceChip).trigger('mouseleave').unbind('.tooltip').removeData(['tooltip.settings', 'tooltip.id', 'tooltip.element']);
+      buyGroup.remove();
       document.documentElement.classList.remove('se-app-has-buy', 'se-app-owned');
       document.documentElement.classList.remove(ROOT_FLAG);
     };

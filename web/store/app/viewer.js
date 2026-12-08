@@ -9,7 +9,20 @@
  *   viewer.open([{ full, tile }, ...], index);                                   // screenshots
  *   viewer.open([{ video: { hls, mp4 }, tile, title }, ...], index, {
  *     noun: 'Trailer', onFail: (i) => ... });    // a trailer this player can't play → onFail
+ *   viewer.open([{ video: { hls, label }, full }], 0, {
+ *     label, lead, tools, aside, onFail, onClose });  // a live broadcast (app/broadcast.js): lead
+ *                                                 // in the counter's place, tools before the
+ *                                                 // close button, aside a column beside the
+ *                                                 // video (the chat), onClose once it closes
+ *   viewer.status(text);   // the player's status line (a live stream's state)
+ *   viewer.open([{ video: { held: true, label }, full }], 0, options);   // a stream not there
+ *                                                 // yet: the player held on its poster
  *   viewer.destroy();
+ * onFail(index, lost): lost is true when the trailer broke after it played, false when it never
+ * loaded.
+ * Picture-in-picture (the player's button): the viewer closes to show the page while its video
+ * plays on in the browser's floating window, and onClose waits; the window's back-to-tab (the
+ * video still playing) opens the viewer again, its close (Chromium pauses the video) ends it.
  *
  * Keys: ← / → step (wrapping), Home / End jump, Esc closes (native to <dialog>); the player
  * takes its own keys while focused. Clicking the dark backdrop closes too. Neighbouring
@@ -30,7 +43,31 @@
     let index = 0;
     let noun = 'Screenshot';
     let onFail = null;
+    let onClose = null;
     let player = null; // made on the first trailer
+    let floating = false; // closed for picture-in-picture, the video playing on there
+    function onPip(on) {
+      if (on) {
+        if (!dialog.open) return;
+        floating = true;
+        dialog.close();
+        return;
+      }
+      if (!floating) return;
+      floating = false;
+      if (player.paused()) {
+        finish();
+        return;
+      }
+      dialog.showModal();
+      document.documentElement.classList.add('se-viewer-open');
+    }
+    /** Back from the floating window without ending (the viewer opened again, or destroyed) */
+    const land = () => {
+      if (!floating) return;
+      floating = false;
+      document.exitPictureInPicture?.().catch(() => { /* already out */ });
+    };
     let showing = 0; // the trailer shown last: an earlier one's failure is ignored
 
     const image = el('img', { class: 'se-viewer__image', alt: '', decoding: 'async' });
@@ -41,10 +78,14 @@
     const prev = button('prev');
     const next = button('next');
     const close = button('close', t('Close'));
+    const lead = el('div', { class: 'se-viewer__lead' });
+    const tools = el('div', { class: 'se-viewer__tools' });
+    const stage = el('div', { class: 'se-viewer__stage' }, [prev, image, next]);
+    let aside = null;
 
     const dialog = el('dialog', { class: 'se-viewer' }, [
-      el('div', { class: 'se-viewer__top' }, [counter, close]),
-      el('div', { class: 'se-viewer__stage' }, [prev, image, next]),
+      el('div', { class: 'se-viewer__top' }, [counter, lead, tools, close]),
+      stage,
       rail,
     ]);
 
@@ -56,7 +97,7 @@
     /** A trailer: the player takes the image's place and starts it; a failure hands it back. */
     const showVideo = (shot) => {
       if (!player && createPlayer) {
-        player = createPlayer(dom);
+        player = createPlayer(dom, { onPip });
         player.element.classList.add('se-viewer__player');
         next.before(player.element);
       }
@@ -66,15 +107,22 @@
         return;
       }
       player.element.hidden = false;
+      if (shot.video.held) {
+        showing += 1; // an earlier trailer's failure is no longer this one's
+        player.hold({ poster: shot.full, label: shot.video.label });
+        player.focus();
+        return;
+      }
       const at = index;
+
       showing += 1;
       const mine = showing;
-      const failed = () => {
-        if (mine === showing && dialog.open) onFail?.(at);
+      const failed = (lost) => {
+        if (mine === showing && dialog.open) onFail?.(at, lost);
       };
       // It can fail as it loads, or later, mid-play
-      player.load({ ...shot.video, poster: shot.full || shot.tile, title: shot.title, onLost: failed }).then((ok) => {
-        if (!ok) failed();
+      player.load({ ...shot.video, poster: shot.full || shot.tile, title: shot.title, onLost: () => failed(true) }).then((ok) => {
+        if (!ok) failed(false);
       });
       player.focus();
     };
@@ -152,21 +200,38 @@
       event.preventDefault();
     }, { passive: false });
     // Keep the page still behind the viewer; a closed viewer stops its trailer.
-    life.listen(dialog, 'close', () => {
-      document.documentElement.classList.remove('se-viewer-open');
+    /** Closed for good: the video stops, the caller hears it */
+    const finish = () => {
       showing += 1;
       player?.unload();
+      const closed = onClose;
+      onClose = null;
+      closed?.();
+    };
+    life.listen(dialog, 'close', () => {
+      document.documentElement.classList.remove('se-viewer-open');
+      if (!floating) finish();
     });
 
     return {
       /** Open on `list[start]`; the list is copied, so later page changes don't shift it. */
       open(list, start = 0, options = {}) {
         if (!list.length) return;
+        land();
         noun = options.noun ?? 'Screenshot';
         onFail = options.onFail ?? null;
+        onClose = options.onClose ?? null;
+        lead.replaceChildren(...(options.lead ? [options.lead] : []));
+        tools.replaceChildren(...(options.tools ?? []));
+        if (aside !== (options.aside ?? null)) {
+          aside?.remove();
+          aside = options.aside ?? null;
+          if (aside) stage.append(aside);
+        }
+        counter.hidden = !!options.lead;
         shots = list.map(({ full, tile, video, title }) => ({ full, tile, video, title }));
         const words = wordsOf(noun);
-        dialog.setAttribute('aria-label', words.all);
+        dialog.setAttribute('aria-label', options.label ?? words.all);
         rail.setAttribute('aria-label', words.all);
         prev.setAttribute('aria-label', words.prev);
         next.setAttribute('aria-label', words.next);
@@ -180,7 +245,14 @@
       close() {
         if (dialog.open) dialog.close();
       },
+      status(text) {
+        player?.status(text);
+      },
       destroy() {
+        land();
+        onClose?.(); // close's listener goes with life before the event fires
+
+        onClose = null;
         if (dialog.open) dialog.close();
         // close's listener goes with life before the event fires: the page scrolls again here
         document.documentElement.classList.remove('se-viewer-open');
