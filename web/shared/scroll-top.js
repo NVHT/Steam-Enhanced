@@ -17,17 +17,23 @@
 
   /*
    * The progress trace (scroll-top.css strokes it): the button's edge in a 48-unit box, from top
-   * centre, clockwise, half --se-top-ring in from the edge (radius --se-top-radius - ring / 2).
-   * `d` stays an attribute: set from CSS, Chromium ignores pathLength. Fixed markup, nothing from
-   * the page in it; the game page's copy is client/game-page/page.js's.
+   * centre, clockwise, half --se-top-ring (3px) in from the edge, its corners --se-top-radius
+   * less that (the Corners setting's: 0 draws them square). `d` stays an attribute: set from CSS,
+   * Chromium ignores pathLength. Numbers only, nothing from the page; the game page's copy is
+   * client/game-page/page.js's.
    */
-  const TRACE = '<svg class="se-top-trace" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1.5H36A10.5 10.5 0 0 1 46.5 12V36A10.5 10.5 0 0 1 36 46.5H12A10.5 10.5 0 0 1 1.5 36V12A10.5 10.5 0 0 1 12 1.5Z" pathLength="100"/></svg>';
+  const traceSVG = (radius) => {
+    const h = 1.5, far = 48 - h;
+    const r = Math.min(22.5, Math.max(0, (parseFloat(radius) || 0) - h));
+    const a = `A${r} ${r} 0 0 1`;
+    const d = `M24 ${h}H${far - r}${a} ${far} ${h + r}V${far - r}${a} ${far - r} ${far}H${h + r}${a} ${h} ${far - r}V${h + r}${a} ${h + r} ${h}Z`;
+    return `<svg class="se-top-trace" viewBox="0 0 48 48" aria-hidden="true"><path d="${d}" pathLength="100"/></svg>`;
+  };
 
   web.define((dom) => {
     const $ = dom.scope();
 
     const face = dom.el('span', { class: 'se-top-face' });
-    face.insertAdjacentHTML('beforeend', TRACE);
     const button = dom.el('button', { class: 'se-top', type: 'button', 'aria-label': dom.t('Scroll to top'), title: dom.t('Scroll to top') }, face);
     $.listen(button, 'click', () => {
       const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,12 +64,14 @@
     $.add(() => button.remove());
     const page = document.body ?? document.documentElement;
     // The page scrolls <body>'s box and its margins: those read once, in the first entry (right
-    // after a layout), as no site changes them later
+    // after a layout), as no site changes them later; the button's corners there too, for its trace
+    // (shortcut: a Corners change while the page is open keeps the old trace until it reloads)
     let margins = null;
     const resize = new ResizeObserver(([entry]) => {
       if (margins === null) {
         const style = getComputedStyle(page);
         margins = (parseFloat(style.marginTop) || 0) + (parseFloat(style.marginBottom) || 0);
+        face.insertAdjacentHTML('beforeend', traceSVG(getComputedStyle(button).getPropertyValue('--se-top-radius')));
       }
       pageH = (entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height) + margins;
       update();

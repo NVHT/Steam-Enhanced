@@ -48,10 +48,18 @@
     live.topSizer.observe(sc);
   }
 
-  // The progress trace (activity-feed.css strokes it), added to Steam's face once; fixed markup,
-  // swept on destroy with the page's own nodes. Its line: web/shared/scroll-top.js's TRACE
+  // The progress trace (activity-feed.css strokes it), added to Steam's face once, its corners the
+  // button's (the Corners setting's; one style read then); numbers only, swept on destroy with the
+  // page's own nodes. Its line: web/shared/scroll-top.js's traceSVG
+  // (shortcut: a Corners change keeps the old trace until the page is drawn again)
   ownClasses.add('se-top-trace');
-  const TRACE = '<svg class="se-top-trace" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1.5H36A10.5 10.5 0 0 1 46.5 12V36A10.5 10.5 0 0 1 36 46.5H12A10.5 10.5 0 0 1 1.5 36V12A10.5 10.5 0 0 1 12 1.5Z" pathLength="100"/></svg>';
+  const traceSVG = (radius) => {
+    const h = 1.5, far = 48 - h;
+    const r = Math.min(22.5, Math.max(0, (parseFloat(radius) || 0) - h));
+    const a = `A${r} ${r} 0 0 1`;
+    const d = `M24 ${h}H${far - r}${a} ${far} ${h + r}V${far - r}${a} ${far - r} ${far}H${h + r}${a} ${h} ${far - r}V${h + r}${a} ${h + r} ${h}Z`;
+    return `<svg class="se-top-trace" viewBox="0 0 48 48" aria-hidden="true"><path d="${d}" pathLength="100"/></svg>`;
+  };
 
   // How far down its scroller is, as the button's edge trace shows it (0 to 1)
   const setProgress = (btn, top, max) => {
@@ -59,7 +67,7 @@
     lastProgress.set(btn, at);
     setVar(btn, '--se-scroll', at.toFixed(3));
     const face = btn.firstElementChild;
-    if (face?.tagName === 'DIV' && !face.querySelector(':scope > .se-top-trace')) face.insertAdjacentHTML('beforeend', TRACE);
+    if (face?.tagName === 'DIV' && !face.querySelector(':scope > .se-top-trace')) face.insertAdjacentHTML('beforeend', traceSVG(getComputedStyle(face).getPropertyValue('--se-top-radius')));
   };
 
   // A wrapper that isn't Steam's position box holds the button: it anchors it (one read each)
