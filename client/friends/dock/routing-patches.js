@@ -339,7 +339,9 @@
         shouldBypassDock(args[0]) ||
         state.manualWindowOpen ||
         state.allowNativeWindow ||
-        !SE.railMode()
+        !SE.railMode() ||
+        // Main window closed to the tray or minimised (or gone): a dock there shows nothing
+        run(() => document.hidden) !== false
       ) {
         return original.apply(this, args);
       }
