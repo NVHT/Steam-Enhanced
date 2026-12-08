@@ -49,13 +49,28 @@
      * scroll, up to 25 ms a read); the trace is written there.
      */
     let pageH = 0;
+    let corner = null; // the --se-top-radius the trace was drawn for
     const update = dom.afterLayout(() => {
       const y = scrollY;
       const range = pageH - innerHeight;
       const progress = range > 0 ? Math.min(1, Math.max(0, y / range)) : 0;
+      const shown = y > innerHeight * SHOW_AFTER;
+      if (shown) drawTrace(); // its read before the writes
       dom.setVar(button, '--se-scroll', progress.toFixed(4));
-      button.toggleAttribute('data-shown', y > innerHeight * SHOW_AFTER);
+      button.toggleAttribute('data-shown', shown);
     });
+    // The trace's corners read on every pass while shown (after layout: no style pass), not once
+    // at load: the Corners setting's sheet is an @import (core/core.js) that may land after the
+    // first layout, and it can change while the page is open
+    function drawTrace() {
+      const radius = getComputedStyle(button).getPropertyValue('--se-top-radius').trim();
+      if (radius === corner) return;
+      corner = radius;
+      face.querySelector(':scope > .se-top-trace')?.remove();
+      face.insertAdjacentHTML('beforeend', traceSVG(radius));
+    }
+    // A settings change's sheet in (<style id="se-options">, core/core.js): new corners drawn at once
+    $.listen(document, 'load', (e) => e.target.id === 'se-options' && update(), { capture: true });
     $.listen(window, 'scroll', update, { passive: true });
     $.listen(window, 'resize', update, { passive: true });
     $.add(update.cancel);
@@ -64,14 +79,12 @@
     $.add(() => button.remove());
     const page = document.body ?? document.documentElement;
     // The page scrolls <body>'s box and its margins: those read once, in the first entry (right
-    // after a layout), as no site changes them later; the button's corners there too, for its trace
-    // (shortcut: a Corners change while the page is open keeps the old trace until it reloads)
+    // after a layout), as no site changes them later
     let margins = null;
     const resize = new ResizeObserver(([entry]) => {
       if (margins === null) {
         const style = getComputedStyle(page);
         margins = (parseFloat(style.marginTop) || 0) + (parseFloat(style.marginBottom) || 0);
-        face.insertAdjacentHTML('beforeend', traceSVG(getComputedStyle(button).getPropertyValue('--se-top-radius')));
       }
       pageH = (entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height) + margins;
       update();

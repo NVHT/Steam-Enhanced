@@ -23,6 +23,7 @@
   const placedFor = new WeakMap();
   const topChecked = new WeakSet(); // wrappers checked by anchorWrap; per instance, so a reload re-checks
   const lastProgress = new WeakMap(); // btn → its scroller's last progress (0 to 1)
+  const traceCorner = new WeakMap(); // a button's face → the --se-top-radius its trace was drawn for
 
   // A button serves one scroller: the one it served before is let go, and so is a scroller Steam
   // removed (a removed box reports one last resize), so replaced pages aren't kept alive
@@ -48,10 +49,9 @@
     live.topSizer.observe(sc);
   }
 
-  // The progress trace (activity-feed.css strokes it), added to Steam's face once, its corners the
-  // button's (the Corners setting's; one style read then); numbers only, swept on destroy with the
+  // The progress trace (activity-feed.css strokes it) in Steam's face, its corners the button's
+  // (the Corners setting's), redrawn when they change; numbers only, swept on destroy with the
   // page's own nodes. Its line: web/shared/scroll-top.js's traceSVG
-  // (shortcut: a Corners change keeps the old trace until the page is drawn again)
   ownClasses.add('se-top-trace');
   const traceSVG = (radius) => {
     const h = 1.5, far = 48 - h;
@@ -61,13 +61,19 @@
     return `<svg class="se-top-trace" viewBox="0 0 48 48" aria-hidden="true"><path d="${d}" pathLength="100"/></svg>`;
   };
 
-  // How far down its scroller is, as the button's edge trace shows it (0 to 1)
+  // How far down its scroller is, as the button's edge trace shows it (0 to 1). The corners are
+  // read first, with the caller's reads (after a write it would pay a style pass): read each time,
+  // so a Corners change shows (onOptionsLoad)
   const setProgress = (btn, top, max) => {
+    const face = btn.firstElementChild;
+    const corner = face?.tagName === 'DIV' ? getComputedStyle(face).getPropertyValue('--se-top-radius').trim() : null;
     const at = max > 0 ? Math.min(1, Math.max(0, top / max)) : 0;
     lastProgress.set(btn, at);
     setVar(btn, '--se-scroll', at.toFixed(3));
-    const face = btn.firstElementChild;
-    if (face?.tagName === 'DIV' && !face.querySelector(':scope > .se-top-trace')) face.insertAdjacentHTML('beforeend', traceSVG(getComputedStyle(face).getPropertyValue('--se-top-radius')));
+    if (corner === null || traceCorner.get(face) === corner) return;
+    traceCorner.set(face, corner);
+    face.querySelector(':scope > .se-top-trace')?.remove();
+    face.insertAdjacentHTML('beforeend', traceSVG(corner));
   };
 
   // A wrapper that isn't Steam's position box holds the button: it anchors it (one read each)
@@ -287,5 +293,11 @@
     }
   }
 
-  Object.assign(ns, { onAnyScroll, onResizeTop, placeReviewPrompt });
+  // A settings change's sheet in (<style id="se-options">, client/loader.js applyOptions): the
+  // buttons placed again, their traces redrawn for new corners at once, not on the next scroll
+  const onOptionsLoad = (e) => {
+    if (e.target.id === 'se-options') onResizeTop();
+  };
+
+  Object.assign(ns, { onAnyScroll, onOptionsLoad, onResizeTop, placeReviewPrompt });
 })(window.__se);

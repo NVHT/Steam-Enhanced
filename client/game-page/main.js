@@ -23,7 +23,7 @@
   const {
     achRows, attachHltb, banners, cancelPass, clearFreeLogos, CONTAINER, layout, LEFT_CARDS, LINKED,
     LOGO_CROP, placeFreeLogos,
-    onAnyScroll, onCommentPill, onEmoClick, onLogoLoad, onResizeTop, ownClasses, placeAchBanner,
+    onAnyScroll, onCommentPill, onEmoClick, onLogoLoad, onOptionsLoad, onResizeTop, ownClasses, placeAchBanner,
     placeAchFeatured, placeAchIcons, placeAchRings, placeBadge, placeDlcAll, placeEmoDot, placeBackdrop, placeGameColour,
     onFriendOut, onFriendOver, onFriendsSignIn, onRowCapsule, onRowPage, placeEmptyFeed, placeFacts, placeFeedAchAll, placeFeedEvents, placeFeedGroups, placeNews, placeFeedShots, placeFeedVideos, placeFriends,
     placeGameHero, placeGameName,
@@ -162,7 +162,7 @@
       ['click', onEmoClick], ['focusin', onPostFocus], ['pointerdown', onPostPress], ['keydown', onPostKey],
       ['click', onCommentPill], ['click', onRowPage], ['click', onFriendsSignIn], ['contextmenu', onFeedMenu],
       ['mouseover', onFriendOver], ['mouseout', onFriendOut], ['mouseover', onRowCapsule], ['focusin', onRowCapsule],
-      ['click', sizeStatOpen], ['keydown', sizeStatOpen],
+      ['click', sizeStatOpen], ['keydown', sizeStatOpen], ['load', onOptionsLoad],
     ]) document.addEventListener(type, fn, { capture: true, signal });
     document.addEventListener('scroll', onAnyScroll, { capture: true, passive: true, signal });
     addEventListener('resize', onResizeTop, { signal });
