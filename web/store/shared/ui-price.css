@@ -62,6 +62,13 @@ html.se-store:not(#se-none) [data-se-price] {
   inset: auto !important;
 }
 
+/* A price with nothing in it (a game not yet priced: Steam leaves its block empty without its
+   .empty class) draws no chip; one filled in later shows. !important and the pads: the chip's
+   display above */
+:where(html.se-store:not(#se-none)) [data-se-price]:empty:not(#se-none):not(#se-none):not(.se-none):not(se-none) {
+  display: none !important;
+}
+
 /* Two ID-weight :not()s so this outranks the chip rule above, whose :is() carries an ID. */
 /* !important: the theme's shared rules (web/store/app/hero.css, web/store/app/summary.css) set display
    with !important */
@@ -111,6 +118,7 @@ html.se-store:not(#se-none) [data-se-price].StoreSalePriceWidgetContainer > :not
 :where(html.se-store:not(#se-none) :is([data-se-price], .se-cinema__price, #module_discounts_and_events .cV6I71ujCms-, [data-se-nav="panel"] :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-), :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-))) .rsMD9WnTopA-:not(#se-none):not(#se-none):not(.se-none):not(.se-none):not(se-none),
 :where(html.se-store:not(#se-none) :is([data-se-price], .se-cinema__price, #module_discounts_and_events .cV6I71ujCms-, [data-se-nav="panel"] :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-), :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-))) .KY4Cd9W1L6Q-:not(#se-none):not(#se-none):not(.se-none):not(.se-none):not(se-none),
 :where(html.se-store:not(#se-none) :is([data-se-price], .se-cinema__price, #module_discounts_and_events .cV6I71ujCms-, [data-se-nav="panel"] :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-), :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-))) [data-se-price-pct]:not(#se-none):not(#se-none):not(.se-none):not(.se-none):not(se-none),
+:where(html.se-store-points:not(#se-none)) .wxQgMJIOoJI-:not(#se-none):not(#se-none):not(.se-none):not(.se-none):not(se-none),
 :where(html.se-store:not(#se-none) :is([data-se-price], .se-cinema__price, #module_discounts_and_events .cV6I71ujCms-, [data-se-nav="panel"] :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-), :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-) :is(.dkW-v-f4lTw-, .Cj7J5QHbL-0-))) .se-cinema__pct:not(#se-none):not(#se-none):not(.se-none):not(.se-none):not(se-none) {
   box-sizing: border-box !important;
   display: inline-flex !important;

@@ -1,6 +1,7 @@
 /*
  * The explore lists, New On Steam (/explore/new/) and Upcoming (/explore/upcoming/), redesigned
- * to match the store front. Both pages share one classic template.
+ * to match the store front. Both pages share one classic template; the Discovery Queue page
+ * (/explore/) shares its heading and queue.
  *
  * The game rows are the shared ones (shared/rows.js/.css). This covers what only these pages
  * have (explore/page.css):
@@ -33,7 +34,7 @@
     // New On Steam: .newonsteam_headercaps; Upcoming: .comingsoon_headercaps (same markup).
     const FEATURE = '.newonsteam_headercaps, .comingsoon_headercaps';
     const CAP = '.newonsteam_headercap, .comingsoon_headercap, :scope > a[href]';
-    const QUEUE = '.discovery_queue_ctn';
+    const QUEUE = '.discovery_queue_ctn, .discovery_queue_apps'; // the lists' queue; the Discovery Queue page's
     const PRICE = '.discount_block:not(.empty)'; // empty: no price yet (upcoming)
     const LABEL_FALLBACK = t('Popular this month');
     const TAB_COLUMN = '.home_tab_col, .home_leftcol';

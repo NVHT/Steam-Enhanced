@@ -146,7 +146,7 @@ html.se-store:not(#se-none) [data-se-hcard-tags]:not(.se-none) {
   flex-wrap: wrap;
   gap: var(--se-space-2);
   height: auto;
-  max-height: 54px;
+  max-height: calc(2 * var(--se-chip-h) + var(--se-space-2)); /* two whole rows of chips, never a cut one */
   padding: 0;
   overflow: hidden;
 }
@@ -207,7 +207,21 @@ html.se-store:not(#se-none) [data-se-hcard] :is(.WishlistButton, [data-se-hcard-
   width: 14px !important;
   height: 14px !important;
   margin: 0 !important;
-  padding: var(--se-space-2) !important;
+  padding: calc((32px - 14px) / 2) !important; /* the 32px circle's middle (8px left it 1px off) */
+}
+
+/* Its star becomes the theme's wishlist heart (the wishlist flags', ui-flags.css), in the button's
+   colour. The mask clips all Steam's SVG paints, its solid star too, to the heart */
+html.se-store:not(#se-none) :is(.PFP2RDjCi0w-, .K2PjXmYWvSg-, .UYfcYZDtfbs-) .KoUJweWUwjY- > svg,
+html.se-store:not(#se-none) [data-se-hcard] :is(.WishlistButton, [data-se-hcard-wish]) > svg {
+  background: currentColor content-box;
+  -webkit-mask: var(--se-icon-heart) content-box center / contain no-repeat;
+  mask: var(--se-icon-heart) content-box center / contain no-repeat;
+}
+
+/* On the wishlist already (shared/sale/sale.js marks it): the heart in the wishlist's pink */
+html.se-store:not(#se-none) .KoUJweWUwjY-[data-se-wished] > svg {
+  color: var(--se-wish);
 }
 
 html.se-store:not(#se-none) :is(.PFP2RDjCi0w-, .K2PjXmYWvSg-, .UYfcYZDtfbs-) .KoUJweWUwjY- .XAGO1LWGig0-,
@@ -242,6 +256,13 @@ html.se-store:not(#se-none) ._9DedsTyq-hk- {
   left: 10px !important;
   justify-items: start;
   row-gap: var(--se-space-2);
+}
+
+/* Its whole words: the shared chip (shared/ui-flags.css) stops at its box less 16px, and the stack
+   is only as wide as the chip, so "On Wishlist" lost its last letters (as the decorator's did,
+   ui-flags.css .vpJFPf5ue1U-) */
+html.se-store:not(#se-none) .WWolAsqP274- .LCYi5cxHqgI- {
+  max-width: none;
 }
 
 /* The kind's colour (size and type: the shared flag chip, shared/ui-flags.css) */

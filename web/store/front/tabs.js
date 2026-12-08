@@ -9,7 +9,8 @@
  *     "Released:" label), and the price widget tagged for the shared price chip;
  *   - on the spotlight: a "#rank · list" badge, the row's date beside its review summary, and
  *     a "View in store" button for the focused row;
- *   - beside the tabs: a "See more" link to the active list's full page.
+ *   - beside the tabs: the active list's own links ("Popular New Releases", "All New Releases"),
+ *     in Steam's words; "See more" to its full page when it has none.
  *
  * Steam switches tabs and focuses rows by class and inline display, so class/style changes
  * inside the section are watched too (and nothing outside it).
@@ -81,16 +82,18 @@
     // The badge and button sit beside Steam's container, not in it: Steam marks every sibling of
     // the focused preview inert, which would make the button unclickable.
     const buildUi = (section, menu, container) => {
-      const more = el('a', { class: 'se-tabs__more' }, [t('See more'), arrow()]);
-      menu.append(more);
+      const more = el('a', { class: 'se-tabs__more', text: t('See more') });
+      const also = el('a', { class: 'se-tabs__more' });
+      menu.append(more, also);
       const badge = el('span', { class: 'se-tabs__badge' });
       const view = el('a', { class: 'se-tabs__view' }, [t('View in store'), arrow()]);
       const foot = el('div', { class: 'se-tabs__foot' }, view);
       container.after(badge, foot);
-      return { section, container, more, badge, foot, view };
+      return { section, container, more, also, badge, foot, view };
     };
     const dropUi = () => {
       ui?.more.remove();
+      ui?.also.remove();
       ui?.badge.remove();
       ui?.foot.remove();
       ui = null;
@@ -163,11 +166,22 @@
 
       // "See more": the first link of the active list's own strip; Steam's strip goes only when
       // ours points at the same list.
-      const ownMore = content?.querySelector(MORE_LINK)?.getAttribute('href');
+      const links = content ? [...content.querySelectorAll(MORE_LINK)] : [];
+      const ownMore = links[0]?.getAttribute('href');
       const fallback = content && MORE_FALLBACK[content.id];
       setHref(ui.more, ownMore ?? (fallback ? new URL(fallback, location.origin).href : ''));
       if (ownMore) mark(section, 'data-se-tabs-more');
       else unmark(section, 'data-se-tabs-more');
+      // Each button in Steam's words for its link ("Popular New Releases", "All New Releases"), so
+      // hiding the strip loses nothing; a list with no strip keeps "See more"
+      const labelOf = (node, text) => {
+        if (node.textContent !== text) node.textContent = text;
+      };
+      labelOf(ui.more, links[0]?.textContent.trim() || t('See more'));
+      const second = links[1];
+      const label = second?.textContent.trim() ?? '';
+      if (label) labelOf(ui.also, label);
+      setHref(ui.also, label ? second.getAttribute('href') : ''); // no href: hidden (tabs.css)
 
       // Spotlight: follows Steam's focused row and its preview.
       const focused = rows.find((row) => row.classList.contains('focus'));

@@ -82,7 +82,7 @@ html.se-store:not(#se-none) .ReviewScore ._3C-jnxRevMo- {
 /* The column takes the row's height (set by the panel); the player is laid over it absolutely,
    so it never feeds height back into the row (a 100% chain grew the card past the panel). */
 /* !important: height, position can come inline from Steam's markup or scripts */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .AppVideoCtn {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .AppVideoCtn {
   position: relative !important;
   align-self: stretch;
   height: auto !important;
@@ -90,7 +90,7 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .AppV
 }
 
 /* !important: height, inset, position, width can come inline from Steam's markup or scripts */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .AppVideoCtn > .XUHGRxAX2xY- {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .AppVideoCtn > .XUHGRxAX2xY- {
   position: absolute !important;
   inset: 0 !important;
   width: auto !important;
@@ -98,32 +98,32 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .AppV
 }
 
 /* !important: height, padding, width can come inline from Steam's markup or scripts */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .AppVideoCtn .atnaqSRaIew-,
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .AppVideoCtn .hPeepTEP2A0- {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .AppVideoCtn .atnaqSRaIew-,
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .AppVideoCtn .hPeepTEP2A0- {
   width: 100% !important;
   height: 100% !important;
   padding: 0 !important;
 }
 
 /* !important: height, inset, width can come inline from Steam's markup or scripts */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .AppVideoCtn .RmSUNTNiH6o- {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .AppVideoCtn .RmSUNTNiH6o- {
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
 }
 
 /* !important: height, width can come inline from Steam's markup or scripts */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .AppVideoCtn video:not(.se-none),
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .AppVideoCtn img._4KA4WmZc39M- {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .AppVideoCtn video:not(.se-none),
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .AppVideoCtn img._4KA4WmZc39M- {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover;
 }
 
 /* The video's frame: dark under and around the 16:9 player instead of Steam's grey. */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .AppVideoCtn,
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .XUHGRxAX2xY-,
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .atnaqSRaIew- {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .AppVideoCtn,
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .XUHGRxAX2xY-,
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .atnaqSRaIew- {
   background: var(--se-bg-ink);
 }
 
@@ -131,12 +131,12 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .atna
    glass arrows. */
 /* Steam paints the row itself (a square radial-gradient slab with a shadow) at the card's size;
    it showed at the card's rounded corners. The card alone carries the surface. */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .VideoRow {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .VideoRow {
   background: none;
   box-shadow: none;
 }
 
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .VideoRow > :not(button) {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .VideoRow > :not(button) {
   overflow: hidden;
   border-radius: var(--se-radius-xl) !important; /* every corner, the info panel's included */
   isolation: isolate; /* clips the video layers to the rounded corners */
@@ -301,7 +301,7 @@ html.se-store:not(#se-none) .IX0d42JL3W4- .KK3DL3vbFZU- {
   display: flex !important;
   flex-wrap: wrap;
   gap: var(--se-space-2);
-  max-height: 54px; /* two rows of chips */
+  max-height: calc(2 * var(--se-chip-h) + var(--se-space-2)); /* two whole rows of chips */
   margin: var(--se-space-3) 0 0 !important;
   overflow: hidden;
 }
@@ -511,12 +511,12 @@ html.se-store:not(#se-none) .IX0d42JL3W4- .KoUJweWUwjY-:hover {
 }
 
 /* !important: the theme's shared rules (web/store/shared/ui.css) set margin with !important */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .VideoRow > button {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .VideoRow > button {
   align-self: center;
   margin: 0 var(--se-space-2) !important;
 }
 
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .VideoRow > button:disabled {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .VideoRow > button:disabled {
   opacity: var(--se-btn-disabled-opacity);
   cursor: default;
 }
@@ -665,7 +665,7 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .game
    theme's pink glass chip with a star, top-left. */
 /* !important: display, left, padding, top, z-index can come inline from Steam's markup or scripts
    */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .-D61WKs-ZxQ- {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .-D61WKs-ZxQ- {
   top: 12px !important;
   left: 12px !important;
   z-index: var(--se-z-sticky) !important; /* over the video's layers (to 12), under its blur cover (100), trailerdefines.css */
@@ -680,21 +680,21 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .-D61
   line-height: 14px;
 }
 
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .-D61WKs-ZxQ-::before {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .-D61WKs-ZxQ-::before {
   content: "★";
   font-size: var(--se-fs-xs);
 }
 
 /* The title chip moves down when the wishlist chip holds the corner. */
 /* !important: another rule in this file sets top with !important */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .AppVideoCtn:has(.-D61WKs-ZxQ-.cIdEvZnHFHs-) .rs5MCL6BI2A- {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .AppVideoCtn:has(.-D61WKs-ZxQ-.cIdEvZnHFHs-) .rs5MCL6BI2A- {
   top: 48px !important;
 }
 
 /* Video title strip ("General / Cinematic | Game"): a glass chip on the video's corner. */
 /* !important: another rule in this file sets top with !important; padding can come inline from
    Steam's markup or scripts */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .rs5MCL6BI2A- {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .rs5MCL6BI2A- {
   top: 12px !important;
   inset-inline-start: 12px;
   padding: var(--se-space-1) var(--se-space-3) !important;
@@ -704,7 +704,7 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .rs5M
   text-shadow: none;
 }
 
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .rs5MCL6BI2A- .iRWZX4LtE-Q- {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .rs5MCL6BI2A- .iRWZX4LtE-Q- {
   color: var(--se-accent);
 }
 
@@ -712,7 +712,7 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .rs5M
    rounded box, filled with the accent when on. */
 /* !important: the theme's shared rules (web/store/nextfest/page.css) set color, font-size, height,
    padding, text-shadow with !important */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .DialogCheckbox_Container {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .DialogCheckbox_Container {
   align-items: center;
   gap: var(--se-space-2);
   height: auto !important;
@@ -725,19 +725,19 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .Dial
 }
 
 /* !important: top can come inline from Steam's markup or scripts */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .DialogCheckbox_Container.LkfujtBIcfQ- {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .DialogCheckbox_Container.LkfujtBIcfQ- {
   top: 12px !important;
   inset-inline-end: 12px;
 }
 
 /* !important: the theme's shared rules (web/store/nextfest/page.css) set display with !important */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .atnaqSRaIew-:hover .DialogCheckbox_Container.LkfujtBIcfQ- {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .atnaqSRaIew-:hover .DialogCheckbox_Container.LkfujtBIcfQ- {
   display: flex !important;
 }
 
 /* !important: the theme's shared rules (web/store/nextfest/page.css) set background, border,
    border-radius, box-shadow, height, margin, width with !important */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .DialogCheckbox {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .DialogCheckbox {
   flex: none;
   width: 18px !important;
   height: 18px !important;
@@ -750,14 +750,14 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .Dial
 
 /* !important: the plain .DialogCheckbox rule above and web/store/nextfest/page.css set
    background, box-shadow with !important */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .DialogCheckbox.Active {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .DialogCheckbox.Active {
   background: var(--se-accent) !important;
   box-shadow: none !important;
 }
 
 /* The tick: Steam's thin, offset glyph swapped for the theme's, centred and bold. */
 /* !important: display can come inline from Steam's markup or scripts */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .DialogCheckbox {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .DialogCheckbox {
   position: relative;
   display: grid !important;
   place-items: center;
@@ -765,11 +765,11 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .Dial
 
 /* !important: the theme's shared rules (web/store/shared/nav.css, web/store/shared/ui.css) set display
    with !important */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .DialogCheckbox svg {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .DialogCheckbox svg {
   display: none !important;
 }
 
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .DialogCheckbox.Active::after {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .DialogCheckbox.Active::after {
   content: "";
   width: var(--se-icon-xs);
   height: var(--se-icon-xs);
@@ -780,13 +780,13 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .Dial
 
 /* !important: the theme's shared rules (web/store/nextfest/page.css) set float, margin, padding with
    !important */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .DialogToggle_Label {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .DialogToggle_Label {
   margin: 0 !important;
   padding: 0 !important;
   float: none !important;
 }
 
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .DialogCheckbox_Container > div[style*="clear"] {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .DialogCheckbox_Container > div[style*="clear"] {
   display: none;
 }
 
@@ -794,7 +794,7 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .Dial
    black slab; a thin rounded countdown bar in the accent, the status in faint text, and the
    "Auto Advance" pill at the end. */
 /* !important: padding can come inline from Steam's markup or scripts */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .fD3uO-2SB9A- {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .fD3uO-2SB9A- {
   gap: var(--se-space-3);
   margin-top: var(--se-space-3);
   padding: 0 !important;
@@ -803,7 +803,7 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .fD3u
   backdrop-filter: none;
 }
 
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .HRbFcf6y6hE- {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .HRbFcf6y6hE- {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
@@ -811,14 +811,14 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .HRbF
   min-width: 0;
 }
 
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .-ZUk3xT7ZlY- {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .-ZUk3xT7ZlY- {
   flex: none;
   color: var(--se-text-faint);
   font-size: var(--se-fs-sm);
 }
 
 /* !important: height can come inline from Steam's markup or scripts */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .KLUTL0g4Wbo- {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .KLUTL0g4Wbo- {
   flex: 1 1 auto;
   height: 4px !important;
   border-radius: var(--se-radius-control);
@@ -826,8 +826,8 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .KLUT
 }
 
 /* !important: another rule in this file sets display with !important */
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .KLUTL0g4Wbo-::before,
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .KLUTL0g4Wbo-::after,
-html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) .KLUTL0g4Wbo- > * {
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .KLUTL0g4Wbo-::before,
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .KLUTL0g4Wbo-::after,
+html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqcdcYARwo-) .KLUTL0g4Wbo- > * {
   display: none !important;
 }

@@ -77,3 +77,9 @@ html[data-se-backdrop]:not(#se-none):not(#se-none) #footer {
   --footer-bg-color: transparent;
   background-color: color-mix(in srgb, var(--se-bg-ink) 40%, transparent) !important;
 }
+
+/* The News Hub's sticky day headings (web/store/news/page.css): glass over the art */
+html[data-se-backdrop].se-store-news:not(#se-none):not(#se-none) .gPGNIeRVWCQ-.MaaVjvZivZw- {
+  background: var(--se-glass-bar);
+  backdrop-filter: var(--se-blur-bar);
+}

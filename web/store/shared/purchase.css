@@ -2,14 +2,19 @@
  * Purchase boxes (#game_area_purchase: "Buy <game>", each edition, bundle and package): one look
  * on every page that sells, a game's page and a bundle's or package's (package/). The box is the
  * store's card (shared/ui.css), Add to Cart the primary button (shared/ui-buttons.css), each
- * price the shared chip (tagged by shared/purchase.js). Steam's layout stays: the title, the
- * contents line, the strip of included games and the action bar along the box's foot.
+ * price the shared chip (tagged by shared/purchase.js). Two columns: the title, the contents
+ * line, the included games and the meta line (the deal as a tag and the platform icons,
+ * shared/purchase.js) on the left; the action bar on the right, level with the content's foot,
+ * where Steam hangs it over the box's edge. Above the boxes, a franchise's banner as a card too.
  *
  * Classes are Steam's (SteamTracking: store.steampowered.com/public/css/v6/game.css).
  */
 
+/* A box's title: an h1 (a demo's, a playtest's) or Steam's h2.title (a "Buy …" box's, 21px at weight 400). */
 html.se-store-app:not(#se-none) .game_area_purchase_game h1,
-html.se-store-package:not(#se-none) .game_area_purchase_game h1 {
+html.se-store-app:not(#se-none) .game_area_purchase_game h2.title,
+html.se-store-package:not(#se-none) .game_area_purchase_game h1,
+html.se-store-package:not(#se-none) .game_area_purchase_game h2.title {
   color: var(--se-text-strong);
   font: var(--se-type-title-lg);
 }
@@ -33,21 +38,151 @@ html.se-store-package:not(#se-none) .game_area_purchase_game_wrapper.bundle .gam
   color: var(--se-accent);
 }
 
-/* The strip of included games */
+/* Two columns, the action bar spanning the content's rows (more than a box has) at their foot.
+   Rows nothing fills are empty, so no row gap; the children keep their margins. */
+html.se-store-app #game_area_purchase .game_area_purchase_game,
+html.se-store-package .game_area_purchase_game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--se-space-6);
+  padding: var(--se-space-4) var(--se-space-5);
+}
+
+html.se-store-app #game_area_purchase .game_area_purchase_game > .game_purchase_action,
+html.se-store-package .game_area_purchase_game > .game_purchase_action {
+  position: static;
+  grid-column: 2;
+  grid-row: 1 / span 12;
+  align-self: end;
+}
+
+/* The meta line: the deal as a tag, then the platform icons, small and muted. */
+html.se-store-app .se-buy-meta,
+html.se-store-package .se-buy-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--se-space-2) var(--se-space-3);
+  margin-top: var(--se-space-2);
+}
+
+html.se-store-app .se-buy-meta > .game_purchase_discount_countdown,
+html.se-store-package .se-buy-meta > .game_purchase_discount_countdown {
+  margin: 0;
+  padding: var(--se-space-1) var(--se-space-2);
+  border-radius: var(--se-radius-sm);
+  background: var(--se-accent-tint);
+  color: var(--se-accent);
+  font-size: var(--se-fs-xs);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* zoom: Steam's icons are 20px, and it shrinks whatever draws them (images or sprites) as one. */
+html.se-store-app .se-buy-meta > .game_area_purchase_platform,
+html.se-store-package .se-buy-meta > .game_area_purchase_platform {
+  float: none;
+  opacity: .6;
+  zoom: .7;
+}
+
+/* The included games, on the card itself */
 html.se-store-app:not(#se-none) .game_area_purchase_game div.package_contents_capsules_ctn,
 html.se-store-package:not(#se-none) .game_area_purchase_game div.package_contents_capsules_ctn {
   border-radius: var(--se-radius-md);
+  background: none;
+}
+
+/* A bundle's covers (.bundle_contents_preview, inside its contents line): Steam's dark band
+   goes, the covers line up with the text. */
+html.se-store-app .game_area_purchase_game .bundle_contents_preview,
+html.se-store-package .game_area_purchase_game .bundle_contents_preview {
+  margin: var(--se-space-2) 0 0;
+  padding: 0;
+  background: none;
+}
+
+html.se-store-app .bundle_contents_preview_img,
+html.se-store-package .bundle_contents_preview_img {
+  border-radius: var(--se-radius-sm);
+}
+
+/* Its strip clips (.bundle_contents_preview_position, overflow hidden) and each cover fills its
+   height, so the focus ring goes inside the cover, along its corners. */
+html.se-store-app .bundle_contents_preview_item,
+html.se-store-package .bundle_contents_preview_item {
+  --se-focus-offset: -2px;
+  border-radius: var(--se-radius-sm);
+}
+
+/* A pack's and a bundle's covers, larger than Steam's 120×45 in its header's shape (460×215,
+   shared/purchase.js swaps in the art); Steam's small capsule fills it until then. */
+html.se-store-app:not(#se-none) div.package_contents_capsule a,
+html.se-store-package:not(#se-none) div.package_contents_capsule a {
+  width: 184px;
+  height: auto;
+  aspect-ratio: 460 / 215;
+  border-radius: var(--se-radius-sm);
   background: var(--se-surface-2);
 }
 
-html.se-store-app:not(#se-none) div.package_contents_capsule a,
-html.se-store-package:not(#se-none) div.package_contents_capsule a {
+html.se-store-app:not(#se-none) div.package_contents_capsule a img,
+html.se-store-package:not(#se-none) div.package_contents_capsule a img,
+html.se-store-app:not(#se-none) .bundle_contents_preview_img,
+html.se-store-package:not(#se-none) .bundle_contents_preview_img {
+  display: block;
+  width: 184px;
+  height: auto;
+  aspect-ratio: 460 / 215;
+  object-fit: cover;
+}
+
+/* A cover's shadows (Steam's black side shadows on hover, its edge shadow in a folded row)
+   follow its corners; on hover, the theme's lift. */
+html.se-store-app:not(#se-none) .game_area_purchase_game div.package_contents_capsule,
+html.se-store-package:not(#se-none) .game_area_purchase_game div.package_contents_capsule {
   border-radius: var(--se-radius-sm);
+}
+
+/* !important: Steam's own rule (game.css div.package_contents_capsule:hover) sets box-shadow with
+   !important */
+html.se-store-app:not(#se-none) .game_area_purchase_game div.package_contents_capsule:hover,
+html.se-store-package:not(#se-none) .game_area_purchase_game div.package_contents_capsule:hover,
+html.se-store-app:not(#se-none) .bundle_contents_preview a.bundle_contents_preview_item:hover,
+html.se-store-package:not(#se-none) .bundle_contents_preview a.bundle_contents_preview_item:hover {
+  box-shadow: var(--se-shadow-md) !important;
+}
+
+/* The bundle's strip is 45px tall in Steam's own (game.css); it follows its covers. */
+html.se-store-app .bundle_contents_preview_position,
+html.se-store-package .bundle_contents_preview_position {
+  height: auto;
+}
+
+/* A folded pack (many games): Steam stacks its covers 34px into each other, six to its row. At
+   184px they overlap by what puts six across the row (its width as a container), never less than
+   Steam's 34px. Its end trails off over the last third as a mask on the row: Steam's fade (an
+   ::after in the box's colour) sits under the covers' own z-indexes and can't match a see-through
+   card. */
+html.se-store-app:not(#se-none) .game_area_purchase_game div.package_contents_collapsed.package_contents_capsules,
+html.se-store-package:not(#se-none) .game_area_purchase_game div.package_contents_collapsed.package_contents_capsules {
+  container-type: inline-size;
+}
+
+html.se-store-app:not(#se-none) .game_area_purchase_game div.package_contents_collapsed.package_contents_capsules div.package_contents_capsule:not(:first-child),
+html.se-store-package:not(#se-none) .game_area_purchase_game div.package_contents_collapsed.package_contents_capsules div.package_contents_capsule:not(:first-child) {
+  margin-inline-start: min(-34px, (100cqw - 6 * 184px) / 5);
+}
+
+html.se-store-app:not(#se-none) .game_area_purchase_game div.package_contents_capsules.package_contents_collapsed,
+html.se-store-package:not(#se-none) .game_area_purchase_game div.package_contents_capsules.package_contents_collapsed {
+  -webkit-mask-image: linear-gradient(to right, #000 65%, transparent);
+  mask-image: linear-gradient(to right, #000 65%, transparent);
 }
 
 html.se-store-app:not(#se-none) .game_area_purchase_game div.package_contents_capsules.package_contents_collapsed::after,
 html.se-store-package:not(#se-none) .game_area_purchase_game div.package_contents_capsules.package_contents_collapsed::after {
-  background: linear-gradient(to right, transparent 90%, var(--se-surface-2));
+  display: none;
 }
 
 /* The action bar: Steam's black strip goes, the price chip and the button sit side by side */
@@ -67,6 +202,31 @@ html.se-store-package:not(#se-none) .game_purchase_action_qty {
 html.se-store-app:not(#se-none) .game_purchase_action_bg > *,
 html.se-store-package:not(#se-none) .game_purchase_action_bg > * {
   margin: 0;
+}
+
+/* Every button in a box at least Add to Cart's width (its cart, the words, the padding), so a box's
+   buttons, and one box's against the next (Download, Add to Library, Join the Playtest), line up
+   as equal boxes; longer words still grow theirs. */
+html.se-store-app:not(#se-none) .game_purchase_action .btn_addtocart > a,
+html.se-store-app:not(#se-none) .game_purchase_action .btn_addtocart > span[onclick],
+html.se-store-package:not(#se-none) .game_purchase_action .btn_addtocart > a,
+html.se-store-package:not(#se-none) .game_purchase_action .btn_addtocart > span[onclick] {
+  min-width: 152px;
+}
+
+/* A button beside Add to Cart (shared/purchase.js marks it): the secondary button, so Add to Cart
+   stays the box's one filled one. */
+html.se-store-app:not(#se-none) .btn_addtocart > :is(a, span)[data-se-secondary],
+html.se-store-package:not(#se-none) .btn_addtocart > :is(a, span)[data-se-secondary] {
+  background: var(--se-btn-bg);
+  box-shadow: var(--se-btn-edge);
+  color: var(--se-btn-color);
+}
+
+html.se-store-app:not(#se-none) .btn_addtocart > :is(a, span)[data-se-secondary]:hover,
+html.se-store-package:not(#se-none) .btn_addtocart > :is(a, span)[data-se-secondary]:hover {
+  background: var(--se-btn-bg-hover);
+  color: var(--se-btn-color-hover);
 }
 
 /* Steam's bitmap corners on the Add to Cart button */
@@ -112,4 +272,122 @@ html.se-store-package:not(#se-none) .package_totals_row.savings,
 html.se-store-package:not(#se-none) .package_totals_row.savings .price,
 html.se-store-package:not(#se-none) .package_totals_area .price.bundle_discount {
   color: var(--se-success);
+}
+
+/* A box's old price: Steam lifts it out of the flow to the block's corner (game.css
+   .game_purchase_discount .discount_original_price), over the price in the chip's stack. */
+html.se-store-app #game_area_purchase .game_purchase_discount .discount_original_price,
+html.se-store-package .game_purchase_discount .discount_original_price {
+  position: static;
+}
+
+/* Steam's skewed strike line over it (store.css .discount_original_price:before), drawn against
+   the block once the price is back in the flow: the stack's line-through says it. */
+html.se-store-app #game_area_purchase .game_purchase_discount .discount_original_price::before,
+html.se-store-package .game_purchase_discount .discount_original_price::before {
+  display: none;
+}
+
+/* Add to Cart (a box's addToCart / addBundleToCart link) leads with the cart, as the game page's
+   Buy does (web/store/app/summary-actions.css); Package info and Play stay words alone. */
+html.se-store-app #game_area_purchase .btn_addtocart > a[href*="ToCart("]::before,
+html.se-store-package .btn_addtocart > a[href*="ToCart("]::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--se-icon-cart) center / contain no-repeat;
+  mask: var(--se-icon-cart) center / contain no-repeat;
+}
+
+/* A flag on a bundle's covers: its glyph alone, as the store's compact flags
+   (shared/ui-flags.css), a rounded square the size of the "•••" opposite; its words stay for
+   screen readers at no width. */
+/* !important: the theme's shared flag rules (web/store/shared/ui-flags.css) set font-size, height,
+   line-height, padding and width with !important, against Steam's inline sizes, and
+   border-radius */
+html.se-store-app:not(#se-none) .bundle_contents_preview_item .ds_flag,
+html.se-store-package:not(#se-none) .bundle_contents_preview_item .ds_flag {
+  top: var(--se-space-1); /* Steam's 20px (game.css a.bundle_contents_preview_item .ds_flag) */
+  inset-inline-start: var(--se-space-1);
+  width: 20px !important;
+  height: 20px !important;
+  padding: 0 !important;
+  border-radius: var(--se-radius-xs) !important; /* the control radius makes a 20px chip a circle */
+  font-size: 0 !important;
+  line-height: 20px !important;
+  text-align: center;
+}
+
+html.se-store-app:not(#se-none) .bundle_contents_preview_item .ds_flag.ds_flag:not(se-none)::before,
+html.se-store-package:not(#se-none) .bundle_contents_preview_item .ds_flag.ds_flag:not(se-none)::before {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  vertical-align: middle; /* with the words at no size, the baseline sits mid-line: this centres it */
+}
+
+/* Its "•••" button (shared/ui.css, web/shared/base.css) at a size for a 45px cover; its hit area
+   kept at 32px. */
+html.se-store-app:not(#se-none) .bundle_contents_preview_item .ds_options,
+html.se-store-package:not(#se-none) .bundle_contents_preview_item .ds_options {
+  top: var(--se-space-1);
+  inset-inline-end: var(--se-space-1);
+}
+
+html.se-store-app:not(#se-none) .bundle_contents_preview_item .ds_options > div,
+html.se-store-package:not(#se-none) .bundle_contents_preview_item .ds_options > div {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--se-radius-xs); /* as its flag opposite */
+}
+
+html.se-store-app:not(#se-none) .bundle_contents_preview_item .ds_options > div::before,
+html.se-store-package:not(#se-none) .bundle_contents_preview_item .ds_options > div::before {
+  width: 14px;
+  height: 14px;
+}
+
+html.se-store-app:not(#se-none) .bundle_contents_preview_item .ds_options > div::after,
+html.se-store-package:not(#se-none) .bundle_contents_preview_item .ds_options > div::after {
+  inset: calc((20px - var(--se-hit)) / 2);
+}
+
+/* ---------- Above the boxes: a franchise's banner (Steam's .franchise_notice, game.css) ----------
+ * The store's card: its art kept at half strength behind the name, a chevron at its end for the
+ * link it is, the card's edge lifting on hover (Steam's inner glow goes). */
+html.se-store-app:not(#se-none) .franchise_notice {
+  border-radius: var(--se-radius-card);
+  background: var(--se-card-bg);
+  box-shadow: var(--se-card-edge);
+  text-shadow: none;
+  transition: box-shadow var(--se-dur);
+}
+
+html.se-store-app:not(#se-none) .franchise_notice:hover {
+  box-shadow: var(--se-edge-lift);
+}
+
+html.se-store-app:not(#se-none) .franchise_notice .franchise_highlight,
+html.se-store-app:not(#se-none) .franchise_notice:hover .franchise_highlight {
+  box-shadow: none;
+}
+
+html.se-store-app:not(#se-none) .franchise_notice .franchise_name {
+  font-weight: 500;
+}
+
+html.se-store-app:not(#se-none) .franchise_notice::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline-end: var(--se-space-4);
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  background: currentColor;
+  -webkit-mask: var(--se-icon-chevron) center / contain no-repeat;
+  mask: var(--se-icon-chevron) center / contain no-repeat;
+  rotate: -90deg; /* the chevron points down */
 }

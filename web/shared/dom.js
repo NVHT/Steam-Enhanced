@@ -162,6 +162,34 @@
     }
   };
 
+  /* ---------- Dates a browser extension printed ---------- */
+
+  const DATE_DAYS = 366 * 14; // the price trackers' histories start in 2014
+
+  /**
+   * The day a browser extension printed in `text` with Intl's `options` in the browser's language
+   * (SteamDB's lowest price, IsThereAnyDeal's historical low: no timestamp on the page), found by
+   * formatting days back from today, newest first, so "14.11." matches before "4.11." can.
+   * → { day, printed } or null. A few ms at worst: callers keep the answer per text.
+   */
+  const findDate = (text, options = {}) => {
+    if (!/\d/.test(text ?? '')) return null;
+    const format = new Intl.DateTimeFormat(navigator.language, options);
+    const day = new Date();
+    day.setHours(12, 0, 0, 0);
+    for (let i = 0; i < DATE_DAYS; i++, day.setDate(day.getDate() - 1)) {
+      const printed = format.format(day);
+      if (text.includes(printed)) return { day: new Date(day), printed };
+    }
+    return null;
+  };
+
+  /** A day in the theme's words: "Nov 24", with its year when it isn't this one. */
+  const shortDay = (day) =>
+    day.toLocaleDateString(window.__seI18n.locale, day.getFullYear() === new Date().getFullYear()
+      ? { month: 'short', day: 'numeric' }
+      : { dateStyle: 'medium' });
+
   /* ---------- Game art ---------- */
 
   const ART_CDN = 'https://shared.fastly.steamstatic.com/store_item_assets/';
@@ -211,6 +239,7 @@
   const ART_KINDS = {
     hero: ['library_hero', 'library_hero.jpg'],
     header: ['header', 'header.jpg'],
+    header2x: ['header_2x', 'header_2x.jpg'], // 920×430: a header shown wider than 460px
     cover: ['library_capsule', 'library_600x900.jpg'],
     capsule: ['main_capsule', 'capsule_616x353.jpg'],
     small: ['small_capsule', 'capsule_231x87.jpg'],
@@ -444,5 +473,5 @@
     };
   };
 
-  web.dom = { OWN, mark, unmark, setText, setVar, cssURL, slidePill, squash, el, isOwn, ready, copy, tagPrice, untagPrice, artURLs, firstLoaded, observe, perFrame, afterLayout, scope, t: window.__seI18n.t };
+  web.dom = { OWN, mark, unmark, setText, setVar, cssURL, slidePill, squash, el, isOwn, ready, copy, tagPrice, untagPrice, findDate, shortDay, artURLs, firstLoaded, observe, perFrame, afterLayout, scope, t: window.__seI18n.t };
 })();

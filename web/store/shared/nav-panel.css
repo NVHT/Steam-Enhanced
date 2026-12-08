@@ -28,8 +28,12 @@ html.se-store [data-se-nav="panel"] {
  * (rgba(25, 29, 37, .6), main chunk) fills the band's column under the panel; it stays, see-through,
  * as what a click outside the menu lands on to close it. Open or not (.xf0Bphr6uMo- is open): as
  * a menu closes Steam fades the layer out over 0.1s in its closed state, which flashed it dark.
+ * Found by its shape, an empty box in the nav (.hjG2apu1gQc- in the classic build, another class
+ * in the newer one: the Interactive Recommender's slab). :not(#se-none): over Steam's open rule.
  */
-html.se-store [data-se-nav] > .hjG2apu1gQc- {
+html.se-store [data-se-nav="panel"] > :empty:not(#se-none),
+html.se-store [data-se-nav="band"] > :empty:not(#se-none),
+html.se-store [data-se-nav="shell"] > :empty:not(#se-none) {
   background: transparent;
 }
 

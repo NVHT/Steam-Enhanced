@@ -610,7 +610,8 @@ html.se-store-charts:not(#se-none) .cCE5WXLdwQ4- ._6-rISlJoUe0- .vGOJiIhBnNo- {
 }
 
 /* Item flags on the capsule's corner as the theme's glass chips: "In library" in the accent
-   blue, "On wishlist" (its star icon is a polygon) in pink, as in the store's rows. */
+   blue, "On wishlist" (its star icon is a polygon) in pink with the wishlist heart, as in the
+   store's rows. */
 html.se-store-charts:not(#se-none) .cCE5WXLdwQ4- .-qtyuB8MIAk- {
   top: 6px !important;
   left: 6px !important;
@@ -627,6 +628,13 @@ html.se-store-charts:not(#se-none) .cCE5WXLdwQ4- .Orilt6rfaTI- {
 
 html.se-store-charts:not(#se-none) .cCE5WXLdwQ4- .Orilt6rfaTI-:has(svg polygon) {
   color: var(--se-wish) !important;
+}
+
+/* The mask clips Steam's star to the heart. */
+html.se-store-charts:not(#se-none) .cCE5WXLdwQ4- .Orilt6rfaTI- svg:has(polygon) {
+  background: currentColor;
+  -webkit-mask: var(--se-icon-heart) center / contain no-repeat;
+  mask: var(--se-icon-heart) center / contain no-repeat;
 }
 
 /* Price, change and weeks: muted figures; Steam's up / down colours kept, badges rounded. */

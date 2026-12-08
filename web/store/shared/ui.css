@@ -26,6 +26,7 @@ html.se-store-charts:not(#se-none) .NBN-f1mBrso-,
 html.se-store-charts:not(#se-none) .RSXs4rVtOK8-,
 html.se-store-explore:not(#se-none) [data-se-explore-queue] .discovery_queue_static,
 html.se-store-explore:not(#se-none) [data-se-explore-queue] .discover_queue_empty,
+html.se-store-explore:not(#se-none) .explore_rightcol_box,
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .home_tabs_row_ctn,
 html.se-store-explore:not(#se-none) #tab_preview_container,
 html.se-store-front #module_discounts_and_events .I5xcEcLqHQE- .nL4oSzmS8Ds-,
@@ -54,7 +55,9 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="card"],
 html.se-store-search:not(#se-none) .searchbar:not(#se-none),
 html.se-store-search:not(#se-none) .search_results_filtered_warning:not(#se-none),
 html.se-store-search:not(#se-none) #search_resultsRows > .search_result_row,
-html.se-store-search:not(#se-none) #additional_search_options > .block {
+html.se-store-search:not(#se-none) #additional_search_options > .block,
+html.se-store-communityrecs:not(#se-none) #ReviewControls,
+html.se-store-communityrecs:not(#se-none) .reviewed_app {
   border-radius: var(--se-radius-card) !important;
   background: var(--se-card-bg) !important;
   box-shadow: var(--se-card-edge) !important;
@@ -78,10 +81,12 @@ html.se-store:not(#se-none) .oQJ4ZJN3E6g-,
 html.se-store:not(#se-none) .b1ZLfKTPdqk-,
 html.se-store:not(#se-none) .sT2QLMTaLYc-,
 html.se-store:not(#se-none) .DfVfulWxy6w-,
-html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options_tooltip,
+html:is(.se-store-rows, .se-store-creator, .se-store-search, .se-store-curators, .se-store-communityrecs, .se-store-app, .se-store-package):not(#se-none) .ds_options_tooltip,
 html.se-store:not(#se-none) .l39SV-qhMqE-,
 html.se-store:not(#se-none) .JFSzUCtMXFw-,
 html.se-store-wishlist:not(#se-none) [data-se-wl="menu"],
+html.se-store-wishlist:not(#se-none) [data-se-wl="card"] > .itad-pricing,
+html.se-store-app:not(#se-none) .es_regional--onmouse,
 html.se-store-search:not(#se-none) #sort_by_droplist,
 html.se-store-search:not(#se-none) #term_options,
 html.se-store:not(#se-none) .PFP2RDjCi0w-,
@@ -93,6 +98,13 @@ html.se-store-charts:not(#se-none) body > :has(> div > .contextMenuItem .rdtPick
   background: var(--se-panel-bg) !important;
   backdrop-filter: var(--se-blur-panel);
   box-shadow: var(--se-panel-shadow) !important;
+}
+
+/* A React menu takes focus as it opens (a tile's "•••", the dropdowns): the panel is no control,
+   so no ring round it; its rows keep theirs. !important: web/shared/base.css's focus ring */
+html.se-store:not(#se-none):not(#se-none) .l39SV-qhMqE-:focus-visible,
+html.se-store:not(#se-none):not(#se-none) .JFSzUCtMXFw-:focus-visible {
+  outline: none !important;
 }
 
 /* Tooltips (v_tooltip: .store_tooltip from BindStoreTooltip, .community_tooltip by default;
@@ -129,21 +141,21 @@ html.se-store:not(#se-none) .DfVfulWxy6w- .HVVNV2EsOwg- {
  * menu rows. Members move the button where their capsule's corner is.
  * ========================================================================== */
 
-html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options {
+html:is(.se-store-rows, .se-store-creator, .se-store-search, .se-store-curators, .se-store-communityrecs, .se-store-app, .se-store-package):not(#se-none) .ds_options {
   top: var(--se-space-2);
   inset-inline-end: var(--se-space-2);
   padding: 0;
 }
 
-html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) *:hover > .ds_options,
-html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_hover.ds_options {
+html:is(.se-store-rows, .se-store-creator, .se-store-search, .se-store-curators, .se-store-communityrecs, .se-store-app, .se-store-package):not(#se-none) *:hover > .ds_options,
+html:is(.se-store-rows, .se-store-creator, .se-store-search, .se-store-curators, .se-store-communityrecs, .se-store-app, .se-store-package):not(#se-none) .ds_hover.ds_options {
   inset-inline-end: var(--se-space-2);
 }
 
 /* Menus: the options menu, the newer store build's dropdown / context menus (.l39SV-qhMqE-,
    rows ._3YQBiPw99ow-, the highlighted row .bXBe68p03Eg-) and React's context menu (a React
    tile's "•••": .JFSzUCtMXFw-, rows ._76JQCA2LSJ0-, the highlighted row ._1Zkw8Hwe0PE-). */
-html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options_tooltip,
+html:is(.se-store-rows, .se-store-creator, .se-store-search, .se-store-curators, .se-store-communityrecs, .se-store-app, .se-store-package):not(#se-none) .ds_options_tooltip,
 html.se-store:not(#se-none) .l39SV-qhMqE-,
 html.se-store:not(#se-none) .JFSzUCtMXFw-,
 html.se-store-search:not(#se-none) #sort_by_droplist {
@@ -151,7 +163,7 @@ html.se-store-search:not(#se-none) #sort_by_droplist {
   color: var(--se-text-dim);
 }
 
-html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options_tooltip > .option,
+html:is(.se-store-rows, .se-store-creator, .se-store-search, .se-store-curators, .se-store-communityrecs, .se-store-app, .se-store-package):not(#se-none) .ds_options_tooltip > .option,
 html.se-store:not(#se-none) .l39SV-qhMqE- ._3YQBiPw99ow-,
 html.se-store:not(#se-none) .JFSzUCtMXFw- ._76JQCA2LSJ0-,
 html.se-store-search:not(#se-none) #sort_by_droplist a {
@@ -165,7 +177,7 @@ html.se-store-search:not(#se-none) #sort_by_droplist a {
   font-weight: 500;
 }
 
-html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options_tooltip > .option:hover,
+html:is(.se-store-rows, .se-store-creator, .se-store-search, .se-store-curators, .se-store-communityrecs, .se-store-app, .se-store-package):not(#se-none) .ds_options_tooltip > .option:hover,
 html.se-store:not(#se-none) .l39SV-qhMqE- ._3YQBiPw99ow-:is(:hover, .bXBe68p03Eg-),
 html.se-store:not(#se-none) .JFSzUCtMXFw- ._76JQCA2LSJ0-:not(.disabled):is(:hover, ._1Zkw8Hwe0PE-),
 html.se-store-search:not(#se-none) #sort_by_droplist a:is(:hover, .active) {
@@ -176,7 +188,7 @@ html.se-store-search:not(#se-none) #sort_by_droplist a:is(:hover, .active) {
   color: var(--se-white);
 }
 
-html:is(.se-store-rows, .se-store-creator, .se-store-search):not(#se-none) .ds_options_tooltip > .option:active,
+html:is(.se-store-rows, .se-store-creator, .se-store-search, .se-store-curators, .se-store-communityrecs, .se-store-app, .se-store-package):not(#se-none) .ds_options_tooltip > .option:active,
 html.se-store:not(#se-none) .l39SV-qhMqE- ._3YQBiPw99ow-:active,
 html.se-store:not(#se-none) .JFSzUCtMXFw- ._76JQCA2LSJ0-:not(.disabled):active,
 html.se-store-search:not(#se-none) #sort_by_droplist a:active {
@@ -184,16 +196,19 @@ html.se-store-search:not(#se-none) #sort_by_droplist a:active {
 }
 
 /*
- * A React tile's "•••" menu (._653656tCiGM-): a glyph before each row. Its rows carry no key or
- * mark, and the wishlist row is left out for a game you own, so they are told from the end:
- * Preferences last, Ignore before it, the wishlist row before that.
+ * A tile's "•••" menu, React's (._653656tCiGM-) and the classic one (.ds_options_tooltip,
+ * dynamicstore.js): a glyph before each row. Its rows carry no key or mark, and the wishlist row is
+ * left out for a game you own, so they are told from the end: Preferences last, Ignore before it,
+ * the wishlist row before that.
  */
+html.se-store:not(#se-none) .ds_options_tooltip > .option,
 html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0- {
   display: flex;
   align-items: center;
   gap: var(--se-space-3);
 }
 
+html.se-store:not(#se-none) .ds_options_tooltip > .option::before,
 html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0-::before {
   content: "";
   flex: none;
@@ -204,8 +219,11 @@ html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0-::before {
   mask: var(--se-row-icon) center / contain no-repeat;
 }
 
+html.se-store:not(#se-none) .ds_options_tooltip > .option:nth-last-child(3),
 html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0-:nth-last-child(3) { --se-row-icon: var(--se-icon-heart); }
+html.se-store:not(#se-none) .ds_options_tooltip > .option:nth-last-child(2),
 html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0-:nth-last-child(2) { --se-row-icon: var(--se-icon-eye-off); }
+html.se-store:not(#se-none) .ds_options_tooltip > .option:last-child,
 html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0-:last-child { --se-row-icon: var(--se-icon-settings); }
 
 /* A row Steam turns off (a React menu's .disabled) */
@@ -221,7 +239,8 @@ html.se-store:not(#se-none) .JFSzUCtMXFw- ._76JQCA2LSJ0-.disabled {
    !important */
 html.se-store-charts:not(#se-none) .SteamChartsShell [role="combobox"],
 html.se-store:not(#se-none) .-hv44tztogk- .DialogInput,
-html.se-store-search:not(#se-none) #TagSuggest {
+html.se-store-search:not(#se-none) #additional_search_options .search_filter_suggest,
+html.se-store-search:not(#se-none) #additional_search_options input[type="number"] {
   box-sizing: border-box;
   height: var(--se-ctl);
   padding: 0 var(--se-space-3) !important;
@@ -241,7 +260,7 @@ html.se-store-search:not(#se-none) #TagSuggest {
    higher weight; the theme's shared rules (web/store/account/funds/page.css, web/store/awards/results.css,
    web/store/charts/page.css) set background, border, color, font-family, font-size, font-weight,
    letter-spacing, line-height, padding, text-shadow, text-transform with !important */
-html.se-store-explore:not(#se-none) :is(.home_ctn, .page_content, .home_page_content) > h2:not(.se-none):not([data-se-explore-title]),
+html.se-store-explore:not(#se-none) :is(.home_ctn, .page_content, .home_page_content, .discovery_queue_apps, .rightcol, .leftcol) > h2:not(.se-none):not([data-se-explore-title]),
 html.se-store-explore:not(#se-none) :is(.home_ctn, .page_content, .home_page_content) > .home_page_content_title:not([data-se-explore-title]),
 html.se-store-front #module_discounts_and_events .txCSzBxQT1Q-,
 html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- .IdjQXo6E9yc-,
@@ -285,6 +304,7 @@ html.se-store:not(#se-none) .game_hover_box .hover_tag_row .app_tag,
 html.se-store:not(#se-none) .se-chip-tag,
 html.se-store-rows:not(#se-none) [data-se-tile] .deep_dive_tag,
 html.se-store-wishlist:not(#se-none) [data-se-wl="tag"],
+html.se-store-wishlist:not(#se-none) .achievement-guide .stat-box[data-se-guide-flag],
 html.se-store-search:not(#se-none) .search_result_row .includes_games_results {
   display: inline-flex !important;
   align-items: center;

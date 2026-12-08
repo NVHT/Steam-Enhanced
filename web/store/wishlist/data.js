@@ -3,7 +3,9 @@
  * wishlist's apps (IWishlistService/GetWishlist), then their prices, release and top tags
  * (IStoreBrowseService/GetItems) and the tags' names (IStoreService/GetLocalizedNameForTags),
  * from Steam's Web API as the store page itself does. load(own, signal) resolves to
- * { total, apps, summary, onSale, comingSoon, tags }, or null for an empty list.
+ * { total, apps, summary, onSale, comingSoon, value, saved, tags }, or null for an empty list; value
+ * is what the priced games cost now and saved what today's discounts take off it, written as
+ * Steam writes this store's prices ('' without one, or without a discount).
  */
 (() => {
   'use strict';
@@ -19,6 +21,41 @@
    */
   // Not released yet: the newer field first, the older one for a game without it (grid.js too)
   const comingSoon = (app) => Boolean(app.release?.is_coming_soon ?? app.is_coming_soon);
+
+  /**
+   * cents written as a sample price is: its symbol, separators and decimals, only the number
+   * changed ("19,99€" → "1.234,56€", "¥ 1,980" → "¥ 12,345"). Steam sends prices ready-written,
+   * without a currency code. A sample with a two-digit tail has decimals; its other separator,
+   * if any, groups thousands (else the decimal one's opposite: "," for ".", "." for ",").
+   */
+  const writeLike = (sample, cents) => {
+    const number = /\d(?:[\d.,\s']*\d)?/.exec(sample);
+    if (!number) return '';
+    const decimals = /([.,])(\d{2})$/.exec(number[0]);
+    const point = decimals?.[1] ?? '';
+    const rest = decimals ? number[0].slice(0, -3) : number[0];
+    const group = /[^\d]/.exec(rest)?.[0] ?? (point === ',' ? '.' : ',');
+    const whole = String(Math.floor(cents / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, group);
+    const written = point ? `${whole}${point}${String(cents % 100).padStart(2, '0')}` : whole;
+    return sample.slice(0, number.index) + written + sample.slice(number.index + number[0].length);
+  };
+
+  /** The priced games' current prices summed, and what their discounts take off, as the store
+      writes its prices. */
+  const totalValue = (apps) => {
+    const priced = apps.filter((app) => !app.is_free && Number(app.best_purchase_option?.final_price_in_cents) > 0);
+    if (!priced.length) return { value: '', saved: '' };
+    let now = 0;
+    let before = 0;
+    for (const app of priced) {
+      const option = app.best_purchase_option;
+      const final = Number(option.final_price_in_cents);
+      now += final;
+      before += Math.max(final, Number(option.original_price_in_cents) || final);
+    }
+    const sample = priced[0].best_purchase_option.formatted_final_price ?? '';
+    return { value: writeLike(sample, now), saved: before > now ? writeLike(sample, before - now) : '' };
+  };
 
   const pageConfig = () => {
     const holder = (name) => document.getElementById('application_config') ?? document.querySelector(`[data-${name}]`);
@@ -214,6 +251,7 @@
       summary: `wishlist ${appids.length}, store items ${apps.length}, with tags ${tagged}, named ${names.size}, country ${country}`,
       onSale: apps.filter((app) => (app.best_purchase_option?.discount_pct ?? 0) > 0).length,
       comingSoon: apps.filter(comingSoon).length,
+      ...totalValue(apps),
       tags: [...counts]
         .filter(([id]) => names.get(id))
         .map(([id, count]) => ({ name: names.get(id), count }))

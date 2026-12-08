@@ -6,15 +6,18 @@
 /*
  * Carousel scroll bar under the rows (carouselarrows.css .Udbg33O1Kjs-: a 1px track with a
  * grey thumb and two invisible click halves): a slim rounded track with a light pill thumb,
- * brighter on hover. The click halves stay as they are.
+ * brighter on hover. The click halves stay as they are. The News Hub's carousels take it too
+ * (web/store/news/page.css).
  */
-html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs- {
+html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs-,
+html.se-store-news:not(#se-none) .EventTileCarouselCtn .Udbg33O1Kjs- {
   height: 28px;
   margin: var(--se-space-3) var(--se-space-2) 0;
 }
 
 /* !important: inset can come inline from Steam's markup or scripts */
-html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs- .IxjyotVSZiA- {
+html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs- .IxjyotVSZiA-,
+html.se-store-news:not(#se-none) .EventTileCarouselCtn .Udbg33O1Kjs- .IxjyotVSZiA- {
   inset: 12px 0 !important;
   height: 4px;
   border-radius: var(--se-radius-control);
@@ -23,7 +26,8 @@ html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs- .IxjyotVSZiA- {
 
 /* !important: another rule in this file sets background with !important; bottom, top can come
    inline from Steam's markup or scripts */
-html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs- .cD9zjaueru0- {
+html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs- .cD9zjaueru0-,
+html.se-store-news:not(#se-none) .EventTileCarouselCtn .Udbg33O1Kjs- .cD9zjaueru0- {
   top: 12px !important;
   bottom: auto !important;
   height: 4px;
@@ -33,11 +37,13 @@ html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs- .cD9zjaueru0- {
 }
 
 /* !important: another rule in this file sets background with !important */
-html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs-:hover .cD9zjaueru0- {
+html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs-:hover .cD9zjaueru0-,
+html.se-store-news:not(#se-none) .EventTileCarouselCtn .Udbg33O1Kjs-:hover .cD9zjaueru0- {
   background: var(--se-white-55) !important;
 }
 
-html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs- .-LFP33ltPBY- {
+html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs- .-LFP33ltPBY-,
+html.se-store-news:not(#se-none) .EventTileCarouselCtn .Udbg33O1Kjs- .-LFP33ltPBY- {
   background: none;
   border: 0;
   cursor: pointer;
@@ -317,6 +323,21 @@ html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- .CapsuleBottomBar 
   flex: none;
 }
 
+/* A tier tile's price on the art's corner: its bar lies over the art's foot (no strip of its own,
+   sale-sections.css), so the art above fills the whole tile; the flags keep the top corner */
+html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- > a {
+  position: relative;
+}
+
+/* !important: sale-sections.css's bar sets background, padding with it */
+html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- .CapsuleBottomBar {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: var(--se-z-raised);
+  padding: var(--se-space-3) !important;
+  background: none !important;
+}
+
 /*
  * Content hubs (Discounts & Events, categories, tags, genres: .SaleBackgroundCtn
  * .ContentHubSalePage). Steam paints them near-black with an art layer and a glow band behind
@@ -329,7 +350,11 @@ html.se-store:not(#se-none) body:has(.ContentHubSalePage) {
   background: var(--se-bg) !important;
 }
 
-/* !important: another rule in this file sets background-color, background-image with !important */
+/* With the landing wrapper around the hub and its inner box: Steam paints the page a slate blue
+   there, from under the store bar down.
+   !important: another rule in this file sets background-color, background-image with !important */
+html.se-store:not(#se-none) .react_landing_background:has(.ContentHubSalePage),
+html.se-store:not(#se-none) .react_landing_background > div:has(> .ContentHubSalePage),
 html.se-store:not(#se-none) .ContentHubSalePage,
 html.se-store:not(#se-none) .ContentHubSalePage .SaleBackground {
   background-color: transparent !important;

@@ -10,13 +10,15 @@
  * Layout:
  *   shared/     every store page: layout, Steam's controls (ui.css), store dialog content
  *               (modals.css; the dialog itself is web/shared/modals.css), the store bar (nav),
+ *               Steam's "Set a reminder" menu (reminder.css/js),
  *               sale-page sections (sale);
  *               account.css: the account pages' cards, chips, icons, row links, green buttons;
  *               rows.css/js: the game rows of the front page and Explore
  *   front/      the store front (/)
  *   app/        game pages (/app/<id>/...); the parts summary.js and hero.js use (player,
  *               viewer, trailers, highlights, details, deck) are listed before them
- *   explore/    New On Steam (/explore/new/), Upcoming (/explore/upcoming/)
+ *   explore/    New On Steam (/explore/new/), Upcoming (/explore/upcoming/), the Discovery
+ *               Queue page (/explore/)
  *   charts/     Steam Charts (/charts/...)
  *   calendar/   Your Personal Calendar (/personalcalendar)
  *   recommender/ Interactive Recommender (/recommender/)
@@ -40,6 +42,10 @@
  *   replay/     Steam Replay (/replay/<steamid>/<year>)
  *   marketing/  Marketing messages (/marketingmessages/)
  *   reviews/    Introducing Steam Reviews (/reviews/: the hub's "About Reviews")
+ *   communityrecs/ The Community Recommends (/communityrecommendations/, and its filtered
+ *               /communityrecommendations/trendingreviews/?...)
+ *   news/       Steam News Hub (/news/...)
+ *   points/     The Points Shop (/points/shop/...)
  *   legal/      legal.*: Legal Info (/legal/), Video Policy (/video_policy);
  *               agreement.*: Subscriber Agreement (/subscriber_agreement/), Privacy Policy
  *   account/    page.*: every account page (/account/..., Add funds, Phone, Family View): the
@@ -52,7 +58,7 @@
   'use strict';
 
   const isFront = (path) => path === '/';
-  const isExplore = (path) => /^\/explore\/(?:new|upcoming)\/?$/i.test(path);
+  const isExplore = (path) => /^\/explore(?:\/(?:new|upcoming))?\/?$/i.test(path);
 
   window.__seWeb.configure({
     siteClass: 'se-store',
@@ -84,6 +90,9 @@
       replay: { test: (path) => /^\/replay(?:\/|$)/i.test(path), root: 'se-store-replay' },
       marketing: { test: (path) => /^\/marketingmessages(?:\/|$)/i.test(path), root: 'se-store-marketing' },
       reviews: { test: (path) => /^\/reviews\/?$/i.test(path), root: 'se-store-reviews' },
+      communityrecs: { test: (path) => /^\/communityrecommendations(?:\/[\w-]+)*\/?$/i.test(path), root: 'se-store-communityrecs' },
+      news: { test: (path) => /^\/news(?:\/|$)/i.test(path), root: 'se-store-news' },
+      points: { test: (path) => /^\/points(?:\/|$)/i.test(path), root: 'se-store-points' },
       ssa: { test: (path) => /^\/(?:subscriber|privacy)_agreement(?:\/|$)/i.test(path), root: 'se-store-ssa' },
       legal: { test: (path) => /^\/(?:legal|video_policy)\/?$/i.test(path), root: 'se-store-legal' },
       account: { test: (path) => /^\/(?:account(?:\/[\w-]+)*|steamaccount\/addfunds|phone\/manage|parental(?:\/[\w-]+)?)\/?$/i.test(path), root: 'se-store-account' },
@@ -105,6 +114,10 @@
       // Every review score's chip (web.parts.review), before the pages that build one
       { js: 'shared/review.js' },
       { css: 'shared/modals.css' },
+      // The Discovery Queue's modal, opened from any store page
+      { css: 'shared/queue.css' },
+      // Steam's "Set a reminder" menu, on any page with the button
+      { css: 'shared/reminder.css', js: 'shared/reminder.js' },
       { css: 'shared/nav.css', js: 'shared/nav.js' },
       { css: 'shared/nav-panel.css' },
       { css: 'shared/nav-suggest.css' },
@@ -123,7 +136,7 @@
       { js: 'app/deck.js', on: ['app'] },
       { js: 'app/hero-chips.js', on: ['app'] },
       { css: 'app/hero.css', js: 'app/hero.js', on: ['app'] },
-      { js: '../shared/select.js', on: ['app'] },
+      { js: '../shared/select.js', on: ['app', 'wishlist'] },
       { js: 'app/player.js', on: ['app'] },
       { js: 'app/viewer.js', on: ['app'] },
       { js: 'app/trailers.js', on: ['app'] },
@@ -141,6 +154,7 @@
       { css: 'recommender/page.css', js: 'recommender/page.js', on: ['recommender'] },
       { css: 'labs/page.css', js: 'labs/page.js', on: ['labs'] },
       { css: 'shared/purchase.css', js: 'shared/purchase.js', on: ['app', 'package'] },
+      { css: '../../compat/augmented-steam/purchase.css', js: '../../compat/augmented-steam/purchase.js', on: ['app'] },
       { css: 'package/page.css', on: ['package'] },
       { css: 'curators/page.css', js: 'curators/page.js', on: ['curators'] },
       { css: 'giftcards/page.css', on: ['giftcards'] },
@@ -158,6 +172,8 @@
       { css: 'wishlist/page.css', js: 'wishlist/page.js', on: ['wishlist'] },
       { css: 'wishlist/column.css', on: ['wishlist'] },
       { css: 'wishlist/grid.css', on: ['wishlist'] },
+      { css: '../../compat/augmented-steam/wishlist.css', js: '../../compat/augmented-steam/wishlist.js', on: ['wishlist'] },
+      { css: '../../compat/achievement-guide/wishlist.css', js: '../../compat/achievement-guide/wishlist.js', on: ['wishlist'] },
       { css: 'search/page.css', js: 'search/page.js', on: ['search'] },
       { css: 'nextfest/page.css', js: 'nextfest/page.js', on: ['nextfest'] },
       { css: 'awards/results.css', js: 'awards/results.js', on: ['awards'] },
@@ -167,6 +183,10 @@
       { css: 'replay/page.css', on: ['replay'] },
       { css: 'marketing/page.css', on: ['marketing'] },
       { css: 'reviews/page.css', on: ['reviews'] },
+      { css: 'communityrecs/page.css', js: 'communityrecs/page.js', on: ['communityrecs'] },
+      { css: 'news/page.css', js: 'news/page.js', on: ['news'] },
+      { css: 'news/collections.css', on: ['news'] },
+      { css: 'points/page.css', js: 'points/page.js', on: ['points'] },
       { css: 'legal/agreement.css', js: 'legal/agreement.js', on: ['ssa'] },
       { css: 'legal/legal.css', js: 'legal/legal.js', on: ['legal'] },
       { css: 'account/page.css', js: 'account/page.js', on: ['account'] },

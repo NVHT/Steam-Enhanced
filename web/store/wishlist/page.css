@@ -97,9 +97,29 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="owner"] > a {
   grid-row: 1 / span 2;
 }
 
-/* Without a profile frame, the theme's avatar shape. */
-html.se-store-wishlist:not(#se-none) [data-se-wl="owner"]:not(:has([data-se-wl="frame"])) [data-se-wl="avatar"] {
+/* The picture in the theme's avatar shape (the Avatars setting), its profile frame left out. */
+html.se-store-wishlist:not(#se-none) [data-se-wl="owner"] [data-se-wl="avatar"] {
   border-radius: var(--se-avatar-radius);
+}
+
+html.se-store-wishlist:not(#se-none) [data-se-wl="owner"] [data-se-wl="frame"] {
+  display: none;
+}
+
+/* The owner's online state: Steam's own status box (a gradient behind the picture, in its state's
+   colour) drawn as the theme's ring, a gap of the page's ground between; online in the theme's
+   blue (.H3NNmSoIJ0E-, Steam's online state), other states in Steam's colours. */
+html.se-store-wishlist:not(#se-none) [data-se-wl="owner"] [data-status-position] > div:empty {
+  inset: -4px;
+  border-radius: var(--se-avatar-radius);
+}
+
+html.se-store-wishlist:not(#se-none) [data-se-wl="owner"] .H3NNmSoIJ0E- > div:empty {
+  background: var(--se-online);
+}
+
+html.se-store-wishlist:not(#se-none) [data-se-wl="owner"] [data-status-position] [data-se-wl="avatar"] {
+  box-shadow: 0 0 0 2px var(--se-bg);
 }
 
 /* The theme's heading replaces Steam's all-caps one when the page title gave a name. */
@@ -133,7 +153,7 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="own-name"] {
   white-space: nowrap;
 }
 
-/* Stat tiles at the header's end: items, on sale, coming soon. */
+/* Stat tiles at the header's end: items, on sale, coming soon, total value. */
 html.se-store-wishlist:not(#se-none) [data-se-wl="own-stats"] {
   display: flex;
   flex: none;
@@ -166,6 +186,12 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="own-stat-value-sale"] {
 
 html.se-store-wishlist:not(#se-none) [data-se-wl="own-stat-value-sale"] {
   color: var(--se-cart);
+}
+
+/* What today's discounts take off the total value, in the sale figure's green */
+html.se-store-wishlist:not(#se-none) [data-se-wl="own-stat-note"] {
+  color: var(--se-cart);
+  font: var(--se-type-small);
 }
 
 html.se-store-wishlist:not(#se-none) [data-se-wl="owner"] h2 {

@@ -147,12 +147,6 @@ html.se-cinema-on.se-takeover .has_takeover .home_page_gutter {
   transition: opacity var(--se-dur-crossfade) var(--se-ease), transform var(--se-dur-drift-long) linear;
 }
 
-/* Round the layers themselves too, so the corners hold even if the parent clip doesn't. */
-.se-cinema__art,
-.se-cinema__scrim {
-  border-radius: var(--se-radius-xl);
-}
-
 .se-cinema__art.is-front {
   opacity: 1;
   transform: scale(1);

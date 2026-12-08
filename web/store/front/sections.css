@@ -1,7 +1,7 @@
 /*
  * Store front page modules below the hero, in the Cinema hero's style (front/hero.css):
  * Discounts & Events, category tiles, Recommended by the community, the Personal Calendar and
- * the Discovery Queue banner. Game rows, item flags and the hover card they share with other
+ * the Discovery Queue banner's place (its look: shared/sale/sale-sections.css). Game rows, item flags and the hover card they share with other
  * store pages: shared/rows.css and shared/ui.css.
  *
  * Selectors use Steam's hashed class names from SteamTracking (store Vite build of 2026-11-09)
@@ -126,14 +126,15 @@ html.se-store-front #module_discounts_and_events .I5xcEcLqHQE-:hover .auc77O9GIe
   transform: scale(1.04);
 }
 
-/* Bottom scrim so the price chip always reads. */
+/* Bottom scrim so the price chip always reads, ending on the card's ground: an event's text panel
+   sits over the art's foot, and at 55% the art showed bright around it */
 html.se-store-front #module_discounts_and_events .I5xcEcLqHQE- .nL4oSzmS8Ds-::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
   height: 40%;
   z-index: var(--se-z-raised);
-  background: linear-gradient(180deg, transparent, var(--se-art-scrim));
+  background: linear-gradient(180deg, transparent, var(--se-art-scrim) 55%, var(--se-card-bg));
   pointer-events: none;
 }
 
@@ -442,7 +443,7 @@ html.se-store-rows:not(#se-none) .community_recommendation_app .view_more a::aft
   transform: rotate(45deg);
 }
 
-/* Reviewer: round avatar, bold name, muted lines. */
+/* Reviewer: the theme's rounded-square avatar, bold name, muted lines. */
 /* !important: display can come inline from Steam's markup or scripts */
 html.se-store-rows:not(#se-none) .community_recommendation_app .author_block {
   display: flex !important;
@@ -455,7 +456,7 @@ html.se-store-rows:not(#se-none) .community_recommendation_app .author_block .pl
   width: 44px !important;
   height: 44px !important;
   padding: 0 !important;
-  border-radius: 50%;
+  border-radius: var(--se-avatar-radius);
   background: none;
   overflow: hidden;
   box-shadow: 0 0 0 1px var(--se-hairline);
@@ -467,7 +468,7 @@ html.se-store-rows:not(#se-none) .community_recommendation_app .author_block .pl
 html.se-store-rows:not(#se-none) .community_recommendation_app .author_block .playerAvatar img {
   width: 100% !important;
   height: 100% !important;
-  border-radius: 50%;
+  border-radius: var(--se-avatar-radius);
   object-fit: cover;
 }
 
@@ -643,91 +644,11 @@ html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- .maxz19gKOQc- .rsPEubiF9HI-:hover
   background: var(--se-glass-btn-hover) !important;
 }
 
-/* ---------- Discovery Queue banner (discoveryqueuewidget.css) ---------- */
+/* ---------- Discovery Queue banner ----------
+ * Its look is shared/sale/sale-sections.css (every store page that shows it); here its place. */
 
 html.se-store-rows:not(#se-none) .mzAzU7-I6qg- {
-  display: block;
-  position: relative;
-  overflow: hidden;
   margin-top: var(--se-space-7);
-  border-radius: var(--se-radius-xl);
-  box-shadow: var(--se-edge);
-  isolation: isolate;
-}
-
-html.se-store-rows:not(#se-none) .mzAzU7-I6qg- .dycaOmod9zw- {
-  padding: 0 var(--se-space-6);
-  gap: var(--se-space-2);
-  background:
-    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--se-accent) 22%, transparent), transparent 55%),
-    linear-gradient(90deg, var(--se-bg) 0%, color-mix(in srgb, var(--se-bg) 92%, transparent) 40%, color-mix(in srgb, var(--se-bg) 0%, transparent) 72%);
-  transition: filter var(--se-dur-slow);
-}
-
-html.se-store-rows:not(#se-none) .mzAzU7-I6qg- .dycaOmod9zw-:dir(rtl) {
-  background:
-    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--se-accent) 22%, transparent), transparent 55%),
-    linear-gradient(-90deg, var(--se-bg) 0%, color-mix(in srgb, var(--se-bg) 92%, transparent) 40%, color-mix(in srgb, var(--se-bg) 0%, transparent) 72%);
-}
-
-html.se-store-rows:not(#se-none) .mzAzU7-I6qg-:hover .dycaOmod9zw- {
-  filter: none;
-}
-
-/* Steam grows the banner 5% on hover (.q6mo6TFfdDs-:hover, discoveryqueuewidget.css): at the
-   page's width it jumps past the rows. It stays put; its capsules' zoom and the arrow's nudge
-   (below) answer the pointer. */
-html.se-store-rows:not(#se-none) .mzAzU7-I6qg-:hover {
-  transform: none;
-}
-
-html.se-store-rows:not(#se-none) .mzAzU7-I6qg- .MFeNsPbs3Hc- {
-  color: var(--se-text-muted);
-  font-size: var(--se-fs-md);
-  font-weight: 400;
-}
-
-/*
- * Call to action: a round accent button under the text, its arrow nudging on hover. The disc is
- * ::after (the text block's last flex item: Steam's discoveryqueuewidget.css makes it a column);
- * the arrow, a mask in --se-on-accent, is ::before, moved after the disc (order) and pulled up
- * over it by the disc's height and the column's gap.
- */
-html.se-store-rows:not(#se-none) .mzAzU7-I6qg- .dycaOmod9zw-::after {
-  content: "";
-  width: 36px;
-  height: 36px;
-  margin-top: var(--se-space-2);
-  border-radius: 50%;
-  background: var(--se-accent);
-  box-shadow: var(--se-shadow-sm);
-  transition: transform var(--se-dur-slow) var(--se-ease), background-color var(--se-dur);
-}
-
-html.se-store-rows:not(#se-none) .mzAzU7-I6qg- .dycaOmod9zw-::before {
-  content: "";
-  order: 1;
-  width: 36px;
-  height: 36px;
-  margin-top: calc(-36px - var(--se-space-2));
-  background: var(--se-on-accent);
-  -webkit-mask: var(--se-icon-arrow-right) center / 18px no-repeat;
-  mask: var(--se-icon-arrow-right) center / 18px no-repeat;
-  transition: transform var(--se-dur-slow) var(--se-ease);
-}
-
-html.se-store-rows:not(#se-none) .mzAzU7-I6qg-:hover .dycaOmod9zw-::after,
-html.se-store-rows:not(#se-none) .mzAzU7-I6qg-:hover .dycaOmod9zw-::before {
-  transform: translateX(4px);
-}
-
-/* The capsules behind the banner zoom a touch on hover. */
-html.se-store-rows:not(#se-none) .mzAzU7-I6qg- img {
-  transition: transform var(--se-dur-slower) var(--se-ease);
-}
-
-html.se-store-rows:not(#se-none) .mzAzU7-I6qg-:hover img {
-  transform: scale(1.03);
 }
 
 /* ---------- Take-under banner ----------

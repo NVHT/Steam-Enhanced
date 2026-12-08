@@ -391,7 +391,9 @@
           if (node.matches(`[${ATTR}="shell"], [${ATTR}="band"], [data-se-own], script, style, svg, img`)) return NodeFilter.FILTER_REJECT;
           const rect = node.getBoundingClientRect();
           if (!rect.width || !rect.height || rect.width < 900) return NodeFilter.FILTER_REJECT;
-          if (node.hasAttribute('data-se-column') || rect.width >= target - 2) return NodeFilter.FILTER_SKIP;
+          if (node.hasAttribute('data-se-column')) return NodeFilter.FILTER_SKIP;
+          // A full-width overlay (an extension's dialog layer) holds no page column.
+          if (rect.width >= target - 2) return getComputedStyle(node).position === 'fixed' ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
           if (!node.matches('div, section, main, header, form, footer')) return NodeFilter.FILTER_SKIP;
           const parent = node.parentElement?.getBoundingClientRect();
           if (!parent || parent.width < rect.width + 80) return NodeFilter.FILTER_SKIP;

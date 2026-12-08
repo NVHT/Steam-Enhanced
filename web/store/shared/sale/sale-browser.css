@@ -144,7 +144,7 @@ html.se-store:not(#se-none) .sale_item_browser .BpgMlRuOjcU- {
   height: var(--se-ctl) !important;
   padding: 0 !important;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--se-radius-control); /* the web's controls: rounded, never round */
   background: var(--se-surface-2) !important;
   box-shadow: var(--se-edge);
   color: var(--se-text-muted) !important;
@@ -170,9 +170,14 @@ html.se-store:not(#se-none) .sale_item_browser .BpgMlRuOjcU-[aria-pressed="true"
 /* !important: Steam's own rules (DaLGub-2.css, greenenvelope.css) set height, width at equal or
    higher weight; the theme's shared rules (web/store/account/page.css, web/store/agecheck/page.css,
    web/store/charts/page.css) set height, width with !important */
+/* Its icon: the theme's duotone list in place of Steam's solid one (the mask clips all the SVG
+   paints to it) */
 html.se-store:not(#se-none) .sale_item_browser .BpgMlRuOjcU- svg {
   width: 16px !important;
-  height: 12px !important;
+  height: 16px !important;
+  background: currentColor;
+  -webkit-mask: var(--se-icon-list) center / contain no-repeat;
+  mask: var(--se-icon-list) center / contain no-repeat;
 }
 
 /* !important: another rule in this file sets color with !important; height, margin, width can come
@@ -323,5 +328,5 @@ html.se-store:not(#se-none) .sale_item_browser button._1sCZkpPvEB8-:hover {
    band, the tab panels such as "On Your Wishlist", the browser and its filters). Only the
    gradients: art set as a url() is untouched. */
 html.se-store:not(#se-none) .ContentHubSalePage [style*="linear-gradient"] {
-  background-image: none;
+  background-image: none !important; /* the gradients are inline: without it they won */
 }

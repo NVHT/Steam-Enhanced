@@ -136,8 +136,25 @@ html.se-store-recommender:not(#se-none) .yX-jUm7G-iw- {
   column-gap: var(--se-space-7);
 }
 
+/* Each row fills the card: the two sliders share the top one half and half (their tracks full
+   width), the tag fields the bottom one before the toggles */
 html.se-store-recommender:not(#se-none) .JUSZCPbsfb0- {
+  flex: 1 1 0;
+  min-width: 0;
   margin: 0;
+}
+
+html.se-store-recommender:not(#se-none) .JUSZCPbsfb0- input[type="range"] {
+  width: 100%;
+}
+
+html.se-store-recommender:not(#se-none) .h2bI2YcXpk4- > .IMvXhuWNDnU- {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+html.se-store-recommender:not(#se-none) .IMvXhuWNDnU- .jj84PVz-aow- {
+  width: 100%;
 }
 
 html.se-store-recommender:not(#se-none) .JUSZCPbsfb0- .BRR-BlM1aUY- {
@@ -217,7 +234,10 @@ html.se-store-recommender:not(#se-none) .h2bI2YcXpk4- {
   background: var(--se-card-bg);
 }
 
+/* A tag field's group: what its suggestions' min-width: 100% (below) is measured against, else a
+   page-wide box and the list ran across the whole filter row */
 html.se-store-recommender:not(#se-none) .IMvXhuWNDnU- {
+  position: relative;
   margin: 0;
 }
 

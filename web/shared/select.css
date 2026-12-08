@@ -214,13 +214,15 @@ html:is(.se-store, .se-community) :is(div.filterselect, div.dayselect) > #daysel
   display: none !important;
 }
 
-/* The chevron: web/shared/select.css's own, turned while the list is open */
+/* The chevron: web/shared/select.css's own, turned while the list is open; in the flow, where
+   Steam's arrow (store.css .dselect_container button.trigger::after) is placed absolutely */
 :where(html:is(.se-store, .se-community)) div.filterselect:not(#se-none)::after,
 :where(html:is(.se-store, .se-community)) div.dayselect:not(#se-none)::after,
 :where(html:is(.se-store, .se-community)) #quicklistselect_active:not(.se-none):not(se-none)::after,
 :where(html:is(.se-store, .se-community)) .blotter_appselect_activeoption:not(#se-none):not(se-none)::after,
 :where(html:is(.se-store, .se-community) .dselect_container) button.trigger:not(#se-none)::after {
   content: "";
+  position: static;
   flex: none;
   width: var(--se-icon-md);
   height: var(--se-icon-md);
@@ -233,6 +235,14 @@ html:is(.se-store, .se-community) :is(div.filterselect, div.dayselect) > #daysel
 html:is(.se-store, .se-community) div.dayselect.focus:not(.se-none)::after,
 html:is(.se-store, .se-community) .dselect_container.active button.trigger::after {
   rotate: 180deg;
+}
+
+/* The list's holder: a 4px box under the trigger that Steam fills dark (a black strip under an
+   open picker); the list below draws the menu */
+:where(html:is(.se-store, .se-community) .dselect_container) .dropcontainer:not(#se-none) {
+  border: 0;
+  background: none;
+  box-shadow: none;
 }
 
 /* The list: the theme's menu. A long one scrolls inside itself, so opening it never grows the

@@ -243,7 +243,7 @@
       : null;
 
     /* Stat tiles: the item count (following Steam's count), then from the store data how many
-       are on sale and coming soon. */
+       are on sale and coming soon, and what the priced ones cost now. */
     const tile = (label, part = '') => {
       const value = dom.el('span', { [ROLE]: `own-stat-value${part}` });
       const node = dom.el('div', { [ROLE]: 'own-stat', hidden: true }, [dom.el('span', { [ROLE]: 'own-label', text: label }), value]);
@@ -252,7 +252,11 @@
     const items = tile(t('Items'));
     const onSale = tile(t('On sale'), '-sale');
     const comingSoon = tile(t('Coming soon'));
-    const stats = $.owned(dom.el('div', { [ROLE]: 'own-stats' }, [items.node, onSale.node, comingSoon.node]));
+    const worth = tile(t('Total value'));
+    // What today's discounts take off it, under the figure
+    const worthSaved = dom.el('span', { [ROLE]: 'own-stat-note', hidden: true });
+    worth.node.append(worthSaved);
+    const stats = $.owned(dom.el('div', { [ROLE]: 'own-stats' }, [items.node, onSale.node, comingSoon.node, worth.node]));
 
     /* The column's "Display" head, over View and Sort, and Sort's own label. */
     const display = $.owned(dom.el('div', { [ROLE]: 'own-display', text: t('Display') }));
@@ -634,6 +638,10 @@
           dom.setText(comingSoon.value, String(data.comingSoon));
           onSale.node.hidden = false;
           comingSoon.node.hidden = false;
+          dom.setText(worth.value, data.value);
+          worth.node.hidden = !data.value;
+          dom.setText(worthSaved, data.saved ? t('{amount} off today', { amount: data.saved }) : '');
+          worthSaved.hidden = !data.saved;
           listTotal = data.total.toLocaleString();
           tagData = data.tags;
           if (grid && data.apps.length) {

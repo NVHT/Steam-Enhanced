@@ -8,15 +8,13 @@
  *  - a live countdown to the start (10:00 Pacific, when every Next Fest opens), then to the
  *    end while the fest runs ("Live now"); it is removed once the fest is over.
  * When it doesn't parse (another language, a new wording), Steam's line stays as it is.
- *
- * It also lines the reminder's pop-up up with the page's button (see "Reminder menu").
  */
 (() => {
   'use strict';
   const web = window.__seWeb;
 
   web.define((dom) => {
-    const { el, setText, setVar, scope, t } = dom;
+    const { el, setText, scope, t } = dom;
     const life = scope();
 
     const DATE_LINE = '.SaleOuterContainer .text_section .SaleTextCtn .SaveDate';
@@ -167,54 +165,8 @@
       }, 1000 - (Date.now() % 1000));
     };
 
-    /* ---------- Reminder menu ---------- */
-
-    /*
-     * "Set a reminder" opens a pop-up on <body> that starts with its own copy of the button,
-     * meant to cover the page's button exactly, with the menu under it. Steam places it from its
-     * stock button height, so with the theme's taller pill the copy lands below the real one. The
-     * pop-up is moved by the difference (--se-nf-menu-x / -y, read by nextfest/page.css),
-     * measured from where the copy is now, so it settles in one pass.
-     */
-    const MENU = '._8D33ZtA7ymg-';
-    const BUTTON = '.RemindMeWidget';
-
-    const alignMenu = () => {
-      const menu = [...document.querySelectorAll(MENU)].find((node) => node.querySelector(BUTTON));
-      const anchor = document.querySelector(`.SaleOuterContainer ${BUTTON}`);
-      if (!menu || !anchor) return;
-      const target = anchor.getBoundingClientRect();
-      const current = menu.querySelector(BUTTON).getBoundingClientRect();
-      if (!target.width || !current.width) return;
-      const dx = target.left + target.width / 2 - (current.left + current.width / 2);
-      const dy = target.top - current.top;
-      const x = parseFloat(menu.style.getPropertyValue('--se-nf-menu-x')) || 0;
-      const y = parseFloat(menu.style.getPropertyValue('--se-nf-menu-y')) || 0;
-      if (Math.abs(dx) > 0.5) setVar(menu, '--se-nf-menu-x', `${Math.round(x + dx)}px`);
-      if (Math.abs(dy) > 0.5) setVar(menu, '--se-nf-menu-y', `${Math.round(y + dy)}px`);
-    };
-    life.add(() => {
-      for (const menu of document.querySelectorAll(MENU)) {
-        menu.style.removeProperty('--se-nf-menu-x');
-        menu.style.removeProperty('--se-nf-menu-y');
-      }
-    });
-
-    const sync = () => {
-      attach();
-      alignMenu();
-    };
-
-    // Steam opens the pop-up with classes ("visible ready") and may restyle it as it settles;
-    // only the pop-up's own class/style changes matter.
-    life.observe(sync, {
-      attributes: ['class', 'style'],
-      filter: (record) => record.type !== 'attributes' || record.target.matches?.(MENU),
-    });
-    const align = dom.perFrame(alignMenu);
-    life.listen(window, 'resize', align);
-    life.add(align.cancel); // a resize's frame left over would put the menu's place back after destroy
-    sync();
+    life.observe(attach);
+    attach();
 
     return () => life.destroy();
   });

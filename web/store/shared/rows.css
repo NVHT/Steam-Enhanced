@@ -36,12 +36,14 @@ html.se-store-rows:not(#se-none) .title_grid .see_more_link > a * {
   line-height: inherit !important;
 }
 
-/* The chevron, on these and on New On Steam's "See more" links (explore/page.css) */
+/* The chevron, on these, on New On Steam's "See more" links (explore/page.css) and the store front
+   tabs' links (front/tabs.js) */
 :where(html.se-store-rows:not(#se-none)) [data-se-shelf-more]:not(#se-none):not(.se-none):not(.se-none):not(se-none):not(se-none)::after,
 :where(html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE-) a:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none)::after,
 :where(html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE-) button:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none)::after,
 :where(html.se-store-rows:not(#se-none) .title_grid .see_more_link) > a:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none)::after,
-html.se-store-explore:not(#se-none) :is(.home_block_footer, .bucket > h2 .right, [data-se-explore-tabs] :is(.tab_see_more, .see_more_link)) a::after {
+html.se-store-explore:not(#se-none) :is(.home_block_footer, .bucket > h2 .right, [data-se-explore-tabs] :is(.tab_see_more, .see_more_link)) a::after,
+html.se-store-front:not(#se-none) .se-tabs__more::after {
   content: "";
   flex: none;
   width: 14px;
@@ -57,7 +59,8 @@ html.se-store-explore:not(#se-none) :is(.home_block_footer, .bucket > h2 .right,
 :where(html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE-) a:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none):hover::after,
 :where(html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE-) button:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none):hover::after,
 :where(html.se-store-rows:not(#se-none) .title_grid .see_more_link) > a:not(#se-none):not(.se-none):not(.se-none):not(.se-none):not(se-none):hover::after,
-html.se-store-explore:not(#se-none) :is(.home_block_footer, .bucket > h2 .right, [data-se-explore-tabs] :is(.tab_see_more, .see_more_link)) a:hover::after {
+html.se-store-explore:not(#se-none) :is(.home_block_footer, .bucket > h2 .right, [data-se-explore-tabs] :is(.tab_see_more, .see_more_link)) a:hover::after,
+html.se-store-front:not(#se-none) .se-tabs__more:hover::after {
   transform: translateX(2px) rotate(-90deg);
 }
 
@@ -446,7 +449,7 @@ html.se-store-rows:not(#se-none) [data-se-tile] .curator_capsule_avatar {
   flex: none;
   width: 30px !important;
   height: 30px !important;
-  border-radius: 50%;
+  border-radius: var(--se-avatar-radius);
   box-shadow: 0 0 0 1px var(--se-hairline);
   object-fit: cover;
 }
@@ -589,7 +592,7 @@ html.se-store-rows:not(#se-none) [data-se-tile] .steam_curator_for_app {
   width: 26px !important;
   height: 26px !important;
   margin: 0 !important;
-  border-radius: 50%;
+  border-radius: var(--se-avatar-radius);
   overflow: hidden;
   box-shadow: 0 0 0 2px var(--se-glass-chip), var(--se-shadow-sm);
 }
@@ -602,39 +605,13 @@ html.se-store-rows:not(#se-none) [data-se-tile] .steam_curator_for_app_img {
   object-fit: cover;
 }
 
-/* "LIVE" badge: a glass chip with a pulsing red dot, top-left; the item flags' size and type
-   (shared/ui-flags.css), so a badge and a flag on one tile match. */
-/* !important: display, left, margin, padding, position, top can come inline from Steam's markup or
-   scripts */
+/* "LIVE" badge (its look: shared/ui-flags.css): top-left on a tile. */
+/* !important: left, position, top can come inline from Steam's markup or scripts */
 html.se-store-rows:not(#se-none) [data-se-tile] .broadcast_live_stream_icon {
   position: absolute !important;
   top: 10px !important;
   left: 10px !important;
   z-index: var(--se-z-over-steam);
-  display: inline-flex !important;
-  align-items: center;
-  gap: var(--se-space-2);
-  box-sizing: border-box;
-  height: var(--se-corner-h);
-  margin: 0 !important;
-  padding: 0 var(--se-space-3) !important;
-  background-image: none;
-  color: var(--se-white);
-  font-size: var(--se-fs-xs);
-  font-weight: 700;
-  letter-spacing: .06em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-html.se-store-rows:not(#se-none) [data-se-tile] .broadcast_live_stream_icon::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--se-live);
-  box-shadow: 0 0 8px var(--se-live);
-  animation: se-pulse var(--se-dur-pulse) var(--se-ease) infinite;
 }
 
 /* ---------- Item flags: "On wishlist", "In library", "In cart", "Ignored" ---------- */

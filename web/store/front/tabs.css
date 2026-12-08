@@ -143,37 +143,25 @@ html.se-store-front:not(#se-none) [data-se-tabs] .top_sellers_info:hover {
   opacity: 1;
 }
 
+/* The list's links: the shared buttons with a chevron (ui-buttons.css, rows.css), as "See More" on
+   the other rows; at the row's end */
 html.se-store-front:not(#se-none) .se-tabs__more {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--se-space-2);
-  height: var(--se-ctl);
-  margin-left: auto;
-  padding: 0 var(--se-space-4);
-  border-radius: var(--se-radius-control);
-  background: var(--se-surface-2);
-  box-shadow: var(--se-edge);
-  color: var(--se-text-muted);
-  font-size: var(--se-fs-base);
-  font-weight: 600;
-  text-decoration: none;
-  transition: color var(--se-dur), background-color var(--se-dur);
+  margin-left: auto !important; /* the shared button sets margin with it */
 }
 
+/* No link for this list: hidden. !important: the shared button sets display with it */
 html.se-store-front:not(#se-none) .se-tabs__more:not([href]) {
-  display: none;
+  display: none !important;
 }
 
-html.se-store-front:not(#se-none) .se-tabs__more:is(:hover, :focus-visible) {
-  background: var(--se-selected);
-  --se-text-faint: var(--se-text-muted);
-  --se-label-color: var(--se-text-muted);
-  --se-offline: var(--se-text-muted);
-  color: var(--se-white);
+/* The strip's second link beside it, 8px apart: the menu's 24px column gap less 16px.
+   !important: the shared button sets margin with it */
+html.se-store-front:not(#se-none) .se-tabs__more + .se-tabs__more {
+  margin-left: calc(var(--se-space-2) - var(--se-space-5)) !important;
 }
 
 
-/* The link moved up beside the tabs, so Steam's strip under the list goes. */
+/* Its links moved up beside the tabs (both, tabs.js), so Steam's strip under the list goes. */
 html.se-store-front:not(#se-none) [data-se-tabs][data-se-tabs-more] .home_tab_content .see_more_link,
 html.se-store-front:not(#se-none) [data-se-tabs][data-se-tabs-more] .home_tab_content .tab_see_more {
   display: none !important;
@@ -187,6 +175,9 @@ html.se-store-front:not(#se-none) [data-se-tabs][data-se-tabs-more] .home_tab_co
     grid-template-columns: minmax(0, 1fr) var(--se-tabs-spot-w);
     align-items: start;
     gap: var(--se-tabs-gap);
+    /* Steam gives the columns a min-height (825px, a store stylesheet the picker can't read): the
+       row stretched to it, the spotlight past the list's foot. The list sizes the row instead */
+    min-height: 0;
   }
 
   html.se-store-front:not(#se-none) [data-se-tabs-split] > :not([data-se-tabs-list], [data-se-tabs-spot]) {
@@ -200,7 +191,11 @@ html.se-store-front:not(#se-none) [data-se-tabs][data-se-tabs-more] .home_tab_co
     margin: 0 !important;
   }
 
-  /* The spotlight runs the list's full height; the badge and button are placed over it. */
+  /*
+   * The spotlight runs the list's full height, its foot level with the list's; the card, badge and
+   * button are placed over it (the card below), so its content adds nothing to the row the list
+   * sizes: taller content left the card below the list's foot. The screenshots give way instead.
+   */
   html.se-store-front:not(#se-none) [data-se-tabs-spot] {
     position: relative;
     align-self: stretch;
@@ -212,6 +207,11 @@ html.se-store-front:not(#se-none) [data-se-tabs][data-se-tabs-more] .home_tab_co
     margin: 0 !important;
     padding: 0 !important;
     background: none !important;
+  }
+
+  html.se-store-front:not(#se-none) [data-se-tabs-spot] > #tab_preview_container {
+    position: absolute;
+    inset: 0;
   }
 }
 
@@ -444,11 +444,13 @@ html.se-store-front:not(#se-none) #tab_preview_container .tab_preview {
   border-radius: 0;
 }
 
-/* The focused preview fills the card (and sets its height when the list is shorter); the others fade out stacked over it. */
+/* The focused preview fills the card, shrinking to it (its screenshot rows give way); the others fade
+   out stacked over it. */
 html.se-store-front:not(#se-none) #tab_preview_container .tab_preview.focus {
   position: relative;
   inset: auto !important;
   flex: 1 1 auto;
+  min-height: 0;
 }
 
 html.se-store-front:not(#se-none) #tab_preview_container .tab_preview > * {
@@ -657,7 +659,6 @@ html.se-store-front:not(#se-none) #tab_preview_container[data-se-tabs-idle] ~ .s
 @media (prefers-reduced-motion: reduce) {
   html.se-store-front:not(#se-none) [data-se-tabs] .tab_row_item,
   html.se-store-front:not(#se-none) [data-se-tabs] .home_tab_button,
-  html.se-store-front:not(#se-none) .se-tabs__more,
   html.se-store-front:not(#se-none) .se-tabs__view {
     transition: none;
   }
