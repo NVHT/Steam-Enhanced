@@ -326,7 +326,7 @@
         onFail: (_, lost) => {
           if (lost && reconnects < RECONNECTS) {
             reconnects += 1;
-            watch({ onFail, again: true });
+            watch({ streamer: streamers[chosen], onFail, again: true }); // the one picked, not the page's first
             return;
           }
           end();
@@ -361,7 +361,6 @@
       }
       showChat(chatShown());
       show({ hls: stream.hls, label: label(), sound: broadcastSound() }, onFail);
-
     };
 
     const nameOf = (one, at) => one.title || t('Broadcast {n}', { n: at + 1 });
@@ -425,10 +424,7 @@
       if (!streamers[0].title && name) streamers[0].title = name;
       fillPicker();
       await watchStreamer(0);
-
     };
-
-
 
     return {
       open,

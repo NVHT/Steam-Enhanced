@@ -657,8 +657,6 @@
       status: setStatus,
       hold,
       paused: () => video.paused,
-
-
       destroy() {
         unload();
         life.destroy();
