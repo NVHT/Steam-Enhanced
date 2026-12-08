@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.17**](#v1-7-17) | Dec 8, 2026 | The scroll-to-top ring follows the Corners setting |
 | [**1.7.16**](#v1-7-16) | Dec 7, 2026 | Community fixes: Add a Friend centred, achievement rows that fit |
 | [**1.7.15**](#v1-7-15) | Dec 7, 2026 | Fixes from your reports: Home's switching, settings windows, the emoji picker |
 | [**1.7.14**](#v1-7-14) | Dec 7, 2026 | The play bar's Copy stat drawn like the others, Steam's row gone |
@@ -58,17 +59,27 @@
 
 <br>
 
+<a name="v1-7-17"></a>
+
+## 1.7.17 · Dec 8, 2026
+
+> The scroll-to-top button's progress ring keeps to the button's shape with every Corners setting.
+
+**Store and Community**
+- **Scroll to top**: with Square or Sharp corners, the ring that shows how far down the page you are follows the button's edge instead of bulging past its corners. The library game page's button too.
+
+<br>
+
 <a name="v1-7-16"></a>
 
-## 1.7.16 · Dec 7, 2026
-
-> Two Community fixes from your reports: the Friends page's Add a Friend button is centred, and a friend's many achievements stay inside their card in the Activity feed.
+<details>
+<summary><b>1.7.16</b> · Dec 7, 2026 · Two Community fixes from your reports: the Friends page's Add a Friend button is centred, and a friend's many achievements stay inside their card in the Activity feed.</summary>
 
 **Community**
 - **Friends**: Add a Friend's label sits centred in its button.
 - **Activity**: a long row of unlocked achievements wraps onto more lines instead of running off the card.
 
-<br>
+</details>
 
 <a name="v1-7-15"></a>
 
