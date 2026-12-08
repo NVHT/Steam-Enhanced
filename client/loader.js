@@ -217,6 +217,9 @@
     ['tiers', 'client/shared/', ['achievement-tiers.css']],
     ['desktop', 'compat/achievement-manager/', ['achievement-manager.css', 'achievement-manager.js']],
     ['desktop', 'compat/steamgriddb/', ['steamgriddb.css', 'steamgriddb-browser.css', 'steamgriddb.js']],
+    // Easy SteamGrid: its SGDB buttons (Home's after library-home.css), their menus as the theme's,
+    // its picker window (a popup of its own)
+    ['desktop', 'compat/easy-steamgrid/', ['easy-steamgrid.css', 'easy-steamgrid.js']],
     ['desktop', 'compat/game-theme-song/', ['game-theme-song.css', 'game-theme-song.js']],
     // Game page and achievements
     ['main', 'client/game-page/', [
