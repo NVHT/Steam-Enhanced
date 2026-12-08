@@ -5,9 +5,12 @@
  * one you're in lit and filling (hltb-for-steam.js). The fill is the page's accent (the game's
  * colour); past the last stage, gold. No card, but with Section style on Cards
  * (options/library/sections-cards.css): it sits on the page like the description.
- * Hide the plugin widget once the theme card has data.
+ * The plugin's own widget is always hidden: the card is the theme's one view of its data, and a game
+ * HowLongToBeat doesn't know showed the widget's "--" placeholders over the art.
  */
-:is(#hltb-for-steam, #hltb-for-millennium)[data-se-copied] {
+/* !important: the plugin's widget sets its own display */
+#hltb-for-steam,
+#hltb-for-millennium {
   display: none !important;
 }
 

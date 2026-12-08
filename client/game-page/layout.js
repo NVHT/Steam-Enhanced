@@ -497,8 +497,6 @@
     live.hltb = integration.createCard({
       C,
       esc,
-      mark,
-      unmark,
       fromProps,
       appIdOf,
       appStore: SE.appStore,

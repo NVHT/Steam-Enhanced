@@ -6,7 +6,7 @@
   const STORE_PLUGIN = 'hltb-for-millennium';
   const WIDGET = `#${LOCAL_PLUGIN}, #${STORE_PLUGIN}`;
 
-  function createCard({ C, esc, mark, unmark, fromProps, appIdOf, appStore, own, drop, schedule }) {
+  function createCard({ C, esc, fromProps, appIdOf, appStore, own, drop, schedule }) {
     const STAT = `.${C.InPage} .${C.GameStat}`;
 
     function playtimeText(c) {
@@ -171,16 +171,11 @@
       })();
     }
 
-    function restoreWidget() {
-      for (const source of document.querySelectorAll(WIDGET)) unmark(source, 'data-se-copied');
-    }
-
     function placeHltb(c) {
       const appid = appIdOf(c);
       let card = c.querySelector(':scope > .se-hltb-card');
       if (!Number.isSafeInteger(appid) || appid <= 0) {
         drop(card);
-        restoreWidget();
         return;
       }
       const cached = hltbResults.get(appid);
@@ -200,7 +195,6 @@
       ].filter(([value]) => typeof value === 'number' && isFinite(value) && value > floor && (floor = value));
       if (!times.length) {
         drop(card);
-        restoreWidget();
         return;
       }
       const vals = times.map(([value]) => value);
@@ -224,7 +218,6 @@
         card.querySelectorAll('.se-hltb-stage').forEach((stage, i) => tips?.tip(stage, stageTip(times, vals, i), { bucket: tipBucket }));
       }
       if (card.parentElement !== c) c.appendChild(card);
-      for (const source of document.querySelectorAll(WIDGET)) mark(source, 'data-se-copied');
     }
 
     addEventListener('se-plugin-rpc-ready', schedule);
@@ -237,7 +230,6 @@
         hltbResults.clear();
         hltbRequests.clear();
         removeEventListener('se-plugin-rpc-ready', schedule);
-        restoreWidget();
       },
     };
   }
