@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.18**](#v1-7-18) | Dec 8, 2026 | The scroll-to-top ring follows a Corners change at once |
 | [**1.7.17**](#v1-7-17) | Dec 8, 2026 | The scroll-to-top ring follows the Corners setting |
 | [**1.7.16**](#v1-7-16) | Dec 7, 2026 | Community fixes: Add a Friend centred, achievement rows that fit |
 | [**1.7.15**](#v1-7-15) | Dec 7, 2026 | Fixes from your reports: Home's switching, settings windows, the emoji picker |
@@ -59,16 +60,26 @@
 
 <br>
 
+<a name="v1-7-18"></a>
+
+## 1.7.18 · Dec 8, 2026
+
+> The scroll-to-top ring now matches the Corners setting on every page, and changes the moment you pick another.
+
+**Store and Community**
+- **Scroll to top**: the ring keeps the button's corners on Store and Community pages, where it could keep the default ones, and follows a Corners change at once, without a reload or a scroll. The library game page's button too.
+
+<br>
+
 <a name="v1-7-17"></a>
 
-## 1.7.17 · Dec 8, 2026
-
-> The scroll-to-top button's progress ring keeps to the button's shape with every Corners setting.
+<details>
+<summary><b>1.7.17</b> · Dec 8, 2026 · The scroll-to-top button's progress ring keeps to the button's shape with every Corners setting.</summary>
 
 **Store and Community**
 - **Scroll to top**: with Square or Sharp corners, the ring that shows how far down the page you are follows the button's edge instead of bulging past its corners. The library game page's button too.
 
-<br>
+</details>
 
 <a name="v1-7-16"></a>
 
