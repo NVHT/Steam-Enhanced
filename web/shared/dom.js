@@ -260,6 +260,136 @@
     ].filter(Boolean))];
   };
 
+  /*
+   * A game's library logo in the page's language: from the app's PICS info
+   * (common.library_assets_full), which api.steamcmd.net serves publicly with open CORS. The
+   * Store's APIs list no logo, and the bare logo.png is missing or a past one for newer games.
+   * null: the game has none; undefined: the lookup failed (network, or no app info in the answer;
+   * not kept). Answers are kept in localStorage, a logo for a week, none for a day.
+   */
+  const APPINFO_URL = 'https://api.steamcmd.net/v1/info/';
+  const ASSET_BASE = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/';
+  // v2: v1 could hold "none" for a lookup that had failed
+  const LOGO_KEY = 'se-store-logo-v2';
+  const LOGO_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+  const LOGO_MISS_TTL_MS = 24 * 60 * 60 * 1000;
+  const pageLanguage = /(?:^|;\s*)Steam_Language=([a-z]+)/.exec(document.cookie)?.[1] ?? 'english';
+  try {
+    localStorage.removeItem('se-store-logo');
+  } catch { /* storage refused: the old answers stay, unused */ }
+  const pickLocalized = (map) => {
+    if (!map || typeof map !== 'object') return null;
+    return map[pageLanguage] ?? map.english ?? Object.values(map).find((value) => typeof value === 'string') ?? null;
+  };
+  const logoAnswers = () => {
+    try {
+      return JSON.parse(localStorage.getItem(LOGO_KEY)) || {};
+    } catch {
+      return {}; /* storage unreadable: looked up again */
+    }
+  };
+  const logoURL = async (appid) => {
+    const key = `${appid}-${pageLanguage}`;
+    const kept = logoAnswers()[key];
+    if (kept && Date.now() - kept.at < (kept.url ? LOGO_TTL_MS : LOGO_MISS_TTL_MS)) return kept.url;
+    let url;
+    try {
+      const response = await fetch(`${APPINFO_URL}${appid}`, { signal: AbortSignal.timeout(6000) });
+      if (!response.ok) return undefined;
+      // No app info for it (the service answered without it): a failure, not a game with no logo
+      const common = (await response.json())?.data?.[appid]?.common;
+      if (!common) return undefined;
+      const asset = common.library_assets_full?.library_logo;
+      const file = pickLocalized(asset?.image2x) ?? pickLocalized(asset?.image);
+      url = file ? `${ASSET_BASE}${appid}/${file}` : null;
+    } catch {
+      return undefined; /* network: not kept, asked again next time */
+    }
+    const answers = logoAnswers();
+    answers[key] = { url, at: Date.now() };
+    try {
+      localStorage.setItem(LOGO_KEY, JSON.stringify(answers));
+    } catch { /* storage refused: asked again next time */ }
+    return url;
+  };
+
+  /*
+   * A logo cut to its visible edges: many sit on a padded transparent canvas, which left what
+   * follows them far from their last mark. The shown image is read from its own fetched copy (an
+   * image loaded crossOrigin="anonymous" failed to load in Steam's browser, the slide falling back
+   * to its capsule), its edges found on a copy LOGO_READ px wide (an alpha read, a few ms), the
+   * visible part drawn at full size on a canvas and shown in the logo's place as a blob (the box
+   * takes the cut's shape; object-view-box clipped it instead). Resolves once the cut is in, or
+   * when there's nothing to cut or the copy can't be read (the logo kept whole). Callers skip their
+   * own load handling for the blob (isCroppedLogo).
+   */
+  const LOGO_READ = 256;
+  const LOGO_KEEP = 0.98; // a cut keeping more than this of both sides isn't worth a new image
+  const croppedLogos = new WeakMap(); // img → its blob URL, revoked when the next replaces it
+  const isCroppedLogo = (img) => img.src.startsWith('blob:');
+  const cropLogo = async (img) => {
+    if (isCroppedLogo(img) || !img.naturalWidth) return;
+    const shown = img.currentSrc || img.src;
+    let source;
+    try {
+      const response = await fetch(shown, { mode: 'cors', signal: AbortSignal.timeout(6000) });
+      if (!response.ok) return;
+      source = await createImageBitmap(await response.blob());
+    } catch {
+      return; /* no CORS answer, or not an image: the logo kept whole */
+    }
+    if ((img.currentSrc || img.src) !== shown) {
+      source.close();
+      return; // replaced while it was read
+    }
+    const nw = source.width;
+    const nh = source.height;
+    const w = LOGO_READ;
+    const h = Math.max(1, Math.round((w * nh) / nw));
+    const read = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true });
+    read.drawImage(source, 0, 0, w, h);
+    const data = read.getImageData(0, 0, w, h).data;
+    let top = h;
+    let bottom = -1;
+    let left = w;
+    let right = -1;
+    for (let y = 0; y < h; y += 1) {
+      for (let x = 0; x < w; x += 1) {
+        if (data[(y * w + x) * 4 + 3] <= 8) continue;
+        if (y < top) top = y;
+        bottom = y;
+        if (x < left) left = x;
+        if (x > right) right = x;
+      }
+    }
+    if (bottom < 0) {
+      source.close();
+      return;
+    }
+    // Back to the image's own pixels, a sample's width of margin each side for the faint edges
+    const sx = Math.max(0, Math.floor(((left - 1) * nw) / w));
+    const sy = Math.max(0, Math.floor(((top - 1) * nh) / h));
+    const sw = Math.min(nw, Math.ceil(((right + 2) * nw) / w)) - sx;
+    const sh = Math.min(nh, Math.ceil(((bottom + 2) * nh) / h)) - sy;
+    if (sw / nw > LOGO_KEEP && sh / nh > LOGO_KEEP) {
+      source.close();
+      return;
+    }
+    const cut = Object.assign(document.createElement('canvas'), { width: sw, height: sh });
+    cut.getContext('2d').drawImage(source, sx, sy, sw, sh, 0, 0, sw, sh);
+    source.close();
+    const blob = await new Promise((resolve) => cut.toBlob(resolve, 'image/png'));
+    if (!blob || (img.currentSrc || img.src) !== shown) return;
+    const before = croppedLogos.get(img);
+    const url = URL.createObjectURL(blob);
+    croppedLogos.set(img, url);
+    img.src = url;
+    try {
+      await img.decode();
+    } catch { /* replaced again before it decoded: the newer image stands */ }
+    if (before) URL.revokeObjectURL(before);
+  };
+
   const preload = (url) =>
     new Promise((resolve, reject) => {
       const img = new Image();
@@ -473,5 +603,5 @@
     };
   };
 
-  web.dom = { OWN, mark, unmark, setText, setVar, cssURL, slidePill, squash, el, isOwn, ready, copy, tagPrice, untagPrice, findDate, shortDay, artURLs, firstLoaded, observe, perFrame, afterLayout, scope, t: window.__seI18n.t };
+  web.dom = { OWN, mark, unmark, setText, setVar, cssURL, slidePill, squash, el, isOwn, ready, copy, tagPrice, untagPrice, findDate, shortDay, artURLs, logoURL, cropLogo, isCroppedLogo, firstLoaded, observe, perFrame, afterLayout, scope, t: window.__seI18n.t };
 })();

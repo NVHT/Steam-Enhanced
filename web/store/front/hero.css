@@ -335,21 +335,7 @@ html.se-cinema-on.se-takeover .has_takeover .home_page_gutter {
   display: block;
 }
 
-/* No logo: the store capsule (logo printed on it) as a framed tile. */
-.se-cinema__capsule {
-  display: none;
-  width: min(340px, 100%);
-  aspect-ratio: 616 / 353;
-  object-fit: cover;
-  border-radius: var(--se-radius-lg);
-  box-shadow: var(--se-shadow-md), 0 0 0 1px var(--se-hairline);
-}
-
-.se-cinema.has-capsule .se-cinema__capsule {
-  display: block;
-}
-
-/* No logo or capsule: the title, set large like a logo lockup (a div with the heading role:
+/* No logo: the title, set large like a logo lockup (a div with the heading role:
    hero.js, out of Steam's h2 rule) */
 .se-cinema__title {
   display: -webkit-box;
@@ -371,13 +357,12 @@ html.se-cinema-on.se-takeover .has_takeover .home_page_gutter {
   font-size: var(--se-fs-display);
 }
 
-/* Hidden while the logo/capsule lookup runs, so it doesn't flash. */
+/* Hidden while the logo lookup runs, so it doesn't flash. */
 .se-cinema.is-art-pending .se-cinema__title {
   opacity: 0;
 }
 
-/* With a logo or capsule the title stays for screen readers only. */
-.se-cinema.has-capsule .se-cinema__title,
+/* With a logo the title stays for screen readers only. */
 .se-cinema.has-logo .se-cinema__title,
 /* A promotion (hero.js is-promo): its art names it, so the title goes too */
 .se-cinema.is-promo .se-cinema__title {
