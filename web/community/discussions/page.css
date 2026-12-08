@@ -386,13 +386,24 @@ html.se-community-discussions .forum_op .authorline {
   margin: 0 0 var(--se-space-4) !important;
 }
 
-html.se-community-discussions .forum_op .commentthread_user_avatar {
+/* The author's name row over the date, at the avatar's side. Steam's header is now
+   .forum_op_avatar + .authorline.author_name_group (its name row, then the date): the header's
+   centring above centred both across the group's width, far from the avatar */
+html.se-community-discussions .forum_op .author_name_group {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--se-space-half);
+}
+
+html.se-community-discussions .forum_op .commentthread_user_avatar,
+html.se-community-discussions .forum_op .forum_op_avatar {
   flex: none;
   float: none !important;
   margin: 0 !important;
 }
 
-html.se-community-discussions .forum_op .commentthread_user_avatar img {
+html.se-community-discussions .forum_op .commentthread_user_avatar img,
+html.se-community-discussions .forum_op .forum_op_avatar img {
   width: 36px;
   height: 36px;
 }
@@ -408,7 +419,68 @@ html.se-community-discussions .forum_op .date {
   font: var(--se-type-small) !important;
 }
 
+/* The header's end holds its actions in the flow (Steam's .forum_comment_actions_ctn), not over
+   it as a reply's do: no room kept for them (ui-comments.css .commentthread_comment_author) */
+/* !important: that rule sets padding with !important */
+html.se-community-discussions .forum_op .forum_op_header {
+  padding-inline-end: 0 !important;
+}
+
+/*
+ * A post's actions (Quote, Award, the menu's trigger; Steam shows them on hover, forums.css):
+ * the theme's icon buttons, as a reply's Report (ui-comments.css), in place of Steam's images and
+ * dark tiles. Its menu's rows (Report this post…) keep Steam's look.
+ */
+html.se-community-discussions .forum_comment_actions_ctn {
+  align-items: center;
+  gap: var(--se-space-1);
+}
+
+html.se-community-discussions .forum_comment_actions_ctn .forum_comment_actions {
+  gap: var(--se-space-1);
+  margin: 0;
+}
+
+html.se-community-discussions .forum_comment_actions_ctn a.forum_comment_action {
+  --se-fca-icon: var(--se-icon-more);
+  display: inline-grid;
+  place-items: center;
+  width: var(--se-ctl-sm);
+  height: var(--se-ctl-sm);
+  margin: 0;
+  border-radius: var(--se-radius-control);
+  background: none;
+  color: var(--se-text-muted);
+  font-size: 0; /* Steam's &nbsp; around its image */
+  transition: background-color var(--se-dur), color var(--se-dur);
+}
+
+html.se-community-discussions .forum_comment_actions_ctn a.forum_comment_action[href*="ReplyToPost"] { --se-fca-icon: var(--se-icon-quote); }
+html.se-community-discussions .forum_comment_actions_ctn a.forum_comment_action[href*="AwardDialog"] { --se-fca-icon: var(--se-icon-badge); }
+
+html.se-community-discussions .forum_comment_actions_ctn a.forum_comment_action > * {
+  display: none;
+}
+
+html.se-community-discussions .forum_comment_actions_ctn a.forum_comment_action::before {
+  content: "";
+  width: var(--se-icon-md);
+  height: var(--se-icon-md);
+  background: currentColor;
+  -webkit-mask: var(--se-fca-icon) center / contain no-repeat;
+  mask: var(--se-fca-icon) center / contain no-repeat;
+}
+
+html.se-community-discussions .forum_comment_actions_ctn a.forum_comment_action:hover {
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  color: var(--se-text);
+}
+
 html.se-community-discussions .forum_op .content {
+  margin-inline-start: 0; /* Steam's 50 px (forums.css .forum_op .content): the topic's title has none here */
   color: var(--se-text) !important;
   font: var(--se-type-body-lg) !important;
   overflow-wrap: anywhere;
@@ -436,6 +508,25 @@ html.se-community-discussions .forum_op_footer {
 html.se-community-discussions .forumtopic_comments,
 html.se-community-discussions .commentthread_area:has(.forumtopic_comments) {
   background: none !important;
+}
+
+/* Each reply a card, as the opening post: the shared comment list's rows (ui-comments.css
+   .commentthread_comment, divided by a line) are a card's padding apart here */
+/* !important: that rule sets margin, padding, border-top, background with !important */
+html.se-community-discussions .forumtopic_comments .commentthread_comment {
+  margin: 0 0 var(--se-space-3) !important;
+  padding: var(--se-space-5) !important;
+  border-top: 0 !important;
+  border-radius: var(--se-card-radius);
+  background: var(--se-card-bg) !important;
+  box-shadow: var(--se-card-edge);
+}
+
+/* A reply's hover actions, inside its card's padding (ui-comments.css puts them on the row's
+   edge) */
+html.se-community-discussions .forumtopic_comments .commentthread_comment_actions {
+  top: var(--se-space-4);
+  right: var(--se-space-4);
 }
 
 html.se-community-discussions .commentthread_answer_bar,
