@@ -114,12 +114,13 @@ html.se-store:not(#se-none) .game_hover_box .friend_blocks_row img {
 
 html.se-store:not(#se-none) .game_hover_box .playerAvatar,
 html.se-store:not(#se-none) .game_hover_box .friend_block_holder {
-  border-radius: var(--se-radius-md);
+  border-radius: var(--se-avatar-shape, var(--se-radius-md));
   overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.se-store-rows:not(#se-none) [data-se-tile] .broadcast_live_stream_icon::before {
+  html.se-store-rows:not(#se-none) [data-se-tile] .broadcast_live_stream_icon::before,
+  html.se-store-curators:not(#se-none) .store_capsule > .broadcast_live_stream_icon::before {
     animation: none;
   }
 
@@ -206,7 +207,8 @@ html.se-store:not(#se-none) .tWdu3iqQbcE- .MqX-UEo7sDI- {
   line-height: 1.5;
 }
 
-/* Tags: Steam caps their row at 20px, which cut the second line off; every tag shows, wrapping */
+/* Tags: Steam caps their row at 20px, which cut a line of them in half (inside the Discovery Queue
+   its box cut the second line too): one whole line of tags, the rest hidden */
 html.se-store:not(#se-none) .tWdu3iqQbcE- .-I7YBQirCO0-,
 html.se-store:not(#se-none) .tWdu3iqQbcE- ._02Fcj6JP-KA- {
   max-height: none;
@@ -215,6 +217,8 @@ html.se-store:not(#se-none) .tWdu3iqQbcE- ._02Fcj6JP-KA- {
 
 html.se-store:not(#se-none) .tWdu3iqQbcE- ._02Fcj6JP-KA- {
   gap: var(--se-space-1);
+  max-height: var(--se-chip-h);
+  overflow: hidden;
 }
 
 html.se-store:not(#se-none) .tWdu3iqQbcE- .sWBwy-DWHc0- {

@@ -252,7 +252,7 @@ html.se-community-profile .playerAvatar.profile_header_size {
   width: var(--se-profile-avatar) !important;
   height: var(--se-profile-avatar) !important;
   padding: var(--se-space-1) !important;
-  border-radius: var(--se-radius-xl);
+  border-radius: var(--se-avatar-shape, var(--se-radius-xl));
   box-shadow: 0 0 0 5px var(--se-profile-card-solid), var(--se-shadow-md);
 }
 
@@ -274,7 +274,7 @@ html.se-community-profile .playerAvatar.profile_header_size .playerAvatarAutoSiz
 
 html.se-community-profile .playerAvatar.profile_header_size .playerAvatarAutoSizeInner img {
   object-fit: cover;
-  border-radius: calc(var(--se-radius-xl) - var(--se-radius-xs));
+  border-radius: var(--se-avatar-shape, calc(var(--se-radius-xl) - var(--se-radius-xs)));
 }
 
 /* Persona: name and status, real name and place, ID chips */

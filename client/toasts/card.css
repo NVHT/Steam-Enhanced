@@ -944,7 +944,7 @@ html[data-se-tst-hold] .se-tst-thumb[data-on]::after {
 }
 
 :is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions :is(.avatarHolder, .AvatarHolder, ._1_sHcxv9rQdANehiviVZR4) img:not([class*="AvatarFrame"]) {
-  border-radius: var(--se-radius-md) !important;
+  border-radius: var(--se-avatar-shape, var(--se-radius-md)) !important;
 }
 
 :is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions:not(img):has(:is(.online, .Online)),

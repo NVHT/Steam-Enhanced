@@ -64,7 +64,7 @@ html.se-community-edit-profile .profile_small_header_avatar img {
   display: block;
   width: 76px !important;
   height: 76px !important;
-  border-radius: var(--se-radius-lg);
+  border-radius: var(--se-avatar-shape, var(--se-radius-lg));
   box-shadow: 0 0 0 2px var(--se-bg), 0 0 0 4px var(--se-status-online);
 }
 

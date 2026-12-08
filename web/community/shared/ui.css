@@ -231,7 +231,7 @@ html.se-community-ui #profile_action_dropdown_link.focus::after {
    web/community/profile/page.css, web/community/shared/small-header.css) set background with !important */
 html.se-community-ui .playerAvatar {
   --se-status: var(--se-status-offline);
-  border-radius: var(--se-radius-sm);
+  border-radius: var(--se-avatar-shape, var(--se-radius-sm));
   background: var(--se-status) !important;
 }
 
@@ -245,7 +245,7 @@ html.se-community-ui .playerAvatar img:not(.profile_avatar_frame img) {
   box-sizing: border-box;
   padding: 0;
   border: 0;
-  border-radius: calc(var(--se-radius-sm) - 1px);
+  border-radius: calc(var(--se-avatar-shape, var(--se-radius-sm)) - 1px);
   background: none;
 }
 

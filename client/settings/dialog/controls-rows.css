@@ -283,12 +283,32 @@
   box-shadow: 0 0 0 2px var(--se-surface), 0 0 0 4px var(--se-online) !important;
 }
 
+/* Steam's 1px border and drop shadow on the picture (sp.css ._3h-QRJGxnVOIExtHD1R0f2) made it
+   73px in the 72px box and drew a line inside the ring: the picture fills the box, plain */
 ._3pvJGaTdYhMOK8Tq7hShp4 img,
 ._2Qyhcy1iiwhD1Mn6m4teKQ img {
+  box-sizing: border-box;
   width: 100% !important;
   height: 100% !important;
+  border: 0;
   border-radius: var(--se-avatar-radius) !important;
+  box-shadow: none;
   object-fit: cover;
+}
+
+/* The profile frame and Steam's status strip are left out, as on every theme avatar (the ring
+   shows the status) */
+._3pvJGaTdYhMOK8Tq7hShp4 .avatarFrame,
+._2Qyhcy1iiwhD1Mn6m4teKQ .avatarFrame,
+._3pvJGaTdYhMOK8Tq7hShp4 .X_mJE4BYV5StDPwZhSiAu /* avatarFrame */,
+._2Qyhcy1iiwhD1Mn6m4teKQ .X_mJE4BYV5StDPwZhSiAu /* avatarFrame */,
+._3pvJGaTdYhMOK8Tq7hShp4 .avatarStatus:not(#se-none),
+._2Qyhcy1iiwhD1Mn6m4teKQ .avatarStatus:not(#se-none),
+._3pvJGaTdYhMOK8Tq7hShp4 ._3xUpb5DWXPFNcHHIcv-9pe:not(#se-none) /* avatarStatus */,
+._2Qyhcy1iiwhD1Mn6m4teKQ ._3xUpb5DWXPFNcHHIcv-9pe:not(#se-none) /* avatarStatus */ {
+  /* !important: Steam's avatar module sets the frame's and the strip's display (the strip's at an
+     online holder's weight, so it carries an id's) */
+  display: none !important;
 }
 
 ._2neyMP841w6Hpbx1y_-nOs,

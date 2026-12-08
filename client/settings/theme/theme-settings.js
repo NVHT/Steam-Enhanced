@@ -54,7 +54,7 @@
 
   // Each setting's icon in its row's tile (a mask token, core/icons-*.css)
   const ICONS = {
-    font: 'typeface', 'game-colour': 'palette', contrast: 'contrast', corners: 'corner', glass: 'glass', backdrop: 'photo', 'backdrop-web': 'globe', popups: 'menu-shadow', 'menu-hints': 'list', 'rail-labels': 'rail-labels',
+    font: 'typeface', 'game-colour': 'palette', contrast: 'contrast', corners: 'corner', avatars: 'user', glass: 'glass', backdrop: 'photo', 'backdrop-web': 'globe', popups: 'menu-shadow', 'menu-hints': 'list', 'rail-labels': 'rail-labels',
     'game-art': 'photo', motion: 'motion', entrance: 'play', 'startup-background': 'startup-screen',
     spinner: 'refresh', 'game-list-width': 'view-expanded', 'dock-width': 'view-expanded', toasts: 'bell',
     'toasts-in-game': 'console', 'toast-style': 'view-compact', 'toast-position': 'move', overlay: 'tv',

@@ -103,7 +103,7 @@ html.se-community-ui .profile_small_header_avatar .playerAvatar {
   width: 76px !important;
   height: 76px !important;
   padding: 0 !important;
-  border-radius: var(--se-radius-lg);
+  border-radius: var(--se-avatar-shape, var(--se-radius-lg));
   background: none !important;
 }
 
@@ -111,7 +111,7 @@ html.se-community-ui .profile_small_header_avatar .playerAvatar > picture img {
   display: block;
   width: 76px !important;
   height: 76px !important;
-  border-radius: var(--se-radius-lg);
+  border-radius: var(--se-avatar-shape, var(--se-radius-lg));
   box-shadow: 0 0 0 2px var(--se-bg), 0 0 0 4px var(--se-hairline);
 }
 

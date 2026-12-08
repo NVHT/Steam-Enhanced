@@ -65,6 +65,15 @@
       def: 'default',
     },
     {
+      key: 'avatars', tab: 'Appearance', label: t('Avatars'), scope: 'both',
+      hint: t('The shape of profile pictures, web pages too.'),
+      values: [
+        opt('square', t('Square'), 'options/appearance/avatars-square.css'), opt('rounded', t('Rounded')),
+        opt('circle', t('Circle'), 'options/appearance/avatars-circle.css'),
+      ],
+      def: 'rounded',
+    },
+    {
       key: 'contrast', tab: 'Appearance', label: t('Contrast'), scope: 'both',
       hint: t('High: brighter secondary text and stronger lines.'),
       values: [opt('standard', t('Standard')), opt('high', t('High'), 'options/appearance/contrast-high.css')],

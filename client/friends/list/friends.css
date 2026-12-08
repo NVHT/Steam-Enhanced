@@ -74,7 +74,7 @@
 .friend .avatarHolder,
 .friend .avatarHolder .avatar,
 .friend .avatarHolder img {
-  border-radius: var(--se-radius-sm) !important;
+  border-radius: var(--se-avatar-shape, var(--se-radius-sm)) !important;
 }
 
 .friend .avatarHolder {
@@ -84,7 +84,7 @@
 /* Favorite friends at the top */
 .quickAccessFriends .friend .avatarHolder,
 .quickAccessFriends .friend .avatarHolder img {
-  border-radius: var(--se-radius-md) !important;
+  border-radius: var(--se-avatar-shape, var(--se-radius-md)) !important;
 }
 
 .quickAccessFriends .friend:hover {

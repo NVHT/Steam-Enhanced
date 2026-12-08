@@ -156,6 +156,10 @@
    * size keeps the same shape. Status rings follow it: 2 px gap, then a 2 px line.
    */
   --se-avatar-radius: 23%;
+  /* The Avatars setting's shape (options/appearance/avatars-*.css), for the avatars that keep a
+     corner of their own by default (a profile's header, the friends list): unset (initial), each
+     keeps its own (var(--se-avatar-shape, its corner)) */
+  --se-avatar-shape: initial;
   --se-control: var(--se-surface-2);
   --se-control-h: 34px;
   --se-control-h-sm: 28px;

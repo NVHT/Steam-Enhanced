@@ -243,7 +243,7 @@ html.se-community-discussions-home a.recent_game_discussion .playerAvatar {
   width: 40px !important;
   height: 40px !important;
   padding: 0 !important;
-  border-radius: var(--se-radius-sm);
+  border-radius: var(--se-avatar-shape, var(--se-radius-sm));
   background: var(--se-pill) !important;
   box-shadow: var(--se-shadow-sm);
   overflow: hidden;
