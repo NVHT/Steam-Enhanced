@@ -602,12 +602,29 @@
       values: [opt('on', t('On')), opt('off', t('Off'), 'options/overlay/playtime-off.css')],
     },
     {
-      key: 'web-sites', section: 'Sites', tab: 'Web pages', label: t('Themed sites'), type: 'multi',
-      hint: t("The sites the theme restyles; the rest look as Steam draws them, from their next page."),
+      // The page groups: each site loader's `groups` (web/store/loader.js, web/community/loader.js),
+      // read by core/core.js as a page loads
+      key: 'web-store', section: 'Sites', tab: 'Web pages', label: t('Store'), type: 'multi',
+      hint: t("The Store's pages the theme restyles; the rest look as Steam draws them, from their next page."),
       values: [
-        opt('store', t('Store')), opt('community', t('Community')), opt('help', t('Support')),
-        opt('checkout', t('Checkout')),
+        opt('front', t('Front page')), opt('games', t('Game pages')), opt('browse', t('Browse & search')),
+        opt('wishlist', t('Wishlist')), opt('account', t('Account & cart')), opt('events', t('Events & sales')),
+        opt('other', t('Other pages')),
       ],
+    },
+    {
+      key: 'web-community', section: 'Sites', tab: 'Web pages', label: t('Community'), type: 'multi',
+      hint: t("The Community's pages the theme restyles; the rest look as Steam draws them, from their next page."),
+      values: [
+        opt('profiles', t('Profiles')), opt('workshop', t('Workshop')), opt('market', t('Market & inventory')),
+        opt('discussions', t('Discussions & guides')), opt('hubs', t('Hubs & activity')), opt('groups', t('Groups')),
+        opt('other', t('Other pages')),
+      ],
+    },
+    {
+      key: 'web-others', section: 'Sites', tab: 'Web pages', label: t('Other sites'), type: 'multi',
+      hint: t('Support and Checkout, each restyled or as Steam draws it, from its next page.'),
+      values: [opt('help', t('Support')), opt('checkout', t('Checkout'))],
     },
     {
       key: 'page-width', section: 'Layout', scope: 'web', tab: 'Web pages', label: t('Page width'),

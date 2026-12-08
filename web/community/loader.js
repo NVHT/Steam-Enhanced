@@ -126,6 +126,20 @@
       trade: { test: isTrade, root: 'se-community-trade' },
       search: { test: isSearch, root: 'se-community-search' },
     },
+    // Web pages › Sites › Community (the schema's web-community choices): a page's group, the
+    // first holding one of its pages (so a hub's or group's forum is a discussion, a shared file a
+    // workshop page); anything else (search, DMCA…) is 'other'
+    groups: [
+      { key: 'discussions', pages: ['discussions', 'discussionsHome', 'guidesHome', 'hubGuides'] },
+      { key: 'workshop', pages: ['workshop', 'sharedFile'] },
+      { key: 'market', pages: ['market', 'inventory', 'trades', 'trade'] },
+      { key: 'groups', pages: ['groups'] },
+      {
+        key: 'profiles',
+        pages: ['profile', 'editProfile', 'friends', 'games', 'badges', 'achievements', 'media', 'review', 'activitySettings'],
+      },
+      { key: 'hubs', pages: ['hub', 'home', 'activity'] },
+    ],
     files: [
       { css: 'shared/ui.css', on: ['ui'] },
       { css: 'shared/ui-comments.css', on: ['ui'] },

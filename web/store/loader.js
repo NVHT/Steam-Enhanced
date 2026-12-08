@@ -105,6 +105,19 @@
       parental: { test: (path) => /^\/parental(?:\/[\w-]+)?\/?$/i.test(path), root: 'se-store-parental' },
       rows: { test: (path) => isFront(path) || isExplore(path), root: 'se-store-rows' },
     },
+    // Web pages › Sites › Store (the schema's web-store choices): a page's group, the first
+    // holding one of its pages; anything else (About, the survey, legal pages…) is 'other'
+    groups: [
+      { key: 'front', pages: ['front'] },
+      { key: 'games', pages: ['app', 'package', 'agecheck', 'itemstore'] },
+      { key: 'wishlist', pages: ['wishlist'] },
+      { key: 'account', pages: ['cart', 'account', 'giftcards'] },
+      { key: 'events', pages: ['nextfest', 'awards', 'awardsArchive', 'replay'], test: (path) => /^\/sale\//i.test(path) },
+      {
+        key: 'browse',
+        pages: ['explore', 'charts', 'search', 'curators', 'creator', 'recommender', 'labs', 'calendar', 'news', 'communityrecs', 'reviews', 'points'],
+      },
+    ],
     files: [
       { css: 'shared/layout.css' },
       { css: 'shared/ui.css' },

@@ -59,8 +59,23 @@
   const read = () => {
     if (cached) return cached;
     const saved = run(() => JSON.parse(localStorage.getItem(KEY)));
-    return (cached = saved && typeof saved === 'object' ? saved : {});
+    return (cached = fromSites(saved && typeof saved === 'object' ? saved : {}));
   };
+
+  // Themed sites was one choice per site ('web-sites': store, community, help, checkout): a site
+  // left off becomes its page groups all off. Kept as such from the next write.
+  const WEB_KEYS = ['web-store', 'web-community', 'web-others'];
+  function fromSites(saved) {
+    const sites = saved.values?.['web-sites'];
+    if (!Array.isArray(sites)) return saved;
+    const values = { ...saved.values };
+    delete values['web-sites'];
+    if (!sites.includes('store')) values['web-store'] = [];
+    if (!sites.includes('community')) values['web-community'] = [];
+    const others = sites.filter((site) => site === 'help' || site === 'checkout');
+    if (others.length < 2) values['web-others'] = others;
+    return { ...saved, values };
+  }
 
   const get = (key) => {
     const item = byKey.get(key);
@@ -187,7 +202,7 @@
   const forWeb = () => {
     const saved = read();
     return JSON.stringify({
-      values: Array.isArray(saved.values?.['web-sites']) ? { 'web-sites': saved.values['web-sites'] } : {},
+      values: Object.fromEntries(WEB_KEYS.filter((key) => Array.isArray(saved.values?.[key])).map((key) => [key, saved.values[key]])),
       web: Array.isArray(saved.web) ? saved.web : [],
       vars: saved.vars || null,
     });
@@ -295,8 +310,8 @@
         const choice = item.from && item.values.find((c) => c.from === old.conditions?.[item.from]);
         if (choice) values[item.key] = choice.v;
       }
-      // "Web pages: Steam's own" was every site; Themed sites has none on
-      if (old.conditions?.['Web pages'] === "Steam's own") values['web-sites'] = [];
+      // "Web pages: Steam's own" was every site; the sites' pages all off
+      if (old.conditions?.['Web pages'] === "Steam's own") for (const key of WEB_KEYS) values[key] = [];
       // A changed accent: Custom, the theme's own colours with it
       if (HEX.test(old.accent || '') && old.accent.toLowerCase() !== PRESETS[0].colors.accent) {
         values.palette = 'custom';

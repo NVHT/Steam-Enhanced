@@ -141,17 +141,27 @@
   }
 
   /*
-   * "Themed sites" (client/shared/settings/settings.js): a site turned off is left as Steam draws it, the
-   * theme out of the page entirely but for options/web/restyle-off.css, which gives Steam's font
-   * back (core/font.css reaches every web view). Applies as a page loads.
+   * Web pages › Sites (client/shared/settings/settings-schema.js): a Store or Community page whose
+   * group is off (Front page, Game pages…: the site loader's `groups`, known once it has loaded),
+   * or Support or Checkout turned off, is left as Steam draws it, the theme out of the page
+   * entirely but for options/web/restyle-off.css, which gives Steam's font back (core/font.css
+   * reaches every web view). Decided as a page loads.
    */
   const SITE_KEYS = { __seStore: 'store', __seCommunity: 'community', __seHelp: 'help', __seCheckout: 'checkout' };
-  const themed = readSettings().values?.['web-sites'];
-  if (Array.isArray(themed) && !themed.includes(SITE_KEYS[site.global])) {
+  const siteKey = SITE_KEYS[site.global];
+  const webValues = readSettings().values ?? {};
+  const isOn = (key, choice) => !Array.isArray(webValues[key]) || webValues[key].includes(choice);
+  // A copy kept before the client moved Themed sites to page groups (one choice per site)
+  const legacySites = webValues['web-sites'];
+  const leavePlain = () => {
     const plain = document.createElement('link');
     plain.rel = 'stylesheet';
     plain.href = new URL('../options/web/restyle-off.css', coreSrc).href;
     (document.head ?? document.documentElement).append(plain);
+  };
+  const groupKey = siteKey === 'store' || siteKey === 'community' ? `web-${siteKey}` : null;
+  if ((Array.isArray(legacySites) && !legacySites.includes(siteKey)) || (!groupKey && !isOn('web-others', siteKey))) {
+    leavePlain();
     return;
   }
 
@@ -216,7 +226,16 @@
     // The theme's words in the page's language (core/i18n.js) are in before any page script runs
     Promise.all([add('i18n.js'), add(SITE_LOADER), add(loader)])
       .then(() => window.__seI18n?.ready)
-      .then(() => window.__seWeb.start(site.global))
+      .then(() => {
+        const group = groupKey && window.__seWeb.groupOf(location.pathname);
+        if (group && !isOn(groupKey, group)) {
+          document.getElementById('se-guard')?.remove();
+          leavePlain();
+          reveal();
+          return;
+        }
+        window.__seWeb.start(site.global);
+      })
       .catch((error) => {
         console.error('[Steam Enhanced] site loader failed:', error);
         reveal();

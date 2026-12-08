@@ -69,7 +69,7 @@
     'toast-time': 'clock', 'toast-queue': 'list', 'stage-position': 'move', 'toast-ach-art': 'photo',
     'toast-hover': 'pause', 'overlay-open': 'open-on', 'overlay-ach-tab': 'badge', 'overlay-panels': 'grid',
     'overlay-views': 'rail', 'overlay-clock': 'clock', 'overlay-playtime': 'activity',
-    'web-sites': 'globe', 'page-width': 'view-expanded',
+    'web-store': 'store', 'web-community': 'community', 'web-others': 'globe', 'page-width': 'view-expanded',
     'store-section-style': 'cards-row',
     'game-sections': 'grid', 'play-bar-style': 'play', 'play-button': 'palette', 'section-style': 'cards-row', 'game-list-icons': 'list-icons', 'dim-uninstalled': 'drive-download', 'cover-chips': 'check-circle', 'cover-chips-show': 'eye', 'cover-friends': 'friends', 'deck-badge-show': 'deck', 'release-chips': 'sparkle', 'rarity-tiers': 'badge', 'logo-place': 'move',
     'collection-header': 'fold', 'collection-art': 'motion', 'ach-rows': 'trophy', 'downloads-style': 'cards-row',
@@ -107,7 +107,14 @@
     },
     'overlay-panels': { achievements: 'badge', friends: 'friends', screenshots: 'photo', guides: 'workshop', news: 'news' },
     'overlay-views': { remote: 'broadcast', notes: 'edit', controller: 'console', browser: 'globe' },
-    'web-sites': { store: 'store', community: 'community', help: 'help', checkout: 'cart' },
+    'web-store': {
+      front: 'home', games: 'games', browse: 'compass', wishlist: 'heart', account: 'wallet', events: 'tag', other: 'more',
+    },
+    'web-community': {
+      profiles: 'user', workshop: 'workshop', market: 'inventory', discussions: 'bubble', hubs: 'activity', groups: 'group',
+      other: 'more',
+    },
+    'web-others': { help: 'help', checkout: 'cart' },
   };
 
   /*

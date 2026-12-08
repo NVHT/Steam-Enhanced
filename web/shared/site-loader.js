@@ -74,6 +74,7 @@
    *   global: string,                                         window property for destroy()
    *   common: 'lite' | 'full',                                the common files (COMMON)
    *   pages: Record<string, { test: (path: string) => boolean, root: string | null }>,
+   *   groups?: { key: string, pages: string[], test?: (path: string) => boolean }[],  Web pages › Sites (groupOf)
    *   files: { css?: string, js?: string, on?: string[] }[],  in cascade and run order
    * }} config
    */
@@ -261,6 +262,17 @@
     /** The site's config (web/<site>/loader.js); its URL is the base its files resolve against. */
     configure(options) {
       config = { ...options, base: document.currentScript?.src };
+    },
+    /**
+     * The page group a path belongs to (the config's `groups`, in order: the first holding one of
+     * the path's pages, or whose own test matches; 'other' when none), null for a site without
+     * groups. core/core.js leaves a page of a group turned off as Steam draws it.
+     */
+    groupOf(path) {
+      if (!config?.groups) return null;
+      const matched = Object.keys(config.pages).filter((page) => config.pages[page].test(path));
+      const group = config.groups.find((entry) => entry.pages.some((page) => matched.includes(page)) || entry.test?.(path));
+      return group?.key ?? 'other';
     },
     /** core/core.js, once the config has run: `global` is where destroy() goes. */
     start(global) {
