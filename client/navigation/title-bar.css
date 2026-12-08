@@ -510,16 +510,13 @@ html body.se-header-actions-ready .se-list-brand {
   pointer-events: none;
 }
 
-/* The mark is an icon: neutral duotone in the rail icons' grey, white while the button is
-   hovered or its menu is open (the lockup ignores the pointer, so the button's state is read) */
+/* The mark in its own colours, as Theme settings' header has it (client/settings/theme/
+   theme-settings.css .se-ts-mark) */
 .se-list-brand-mark {
-  flex: 0 0 22px;
-  width: 22px;
-  height: 22px;
-  background: var(--se-text-muted);
-  transition: background-color var(--se-dur) var(--se-ease);
-  -webkit-mask: var(--se-brand-icon) center / contain no-repeat;
-  mask: var(--se-brand-icon) center / contain no-repeat;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  background: var(--se-brand-mark) center / contain no-repeat;
 }
 
 .se-list-brand-text {
@@ -530,8 +527,7 @@ html body.se-header-actions-ready .se-list-brand {
 }
 
 .se-list-brand-word em {
-  font-style: normal;
-  color: var(--se-accent);
+  font-style: normal; /* one colour, as Theme settings' header */
 }
 
 /* The list's total ("4,409"): a quiet number under the wordmark, only while the list shows */
@@ -573,12 +569,4 @@ html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo .se-native-header-but
   display: none !important;
 }
 
-html body.se-header-actions-ready:has(.se-native-header-button[data-se-icon="steam"]:is(:hover, [data-se-menu-open])) .se-list-brand-mark {
-  background: var(--se-text-strong);
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .se-list-brand-mark {
-    transition: none;
-  }
-}

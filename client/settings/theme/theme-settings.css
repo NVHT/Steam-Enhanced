@@ -36,12 +36,13 @@
   padding: 0 var(--se-space-2);
 }
 
+/* The mark on its own, the tile's size (it draws its own disc: on a tinted square it showed as
+   a disc inside a square) */
 .se-ts-mark {
   flex: none;
   width: var(--se-tile);
   height: var(--se-tile);
-  border-radius: var(--se-radius-ml);
-  background: var(--se-brand-mark) center / 70% no-repeat, var(--se-accent-surface);
+  background: var(--se-brand-mark) center / contain no-repeat;
 }
 
 .se-ts-name {
