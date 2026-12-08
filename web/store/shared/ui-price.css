@@ -76,15 +76,17 @@ html.se-store:not(#se-none):not(#se-hidden) .se-cinema__price[hidden] {
   display: none !important;
 }
 
-/* With a discount badge: the badge sits --se-price-pct-inset in from the chip's edge. */
+/* With a discount badge: the badge sits --se-price-pct-inset in from the chip's edge. The badge
+   is one of the chip's own children in every widget (the chip lays them out in a row): the
+   :has() looks there only, not through every price's whole tree on each restyle of the page */
 /* !important: another rule in this file sets padding-inline-start with !important */
-:where(html.se-store:not(#se-none)) [data-se-price]:not(#se-none):not(#se-none):not(.se-none):not(se-none):has(:is(.discount_pct, :is(.pnC74wQYjms-, .rsMD9WnTopA-), :is(.nw-DtQ670Sc-, .hPiY1A-1izA-), .KY4Cd9W1L6Q-, [data-se-price-pct], .se-cinema__pct)),
-:where(html.se-store:not(#se-none)) .se-cinema__price:not(#se-none):not(#se-none):not(.se-none):not(se-none):has(:is(.discount_pct, :is(.pnC74wQYjms-, .rsMD9WnTopA-), :is(.nw-DtQ670Sc-, .hPiY1A-1izA-), .KY4Cd9W1L6Q-, [data-se-price-pct], .se-cinema__pct)),
-:where(html.se-store:not(#se-none) [data-se-nav="panel"]) .dkW-v-f4lTw-:not(#se-none):not(#se-none):not(.se-none):not(se-none):has(:is(.discount_pct, :is(.pnC74wQYjms-, .rsMD9WnTopA-), :is(.nw-DtQ670Sc-, .hPiY1A-1izA-), .KY4Cd9W1L6Q-, [data-se-price-pct], .se-cinema__pct)),
-:where(html.se-store:not(#se-none) [data-se-nav="panel"]) .Cj7J5QHbL-0-:not(#se-none):not(#se-none):not(.se-none):not(se-none):has(:is(.discount_pct, :is(.pnC74wQYjms-, .rsMD9WnTopA-), :is(.nw-DtQ670Sc-, .hPiY1A-1izA-), .KY4Cd9W1L6Q-, [data-se-price-pct], .se-cinema__pct)),
-:where(html.se-store:not(#se-none) :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-)) .dkW-v-f4lTw-:not(#se-none):not(#se-none):not(.se-none):not(se-none):has(:is(.discount_pct, :is(.pnC74wQYjms-, .rsMD9WnTopA-), :is(.nw-DtQ670Sc-, .hPiY1A-1izA-), .KY4Cd9W1L6Q-, [data-se-price-pct], .se-cinema__pct)),
-:where(html.se-store:not(#se-none) :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-)) .Cj7J5QHbL-0-:not(#se-none):not(#se-none):not(.se-none):not(se-none):has(:is(.discount_pct, :is(.pnC74wQYjms-, .rsMD9WnTopA-), :is(.nw-DtQ670Sc-, .hPiY1A-1izA-), .KY4Cd9W1L6Q-, [data-se-price-pct], .se-cinema__pct)),
-html.se-store:not(#se-none) :is(#module_discounts_and_events .cV6I71ujCms- > *):has(:is(.discount_pct, :is(.pnC74wQYjms-, .rsMD9WnTopA-), :is(.nw-DtQ670Sc-, .hPiY1A-1izA-), .KY4Cd9W1L6Q-, [data-se-price-pct], .se-cinema__pct)) {
+:where(html.se-store:not(#se-none)) [data-se-price]:not(#se-none):not(#se-none):not(.se-none):not(se-none):has(> :is(.discount_pct, :is(.pnC74wQYjms-, .rsMD9WnTopA-), :is(.nw-DtQ670Sc-, .hPiY1A-1izA-), .KY4Cd9W1L6Q-, [data-se-price-pct], .se-cinema__pct)),
+:where(html.se-store:not(#se-none)) .se-cinema__price:not(#se-none):not(#se-none):not(.se-none):not(se-none):has(> :is(.discount_pct, :is(.pnC74wQYjms-, .rsMD9WnTopA-), :is(.nw-DtQ670Sc-, .hPiY1A-1izA-), .KY4Cd9W1L6Q-, [data-se-price-pct], .se-cinema__pct)),
+:where(html.se-store:not(#se-none) [data-se-nav="panel"]) .dkW-v-f4lTw-:not(#se-none):not(#se-none):not(.se-none):not(se-none):has(> :is(.discount_pct, :is(.pnC74wQYjms-, .rsMD9WnTopA-), :is(.nw-DtQ670Sc-, .hPiY1A-1izA-), .KY4Cd9W1L6Q-, [data-se-price-pct], .se-cinema__pct)),
+:where(html.se-store:not(#se-none) [data-se-nav="panel"]) .Cj7J5QHbL-0-:not(#se-none):not(#se-none):not(.se-none):not(se-none):has(> :is(.discount_pct, :is(.pnC74wQYjms-, .rsMD9WnTopA-), :is(.nw-DtQ670Sc-, .hPiY1A-1izA-), .KY4Cd9W1L6Q-, [data-se-price-pct], .se-cinema__pct)),
+:where(html.se-store:not(#se-none) :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-)) .dkW-v-f4lTw-:not(#se-none):not(#se-none):not(.se-none):not(se-none):has(> :is(.discount_pct, :is(.pnC74wQYjms-, .rsMD9WnTopA-), :is(.nw-DtQ670Sc-, .hPiY1A-1izA-), .KY4Cd9W1L6Q-, [data-se-price-pct], .se-cinema__pct)),
+:where(html.se-store:not(#se-none) :is(.O2jUvAs3OiU-, .SdFPqnbn0yI-)) .Cj7J5QHbL-0-:not(#se-none):not(#se-none):not(.se-none):not(se-none):has(> :is(.discount_pct, :is(.pnC74wQYjms-, .rsMD9WnTopA-), :is(.nw-DtQ670Sc-, .hPiY1A-1izA-), .KY4Cd9W1L6Q-, [data-se-price-pct], .se-cinema__pct)),
+html.se-store:not(#se-none) :is(#module_discounts_and_events .cV6I71ujCms- > *):has(> :is(.discount_pct, :is(.pnC74wQYjms-, .rsMD9WnTopA-), :is(.nw-DtQ670Sc-, .hPiY1A-1izA-), .KY4Cd9W1L6Q-, [data-se-price-pct], .se-cinema__pct)) {
   padding-inline-start: var(--se-price-pct-inset) !important;
 }
 
