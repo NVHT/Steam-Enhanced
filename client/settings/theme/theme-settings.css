@@ -774,3 +774,33 @@
 .se-ts-pick[aria-checked="true"] .se-ts-pick-name {
   color: var(--se-text-strong);
 }
+
+/* ---------- Overlay and Page (Theme settings open in, theme-settings.js) ----------
+ * In the main window: Overlay, a box in Steam's dialog frame, the window's size shrunk to fit a
+ * small client; Page, a panel over Steam's page area (its inset measured from the content frame;
+ * beside the rail until then), the page's top corners, no shadow, Steam not dimmed. The settings
+ * fill the box, which draws the close button Millennium's overlay does (millennium-window.css).
+ */
+.se-ts-box {
+  position: relative;
+  overflow: hidden;
+  background: var(--se-bg);
+}
+
+.se-ts-box[data-se-ts-how="overlay"] {
+  width: min(1120px, calc(100vw - 2 * var(--se-space-7)));
+  height: min(820px, calc(100vh - 2 * var(--se-space-7)));
+  border-radius: var(--se-radius-xl);
+  box-shadow: var(--se-shadow-pop);
+}
+
+.se-ts-box[data-se-ts-how="page"] {
+  position: fixed;
+  inset: var(--se-rail-bar, 48px) 0 0 var(--se-rail-width, 60px);
+  z-index: var(--se-z-dropdown);
+  border-radius: var(--se-radius-lg) var(--se-radius-lg) 0 0;
+}
+
+.se-ts-box > .se-ts {
+  height: 100%; /* the box's, not the popup window's under its title bar */
+}

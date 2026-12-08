@@ -8,9 +8,11 @@
  * defaults by a button of two presses.
  *
  * Opened from the rail's Settings menu (client/header/header-actions.js) through
- * window.__seThemeSettings.open(). The popup is Steam's own popup modal (Steam's React and modal
- * manager, from client/settings/millennium/millennium-window.js), drawn from this window; the
- * look is theme-settings.css, which the popup's loader gives it (desktop windows).
+ * window.__seThemeSettings.open(), where Theme settings open in (Millennium tab,
+ * `theme-settings-open`) says: Window, Steam's own popup modal (Steam's React and modal manager,
+ * from client/settings/millennium/millennium-window.js), drawn from this window; Overlay, a theme
+ * dialog over the client (that file's themeDialog); Page, a panel over Steam's page area, beside
+ * the rail, as the Library Manager's Page. The look is theme-settings.css (desktop windows).
  */
 ((SE) => {
   window.__seThemeSettings?.destroy();
@@ -54,6 +56,7 @@
 
   // Each setting's icon in its row's tile (a mask token, core/icons-*.css)
   const ICONS = {
+    'theme-settings-open': 'sliders',
     font: 'typeface', 'game-colour': 'palette', contrast: 'contrast', corners: 'corner', avatars: 'user', glass: 'glass', backdrop: 'photo', 'backdrop-web': 'globe', popups: 'menu-shadow', 'menu-hints': 'list', 'rail-labels': 'rail-labels',
     'game-art': 'photo', motion: 'motion', entrance: 'play', 'startup-background': 'startup-screen',
     spinner: 'refresh', 'game-list-width': 'view-expanded', 'dock-width': 'view-expanded', toasts: 'bell',
@@ -716,7 +719,109 @@
   // Already open, maybe behind another window or minimized: raised (millennium-window.js)
   const raise = (win) => window.__seMillenniumWindow?.raise?.(win);
 
+  const how = () => {
+    const chosen = SE.settings?.get('theme-settings-open');
+    return chosen === 'overlay' || chosen === 'page' ? chosen : 'window';
+  };
+
+  /* ---------- Overlay and Page: in the main window ---------- */
+
+  let here = null; // the one open here: { close(), dialog (Overlay) or box (Page) }
+
+  // The box both draw: the settings, and the close button Millennium's overlay draws
+  // (.se-mill-overlay-close, millennium-window.css). Returns its destroy.
+  function fillBox(box, chosen, close) {
+    box.classList.add('se-ts-box');
+    box.dataset.seTsHow = chosen;
+    const host = document.createElement('div');
+    host.className = 'se-ts';
+    const shut = document.createElement('button');
+    shut.type = 'button';
+    shut.className = 'se-mill-overlay-close';
+    shut.title = t('Close');
+    shut.setAttribute('aria-label', t('Close'));
+    shut.addEventListener('click', close);
+    box.append(host, shut);
+    const unmount = mount(host);
+    return () => {
+      unmount();
+      host.remove();
+      shut.remove();
+    };
+  }
+
+  function openOverlay() {
+    let destroyBox = null;
+    const dialog = window.__seMillenniumWindow?.themeDialog?.('se-ts-box', (box, close) => {
+      destroyBox = fillBox(box, 'overlay', close);
+      return () => {
+        destroyBox?.();
+        if (here?.dialog === dialog) here = null;
+      };
+    });
+    if (!dialog) return false;
+    here = { dialog, close: () => dialog.close() };
+    return true;
+  }
+
+  /*
+   * Page: a panel over Steam's page area (its content frame, right of the game list when that
+   * shows), measured as it opens and as the window resizes; beside the rail until then. Esc or a
+   * click outside it (the rail, the title bar) closes it, as the Library Manager's Page.
+   */
+  function openPage() {
+    const box = document.createElement('div');
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'false');
+    box.setAttribute('aria-label', TITLE);
+    let measure = null;
+    const place = () => {
+      measure?.cancel();
+      const frame = document.querySelector(`.${SE.C.ContentFrame}`);
+      if (!frame) return;
+      const list = frame.querySelector(`.${SE.C.LeftListSizableContainer}`);
+      measure = SE.rectsOf(list ? [frame, list] : [frame], ([f, l]) => {
+        measure = null;
+        const left = l?.width > 0 ? l.right : f.left;
+        box.style.inset = `${f.top}px ${innerWidth - f.right}px ${innerHeight - f.bottom}px ${left}px`;
+      });
+    };
+    const close = () => {
+      if (here?.box !== box) return;
+      here = null;
+      measure?.cancel();
+      removeEventListener('resize', place);
+      document.removeEventListener('pointerdown', onOutside, true);
+      document.removeEventListener('keydown', onKey, true);
+      destroyBox();
+      box.remove();
+    };
+    const onOutside = (event) => {
+      // A popup it opened (the picker, a settings menu: .se-placed) is still inside it
+      if (!box.contains(event.target) && !event.target.closest?.('.se-placed')) close();
+    };
+    const onKey = (event) => {
+      if (event.key === 'Escape' && !event.defaultPrevented && box.contains(document.activeElement)) close();
+    };
+    const destroyBox = fillBox(box, 'page', close);
+    document.body.append(box);
+    here = { box, close };
+    place();
+    addEventListener('resize', place);
+    document.addEventListener('pointerdown', onOutside, true);
+    document.addEventListener('keydown', onKey, true);
+    box.querySelector('input')?.focus();
+    return true;
+  }
+
+  // A place chosen while it's open (from these very settings) applies from the next open
   function open() {
+    const chosen = how();
+    if (here) {
+      here.box?.querySelector('input')?.focus();
+      return true;
+    }
+    if (chosen !== 'window' && SE.settings && (chosen === 'page' ? openPage() : openOverlay())) return true;
     if (popup && view?.doc) {
       raise(view.doc.defaultView);
       return true;
@@ -769,6 +874,8 @@
   window.__seThemeSettings = {
     open,
     destroy() {
+      here?.close();
+      here = null;
       view?.destroy();
       run(() => popup?.Close());
       popup = null;

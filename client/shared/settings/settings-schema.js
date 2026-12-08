@@ -642,6 +642,12 @@
       def: 'cards',
     },
     {
+      // client/settings/theme/theme-settings.js
+      key: 'theme-settings-open', tab: 'Millennium', label: t('Theme settings open in'),
+      hint: t('Window: a window of its own. Overlay: a dialog over the client. Page: filling the main window beside the rail.'),
+      values: [opt('window', t('Window')), opt('overlay', t('Overlay')), opt('page', t('Page'))],
+    },
+    {
       key: 'millennium-open', tab: 'Millennium', label: t('Settings open in'),
       hint: t('Window: a window of its own. Overlay: a dialog over the client. Page: inside the main window, as Millennium does.'),
       values: [opt('window', t('Window')), opt('overlay', t('Overlay')), opt('page', t('Page'))],
