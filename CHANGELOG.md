@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.19**](#v1-7-19) | Dec 8, 2026 | Live broadcasts on game pages, an Avatars setting, new Store pages, a lighter client |
 | [**1.7.18**](#v1-7-18) | Dec 8, 2026 | The scroll-to-top ring follows a Corners change at once |
 | [**1.7.17**](#v1-7-17) | Dec 8, 2026 | The scroll-to-top ring follows the Corners setting |
 | [**1.7.16**](#v1-7-16) | Dec 7, 2026 | Community fixes: Add a Friend centred, achievement rows that fit |
@@ -60,16 +61,36 @@
 
 <br>
 
+<a name="v1-7-19"></a>
+
+## 1.7.19 · Dec 8, 2026
+
+> Watch a game's live broadcast right on its Store page, pick the shape of profile pictures, and find more of the Store in the theme's look. The client also does less work opening menus and game page panels.
+
+**Store**
+- **Live broadcasts**: the LIVE chip on a game page plays the stream in the theme's viewer, with its chat beside it, Share and Pop out, picture-in-picture and a stats panel; with several streamers, a dropdown picks one. Steam's own player takes over when a stream can't play here.
+- **New pages**: the News Hub, the Points Shop, The Community Recommends and the Discovery Queue page and its window now have the theme's look, and so does Steam's Set a reminder menu.
+- **Plugins**: Augmented Steam's and Achievement Guide's parts on the wishlist and Augmented Steam's on the purchase box use the theme's controls.
+
+**Appearance**
+- **Avatars**: a new setting (Theme settings › Appearance) makes profile pictures Square, Rounded or Circle, in the client and on web pages.
+- **The mark**: the title bar's and Theme settings' logo shows in its own colours.
+
+**Client**
+- **Faster**: opening a menu, Steam rebuilding its menus and opening a game's achievements panel no longer make the window lay itself out again for nothing.
+- **Fixes**: Mark as private's In your library line has the Library icon; the emoticon picker's "from" line is in your language.
+
+<br>
+
 <a name="v1-7-18"></a>
 
-## 1.7.18 · Dec 8, 2026
-
-> The scroll-to-top ring now matches the Corners setting on every page, and changes the moment you pick another.
+<details>
+<summary><b>1.7.18</b> · Dec 8, 2026 · The scroll-to-top ring now matches the Corners setting on every page, and changes the moment you pick another.</summary>
 
 **Store and Community**
 - **Scroll to top**: the ring keeps the button's corners on Store and Community pages, where it could keep the default ones, and follows a Corners change at once, without a reload or a scroll. The library game page's button too.
 
-<br>
+</details>
 
 <a name="v1-7-17"></a>
 
