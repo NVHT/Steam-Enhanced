@@ -22,10 +22,6 @@
 
 /* ---------- Header ---------- */
 
-html.se-store-account-history:not(#se-none) .page_header_ctn .breadcrumb_current_page {
-  color: var(--se-text-dim);
-}
-
 html.se-store-account-history:not(#se-none) .wallet_history_click_hint {
   display: flex;
   align-items: center;

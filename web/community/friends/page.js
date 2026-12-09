@@ -4,8 +4,8 @@
  *
  *   - Search: each tab's search box is the shared search field (web/shared/search-field.css).
  *     Steam loads a tab's content in place, so each new box is tagged as it arrives.
- *   - Nav: the left column marked as a nav (data-se-nav), so its rows keep no link underline on
- *     hover (web/shared/base.css underlines every other text link).
+ *   - Nav: the left column marked as a nav (data-se-nav), so its rows keep their own hover
+ *     (web/shared/base.css brightens every other text link).
  */
 (() => {
   'use strict';

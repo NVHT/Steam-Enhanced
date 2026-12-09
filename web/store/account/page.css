@@ -60,9 +60,9 @@ html.se-store-account:not(#se-none) .page_header_ctn .breadcrumbs {
   padding: 0 !important;
 }
 
-/* The current page's name: a .pageheader span on some pages, which Steam sets as a title */
-html.se-store-account:not(#se-none) .page_header_ctn .breadcrumbs .pageheader,
-html.se-store-account:not(#se-none) .page_header_ctn .breadcrumbs .breadcrumb_current_page {
+/* The current page's name on some pages: a .pageheader span, which Steam sets as a title (the
+   others' .breadcrumb_current_page is the trail's chip, web/shared/base.css) */
+html.se-store-account:not(#se-none) .page_header_ctn .breadcrumbs .pageheader {
   margin: 0 !important;
   padding: 0 !important;
   background: none !important;

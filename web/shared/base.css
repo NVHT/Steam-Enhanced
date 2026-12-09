@@ -63,8 +63,9 @@ html:is(.se-store, .se-community, .se-help, .se-checkout):not(#se-none) [tabinde
 
 /* ---------- Breadcrumbs ----------
  * Steam's trail above a page's title (.breadcrumbs; .forum_breadcrumbs on discussions), one look
- * on every site: small faint text, the links a step brighter and white on hover, the current page
- * between. Pages keep only their own spacing. Two designs of their own are left out: the glass
+ * on every site: small faint text, the links a step brighter and white on hover, a chevron between
+ * them (where Steam wraps its ">": Community and Support; the Store writes it as bare text, kept),
+ * the current page a chip at the end. Pages keep only their own spacing. Two designs of their own are left out: the glass
  * pills over the app page's hero (web/store/app/hero.css) and the trail under a guide's header
  * card (web/community/guide/page.css).
  * !important: Steam's own rules (store, community and help CSS) set color, font and
@@ -72,6 +73,12 @@ html:is(.se-store, .se-community, .se-help, .se-checkout):not(#se-none) [tabinde
  */
 html:is(.se-store, .se-community, .se-help, .se-checkout):not(.se-app-hero-on, #se-none) .breadcrumbs:not(.sharedfiles_item_page_header + .breadcrumbs),
 html:is(.se-store, .se-community, .se-help, .se-checkout):not(.se-app-hero-on, #se-none) .forum_breadcrumbs:not(.sharedfiles_item_page_header + .breadcrumbs) {
+  /* One row, its parts centred on it a gap apart (Steam's spaces around its ">" were uneven).
+     The links take the trail's font (below), so their words and the chip's sit on one line */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--se-space-1) var(--se-space-2);
   color: var(--se-text-faint) !important;
   font: var(--se-type-small) !important;
   letter-spacing: .02em;
@@ -85,8 +92,17 @@ html:is(.se-store, .se-community, .se-help, .se-checkout):not(.se-app-hero-on, #
 
 html:is(.se-store, .se-community, .se-help, .se-checkout):not(.se-app-hero-on, #se-none) :is(.breadcrumbs, .forum_breadcrumbs):not(.sharedfiles_item_page_header + .breadcrumbs) a {
   color: var(--se-text-muted) !important;
+  font: inherit !important; /* Steam's forums.css gives the links a font of their own (12px) */
   text-decoration: none !important;
   transition: color var(--se-dur);
+}
+
+/* The links' box spacing: a forum's came to 8px over and 12px under (a rule of Steam's the
+   inspector can't read), setting their words 2px over the row's middle, the chevrons' and the
+   chip's. :not(#se-none) for an id's weight over it */
+html:is(.se-store, .se-community, .se-help, .se-checkout):not(.se-app-hero-on, #se-none) :is(.breadcrumbs, .forum_breadcrumbs):not(.sharedfiles_item_page_header + .breadcrumbs) a:not(#se-none) {
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 html:is(.se-store, .se-community, .se-help, .se-checkout):not(.se-app-hero-on, #se-none) :is(.breadcrumbs, .forum_breadcrumbs):not(.sharedfiles_item_page_header + .breadcrumbs) a:hover {
@@ -94,23 +110,39 @@ html:is(.se-store, .se-community, .se-help, .se-checkout):not(.se-app-hero-on, #
 }
 
 html:is(.se-store, .se-community, .se-help, .se-checkout):not(.se-app-hero-on, #se-none) :is(.breadcrumbs, .forum_breadcrumbs):not(.sharedfiles_item_page_header + .breadcrumbs) .breadcrumb_current_page {
-  color: var(--se-text-dim) !important;
+  display: inline-block;
+  padding: var(--se-space-half) var(--se-space-2);
+  border-radius: var(--se-radius-control);
+  background: var(--se-chip-bg);
+  color: var(--se-text) !important;
+}
+
+/* !important: Steam's own rules (community and help CSS) set color, font, margin, padding */
+html:is(.se-store, .se-community, .se-help, .se-checkout):not(.se-app-hero-on, #se-none) :is(.breadcrumbs, .forum_breadcrumbs):not(.sharedfiles_item_page_header + .breadcrumbs) .breadcrumb_separator {
+  display: inline-block;
+  width: var(--se-icon-xs);
+  height: var(--se-icon-xs);
+  margin: 0 !important;
+  padding: 0 !important;
+  background: currentColor;
+  color: var(--se-text-faint) !important;
+  font-size: 0 !important;
+  -webkit-mask: var(--se-icon-chevron) center / contain no-repeat;
+  mask: var(--se-icon-chevron) center / contain no-repeat;
+  rotate: -90deg; /* core's chevron points down */
 }
 
 /* ---------- Text links ----------
- * Every text link on the theme's sites hovers as the client's do (client/game-page/achievements.css
- * .se-ach-view): its words bright, underlined 3px below, on hover and keyboard focus. A text link
+ * Every text link on the theme's sites hovers bright, on hover and keyboard focus. A text link
  * is an <a> holding no picture or block (not a cover, a row or a card) and not dressed as a button,
  * tab, tag, chip, pill or menu item (by its class or role), nor the review score's pill, nor one
  * of Steam's links the theme draws as a chip or button (a game page's link bar, "See all
  * languages", Points Shop's View all, the Deck block's Learn more, Accessibility Features'
  * chips), nor a
  * bar's link (the site's header, the store bar, breadcrumbs), which keep their own hover.
- * !important: Steam's and the theme's own link colours and no-underline rules on each page. */
+ * !important: Steam's and the theme's own link colours on each page. */
 html:is(.se-store, .se-community, .se-help, .se-checkout):not(#se-none) a[href]:not([class*="btn"], [class*="button"], [class*="tab"], [class*="tag"], [class*="chip"], [class*="pill"], [class*="menu"], [role="button"], [role="tab"], [role="menuitem"], .se-review, .linkbar, .all_languages, .communitylink_achivement_plusmore, [data-featuretarget="deck-verified-results"] a, [data-featuretarget="store-sidebar-accessibility-info"] a, :has(img, svg, picture, video, canvas, div, ul)):not(nav a, header a, #global_header a, #store_nav_area a, [data-se-nav] a, .breadcrumbs a):is(:hover, :focus-visible) {
   color: var(--se-text-strong) !important;
-  text-decoration: underline !important;
-  text-underline-offset: 3px;
 }
 
 /* ---------- Footer ----------
