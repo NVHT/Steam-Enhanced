@@ -327,7 +327,7 @@ html.se-community-hub #AppHubCards .apphub_CardCommentCount:not(.se-none)::befor
   mask: var(--se-icon-thumb) center / contain no-repeat;
 }
 
-html.se-community-hub #AppHubCards .apphub_CardCommentCount::before {
+html.se-community-hub #AppHubCards .apphub_CardCommentCount:not(.se-none)::before {
   -webkit-mask-image: var(--se-icon-bubble);
   mask-image: var(--se-icon-bubble);
 }

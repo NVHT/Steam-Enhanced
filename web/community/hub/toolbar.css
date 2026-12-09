@@ -186,6 +186,27 @@ html.se-community-hub .se-hub-sort__chip:active {
   transform: scale(var(--se-press-scale));
 }
 
+/* The Screenshots tab's search (the shared field, hub/page.js): Steam's frame goes, at the row's
+   end and height */
+html.se-community-hub .se-hub-toolbar .appHubSearchContainer {
+  --se-search-h: var(--se-hub-toolbar-h);
+  flex: 0 1 260px;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+html.se-community-hub .se-hub-toolbar .appHubSearchTextForm {
+  display: flex;
+}
+
+html.se-community-hub .se-hub-toolbar .appHubSearchContainer input[data-se-search] {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
 /* The period dropdown beside the chips sizes to its choice */
 html.se-community-hub .se-hub-toolbar .se-select {
   flex: none;

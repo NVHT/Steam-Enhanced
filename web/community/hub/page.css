@@ -771,6 +771,9 @@ html.se-community-hub .apphub_MostPopularLink {
   place-items: center;
   width: var(--se-icon-glyph);
   height: var(--se-icon-glyph);
+  /* Steam's apphub_home.css pads and floats it in the filter bar, stretching the circle */
+  float: none;
+  padding: 0;
   border-radius: 50%;
   background: var(--se-pill);
   box-shadow: var(--se-edge-glass);

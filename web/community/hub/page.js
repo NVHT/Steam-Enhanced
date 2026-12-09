@@ -518,6 +518,15 @@
           // Out of Steam's wrapper (its own spacing) into the row, after the dropdowns
           if (link.parentElement !== block) $.move(link, block);
         }
+        // The Screenshots tab's "?" (what Most Popular means) out of any wrapper of Steam's, in
+        // place; its search, the shared field, last in the row
+        for (const help of block.querySelectorAll('.apphub_MostPopularLink')) {
+          if (help.parentElement !== block) $.move(help, block, [...block.children].find((node) => node.contains(help)));
+        }
+        const search = block.querySelector('.appHubSearchContainer');
+        if (search && search !== block.lastElementChild) $.move(search, block);
+        const input = search?.querySelector('input[type="text"], input:not([type])');
+        if (input) $.search(input, search, search.querySelector('input[type="image"], [type="submit"]'));
       }
     });
 
