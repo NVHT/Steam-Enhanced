@@ -1,7 +1,8 @@
 /*
  * Store front and the explore lists: the content rows below the hero ("Recommended Based on
  * the Games You Play", "Top Played on Steam Deck", "Your Wishlist", New On Steam's bucket rows
- * and the like).
+ * and the like); a game page's rows at its foot (part of an event, more from its developer,
+ * more like it).
  *
  * Their markup mixes classic store classes with hashed React ones that change with each store
  * build. Instead of chasing those names, each row is found by its shape (a heading followed by
@@ -15,7 +16,7 @@
  * Tags:
  *   data-se-shelf="bare|panel"  the row; "panel" when Steam gave it a backdrop
  *   data-se-shelf-head          heading row        data-se-shelf-title  the heading
- *   data-se-shelf-more          its buttons        data-se-shelf-panel  Steam's backdrop
+ *   data-se-shelf-more          its buttons ("toggle": Follow)  data-se-shelf-panel  Steam's backdrop
  *   data-se-slot                one carousel item  data-se-tile         the link in it
  *   data-se-tile-art            the capsule art    data-se-price-bar    the strip under it
  *   data-se-price               the price widget (dom.tagPrice)
@@ -31,7 +32,9 @@
     const life = scope();
     const isFront = document.documentElement.classList.contains('se-store-front');
 
-    const ROOT = '.home_page_body_ctn';
+    // The front page's and Explore's content, else a game page's rows at its foot (the first the
+    // page has)
+    const ROOT = '.home_page_body_ctn, .related_items_ctn';
     // Rows the theme styles elsewhere (front/hero.css, front/sections.css) or that aren't shelves.
     const SKIP = [
       '#home_maincap_v7',
@@ -45,11 +48,15 @@
       '[data-se-nav]', // store bar and its menus (shared/nav.css)
       '[data-se-explore-feature]', // explore lists' header capsules (explore/page.css)
       '#footer',
+      // A game page's event block: tagged by its own shape (tagEvents)
+      '[data-featuretarget="store-sale-crosspromo"]',
     ].join(', ');
     // Item containers: React and classic carousels, the classic Wishlist / DLC four-packs, and
     // New On Steam's price-band grids and bucket rows ("New Top Sellers", "Under $10"...).
     const CAROUSEL = '.carousel__slider, .carousel_container, .home_discount_games_ctn, .home_specials_grid, .bucket > * > .bucket_contents';
-    const HEADING = 'h2, h3, [role="heading"], .home_section_title, .home_page_content_title, .SaleSectionHeader';
+    // A game page's rows title theirs in hashed classes: "More from <developer>" (its link), "More
+    // like <game>"
+    const HEADING = 'h2, h3, [role="heading"], .home_section_title, .home_page_content_title, .SaleSectionHeader, .Krp0-2CSDfw- > a, .ZNuS9-eoo7g-';
     // Steam renders an empty .discount_block for games with no price yet (upcoming); never a chip.
     const PRICE = '.dkW-v-f4lTw-, .StoreSalePriceWidgetContainer, .discount_block:not(.empty)';
     const ARROW = {
@@ -61,8 +68,10 @@
     const BY_CLASS = '.community_recommendations_by_steam_labs_ctn, .content_hub_carousel_ctn';
     const MAX_CLIMB = 8;
     // A row never climbs past its module: one .home_pagecontent_ctn on the front page; New On
-    // Steam's classic sections are .home_ctn blocks.
-    const MODULE = isFront ? '.home_pagecontent_ctn' : '.home_pagecontent_ctn, .home_ctn';
+    // Steam's classic sections are .home_ctn blocks; a game page's rows, its React blocks
+    // ([data-featuretarget]): a row never takes the next one's title
+    const isApp = document.documentElement.classList.contains('se-store-app');
+    const MODULE = isFront ? '.home_pagecontent_ctn' : isApp ? '[data-featuretarget]' : '.home_pagecontent_ctn, .home_ctn';
 
     /*
      * No endless "more content" below the last row: the page ends at the footer. home.js
@@ -107,6 +116,20 @@
       let row = heading;
       while (row.parentElement && row.parentElement !== shelf) row = row.parentElement;
       return row.contains(carousel) ? heading.parentElement : row;
+    };
+
+    /*
+     * The price strip tagged, and Steam's bottom bar around it (.CapsuleBottomBar, a black strip
+     * under the art): data-se-tile-foot takes it out of the layout (rows.css), so the art fills
+     * the tile and the price rides its corner; anything else in the bar (a wide tile's wishlist
+     * star) data-se-tile-extra, on the opposite corner.
+     */
+    const markPriceBar = (bar) => {
+      mark(bar, 'data-se-price-bar');
+      const foot = bar.parentElement;
+      if (!foot?.matches('.CapsuleBottomBar')) return;
+      mark(foot, 'data-se-tile-foot');
+      for (const extra of foot.children) if (extra !== bar) mark(extra, 'data-se-tile-extra');
     };
 
     /* React carousels: one .carousel__slide per item; classic ones and four-packs: see below. */
@@ -164,7 +187,7 @@
           // (server-rendered markup, not React's) so it rides the art's corner like the others.
           life.move(price, art); // destroy() puts it back
         } else if (bar && bar !== tile && bar !== slot && !bar.contains(img)) {
-          mark(bar, 'data-se-price-bar');
+          markPriceBar(bar);
         }
       }
       return pairs;
@@ -202,8 +225,11 @@
         const head = headRowOf(shelf, heading, carousel);
         mark(head, 'data-se-shelf-head');
         mark(heading, 'data-se-shelf-title');
-        for (const button of head.querySelectorAll('a[href], button')) {
-          if (!heading.contains(button)) mark(button, 'data-se-shelf-more');
+        // Its buttons: links and buttons, and Steam's Follow (a div); not a link around a picture (a
+        // developer's avatar beside the title)
+        for (const button of head.querySelectorAll('a[href], button, .FollowButton')) {
+          if (heading.contains(button) || button.querySelector('img')) continue;
+          mark(button, 'data-se-shelf-more', button.matches('.FollowButton') ? 'toggle' : '');
         }
         shelves.push({ carousel, shelf, head });
       }
@@ -243,9 +269,56 @@
     };
 
     const root = () => document.querySelector(ROOT) ?? document.body;
+    /*
+     * A game page's event block ("<game> is part of an event"): its own layout (the event's name
+     * and dates, Explore event, its banner, three games in a grid), no carousel. Tagged as a
+     * shelf by Steam's stable class names: the heading its title, the event's panel its panel,
+     * Explore event its button, each game a slot with its tile, art and price strip, the banner
+     * data-se-event-banner, Steam's blurred backdrop data-se-event-backdrop (rows.css).
+     */
+    const EVENT = '[data-featuretarget="store-sale-crosspromo"]';
+    const tagEvents = () => {
+      if (!isApp) return;
+      for (const block of document.querySelectorAll(EVENT)) {
+        const title = block.querySelector('.SaleSectionHeader');
+        const panel = block.querySelector('.SaleSectionForCustomCSS');
+        const grid = panel?.querySelector('.SaleSectionContainer');
+        if (!title || !panel || !grid) continue;
+        mark(block, 'data-se-shelf', 'panel');
+        mark(title.closest('.SaleSectionLabelCtn') ?? title, 'data-se-shelf-head');
+        mark(title, 'data-se-shelf-title');
+        mark(panel, 'data-se-shelf-panel');
+        // Steam's blurred copies of the banner behind the panel (the child whose children carry
+        // inline background images): the card's own ground instead
+        const backdrop = [...panel.children].find((child) => child.querySelector(':scope > [style*="background-image"]'));
+        if (backdrop) mark(backdrop, 'data-se-event-backdrop');
+        // Its links outside the games: the banner (a picture), the event's name when it links,
+        // then Explore event, always last
+        const links = [...panel.querySelectorAll('a[href]')].filter((link) => !grid.contains(link));
+        const banner = links.find((link) => link.querySelector('img'));
+        if (banner) mark(banner, 'data-se-event-banner');
+        const words = links.filter((link) => link !== banner);
+        if (words.length) mark(words[words.length - 1], 'data-se-shelf-more');
+        for (const slot of grid.children) {
+          const tile = slot.querySelector('a[href]');
+          if (!tile) continue;
+          mark(slot, 'data-se-slot');
+          mark(tile, 'data-se-tile');
+          const art = tile.querySelector('.CapsuleImageCtn');
+          if (art) mark(art, 'data-se-tile-art');
+          // The price's own wrapper is its strip, as on the front page's React tiles (tagShelves)
+          const price = tile.querySelector('.StoreSalePriceWidgetContainer');
+          if (!price) continue;
+          tagPrice(price);
+          if (price.parentElement !== tile) markPriceBar(price.parentElement);
+        }
+      }
+    };
+
     const scanAll = () => {
       const container = root();
       if (container) tagShelves(container.querySelectorAll(CAROUSEL));
+      tagEvents();
     };
 
     /*
@@ -274,6 +347,7 @@
       const added = records.flatMap((record) => [...record.addedNodes]).filter((node) => container?.contains(node));
       tagShelves(carouselsIn(added));
       if (isFront && added.length) tagEventChips();
+      if (isApp && added.length) tagEvents();
     });
     dom.ready().then(() => {
       if (!life.alive) return;
@@ -286,7 +360,7 @@
     const ATTRS = [
       'data-se-shelf', 'data-se-shelf-head', 'data-se-shelf-title', 'data-se-shelf-more', 'data-se-shelf-panel',
       'data-se-slot', 'data-se-tile-fill', 'data-se-tile', 'data-se-tile-art', 'data-se-price-bar', 'data-se-arrow', 'data-se-pips',
-      'data-se-upto', 'data-se-upto-label',
+      'data-se-upto', 'data-se-upto-label', 'data-se-event-banner', 'data-se-event-backdrop', 'data-se-tile-foot', 'data-se-tile-extra',
     ];
 
     return () => {

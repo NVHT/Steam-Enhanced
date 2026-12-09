@@ -598,55 +598,11 @@ html.se-cinema-on.se-takeover .has_takeover .home_page_gutter {
 }
 
 .se-cinema__wish {
-  --se-cinema-heart: var(--se-icon-heart);
-  display: grid;
-  place-items: center;
-  width: var(--se-cinema-buy-h);
-  height: var(--se-cinema-buy-h);
-  padding: 0;
-  border: 0;
-  border-radius: var(--se-radius-md);
-  background: var(--se-surface-2);
-  box-shadow: var(--se-edge);
-  color: var(--se-text-dim);
-  cursor: pointer;
-  transition: transform var(--se-dur) var(--se-ease);
+  --se-wish-size: var(--se-cinema-buy-h); /* its look: shared/ui.css's wishlist heart */
 }
 
 .se-cinema__wish[hidden] {
   display: none;
-}
-
-/* The theme's duotone heart; solid once wishlisted. */
-.se-cinema__wish::before {
-  content: "";
-  width: var(--se-tile-icon);
-  height: var(--se-tile-icon);
-  background: currentColor;
-  -webkit-mask: var(--se-cinema-heart) center / contain no-repeat;
-  mask: var(--se-cinema-heart) center / contain no-repeat;
-}
-
-.se-cinema__wish[aria-pressed="true"] {
-  --se-cinema-heart: var(--se-icon-heart-fill);
-}
-
-/* Hover previews what the button does: the wishlist pink. */
-.se-cinema__wish:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--se-wish) 14%, var(--se-surface-2));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-wish) 35%, transparent);
-  color: var(--se-wish);
-}
-
-.se-cinema__wish:active {
-  transform: scale(var(--se-press-scale));
-}
-
-/* Wishlisted: pink heart on a pink-tinted tile, so the state reads without hovering. */
-.se-cinema__wish[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--se-wish) 18%, var(--se-surface-2));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-wish) 40%, transparent);
-  color: var(--se-wish);
 }
 
 .se-cinema__wish:disabled {
