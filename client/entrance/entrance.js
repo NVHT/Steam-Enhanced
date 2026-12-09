@@ -165,8 +165,9 @@
   };
   markBox();
   // The columns as the window will have them, at the frame's scale of it (entrance.css insets the
-  // frame 80 design px each side, 70 top and bottom), and the board's height; a smaller window than
-  // last time holds the board to the share of it Home does, about (board.js boardShare)
+  // frame 80 design px each side, 70 top and bottom), and the board's height: Home's, scaled from
+  // the window it was kept in to this one (board.js keepDrawn), and held to the share of it Home
+  // gives the board, about (board.js boardShare)
   const FRAME_SIDES = 160;
   const FRAME_ENDS = 140;
   const BOARD_MOST = (board?.share || 0.32) + 0.03;
@@ -177,7 +178,8 @@
     SE.attr(frame, 'data-dock', dock);
     const u = Math.min(innerWidth / 1920, innerHeight / 1080);
     SE.cssVar(el, '--ent-scale', (1 - (FRAME_SIDES * u) / innerWidth).toFixed(4));
-    const tall = board && Math.min(board.height, innerHeight * BOARD_MOST) * (1 - (FRAME_ENDS * u) / innerHeight);
+    const height = board && (board.win > 0 ? (board.height * innerHeight) / board.win : board.height);
+    const tall = board && Math.min(height, innerHeight * BOARD_MOST) * (1 - (FRAME_ENDS * u) / innerHeight);
     SE.cssVar(el, '--se-wf-board-h', board ? `${tall.toFixed(1)}px` : null);
   };
   // One read, then the writes it decides: the art, its shadow and the game's block follow it

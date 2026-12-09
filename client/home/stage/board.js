@@ -377,34 +377,29 @@
 
   /*
    * How the board was last drawn, for the splash to draw before Home exists (client/entrance/
-   * entrance.js): the room it took under the stage (px, its margin too), folded or
-   * not, the page's panels and their columns, the art's widest (stage.js) and the most of the room
-   * the board may take (boardShare). Written once a change has held KEEP_AFTER_MS, never while a
-   * panel still loads (its placeholder marked data-se-loading: panels-friends.js, panels-news.js)
-   * or the window goes (pagehide: Steam closing or reloading its UI): a passing board, held that
-   * long, was the one written, and the splash drew its panels short.
+   * entrance.js): the room it took under the stage (px, its margin too) and the window's height
+   * then (the splash scales the one to its own window: a board kept while Steam's window was
+   * smaller, opening or restored, drew short in a maximized one), folded or not, the page's
+   * panels and their columns, the art's widest (stage.js) and the most of the room the board may
+   * take (boardShare). Written as soon as it changes, but never while a panel still loads (its
+   * placeholder marked data-se-loading: panels-friends.js, panels-news.js) or the window goes
+   * (pagehide: Steam closing or reloading its UI), the two passing boards the splash drew short.
+   * No wait for it to hold still: Home lays out all the time, and a wait restarted by each pass
+   * kept nothing.
    */
   const DRAWN_KEY = 'se-home-board-drawn';
-  const KEEP_AFTER_MS = 2000;
   let drawn = null;
-  let keepTimer = 0;
   let leavingPage = false;
   let hearingPageHide = false; // added with the first record, gone with a full teardown (dropBoard)
   const onPageHide = () => {
     leavingPage = true;
-    clearTimeout(keepTimer);
-    keepTimer = 0;
   };
   function keepDrawn(height, heroMax, share) {
     if (!hearingPageHide) {
       hearingPageHide = true;
       addEventListener('pagehide', onPageHide);
     }
-    if (leavingPage || cellsEl?.querySelector('[data-se-loading]')) {
-      clearTimeout(keepTimer);
-      keepTimer = 0;
-      return;
-    }
+    if (leavingPage || cellsEl?.querySelector('[data-se-loading]')) return;
     const { panels } = boardLayout();
     const folded = panels.length > 0 && boardLine(); // with no panel on: no names, no cells
     const cells = !panels.length || folded || !cellsEl
@@ -415,20 +410,12 @@
         openOf(cell),
       ]);
     const cols = Number(cellsEl?.style.getPropertyValue('--se-hs-cols')) || 12;
-    const next = JSON.stringify({ height, folded, cols, cells, heroMax, share });
-    clearTimeout(keepTimer);
-    keepTimer = 0;
+    const next = JSON.stringify({ height, win: innerHeight, folded, cols, cells, heroMax, share });
     if (next === drawn) return;
-    // A one-off write after the board has held still, not a poll
-    keepTimer = setTimeout(() => {
-      keepTimer = 0;
-      // A panel that went back to loading since (a page turned to one not fetched): not this board
-      if (leavingPage || cellsEl?.querySelector('[data-se-loading]')) return;
-      drawn = next;
-      try {
-        localStorage.setItem(DRAWN_KEY, next);
-      } catch { /* storage refused: the splash draws its own board */ }
-    }, KEEP_AFTER_MS);
+    drawn = next;
+    try {
+      localStorage.setItem(DRAWN_KEY, next);
+    } catch { /* storage refused: the splash draws its own board */ }
   }
 
   // Its height; raised, how far over the stage it reaches past its line (stage-tray.css)
@@ -593,9 +580,6 @@
   /** teardown(): the board goes; a full teardown (not leaving Home) forgets its cells too. */
   function dropBoard(leaving) {
     clearPeekTimer();
-    // The board going is no board to keep (keepDrawn)
-    clearTimeout(keepTimer);
-    keepTimer = 0;
     peek = false;
     document.removeEventListener('pointerdown', onPeekPress, true);
     ns.dragPanel.cancel();
