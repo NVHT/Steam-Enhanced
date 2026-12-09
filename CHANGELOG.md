@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.21**](#v1-7-21) | Dec 9, 2026 | Customer reviews redesigned, more game page parts in cards, a backdrop Off choice |
 | [**1.7.20**](#v1-7-20) | Dec 8, 2026 | Store game pages in cards, games' own logos, Community fixes, your choice of themed pages |
 | [**1.7.19**](#v1-7-19) | Dec 8, 2026 | Live broadcasts on game pages, an Avatars setting, new Store pages, a lighter client |
 | [**1.7.18**](#v1-7-18) | Dec 8, 2026 | The scroll-to-top ring follows a Corners change at once |
@@ -62,11 +63,30 @@
 
 <br>
 
+<a name="v1-7-21"></a>
+
+## 1.7.21 · Dec 9, 2026
+
+> A game page's customer reviews are redesigned, with a summary card, filter chips and each review as a card. More of the page joins the cards: Early Access, the rows at its foot, review scores and awards. Backdrop on web pages gains an Off choice.
+
+**Store**
+- **Customer reviews**: a summary card with the share of positive reviews, All / Positive / Negative as chips, the other filters in the theme's menus, and each review as a card with its author's picture, name and counts, the theme's thumbs and vote chips.
+- **Game pages**: Early Access and its discussions banner, the Steam Deck Top Played banner, What Curators Say, the age rating, Metacritic, OpenCritic and awards are cards; the score rows keep their tooltips.
+- **Rows at a game page's foot**: More from the developer, More like this and the event block look like the front page's rows, their tiles lined up with the buttons, the wishlist heart on wide tiles.
+
+**Client**
+- **Backdrop on web pages**: a new Off choice hides the game art from the whole window while a Store or Community page shows.
+- **Fixes**: the splash's board matches Home's height after a Reload UI.
+
+**Plugins**
+- **Augmented Steam, SteamDB, Achievement Guide**: their blocks in a game page's right column are cards like the theme's; HowLongToBeat's times read as a grid.
+
+<br>
+
 <a name="v1-7-20"></a>
 
-## 1.7.20 · Dec 8, 2026
-
-> Store game pages are now built of cards, and can show the game's own logo instead of its name. Pick which Store and Community pages the theme restyles, and find a batch of fixes from your reports on Community pages, in the tray and on the game page.
+<details>
+<summary><b>1.7.20</b> · Dec 8, 2026 · Store game pages are now built of cards, and can show the game's own logo instead of its name. Pick which Store and Community pages the theme restyles, and find a batch of fixes from your reports on Community pages, in the tray and on the game page.</summary>
 
 **Store**
 - **Game pages in cards**: below the media, the page reads as two columns of cards: the Buy card, DLC, events, About, requirements and the right column's blocks. Blocks Steam leaves empty no longer leave a gap or a blank card.
@@ -88,7 +108,7 @@
 - **Easy SteamGrid**: its buttons sit among the tools in the theme's look instead of over Home's Add shelf, its Home menu gathers collections into one submenu that scrolls, and its picker window has the theme's look.
 - **HowLongToBeat**: the plugin's empty placeholder no longer shows over a game's art when HowLongToBeat has no times for it.
 
-<br>
+</details>
 
 <a name="v1-7-19"></a>
 
