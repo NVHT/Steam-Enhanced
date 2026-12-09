@@ -191,11 +191,16 @@
   const HOME = /^\/library(\/home)?\/?$/;
   const path = () => SE.run(() => SE.mainWindow().m_history.location.pathname) || '';
   const homeApp = () => (HOME.test(path()) && window.__seHomeStageParts?.backdropApp?.()) || 0;
-  // Over a web page: its game, else the last one shown
-  const browserApp = () => (BROWSER.test(path()) ? (pageApp && !missed.has(pageApp) ? pageApp : shown) : 0);
+  // Over a web page: its game, else the last one shown; none while Backdrop on web pages is Off
+  // (the window's own grounds come back around the page too)
+  const browserApp = () => {
+    if (!BROWSER.test(path()) || SE.settings?.get('backdrop-web') === 'off') return 0;
+    return pageApp && !missed.has(pageApp) ? pageApp : shown;
+  };
 
   // The picture shown, to the page in the browser view, once per game (and again for a page that asks);
-  // none while Backdrop on web pages is Browser look: the client keeps it, the page its own ground
+  // none while Backdrop on web pages is Browser look (the client keeps it, the page its own ground)
+  // or Off
   function sendToPage() {
     const canvas = !leaving && layer?.isConnected && document.documentElement.hasAttribute(ON) && layer.querySelector('[data-on]');
     const appid = canvas && BROWSER.test(path()) && SE.settings?.get('backdrop-web') !== 'browser' ? shown : 0;

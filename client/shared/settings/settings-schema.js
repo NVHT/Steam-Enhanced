@@ -95,8 +95,8 @@
     },
     {
       key: 'backdrop-web', requires: [['glass', 'on'], ['backdrop', 'art']], tab: 'Appearance', label: t('Backdrop on web pages'),
-      hint: t("Store and Community pages in the main window: the game's art behind the page too, or the page as a browser draws it."),
-      values: [opt('browser', t('Browser look')), opt('art', t('Game art'))], // client/game-page/backdrop.js
+      hint: t("Store and Community pages in the main window: the game's art behind the page too, the page as a browser draws it, or no art in the window at all while a page shows."),
+      values: [opt('off', t('Off')), opt('browser', t('Browser look')), opt('art', t('Game art'))], // client/game-page/backdrop.js
       def: 'art',
     },
     {
