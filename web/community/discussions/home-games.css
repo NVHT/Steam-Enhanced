@@ -4,7 +4,7 @@
  * Controls (Browse Hubs by, game search) as one row of pills; the hubs as a two-up grid of
  * cards (banner, name and thread total in the header, compact topic rows, "View all" link);
  * Games You've Recently Played above them as a row of art cards, like the Steam Forums tab's
- * recent games. Topic rows themselves are discussions/page.css.
+ * recent games. Topic rows themselves are discussions/topics.css.
  */
 
 html.se-community-discussions-home #forum_list_games > .maincontent {
@@ -304,10 +304,6 @@ html.se-community-discussions-home .discussions_game_topics .forum_topic_icon {
 html.se-community-discussions-home .discussions_game_topics .forum_topic_reply_count,
 html.se-community-discussions-home .discussions_game_topics .forum_topic_award_count {
   padding: var(--se-space-1) var(--se-space-2) !important;
-}
-
-html.se-community-discussions-home .discussions_game_topics .forum_topic_lastpost {
-  min-width: 0;
 }
 
 /* Footer: "View all" as a link with an arrow */

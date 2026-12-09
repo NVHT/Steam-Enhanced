@@ -148,7 +148,8 @@ html.se-community-ui .commentthread_entry_quotebox {
 /* The field itself is bare inside the composer card: the card draws the surface and edge */
 /* !important: the shared field rule below sets background, border-radius, box-shadow with
    !important */
-html.se-community-ui .commentthread_entry_quotebox .commentthread_textarea {
+html.se-community-ui .commentthread_entry_quotebox .commentthread_textarea,
+html.se-community-ui .commentthread_entry_quotebox .forumtopic_reply_textarea {
   display: block;
   min-height: 72px;
   border-radius: var(--se-radius-md) var(--se-radius-md) 0 0 !important;
@@ -183,7 +184,8 @@ html.se-community-ui .commentthread_comment_edit_textarea_ctn textarea:focus {
 }
 
 /* !important: the rule above sets box-shadow with !important */
-html.se-community-ui .commentthread_entry_quotebox .commentthread_textarea:focus {
+html.se-community-ui .commentthread_entry_quotebox .commentthread_textarea:focus,
+html.se-community-ui .commentthread_entry_quotebox .forumtopic_reply_textarea:focus {
   box-shadow: none !important;
 }
 

@@ -171,6 +171,7 @@
       { css: 'hub/guides.css', js: 'hub/guides.js', on: ['hubGuides'] },
       { css: 'home/page.css', js: 'home/page.js', on: ['home'] },
       { css: 'discussions/page.css', js: 'discussions/page.js', on: ['discussions'] },
+      { css: 'discussions/topics.css', on: ['discussions'] },
       { js: 'shared/tips.js', on: ['discussionsHome'] },
       { css: 'discussions/home.css', js: 'discussions/home.js', on: ['discussionsHome'] },
       { css: 'discussions/home-tabs.css', on: ['discussionsHome'] },

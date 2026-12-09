@@ -386,7 +386,7 @@ html.se-community-ui .ugc_options {
 }
 
 /* ---------- Page buttons (comment, forum and workshop/guide paging) ----------
- * One size for everything: 32px round arrows and page numbers, the current page filled with
+ * One size for everything: 32px arrows (rounded squares) and page numbers, the current page filled with
  * the accent, Steam's "..." centred between them. Workshop paging leaves the "..." as bare text:
  * the hub's Guides tab wraps it (.se-page-gap).
  */
@@ -406,7 +406,7 @@ html.se-community-ui :is(.commentthread_paging, .forum_paging_controls, .pageLin
   height: 32px;
   padding: 0 !important;
   border: 0 !important;
-  border-radius: 50% !important;
+  border-radius: var(--se-radius-control) !important;
   background: var(--se-pill) !important;
   box-shadow: none;
   color: var(--se-text) !important;
