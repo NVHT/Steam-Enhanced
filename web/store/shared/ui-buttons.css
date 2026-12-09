@@ -41,6 +41,12 @@ html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionLabelCtn .DialogButt
 html.se-store-labs:not(#se-none) .labs-content a.experiment-button,
 html.se-store-creator:not(#se-none) .se-creator-hero__store,
 html.se-store-app:not(#se-none) .se-app-section-more,
+html.se-store-app:not(#se-none) .game_description_column > .steam_curators_block .block_header .right a,
+html.se-store-app:not(#se-none) #app_reviews_hash .XInq2YYReWw-,
+html.se-store-app:not(#se-none) #app_reviews_hash .KbaITRGAFWM-,
+html.se-store-app:not(#se-none) .game_description_column > .early_access_banner > a,
+html.se-store-app:not(#se-none) #app_reviews_hash .uCfEru-Rv30- .Z0aIjhPUXKM-,
+html.se-store-app:not(#se-none) #app_reviews_hash .xzkKYUGfMQo-.RmCtbwbVeB4-,
 html.se-store-search:not(#se-none) :is(#sort_by_trigger, .search_results_filtered_warning .settings_tab),
 html.se-store-account-licenses:not(#se-none) .license_paginator_ctn a,
 html.se-store-account-history:not(#se-none) #load_more_button,
@@ -101,6 +107,12 @@ html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionLabelCtn .DialogButt
 html.se-store-labs:not(#se-none) .labs-content a.experiment-button:hover,
 html.se-store-creator:not(#se-none) .se-creator-hero__store:hover,
 html.se-store-app:not(#se-none) .se-app-section-more:hover,
+html.se-store-app:not(#se-none) .game_description_column > .steam_curators_block .block_header .right a:hover,
+html.se-store-app:not(#se-none) #app_reviews_hash .XInq2YYReWw-:hover,
+html.se-store-app:not(#se-none) #app_reviews_hash .KbaITRGAFWM-:hover,
+html.se-store-app:not(#se-none) .game_description_column > .early_access_banner > a:hover,
+html.se-store-app:not(#se-none) #app_reviews_hash .uCfEru-Rv30- .Z0aIjhPUXKM-:hover,
+html.se-store-app:not(#se-none) #app_reviews_hash .xzkKYUGfMQo-.RmCtbwbVeB4-:hover,
 html.se-store-search:not(#se-none) :is(#sort_by_trigger, .search_results_filtered_warning .settings_tab):hover,
 html.se-store-account-licenses:not(#se-none) .license_paginator_ctn a:hover,
 html.se-store-account-history:not(#se-none) #load_more_button:hover,
@@ -118,6 +130,7 @@ html.se-store:not(#se-none) :is(.Ud5K2f6NQFA-, .V-tCdhirF0E-) .BxLuFJsRaUQ-:is(:
    !important: Steam's own rules (buttons.css) set its padding, background, box-shadow, font,
    line-height */
 html.se-store-account-history:not(#se-none) #load_more_button > span,
+html.se-store-app:not(#se-none) .game_description_column > .early_access_banner > a > span,
 html.se-store-explore:not(#se-none) :is(.discovery_queue_customize_ctn, .explore_rightcol_box, .faq_answer) .btnv6_blue_hoverfade > span,
 html.se-store-phone:not(#se-none) .phone_box a[class*="btn"] > span,
 html.se-store-front:not(#se-none) .home_tab_content .tab_see_more a > span,
@@ -139,6 +152,12 @@ html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionLabelCtn .DialogButt
 html.se-store-labs:not(#se-none) .labs-content a.experiment-button:active,
 html.se-store-creator:not(#se-none) .se-creator-hero__store:active,
 html.se-store-app:not(#se-none) .se-app-section-more:active,
+html.se-store-app:not(#se-none) .game_description_column > .steam_curators_block .block_header .right a:active,
+html.se-store-app:not(#se-none) #app_reviews_hash .XInq2YYReWw-:active,
+html.se-store-app:not(#se-none) #app_reviews_hash .KbaITRGAFWM-:active,
+html.se-store-app:not(#se-none) .game_description_column > .early_access_banner > a:active,
+html.se-store-app:not(#se-none) #app_reviews_hash .uCfEru-Rv30- .Z0aIjhPUXKM-:active,
+html.se-store-app:not(#se-none) #app_reviews_hash .xzkKYUGfMQo-.RmCtbwbVeB4-:active,
 html.se-store-search:not(#se-none) :is(#sort_by_trigger, .search_results_filtered_warning .settings_tab):active,
 html.se-store-front:not(#se-none) .home_tab_content .tab_see_more a:active,
 html.se-store-curators:not(#se-none) .curator_spotlight .browse_all_btn:active,
@@ -315,6 +334,7 @@ html.se-store:not(#se-none) [class*="btnv6_"].btn_disabled {
  * ========================================================================== */
 html.se-store-wishlist:not(#se-none) [data-se-wl="filter"],
 html.se-store-wishlist:not(#se-none) [data-se-wl="demo"],
+html.se-store-app:not(#se-none) #app_reviews_hash .rmyhMJV7U78-,
 html.se-store-search:not(#se-none) .termcontainer .searchtag.tag_dynamic {
   box-sizing: border-box;
   display: inline-flex;
@@ -342,6 +362,7 @@ html.se-store-search:not(#se-none) .termcontainer .searchtag.tag_dynamic {
 
 html.se-store-wishlist:not(#se-none) [data-se-wl="filter"]:hover,
 html.se-store-wishlist:not(#se-none) [data-se-wl="demo"]:hover,
+html.se-store-app:not(#se-none) #app_reviews_hash .rmyhMJV7U78-:hover,
 html.se-store-search:not(#se-none) .termcontainer .searchtag:hover {
   box-shadow: inset 0 0 0 1px var(--se-accent-strong);
   color: var(--se-accent-hover);

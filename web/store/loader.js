@@ -13,7 +13,7 @@
  *               Steam's "Set a reminder" menu (reminder.css/js),
  *               sale-page sections (sale);
  *               account.css: the account pages' cards, chips, icons, row links, green buttons;
- *               rows.css/js: the game rows of the front page and Explore
+ *               rows.css/js: the game rows of the front page, Explore and a game page's foot
  *   front/      the store front (/)
  *   app/        game pages (/app/<id>/...); the parts summary.js uses (player, viewer,
  *               trailers, details) are listed before it; hero.js reaches its LIVE chip's
@@ -60,13 +60,14 @@
 
   const isFront = (path) => path === '/';
   const isExplore = (path) => /^\/explore(?:\/(?:new|upcoming))?\/?$/i.test(path);
+  const isApp = (path) => /^\/app\/\d+(?:\/|$)/i.test(path);
 
   window.__seWeb.configure({
     siteClass: 'se-store',
     common: 'full',
     pages: {
       front: { test: isFront, root: 'se-store-front' },
-      app: { test: (path) => /^\/app\/\d+(?:\/|$)/i.test(path), root: 'se-store-app' },
+      app: { test: isApp, root: 'se-store-app' },
       explore: { test: isExplore, root: 'se-store-explore' },
       charts: { test: (path) => /^\/charts(?:\/|$)/i.test(path), root: 'se-store-charts' },
       calendar: { test: (path) => /^\/personalcalendar\/?$/i.test(path), root: 'se-store-calendar' },
@@ -103,7 +104,8 @@
       addFunds: { test: (path) => /^\/steamaccount\/addfunds\/?$/i.test(path), root: 'se-store-addfunds' },
       phone: { test: (path) => /^\/phone\/manage\/?$/i.test(path), root: 'se-store-phone' },
       parental: { test: (path) => /^\/parental(?:\/[\w-]+)?\/?$/i.test(path), root: 'se-store-parental' },
-      rows: { test: (path) => isFront(path) || isExplore(path), root: 'se-store-rows' },
+      // A game page's rows at its foot too (more from its developer, more like it)
+      rows: { test: (path) => isFront(path) || isExplore(path) || isApp(path), root: 'se-store-rows' },
     },
     // Web pages › Sites › Store (the schema's web-store choices): a page's group, the first
     // holding one of its pages; anything else (About, the survey, legal pages…) is 'other'
@@ -173,7 +175,11 @@
       { css: 'app/dlc.css', js: 'app/dlc.js', on: ['app'] }, // after buy.css: its art's flag glyphs
       { css: 'app/events.css', on: ['app'] },
       { css: 'app/about.css', js: 'app/about.js', on: ['app'] },
+      { css: 'app/user-reviews.css', js: 'app/user-reviews.js', on: ['app'] },
       { css: 'app/side.css', on: ['app'] }, // after summary.css: the right column's order
+      { css: '../../compat/augmented-steam/app.css', on: ['app'] }, // after side.css: its cards
+      { css: '../../compat/steamdb/app.css', on: ['app'] },
+      { css: '../../compat/achievement-guide/app.css', on: ['app'] },
       { css: 'package/page.css', on: ['package'] },
       { css: 'curators/page.css', js: 'curators/page.js', on: ['curators'] },
       { css: 'giftcards/page.css', on: ['giftcards'] },
@@ -192,7 +198,8 @@
       { css: 'wishlist/column.css', on: ['wishlist'] },
       { css: 'wishlist/grid.css', on: ['wishlist'] },
       { css: '../../compat/augmented-steam/wishlist.css', js: '../../compat/augmented-steam/wishlist.js', on: ['wishlist'] },
-      { css: '../../compat/achievement-guide/wishlist.css', js: '../../compat/achievement-guide/wishlist.js', on: ['wishlist'] },
+      { css: '../../compat/achievement-guide/wishlist.css', on: ['wishlist'] },
+      { js: '../../compat/achievement-guide/wishlist.js', on: ['wishlist', 'app'] }, // the game page's panel too (app.css)
       { css: 'search/page.css', js: 'search/page.js', on: ['search'] },
       { css: 'nextfest/page.css', js: 'nextfest/page.js', on: ['nextfest'] },
       { css: 'awards/results.css', js: 'awards/results.js', on: ['awards'] },

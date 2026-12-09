@@ -1,6 +1,6 @@
 /*
- * Steam Achievement Guide on the wishlist: what compat/achievement-guide/wishlist.css can't
- * tell from the panel's markup.
+ * Steam Achievement Guide on the wishlist and a game page: what compat/achievement-guide/
+ * wishlist.css and app.css can't tell from the panel's markup.
  *
  *   - Its yes / no stats (Online, Paid DLC required…) are marked as flags
  *     (data-se-guide-flag="yes" | "no"), apart from the numbers; a stat of 0 or N/A is marked

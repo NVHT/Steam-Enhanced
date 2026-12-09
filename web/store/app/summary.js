@@ -103,6 +103,37 @@
      * columns (summary.css).
      */
     const { chip, toneOf, countIn } = web.parts.review;
+
+    /*
+     * A tip in Steam's own look (jQuery v_tooltip, the store's .store_tooltip) when the page has it,
+     * else a plain title; → set(tip). Steam reads data-tooltip-text each time it shows
+     * (destroyWhenDone) and shows nothing while it's empty; placed from the document, so it hangs
+     * off <body>.
+     */
+    const tipper = (node) => {
+      const $J = window.$J;
+      let steam = typeof $J?.fn?.v_tooltip === 'function';
+      if (steam) {
+        try {
+          $J(node).v_tooltip({ tooltipClass: 'store_tooltip', dataAttr: 'data-tooltip-text', defaultType: 'text', tooltipParent: document.body });
+        } catch {
+          steam = false; // Steam's tooltip changed: a plain title
+        }
+      }
+      return (tip) => {
+        const name = steam ? 'data-tooltip-text' : 'title';
+        if (tip) node.setAttribute(name, tip);
+        else node.removeAttribute(name);
+      };
+    };
+    // A row's own tip as text (Steam's review rows: data-tooltip-html, "97% of the 1,237 user
+    // reviews…"; an extension's rating: its tooltip attribute or title), whichever node carries it
+    const TIPPED = '[data-tooltip-html], [data-tooltip-text], [title]';
+    const tipOf = (row) => {
+      const node = row.matches(TIPPED) ? row : row.querySelector(TIPPED);
+      const raw = node?.getAttribute('data-tooltip-html') ?? node?.getAttribute('data-tooltip-text') ?? node?.getAttribute('title') ?? '';
+      return raw ? squash(new DOMParser().parseFromString(raw, 'text/html').body.textContent) : '';
+    };
     const facts = el('div', { class: 'se-app-summary__facts' });
     let factsKey = '';
     const syncFacts = () => {
@@ -128,7 +159,7 @@
         const href = whole && row.contains(whole) && /^https?:/.test(whole.href) ? whole.href : null;
         const share = words ? null : rating(text(value));
         const colour = share ? getComputedStyle(value.querySelector('*') ?? value).color : '';
-        return { label, value: text(value), links, href, review: words ? text(words) : '', tone: words ? toneOf(words) : '', share, colour };
+        return { label, value: text(value), links, href, review: words ? text(words) : '', tone: words ? toneOf(words) : '', share, colour, tip: words || share ? tipOf(row) : '' };
       }).filter(Boolean);
       const key = JSON.stringify(rows);
       if (key === factsKey) return;
@@ -150,6 +181,8 @@
         } else if (row.href) {
           value = el('span', { class: 'se-app-summary__fact-value' }, [el('a', { href: row.href, text: row.value })]);
         } else value = el('span', { class: 'se-app-summary__fact-value', text: row.value });
+        // A rating keeps the tip Steam or its extension gave the row
+        if (row.tip) tipper(value)(row.tip);
         return el('div', { class: 'se-app-summary__fact' }, [
           el('span', { class: 'se-app-summary__fact-label', text: row.label }),
           value,
@@ -382,25 +415,8 @@
     const buyButton = el('button', { class: 'se-app-buy__label', type: 'button' });
     const buyGroup = el('span', { class: 'se-app-buy' }, [priceChip, buyButton]);
 
-    /*
-     * Its tip is Steam's own (jQuery v_tooltip, the store's .store_tooltip) when the page has it,
-     * else a plain title. Steam reads data-tooltip-text each time it shows (destroyWhenDone) and
-     * shows nothing while it's empty; placed from the document, so it hangs off <body>.
-     */
-    const $J = window.$J;
-    let steamTip = typeof $J?.fn?.v_tooltip === 'function';
-    if (steamTip) {
-      try {
-        $J(priceChip).v_tooltip({ tooltipClass: 'store_tooltip', dataAttr: 'data-tooltip-text', defaultType: 'text', tooltipParent: document.body });
-      } catch {
-        steamTip = false; // Steam's tooltip changed: the title below
-      }
-    }
-    const setTip = (tip) => {
-      const name = steamTip ? 'data-tooltip-text' : 'title';
-      if (tip) priceChip.setAttribute(name, tip);
-      else priceChip.removeAttribute(name);
-    };
+    // Its tip in Steam's own look (tipper, above)
+    const setTip = tipper(priceChip);
     const toPurchase = () => document.getElementById('game_area_purchase')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     buyButton.addEventListener('click', () => {
       if (buyGroup.dataset.seMode === 'play') findPlay()?.click();

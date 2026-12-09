@@ -302,9 +302,13 @@ html.se-store:not(#se-none) .cd1NGh6oIOo- .G2kxyJoDZqw-,
 html.se-store:not(#se-none) .GRmUHltqGK4- .HIS-lBmeobo-,
 html.se-store:not(#se-none) .game_hover_box .hover_tag_row .app_tag,
 html.se-store:not(#se-none) .se-chip-tag,
+html.se-store-app:not(#se-none) #app_reviews_hash .SnXunF8fARU-,
+html.se-store-app:not(#se-none) #app_reviews_hash .u42TE7-obXg- .kJdKC3epVXw-,
+html.se-store-app:not(#se-none) .se-ur-type,
 html.se-store-rows:not(#se-none) [data-se-tile] .deep_dive_tag,
 html.se-store-wishlist:not(#se-none) [data-se-wl="tag"],
 html.se-store-wishlist:not(#se-none) .achievement-guide .stat-box[data-se-guide-flag],
+html.se-store-app:not(#se-none) .rightcol.game_meta_data .achievement-guide .stat-box[data-se-guide-flag],
 html.se-store-search:not(#se-none) .search_result_row .includes_games_results {
   display: inline-flex !important;
   align-items: center;
@@ -328,6 +332,9 @@ html.se-store-front:not(#se-none) #tab_preview_container .tab_preview .tags > a:
 html.se-store:not(#se-none) a:is(.WidgetTag, .IX0d42JL3W4- ._5F2vJItlDB0-):hover,
 html.se-store:not(#se-none) .cd1NGh6oIOo- .G2kxyJoDZqw-:hover,
 html.se-store:not(#se-none) .GRmUHltqGK4- .HIS-lBmeobo-:hover,
+html.se-store-app:not(#se-none) #app_reviews_hash .SnXunF8fARU-:hover,
+html.se-store-app:not(#se-none) #app_reviews_hash .u42TE7-obXg- .kJdKC3epVXw-:hover,
+html.se-store-app:not(#se-none) .se-ur-type:hover,
 html.se-store-wishlist:not(#se-none) [data-se-wl="tag"]:hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
@@ -424,3 +431,76 @@ html.se-store:not(#se-none) svg.SVGIcon_AppleLogo path,
 html.se-store:not(#se-none) svg.SVGIcon_SteamLogo path {
   visibility: hidden;
 }
+
+/*
+ * Wishlist heart: the front page hero's (.se-cinema__wish, front/hero.js: aria-pressed once
+ * wishlisted) and a wide tile's star (shared/rows.js data-se-tile-extra, Steam's own control
+ * under it, its star hidden; wishlisted, its star filled). The theme's duotone heart on a raised square, sized by
+ * --se-wish-size; hover previews what it does, the wishlist pink; wishlisted, a pink-tinted
+ * square and a solid heart.
+ */
+.se-cinema__wish,
+[data-se-tile-extra] {
+  --se-wish-heart: var(--se-icon-heart);
+  display: grid;
+  place-items: center;
+  width: var(--se-wish-size, var(--se-price-h));
+  height: var(--se-wish-size, var(--se-price-h));
+  padding: 0;
+  border: 0;
+  border-radius: var(--se-radius-md);
+  background: var(--se-surface-2);
+  box-shadow: var(--se-edge);
+  color: var(--se-text-dim);
+  cursor: pointer;
+  transition: transform var(--se-dur) var(--se-ease);
+}
+
+.se-cinema__wish::before,
+[data-se-tile-extra]::before {
+  content: "";
+  width: var(--se-tile-icon);
+  height: var(--se-tile-icon);
+  background: currentColor;
+  -webkit-mask: var(--se-wish-heart) center / contain no-repeat;
+  mask: var(--se-wish-heart) center / contain no-repeat;
+}
+
+.se-cinema__wish:is(:hover, :focus-visible),
+[data-se-tile-extra]:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--se-wish) 14%, var(--se-surface-2));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-wish) 35%, transparent);
+  color: var(--se-wish);
+}
+
+.se-cinema__wish:active,
+[data-se-tile-extra]:active {
+  transform: scale(var(--se-press-scale));
+}
+
+.se-cinema__wish[aria-pressed="true"],
+[data-se-tile-extra]:has(polygon:not([fill="none"])) {
+  --se-wish-heart: var(--se-icon-heart-fill);
+  background: color-mix(in srgb, var(--se-wish) 18%, var(--se-surface-2));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-wish) 40%, transparent);
+  color: var(--se-wish);
+}
+
+/* Steam's control inside the tile's star (not its tooltip, a popover): over the whole square,
+   still what a click reaches; its blue box and star out (the heart is the square's own). Steam's
+   star is an outline (fill="none") until the game is on the wishlist: the solid heart above then.
+   The id pad outweighs Steam's own classes on it */
+html.se-store:not(#se-none) [data-se-tile-extra] > div:not([popover]) {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: inherit;
+  background: none;
+  box-shadow: none;
+}
+
+[data-se-tile-extra] svg {
+  display: none;
+}
+
