@@ -39,7 +39,7 @@
       const menu = radios[0]?.closest(FILTER);
       const bar = menu?.closest(FILTERS);
       if (!bar) return;
-      life.mark(menu, 'data-se-ur-menu');
+      if (!menu.hasAttribute('data-se-ur-menu')) life.mark(menu, 'data-se-ur-menu'); // once: each mark adds an undo step
 
       // The chips, before the first dropdown; rebuilt only when Steam's bar lost them
       const first = [...chips.values()][0];
@@ -61,6 +61,12 @@
           return chip;
         });
         bar.prepend(...row);
+      }
+      // Counts follow the other filters (Language, Purchase Type…): taken again each pass
+      for (const input of radios) {
+        const counter = chips.get(input.value)?.querySelector('.se-ur-type__count');
+        const text = countOf(input.closest('label')).toLocaleString(window.__seI18n?.locale);
+        if (counter && counter.textContent !== text) counter.textContent = text;
       }
       sync();
 
