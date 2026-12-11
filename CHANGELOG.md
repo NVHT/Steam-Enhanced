@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.22**](#v1-7-22) | Dec 11, 2026 | Store & Community polish, uncropped art and hover cards, Focus ring and Achievement Guide colours |
 | [**1.7.21**](#v1-7-21) | Dec 9, 2026 | Customer reviews redesigned, more game page parts in cards, a backdrop Off choice |
 | [**1.7.20**](#v1-7-20) | Dec 8, 2026 | Store game pages in cards, games' own logos, Community fixes, your choice of themed pages |
 | [**1.7.19**](#v1-7-19) | Dec 8, 2026 | Live broadcasts on game pages, an Avatars setting, new Store pages, a lighter client |
@@ -63,11 +64,33 @@
 
 <br>
 
+<a name="v1-7-22"></a>
+
+## 1.7.22 · Dec 11, 2026
+
+> A round of polish across Store and Community pages, uncropped art in Discounts & Events and friend hover cards, and new toggles for keyboard focus rings and Achievement Guide stat colours.
+
+**Store**
+- **Game pages**: Family Sharing and Steam notices use the gold notice band; the coming-soon box and off-topic review banner take the theme's card and notice styles; Buy's editions header sits inside the card; both `Explore event` buttons are themed.
+- **Fixes**: Discounts & Events columns keep their art uncropped without background bars; recommendation friend avatars drop Steam's 1px padding; social linkbar chips align cleanly.
+
+**Community**
+- **Breadcrumbs**: unified into one row with chevrons and a current-page chip across all sites.
+- **Discussions & Hubs**: Discussions gets stepper paging and a themed reply box; the Screenshots tab's search and `?` help sit cleanly in the toolbar.
+
+**Client & Settings**
+- **Hover cards & corners**: friend hover cards keep the game capsule's natural aspect ratio; discount badges and collapsed dock game icons follow **Corners**.
+- **Appearance**: **Focus ring** toggles keyboard focus outlines on client and web.
+
+**Plugins**
+- **Achievement Guide & Augmented Steam**: **Web pages › Extensions › Achievement Guide colours** tints stat tiles and chips from its inline colours; Augmented Steam's WSGF certifications join the right-column cards.
+
+<br>
+
 <a name="v1-7-21"></a>
 
-## 1.7.21 · Dec 9, 2026
-
-> A game page's customer reviews are redesigned, with a summary card, filter chips and each review as a card. More of the page joins the cards: Early Access, the rows at its foot, review scores and awards. Backdrop on web pages gains an Off choice.
+<details>
+<summary><b>1.7.21</b> · Dec 9, 2026 · A game page's customer reviews are redesigned, with a summary card, filter chips and each review as a card. More of the page joins the cards: Early Access, the rows at its foot, review scores and awards. Backdrop on web pages gains an Off choice.</summary>
 
 **Store**
 - **Customer reviews**: a summary card with the share of positive reviews, All / Positive / Negative as chips, the other filters in the theme's menus, and each review as a card with its author's picture, name and counts, the theme's thumbs and vote chips.
@@ -80,6 +103,8 @@
 
 **Plugins**
 - **Augmented Steam, SteamDB, Achievement Guide**: their blocks in a game page's right column are cards like the theme's; HowLongToBeat's times read as a grid.
+
+</details>
 
 <br>
 
