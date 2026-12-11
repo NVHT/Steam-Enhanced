@@ -140,6 +140,53 @@ html.se-store-app #app_reviews_hash ._3tTNLTWh51g- ._0J6O0kq9Hts- {
   transform-origin: left;
 }
 
+/* Off-topic review activity banner (.ftI4LxM9C-k-): the store's gold notice band, its
+   oversized "*" replaced by the info glyph. */
+html.se-store-app #app_reviews_hash .ftI4LxM9C-k- {
+  align-items: center;
+  gap: var(--se-space-3);
+  margin: 0 0 var(--se-space-3);
+  padding: var(--se-space-3) var(--se-card-pad);
+  border-radius: var(--se-radius-md);
+  background: var(--se-gold-surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-gold) 30%, transparent);
+}
+
+html.se-store-app #app_reviews_hash .ftI4LxM9C-k- .VGqk3BdZ85o- {
+  flex: none;
+  float: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  font-size: 0;
+  line-height: 0;
+}
+
+html.se-store-app #app_reviews_hash .ftI4LxM9C-k- .VGqk3BdZ85o-::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: var(--se-gold);
+  -webkit-mask: var(--se-icon-info) center / contain no-repeat;
+  mask: var(--se-icon-info) center / contain no-repeat;
+}
+
+html.se-store-app #app_reviews_hash .ftI4LxM9C-k- .J-G-xWZNN9s- {
+  margin-inline-start: 0;
+}
+
+html.se-store-app #app_reviews_hash .ftI4LxM9C-k- .o7H0NMkTBzE- {
+  color: var(--se-gold-text);
+  font: var(--se-type-small);
+  font-weight: 700;
+}
+
+html.se-store-app #app_reviews_hash .ftI4LxM9C-k- .CYOWRiKTJhk- {
+  color: var(--se-text);
+  font: var(--se-type-small);
+}
+
 /* ---------- Graph ---------- */
 
 html.se-store-app #app_reviews_hash .EpJ2bqGTew8- {

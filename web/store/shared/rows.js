@@ -293,12 +293,13 @@
         const backdrop = [...panel.children].find((child) => child.querySelector(':scope > [style*="background-image"]'));
         if (backdrop) mark(backdrop, 'data-se-event-backdrop');
         // Its links outside the games: the banner (a picture), the event's name when it links,
-        // then Explore event, always last
+        // then Explore event (two copies: desktop and narrow-window), always outside the title
         const links = [...panel.querySelectorAll('a[href]')].filter((link) => !grid.contains(link));
         const banner = links.find((link) => link.querySelector('img'));
         if (banner) mark(banner, 'data-se-event-banner');
-        const words = links.filter((link) => link !== banner);
-        if (words.length) mark(words[words.length - 1], 'data-se-shelf-more');
+        for (const link of links) {
+          if (link !== banner && !title.contains(link)) mark(link, 'data-se-shelf-more');
+        }
         for (const slot of grid.children) {
           const tile = slot.querySelector('a[href]');
           if (!tile) continue;

@@ -736,6 +736,14 @@ html.se-store-rows:not(#se-none) [data-se-event-banner] img {
   border-radius: var(--se-radius-card);
 }
 
+/* !important: ui-buttons.css sets display: inline-flex !important on [data-se-shelf-more],
+   which would keep the desktop Explore event button visible alongside the narrow one. */
+@media (max-width: 939px) {
+  html.se-store-rows:not(#se-none) .DuNM8zA4oz0-[data-se-shelf-more] {
+    display: none !important;
+  }
+}
+
 /* Steam's blurred copies of the banner behind the panel: the card's ground instead */
 html.se-store-rows:not(#se-none) [data-se-event-backdrop] {
   display: none;

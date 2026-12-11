@@ -11,6 +11,8 @@
  * markup too), Embed and Report as the summary's buttons (summary-actions.css). Plugin blocks
  * (Achievement Guide, Augmented Steam's Current Players and links, SteamDB's player stats) are
  * cards here too; their insides are compat/<plugin>/app.css.
+ * Augmented Steam's How Long to Beat and WSGF certifications are a card each of their heading
+ * and block, as Steam's "Is this game relevant to you?".
  * Selectors start at .page_content > .rightcol.game_meta_data: Steam's column rules
  * (.rightcol.game_meta_data .block.…, game.css) weigh as much as a shorter prefix.
  */
@@ -67,6 +69,7 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .block.heading:has(
 html.se-store-app .page_content > .rightcol.game_meta_data > .block.heading:has(+ .recommendation_noinfo),
 html.se-store-app .page_content > .rightcol.game_meta_data > .block.heading:has(+ .block > .as_players),
 html.se-store-app .page_content > .rightcol.game_meta_data > .block.heading:has(+ .es_hltb),
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.heading:has(+ .es_wsgf),
 html.se-store-app .page_content > .rightcol.game_meta_data > .responsive_block_header:has(+ #category_block) {
   display: block;
   margin: 0;
@@ -80,6 +83,7 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .block.recommendati
 html.se-store-app .page_content > .rightcol.game_meta_data > .block.recommendation_noinfo,
 html.se-store-app .page_content > .rightcol.game_meta_data > .block:has(> .as_players),
 html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_hltb,
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_wsgf,
 html.se-store-app .page_content > .rightcol.game_meta_data > .responsive_block_header + #category_block {
   margin: 0 0 var(--se-space-4);
   padding: 0 var(--se-card-pad) var(--se-space-5);
@@ -124,6 +128,7 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .block.heading:has(
 html.se-store-app .page_content > .rightcol.game_meta_data > .block.heading:has(+ .recommendation_noinfo),
 html.se-store-app .page_content > .rightcol.game_meta_data > .block.heading:has(+ .block > .as_players),
 html.se-store-app .page_content > .rightcol.game_meta_data > .block.heading:has(+ .es_hltb),
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.heading:has(+ .es_wsgf),
 html.se-store-app .page_content > .rightcol.game_meta_data > .responsive_block_header:has(+ #category_block),
 html.se-store-app .page_content > .rightcol.game_meta_data > #awardsTable > .block_title,
 html.se-store-app .page_content > .rightcol.game_meta_data #LanguagesHeader,
@@ -358,6 +363,8 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .recommendation_rea
   width: 100%;
   height: 100%;
   margin: 0;
+  padding: 0; /* shared_global.css pads it 1px over a status gradient */
+  background: none;
   object-fit: cover;
 }
 
@@ -923,8 +930,17 @@ html.se-store-app #appDetailsUnderlinedLinks a.linkbar:hover {
 html.se-store-app #appDetailsUnderlinedLinks a.linkbar svg {
   width: 14px;
   height: 14px;
-  margin-inline-end: var(--se-space-1);
-  vertical-align: -2px;
+  max-width: none; /* store_game_shared.css clamps .linkbar > svg to 12px with 4px end padding and white fill */
+  max-height: none;
+  margin-inline-end: var(--se-space-half);
+  padding: 0;
+  vertical-align: -3px;
+  fill: currentColor;
+}
+
+/* store_game_shared.css sets inline-block + vertical-align: text-top, pushing the chip's 28px line box down */
+html.se-store-app #appDetailsUnderlinedLinks a.linkbar .social_account {
+  vertical-align: top;
 }
 
 /* Steam's external-link arrow (a bitmap): the chip says it's a link. */

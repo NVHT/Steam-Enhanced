@@ -9,6 +9,8 @@
  *     site's icon.
  *   - How Long to Beat (.block.es_hltb under its .block.heading, one card of the two: side.css):
  *     each time a label (b) and its hours (span) in two columns, More Information a quiet link.
+ *   - WSGF Widescreen Certifications (.block.es_wsgf under its .block.heading, one card of the
+ *     two: side.css): its badges a row of four, Rating details a quiet link as HLTB's.
  *   - Its User Score and OpenCritic rows: side.css's review scores.
  *
  * Its styles are Svelte-scoped (a class of weight more); the column prefix outweighs them.
@@ -104,7 +106,9 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .appPage a.es_app_b
 /* ---------- How Long to Beat ---------- */
 
 html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_hltb .block_content,
-html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_hltb .block_content_inner {
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_hltb .block_content_inner,
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_wsgf .block_content,
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_wsgf .block_content_inner {
   margin: 0;
   padding: 0;
   background: none;
@@ -130,11 +134,13 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_hltb .det
   font-variant-numeric: tabular-nums;
 }
 
-html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_hltb br {
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_hltb br,
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_wsgf br {
   display: none;
 }
 
-html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_hltb a.linkbar {
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_hltb a.linkbar,
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_wsgf a.linkbar {
   display: inline-flex;
   width: auto;
   margin: var(--se-space-3) 0 0;
@@ -143,4 +149,45 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_hltb a.li
   color: var(--se-accent);
   font: var(--se-type-small);
   text-decoration: none;
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_hltb a.linkbar:is(:hover, :focus-visible),
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_wsgf a.linkbar:is(:hover, :focus-visible) {
+  text-decoration: underline; /* the client's text-link hover (client/game-page/achievements.css .se-ach-view) */
+  text-underline-offset: 3px;
+}
+
+/* ---------- WSGF Widescreen Certifications ----------
+ * Its badges (an img each: Widescreen, Multi-Monitor, Ultra-Widescreen, 4K; a medal's tier in its
+ * art) four to a row at the column's width, in place of its 120px centred wrap; its link's
+ * external mark (a gif after it) the theme's glyph. */
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_wsgf .details_block {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--se-space-3);
+  margin: 0;
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_wsgf .details_block img {
+  display: block;
+  width: 100%;
+  max-width: 88px;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+  object-fit: contain;
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_wsgf a.es_external_icon {
+  align-items: center;
+  gap: var(--se-space-1);
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.es_wsgf a.es_external_icon::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  -webkit-mask: var(--se-icon-external) center / contain no-repeat;
+  mask: var(--se-icon-external) center / contain no-repeat;
 }

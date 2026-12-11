@@ -5,7 +5,8 @@
  * price the shared chip (tagged by shared/purchase.js). Two columns: the title, the contents
  * line, the included games and the meta line (the deal as a tag and the platform icons,
  * shared/purchase.js) on the left; the action bar on the right, level with the content's foot,
- * where Steam hangs it over the box's edge. Above the boxes, a franchise's banner as a card too.
+ * where Steam hangs it over the box's edge. Above the boxes, a franchise's banner as a card too,
+ * and Steam's notices as the page's gold notice band.
  *
  * Classes are Steam's (SteamTracking: store.steampowered.com/public/css/v6/game.css).
  */
@@ -430,6 +431,52 @@ html.se-store-app:not(#se-none) .franchise_notice::after {
   -webkit-mask: var(--se-icon-chevron) center / contain no-repeat;
   mask: var(--se-icon-chevron) center / contain no-repeat;
   rotate: -90deg; /* the chevron points down */
+}
+
+/* ---------- Above the boxes: a notice (Steam's .notice_box_content, game.css) ----------
+ * Augmented Steam's "excluded from Family Sharing" uses it too. The game page's notices' gold band
+ * (compat/augmented-steam/purchase.css .drm_warning), led by the info glyph (placed, not a flex
+ * item: the text and its bold lead stay one run); its "Notice:" lead in gold, not Steam's orange;
+ * Steam's empty top and bottom pieces go. */
+html.se-store-app .notice_box_content,
+html.se-store-package .notice_box_content {
+  position: relative;
+  box-sizing: border-box;
+  width: auto;
+  margin: 0 0 var(--se-space-4);
+  padding: var(--se-space-3) var(--se-space-4) var(--se-space-3) calc(var(--se-space-4) + 18px + var(--se-space-3));
+  border: 0;
+  border-radius: var(--se-radius-md);
+  background: var(--se-gold-surface);
+  color: var(--se-text);
+  font: var(--se-type-small);
+  line-height: 1.45;
+}
+
+html.se-store-app .notice_box_content::before,
+html.se-store-package .notice_box_content::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--se-space-3) + (1.45em - 18px) / 2); /* centred on the first line */
+  inset-inline-start: var(--se-space-4);
+  width: 18px;
+  height: 18px;
+  background: var(--se-gold);
+  -webkit-mask: var(--se-icon-info) center / contain no-repeat;
+  mask: var(--se-icon-info) center / contain no-repeat;
+}
+
+html.se-store-app .notice_box_content b,
+html.se-store-package .notice_box_content b {
+  color: var(--se-gold-text);
+  font-weight: 700;
+}
+
+html.se-store-app .notice_box_top,
+html.se-store-app .notice_box_bottom,
+html.se-store-package .notice_box_top,
+html.se-store-package .notice_box_bottom {
+  display: none;
 }
 
 /* ---------- A box with a purchase-option dropdown (an in-game currency's, "Madden Points") ----------

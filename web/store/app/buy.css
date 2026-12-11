@@ -511,3 +511,83 @@ html.se-store-app #game_area_purchase[data-se-buy-card] [data-se-buy-extra] a:is
   text-decoration: underline !important; /* the client's text-link hover (client/game-page/achievements.css .se-ach-view) */
   text-underline-offset: 3px;
 }
+
+/* ---------- No offer yet: Steam's coming-soon box (.game_area_comingsoon, game.css) ----------
+ * The store's card in place of Steam's blue gradient: "not yet available" its eyebrow, the planned
+ * date its heading (the label muted, the date bright), the countdown line in the accent; the
+ * wishlist band (.wishlist_add_reminder: "Interested?" and Steam's wishlist button, or "on your
+ * wishlist" and its link) the card's foot under a hairline, as a Buy card's foot band. Steam's
+ * rules here weigh a class or two: the area's id outweighs them. */
+html.se-store-app #game_area_purchase .game_area_comingsoon {
+  margin: 0 0 var(--se-space-4);
+  border-radius: var(--se-card-radius);
+  background: var(--se-card-bg);
+  box-shadow: var(--se-card-edge);
+  color: var(--se-text-muted);
+  overflow: hidden; /* the foot band's ground keeps the card's corners */
+}
+
+html.se-store-app #game_area_purchase .game_area_comingsoon > .content {
+  min-height: 0;
+  padding: var(--se-space-5) var(--se-card-pad);
+}
+
+html.se-store-app #game_area_purchase .game_area_comingsoon .not_yet {
+  display: block;
+  margin-bottom: var(--se-space-3);
+  color: var(--se-eyebrow-color);
+  font: var(--se-eyebrow-font);
+  letter-spacing: var(--se-eyebrow-spacing);
+  text-transform: uppercase;
+}
+
+html.se-store-app #game_area_purchase .game_area_comingsoon h1 {
+  max-height: none;
+  margin: 0;
+  overflow: visible;
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-xl) / 1.25 var(--se-font);
+  letter-spacing: -.01em;
+  text-transform: none;
+}
+
+html.se-store-app #game_area_purchase .game_area_comingsoon h1 > span {
+  color: var(--se-white);
+  font-weight: 800;
+}
+
+html.se-store-app #game_area_purchase .game_area_comingsoon > .content > p {
+  margin: var(--se-space-2) 0 0;
+  color: var(--se-accent);
+  font: var(--se-type-small);
+}
+
+html.se-store-app #game_area_purchase .game_area_comingsoon .wishlist_add_reminder {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--se-space-4);
+  min-height: 0;
+  padding: var(--se-space-4) var(--se-card-pad);
+  background: color-mix(in srgb, var(--se-surface-2) 50%, transparent);
+  box-shadow: inset 0 1px 0 var(--se-hairline);
+  color: var(--se-text-muted);
+  font: var(--se-type-small);
+}
+
+html.se-store-app #game_area_purchase .game_area_comingsoon .wishlist_note {
+  line-height: 1.45;
+}
+
+/* !important: Steam's link colours on the page (as the Buy card's foot links above) */
+html.se-store-app #game_area_purchase .game_area_comingsoon .wishlist_add_reminder a:not([class*="btn"]) {
+  color: var(--se-accent) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+html.se-store-app #game_area_purchase .game_area_comingsoon .wishlist_add_reminder a:not([class*="btn"]):is(:hover, :focus-visible) {
+  color: var(--se-text-strong) !important;
+  text-decoration: underline; /* the client's text-link hover (client/game-page/achievements.css .se-ach-view) */
+  text-underline-offset: 3px;
+}

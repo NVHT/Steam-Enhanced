@@ -139,7 +139,6 @@
       const children = [...area.children]
         .flatMap((child) => (child.matches(EDITIONS) ? [...child.children] : [child]))
         .filter((child) => child !== title);
-      const between = rows.length ? children.slice(children.indexOf(rows[0]), children.indexOf(rows.at(-1)) + 1) : [];
       if (!rows.length) {
         if (area.hasAttribute(CARD)) area.removeAttribute(CARD);
         title.remove();
@@ -148,11 +147,14 @@
         return;
       }
       if (!area.hasAttribute(CARD)) area.setAttribute(CARD, '');
-      // Before the first row's ITAD block too: Augmented Steam finds a box's block as the one
-      // right before its wrapper (compat/augmented-steam/purchase.js readDeals)
-      let head = rows[0];
+      // Before the first row's container (editions sit a level down), its label when Steam puts it
+      // right above it, and any ITAD block before the row (compat/augmented-steam/purchase.js)
+      let head = rows[0].parentElement?.matches(EDITIONS) ? rows[0].parentElement : rows[0];
       while (head.previousElementSibling?.matches('.itad-pricing')) head = head.previousElementSibling;
+      if (head.previousElementSibling?.matches(LABELS)) head = head.previousElementSibling;
       if (title.nextElementSibling !== head) head.before(title);
+      const first = head.matches(EDITIONS) ? children.findIndex((child) => child.parentElement === head) : children.indexOf(head);
+      const between = first >= 0 ? children.slice(first, children.indexOf(rows.at(-1)) + 1) : [];
       for (const row of marked) {
         if (!rows.includes(row)) {
           row.removeAttribute(ROW);
