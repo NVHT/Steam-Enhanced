@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.7.23**](#v1-7-23) | Dec 11, 2026 | Home's auto-switch keeps running with Reduced animations |
 | [**1.7.22**](#v1-7-22) | Dec 11, 2026 | Store & Community polish, uncropped art and hover cards, Focus ring and Achievement Guide colours |
 | [**1.7.21**](#v1-7-21) | Dec 9, 2026 | Customer reviews redesigned, more game page parts in cards, a backdrop Off choice |
 | [**1.7.20**](#v1-7-20) | Dec 8, 2026 | Store game pages in cards, games' own logos, Community fixes, your choice of themed pages |
@@ -64,11 +65,21 @@
 
 <br>
 
+<a name="v1-7-23"></a>
+
+## 1.7.23 · Dec 11, 2026
+
+> Home's stage auto-switch now keeps switching games when Animations is set to Reduced, while still holding the hero push-in animation still.
+
+**Home**
+- **Auto-switch**: continues switching games and showing the progress bar under **Animations: Reduced** without running the hero's push-in zoom.
+
+<br>
+
 <a name="v1-7-22"></a>
 
-## 1.7.22 · Dec 11, 2026
-
-> A round of polish across Store and Community pages, uncropped art in Discounts & Events and friend hover cards, and new toggles for keyboard focus rings and Achievement Guide stat colours.
+<details>
+<summary><b>1.7.22</b> · Dec 11, 2026 · A round of polish across Store and Community pages, uncropped art in Discounts & Events and friend hover cards, and new toggles for keyboard focus rings and Achievement Guide stat colours.</summary>
 
 **Store**
 - **Game pages**: Family Sharing and Steam notices use the gold notice band; the coming-soon box and off-topic review banner take the theme's card and notice styles; Buy's editions header sits inside the card; both `Explore event` buttons are themed.
@@ -84,6 +95,8 @@
 
 **Plugins**
 - **Achievement Guide & Augmented Steam**: **Web pages › Extensions › Achievement Guide colours** tints stat tiles and chips from its inline colours; Augmented Steam's WSGF certifications join the right-column cards.
+
+</details>
 
 <br>
 
