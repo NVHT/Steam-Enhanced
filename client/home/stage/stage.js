@@ -314,8 +314,8 @@
     if (live.apps.length && stageSettings().nav !== 'none' && live.selected >= stripCount()) select(0);
   }
 
-  // Games switch on their own: a beat set, motion allowed, more than one game, a strip to show it
-  const cycles = () => cycleSeconds() > 0 && !SE.still() && live.apps.length > 1 && stageSettings().nav !== 'none';
+  // Games switch on their own: a beat set, more than one game, a strip to show it
+  const cycles = () => cycleSeconds() > 0 && live.apps.length > 1 && stageSettings().nav !== 'none';
 
   /*
    * The turn's bar, filling from empty over --se-hs-cycle: under the thumbnail as its own track,
@@ -345,7 +345,7 @@
    * The bar's fill ends the turn, so a fill that never ended (stopped or paused by another
    * stylesheet, its animationend missed) held one game for good. Not a poll: one timer per turn
    * looks at the fill once its time is up. Still running: the rest of it. Held by the stage's own
-   * holds (the keyboard's focus, out of sight, the splash, a trailer's wait): again a second later,
+   * holds (the keyboard's focus, out of sight, a trailer's wait): again a second later,
    * as the fill waits too. Otherwise the turn ends here.
    */
   const BACKSTOP_SLACK_MS = 1000;
@@ -362,7 +362,7 @@
     const length = fill?.effect?.getComputedTiming().duration;
     const at = fill?.currentTime;
     if (fill?.playState === 'running' && at < length) return armBackstop(bar, length - at);
-    if (document.getElementById('se-entrance') || live.stage.querySelector(':focus-visible')) return armBackstop(bar, 0);
+    if (live.stage.querySelector(':focus-visible')) return armBackstop(bar, 0);
     endBar(bar);
   }
 
@@ -406,14 +406,14 @@
     SE.attr(live.stage, 'data-se-hs-idle', null);
     // At rest a slower beat, where they switch at all (stage-rest.js)
     const seconds = cycleSeconds() && (ns.restSeconds?.() || cycleSeconds());
-    // The Motion setting as well as the system's (SE.still), and the player's pause
-    const beat = Boolean(seconds) && !SE.still();
+    const beat = Boolean(seconds);
     cycling = beat && !paused;
-    // The art's push-in runs over each game's turn while there's a beat (stage-hero.css), the
-    // player's pause too: its timing changing mid-push would jump the art
-    SE.attr(live.stage, 'data-se-hs-cycling', beat ? '' : null);
+    // The art's push-in runs over each game's turn while there's a beat and motion isn't reduced
+    // (stage-hero.css), the player's pause too: its timing changing mid-push would jump the art
+    const push = beat && !SE.still();
+    SE.attr(live.stage, 'data-se-hs-cycling', push ? '' : null);
     turnMs = cycling ? seconds * 1000 : 0;
-    if (beat) keepPush(seconds);
+    if (push) keepPush(seconds);
     placeBar();
   }
 
@@ -642,8 +642,6 @@
     if (live.scope.hasAttribute('data-se-hs-event')) unlockScroller();
     // Its reads (a computed style per ancestor) once Steam's scroll box is found: the pass after the build
     else if (live.scroller) lockScroll();
-    // The splash draws the board at the foot: an open one from where the stage ends
-    return boardBox && !folded ? Math.max(boardH, vh - stageH) : boardH;
   }
 
   function layout() {
@@ -751,12 +749,11 @@
     // Read while Home wasn't laid out (no width: a 4-column board at its least height): not kept, so
     // the next pass reads again; kept, it held until a resize, every panel on a page of its own.
     // Dropped after fitStrip, which reads the strip's columns itself with no geo (a forced style pass)
-    const boardRoom = applyStageDimensions(dims, folded);
+    applyStageDimensions(dims, folded);
     const fits = ns.paintBoard(dims.boardW);
     fitGrids(fits);
     fitStrip();
     if (!(dims.boardW > 0)) geo = null;
-    ns.keepDrawn(boardRoom, live.stage.style.getPropertyValue('--se-hs-hero-max'), ns.boardShare(dims.boardW));
     ns.paintColour?.();
     paintBackdrop();
   }
