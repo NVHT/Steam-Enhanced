@@ -138,7 +138,7 @@ html body.se-header-actions-ready[data-se-fdock="rail"] ._1rDh5rXSFZJOqCa4UpnI4z
   flex: none;
   width: var(--s);
   height: var(--s);
-  border-radius: calc(var(--s) * .26);
+  border-radius: var(--se-radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -518,12 +518,12 @@ html .se-fd-me::before {
 .se-fd-railtile:hover > .se-fd-gicon,
 .se-fd-railtile:hover > .se-fd-gav,
 .se-fd-railmore:hover > span {
-  outline: var(--se-focus-outline);
+  outline: 2px solid var(--se-accent);
   outline-offset: var(--se-focus-offset);
 }
 
 .se-fd-railfriend:hover > .se-fd-av {
-  outline: var(--se-focus-outline);
+  outline: 2px solid var(--se-accent);
   outline-offset: calc(2 * var(--se-focus-offset));
 }
 
@@ -533,8 +533,12 @@ html .se-fd-me::before {
   right: -5px;
   bottom: -5px;
   display: flex;
-  border-radius: var(--se-radius-sm);
+  border-radius: var(--se-radius-xs);
   box-shadow: 0 0 0 2px var(--se-sidebar);
+}
+
+.se-fd-railcorner > .se-fd-gicon {
+  border-radius: inherit;
 }
 
 /* Unread messages: the count badge, in accent, at the top corner */

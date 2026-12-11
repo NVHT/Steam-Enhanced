@@ -211,7 +211,7 @@
  */
 ._1xTATKELHR-lRS_s3A4yzd ._7-U6jtoeGvesTm7JFGH0-:not(#se-none) {
   display: grid;
-  grid-template-columns: 86px minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: var(--se-space-half) var(--se-space-2);
   min-height: 0;
@@ -225,10 +225,11 @@
   position: static;
   grid-column: 1;
   grid-row: 1 / span 2;
-  width: 86px;
+  width: auto;
+  max-width: 112px;
   height: 40px;
   border-radius: var(--se-radius-sm);
-  object-fit: cover;
+  object-fit: contain;
   box-shadow: var(--se-edge-divider);
 }
 

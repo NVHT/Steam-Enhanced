@@ -189,7 +189,7 @@
   position: relative;
   z-index: var(--se-z-raised);
   display: grid;
-  grid-template-columns: 86px minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: var(--se-space-half) var(--se-space-3);
   height: auto !important;
@@ -211,11 +211,12 @@
 .miniprofile_hover .miniprofile_playtimesection .gamelogo:not(#se-none) {
   position: static !important;
   flex: none;
-  width: 86px !important;
+  width: auto !important;
+  max-width: 112px;
   height: 40px !important;
   margin: 0 !important;
   border-radius: var(--se-radius-sm);
-  object-fit: cover;
+  object-fit: contain;
   box-shadow: var(--se-edge-divider);
 }
 

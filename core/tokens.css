@@ -212,7 +212,7 @@
   --se-price-pct-inset: 6px;
   --se-price-pct-pad: 7px;
   --se-price-pct-pad-lg: 10px;
-  --se-price-pct-radius: 7px;
+  --se-price-pct-radius: var(--se-radius-control-inner);
   --se-price-pct-ink: #0f1a00; /* text on the --se-cart badge */
   --se-price-size: var(--se-fs-md);
   --se-price-was-size: 11.5px;
