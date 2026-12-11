@@ -45,7 +45,7 @@
     Overlay: t('Overlay'), 'Web pages': t('Web pages'), Millennium: 'Millennium',
     'Background art': t('Background art'), Background: t('Background'), Chats: t('Chats'),
     'Clicks and menus': t('Clicks and menus'), Covers: t('Covers'), Dock: t('Dock'), Downloads: t('Downloads'),
-    Entrance: t('Entrance'), 'Featured games': t('Featured games'), 'Friend cards': t('Friend cards'),
+    Entrance: t('Entrance'), Extensions: t('Extensions'), 'Featured games': t('Featured games'), 'Friend cards': t('Friend cards'),
     'Friend menu': t('Friend menu'), 'Game list': t('Game list'), 'Game page': t('Game page'), Header: t('Header'),
     Keyboard: t('Keyboard'), Layout: t('Layout'), Loading: t('Loading'), Look: t('Look'), Opening: t('Opening'),
     Overview: t('Overview'), Panels: t('Panels'), Rail: t('Rail'), Sites: t('Sites'),
@@ -57,7 +57,7 @@
   // Each setting's icon in its row's tile (a mask token, core/icons-*.css)
   const ICONS = {
     'theme-settings-open': 'sliders',
-    font: 'typeface', 'game-colour': 'palette', contrast: 'contrast', corners: 'corner', avatars: 'user', glass: 'glass', backdrop: 'photo', 'backdrop-web': 'globe', popups: 'menu-shadow', 'menu-hints': 'list', 'rail-labels': 'rail-labels',
+    font: 'typeface', 'game-colour': 'palette', contrast: 'contrast', 'focus-ring': 'eye', corners: 'corner', avatars: 'user', glass: 'glass', backdrop: 'photo', 'backdrop-web': 'globe', popups: 'menu-shadow', 'menu-hints': 'list', 'rail-labels': 'rail-labels',
     'game-art': 'photo', motion: 'motion', entrance: 'play', 'startup-background': 'startup-screen',
     spinner: 'refresh', 'game-list-width': 'view-expanded', 'dock-width': 'view-expanded', toasts: 'bell',
     'toasts-in-game': 'console', 'toast-style': 'view-compact', 'toast-position': 'move', overlay: 'tv',
@@ -73,7 +73,7 @@
     'toast-hover': 'pause', 'overlay-open': 'open-on', 'overlay-ach-tab': 'badge', 'overlay-panels': 'grid',
     'overlay-views': 'rail', 'overlay-clock': 'clock', 'overlay-playtime': 'activity',
     'web-store': 'store', 'web-community': 'community', 'web-others': 'globe', 'page-width': 'view-expanded',
-    'store-section-style': 'cards-row', 'store-title': 'typeface',
+    'store-section-style': 'cards-row', 'store-title': 'typeface', 'guide-colours': 'palette',
     'game-sections': 'grid', 'play-bar-style': 'play', 'play-button': 'palette', 'section-style': 'cards-row', 'game-list-icons': 'list-icons', 'dim-uninstalled': 'drive-download', 'cover-chips': 'check-circle', 'cover-chips-show': 'eye', 'cover-friends': 'friends', 'deck-badge-show': 'deck', 'release-chips': 'sparkle', 'rarity-tiers': 'badge', 'logo-place': 'move',
     'collection-header': 'fold', 'collection-art': 'motion', 'ach-rows': 'trophy', 'downloads-style': 'cards-row',
     'game-list-store': 'store', 'game-list-community': 'community', 'game-list-downloads': 'drive-download',

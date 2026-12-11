@@ -79,6 +79,11 @@
       values: [opt('standard', t('Standard')), opt('high', t('High'), 'options/appearance/contrast-high.css')],
     },
     {
+      key: 'focus-ring', tab: 'Appearance', label: t('Focus ring'), scope: 'both',
+      hint: t('The accent outline shown around a control when navigating with the keyboard.'),
+      values: [opt('on', t('On')), opt('off', t('Off'), 'options/appearance/focus-ring-off.css')],
+    },
+    {
       key: 'motion', tab: 'Appearance', label: t('Animations'), from: 'Animations', scope: 'both',
       hint: t('Reduced: hovers and panels change at once; spinners still play.'),
       values: [opt('full', t('Full'), null, 'Full'), opt('reduced', t('Reduced'), 'options/appearance/motion-reduced.css', 'Reduced')],
@@ -649,6 +654,11 @@
         opt('name', t('Name')), opt('logo', t('Logo'), 'options/web/store-title-logo.css'),
         opt('both', t('Logo and name'), 'options/web/store-title-both.css'),
       ],
+    },
+    {
+      key: 'guide-colours', section: 'Extensions', scope: 'web', tab: 'Web pages', label: t('Achievement Guide colours'),
+      hint: t("Show Steam Achievement Guide's stat colours on its tiles and chips instead of keeping them plain."),
+      values: [opt('off', t('Off')), opt('on', t('On'), 'options/web/guide-colours.css')],
     },
     {
       // client/settings/theme/theme-settings.js

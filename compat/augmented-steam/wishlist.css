@@ -224,8 +224,8 @@ html.se-store-wishlist:not(#se-none) .as_wexport_buttons > label > input {
 }
 
 html.se-store-wishlist:not(#se-none) .as_wexport_buttons > label:has(> input:focus-visible) {
-  outline: 2px solid var(--se-accent);
-  outline-offset: 2px;
+  outline: var(--se-focus-outline);
+  outline-offset: var(--se-focus-offset);
 }
 
 html.se-store-wishlist:not(#se-none) .as_wexport input[type="text"] {

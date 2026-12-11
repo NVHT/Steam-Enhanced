@@ -20,6 +20,9 @@
   const LINKS = '.achievement-guide .guide-links-container';
   const FLAG = 'data-se-guide-flag';
   const NONE = 'data-se-guide-none';
+  const COLOR = 'data-se-guide-color';
+  const COLOR_VAR = '--se-guide-color';
+  const NEUTRAL = 'rgb(102, 102, 102)'; // Achievement Guide's #666 for unknown / N/A
   const NOTHING = /^(0|n\/a)$/i;
   const GROUPED = 'data-se-guide-grouped';
   const YES_NO = /^(yes|no)$/i;
@@ -57,6 +60,13 @@
         else continue;
         marked.add(box);
       }
+      for (const box of document.querySelectorAll(`${BOX}:not([${COLOR}])`)) {
+        const color = box.style.backgroundColor;
+        if (!color || color === NEUTRAL) continue;
+        box.style.setProperty(COLOR_VAR, color);
+        box.setAttribute(COLOR, '');
+        marked.add(box);
+      }
       for (const container of document.querySelectorAll(`${LINKS}:not([${GROUPED}])`)) group(container);
       // Idempotent: enhanceSelect skips a select it has already done
       for (const select of document.querySelectorAll(FILTER_SELECTS)) enhanceSelect(dom, $, select);
@@ -67,6 +77,8 @@
       for (const box of marked) {
         box.removeAttribute(FLAG);
         box.removeAttribute(NONE);
+        box.removeAttribute(COLOR);
+        box.style.removeProperty(COLOR_VAR);
       }
       marked.clear();
       for (const [container, links] of grouped) {
