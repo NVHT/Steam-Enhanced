@@ -71,8 +71,7 @@
     'dock-start': 'power', 'offline-friends': 'user-offline', 'offline-members': 'user-offline', 'chat-open': 'bubble', 'friend-menu-games': 'games', 'hover-cards': 'id-card', 'hover-card-delay': 'clock',
     'profile-backgrounds': 'photo',
     'toast-time': 'clock', 'toast-queue': 'list', 'stage-position': 'move', 'toast-ach-art': 'photo',
-    'toast-hover': 'pause', 'overlay-open': 'open-on', 'overlay-ach-tab': 'badge', 'overlay-panels': 'grid',
-    'overlay-views': 'rail', 'overlay-clock': 'clock', 'overlay-playtime': 'activity',
+    'toast-hover': 'pause',
     'web-store': 'store', 'web-community': 'community', 'web-others': 'globe', 'page-width': 'view-expanded',
     'store-section-style': 'cards-row', 'store-title': 'typeface', 'guide-colours': 'palette',
     'game-sections': 'grid', 'play-bar-style': 'play', 'play-button': 'palette', 'section-style': 'cards-row', 'game-list-icons': 'list-icons', 'dim-uninstalled': 'drive-download', 'cover-chips': 'check-circle', 'cover-chips-show': 'eye', 'cover-friends': 'friends', 'deck-badge-show': 'deck', 'release-chips': 'sparkle', 'rarity-tiers': 'badge', 'logo-place': 'move',
@@ -110,8 +109,6 @@
       achievements: 'badge', friends: 'friends', activity: 'activity', screenshots: 'photo', cards: 'inventory',
       dlc: 'gift', workshop: 'workshop', review: 'thumb', notes: 'edit',
     },
-    'overlay-panels': { achievements: 'badge', friends: 'friends', screenshots: 'photo', guides: 'workshop', news: 'news' },
-    'overlay-views': { remote: 'broadcast', notes: 'edit', controller: 'console', browser: 'globe' },
     'web-store': {
       front: 'home', games: 'games', browse: 'compass', wishlist: 'heart', account: 'wallet', events: 'tag', other: 'more',
     },

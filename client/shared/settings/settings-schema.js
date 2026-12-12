@@ -579,56 +579,12 @@
     {
       key: 'overlay', section: 'Look', visual: true, tab: 'Overlay', label: t('Restyle the overlay'), from: 'In-game overlay restyle',
       hint: t("The in-game overlay in the theme's design, from its next opening."),
-      values: [ON, off('options/overlay/restyle-off.css')],
+      values: [ON, off()],
     },
     {
       key: 'overlay-darkness', section: 'Look', visual: true, requires: [['overlay', 'on']], tab: 'Overlay', label: t('Overlay darkness'), from: 'Overlay darkness',
       hint: t('The backdrop behind the overlay. Its own Darkness slider overrides it.'),
       values: [opt('default', t('Default'), null, 'Default'), opt('light', t('Light'), 'options/overlay/darkness-light.css', 'Light'), opt('dark', t('Dark'), 'options/overlay/darkness-dark.css', 'Dark')],
-    },
-    {
-      key: 'overlay-open', section: 'Opening', requires: [['overlay', 'on']], tab: 'Overlay', label: t('Opens on'),
-      hint: t('The view the overlay shows each time it opens.'),
-      values: [
-        opt('overview', t('Overview')), opt('achievements', t('Achievements')), opt('friends', t('Friends')),
-        opt('last', t('Last view')),
-      ],
-    },
-    {
-      key: 'overlay-ach-tab', section: 'Opening', requires: [['overlay', 'on']], tab: 'Overlay',
-      label: t('Achievements open on'), hint: t("The achievements view's first tab."),
-      values: [opt('progress', t('In progress')), opt('unlocked', t('Unlocked')), opt('locked', t('Locked'))],
-    },
-    {
-      key: 'overlay-panels', section: 'Overview', requires: [['overlay', 'on']], tab: 'Overlay',
-      label: t('Overview panels'), type: 'multi', hint: t("The panels the overlay's overview shows; the rest go."),
-      hide: '[data-sec="%"]', // client/overlay/dom.js buildSection
-      values: [
-        opt('achievements', t('Achievements')), opt('friends', t('Friends')), opt('screenshots', t('Screenshots')),
-        opt('guides', t('Guides')), opt('news', t('News')),
-      ],
-    },
-    {
-      key: 'overlay-views', section: 'Overview', requires: [['overlay', 'on']], tab: 'Overlay',
-      label: t('Rail views'), type: 'multi', hint: t("The views the overlay's rail shows; the rest go."),
-      hide: '[data-view="%"]', // client/overlay/dom.js: a view's tab and its panel
-      values: [
-        opt('remote', t('Remote Play')), opt('notes', t('Notes')), opt('controller', t('Controller')),
-        opt('browser', t('Browser')),
-      ],
-    },
-    {
-      key: 'overlay-clock', section: 'Header', requires: [['overlay', 'on']], tab: 'Overlay', label: t('Clock'),
-      hint: t("The time of day in the overlay's header. Off hides its timer too."),
-      values: [
-        opt('auto', t('Auto')), opt('12', t('12-hour')), opt('24', t('24-hour')),
-        opt('off', t('Off'), 'options/overlay/clock-off.css'),
-      ],
-    },
-    {
-      key: 'overlay-playtime', section: 'Header', requires: [['overlay', 'on']], tab: 'Overlay', label: t('Play time'),
-      hint: t('Your time in this session, in total and over the last 2 weeks, in the header.'),
-      values: [opt('on', t('On')), opt('off', t('Off'), 'options/overlay/playtime-off.css')],
     },
     {
       // The page groups: each site loader's `groups` (web/store/loader.js, web/community/loader.js),

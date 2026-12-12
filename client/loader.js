@@ -93,13 +93,8 @@
     // Downloads (the settings window)
     ['desktop', 'client/shared/', ['download-feed.js']],
     ['notify', 'client/friends/', ['friend-notification-clicks.js']],
-    // In-game overlay
-    ['overlay', 'client/overlay/', [
-      'overlay.css', 'overlay-views.css', 'overlay-tools.css',
-      'context.js', 'data.js', 'sources.js', 'widgets.js', 'keys.js', 'dom.js', 'render.js',
-      'friends.js', 'notes.js', 'browser.js', 'achievements.js', 'main.js',
-    ]],
-    ['all', 'client/overlay/', ['overlay-popups.css']],
+    // In-game overlay (backdrop darkness only for now)
+    ['overlay', 'client/overlay/', ['overlay.css']],
     // Notification toasts
     ['toasts', 'client/toasts/', [
       'card.css', 'toasts.css', 'card.js', 'context.js', 'config.js', 'steam.js', 'stage.js', 'hub.js', 'placement.js',
