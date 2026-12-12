@@ -44,6 +44,9 @@
     },
     // Your games' posts listed but not loaded yet, for the theme's What's New's total
     waiting: (wants) => wantedDocuments(wants).length,
+    // Your games' posts are in: no request failed, and their list isn't an empty one that may only be
+    // late (SE.news shows the last kept ones until then)
+    settled: () => state.loaded && !state.error && !libraryEmpty(),
     // A game's lead in seconds (MORE_LEAD, or none): the theme's What's New sorts with it too
     lead: (appid) => (appsShowing('More').includes(Number(appid)) ? MORE_LEAD : 0),
   });

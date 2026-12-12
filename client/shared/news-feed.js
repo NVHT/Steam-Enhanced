@@ -7,7 +7,8 @@
  * An item: { key, title, game, icon, img, avatar, kind, excerpt, t, clan, ev | url }. kind is
  * one of KINDS' keys; t is Unix seconds; clan the posting group's account id, avatar its
  * picture for Steam's own posts (Steam's clan store, once loaded); ev is Steam's event model (native events), url
- * the post's link (official news read from the feeds).
+ * the post's link (official news read from the feeds). A kept one (your games' last posts, shown at
+ * a start until the new ones are in) has both, its ev only { appid, type, GID }, and kept: true.
  */
 ((SE) => {
   window.__seNewsFeed?.destroy?.();
@@ -327,9 +328,58 @@
     return official.items;
   }
 
+  /*
+   * Your games' newest posts, kept in localStorage: they stand in at a start until the News Hub
+   * feed's are in (client/home/news-hub.js), or when they can't be read. Only this account's, in
+   * this language, and the week's, as the feed's.
+   */
+  const KEPT_KEY = 'se-news-kept';
+  const KEPT_MOST = 24; // the feed's first batch
+  const KEPT_SECONDS = 7 * 86400;
+  let keptText = run(() => localStorage.getItem(KEPT_KEY)) || '';
+  const keptRead = run(() => JSON.parse(keptText));
+  let kept = keptRead && Array.isArray(keptRead.items) ? keptRead : { who: '', items: [] };
+  // Whose and which language's; '' before Steam has signed in
+  const whose = (lang) => {
+    const id = run(() => SE.global('App').m_CurrentUser.strSteamID);
+    return id ? `${id}-${lang}` : '';
+  };
+
+  function keep(who, posts) {
+    const items = posts.slice(0, KEPT_MOST).map(({ key, title, game, icon, img, kind, excerpt, t, clan, ev }) => ({
+      key, title, game, icon, img, kind, excerpt, t, clan,
+      ev: { appid: Number(ev.appid), type: Number(ev.type), GID: String(ev.GID) },
+      url: `https://store.steampowered.com/news/app/${Number(ev.appid)}/view/${ev.GID}`,
+      kept: true,
+    }));
+    const text = JSON.stringify({ who, items });
+    if (text === keptText) return;
+    keptText = text;
+    kept = { who, items };
+    try {
+      localStorage.setItem(KEPT_KEY, text);
+    } catch { /* storage refused: the next start waits for the feed */ }
+  }
+
+  // The kept posts to show beside Steam's events, none once your games' own are in
+  function keptPosts(events, lang) {
+    const who = whose(lang);
+    if (!who) return [];
+    const hub = window.__seNewsHub;
+    const posts = events.filter((it) => it.kind !== 'steam' && Number(it.ev.appid));
+    // None loaded, some listed: not in yet
+    if (hub?.settled() && (posts.length || !hub.waiting(() => true))) {
+      keep(who, posts.sort((a, b) => b.t - a.t));
+      return [];
+    }
+    if (posts.length || kept.who !== who) return [];
+    const since = Date.now() / 1000 - KEPT_SECONDS;
+    return kept.items.filter((it) => it.t > since);
+  }
+
   /**
-   * Every post, newest first: Steam's What's New events, then the official posts they don't
-   * already hold. loading: Steam's events haven't come in yet.
+   * Every post, newest first: Steam's What's New events (your games' kept ones until they're in),
+   * then the official posts they don't already hold. loading: Steam's events haven't come in yet.
    */
   function items() {
     const store = eventsStore();
@@ -341,6 +391,7 @@
     const all = [...(events?.takeoverEvents || []), ...(events?.eventsToShow || [])]
       .map((ev) => eventItem(ev, lang))
       .filter((it) => it.title && !keys.has(it.key) && keys.add(it.key));
+    all.push(...keptPosts(all, lang));
     for (const it of officialItems()) {
       if (!keys.has(it.key)) all.push(it);
     }
@@ -418,7 +469,7 @@
   async function open(it) {
     const request = ++openRequest;
     if (!it) return;
-    let event = it.ev || null;
+    let event = it.kept ? null : it.ev || null; // a kept post's is looked up by its link
     if (!event && it.url) {
       try {
         event = await resolveOfficialEvent(it);
