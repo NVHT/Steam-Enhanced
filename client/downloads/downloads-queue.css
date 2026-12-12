@@ -460,9 +460,9 @@
 }
 
 /*
- * Reordering (client/downloads/page/drag.js): the whole Up Next card drags. It lifts and follows
- * the pointer, the others slide aside, a line marks where it lands, and the transfer at the top
- * lights up when it would start now. The grip shows only to the keyboard (↑ ↓ move the row).
+ * Reordering (client/downloads/page/drag.js): the whole card drags, around Up Next or into it from Scheduled and
+ * Unscheduled. It lifts and follows the pointer, the others slide aside, a line marks where it
+ * lands, and the transfer at the top lights up when it would start now. The grip shows only to the keyboard (↑ ↓ move the row).
  */
 ._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa [data-se-dl-sortable] {
   cursor: grab;
@@ -513,8 +513,15 @@
   cursor: grabbing;
 }
 
+._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-sorting] ._3Mbhnlk1Go2j8yCdjthzc7,
+._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-sorting] .qq2xItSXjpCsNrcxyPJtO,
 ._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-sorting] ._21P7c4MWmsU2QSZeL-uyZo:not([data-se-dl-ghost]) {
   transition: transform var(--se-dur-mid) var(--se-ease);
+}
+
+/* Up Next with no rows: its note gives way to the slot */
+._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-sorting] ._1zv2D9H37p5yuOJNsCemS3 {
+  visibility: hidden;
 }
 
 /* The slot the card will land in: an empty, accent-edged card */
