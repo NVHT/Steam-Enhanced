@@ -1,14 +1,17 @@
 /*
- * Item rows: Steam's .tab_item (its art, name, details, price), one look wherever Steam lists games
- * that way: New On Steam's and Upcoming's lists, where the rank, tag chips, release date and
- * pre-purchase column go on top (web/store/explore/tabs.css), and the items of a bundle or package
- * (web/store/package/page.css). --se-item-art-x is where a row's art starts: its flag and "•••"
- * button sit on the art's corners.
- * Both roots carry an ID's weight over Steam's rules (store.css .tab_item…).
+ * Item rows: the art, name, details and price of a game in a list, one look wherever Steam lists
+ * games that way: its .tab_item on New On Steam's and Upcoming's lists (their chips, release date
+ * and pre-purchase column: web/store/explore/tabs.css) and in a bundle or package
+ * (web/store/package/page.css), and its .tab_row_item on the front page's lists (their chips, date
+ * and spotlight: web/store/front/tabs.css). --se-item-art-x is where a row's art starts: its flag
+ * and "•••" button sit on the art's corners.
+ * All three roots carry an ID's weight over Steam's rules (store.css .tab_item…, home.css
+ * .tab_row_item…).
  */
 
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item,
-html.se-store-package:not(#se-none) .tab_item {
+html.se-store-package:not(#se-none) .tab_item,
+html.se-store-front:not(#se-none) [data-se-tabs] .tab_row_item {
   --se-item-art-x: var(--se-space-2);
   --se-item-art-w: 152px;
   position: relative;
@@ -32,9 +35,43 @@ html.se-store-package:not(#se-none) .tab_item:focus-visible {
   outline: none;
 }
 
+/* A ranked list: the rows' place down its side, the art past it */
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_content_items,
+html.se-store-front:not(#se-none) [data-se-tabs] .tab_content_items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-2);
+  counter-reset: se-item-rank;
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item,
+html.se-store-front:not(#se-none) [data-se-tabs] .tab_row_item {
+  --se-item-art-x: calc(var(--se-space-2) + 28px + var(--se-space-4)); /* past the rank and its gap */
+  counter-increment: se-item-rank;
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item::before,
+html.se-store-front:not(#se-none) [data-se-tabs] .tab_row_item::before {
+  content: counter(se-item-rank);
+  order: -2;
+  flex: none;
+  width: 28px;
+  color: var(--se-text-faint);
+  font-size: var(--se-fs-xl);
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item:hover::before,
+html.se-store-front:not(#se-none) [data-se-tabs] .tab_row_item.focus::before {
+  color: var(--se-text);
+}
+
 /* Steam places the art absolutely, floats the price and pads the text past them; all back in the row. */
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_cap,
-html.se-store-package:not(#se-none) .tab_item_cap {
+html.se-store-package:not(#se-none) .tab_item_cap,
+html.se-store-front:not(#se-none) [data-se-tabs] .tab_item_header {
   position: static;
   z-index: auto; /* Steam's 3 counts on a flex item too: it hid the "•••" button */
   order: -1;
@@ -51,7 +88,8 @@ html.se-store-package:not(#se-none) .tab_item_cap {
 }
 
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_cap_img,
-html.se-store-package:not(#se-none) .tab_item_cap_img {
+html.se-store-package:not(#se-none) .tab_item_cap_img,
+html.se-store-front:not(#se-none) [data-se-tabs] .tab_row_capsule {
   display: block;
   width: 100%;
   height: 100%;
@@ -59,7 +97,8 @@ html.se-store-package:not(#se-none) .tab_item_cap_img {
 }
 
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_content,
-html.se-store-package:not(#se-none) .tab_item_content {
+html.se-store-package:not(#se-none) .tab_item_content,
+html.se-store-front:not(#se-none) [data-se-tabs] .tab_item_col:not(.tab_item_price) {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
@@ -69,7 +108,8 @@ html.se-store-package:not(#se-none) .tab_item_content {
 }
 
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_name,
-html.se-store-package:not(#se-none) .tab_item_name {
+html.se-store-package:not(#se-none) .tab_item_name,
+html.se-store-front:not(#se-none) [data-se-tabs] .tab_item_title {
   overflow: hidden;
   color: var(--se-text);
   font: var(--se-type-title);
@@ -129,15 +169,19 @@ html.se-store-package:not(#se-none) .tab_item > div[style*="clear"] {
 
 /* The "•••" options button and the flag, on the art's top corners, 4px in */
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .ds_options,
-html.se-store-package:not(#se-none) .tab_item .ds_options {
+html.se-store-package:not(#se-none) .tab_item .ds_options,
+html.se-store-front:not(#se-none) [data-se-tabs] .tab_row_item .ds_options {
   inset: 12px auto auto calc(var(--se-item-art-x) + var(--se-item-art-w) - var(--se-corner-h) - 4px);
   z-index: var(--se-z-raised-2);
   margin: 0;
 }
 
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .ds_flag,
-html.se-store-package:not(#se-none) .tab_item .ds_flag {
+html.se-store-package:not(#se-none) .tab_item .ds_flag,
+html.se-store-front:not(#se-none) [data-se-tabs] .tab_row_item .ds_flag {
   position: absolute;
   inset: 12px auto auto calc(var(--se-item-art-x) + 4px);
+  max-width: calc(var(--se-item-art-w) - 46px); /* room for the "•••" button */
+  translate: none !important; /* over rows.css, which moves it aside for the button: here they have a corner each */
   z-index: var(--se-z-raised-2);
 }

@@ -107,45 +107,20 @@ html.se-store-explore:not(#se-none) [data-se-explore-tabs] .home_tab.active {
   color: var(--se-white) !important;
 }
 
-/* Rows */
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_content_items {
-  display: flex;
-  flex-direction: column;
-  gap: var(--se-space-2);
-  counter-reset: se-explore-rank;
-}
+/* Rows: shared/item-row.css, with their rank; here their tag chips, date and price column */
 
 /* Upcoming lists its rows straight in .tab_content (no .tab_content_items); Steam toggles
    that box's display, so it stays a block and the rows space themselves. */
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .home_tabs_content > .tab_content {
-  counter-reset: se-explore-rank;
+  counter-reset: se-item-rank;
 }
 
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_content > .tab_item + .tab_item {
   margin-top: var(--se-space-2);
 }
 
-/* The row itself is shared/item-row.css's: here its rank, tag chips, date and price column. */
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item {
-  --se-item-art-x: calc(var(--se-space-2) + 28px + var(--se-space-4)); /* past the rank and its gap */
   margin: 0;
-  counter-increment: se-explore-rank;
-}
-
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item::before {
-  content: counter(se-explore-rank);
-  order: -2;
-  flex: none;
-  width: 28px;
-  color: var(--se-text-faint);
-  font-size: var(--se-fs-xl);
-  font-weight: 700;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item:hover::before {
-  color: var(--se-text);
 }
 
 /* Steam's comma-joined tag line gives way to explore/page.js's chips. */
