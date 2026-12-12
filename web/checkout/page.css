@@ -257,7 +257,9 @@ html:root:not(#se-none) .payment_method_review_method_label {
   font-weight: 600;
 }
 
-/* Text fields (security code, card details) */
+/* Text fields (security code, card details). Each keeps a border, in its own colour: Steam turns it
+   orange on a field filled in wrong (checkout.js ValidationMarkFieldBad), fading from a solid
+   colour only, never a see-through one */
 html:root:not(#se-none) .checkout_content_box input[type="text"],
 html:root:not(#se-none) .checkout_content_box input[type="password"],
 html:root:not(#se-none) .checkout_content_box input[type="tel"],
@@ -267,7 +269,7 @@ html:root:not(#se-none) #security_code_cached {
   box-sizing: border-box;
   height: var(--se-ctl);
   padding: 0 var(--se-space-3);
-  border: 0;
+  border: 1px solid var(--se-field-bg);
   border-radius: var(--se-radius-control);
   background: var(--se-field-bg);
   box-shadow: var(--se-field-edge);
@@ -351,13 +353,20 @@ html:root:not(#se-none) .dselect_container button.trigger {
   max-width: none;
   height: var(--se-ctl);
   padding: 0 var(--se-space-3);
-  border: 0;
+  border: 1px solid var(--se-field-bg); /* orange when wrong, as the text fields' */
   border-radius: var(--se-radius-control);
   background: var(--se-field-bg) !important;
   box-shadow: var(--se-field-edge);
   color: var(--se-text) !important;
   font: var(--se-type-control);
   transition: box-shadow var(--se-dur);
+}
+
+/* Card expiry: boxes of 48 and 68px */
+html:root:not(#se-none) #expiration_month_dselect_container button.trigger,
+html:root:not(#se-none) #expiration_year_dselect_container button.trigger {
+  gap: 0;
+  padding: 0 var(--se-space-1) 0 var(--se-space-2);
 }
 
 html:root:not(#se-none) .dselect_container button.trigger:hover {
@@ -387,7 +396,6 @@ html:root:not(#se-none) .dselect_container .dropcontainer {
 }
 
 html:root:not(#se-none) .dselect_container .dropcontainer ul {
-  margin-top: var(--se-space-1);
   padding: var(--se-menu-pad);
   border-radius: var(--se-menu-radius);
   background: var(--se-panel-bg);
@@ -553,6 +561,12 @@ html:root:not(#se-none) #purchase_button_bottom:hover,
 :where(html:root:not(#se-none)) .btn_checkout_green:not(#se-none):not(#se-none):not(se-none):hover,
 :where(html:root:not(#se-none)) .btn_checkout_blue:not(#se-none):not(#se-none):not(se-none):hover {
   background: var(--se-btn-primary-bg-hover) !important; /* overrides Steam's button gradient */
+}
+
+/* Cash App Pay: Steam shows Cash App's own button as a picture, no pill behind it */
+html:root:not(#se-none) #purchase_button_bottom.cashapp_continue,
+html:root:not(#se-none) #purchase_button_bottom.cashapp_continue:hover {
+  background: none !important; /* overrides the pill above */
 }
 
 html:root:not(#se-none) #purchase_button_bottom:active,
