@@ -82,7 +82,7 @@ Updates arrive through Millennium, and after one the theme shows what changed. E
 Every screen, from the moment Steam starts to the moment you quit a game.
 
 <p align="center">
-  <img src="assets/splash.gif" alt="The splash: welcome back, then the Library" width="100%">
+  <img src="assets/splash.gif" alt="The Logo entrance: the mark builds card by card, then Steam Enhanced" width="100%">
 </p>
 
 <table>
@@ -122,9 +122,9 @@ Every screen, from the moment Steam starts to the moment you quit a game.
   </tr>
   <tr>
     <td valign="top">
-      <img src="assets/features/startup.gif" width="100%" alt="Startup: network and sign-in steps, then the splash welcomes you back with your last game"><br>
+      <img src="assets/features/startup.gif" width="100%" alt="Startup: network and sign-in steps, then the theme's mark builds and greets you"><br>
       <h3>Startup</h3>
-      <sub>The theme's mark over the sign-in steps, then a splash that welcomes you back with your last game while the Library loads. Seven backgrounds, five spinners.</sub>
+      <sub>The theme's mark over the sign-in steps, then it builds with your greeting and glides into the title bar as the Library opens. Seven backgrounds, five spinners.</sub>
     </td>
     <td valign="top">
       <img src="assets/features/settings.gif" width="100%" alt="Steam Settings: picking an FPS counter corner lights it up in the page's preview"><br>
@@ -201,7 +201,7 @@ Open **Theme settings** from the rail's Settings menu, the Steam menu or <kbd>Ct
 | --- | --- |
 | **Appearance** | 13 colour presets or your own, the game's colours on its page, font, corners, glass, contrast, motion, the game's art behind the window |
 | **Navigation** | The rail's buttons and labels, what a click opens, menus on hover, your name or wallet under the avatar, shortcuts |
-| **Startup** | The window entrance and splash, the startup background, one loading spinner for everything |
+| **Startup** | The window entrance, the startup background, one loading spinner for everything |
 | **Home** | The stage or Steam's Home; which games it features, how they cycle, what's behind them; the board's panels |
 | **Library** | Cover chips and badges, the play bar and Play button, game page sections and side cards, rarity tiers, the logo's place, the Downloads page |
 | **Collections** | A collection's header, how it scrolls and the art in it |
@@ -311,7 +311,10 @@ Steam Enhanced is released under the [MIT License](LICENSE). It bundles these th
 ---
 
 <p align="center">
-  <img src="assets/logo.png" alt="" width="40"><br>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.png">
+    <img src="assets/logo.png" alt="" width="40">
+  </picture><br>
   Made by <b>NVHT</b><br>
   <sub>Steam and the Steam logo are trademarks of Valve Corporation; Steam Enhanced is an independent project, not affiliated with or endorsed by Valve.</sub>
 </p>
