@@ -332,7 +332,6 @@
   /* Black for shadows and scrims, weakest to strongest */
   --se-black-04: rgba(0, 0, 0, .04);
   --se-black-15: rgba(0, 0, 0, .15);
-  --se-black-20: rgba(0, 0, 0, .2);
   --se-black-30: rgba(0, 0, 0, .3);
   --se-black-40: rgba(0, 0, 0, .4);
   --se-black-45: rgba(0, 0, 0, .45);
@@ -373,7 +372,6 @@
   --se-dur-slower: .5s;
   --se-dur-enter: .55s; /* a panel rising onto the screen (a toast's tray) */
   --se-dur-reveal: .6s; /* art unveiled (a toast's stage opening like a letterbox) */
-  --se-dur-shine: .7s; /* a light running once along a bar */
   --se-dur-crossfade: .8s; /* one picture fading into the next (a spotlight's art) */
   --se-press-scale: .97; /* a pressed control (:active), the same everywhere */
   --se-dur-ambient: 1.2s; /* slow art drift (the age check's backdrop settling in) */
@@ -540,13 +538,6 @@
 
   /* In-game overlay backdrop dim: 0.4-1.4 (edges black at 1, all black at 1.4) */
   --se-overlay-dim: 1.2;
-  /* The overlay's left column (rail + drawer; client/overlay/), short of the game's own menu,
-     and the room Steam's Game Recording timeline leaves for it in its own window
-     (overlay-popups.css): the top section's side padding, the column, a gap. Off with the
-     restyle (options/overlay/restyle-off.css). */
-  --se-ov-col: 520px;
-  --se-ov-beside-start: calc(var(--se-space-6) * 2 + var(--se-ov-col));
-  --se-ov-beside-end: var(--se-space-6);
 
   /*
    * Theme branding (sources in assets/) lives with the only files that use it, so menus and

@@ -33,7 +33,7 @@
   /*
    * A desktop Settings or Properties window opens at the theme's size, centred. The in-game
    * overlay's Settings is left alone: Steam fits that window to its content (its fit-to-content flag) and
-   * the overlay places it (client/overlay/widgets.js).
+   * the overlay places it.
    */
   function sizeWindow(size = SIZE) {
     const win = window.SteamClient?.Window;

@@ -32,11 +32,6 @@ html:is(.Steam_Root_Menu, .Account_Menu) ._2EstNjFIIZm_WUSKm5Wt7n,
   animation: none !important;
 }
 
-/* The overlay's views change without their rise (client/overlay/overlay-views.css) */
-html[data-se-ov] .se-ov-overview[data-se-ov-view] > [data-view] {
-  animation: none !important;
-}
-
 /* The sign-in window's sparks hang still (client/startup/startup.css) */
 html[data-se-startup] .se-startup-bg[data-kind="sparks"] > i > b {
   animation: none;
