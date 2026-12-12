@@ -36,15 +36,25 @@
     try { return JSON.parse(ev.jsondata || '{}'); } catch { return {}; }
   };
 
-  const imageUrlOf = (ev, data, appid) => {
+  // Steam's languages by its own number: a localized_ list holds one entry for each
+  const STEAM_LANGS = [
+    'english', 'german', 'french', 'italian', 'koreana', 'spanish', 'schinese', 'tchinese', 'russian', 'thai',
+    'japanese', 'portuguese', 'polish', 'danish', 'dutch', 'finnish', 'norwegian', 'swedish', 'hungarian', 'czech',
+    'romanian', 'turkish', 'brazilian', 'bulgarian', 'greek', 'arabic', 'ukrainian', 'latam', 'vietnamese',
+    'sc_schinese', 'indonesian',
+  ];
+  // The page's language, else English, else any
+  const localized = (list) =>
+    Array.isArray(list) ? list[STEAM_LANGS.indexOf(window.__seI18n?.lang)] || list[0] || list.find(Boolean) : '';
+
+  // '' when the event has no picture of its own
+  const imageUrlOf = (ev, data) => {
     const hash =
-      data.localized_capsule_image?.find?.(Boolean) ||
-      data.localized_title_image?.find?.(Boolean) ||
-      data.localized_header_image?.find?.(Boolean) ||
-      '';
+      localized(data.localized_capsule_image) ||
+      localized(data.localized_title_image) ||
+      localized(data.localized_header_image);
     const clan = clanAccountOf(ev);
-    if (hash && clan) return `https://clan.fastly.steamstatic.com/images/${clan}/${hash}`;
-    return `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appid}/header.jpg`;
+    return hash && clan ? `https://clan.fastly.steamstatic.com/images/${clan}/${hash}` : '';
   };
 
   const kindOf = (ev) => KIND_BY_TYPE[Number(ev.event_type)];
@@ -110,7 +120,9 @@
           const kind = kindOf(ev) || t('News');
           const date = dateOf(ev);
           const data = parseData(ev);
-          const summary = String(data.localized_summary?.find?.(Boolean) || '').trim();
+          const summary = String(localized(data.localized_summary) || '').trim();
+          const img = el('img', { src: imageUrlOf(ev, data) || null, alt: '' });
+          if (!img.src) dom.firstLoaded(dom.artURLs(appid, 'header')).then((url) => url && (img.src = url));
           const tile = el('div', { 'data-se-extra-event': '' }, [
             el('a', { class: 'OtherEvents_EventCtn', href: `/news/app/${appid}/view/${gid}` }, [
               summary ? el('div', {}, [
@@ -118,7 +130,7 @@
                 el('div', { text: summary }),
               ]) : null,
               el('div', {}, [
-                el('div', {}, [el('img', { src: imageUrlOf(ev, data, appid), alt: '' })]),
+                el('div', {}, [img]),
                 el('div', {}, [
                   el('div', { text: title }),
                   el('div', {}, [el('div', { text: kind }), el('span', { text: date })]),
