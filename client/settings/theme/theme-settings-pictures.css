@@ -11,7 +11,7 @@
 }
 
 /*
- * Startup style: the start in frames, left to right (theme-settings.js STARTUP_SCENES), on the
+ * Startup style: the start in frames, left to right (theme-settings-data.js STARTUP_SCENES), on the
  * window's ground: the sign-in window, the main window coming in, the Library. Steam has no
  * entrance, so no middle frame. The tile's ring is drawn by ::after, over the frames. Drawn bolder
  * than the screens (brighter parts): at this size their faint layers would all read the same.

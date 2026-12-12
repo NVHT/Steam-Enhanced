@@ -26,7 +26,7 @@
    * (client/settings/theme/theme-settings-pictures.css); hide (multi): a selector, % standing for a
    * choice (or { choice: selector }, a Steam class through SE.C), whose matches go while that choice is off (client/loader.js applyOptions); type
    * 'text': a kept string, no choices, drawn as a button opening the theme's picker (picker: its
-   * choices, client/settings/theme/theme-settings.js PICKERS). scope says where its stylesheets
+   * choices, client/settings/theme/theme-settings-data.js PICKERS). scope says where its stylesheets
    * go: client windows (the default), web pages, or both. from: its name in Millennium's old
    * Conditions. The palette's choices are the presets and Custom (its colours under the key
    * 'palette-custom').

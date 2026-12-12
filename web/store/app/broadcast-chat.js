@@ -20,7 +20,7 @@
  * caret as Steam's picker does. Its foot is the theme's picker strip (core/emoticon-picker.css
  * .se-epicker-foot): the emoticon under the pointer, its code and its game, named by Steam's
  * community app list (ICommunityService/GetApps, no key) and kept in localStorage
- * se-emoticon-games, as core/emoticon-picker.js keeps them.
+ * se-emoticon-games, as core/emoticon-picker-games.js keeps them.
  */
 (() => {
   'use strict';

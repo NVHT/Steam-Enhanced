@@ -213,10 +213,10 @@
     ['desktop', 'compat/game-theme-song/', ['game-theme-song.css', 'game-theme-song.js']],
     // Game page and achievements
     ['main', 'client/game-page/', [
-      'layout.css', 'layout-missing.css', 'layout-narrow.css', 'play-bar.css', 'play-button.css', 'overview.css', 'achievements.css', 'friends.css', 'cards.css',
-      'activity.css', 'activity-feed.css', 'activity-comments.css', 'news.css', 'shot-viewer.css', 'spotlights.css', 'player-count.css',
+      'layout.css', 'layout-play.css', 'layout-missing.css', 'layout-narrow.css', 'play-bar.css', 'play-button.css', 'overview.css', 'achievements.css', 'friends.css', 'cards.css',
+      'activity.css', 'activity-feed.css', 'activity-entries.css', 'activity-comments.css', 'news.css', 'shot-viewer.css', 'spotlights.css', 'player-count.css',
       'logo-free.css', 'game-name.css', 'game-hero.css',
-      'util.js', 'achievements.js',
+      'util.js', 'achievements.js', 'achievements-feed.js',
       'layout.js', 'facts.js', 'friends.js', 'activity.js', 'feed-groups.js', 'news.js', 'feed-tools.js', 'shot-viewer.js', 'cards.js', 'page.js', 'summary.js', 'play-bar.js', 'play-bar-links.js', 'play-bar-copy.js', 'play-button.js', 'page-reveal.js', 'logo-free.js', 'game-name.js', 'game-hero.js', 'game-colour.js', 'backdrop.js', 'main.js',
     ]],
     ['main', 'client/achievements/', ['achievements-page.css', 'achievements-page.js']],
@@ -231,7 +231,7 @@
       'icons.css', 'groups.css', 'chat.js',
     ]],
     ['all', 'core/', ['scrollbars.css', 'scrollbars.js']],
-    ['all', 'core/', ['emoticon-picker.css', 'emoticon-picker.js']],
+    ['all', 'core/', ['emoticon-picker.css', 'emoticon-picker-games.js', 'emoticon-picker.js']],
     // Settings, game properties, Millennium, storage
     ['desktop', 'client/settings/dialog/', [
       'layout.css', 'controls.css', 'controls-rows.css',
@@ -267,13 +267,13 @@
     ]],
     // Brew Hub's page in Millennium Settings: after the Millennium files, whose icons and fillHeight it reads
     ['desktop', 'compat/brew-hub/', ['brew-hub.css', 'brew-hub-readme.css', 'brew-hub-settings.css', 'brew-hub.js']],
-    ['main', 'client/settings/millennium/', ['millennium-window.js']],
+    ['main', 'client/settings/millennium/', ['millennium-runtime.js', 'millennium-window.js']],
     // The changelog dialog: in Steam's frame through millennium-window.js's themeDialog
     ['main', 'client/dialogs/', ['changelog.css', 'changelog.js']],
     // The theme's own settings window: drawn from the main window into a Steam popup (its
     // popup runtime: millennium-window.js), styled in that popup
     ['desktop', 'client/settings/theme/', ['theme-settings.css', 'colour-picker.css', 'theme-settings-pictures.css', 'spinner-previews.css']],
-    ['main', 'client/settings/theme/', ['theme-settings.js', 'colour-picker.js']],
+    ['main', 'client/settings/theme/', ['theme-settings-data.js', 'theme-settings.js', 'colour-picker.js']],
     ['main', 'client/settings/library-manager/', ['library-manager.css', 'library-manager-data.js', 'library-manager.js', 'library-manager-window.js']],
     // The same, in the Library Manager's own window (Library Manager opens in › Window)
     ['libraryManager', 'client/settings/library-manager/', ['library-manager.css', 'library-manager-data.js', 'library-manager.js']],
@@ -289,6 +289,7 @@
     'core/scrollbars.css',
     'core/scrollbars.js',
     'core/emoticon-picker.css',
+    'core/emoticon-picker-games.js',
     'core/emoticon-picker.js',
   ]);
   const onWeb = /^https?:$/.test(location.protocol) && location.hostname !== 'steamloopback.host';
@@ -1598,11 +1599,11 @@
 
   /*
    * Stylesheets go in at once. Scripts wait for the runtime (window.__se): core/i18n.js,
-   * core/classmap.js, core/runtime.js and its parts runtime-text.js and runtime-art.js, which this
+   * core/classmap.js, core/runtime.js and its parts (runtime-steam.js, -text.js, -art.js), which this
    * loader adds first, in order; the wait holds the cover like any pending file. i18n.js adds the
    * language's words as it runs (async = false), so they run before any feature added after it.
    */
-  const RUNTIME = ['core/i18n.js', 'core/classmap.js', 'core/runtime.js', 'core/runtime-text.js', 'core/runtime-art.js'];
+  const RUNTIME = ['core/i18n.js', 'core/classmap.js', 'core/runtime.js', 'core/runtime-steam.js', 'core/runtime-text.js', 'core/runtime-art.js'];
   const load = () => {
     const scripts = [];
     for (const [group, file] of FILES) {

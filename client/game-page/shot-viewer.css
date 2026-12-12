@@ -248,7 +248,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Like and Comment as the feed's (activity-feed.css), named: icon, word and count, muted, the
+/* Like and Comment as the feed's (activity-entries.css), named: icon, word and count, muted, the
    accent once liked; a hairline under the row before the comments */
 .se-sv-acts {
   display: flex;

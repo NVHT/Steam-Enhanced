@@ -3,8 +3,8 @@
  * comments and the scroll-to-top button.
  * Game page styles load in client/loader.js's order.
  *
- * Continued, by section, in activity-feed.css, activity-comments.css (same folder), listed
- * after this file in client/loader.js: together they keep one file's order.
+ * Continued, by section, in activity-feed.css, activity-entries.css, activity-comments.css (same
+ * folder), listed after this file in client/loader.js: together they keep one file's order.
  */
 
 /*

@@ -227,7 +227,7 @@
   const YOUTUBE_ID = /^[\w-]{6,20}$/;
 
   /*
-   * A shared video as media first (activity-feed.css): YouTube's own 16:9 thumbnail in place of
+   * A shared video as media first (activity-entries.css): YouTube's own 16:9 thumbnail in place of
    * Steam's capture of the embed (its player's logo and controls in the picture), over Steam's as
    * a fallback layer; the title under it in the theme's words. Steam's preview stays what a click
    * plays.

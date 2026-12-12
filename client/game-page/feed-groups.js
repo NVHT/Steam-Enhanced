@@ -1,6 +1,6 @@
 /*
  * Game page › the activity feed, tidied: Steam's entries in Steam's order, each tagged so
- * activity-feed.css can draw it, and back-to-back entries read as one.
+ * activity-entries.css can draw it, and back-to-back entries read as one.
  *
  * Each entry (a day's list child: an Event, or a box holding one) is marked with its kind
  * (data-se-kind, from its event), whose it is (data-se-actor, data-se-mine for yours), and gets
@@ -26,7 +26,7 @@
   const EVENT = `:is(.${C.Event}, .Event)`;
   const HEAD = `:is(.${C.EventHeadline}, .EventHeadline)`;
   const GAME_NAME = `:is(.${C.HeadlineGameName}, .HeadlineGameName)`;
-  const { ACH_GRID, ACH_TILE, ACH_REST } = ns; // achievements.js
+  const { ACH_GRID, ACH_TILE, ACH_REST } = ns; // achievements-feed.js
   const ACH_DESC = `:is(.${C.Desc}, .Desc)`;
   const HIDDEN_ICON = `.${C.HiddenLabel}`;
   const REVIEW_TEXT = `:is(.${C.ReviewText}, .ReviewText)`;
@@ -332,7 +332,7 @@
     if (link.parentElement !== bar || link.nextElementSibling) bar.appendChild(link);
   }
 
-  // Nothing liked or said yet: the likes' box leaves the flow (activity-feed.css), so the entry
+  // Nothing liked or said yet: the likes' box leaves the flow (activity-entries.css), so the entry
   // is only as tall as its content
   function placeRateFloat(ev) {
     const bar = ev.querySelector('[data-se-rate-bar]');
@@ -373,7 +373,7 @@
    * A row of games (a library add): Steam places its capsules at a fixed pitch across whatever
    * width it gets, so the last one was cut. The row shows ROW_COUNT whole capsules across the
    * entry's width, as the feed's screenshots show four (its arrows on a line of their own above,
-   * activity-feed.css): the box holding Steam's grid is sized to them, less one gap (--se-row-w,
+   * activity-entries.css): the box holding Steam's grid is sized to them, less one gap (--se-row-w,
    * in Steam's own pixels), and zoomed (CSS zoom, which Steam then measures in its own zoomed
    * pixels) to fill the room, at most ROW_ZOOM_MAX (the capsules' art is Steam's header image, 460
    * px wide, so a 4K row's 2x stays sharp). Its room comes from a ResizeObserver on its box, never

@@ -12,7 +12,7 @@
  *
  * Plain scripts, listed part by part in client/loader.js and run in this order, sharing
  * window.__seGamePageParts (values parts reassign live on its `live`): util.js
- * (shared helpers), achievements.js, layout.js, facts.js, friends.js, activity.js, feed-groups.js,
+ * (shared helpers), achievements.js, achievements-feed.js, layout.js, facts.js, friends.js, activity.js, feed-groups.js,
  * news.js, feed-tools.js, shot-viewer.js, cards.js, page.js, summary.js, play-bar.js, play-bar-links.js, play-button.js,
  * page-reveal.js, logo-free.js, game-name.js, game-hero.js, game-colour.js, backdrop.js, and this one, main.js, which runs every part's
  * steps in one pass per frame and undoes them all in destroy().

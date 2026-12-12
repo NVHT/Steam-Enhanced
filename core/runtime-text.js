@@ -1,5 +1,5 @@
 /*
- * The runtime, part 2 of 3 (core/runtime.js names the parts), listed right after it: theme
+ * The runtime, part 3 of 4 (core/runtime.js names the parts), listed after runtime-steam.js: theme
  * elements and text (el, setText, the inline icons, esc; t from core/i18n.js) and the labels for
  * dates, sizes, amounts and initials, added to window.__se before any feature runs (runtime-art.js
  * uses esc).

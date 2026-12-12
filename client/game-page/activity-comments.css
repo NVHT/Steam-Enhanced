@@ -197,7 +197,7 @@
 }
 
 /* Open, the thread takes the entry's whole width, so the reply box is as wide as the post box
-   (the feed caps an entry's body at 760 px, activity-feed.css) */
+   (the feed caps an entry's body at 760 px, activity-entries.css) */
 [data-se-sec="activity"] [data-se-feed-list] .UVeN0kaD3zv1feMj_mMw5 > div:has([data-se-reply]):not(#se-none),
 [data-se-sec="activity"] [data-se-feed-list] .Event > div:has([data-se-reply]):not(#se-none),
 [data-se-sec="activity"] [data-se-feed-list] .UVeN0kaD3zv1feMj_mMw5 > div[data-se-reply]:not(#se-none),
@@ -207,7 +207,7 @@
 
 /*
  * A comment's like (CommentRatingButton > CommentRating > ThumbsUpComment): as the feed's likes
- * (activity-feed.css), the theme's thumb at 16 px with its count, muted, no box; brighter on
+ * (activity-entries.css), the theme's thumb at 16 px with its count, muted, no box; brighter on
  * hover, the accent once you've liked it. It shows while its comment is hovered, and always once
  * it has likes (Steam's HasRating). !important: Steam's rules here run seven classes deep (sp.css).
  */

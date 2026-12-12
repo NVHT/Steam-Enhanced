@@ -588,7 +588,7 @@
  * Review prompt ("Would you recommend this game?") as your own feed entry (page.js
  * placeReviewPrompt): no card; your picture with its status ring in the feed's picture column,
  * "You played it for 13 hours" as its headline, the question as its line, and Yes / No / Maybe
- * Later in the likes row's look (activity-feed.css): an icon and a word, no box.
+ * Later in the likes row's look (activity-entries.css): an icon and a word, no box.
  */
 ._3LE-6w1ItIAB4CKJFCa3Od:not(#se-none) {
   /* ReviewContainer */

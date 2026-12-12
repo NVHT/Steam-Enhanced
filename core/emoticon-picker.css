@@ -298,7 +298,7 @@
 }
 
 /*
- * Filed by game (emoticon-picker.js): a game's icon and name across Steam's wrapping list, set
+ * Filed by game (emoticon-picker-games.js): a game's icon and name across Steam's wrapping list, set
  * apart from the game before it; Steam's own title of the list hidden
  */
 [data-se-epicker] [data-se-epicker-grouped]:not(#se-none) {
