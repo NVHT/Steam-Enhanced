@@ -176,7 +176,11 @@
       { css: 'app/events.css', js: 'app/events.js', on: ['app'] },
       { css: 'app/about.css', js: 'app/about.js', on: ['app'] },
       { css: 'app/user-reviews.css', js: 'app/user-reviews.js', on: ['app'] },
-      { css: 'app/side.css', on: ['app'] }, // after summary.css: the right column's order
+      { css: 'app/side.css', on: ['app'] }, // after summary.css
+      { css: 'app/side-reasons.css', on: ['app'] },
+      { css: 'app/side-features.css', on: ['app'] },
+      { css: 'app/side-languages.css', on: ['app'] },
+      { css: 'app/side-scores.css', on: ['app'] },
       { css: '../../compat/augmented-steam/app.css', on: ['app'] }, // after side.css: its cards
       { css: '../../compat/steamdb/app.css', on: ['app'] },
       { css: '../../compat/achievement-guide/app.css', on: ['app'] },
