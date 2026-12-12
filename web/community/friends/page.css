@@ -326,16 +326,9 @@ html.se-community-friends .friends_content {
   margin-top: 0;
 }
 
-html.se-community-friends .friends_content :has(> .se-friends-group) {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: var(--se-space-4) !important;
-  padding: 0 !important;
-  background: none !important;
-}
-
-html.se-community-friends .se-friends-group,
-html.se-community-friends .friends_content :has(> .friend_block_v2):not(.se-friends-group) {
+/* One card, its rows left where Steam puts them: Manage Friends finds them only as the list's own
+   children (friends.js #search_results>.selectable) */
+html.se-community-friends .friends_content :has(> .friend_block_v2) {
   display: grid !important;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)) !important;
   gap: var(--se-space-2) !important;
@@ -347,10 +340,6 @@ html.se-community-friends .friends_content :has(> .friend_block_v2):not(.se-frie
   box-shadow: var(--se-card-edge);
 }
 
-html.se-community-friends .se-friends-group:has(> .state_block[style*="none"]):not(:has(> .friend_block_v2:not([style*="none"]))) {
-  display: none !important;
-}
-
 html.se-community-friends .profile_friends .state_block {
   grid-column: 1 / -1;
   width: auto !important;
@@ -360,6 +349,10 @@ html.se-community-friends .profile_friends .state_block {
   color: var(--se-label-color);
   font: var(--se-label-font);
   letter-spacing: .08em;
+}
+
+html.se-community-friends .profile_friends .friend_block_v2 ~ .state_block {
+  padding-top: var(--se-space-4);
 }
 
 html.se-community-friends .friend_block_v2 {

@@ -88,15 +88,9 @@
       } catch { /* keep fallback gradient */ }
     };
 
-    const groups = [];
     const movedBars = [];
     const wrappedBars = [];
     $.add(() => {
-      for (const group of groups.splice(0)) {
-        if (!group.isConnected) continue;
-        while (group.firstChild) group.before(group.firstChild);
-        group.remove();
-      }
       for (const { bar, anchor } of movedBars.splice(0)) {
         if (bar.isConnected && anchor.isConnected) anchor.after(bar);
       }
@@ -107,26 +101,12 @@
       }
     });
 
-    const groupFriends = () => {
-      for (const sb of document.querySelectorAll('.friends_content .state_block')) {
-        if (sb.closest('.se-friends-group')) continue;
-        const group = el('section', { class: 'se-friends-group' });
-        sb.before(group);
-        group.append(sb);
-        while (group.nextElementSibling?.classList.contains('friend_block_v2')) {
-          group.append(group.nextElementSibling);
-        }
-        groups.push(group);
-      }
-    };
-
     const scan = () => {
       const header = document.querySelector('.friends_header_bg');
       if (header && cover.parentElement !== header) {
         header.prepend(cover);
         resumeVideo();
       }
-      groupFriends();
       for (const input of document.querySelectorAll(FIELDS)) {
         let bar = input.closest('.searchBarContainer');
         if (!bar) {
@@ -150,7 +130,7 @@
     scan();
     loadBg();
     // Only a change inside the friends area can bring a new box
-    $.observe(scan, { filter: (record) => !!record.target.closest?.('.friends_container') && !record.target.closest?.('.se-friends-group') });
+    $.observe(scan, { filter: (record) => !!record.target.closest?.('.friends_container') });
 
     return () => $.destroy();
   });
