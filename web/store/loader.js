@@ -206,7 +206,7 @@
       { css: 'wishlist/grid.css', on: ['wishlist'] },
       { css: '../../compat/augmented-steam/wishlist.css', js: '../../compat/augmented-steam/wishlist.js', on: ['wishlist'] },
       { css: '../../compat/achievement-guide/wishlist.css', on: ['wishlist'] },
-      { js: '../../compat/achievement-guide/wishlist.js', on: ['wishlist', 'app'] }, // the game page's panel too (app.css)
+      { js: '../../compat/achievement-guide/guide.js', on: ['wishlist', 'app'] },
       { css: 'search/page.css', js: 'search/page.js', on: ['search'] },
       { css: 'nextfest/page.css', js: 'nextfest/page.js', on: ['nextfest'] },
       { css: 'awards/results.css', js: 'awards/results.js', on: ['awards'] },

@@ -6,6 +6,11 @@
  * beside them, the logo quiet at the end until hovered.
  */
 
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.steamdb_stats::before {
+  content: var(--se-t-players, "Players");
+  display: block;
+}
+
 html.se-store-app .page_content > .rightcol.game_meta_data > .block.steamdb_stats .block_content_inner {
   align-items: center;
   gap: var(--se-space-4);

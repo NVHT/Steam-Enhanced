@@ -11,7 +11,7 @@
  *
  * the headline, the guide links beside it (a line per site), the numbers as tiles (value over
  * label; 0 and N/A faint), the yes / no stats as the shared chips with a tick or a dash, and the
- * extension's own links quiet at the foot. wishlist.js marks the flags and groups the guides here
+ * extension's own links quiet at the foot. guide.js marks the flags and groups the guides here
  * too. Its stat colours are inline backgrounds (dropped); its percentages' inline colours stay.
  */
 
@@ -32,6 +32,12 @@ html.se-store-app .page_content > .rightcol.game_meta_data .achievement-guide {
 }
 
 /* ---------- Headline and guides ---------- */
+
+html.se-store-app .page_content > .rightcol.game_meta_data .achievement-guide::before {
+  content: var(--se-t-achievement-guide, "Achievement guide");
+  flex: 0 0 100%; /* a line of its own over the headline */
+  margin: 0; /* the panel's own gap is the space */
+}
 
 html.se-store-app .page_content > .rightcol.game_meta_data .achievement-guide .guide-stats-row {
   display: flex;
@@ -161,7 +167,8 @@ html.se-store-app .page_content > .rightcol.game_meta_data .achievement-guide .g
 }
 
 html.se-store-app .page_content > .rightcol.game_meta_data .achievement-guide .stat-box:not([data-se-guide-flag]) .stat-label {
-  white-space: normal; /* "Cond. obtainables" wraps in a narrow tile */
+  letter-spacing: 0; /* "Playthroughs" fits a narrow tile whole */
+  white-space: normal; /* "Cond. obtainables" wraps in one */
 }
 
 /* A flag shows its label after a tick (yes) or a dash (no); its YES / NO stays for screen

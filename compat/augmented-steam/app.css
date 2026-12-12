@@ -50,6 +50,11 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .appPage {
   gap: var(--se-space-2);
 }
 
+html.se-store-app .page_content > .rightcol.game_meta_data > .appPage::before {
+  content: var(--se-t-other-sites, "Other sites");
+  flex: 0 0 100%; /* a line of its own over the chips */
+}
+
 /* !important: Steam's .btnv6_blue_hoverfade sets its colour !important (buttons.css), the
    extension's .es_app_btn its display !important (Svelte-scoped). */
 html.se-store-app .page_content > .rightcol.game_meta_data > .appPage a.es_app_btn {

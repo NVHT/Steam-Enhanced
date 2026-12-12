@@ -7,7 +7,31 @@
  * adds #game_area_userscore in it) and OpenCritic's (Augmented Steam's block of its own): a row
  * each, the score a tile in its own colour (Steam's .score.high / .medium / .low, OpenCritic's
  * tier), its name and Read reviews link beside it. The logos go: the name says it.
+ * OpenCritic's card right under Metacritic's joins it, under its heading.
  */
+html.se-store-app .page_content > .rightcol.game_meta_data > #apppage_metacritic_block::before,
+html.se-store-app .page_content > .rightcol.game_meta_data > .block:has(> #game_area_opencritic)::before {
+  content: var(--se-t-review-scores, "Review scores");
+  display: block;
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > #apppage_metacritic_block:has(+ .block > #game_area_opencritic) {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-radius: var(--se-card-radius) var(--se-card-radius) 0 0;
+  box-shadow: inset 1px 0 0 var(--se-card-line), inset -1px 0 0 var(--se-card-line), inset 0 1px 0 var(--se-hairline);
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > #apppage_metacritic_block + .block:has(> #game_area_opencritic) {
+  padding-top: var(--se-space-3);
+  border-radius: 0 0 var(--se-card-radius) var(--se-card-radius);
+  box-shadow: inset 1px 0 0 var(--se-card-line), inset -1px 0 0 var(--se-card-line), inset 0 -1px 0 var(--se-card-line);
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > #apppage_metacritic_block + .block:has(> #game_area_opencritic)::before {
+  display: none;
+}
+
 html.se-store-app .page_content > .rightcol.game_meta_data #game_area_metascore,
 html.se-store-app .page_content > .rightcol.game_meta_data #game_area_userscore,
 html.se-store-app .page_content > .rightcol.game_meta_data #game_area_opencritic {

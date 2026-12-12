@@ -97,6 +97,11 @@ html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="
   font-size: var(--se-fs-sm);
 }
 
+/* Steam's own title for it. !important: Steam shows it on phones only, or hides it inline. */
+html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="game-rating-block"] .ratings_title {
+  display: block !important;
+}
+
 /* Steam's block around the details and links: no box of its own, its two parts are the cards. */
 html.se-store-app .page_content > .rightcol.game_meta_data > #appDetailsUnderlinedLinks,
 html.se-store-app .page_content > .rightcol.game_meta_data > #appDetailsUnderlinedLinks .block_content,
@@ -107,7 +112,16 @@ html.se-store-app .page_content > .rightcol.game_meta_data > #appDetailsUnderlin
   background: none;
 }
 
-/* Headings: the cards' (summary-details.css's), Steam's capitals and letter spacing gone. */
+/* Headings: the cards' (summary-details.css's), Steam's capitals and letter spacing gone. The
+   details, the links, the review scores and the plugins' cards have none: the theme's word before
+   each (below, side-scores.css, compat/<plugin>/app.css). */
+html.se-store-app .page_content > .rightcol.game_meta_data > #appDetailsUnderlinedLinks .details_block::before,
+html.se-store-app .page_content > .rightcol.game_meta_data > .appPage::before,
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.steamdb_stats::before,
+html.se-store-app .page_content > .rightcol.game_meta_data > #apppage_metacritic_block::before,
+html.se-store-app .page_content > .rightcol.game_meta_data > .block:has(> #game_area_opencritic)::before,
+html.se-store-app .page_content > .rightcol.game_meta_data .achievement-guide::before,
+html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="game-rating-block"] .ratings_title,
 html.se-store-app .page_content > .rightcol.game_meta_data > .block.heading:has(+ .recommendation_reasons),
 html.se-store-app .page_content > .rightcol.game_meta_data > .block.heading:has(+ .recommendation_noinfo),
 html.se-store-app .page_content > .rightcol.game_meta_data > .block.heading:has(+ .block > .as_players),
@@ -128,6 +142,13 @@ html.se-store-app .page_content > .rightcol.game_meta_data > #achievement_block 
   text-box: trim-both cap alphabetic; /* none of the face's space over its capitals: the card's padding is the space */
 }
 
+html.se-store-app .page_content > .rightcol.game_meta_data > #appDetailsUnderlinedLinks .details_block::before,
+html.se-store-app .page_content > .rightcol.game_meta_data > .appPage::before,
+html.se-store-app .page_content > .rightcol.game_meta_data > .block.steamdb_stats::before,
+html.se-store-app .page_content > .rightcol.game_meta_data > #apppage_metacritic_block::before,
+html.se-store-app .page_content > .rightcol.game_meta_data > .block:has(> #game_area_opencritic)::before,
+html.se-store-app .page_content > .rightcol.game_meta_data .achievement-guide::before,
+html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="game-rating-block"] .ratings_title,
 html.se-store-app .page_content > .rightcol.game_meta_data #LanguagesHeader,
 html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="deck-verified-results"] [id],
 html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="achievements"] .noOpinionatedGlobalStyles a > div > span:first-child,
@@ -140,6 +161,11 @@ html.se-store-app .page_content > .rightcol.game_meta_data > #awardsTable > .blo
 }
 
 /* ---------- Details: Title, Genre, Developer, Publisher, Release Date ---------- */
+
+html.se-store-app #genresAndManufacturer::before {
+  content: var(--se-t-details, "Details");
+  display: block;
+}
 
 html.se-store-app #genresAndManufacturer {
   font-size: var(--se-fs-base);
@@ -164,6 +190,11 @@ html.se-store-app #appDetailsUnderlinedLinks .details_block:not(#genresAndManufa
   display: flex;
   flex-wrap: wrap;
   gap: var(--se-space-2);
+}
+
+html.se-store-app #appDetailsUnderlinedLinks .details_block:not(#genresAndManufacturer)::before {
+  content: var(--se-t-links, "Links");
+  flex: 0 0 100%; /* a line of its own over the chips */
 }
 
 /* No display set: Steam hides its SteamDB links (.linkbar_steamdb) through it. */

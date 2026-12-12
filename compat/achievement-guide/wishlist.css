@@ -7,7 +7,7 @@
  *                        [✓ Online] [– Paid DLC] …                                     Other site guide
  *
  * the headline (Rating, Perfected by), the numbers as cells between hairlines (value over
- * label), the yes / no stats as the shared chips with a tick or a dash (wishlist.js marks them
+ * label), the yes / no stats as the shared chips with a tick or a dash (guide.js marks them
  * data-se-guide-flag), and the guide links at the end, a line per site. The extension's own links
  * (Website, Patreon…) are left out.
  *
@@ -175,7 +175,7 @@ html.se-store-wishlist:not(#se-none) .achievement-guide .stat-box[data-se-guide-
 /* ---------- Guide links ---------- */
 
 /* At the strip's end (first in the panel's markup), right-aligned, a line per site
-   (wishlist.js groups them). */
+   (guide.js groups them). */
 html.se-store-wishlist:not(#se-none) .achievement-guide .guide-links-container {
   order: 1;
   display: flex;
@@ -216,7 +216,7 @@ html.se-store-wishlist:not(#se-none) .achievement-guide a.guide-link-title:hover
  * The wishlist's Compact view (data-se-wl-view="compact"): the strip as one quiet line under the
  * row, no surface of its own (Compact's rows have none): each value small with its label beside
  * it, the headline's percentages alone (their counts stay in the row's title), only what stands
- * out (stats above 0 and not N/A, the "yes" flags as tick words; wishlist.js marks the rest),
+ * out (stats above 0 and not N/A, the "yes" flags as tick words; guide.js marks the rest),
  * then every guide. It wraps only when the window is too narrow.
  */
 html.se-store-wishlist:not(#se-none) [data-se-wl-view="compact"] .achievement-guide {
@@ -358,7 +358,7 @@ html.se-store-wishlist:not(#se-none) button[class*="stg-filter"]:not(.stg-filter
 /*
  * Its Guide filters dialog (dialog.stg-filter-dialog): the frame, close button, checkboxes and
  * buttons are the shared ones (web/shared/modals.css, web/store/shared/ui-buttons.css), its
- * dropdowns the theme's (wishlist.js). Here its inside: the header, each section's heading in
+ * dropdowns the theme's (guide.js). Here its inside: the header, each section's heading in
  * the label type, each section's rows as one group (label left, control right, hairlines
  * between), the range fields as the shared field.
  */

@@ -1,7 +1,7 @@
 /*
  * Theme setting (client/shared/settings/settings.js): Achievement Guide colours (Web pages).
  * Restores Steam Achievement Guide's stat colours (captured onto --se-guide-color by
- * compat/achievement-guide/wishlist.js) as a tinted fill and edge on its tiles and chips,
+ * compat/achievement-guide/guide.js) as a tinted fill and edge on its tiles and chips,
  * keeping labels readable over the tint.
  */
 
