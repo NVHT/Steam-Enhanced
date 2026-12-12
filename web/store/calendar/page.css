@@ -362,8 +362,8 @@ html.se-store-calendar:not(#se-none) .NCPaSb4YV1I-:has(> ._-3ptyOyQLtw-:empty) {
   display: none;
 }
 
-/* The date tile: a card of the games' shape, the month over a large day (page.js splits Steam's
-   "December 8" into data-se-cal-month and data-se-cal-day; until then Steam's text shows) */
+/* The date tile: a card of the games' shape, the weekday and month over a large day (page.js
+   reads them from Steam's "December 8"; until then, or when it can't, Steam's text shows) */
 html.se-store-calendar:not(#se-none) .TUgCewSfXl0- {
   box-sizing: border-box;
   display: flex;
@@ -387,7 +387,7 @@ html.se-store-calendar:not(#se-none) .TUgCewSfXl0-[data-se-cal-day] {
 }
 
 html.se-store-calendar:not(#se-none) .TUgCewSfXl0-[data-se-cal-day]::before {
-  content: attr(data-se-cal-month);
+  content: attr(data-se-cal-weekday) " · " attr(data-se-cal-month);
   color: var(--se-eyebrow-color);
   font: var(--se-eyebrow-font);
   letter-spacing: var(--se-eyebrow-spacing);
