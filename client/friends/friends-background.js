@@ -6,7 +6,8 @@
  * (LoaderWindowRestoreDetails), the only restore that keeps a second screen; a window opened
  * later from the dock restores in-session and lands on the primary.
  * Steam's restore can run before this script does (a Reload UI): a window it opened then is closed
- * (closeEarly). It opens one by itself when a friend's message is unread, not only when left open.
+ * (closeEarly), though the loader holds Steam's call from its first moment (client/loader.js
+ * friendsHold), so that's a backstop. It opens one by itself when a friend's message is unread, not only when left open.
  */
 ((SE) => {
   window.__seFriendsBackground?.destroy();
@@ -16,18 +17,19 @@
   const patchedOwners = new Map();
   const patchedRestores = new Map();
   const reopened = new WeakSet();
+  const asked = new WeakSet(); // apps whose startup restore ran while the loader held it
 
   /*
    * After Steam's startup restore: the Friends window, if it was open at exit, through the dock's
-   * "Open window" (so the dock lets it through, as for a manual open). Once per Steam session:
-   * Steam keeps saying so after a Reload UI (its flag is set when Steam starts), so the session
-   * (the page's CLIENT_SESSION, the same until Steam restarts) is kept once it reopened.
+   * "Open window" (so the dock lets it through, as for a manual open). Only at Steam's own start:
+   * after a Reload UI the flag can say so for a window that was never open, so the start uses the
+   * session (the page's CLIENT_SESSION, the same until Steam restarts) up, left open or not.
    */
   const SESSION_KEY = 'se-friends-reopened';
   const session = new URLSearchParams(location.search).get('CLIENT_SESSION');
   const leftOpen = (app) => SE.run(() => app.m_DesktopApp?.m_bShowFriendsListOnLoadFromLoader) === true;
 
-  // The session's one reopen: true the first time, kept from then on
+  // The session's one chance to reopen it: true the first time asked, left open or not
   function takeReopen() {
     if (!session) return true;
     if (SE.run(() => localStorage.getItem(SESSION_KEY)) === session) return false;
@@ -52,17 +54,16 @@
     const popup = SE.run(() => app.m_DesktopApp.GetFriendsListPopup({ m_unPID: 0 }));
     const age = SE.run(() => popup.window.performance.now());
     if (!(age < JUST_MS)) return;
-    if (leftOpen(app) && takeReopen()) return;
+    if (takeReopen() && leftOpen(app)) return;
     SE.run(() => (typeof popup.Close === 'function' ? popup.Close() : popup.window.SteamClient.Window.Close()));
   }
 
   function reopenIfLeftOpen(app) {
     if (destroyed || reopened.has(app)) return;
-    if (!leftOpen(app)) return;
+    reopened.add(app);
+    if (!takeReopen() || !leftOpen(app)) return;
     const show = patchedApps.get(app)?.original;
     if (typeof show !== 'function') return;
-    reopened.add(app);
-    if (!takeReopen()) return;
     const open = () => show.call(app, true);
     // This script runs first (client/loader.js), so the dock may still be loading: waited for a moment
     const tryOpen = (left) => {
@@ -89,12 +90,15 @@
     Object.defineProperty(ui, 'RestoreFromStateObject', { configurable: true, writable: true, value: wrapper });
     patchedRestores.set(ui, { own, wrapper });
     closeEarly(app);
+    if (asked.delete(app)) reopenIfLeftOpen(app);
   }
 
   const patchFriendsApp = (app) => {
     if (!app || patchedApps.has(app) || typeof app.ShowPopupFriendsListAtStartup !== 'function') {
       return;
     }
+    const hold = window.__seClient?.friendsHold;
+    if (hold?.app === app && hold.release()) asked.add(app);
     const own = Object.getOwnPropertyDescriptor(app, 'ShowPopupFriendsListAtStartup');
     const original = app.ShowPopupFriendsListAtStartup;
     if (own && !own.configurable) return;

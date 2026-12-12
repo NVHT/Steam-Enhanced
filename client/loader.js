@@ -435,6 +435,42 @@
   })();
 
   /*
+   * Steam's own opening of the Friends window at startup, held from here until
+   * client/friends/friends-background.js takes it over. On a Reload UI Steam restores it about a
+   * second after making this window, before the runtime and that script are in: the window then
+   * flashed over the cover until it was closed.
+   */
+  const friendsHold = (() => {
+    if (!MAIN) return null;
+    const NAME = 'ShowPopupFriendsListAtStartup';
+    let held = false;
+    try {
+      const app = window.opener?.g_FriendsUIApp;
+      if (typeof app?.[NAME] !== 'function') return null;
+      const own = Object.getOwnPropertyDescriptor(app, NAME);
+      const hold = () => {
+        held = true;
+      };
+      Object.defineProperty(app, NAME, { configurable: true, writable: true, value: hold });
+      return {
+        app,
+        // Steam's function put back; true when Steam had asked for the window meanwhile
+        release() {
+          if (app[NAME] === hold) {
+            if (own) Object.defineProperty(app, NAME, own);
+            else delete app[NAME];
+          }
+          const asked = held;
+          held = false;
+          return asked;
+        },
+      };
+    } catch {
+      return null; // a frozen object refuses the patch: friends-background.js closes the window, as late as it comes
+    }
+  })();
+
+  /*
    * The entrance is a setting (logo | fade | none), read from the settings above; <html
    * data-se-entrance> carries it. A saved choice the theme no longer has (Splash) takes Logo.
    */
@@ -1655,6 +1691,8 @@
     });
     devTool.then((reload) => reload?.(devParts, scripts));
   };
+    // Steam's opening of the Friends window at startup, held (client/friends/friends-background.js)
+    friendsHold,
 
   addEventListener('storage', (event) => {
     if (event.key !== RELOAD_KEY || !event.newValue) return;
