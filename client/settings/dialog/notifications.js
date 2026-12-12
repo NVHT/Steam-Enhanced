@@ -2,8 +2,8 @@
  * Steam Settings › Notifications: the toast switches in a hero beside a sample toast (styles:
  * client/settings/dialog/pages/pages-notifications.css).
  *
- * The sample is the theme's own toast (SE.toastCard, client/toasts/card.js), in the Toast style
- * the theme's settings pick (Stage or Compact), at rest. It starts as an achievement for the game
+ * The sample is the theme's own toast (SE.toastCard, client/toasts/card.js),
+ * at rest. It starts as an achievement for the game
  * you played last. Hovering a row (Store rows too, never greyed: their picker says what it picked
  * only in its own words), or flipping its Show Toast switch, turns it into that row's kind (a
  * friend coming online, a message, a controller's battery…), drawn from your own friends and
@@ -97,11 +97,9 @@
     }],
   ];
 
-  const style = () => 'stage';
-
   // Draws one entry into a sample, greyed under "Toast off" when its toast is off
   const draw = (sample, entry, off) => {
-    sample.toast.show(entry, style());
+    sample.toast.show(entry);
     SE.attr(sample.box, 'data-off', off ? '' : null);
   };
 

@@ -63,8 +63,6 @@
   // The Toasts settings (client/shared/settings/settings.js), read live: a change applies to the next toast
   const setting = (key) => SE.settings?.get(key);
   const enabled = () => setting('toasts') !== 'off' && !(IN_GAME && setting('toasts-in-game') === 'off');
-  // Always the Stage (Compact remains only as an internal in-game fallback in hub.js).
-  const COMPACT = false;
 
   /* ---------- Steam data ---------- */
 
@@ -78,5 +76,5 @@
     return undefined;
   };
 
-  Object.assign(ns, { ADOPT_TIMEOUT_MS, BOX, CLASS_RULES, COMPACT, KINDS, ON_ATTR, PRUNE_MS, SRC_ATTR, STALE_MAX_MS, TYPE_KINDS, WAIT_ATTR, ZOOM, enabled, field, setting });
+  Object.assign(ns, { ADOPT_TIMEOUT_MS, BOX, CLASS_RULES, KINDS, ON_ATTR, PRUNE_MS, SRC_ATTR, STALE_MAX_MS, TYPE_KINDS, WAIT_ATTR, ZOOM, enabled, field });
 })(window.__se);

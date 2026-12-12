@@ -124,10 +124,7 @@
     const toast = part(el('div', 'se-ig-toast'), 'shot');
     const sample = SE.toastCard?.sample(TOAST_W, { still: true }); // a picture: nothing moves
     const showToast = () =>
-      sample?.show(
-        SE.toastCard.entry('shot', { title: t('Screenshot saved'), text: game?.name || t('Your game'), appid: game?.appid || 0 }),
-        'stage'
-      );
+      sample?.show(SE.toastCard.entry('shot', { title: t('Screenshot saved'), text: game?.name || t('Your game'), appid: game?.appid || 0 }));
     if (sample) {
       toast.append(sample.root);
       showToast();

@@ -98,7 +98,7 @@
     // Notification toasts
     ['toasts', 'client/toasts/', [
       'card.css', 'toasts.css', 'card.js', 'context.js', 'config.js', 'steam.js', 'stage.js', 'hub.js', 'placement.js',
-      'scan.js', 'compact.js', 'main.js',
+      'scan.js', 'main.js',
     ]],
     // Startup and sign-in (the spinner they use: above)
     ['content', 'client/startup/', ['startup.css', 'startup.js', 'sign-in.css']],

@@ -575,5 +575,5 @@
     restack();
   }
 
-  Object.assign(ns, { MOVERS, SIZERS, fit, getRatio, getSizeRatio, holdSpot, onWindowResize, place, sane, shared, sizeAttempts, stillAfter, watchPlace });
+  Object.assign(ns, { MOVERS, SIZERS, fit, getRatio, getSizeRatio, holdSpot, onWindowResize, place, shared, sizeAttempts, watchPlace });
 })(window.__se);

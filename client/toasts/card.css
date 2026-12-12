@@ -6,10 +6,6 @@
  * (client/home/stage/stage.css): a glass tray, hero art under the stage's grade with a slow
  * push-in, stage-sized numbers and the green PLAY, the sweep spinner as the countdown.
  * Achievements carry the game page's rarity tiers.
- *
- * Compact (end of file; the Toast style setting at Compact): Steam's own toast, restyled in
- * place, on the desktop and in game. Also what an in-game toast falls back to when the overlay
- * won't place the stage.
  */
 
 /* ---------- Tray ---------- */
@@ -100,28 +96,27 @@
 /* ---------- Accents: kind, then rarity tier ---------- */
 
 /*
- * One kind → accent list for both styles. Stage: data-accent on the toast window's dock
+ * One kind → accent list: data-accent on the toast window's dock
  * (#se-tst, toasts.css), a layer or a sample (.se-tst-sample: Settings › Notifications).
- * Compact: data-se-tst-compact on <html> (compact.js) or on a sample (card.js).
  */
-#se-tst, :where(.se-tst-sample):not(#se-none), html[data-se-tst-compact] { --c: var(--se-accent); }
+#se-tst, :where(.se-tst-sample):not(#se-none) { --c: var(--se-accent); }
 
-#se-tst[data-accent="on"], #se-tst[data-se-tst-compact="on"], .se-tst-sample:where([data-accent="on"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="on"]):not(#se-none),
-:is(#se-tst, .se-tst-sample) [data-accent="on"], html[data-se-tst-compact="on"] { --c: var(--se-online); }
-#se-tst[data-accent="play"], #se-tst[data-se-tst-compact="play"], .se-tst-sample:where([data-accent="play"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="play"]):not(#se-none),
-:is(#se-tst, .se-tst-sample) [data-accent="play"], html[data-se-tst-compact="play"] { --c: var(--se-running); }
-#se-tst[data-accent="inv"], #se-tst[data-se-tst-compact="inv"], .se-tst-sample:where([data-accent="inv"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="inv"]):not(#se-none),
-:is(#se-tst, .se-tst-sample) [data-accent="inv"], html[data-se-tst-compact="inv"] { --c: var(--se-kind-violet); }
-#se-tst[data-accent="ach"], #se-tst[data-se-tst-compact="ach"], .se-tst-sample:where([data-accent="ach"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="ach"]):not(#se-none),
-:is(#se-tst, .se-tst-sample) [data-accent="ach"], html[data-se-tst-compact="ach"] { --c: var(--se-gold-text); }
-#se-tst[data-accent="dl"], #se-tst[data-se-tst-compact="dl"], .se-tst-sample:where([data-accent="dl"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="dl"]):not(#se-none),
-:is(#se-tst, .se-tst-sample) [data-accent="dl"], html[data-se-tst-compact="dl"] { --c: var(--se-kind-teal); }
-#se-tst[data-accent="shop"], #se-tst[data-se-tst-compact="shop"], .se-tst-sample:where([data-accent="shop"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="shop"]):not(#se-none),
-:is(#se-tst, .se-tst-sample) [data-accent="shop"], html[data-se-tst-compact="shop"] { --c: var(--se-kind-pink); }
-#se-tst[data-accent="sys"], #se-tst[data-se-tst-compact="sys"], .se-tst-sample:where([data-accent="sys"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="sys"]):not(#se-none),
-:is(#se-tst, .se-tst-sample) [data-accent="sys"], html[data-se-tst-compact="sys"] { --c: var(--se-text-dim); }
-#se-tst[data-accent="err"], #se-tst[data-se-tst-compact="err"], .se-tst-sample:where([data-accent="err"]):not(#se-none), .se-tst-sample:where([data-se-tst-compact="err"]):not(#se-none),
-:is(#se-tst, .se-tst-sample) [data-accent="err"], html[data-se-tst-compact="err"] { --c: var(--se-danger-text); }
+#se-tst[data-accent="on"], .se-tst-sample:where([data-accent="on"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="on"] { --c: var(--se-online); }
+#se-tst[data-accent="play"], .se-tst-sample:where([data-accent="play"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="play"] { --c: var(--se-running); }
+#se-tst[data-accent="inv"], .se-tst-sample:where([data-accent="inv"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="inv"] { --c: var(--se-kind-violet); }
+#se-tst[data-accent="ach"], .se-tst-sample:where([data-accent="ach"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="ach"] { --c: var(--se-gold-text); }
+#se-tst[data-accent="dl"], .se-tst-sample:where([data-accent="dl"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="dl"] { --c: var(--se-kind-teal); }
+#se-tst[data-accent="shop"], .se-tst-sample:where([data-accent="shop"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="shop"] { --c: var(--se-kind-pink); }
+#se-tst[data-accent="sys"], .se-tst-sample:where([data-accent="sys"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="sys"] { --c: var(--se-text-dim); }
+#se-tst[data-accent="err"], .se-tst-sample:where([data-accent="err"]):not(#se-none),
+:is(#se-tst, .se-tst-sample) [data-accent="err"] { --c: var(--se-danger-text); }
 
 :is(#se-tst, .se-tst-sample) [data-se-tier="legendary"] { --c: var(--se-tier-legendary); --se-tst-aura: 0 0 18px 4px; --se-tst-gl: 34%; }
 :is(#se-tst, .se-tst-sample) [data-se-tier="epic"] { --c: var(--se-tier-epic); --se-tst-aura: 0 0 14px 2px; --se-tst-gl: 26%; }
@@ -803,268 +798,5 @@ html[data-se-tst-hold] .se-tst-thumb[data-on]::after {
   .se-tst-layer[data-on] .se-tst-ct > * {
     transform: none;
     transition-delay: 0s !important;
-  }
-}
-
-/* ---------- Compact style ---------- */
-
-/*
- * Steam keeps its toast window where and how big it made it, so the toast is styled in place:
- * the tray's glass, an accent wash from the art side, the kind's eyebrow and glyph (compact.js),
- * and a countdown on Steam's own --toast-duration. Scoped to <html> carrying data-se-tst-compact,
- * which only compact.js sets, and only once the toast has been read; or to a sample carrying it
- * (card.js). Its accent comes from the kind list under Accents.
- */
-
-/*
- * The card. Steam stacks its toast windows edge to edge and sizes each to its toast: the card is
- * inset 3 px top and bottom inside its window, so stacked cards sit 6 px apart. The Stage tray's
- * radius, so both styles share one corner.
- */
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastPopup {
-  position: relative;
-  box-sizing: border-box;
-  height: calc(100vh - 6px) !important;
-  margin: var(--se-space-half) 0 !important;
-  overflow: hidden;
-  border-radius: var(--se-radius-xl) !important;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--c) 20%, transparent), transparent 58%),
-    color-mix(in srgb, var(--se-bg-ink) 94%, transparent) !important;
-  box-shadow: var(--se-edge-divider) !important;
-  font-family: var(--se-font) !important;
-}
-
-/* A sample (card.js sample()): the toast's own height, not its window's */
-.se-tst-sample[data-se-tst-compact] .DesktopToastPopup {
-  height: 64px !important; /* !important: the window-height card above */
-  margin: 0 !important;
-}
-
-/* A tile with no picture: the kind's glyph, in its accent */
-.se-tst-sample[data-se-tst-compact] .StandardLogoDimensions > svg {
-  padding: var(--se-space-3);
-  box-sizing: border-box;
-  color: var(--c);
-}
-
-/* Steam's Steam-logo watermark: the wash replaces it. */
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastBackground {
-  display: none !important;
-}
-
-/*
- * Steam's layers inside the card carry their own background and a smaller radius, which showed
- * at some corners: they're made clear and follow the card's corner.
- */
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastPopup > :not(.DesktopToastBackground),
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastPopup .StandardTemplateContainer:not(#se-none),
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastPopup .DesktopToastTemplate:not(#se-none) {
-  border-radius: inherit !important;
-}
-
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastPopup .StandardTemplateContainer:not(#se-none),
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastPopup .DesktopToastTemplate:not(#se-none) {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  outline: 0 !important;
-}
-
-/*
- * Layout. Steam's window is only as tall as its own toast and the eyebrow adds a line: the
- * template is laid out to the card's height, the tile kept to fit, and the lines set tight so a
- * three-line toast (a friend request: name, who, "is awaiting your response") fits whole.
- */
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastTemplate:not(#se-none) {
-  display: flex !important;
-  align-items: center !important;
-  gap: var(--se-space-2) !important;
-  box-sizing: border-box !important;
-  height: 100% !important;
-  padding: 0 var(--se-space-3) 0 var(--se-space-2) !important;
-}
-
-/*
- * The art or avatar tile. Steam gives the image inside the same readable class, so the tile is
- * the container only. Its ring takes a friend's presence colour (below), otherwise the accent.
- */
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions:not(img):not(#se-none) {
-  flex: none !important;
-  width: min(46px, calc(100vh - 24px)) !important;
-  height: min(46px, calc(100vh - 24px)) !important;
-  margin: 0 !important;
-  overflow: hidden;
-  border: 0 !important;
-  border-radius: var(--se-radius-md) !important;
-  outline: 0 !important;
-  box-shadow:
-    inset 0 0 0 1px var(--se-divider),
-    0 0 0 1px var(--se-tst-cmp-ring, color-mix(in srgb, var(--c) 35%, transparent)) !important;
-}
-
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions > :not(#se-none) {
-  width: 100% !important;
-  height: 100% !important;
-  border-radius: inherit !important;
-  box-shadow: none !important;
-  object-fit: cover;
-  background-size: cover !important;
-  background-position: center !important;
-}
-
-/*
- * Friend avatars, as everywhere else in the theme: Steam's presence bar is hidden, whether it's
- * drawn beside the tile (an empty AvatarStatus element, a pseudo-element) or inside an avatar
- * holder (the status elements library.css hides), and the tile's ring shows presence instead.
- */
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions::before,
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastTemplate::before,
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions::after,
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastTemplate::after,
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastTemplate > .AvatarStatus,
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastTemplate > ._1iutOH026zK2dbpsMFDmMm,
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastTemplate > :empty:not(img, .StandardLogoDimensions),
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions .avatarStatus:not(.se-none):not(se-none):not(#se-none),
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions .AvatarStatus:not(.se-none):not(se-none):not(#se-none),
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions ._3pbKzT087jaL2EeQO1qsaR:not(.se-none):not(se-none):not(#se-none),
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions ._3xUpb5DWXPFNcHHIcv-9pe:not(.se-none):not(se-none):not(#se-none),
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions ._1_sHcxv9rQdANehiviVZR4 > div:empty:not(#se-none),
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions .nibodjvvrm86uCfnnAn4g > div:empty:not(#se-none) {
-  display: none !important;
-}
-
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions .avatarHolder:not(#se-none),
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions .AvatarHolder:not(#se-none),
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions ._1_sHcxv9rQdANehiviVZR4:not(#se-none) {
-  padding: 0 !important;
-  border: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
-}
-
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions :is(.avatarHolder, .AvatarHolder, ._1_sHcxv9rQdANehiviVZR4) img:not([class*="AvatarFrame"]) {
-  border-radius: var(--se-avatar-shape, var(--se-radius-md)) !important;
-}
-
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions:not(img):has(:is(.online, .Online)),
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastTemplate:has(> .AvatarStatus:is(.online, .Online)) > .StandardLogoDimensions:not(img) {
-  --se-tst-cmp-ring: var(--se-online);
-}
-
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions:not(img):has(:is(.ingame, .inGame, .InGame, ._2K3Q_r66P06VLgIPo-DYsv)),
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastTemplate:has(> .AvatarStatus:is(.ingame, .inGame, .InGame, ._2K3Q_r66P06VLgIPo-DYsv)) > .StandardLogoDimensions:not(img) {
-  --se-tst-cmp-ring: var(--se-running);
-}
-
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions:not(img):has(:is(.offline, .Offline)),
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastTemplate:has(> .AvatarStatus:is(.offline, .Offline)) > .StandardLogoDimensions:not(img) {
-  --se-tst-cmp-ring: var(--se-text-faint);
-}
-
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardLogoDimensions:not(img):has(.awayOrSnooze),
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastTemplate:has(> .AvatarStatus:is(.awayOrSnooze, .away, .snooze)) > .StandardLogoDimensions:not(img) {
-  --se-tst-cmp-ring: color-mix(in srgb, var(--se-online) 45%, transparent);
-}
-
-/* ---------- Compact style: text ---------- */
-
-:is(html, .se-tst-sample)[data-se-tst-compact] .Content:not(#se-none) {
-  display: flex !important;
-  flex: 1 1 auto !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-  min-width: 0;
-  margin: 0 !important;
-  padding: 0 !important;
-  line-height: 14px !important;
-}
-
-:is(html, .se-tst-sample)[data-se-tst-compact] .Content .Header,
-:is(html, .se-tst-sample)[data-se-tst-compact] .Content .Body {
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-/* The eyebrow carries the kind's glyph (Steam's header icon would repeat it); a message toast's
-   header is empty, its name lives in its Body. */
-:is(html, .se-tst-sample)[data-se-tst-compact] .Header .Icon,
-:is(html, .se-tst-sample)[data-se-tst-compact] .Header:empty {
-  display: none !important;
-}
-
-.se-tst-cmp-ey {
-  display: flex;
-  align-items: center;
-  gap: var(--se-space-1);
-  margin-bottom: 1px;
-  color: var(--c);
-  font: 700 var(--se-fs-2xs)/11px var(--se-font);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.se-tst-cmp-gl {
-  flex: none;
-  width: 12px;
-  height: 12px;
-}
-
-/* Title and line; message toasts use their own Body (the friend's name, the message). */
-:is(html, .se-tst-sample)[data-se-tst-compact] .Title,
-:is(html, .se-tst-sample)[data-se-tst-compact] .GroupMessageUserName,
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardNotificationDescription,
-:is(html, .se-tst-sample)[data-se-tst-compact] .GroupMessageBody {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-:is(html, .se-tst-sample)[data-se-tst-compact] .Title,
-:is(html, .se-tst-sample)[data-se-tst-compact] .GroupMessageUserName {
-  color: var(--se-text-strong) !important;
-  font: 600 var(--se-fs-base)/16px var(--se-font) !important;
-}
-
-:is(html, .se-tst-sample)[data-se-tst-compact] .StandardNotificationDescription,
-:is(html, .se-tst-sample)[data-se-tst-compact] .GroupMessageBody {
-  margin: 0 !important;
-  color: var(--se-text-dim) !important;
-  font: 400 var(--se-fs-sm)/14px var(--se-font) !important;
-}
-
-/* Any further line Steam adds (a request's "is awaiting your response") */
-:is(html, .se-tst-sample)[data-se-tst-compact] .Content > :not(.se-tst-cmp-ey, .Header, .Body, .StandardNotificationDescription) {
-  overflow: hidden;
-  margin: 0 !important;
-  color: var(--se-text-faint) !important;
-  font: 400 var(--se-fs-sm)/14px var(--se-font) !important;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-:is(html, .se-tst-sample)[data-se-tst-compact] .GroupMessageIcon {
-  width: 12px !important;
-  height: 12px !important;
-  margin-inline-end: var(--se-space-1) !important;
-  color: var(--se-text-faint) !important;
-  vertical-align: -1px;
-}
-
-/* Countdown: drains over Steam's own display time, so it ends as Steam closes the toast. */
-:is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastPopup::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: var(--c);
-  transform-origin: left center;
-  animation: se-drain var(--toast-duration, 5000ms) linear forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :is(html, .se-tst-sample)[data-se-tst-compact] .DesktopToastPopup::after {
-    animation: none;
-    opacity: .6;
   }
 }

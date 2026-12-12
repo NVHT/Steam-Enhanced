@@ -9,9 +9,8 @@
  * - layer(entry) → { layer, urls }: a Stage layer (art, grade, content, countdown), painted
  * - artURLs(entry): the art it tries, in order (its game's hero, a screenshot), empty for none
  * - paint(entry, layer) → tier id: its content again (a toast Steam changed)
- * - compactEyebrow(entry): the Compact style's eyebrow (the kind's glyph and label)
  * - entry(kind, fields): an entry as steam.js reads one, filled in from its kind
- * - sample(width, { still }) → { root, show(entry, style), destroy() }: a toast at rest in a page
+ * - sample(width, { still }) → { root, show(entry), destroy() }: a toast at rest in a page
  *   (still: nothing in it moves or fades, card.css), the Stage
  *   drawn `width` px wide (TRAY_W by default)
  * - stopVideos(root): a friend's looping profile video stopped
@@ -298,9 +297,6 @@
     return tierId;
   }
 
-  const compactEyebrow = (e) =>
-    `<div class="se-tst-cmp-ey">${icon(e.glyph, 'se-tst-cmp-gl')}<span>${esc(e.label)}</span></div>`;
-
   // An entry as steam.js reads one, its kind's look filled in; `fields` may override the label
   function entry(kind, fields) {
     const k = KINDS[kind] || KINDS.system;
@@ -323,10 +319,8 @@
   }
 
   /*
-   * A toast at rest in a page, in the Toast style asked for: Stage (the tray and its stage, the
-   * countdown ring full: data-sticky) or Compact (Steam's toast markup, its plain classes only,
-   * dressed as compact.js dresses Steam's). show() crossfades the Stage's layers as the toast
-   * window does.
+   * A toast at rest in a page: the tray and its stage, the countdown ring full (data-sticky).
+   * show() crossfades the layers as the toast window does.
    */
   function sample(width = TRAY_W, { still = false } = {}) {
     const root = document.createElement('div');
@@ -340,7 +334,6 @@
       if (stage) return stage;
       stopVideos(root);
       root.replaceChildren();
-      root.removeAttribute('data-se-tst-compact');
       const tray = document.createElement('div');
       tray.className = 'se-tst-tray';
       tray.dataset.show = '';
@@ -370,26 +363,13 @@
       el.dataset.on = '';
     }
 
-    function showCompact(e) {
-      stage = null;
-      stopVideos(root);
-      root.dataset.seTstCompact = e.accent;
-      const pic = e.icon || artURLs(e)[0];
-      root.innerHTML =
-        '<div class="DesktopToastPopup"><div class="DesktopToastTemplate">' +
-        `<div class="StandardLogoDimensions">${pic ? `<img src="${esc(pic)}" alt="">` : icon(e.glyph)}</div>` +
-        `<div class="Content">${compactEyebrow(e)}<div class="Title">${esc(e.title)}</div>` +
-        `<div class="StandardNotificationDescription">${esc(e.text)}</div></div></div></div>`;
-    }
-
     return {
       root,
-      show(e, style) {
-        const key = [style, e.kind, e.title, e.text, e.appid, e.icon].join('|');
+      show(e) {
+        const key = [e.kind, e.title, e.text, e.appid, e.icon].join('|');
         if (key === shown) return;
         shown = key;
-        if (style === 'compact') showCompact(e);
-        else showStage(e);
+        showStage(e);
       },
       destroy() {
         for (const t of timers) clearTimeout(t);
@@ -401,6 +381,6 @@
   }
 
   SE.toastCard = Object.freeze({
-    BASE_W, KINDS, PRUNE_MS, TRAY_W, ZOOM, artURLs, compactEyebrow, entry, icon, layer, paint, sample, stopVideos,
+    BASE_W, KINDS, PRUNE_MS, TRAY_W, ZOOM, artURLs, entry, icon, layer, paint, sample, stopVideos,
   });
 })(window.__se);

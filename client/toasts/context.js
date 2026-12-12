@@ -1,14 +1,10 @@
 /*
- * Toasts, in two styles. Runs in Steam's toast windows (one per toast): on the desktop
+ * Toasts. Runs in Steam's toast windows (one per toast): on the desktop
  * (`notificationtoasts_<n>_desktop`) and in game, where the overlay opens its own
  * (`notificationtoasts_uid<appid>-<n>`, drawn into the game).
  *
- * Two styles (the Toast style setting), the same on the desktop and in game:
- *
- * Stage (the default): a miniature Library Home stage at the bottom centre of the screen.
- *
- * Compact: Steam's own toast, restyled in place as a compact Stage card (accent, eyebrow, glyph,
- * countdown) and stacked at the centre of the screen's edge.
+ * One style, the Stage, the same on the desktop and in game: a miniature Library Home stage at
+ * the bottom centre of the screen.
  *
  * Placement: SharedJSContext stacks the toast windows in a corner and moves each one, every frame
  * it changes, with that window's SteamClient.Window.MoveTo(x, y, dpi), in its own units. That
@@ -37,7 +33,6 @@
  * - hub.js        the queue the toast windows share, and which window is the stage
  * - placement.js  where the toast window goes, wrapping Steam's moves and sizes
  * - scan.js       clicks and hovers on the dock, scanning for new toasts, the watchers
- * - compact.js    the compact style
  * - main.js       start, the debug helpers, and the API (destroy())
  */
 ((SE) => {
@@ -65,7 +60,6 @@
   live.sizer = -1;
   live.steamRect = null; // where and how big Steam made the window
   live.lastScan = null; // for __seToasts.why()
-  live.compactWatcher = null;
   live.trayFollow = null; // SNUG: the window following the tray's height (placement.js)
   live.trayH = 0; // and that height, as last seen
   live.spotHold = null; // { W, native, wrapped, lastDpi, moves, early: the loader's hold }

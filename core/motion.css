@@ -74,7 +74,7 @@
   }
 }
 
-/* The same countdown running out: full to empty (a code's lifetime, a compact toast's time) */
+/* The same countdown running out: full to empty (a code's lifetime) */
 @keyframes se-drain {
   to {
     transform: scaleX(0);

@@ -1,7 +1,7 @@
 /*
  * Stage toasts (client/toasts/), in Steam's notificationtoasts_ window: the window itself (Steam's
  * own toasts hidden, the dock) and the strip of toasts waiting. The toast's look (tray, stage,
- * content, countdown, the compact style): card.css, listed before this file.
+ * content, countdown): card.css, listed before this file.
  */
 
 /* ---------- Steam's own toasts: out of sight once they're on the stage ---------- */
@@ -76,15 +76,6 @@ html[data-se-blur="toasts"] .se-tst-art {
 
 html[data-se-blur="toasts"] .se-tst-grade {
   mask-image: linear-gradient(90deg, rgb(0 0 0 / .3), #000 65%);
-}
-
-/* Compact: Steam's window, the card to its edges. !important: card.css's card */
-html[data-se-blur="toasts"][data-se-tst-compact] .DesktopToastPopup {
-  height: 100vh !important;
-  margin: 0 !important;
-  border-radius: 0 !important;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 20%, transparent), transparent 58%) !important;
-  box-shadow: none !important;
 }
 
 /* ---------- Dock ---------- */

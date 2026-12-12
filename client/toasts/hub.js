@@ -287,9 +287,8 @@
 
   /*
    * In game, if no window could be placed (so nothing can draw the stage) once this window's
-   * toast came, its toast is shown as a compact card instead: Steam's timers restored, the
-   * Stage's hold on the window released, and the compact style (Steam's own toast, restyled,
-   * centred along the edge) takes over. The overlay sometimes ignores every move for a window,
+   * toast came, the toast is given back to Steam, in Steam's own look: its timers restored, the
+   * Stage's hold on the window released. The overlay sometimes ignores every move for a window,
    * Steam's own included; a toast is never left unseen. Steam's own toast was hidden until now,
    * so it gets its whole time from here: counted from its birth, it was already over, and
    * Steam closed it the moment it was handed back (an in-game toast lasts about as long as
@@ -301,21 +300,12 @@
     const own = [...byKey.values()].filter(e => !e.done);
     if (!own.length || Date.now() - Math.min(...own.map(e => e.born)) < NO_STAGE_MS) return;
     if (h.wins.some(w => w !== window && alive(w) && run(() => w.__seToasts?.ready?.()))) return;
-    note(`fallback: compact card for ${own.length} toast(s)`);
+    note(`fallback: Steam's own look for ${own.length} toast(s)`);
     for (const e of own) {
       letGo(e.key, e.src, Date.now());
-      finish(e, 'no stage in game: compact card');
+      finish(e, 'no stage in game: given back to Steam');
     }
     window.__seToasts?.destroy();
-    run(ns.startCompact);
-    // destroy() above dropped the API: a minimal one, so a script run again releases what
-    // startCompact installed (main.js destroy()'s compact lines)
-    window.__seToasts = {
-      destroy() {
-        ns.stopCompact();
-        delete window.__seToasts;
-      },
-    };
   }
 
   const byKeyHasLive = () => [...byKey.values()].some(e => !e.done);
