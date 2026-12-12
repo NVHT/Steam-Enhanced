@@ -742,6 +742,9 @@ html.se-store-app #app_reviews_hash .D-aBxvoTlrw- .alw4hqxJ-Dg- {
 
 html.se-store-app #app_reviews_hash .D-aBxvoTlrw- .alw4hqxJ-Dg-:hover {
   background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
 }
 
 html.se-store-app #app_reviews_hash .xzkKYUGfMQo- {

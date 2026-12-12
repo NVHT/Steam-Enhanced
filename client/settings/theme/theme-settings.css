@@ -55,7 +55,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--se-gold, #f0c060);
+  background: var(--se-gold);
   -webkit-mask: var(--se-brand-spark) center / contain no-repeat;
 }
 

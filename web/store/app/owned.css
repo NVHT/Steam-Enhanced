@@ -215,7 +215,7 @@ html.se-app-banner-on .game_area_play_stats:not(:has(> #review_container:not([st
 /* Not reviewed yet: the thumb quiet, Steam's form folded until Write a review (app/owned.js). */
 .se-app-banner__thumb[data-se-none] {
   background: var(--se-surface-2);
-  box-shadow: inset 0 0 0 1px var(--se-hairline);
+  box-shadow: var(--se-edge);
   color: var(--se-text-muted);
 }
 

@@ -476,6 +476,9 @@ html.se-app-hero-on .apphub_AppIcon {
 
 .se-app-hero__chip:hover {
   background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
 }
 
 /* A live broadcast (app/hero.js): above the credits line, a pulsing dot, "LIVE · <Steam's title>" */

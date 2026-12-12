@@ -192,7 +192,7 @@ html.se-store-points:not(#se-none) .J1G3dVDPaJY- {
   padding: var(--se-space-3);
   border-radius: var(--se-radius-control);
   background: var(--se-white-03);
-  box-shadow: inset 0 0 0 1px var(--se-hairline);
+  box-shadow: var(--se-edge);
 }
 
 html.se-store-points:not(#se-none) .e7-u3yNTyt0- {

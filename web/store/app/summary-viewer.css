@@ -608,6 +608,9 @@ button.se-viewer__tool[aria-pressed="true"] {
 
 .se-player__stats-close:hover {
   background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
   color: var(--se-text);
 }
 

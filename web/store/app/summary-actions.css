@@ -37,7 +37,7 @@ html.se-app-summary-on #queueActionsCtn::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: var(--se-z-under);
   border-radius: inherit;
   background: var(--se-glass-bar);
   backdrop-filter: var(--se-blur-panel);
@@ -53,7 +53,8 @@ html.se-app-summary-on #queueActionsCtn::after {
   flex: 1 1 0;
 }
 
-html.se-app-summary-on #queueActionsCtn > :is(.right, .next_in_queue_area) {
+html.se-app-summary-on #queueActionsCtn > .right,
+html.se-app-summary-on #queueActionsCtn > .next_in_queue_area {
   order: 2;
 }
 
