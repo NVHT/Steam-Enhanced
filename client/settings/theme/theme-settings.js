@@ -196,7 +196,9 @@
     version.addEventListener('click', () => {
       if (window.__seChangelog?.open()) raise(window);
     });
-    names.append(make('div', 'se-ts-name', TITLE), version);
+    const name = make('div', 'se-ts-name');
+    name.append(make('span', '', 'Steam'), ' Enhanced'); // TITLE, its first word quiet (theme-settings.css)
+    names.append(name, version);
     brand.append(mark, names);
     SE.themeVersion?.().then((v) => {
       if (v) version.textContent = t("Version {v} · What's new", { v });

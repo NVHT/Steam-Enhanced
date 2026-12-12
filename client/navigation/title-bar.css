@@ -482,9 +482,8 @@ html body.se-header-actions-ready .se-title-search {
 
 /*
  * The Steam button is the theme's lockup at the title bar's start, beside the rail's corner
- * (over the game list when it shows): brand mark and "Steam Enhanced" (Enhanced in the
- * accent), with the list's total (the number) under the wordmark while the list shows, on every
- * page. The lockup is the theme's (.se-list-brand, title-bar.js; it
+ * (over the game list when it shows): brand mark and "Steam Enhanced" (one colour), with the
+ * list's total (the number) under the wordmark while the list shows, on every page. The lockup is the theme's (.se-list-brand, title-bar.js; it
  * ignores the pointer); Steam's button is stretched under it to its measured width
  * (--se-list-brand-w), so the click, hover and open state and the menu's anchor stay Steam's.
  */
@@ -510,13 +509,24 @@ html body.se-header-actions-ready .se-list-brand {
   pointer-events: none;
 }
 
-/* The mark in its own colours, as Theme settings' header has it (client/settings/theme/
-   theme-settings.css .se-ts-mark) */
+/* The mark in the wordmark's tone: the theme's icon as a mask, its two tones (--se-brand-icon,
+   client/navigation/nav-rail.css, written by dev/brand.py) */
 .se-list-brand-mark {
+  position: relative;
   flex: 0 0 28px;
   width: 28px;
   height: 28px;
-  background: var(--se-brand-mark) center / contain no-repeat;
+  background: currentColor;
+  -webkit-mask: var(--se-brand-icon) center / contain no-repeat;
+}
+
+/* Its spark in gold, over the mask (--se-brand-spark: the spark alone, in the mark's view; dev/brand.py) */
+.se-list-brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--se-gold, #f0c060);
+  -webkit-mask: var(--se-brand-spark) center / contain no-repeat;
 }
 
 .se-list-brand-text {
@@ -526,8 +536,16 @@ html body.se-header-actions-ready .se-list-brand {
   gap: var(--se-space-half);
 }
 
+.se-list-brand-word {
+  color: var(--se-text-muted);
+  font-weight: 500;
+}
+
+/* "Steam" quiet, "Enhanced" strong: the wordmark as the Logo entrance sets it (client/loader.js) */
 .se-list-brand-word em {
-  font-style: normal; /* one colour, as Theme settings' header */
+  color: var(--se-text-strong);
+  font-style: normal;
+  font-weight: 600;
 }
 
 /* The list's total ("4,409"): a quiet number under the wordmark, only while the list shows */

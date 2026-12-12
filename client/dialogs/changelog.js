@@ -68,7 +68,9 @@
     const mark = make('span', 'se-chlog-mark');
     mark.setAttribute('aria-hidden', 'true');
     const titles = make('div', 'se-chlog-titles');
-    const title = make('h2', 'se-chlog-title', `Steam Enhanced ${entry.version}`);
+    // The wordmark as every lockup sets it: "Steam" quiet, "Enhanced" strong; then the version
+    const title = make('h2', 'se-chlog-title');
+    title.append(make('span', 'se-chlog-steam', 'Steam'), ` Enhanced ${entry.version}`);
     title.id = 'se-chlog-title';
     titles.append(make('div', 'se-chlog-eyebrow', t("What's new")), title);
     head.append(mark, titles);
