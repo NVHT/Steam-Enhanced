@@ -59,7 +59,7 @@
   const read = () => {
     if (cached) return cached;
     const saved = run(() => JSON.parse(localStorage.getItem(KEY)));
-    return (cached = fromSites(saved && typeof saved === 'object' ? saved : {}));
+    return (cached = fromEntrance(fromSites(saved && typeof saved === 'object' ? saved : {})));
   };
 
   // Themed sites was one choice per site ('web-sites': store, community, help, checkout): a site
@@ -75,6 +75,15 @@
     const others = sites.filter((site) => site === 'help' || site === 'checkout');
     if (others.length < 2) values['web-others'] = others;
     return { ...saved, values };
+  }
+
+  // Startup was three choices (entrance, startup-background, background-motion): the style nearest
+  const styleOf = (entrance, background) =>
+    background === 'steam' ? 'steam' : background === 'plain' || entrance === 'fade' || entrance === 'none' ? 'quiet' : 'sparks';
+  function fromEntrance(saved) {
+    const { entrance, 'startup-background': background, 'background-motion': motion, ...values } = saved.values || {};
+    if (!entrance && !background && !motion) return saved;
+    return { ...saved, values: { startup: styleOf(entrance, background), ...values } };
   }
 
   const get = (key) => {
@@ -324,6 +333,8 @@
         const choice = item.from && item.values.find((c) => c.from === old.conditions?.[item.from]);
         if (choice) values[item.key] = choice.v;
       }
+      const was = (name) => String(old.conditions?.[name] || '').toLowerCase();
+      values.startup = styleOf(was('Window entrance'), was('Startup background'));
       // "Web pages: Steam's own" was every site; the sites' pages all off
       if (old.conditions?.['Web pages'] === "Steam's own") for (const key of WEB_KEYS) values[key] = [];
       // A changed accent: Custom, the theme's own colours with it
@@ -335,7 +346,7 @@
     }
     if (!answered || destroyed || settled()) return;
     const entrance = run(() => localStorage.getItem(OLD_ENTRANCE_KEY));
-    if (!values.entrance && valid(byKey.get('entrance'), entrance)) values.entrance = entrance;
+    if (entrance && (values.startup || 'sparks') === 'sparks') values.startup = styleOf(entrance);
     write(values);
     // The loader's old copy goes only once it is kept here
     if (run(() => localStorage.getItem(KEY)) != null) run(() => localStorage.removeItem(OLD_ENTRANCE_KEY));
@@ -346,12 +357,13 @@
     // The browser view appears once Steam has built the main window: look again as it changes
     if (!asking.size) browserWatch = SE.watch(listen, { throttle: 1000 });
     // What's kept follows the schema and this machine: a choice's selector or stylesheet
-    // changed, a Steam class rehashed, or a default's stylesheet never kept (a first start)
-    // is packed again at once instead of on the next change; a first start's marked unasked,
+    // changed, a Steam class rehashed, a value the schema dropped (client/loader.js reads what's
+    // kept as it is), or a default's stylesheet never kept (a first start) is packed again at once instead of on the next change; a first start's marked unasked,
     // so migrate() still takes the old settings over
     const saved = read();
     const packed = pack(saved.values || {});
-    const stale = ['hide', 'client', 'web'].some((part) => JSON.stringify(saved[part] || []) !== JSON.stringify(packed[part]));
+    const keptKeys = Object.keys(run(() => JSON.parse(localStorage.getItem(KEY)))?.values || {});
+    const stale = !same(keptKeys.sort(), Object.keys(packed.values).sort()) || ['hide', 'client', 'web'].some((part) => JSON.stringify(saved[part] || []) !== JSON.stringify(packed[part]));
     if (stale) write(saved.values || {}, !settled());
     migrate();
   }

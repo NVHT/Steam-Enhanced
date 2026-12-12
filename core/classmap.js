@@ -511,7 +511,6 @@
     StatusAndStats: '_1YbtIWcfkQJOysLXQbwzRf',
     StatusIcon: '_2-J2nMJ1zmDok8-jqXlf1e',
     StatusThrobber: '_1ijPzYVvhP7myKHrnJA9Z0',
-    SteamChina: '_3CERUTDGnY-gTdzXj_vKEW',
     SteamCloudUsage: '_2Dfy8vuNMdABIKGO2KHbVF',
     SteamDeckCompatIcon: '_3kDT9HSaC2BYFyAndTzQY4',
     SteamDeckCompatPlayable: 'mPD42Bwx3VAs0qw9wubf2',

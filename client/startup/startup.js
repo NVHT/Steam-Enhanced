@@ -10,7 +10,6 @@
   const { C, t } = SE;
   const CLS = {
     animatedBg: C.LoginAnimatedBackground,
-    china: C.SteamChina,
     login: C.Login,
     statusBox: C.LoginStatusContainer,
     chooser: C.UserChooser,
@@ -29,11 +28,8 @@
   const LOGIN_PHASES = { 2: 'net', 3: 'server', 4: 'lib', 6: 'off' };
   // The failure screen's `failure` prop (sp.js, the login module's failure enum): 3 = Network
   const FAILURE_NETWORK = 3;
-  const VALID_BACKGROUNDS = ['sparks', 'aurora', 'library', 'mosaic', 'wall', 'plain', 'dots', 'steam'];
 
   const docRoot = document.documentElement;
-  const MOSAIC_COLS = 12;
-  const MOSAIC_GAP = 6;
 
   let lockup = null;
   let steps = null;
@@ -43,12 +39,8 @@
   let poller = null;
   let loginEvents = null;
   let watcher = null;
-  let mosaicResizeObserver = null;
-  // The Startup background setting (client/shared/settings/settings.js), read live
-  const resolveBackgroundSetting = () => {
-    const val = SE.settings?.get('startup-background');
-    return VALID_BACKGROUNDS.includes(val) ? val : 'sparks';
-  };
+  // The Startup style (client/shared/settings/settings.js), read live: 'sparks', 'quiet' or 'steam'
+  const startupStyle = () => SE.settings?.get('startup') || 'sparks';
 
   const resolveLoginStore = () => SE.global('loginStore', (s) => typeof s.loginState === 'number');
 
@@ -176,15 +168,6 @@
     return { name, avatar: img.currentSrc || img.src };
   };
 
-  // Steam's wall, as a full address: --se-startup-wall is read in the theme's stylesheets, served
-  // from Millennium's host, where a root-relative /images/ path finds nothing
-  const resolveWallImage = (host) => {
-    const computedBg = getComputedStyle(host).backgroundImage;
-    if (computedBg && computedBg !== 'none') return computedBg;
-    const file = host.classList.contains(CLS.china) ? 'client_login_bg_grid_china.jpg' : 'client_login_bg_grid.jpg';
-    return `url("${new URL(`/images/${file}`, location.href).href}")`;
-  };
-
   /*
    * Sparks: the mark's colours (blue, white, a little gold) drifting and twinkling, each with its
    * way to the window's middle (--cx, --cy): once signed in (the Library phase) they gather there,
@@ -249,30 +232,7 @@
     );
   };
 
-  const syncMosaicGrid = () => {
-    if (!bgLayer || bgLayerKind !== 'mosaic') return;
-    const grid = bgLayer.querySelector('.se-startup-mosaic');
-    const width = bgLayer.clientWidth || innerWidth;
-    const height = bgLayer.clientHeight || innerHeight;
-    const cellWidth = (width - MOSAIC_GAP * (MOSAIC_COLS + 1)) / MOSAIC_COLS;
-    const rows = Math.ceil(height / (cellWidth * 1.5 + MOSAIC_GAP)) + 1;
-    const targetCount = MOSAIC_COLS * rows;
-
-    while (grid.children.length < targetCount) {
-      const idx = grid.children.length;
-      const tile = document.createElement('span');
-      tile.style.setProperty('--se-tile-dur', `${6 + ((idx * 13) % 7)}s`);
-      tile.style.setProperty('--se-tile-delay', `${-((idx * 37) % 97) / 10}s`);
-      grid.append(tile);
-    }
-    while (grid.children.length > targetCount) {
-      grid.lastChild.remove();
-    }
-  };
-
   const removeBackgroundLayer = () => {
-    mosaicResizeObserver?.disconnect();
-    mosaicResizeObserver = null;
     bgLayer?.remove();
     bgLayer = null;
     if (bgLayerHost) SE.unmark(bgLayerHost, 'data-se-startup-host');
@@ -289,33 +249,18 @@
     if (bgLayer && bgLayerHost === host && bgLayerKind === kind) return;
     removeBackgroundLayer();
 
-    const wallImg = resolveWallImage(host);
     bgLayer = document.createElement('div');
     bgLayer.className = 'se-startup-bg';
     bgLayer.dataset.kind = kind;
     bgLayer.setAttribute('aria-hidden', 'true');
-    bgLayer.style.setProperty('--se-startup-wall', wallImg);
-
-    if (kind === 'mosaic') bgLayer.innerHTML = '<div class="se-startup-mosaic"></div>';
     if (kind === 'sparks') {
       bgLayer.innerHTML = sparksMarkup();
       sparkPictures().forEach((picture, i) => bgLayer.style.setProperty(`--se-spark-${i}`, picture));
     }
-    // The Library's wireframe, alive and busy (client/shared/wireframe.js); Aurora draws it
-    // faintly over three glows (startup.css)
-    const wireframe = SE.wireframe?.({ alive: true, busy: true, view: SE.settings?.get('home') === 'steam' ? 'steamhome' : 'library' }) || '';
-    if (kind === 'library') bgLayer.innerHTML = wireframe;
-    if (kind === 'aurora') bgLayer.innerHTML = '<i class="se-startup-glow"></i>'.repeat(3) + wireframe;
     host.append(bgLayer);
     bgLayerHost = host;
     bgLayerKind = kind;
     SE.mark(host, 'data-se-startup-host');
-
-    if (kind === 'mosaic') {
-      syncMosaicGrid();
-      mosaicResizeObserver = new ResizeObserver(syncMosaicGrid);
-      mosaicResizeObserver.observe(bgLayer);
-    }
   };
 
   // Tag sign-in form elements structurally so sign-in.css remains resilient to hash changes.
@@ -439,7 +384,7 @@
     const statusBox = document.querySelector(`.${CLS.statusBox}`);
     const loginHost = statusBox?.closest(`.${CLS.login}`);
     const phase = statusBox ? readPhase(statusBox) : '';
-    const bgKind = resolveBackgroundSetting();
+    const bgKind = startupStyle();
 
     if (statusBox && loginHost && phase) {
       clearSigninTags();

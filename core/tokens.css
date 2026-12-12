@@ -110,7 +110,6 @@
   --se-blur-glow: blur(28px) saturate(1.2); /* a small picture blown up into a soft glow (a game's capsule as its hero) */
   --se-blur-ambient: blur(48px); /* a picture blurred into its own backdrop (the Home stage's fill) */
   --se-blur-private: blur(4.5px); /* a private value hidden until clicked (System Information); not glass, so Glass effects Off keeps it */
-  --se-blur-mini: blur(1.5px) saturate(.8); /* a blurred picture drawn small (Theme settings' Startup background tiles: the Wall); not glass, so Glass effects Off keeps it */
   /* Glass round buttons on art ("•••" options, share): the dots, light at rest, ink on accent */
   --se-icon-dots-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='6' cy='12' r='1.8'/%3E%3Ccircle cx='12' cy='12' r='1.8'/%3E%3Ccircle cx='18' cy='12' r='1.8'/%3E%3C/svg%3E");
   --se-icon-dots-duo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cg fill='%23000' fill-opacity='.32' stroke='none'%3E%3Ccircle cx='5.5' cy='12' r='2.6'/%3E%3Ccircle cx='12' cy='12' r='2.6'/%3E%3Ccircle cx='18.5' cy='12' r='2.6'/%3E%3C/g%3E%3Ccircle cx='5.5' cy='12' r='2.6'/%3E%3Ccircle cx='12' cy='12' r='2.6'/%3E%3Ccircle cx='18.5' cy='12' r='2.6'/%3E%3C/svg%3E"); /* duotone mask: the "•••" options button on web pages (web/shared/base.css) */

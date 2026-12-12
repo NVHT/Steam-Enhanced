@@ -75,7 +75,7 @@
     ['all', 'client/shared/', ['popups/popup-layer.css', 'search-field.css', 'segmented.css', 'window-blur.css']],
     // The theme's settings, kept in step in every window (their stylesheets: applyOptions below)
     ['all', 'client/shared/', ['settings/settings-palette.js', 'settings/settings-schema.js', 'settings/settings.js']],
-    // The spinner (it also holds the mark), the Library wireframe (the startup window's background)
+    // The spinner (it also holds the mark), the Library wireframe (Settings' previews)
     // and the columns' sizes (SE.columns), ahead of what uses them
     ['content', 'core/', ['spinner.css']],
     ['content', 'client/shared/', ['wireframe.css', 'wireframe.js']],
@@ -100,7 +100,7 @@
       'card.css', 'toasts.css', 'card.js', 'context.js', 'config.js', 'steam.js', 'stage.js', 'hub.js', 'placement.js',
       'scan.js', 'compact.js', 'main.js',
     ]],
-    // Startup and sign-in (the spinner and the wireframe they use: above)
+    // Startup and sign-in (the spinner they use: above)
     ['content', 'client/startup/', ['startup.css', 'startup.js', 'sign-in.css']],
     ['desktop', 'client/shared/', ['native-tooltips.js']],
     // Library, title bar and navigation
@@ -467,11 +467,10 @@
   })();
 
   /*
-   * The entrance is a setting (logo | fade | none), read from the settings above; <html
-   * data-se-entrance> carries it. A saved choice the theme no longer has (Splash) takes Logo.
+   * The entrance (logo | fade | none) is the Startup style's, read from the settings above (Sparks,
+   * the default, isn't kept); <html data-se-entrance> carries it.
    */
-  const ENTRANCES = ['logo', 'fade', 'none'];
-  const entrance = ENTRANCES.includes(settings.values?.entrance) ? settings.values.entrance : 'logo';
+  const entrance = { quiet: 'fade', steam: 'none' }[settings.values?.startup] || 'logo';
   // What the splash entrance, now removed, kept in storage: cleared by the main window
   const SPLASH_LEFTOVERS = ['se-splash-last', 'se-splash-game', 'se-splash-hero', 'se-splash-logo', 'se-start-view', 'se-home-board-drawn'];
   if (MAIN) {
@@ -563,7 +562,7 @@
   const MARK_SLIDE = '-7.26% 3.03%';
   const MARK_RISE = '0 4.74%';
   /*
-   * The sparks (the Sparks startup background, client/startup/startup.js, carried on into the
+   * The sparks (the sign-in window's background, client/startup/startup.js, carried on into the
    * build): each flies in from across the window and lands on its part as that part finishes
    * rising, then goes out: blue on the cards and shelf (in their order), white on the piston, gold in
    * the spark's seat. One a row: [part (0-3 the cards and shelf, 4 the piston, 5 the seat), x, y (its landing
@@ -639,13 +638,11 @@
   const MARK_GREET_MS = markAt(1900);
   const MARK_STATUS_MS = MARK_BUILD_MS - MARK_TAIL_MS;
   /*
-   * With the Sparks startup background the build waits SPARK_LEAD_MS first: the sparks handed on
-   * from the startup window (or the cover's own) need that long to reach the mark, and each part
-   * rises as its sparks land, not before they're there. The whole build moves with it (its parts'
-   * animations start late by the lead), the lift too (markWait).
+   * The build waits SPARK_LEAD_MS first: the sparks need that long to reach the mark, and each
+   * part rises as its sparks land, not before they're there. The whole build moves with it (its
+   * parts' animations start late by the lead), the lift too (markWait).
    */
-  const SPARKS_ON = LOGO_COVER && (settings.values?.['startup-background'] || 'sparks') === 'sparks';
-  const SPARK_LEAD_MS = SPARKS_ON ? 900 : 0;
+  const SPARK_LEAD_MS = LOGO_COVER ? 900 : 0;
   const SPARK_HOLD_MS = 450;
   const MARK_FLY_MS = 650; // the lift's glide
   const WHO_OUT_STEP_MS = 60; // the words' fade-out, one after another
@@ -1033,11 +1030,10 @@
    * of its own colour, the earliest parts the nearest (so the first parts' sparks don't have far to
    * go). None after a Reload UI: null, and each starts out its own way from the mark.
    *
-   * The startup window keeps its own storage (it runs before you're signed in), so it can't hand
-   * them over: they're worked out again, the same seeded scatter as client/startup/startup.js
-   * sparksMarkup (keep the two in step), over Steam's sign-in window as it stands,
-   * centred on the work area, SIGNIN_BOX in screen units. Only when this window was made hidden,
-   * as it is behind the sign-in window; a Reload UI's is shown.
+   * Worked out again, not handed over: the same seeded scatter as client/startup/startup.js
+   * sparksMarkup (keep the two in step), over Steam's sign-in window as it stands, centred
+   * on the work area, SIGNIN_BOX in screen units. Only when this window was made hidden, as it is
+   * behind the sign-in window; a Reload UI's is shown.
    */
   const SIGNIN_BOX = [690, 433];
   const SIGNIN_SPARKS = 80;
@@ -1192,10 +1188,10 @@
     piston.append(el('i', 'g'), el('i'), el('i', 's'));
     mark.append(piston);
     coverParts = { mark, words: coverWords() };
-    // With the Sparks startup background (the default) the startup window's sparks build the mark
-    if (SPARKS_ON) coverParts.sparks = coverSparks();
+    // The startup window's sparks build the mark
+    coverParts.sparks = coverSparks();
     root.append(...Object.values(coverParts));
-    if (coverParts.sparks && !matchMedia('(prefers-reduced-motion: reduce)').matches) playSparks(coverParts.sparks);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) playSparks(coverParts.sparks);
   }
 
   /*

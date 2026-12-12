@@ -1,17 +1,8 @@
 /*
  * SE.wireframe(): the Library as a wireframe, drawn from the theme's real Library: the rail,
  * the game list in collapsible sections, Home (the search bar, the stage flush to the column,
- * the board's three panels) and the friends column. Drawn by client/shared/wireframe.css. Used
- * by the startup window's background (client/startup/startup.js); returns markup, the caller
- * places it.
- * SE.wireframe({ alive: true }) draws it alive (wireframe.css): it draws itself in, the selection
- * steps down the Favorites rows and the friends in a game come online one at a time, each item's
- * turn in --se-wf-turn (of its column's --se-wf-turns). { alive: true, busy: true } (both)
- * moves more of it, as if loading: the board's capsules shimmer, its activity lights up row by
- * row, the search field's caret blinks, the updating game's dot and the Library tab pulse.
- * SE.wireframe({ board }) draws Home's board as given: { folded, cols, cells: [[panel, columns, open columns before it]] };
- * without it, three panels. Open or
- * each in a card, as the Panel style setting has them.
+ * the board's three panels) and the friends column. Drawn by client/shared/wireframe.css;
+ * returns markup, the caller places it.
  * SE.wireframe({ view }) draws another page in place of Home, beside the game list, the rail
  * lighting its tab: 'store' (the theme's front page: Cinema hero, deal tiles, the tabbed list),
  * 'activity' (the theme's Friend Activity: shortcuts, feed, friends in game), 'community'
@@ -38,9 +29,7 @@
   const RAIL_TABS = ['library', 'store', 'community'];
   const tabOf = (view) => ({ activity: 'community', news: 'store' })[view] || view;
 
-  function build(alive, busy, view, board) {
-    const turn = (i) => (alive ? ` data-turn style="--se-wf-turn:${i}"` : '');
-
+  function build(view) {
     const lit = RAIL_TABS.includes(tabOf(view)) ? tabOf(view) : 'library';
     const tab = (name) => (name === lit ? `<span class="se-wf-rail-on">${ico()}</span>` : ico());
     const rail =
@@ -50,18 +39,18 @@
       '</div>';
 
     // [title width, installed (bright), updating (a blue dot)]; a line per game, no icons
-    const row = ([w, lit = false, upd = false], i, turns) =>
-      `<span class="se-wf-row"${lit ? ' data-lit' : ''}${turns ? turn(i) : ''}>${txt(w)}` +
+    const row = ([w, lit = false, upd = false]) =>
+      `<span class="se-wf-row"${lit ? ' data-lit' : ''}>${txt(w)}` +
       (upd ? '<s class="se-wf-dot"></s>' : '') +
       '</span>';
-    const rows = (list, turns = false) => list.map((r, i) => row(r, i, turns)).join('');
+    const rows = (list) => list.map(row).join('');
     // Two sections, far fewer rows than the real list: the layout, not every line
     const FAVORITES = [[150, 1], [110, 1], [100, 1], [160, 1], [90], [130, 1], [80, 1], [170, 1]];
     const SECOND = [[130], [150], [80], [140, 1, 1], [120]];
     const list =
-      `<div class="se-wf-list"${alive ? ` style="--se-wf-turns:${FAVORITES.length}"` : ''}>` +
+      '<div class="se-wf-list">' +
       `<span class="se-wf-libhead"><b></b>${txt(80, 'strong')}</span>` +
-      head(50) + rows(FAVORITES, true) +
+      head(50) + rows(FAVORITES) +
       head(70) + rows(SECOND) +
       '</div>';
 
@@ -73,38 +62,23 @@
 
     // The board: Friend activity, Favorites, Recently added
     const ACTIVITY = [200, 160, 210, 180];
-    const panel = (w, body, span = 0, open = 0) =>
-      `<span class="se-wf-panel"${span ? ` style="grid-column:${Number(open) ? `${Number(open) + 1} / ` : ''}span ${Number(span) || 1}"` : ''}>${txt(w, 'strong')}${body}</span>`;
-    const activity = ACTIVITY.map((w, i) => `<span class="se-wf-act"${busy ? turn(i) : ''}><b></b>${txt(w)}</span>`).join('');
-    // Busy: each capsule's shimmer starts a step after the last
-    const grid = `<span class="se-wf-grid">${repeat(3, (i) => `<b${busy ? ` style="--se-wf-i:${i}"` : ''}></b>`)}</span>`;
-    // The panels given, else the three; folded, a line of their names
-    const panels = board?.folded
-      ? txts([60, 80, 70], 'strong')
-      : board
-        ? board.cells.map(([, span, open]) => panel(90, grid, span, open)).join('')
-        : `${panel(90, activity)}${panel(80, grid)}${panel(90, grid)}`;
-    const boardStyle = [
-      board ? `--se-wf-board-cols:${Number(board.cols) || 12}` : '',
-      busy ? `--se-wf-turns:${ACTIVITY.length}` : '',
-    ].filter(Boolean).join(';');
-    // No panels: the line's room, empty
-    const line = board && (board.folded || !board.cells.length);
-    const cards = !line && SE.settings?.get('panel-style') === 'cards';
-    const boardHTML =
-      `<span class="se-wf-board"${line ? ' data-folded' : ''}${cards ? ' data-cards' : ''}${boardStyle ? ` style="${boardStyle}"` : ''}>${panels}</span>`;
+    const panel = (w, body) => `<span class="se-wf-panel">${txt(w, 'strong')}${body}</span>`;
+    const activity = ACTIVITY.map((w) => `<span class="se-wf-act"><b></b>${txt(w)}</span>`).join('');
+    const grid = `<span class="se-wf-grid">${repeat(3, () => '<b></b>')}</span>`;
+    const cards = SE.settings?.get('panel-style') === 'cards';
+    const board =
+      `<span class="se-wf-board"${cards ? ' data-cards' : ''}>${panel(90, activity)}${panel(80, grid)}${panel(90, grid)}</span>`;
     const home =
       '<div class="se-wf-home"><span class="se-wf-top"><i class="se-wf-search"></i></span>' +
       stage +
-      boardHTML +
+      board +
       '</div>';
 
     // A game's group and the friends in it, indented; then friends elsewhere. One line each.
-    let member = 0;
     const friend = (w, inGame = false) =>
-      `<span class="se-wf-friend"${inGame ? ` data-in${turn(member++)}` : ''}><b></b>${txt(w, inGame ? 'green' : 'strong')}</span>`;
+      `<span class="se-wf-friend"${inGame ? ' data-in' : ''}><b></b>${txt(w, inGame ? 'green' : 'strong')}</span>`;
     const friends =
-      '<div class="se-wf-friends"' + (alive ? ' style="--se-wf-turns:4"' : '') + '>' +
+      '<div class="se-wf-friends">' +
       txt(50) +
       `<span class="se-wf-favs">${repeat(3, () => '<b></b>')}</span>` +
       `<span class="se-wf-group"><b></b>${txt(100, 'strong')}</span>` +
@@ -114,13 +88,13 @@
       '</div>';
 
     const open = (name) =>
-      `<div class="se-wf" data-view="${name}"${alive ? ' data-alive' : ''}${busy ? ' data-busy' : ''}><span class="se-wf-sweep"></span>`;
+      `<div class="se-wf" data-view="${name}"><span class="se-wf-sweep"></span>`;
     if (view === 'bigpicture') return `${open(view)}${bigPicture()}</div>`;
     if (view === 'friends') return `${open(view)}${friends}</div>`;
     // The game list stays beside every page in the main window, as the theme's Library has it
     // Named …Page: build() has its own `activity` (the board's rows)
     const PAGES = { store: storePage, activity: activityPage, community: communityPage, news: newsPage, steamhome: steamHomePage };
-    const page = list + (PAGES[view]?.(busy) ?? home);
+    const page = list + (PAGES[view]?.() ?? home);
     return `${open(view)}${rail}${page}${friends}</div>`;
   }
 
@@ -197,16 +171,16 @@
    * art over two lines), then two shelves (each its heading, a wide capsule and tall ones) and the
    * Add shelf row between two rules
    */
-  function steamHomePage(busy) {
+  function steamHomePage() {
     const card = (w) => `<span><b></b>${txt(w, 'strong')}${txt(w * 0.7)}</span>`;
-    const capsule = (i) => `<b${i === 0 ? ' data-wide' : ''}${busy ? ` style="--se-wf-i:${i}"` : ''}></b>`;
+    const capsule = (i) => `<b${i === 0 ? ' data-wide' : ''}></b>`;
     return (
       '<div class="se-wf-page se-wf-sh">' +
       `<span class="se-wf-sh-news">${txt(90, 'strong')}<span class="se-wf-sh-cards">${[110, 90, 120, 100].map(card).join('')}</span></span>` +
       txt(110, 'strong') +
       `<span class="se-wf-sh-shelf">${repeat(7, capsule)}</span>` +
       txt(80, 'strong') +
-      `<span class="se-wf-sh-shelf">${repeat(7, (i) => capsule(i + 7))}</span>` +
+      `<span class="se-wf-sh-shelf">${repeat(7, (i) => capsule(i + 1))}</span>` +
       `<span class="se-wf-sh-add"><i></i>${txt(70)}<i></i></span>` +
       '</div>'
     );
@@ -221,5 +195,5 @@
     );
   }
 
-  SE.wireframe = ({ alive = false, busy = false, view = 'library', board = null } = {}) => build(alive, alive && busy, view, board);
+  SE.wireframe = ({ view = 'library' } = {}) => build(view);
 })(window.__se);

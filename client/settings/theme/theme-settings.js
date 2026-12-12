@@ -43,7 +43,7 @@
     Appearance: t('Appearance'), Navigation: t('Navigation'), Startup: t('Startup'), Home: t('Home'),
     Library: t('Library'), Collections: t('Collections'), Friends: t('Friends'), Toasts: t('Toasts'),
     Overlay: t('Overlay'), 'Web pages': t('Web pages'), Millennium: 'Millennium',
-    'Background art': t('Background art'), Background: t('Background'), Chats: t('Chats'),
+    'Background art': t('Background art'), Chats: t('Chats'),
     Accessibility: t('Accessibility'),
     'Clicks and menus': t('Clicks and menus'), Covers: t('Covers'), Dock: t('Dock'), Downloads: t('Downloads'),
     Entrance: t('Entrance'), Extensions: t('Extensions'), 'Featured games': t('Featured games'), 'Friend cards': t('Friend cards'),
@@ -59,7 +59,7 @@
   const ICONS = {
     'theme-settings-open': 'sliders',
     font: 'typeface', 'font-custom': 'typeface', 'game-colour': 'palette', contrast: 'contrast', 'focus-ring': 'eye', corners: 'corner', avatars: 'user', glass: 'glass', backdrop: 'photo', 'backdrop-web': 'globe', 'blur-windows': 'glass', 'see-through-tint': 'contrast', popups: 'menu-shadow', 'menu-hints': 'list', 'rail-labels': 'rail-labels',
-    'game-art': 'photo', motion: 'motion', entrance: 'play', 'startup-background': 'startup-screen',
+    'game-art': 'photo', motion: 'motion', startup: 'startup-screen',
     spinner: 'refresh', 'game-list-width': 'view-expanded', 'dock-width': 'view-expanded', toasts: 'bell',
     'toasts-in-game': 'console', overlay: 'tv',
     'overlay-darkness': 'moon', 'click-opens': 'click', 'menu-hover': 'hover', shortcuts: 'key', search: 'search',
@@ -77,26 +77,24 @@
     'game-sections': 'grid', 'play-bar-style': 'play', 'play-button': 'palette', 'section-style': 'cards-row', 'game-list-icons': 'list-icons', 'dim-uninstalled': 'drive-download', 'cover-chips': 'check-circle', 'cover-chips-show': 'eye', 'cover-friends': 'friends', 'deck-badge-show': 'deck', 'release-chips': 'sparkle', 'rarity-tiers': 'badge', 'logo-place': 'move',
     'collection-header': 'fold', 'collection-art': 'motion', 'ach-rows': 'trophy', 'downloads-style': 'cards-row',
     'game-list-store': 'store', 'game-list-community': 'community', 'game-list-downloads': 'drive-download',
-    'startup-wait': 'pause', 'background-motion': 'art-parallax',
+    'startup-wait': 'pause',
   };
 
   /*
-   * Startup background: each choice as its screen draws it (client/startup/startup.js and .css), in
-   * miniature (theme-settings.css). Steam's picture of covers is the startup window's own wall; the
-   * Library's wireframe is drawn as its columns, as SE.wireframe()'s lines vanish at this size.
+   * Startup style: each choice's start in frames, left to right: the sign-in window
+   * (client/startup/startup.js), the main window's entrance, the Library
+   * (theme-settings-pictures.css). Steam's wall is the startup window's own picture.
    */
   const STARTUP_WALL = `url("${new URL('/images/client_login_bg_grid.jpg', location.href).href}")`;
-  const MINI_WIREFRAME =
-    '<span class="se-ts-sb-wf"><i data-col="rail"></i><i data-col="list"></i>' +
-    '<i data-col="home"><b data-part="search"></b><b data-part="stage"></b><b data-part="board"></b></i>' +
+  const MINI_LIBRARY =
+    '<span class="se-ts-su-wf"><i data-col="rail"></i><i data-col="list"></i>' +
+    '<i data-col="home"><b data-part="stage"></b><b data-part="board"></b></i>' +
     '<i data-col="friends"></i></span>';
+  const frame = (kind, inner = '') => `<span class="se-ts-su-frame" data-frame="${kind}">${inner}</span>`;
   const STARTUP_SCENES = {
-    sparks: '<span class="se-ts-sb-sparks"></span>',
-    aurora: '<i class="se-ts-sb-glow"></i>'.repeat(3) + MINI_WIREFRAME,
-    library: MINI_WIREFRAME,
-    mosaic: '<span class="se-ts-sb-mosaic"></span>',
-    wall: '<span class="se-ts-sb-wall"></span>',
-    dots: '<span class="se-ts-sb-dots"></span>',
+    sparks: frame('sparks') + frame('logo') + frame('library', MINI_LIBRARY),
+    quiet: frame('quiet') + frame('fade', MINI_LIBRARY) + frame('library', MINI_LIBRARY),
+    steam: frame('wall') + frame('library', MINI_LIBRARY),
   };
 
   // A multi setting's choices' icons, by setting (Rail buttons: each rail button's own)
@@ -339,11 +337,12 @@
         art.setAttribute('aria-hidden', 'true');
         art.dataset.setting = item.key;
         art.dataset.value = choice.v;
-        if (item.key === 'startup-background') {
+        if (item.key === 'startup') {
           art.style.setProperty('--se-ts-wall', STARTUP_WALL);
-          art.innerHTML = STARTUP_SCENES[choice.v] || '';
+          art.innerHTML = STARTUP_SCENES[choice.v];
         }
         tile.append(art, make('span', 'se-ts-pick-name', choice.label));
+        if (choice.line) tile.append(make('span', 'se-ts-hint', choice.line));
         group.append(tile);
         return tile;
       });

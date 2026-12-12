@@ -209,33 +209,20 @@
       values: [opt('on', t('On')), opt('off', t('Off'), 'options/navigation/shortcuts-off.css')],
     },
     {
-      key: 'entrance', section: 'Entrance', visual: true, tab: 'Startup', label: t('Window entrance'), from: 'Window entrance',
-      hint: t('How the main window appears once loaded. Other windows fade in (with None, they appear at once).'),
+      // The whole start as one: the sign-in window's background (client/startup/startup.js) and how
+      // the main window then comes in (client/loader.js)
+      key: 'startup', section: 'Entrance', visual: true, tab: 'Startup', label: t('Startup style'),
+      hint: t('From signing in to the Library, as one.'),
       values: [
-        opt('logo', t('Logo'), null, 'Logo'),
-        opt('fade', t('Fade'), null, 'Fade'), opt('none', t('None'), null, 'None'),
+        { ...opt('sparks', t('Sparks')), line: t('Sparks build the logo, which settles into the Library.') },
+        { ...opt('quiet', t('Quiet')), line: t('A plain background, then a fade.') },
+        { ...opt('steam', 'Steam'), line: t("Steam's own wall of games, then the window at once.") },
       ],
     },
     {
       key: 'startup-wait', section: 'Entrance', tab: 'Startup', label: t('Wait for Library'),
       hint: t('Until ready: the main window stays covered until the Library settles, up to 3 s.'),
       values: [opt('ready', t('Until ready')), opt('now', t('At once'))],
-    },
-    {
-      key: 'startup-background', section: 'Background', visual: true, tab: 'Startup', label: t('Startup background'), from: 'Startup background',
-      hint: t('Behind the sign-in and startup screens.'),
-      values: [
-        opt('sparks', t('Sparks'), null, 'Sparks'), opt('aurora', t('Aurora'), null, 'Aurora'),
-        opt('library', t('Library'), null, 'Library'),
-        opt('mosaic', t('Mosaic'), null, 'Mosaic'), opt('wall', t('Wall'), null, 'Wall'),
-        opt('plain', t('Plain'), null, 'Plain'), opt('dots', t('Dots'), null, 'Dots'),
-        opt('steam', 'Steam'),
-      ],
-    },
-    {
-      key: 'background-motion', section: 'Background', tab: 'Startup', label: t('Background motion'),
-      hint: t("Aurora's glows and the Mosaic's tiles. Still is lighter on slower PCs."),
-      values: [opt('animated', t('Animated')), opt('still', t('Still'), 'options/startup/background-still.css')],
     },
     {
       key: 'spinner', section: 'Loading', visual: true, tab: 'Startup', label: t('Loading spinner'), from: 'Loading spinner', scope: 'both',

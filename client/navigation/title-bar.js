@@ -601,7 +601,7 @@
       addEventListener('resize', markGeometry);
       // "Under avatar" switched (name or wallet): the label changes at once, not on the next pass
       offSettings ??= SE.settings?.on(() => syncAccountStatus()) || null;
-      if (!['fade', 'none'].includes(SE.settings?.get('entrance'))) watchDays(); // the Logo entrance's status line
+      if (SE.settings?.get('startup') === 'sparks') watchDays(); // the Logo entrance's status line
     },
     destroy() {
       offSettings?.();
