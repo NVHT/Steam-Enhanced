@@ -48,6 +48,45 @@ html[data-se-tst-solid] .se-tst-stage {
   border-radius: 0;
 }
 
+/*
+ * See-through (client/shared/window-blur.js marks the window while its toast is up): the window is
+ * the card, its size (placement.js) and corners Windows', the tint its own. The art eases into the
+ * glass under the text. !important: the transparent window above, as for Linux.
+ */
+html[data-se-blur="toasts"] {
+  background: var(--se-see-through) !important;
+}
+
+html[data-se-blur="toasts"] .se-tst-tray {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+html[data-se-blur="toasts"] .se-tst-stage {
+  border-radius: 0;
+  background: none;
+}
+
+html[data-se-blur="toasts"] .se-tst-art {
+  background: none;
+  mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / .3) 25%, #000 65%);
+}
+
+html[data-se-blur="toasts"] .se-tst-grade {
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / .3), #000 65%);
+}
+
+/* Compact: Steam's window, the card to its edges. !important: card.css's card */
+html[data-se-blur="toasts"][data-se-tst-compact] .DesktopToastPopup {
+  height: 100vh !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 20%, transparent), transparent 58%) !important;
+  box-shadow: none !important;
+}
+
 /* ---------- Dock ---------- */
 
 #se-tst {

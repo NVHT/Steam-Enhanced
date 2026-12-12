@@ -486,7 +486,8 @@
   }
 
   // The main window's root and body state that theme selectors are written against. A reused
-  // window drops what it copied last time and the main window no longer has.
+  // window drops what it copied last time and the main window no longer has. Not data-se-blur: each
+  // window's own (client/shared/window-blur.js).
   const copiedState = new WeakMap();
 
   function copyRootState(doc) {
@@ -498,7 +499,7 @@
     ]) {
       const classes = new Set(from.classList);
       const attrs = new Map(
-        [...from.attributes].filter((attr) => attr.name.startsWith('data-se-')).map((attr) => [attr.name, attr.value])
+        [...from.attributes].filter((attr) => attr.name.startsWith('data-se-') && attr.name !== 'data-se-blur').map((attr) => [attr.name, attr.value])
       );
       const last = before.get(to);
       for (const name of last?.classes || []) if (!classes.has(name)) to.classList.remove(name);

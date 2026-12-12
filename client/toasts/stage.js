@@ -135,6 +135,11 @@
     v.armed = h.playRev;
   }
 
+  // See-through: this window blurred while its tray is up, if it could be placed and sized to it
+  const blur = (on) => {
+    if (ns.GLASS && (!on || live.mover >= 0)) run(() => ns.glass.set(window, on));
+  };
+
   function render(instant = false) {
     const h = ns.hub();
     const list = h.entries;
@@ -176,6 +181,7 @@
       unmark(live.tray, 'data-show');
       void live.tray.offsetWidth;
       mark(live.tray, 'data-show');
+      blur(true);
       h.open = true;
       ns.fit();
     }
@@ -194,12 +200,13 @@
   function teardown() {
     live.placeGuard?.disconnect();
     live.placeGuard = null;
-    // Linux: it follows this dock's height; a rebuilt dock is followed afresh (placement.js)
+    // SNUG: it follows this dock's height; a rebuilt dock is followed afresh (placement.js)
     live.trayFollow?.disconnect();
     live.trayFollow = null;
     for (const t of timers) clearTimeout(t);
     timers.clear();
     if (!live.dock) return;
+    blur(false);
     live.dock.remove();
     for (const v of views.values()) SE.toastCard.stopVideos(v.layer);
     live.dock = live.tray = stage = strip = pos = null;

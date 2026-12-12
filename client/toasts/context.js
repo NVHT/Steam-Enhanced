@@ -66,7 +66,7 @@
   live.steamRect = null; // where and how big Steam made the window
   live.lastScan = null; // for __seToasts.why()
   live.compactWatcher = null;
-  live.trayFollow = null; // Linux: the window following the tray's height (placement.js)
+  live.trayFollow = null; // SNUG: the window following the tray's height (placement.js)
   live.trayH = 0; // and that height, as last seen
   live.spotHold = null; // { W, native, wrapped, lastDpi, moves, early: the loader's hold }
   live.replaceTimer = 0;
@@ -90,8 +90,16 @@
    */
   const LINUX = /\bLinux\b/.test(navigator.userAgent);
 
+  /*
+   * See-through's blur (client/shared/window-blur.js, Toasts among the Blurred windows): Windows
+   * blurs the whole window, so the Stage's is the tray's size exactly, as on Linux (SNUG).
+   */
+  const glass = IN_GAME || LINUX ? null : [...SE.owners()].map((owner) => SE.run(() => owner.__seToastGlass)).find(Boolean);
+  const GLASS = Boolean(SE.run(() => glass.wanted()));
+  const SNUG = LINUX || GLASS;
+
   // A line in the toast recorder (client/loader.js; armed from dev/toast-preview.js)
   const note = (text) => SE.run(() => window.__seClient?.toastLog?.(text));
 
-  Object.assign(ns, { IN_GAME, LINUX, SURFACE, note, root });
+  Object.assign(ns, { GLASS, IN_GAME, LINUX, SNUG, SURFACE, glass, note, root });
 })(window.__se);

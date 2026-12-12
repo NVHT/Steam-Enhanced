@@ -1,5 +1,6 @@
 /*
- * Theme setting (client/shared/settings/settings.js): Window backdrop, Game art. The layer behind
+ * Theme setting (client/shared/settings/settings.js): Window backdrop, Game art and See-through (its
+ * own part at the end). The layer behind
  * the window and the surfaces that let it through (client/game-page/backdrop.js draws it, marks
  * Steam's boxes in between data-se-through, and sets data-se-backdrop on <html> while it shows, on
  * a game's page, Home, and around a Store or Community page, which draws its own:
@@ -242,4 +243,28 @@ html[data-se-backdrop] [data-se-sec="activity"] .AppActivityDate:not(#se-none) {
 html[data-se-backdrop] ._2Nq6ov7A1hGcHXVOXNt_OE._3bkBJzcCjCELn8Prxy5Mkm {
   opacity: 0;
   transition: opacity var(--se-dur-mid) var(--se-ease-standard);
+}
+
+/*
+ * See-through: no art, the desktop behind the window, under one tint (See-through tint). The
+ * blur is Windows', asked for by the companion plugin (client/shared/window-blur.js), and this is on
+ * only once it's there. !important: the page roots' own grounds, Steam's and the startup cover's.
+ */
+html[data-se-backdrop="clear"][data-se-styled]:not([data-se-lifting]) {
+  background: transparent !important;
+}
+
+html[data-se-backdrop="clear"] body.se-header-actions-ready {
+  background: var(--se-see-through) !important;
+}
+
+/* Home's darks, drawn for art under them: on glass they show as smudges past the art's edge. The
+   pool behind the facts stays, lighter */
+html[data-se-backdrop="clear"] .se-hs-stage .se-hs-grade,
+html[data-se-backdrop="clear"] .se-hs-stage .se-hs-art::after {
+  background: none;
+}
+
+html[data-se-backdrop="clear"] .se-hs-side::before {
+  opacity: .5;
 }

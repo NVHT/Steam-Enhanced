@@ -7,10 +7,13 @@
   const ns = window.__seToastsParts;
   if (!ns) return;
   const { mark, run, unmark } = SE;
-  const { BOX, IN_GAME, LINUX, SURFACE, isStage, note } = ns;
-  // The room around the tray for its shadow; none on Linux, where it would draw black (context.js)
-  const PAD = LINUX ? { x: 0, top: 0, bottom: 0 } : { x: BOX.padX, top: BOX.padTop, bottom: BOX.padBottom };
+  const { BOX, GLASS, IN_GAME, LINUX, SNUG, SURFACE, ZOOM, isStage, note } = ns;
+  // The room around the tray for its shadow; none on Linux, where it would draw black, nor
+  // blurred, where it would blur too (context.js)
+  const PAD = SNUG ? { x: 0, top: 0, bottom: 0 } : { x: BOX.padX, top: BOX.padTop, bottom: BOX.padBottom };
   const { live } = ns;
+  // Blurred, the window opens at the card's own height (card.css .se-tst-stage), no strip yet
+  if (GLASS) live.trayH = Math.ceil(124 * ZOOM);
 
   /* ---------- Placement ---------- */
 
@@ -211,9 +214,9 @@
   const placeScreen = () => (window.screen.width > 200 ? window.screen : (IN_GAME && overlayScreen()) || window.screen);
   const placeable = () => placeScreen().width > 200;
 
-  // trayH: the tray's height now on Linux (followTray, kept in live.trayH so every re-placing,
+  // trayH: the tray's height now when SNUG (followTray, kept in live.trayH so every re-placing,
   // restack()'s too, keeps it), else its tallest (with the queue strip)
-  function wanted(trayH = (LINUX && live.trayH) || BOX.trayH) {
+  function wanted(trayH = (SNUG && live.trayH) || BOX.trayH) {
     const s = placeScreen();
     const w = BOX.trayW + PAD.x * 2;
     const h = PAD.top + trayH + PAD.bottom;
@@ -243,8 +246,8 @@
     if (!live.dock) return;
     const full = fullArea();
     const bottom = full ? BOX.lift : live.mover >= 0 ? PAD.bottom : 4;
-    // Linux: the tray fills its window, whose height follows it (followTray): only its width counts
-    const scale = LINUX
+    // SNUG: the tray fills its window, whose height follows it (followTray): only its width counts
+    const scale = SNUG
       ? Math.min(1, window.innerWidth / BOX.trayW)
       : Math.min(1, (window.innerWidth - 8) / BOX.trayW, (window.innerHeight - bottom - 4) / BOX.trayH);
     live.dock.style.setProperty('--se-tst-bottom', `${bottom}px`);
@@ -255,22 +258,29 @@
   }
 
   /*
-   * Linux: nothing past the tray can be see-through, so the window takes the tray's height as it
+   * SNUG: nothing past the tray may show (Linux: black; blurred: blur), so the window takes the tray's height as it
    * changes (the queue strip comes and goes), its foot kept on the spot. Observed on the dock: as
    * tall as the tray, and never animated (the tray is, as it opens and closes).
    */
   function followTray() {
-    if (!LINUX || !live.dock || live.trayFollow) return;
-    let last = 0;
+    if (!SNUG || !live.dock || live.trayFollow) return;
+    let last = GLASS ? live.trayH : 0;
     live.trayFollow = new ResizeObserver(([entry]) => {
       const h = Math.ceil(entry.contentRect.height);
       if (!h || Math.abs(h - last) < 2) return;
+      if (GLASS && live.mover < 0) return; // never placed: the window is as Steam made it
       last = h;
       live.trayH = h;
       const t = wanted(h);
       live.target = t;
-      moveRaw(t);
-      ensureSize(t);
+      if (LINUX) {
+        moveRaw(t);
+        ensureSize(t);
+        return;
+      }
+      // Ours, so no drift to hide the tray for (guardPlace)
+      fixing = true;
+      applyMove(live.mover, t).then(() => ensureSize(t)).finally(() => { fixing = false; });
     });
     live.trayFollow.observe(live.dock);
   }

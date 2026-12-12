@@ -103,7 +103,28 @@
     {
       key: 'backdrop', section: 'Glass & art', requires: [['glass', 'on']], tab: 'Appearance', label: t('Window backdrop'),
       hint: t("Game art: on a game's page, Home and Store or Community pages, the game's art, blurred, fills the window, with the page, game list and Friends dock straight on it."),
-      values: [opt('off', t('Off')), opt('art', t('Game art'), 'options/appearance/backdrop-art.css')], // client/game-page/backdrop.js
+      // See-through: the desktop behind Steam's windows, with the companion plugin (Blurred windows)
+      values: [
+        opt('off', t('Off')), opt('art', t('Game art'), 'options/appearance/backdrop-art.css'),
+        opt('clear', t('See-through'), 'options/appearance/backdrop-art.css'),
+      ], // client/game-page/backdrop.js
+    },
+    {
+      key: 'blur-windows', section: 'Glass & art', requires: [['glass', 'on'], ['backdrop', 'clear']], tab: 'Appearance', label: t('Blurred windows'),
+      type: 'multi', // client/shared/window-blur.js
+      hint: t('The windows the desktop shows through, blurred. Needs the Steam Enhanced Companion plugin, on Windows. A window open now may need to be opened again.'),
+      values: [
+        opt('main', t('Main window')), opt('friends', t('Friends and chat')), opt('dialogs', t('Settings and dialogs')), opt('menus', t('Menus')),
+        opt('toasts', t('Toasts')),
+      ],
+    },
+    {
+      key: 'see-through-tint', section: 'Glass & art', requires: [['glass', 'on'], ['backdrop', 'clear']], tab: 'Appearance', label: t('See-through tint'),
+      hint: t('How dark the glass is. Light shows the most of the desktop, best over a dark one; Strong keeps text easiest to read.'),
+      values: [
+        opt('medium', t('Medium')), opt('light', t('Light'), 'options/appearance/see-through-light.css'),
+        opt('strong', t('Strong'), 'options/appearance/see-through-strong.css'),
+      ],
     },
     {
       key: 'backdrop-web', section: 'Glass & art', requires: [['glass', 'on'], ['backdrop', 'art']], tab: 'Appearance', label: t('Backdrop on web pages'),

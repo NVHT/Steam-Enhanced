@@ -101,6 +101,7 @@
   --se-glass-btn: color-mix(in srgb, var(--se-bg) 78%, transparent);
   --se-glass-btn-hover: color-mix(in srgb, var(--se-hover) 90%, transparent);
   --se-glass-btn-line: var(--se-white-12);
+  --se-see-through: color-mix(in srgb, var(--se-bg-ink) 62%, transparent); /* a window over the blurred desktop (client/shared/window-blur.css; See-through tint) */
   --se-blur-chip: blur(10px) saturate(1.4);
   --se-blur-panel: blur(16px);
   --se-blur-scrim: blur(6px); /* the page dimmed behind a dialog (client and web) */

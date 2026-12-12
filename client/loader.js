@@ -72,7 +72,7 @@
     ['main', 'client/friends/', ['friends-background.js']],
     // Shared runtime pieces
     ['all', 'core/', ['font.css', 'tokens.css', 'icons-nav.css', 'icons-ui.css', 'icons-ui-settings.css', 'motion.css', 'images.css', 'images.js', 'levels.css']],
-    ['all', 'client/shared/', ['popups/popup-layer.css', 'search-field.css', 'segmented.css']],
+    ['all', 'client/shared/', ['popups/popup-layer.css', 'search-field.css', 'segmented.css', 'window-blur.css']],
     // The theme's settings, kept in step in every window (their stylesheets: applyOptions below)
     ['all', 'client/shared/', ['settings/settings-palette.js', 'settings/settings-schema.js', 'settings/settings.js']],
     // The spinner (it also holds the mark), the Library wireframe (the startup window's background)
@@ -88,7 +88,7 @@
     ['content', 'client/shared/', ['open-page.js']],
     // Steam's own confirm dialog for a theme prompt (Reload UI during a call)
     ['main', 'client/shared/', ['steam-confirm.js']],
-    ['main', 'client/shared/', ['plugin-rpc.js', 'popups/popup-layer.js', 'popups/popup-layer-panel.js', 'popups/popup-layer-menu.js', 'popups/see-through.js', 'popups/picker.js', 'popups/menu.js', 'popups/menu.css', 'popups/picker.css', 'news-feed.js', 'news-cards.js', 'column-resize.css', 'window-fold.js', 'game-card.css', 'game-card.js']],
+    ['main', 'client/shared/', ['plugin-rpc.js', 'popups/popup-layer.js', 'popups/popup-layer-panel.js', 'popups/popup-layer-menu.js', 'popups/see-through.js', 'window-blur.js', 'popups/picker.js', 'popups/menu.js', 'popups/menu.css', 'popups/picker.css', 'news-feed.js', 'news-cards.js', 'column-resize.css', 'window-fold.js', 'game-card.css', 'game-card.js']],
     // Steam's live download feed: the rail's card and the Downloads page (main), Settings ›
     // Downloads (the settings window)
     ['desktop', 'client/shared/', ['download-feed.js']],
@@ -1676,8 +1676,6 @@
     });
     devTool.then((reload) => reload?.(devParts, scripts));
   };
-    // Steam's opening of the Friends window at startup, held (client/friends/friends-background.js)
-    friendsHold,
 
   addEventListener('storage', (event) => {
     if (event.key !== RELOAD_KEY || !event.newValue) return;
@@ -1693,6 +1691,8 @@
     // Steam's moves held for the stage in an in-game toast window (null elsewhere): its `native`
     // MoveTo, `held()` the moves held so far, `take(fn)` hands the moves to fn, `take(null)` back to Steam
     moveHold,
+    // Steam's opening of the Friends window at startup, held (client/friends/friends-background.js)
+    friendsHold,
     devReload(scripts) {
       devReload(scripts);
       try {

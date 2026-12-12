@@ -14,13 +14,17 @@
  * KNOWN-AND-LEFT.md). Its colours are the art's, evenly dimmed; only light art is held back further,
  * softly, so text over it reads.
  *
+ * See-through (the setting's other choice, 'clear'): no picture; the same surfaces let the desktop,
+ * which the companion plugin has Windows blur (client/shared/window-blur.js),
+ * through instead, on every page (data-se-backdrop="clear", backdrop-art.css's end).
+ *
  * Steam's boxes between the window and the surfaces are told by walking up from them (THROUGH), not
  * by class: each is marked data-se-through once, inert until <html> has data-se-backdrop.
  */
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { backdropOn, live, readArt, routeApp } = ns;
+  const { backdropClear, backdropOn, live, readArt, routeApp } = ns;
   const { C } = SE;
 
   // Run again (a dev reload): the last run's layer goes
@@ -260,6 +264,14 @@
   /** The backdrop for the page shown: a game page's pass, Home's, its next game, Steam's route, a web page, a setting. */
   function place() {
     if (!alive) return;
+    if (backdropClear()) {
+      leaving?.();
+      layer?.remove();
+      markThrough();
+      SE.mark(document.documentElement, ON, 'clear');
+      sendToPage();
+      return;
+    }
     const home = backdropOn() ? homeApp() : 0;
     const appid = home || (backdropOn() ? routeApp() || browserApp() : 0);
     // On Home a game without art to read keeps the last one's: the window would restyle at its turn

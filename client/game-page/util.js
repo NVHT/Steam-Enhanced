@@ -131,7 +131,10 @@
   const cardPad = () => (SE.settings?.get('section-style') === 'cards' ? 32 : 0);
 
   // Appearance › Window backdrop (backdrop.js), which glass effects off leaves out
-  const backdropOn = () => SE.settings?.get('backdrop') === 'art' && SE.settings.get('glass') !== 'off';
+  const backdropIs = (value) => SE.settings?.get('backdrop') === value && SE.settings.get('glass') !== 'off';
+  const backdropOn = () => backdropIs('art');
+  // See-through, once the companion plugin has blurred this window (client/shared/window-blur.js)
+  const backdropClear = () => backdropIs('clear') && document.documentElement.getAttribute('data-se-blur') === 'main';
 
   // A game's hero copies, then its cover's for a game without one (as its page has it,
   // game-hero.js): the art the backdrop and Game colours read
@@ -156,7 +159,7 @@
   };
 
   Object.assign(ns, {
-    isWide, cardPad, backdropOn, toggleMenu, heroArt,
+    isWide, cardPad, backdropClear, backdropOn, toggleMenu, heroArt,
     cancelPass, day, drop, formatTime, listed, own, ownClasses, parseCount, placePopup, routeApp, schedule,
     setPass, sharedParent, srcOf, STEAM_ID_BASE, steamClient, when,
   });
