@@ -160,7 +160,8 @@
   const colourPicker = () => window.__seThemeSettingsParts?.colourPicker;
 
   let popup = null;
-  let view = null; // the mounted view: { doc, destroy }
+  let view = null; // the mounted view: { doc, destroy, find }
+  let wanted = ''; // a setting to show as the view mounts
 
   /* ---------- The view ---------- */
 
@@ -183,7 +184,8 @@
     const tabNames = settings.tabs;
 
     let tab = tabNames[0];
-    let query = '';
+    let query = wanted;
+    wanted = '';
     let updates = []; // each shown control's refresh, after a change
     let shape = ''; // what the page's structure depends on: a change of it redraws the page
 
@@ -216,6 +218,7 @@
     input.type = 'search';
     input.placeholder = t('Search settings');
     input.setAttribute('aria-label', t('Search settings'));
+    input.value = query;
     search.append(icon, input);
 
     const tabList = make('div', 'se-ts-tabs');
@@ -330,6 +333,7 @@
     // data-value; theme-settings.css, the spinners from spinner-previews.css) over its name
     const pictures = (item) => {
       const group = make('div', 'se-ts-picks');
+      group.dataset.setting = item.key;
       const tiles = item.values.map((choice) => {
         const tile = button('se-ts-pick');
         tile.setAttribute('role', 'radio');
@@ -685,7 +689,7 @@
       updates = [resetAll.update];
       const words = query.toLowerCase().split(/\s+/).filter(Boolean);
       const matches = (item) => {
-        const text = [item.label, item.hint, nameOf(item.tab), ...item.values.map((c) => c.label)].join(' ').toLowerCase();
+        const text = [item.label, item.hint, nameOf(item.tab), ...item.values.flatMap((c) => [c.label, c.line])].join(' ').toLowerCase();
         return words.every((word) => text.includes(word));
       };
       for (const [name, node] of tabButtons) {
@@ -765,7 +769,14 @@
       host.replaceChildren();
       if (view?.doc === doc) view = null;
     };
-    view = { doc, destroy };
+    // A setting's row, as a search for its name
+    const find = (text) => {
+      clearTimeout(searchTimer);
+      query = text;
+      input.value = text;
+      render();
+    };
+    view = { doc, destroy, find };
     return destroy;
   }
 
@@ -870,7 +881,10 @@
   }
 
   // A place chosen while it's open (from these very settings) applies from the next open
-  function open() {
+  // label: a setting to show, else the page it was on
+  function open(label = '') {
+    if (view?.doc && label) view.find(label);
+    else wanted = label;
     const chosen = how();
     if (here) {
       here.box?.querySelector('input')?.focus();

@@ -1,5 +1,5 @@
 /*
- * Navigation, part 2 of 4 (window.__seNavParts; client/navigation/title-bar-search.js names the
+ * Navigation, part 4 of 6 (window.__seNavParts; client/navigation/title-bar-search.js names the
  * parts): the game list's header in the title bar (the "Steam Enhanced" lockup with the list's
  * total, the hide-list toggle, back to top), the list's edges and resize handle, the search's
  * place in the title bar, and the avatar's status ring.
@@ -72,9 +72,15 @@
    */
   const listFold = SE.windowFold(SE.columns.list.foldAt, markGeometry);
 
-  const isListHidden = () => (listFold.small ? !listFold.held : listHidden);
+  const isFoldedAway = () => (listFold.small ? !listFold.held : listHidden);
+  // A search's results are the list: it shows while there's a search, whatever the choice
+  const isListHidden = () => isFoldedAway() && !ns.search.showsResults();
 
   const toggleListHidden = () => {
+    if (ns.search.showsResults()) {
+      ns.search.dismissResults();
+      if (isFoldedAway()) return; // it was only out for the search
+    }
     if (listFold.small) {
       listFold.toggle();
       return;

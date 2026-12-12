@@ -137,7 +137,7 @@
 
   addEventListener('keydown', onShortcut, true);
 
-  window.__seHeaderActionsParts = { openSteamSettings, openMillennium, openLibraryManager };
+  window.__seHeaderActionsParts = { openSteamSettings, openMillennium, openLibraryManager, askRestart };
   window.__seHeaderShortcuts = {
     destroy() {
       removeEventListener('keydown', onShortcut, true);

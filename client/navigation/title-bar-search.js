@@ -1,8 +1,11 @@
 /*
- * Navigation, part 1 of 4: the title bar's library search (its field, the view toggles' slot and
- * Filters). Parts share window.__seNavParts; client/navigation/nav-rail.js, listed last, runs
- * them (start / update / cleanup / destroy):
+ * Navigation, part 1 of 6: the title bar's search (its field, the view toggles' slot and
+ * Filters). The Search setting says what it does: the command center, or a filter on the game list.
+ * On Downloads it filters that page's games either way. Parts share window.__seNavParts;
+ * client/navigation/nav-rail.js, listed last, runs them (start / update / cleanup / destroy):
  * - title-bar-search.js  the search field, Filters and the view toggles' place
+ * - command-center-sources.js  what the command center finds, and what each does
+ * - command-center.js    its panel under the field
  * - title-bar.js         the game list's header (lockup, toggle, back to top), the list's edges,
  *                        the search's place, the avatar's status ring
  * - title-bar-tips.js    Steam's tips under title-bar controls, the game-type menu's counts
@@ -38,6 +41,11 @@
   let searchBar;
   let searchInput;
   let filtersBtn;
+  // A hidden game list shows for a search's results (title-bar.js) until they're put away
+  let resultsDismissed = false;
+  // Command center: the game list filtered all the same ("Show all in the game list")
+  let listFiltered = false;
+  const usesCommands = () => Boolean(ns.commands) && SE.settings?.get('search') !== 'list' && !window.__seDownloads?.library;
   let viewsResizeObserver;
   let viewsWatchedNode = null;
   let viewsWidth = -1;
@@ -100,6 +108,7 @@
   let forwardFn = null;
   let focusFrame = 0; // the search box kept focused while Steam's Library mounts its own
   let focusTimer = 0;
+  let offSettings = null; // the Search setting's change: the field's words
 
   function cancelForward() {
     cancelAnimationFrame(forwardFrame);
@@ -148,6 +157,37 @@
     filterWasOpenOnDown = filtersBtn?.contains(event.target) ? !!visibleFilterPanel() : null;
   };
 
+  // The field's text as the game list's filter, its results out (the command center's last row)
+  function filterList(value) {
+    searchInput.value = value;
+    searchBar.classList.add('se-has-text');
+    listFiltered = true;
+    resultsDismissed = false;
+    whenLibraryMounted(() => setNativeSearchValue(value));
+    ns.schedule();
+  }
+
+  // The list whole again
+  function releaseList() {
+    if (!listFiltered) return;
+    listFiltered = false;
+    cancelMountWait();
+    setNativeSearchValue('');
+    ns.schedule();
+  }
+
+  // The command center is done with the field: empty again, unless its text filters the list
+  function clearField() {
+    if (listFiltered || !searchInput) return;
+    searchInput.value = '';
+    searchBar.classList.remove('se-has-text');
+  }
+
+  function dismissResults() {
+    resultsDismissed = true;
+    ns.schedule();
+  }
+
   function buildSearchBar() {
     searchBar = document.createElement('div');
     searchBar.className = 'se-title-search';
@@ -155,7 +195,8 @@
     // The views slot holds the view toggles' place: the native toggles are fixed over it.
     searchBar.innerHTML =
       '<span class="se-search-icon" aria-hidden="true"></span>' +
-      `<input type="text" spellcheck="false" placeholder="${esc(t('Search your library'))}" aria-label="${esc(t('Search your library'))}">` +
+      '<input type="text" spellcheck="false" autocomplete="off">' +
+      '<kbd class="se-title-keys" aria-hidden="true"></kbd>' +
       '<span class="se-title-views" aria-hidden="true"></span>' +
       // Filters: an icon tile like the view toggles beside it (duotone sliders, "Filters" its tip)
       `<button type="button" class="se-title-filters se-sidebar-tip" aria-label="${esc(t('Filters'))}" aria-pressed="false">` +
@@ -190,7 +231,13 @@
       const value = searchInput.value;
       lastTypedAt = performance.now();
       left = false;
+      resultsDismissed = false;
       searchBar.classList.toggle('se-has-text', !!value);
+      if (usesCommands()) {
+        releaseList();
+        ns.commands.show(searchBar, searchInput);
+        return;
+      }
       if (window.__seDownloads?.library) {
         cancelMountWait();
         cancelForward();
@@ -209,13 +256,34 @@
       );
     });
 
+    // Back to a search left in the field: its results again
+    searchInput.addEventListener('focus', () => {
+      if (usesCommands()) ns.commands.show(searchBar, searchInput);
+      if (!resultsDismissed) return;
+      resultsDismissed = false;
+      ns.schedule();
+    });
+
+    // The panel closed while the field kept the focus (a window resize)
+    searchInput.addEventListener('click', () => {
+      if (usesCommands()) ns.commands.show(searchBar, searchInput);
+    });
+
     searchInput.addEventListener('blur', () => {
+      if (usesCommands()) {
+        ns.commands.left();
+        return;
+      }
       if (performance.now() - lastTypedAt > 800 || performance.now() - lastPointerDownAt < 400) return;
       requestAnimationFrame(retainSearchFocus);
     });
 
     searchInput.addEventListener('keydown', (event) => {
       event.stopPropagation();
+      if (usesCommands()) {
+        ns.commands.key(event);
+        return;
+      }
       if (event.key === 'Escape') {
         cancelForward();
         searchInput.value = '';
@@ -229,7 +297,10 @@
       } else if (event.key === 'Enter') {
         const downloads = window.__seDownloads;
         if (downloads?.library) {
-          if (downloads.openFirstGame()) leaveSearch();
+          if (downloads.openFirstGame()) {
+            leaveSearch();
+            dismissResults();
+          }
           return;
         }
         // The list filtered by everything typed first
@@ -238,6 +309,7 @@
         if (firstRow) {
           firstRow.click();
           leaveSearch();
+          dismissResults();
         }
       }
     });
@@ -272,10 +344,16 @@
     if (!searchBar) buildSearchBar();
     if (searchBar.parentElement !== topBar) topBar.appendChild(searchBar);
 
+    const label = usesCommands() ? t('Search or run a command') : t('Search your library');
+    SE.mark(searchInput, 'placeholder', label);
+    SE.mark(searchInput, 'aria-label', label);
+    searchBar.querySelector('.se-title-keys').hidden = !usesCommands();
     const downloads = window.__seDownloads;
     filtersBtn.hidden = Boolean(downloads?.library);
     const native = downloads?.library?.querySelector('input') || document.querySelector(SEARCH_INPUT);
-    if (native && document.activeElement !== searchInput && native.value !== searchInput.value) {
+    // A list filtered before the setting changed, or by Steam's own field: its text is in this one
+    if (native?.value && usesCommands()) listFiltered = true;
+    if (native && !mountWait && document.activeElement !== searchInput && native.value !== searchInput.value) {
       searchInput.value = native.value;
       searchBar.classList.toggle('se-has-text', !!native.value);
     }
@@ -326,6 +404,7 @@
   }
 
   function cleanup() {
+    ns.commands?.close();
     syncSearchViews(null);
     searchBar?.remove();
   }
@@ -333,12 +412,21 @@
   ns.search = {
     ensure: ensureSearchBar,
     syncViews: syncSearchViews,
+    showsResults: () => !!searchInput?.value && !resultsDismissed && (listFiltered || !usesCommands()),
+    dismissResults,
+    filterList,
+    clearField,
     cleanup,
     start() {
       addEventListener('pointerdown', onPointerDown, true);
       document.addEventListener('keydown', onGlobalKeyDown, true);
+      offSettings = SE.settings?.on(() => {
+        if (!usesCommands()) ns.commands?.close();
+        ns.schedule();
+      });
     },
     destroy() {
+      offSettings?.();
       cancelMountWait();
       cancelForward();
       cancelAnimationFrame(focusFrame);

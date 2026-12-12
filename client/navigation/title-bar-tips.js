@@ -1,5 +1,5 @@
 /*
- * Navigation, part 3 of 4 (window.__seNavParts; client/navigation/title-bar-search.js names the
+ * Navigation, part 5 of 6 (window.__seNavParts; client/navigation/title-bar-search.js names the
  * parts): Steam's own tips for title-bar controls, moved under the control they belong to, and
  * the game-type menu's counts (each row's, and the total the list header shows).
  */

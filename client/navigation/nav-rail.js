@@ -1,5 +1,5 @@
 /*
- * Navigation, part 4 of 4, listed last (window.__seNavParts; client/navigation/title-bar-search.js
+ * Navigation, part 6 of 6, listed last (window.__seNavParts; client/navigation/title-bar-search.js
  * names the parts): routing, the rail's page icons and their section menus (opened on click;
  * a right click runs the menu's first row, or the other way round with "Click opens: Page"; a
  * rest opens it with "Menus open on hover"), and the update loop that runs every part.
@@ -320,6 +320,12 @@
     return layoutRows(entry.layout, [...items, ...(entry.extra || [])], entry.omit);
   }
 
+  // Every section's rows, for the command center (client/navigation/command-center-sources.js)
+  const pageRows = () =>
+    Object.keys(NAV_ITEMS).flatMap((key) =>
+      (SE.run(() => sectionRows(key, navNodes.get(key))) || []).filter((row) => row.run).map((row) => ({ ...row, section: key }))
+    );
+
   let navMenu = null;
   let navMenuKey = '';
   let lastToggle = 'none yet'; // the last menu a click tried to open (the element report)
@@ -490,7 +496,7 @@
     }
   }
 
-  Object.assign(ns, { currentRoutePath, navigateToLibraryRoute, schedule });
+  Object.assign(ns, { currentRoutePath, localizeToken, navigateToLibraryRoute, pageRows, schedule });
 
   function start() {
     /* Core already batches to a frame; classes count only in the title bar and the list's header */

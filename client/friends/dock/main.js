@@ -268,6 +268,8 @@
     get hidden() {
       return Boolean(state.dockHidden);
     },
+    // A friend's chat, by account id (the command center)
+    openChat,
     toggleMode() {
       if (state.destroyed) return undefined;
       setMode(state.mode === 'rail' ? 'open' : 'rail');

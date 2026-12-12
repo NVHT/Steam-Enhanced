@@ -198,6 +198,12 @@
       values: [opt('on', t('On')), opt('off', t('Off'), 'options/navigation/game-count-off.css')],
     },
     {
+      // client/navigation/title-bar-search.js, read as you type
+      key: 'search', section: 'Title bar', tab: 'Navigation', label: t('Search'),
+      hint: t("The title bar's search. Command center: games, friends, pages, settings and actions, in a panel under it. Game list: it filters the game list."),
+      values: [opt('command', t('Command center')), opt('list', t('Game list'))],
+    },
+    {
       key: 'shortcuts', section: 'Keyboard', tab: 'Navigation', label: t('Keyboard shortcuts'),
       hint: t("The theme's Ctrl shortcuts, such as Ctrl+R for Reload UI, and their keys beside menu rows."),
       values: [opt('on', t('On')), opt('off', t('Off'), 'options/navigation/shortcuts-off.css')],
