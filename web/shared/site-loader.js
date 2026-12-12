@@ -1,8 +1,7 @@
 /*
  * Site loader, shared by every web site the theme styles. core/core.js adds it and the site's
- * config (web/store/loader.js, web/community/loader.js, web/help/loader.js,
- * web/checkout/loader.js: each only `window.__seWeb.configure({ ... })`), then calls
- * window.__seWeb.start(global). Given the pages and files, this:
+ * config (web/store/loader.js, web/community/loader.js, web/help/loader.js: each only
+ * `window.__seWeb.configure({ ... })`), then calls window.__seWeb.start(global). Given the pages and files, this:
  *
  *   - puts the common files first (COMMON): every site gets the runtime (dom.js), the tokens,
  *     the web base, the search field and the spinner; `common: 'full'` adds what the redesigned sites share

@@ -1,7 +1,8 @@
 /*
  * Web pages: add the site loader (web/shared/site-loader.js) and the site's config from the
  * theme folder core.js was served from; the config decides which files each page gets:
- * web/store/loader.js, web/community/loader.js, web/help/loader.js or web/checkout/loader.js.
+ * web/store/loader.js, web/community/loader.js or web/help/loader.js. Checkout gets no script
+ * (Millennium's rule for a payment page): skin.json patches web/checkout/page.css into it.
  * Millennium injects core.js into every web view, so this needs no dedicated skin.json rules
  * (new rules only take effect after a full Steam restart). Both are requested with
  * ?v=<theme version> so the web view's cache never mixes builds; the site loader passes the same
@@ -25,7 +26,6 @@
     'store.steampowered.com': { loader: '../web/store/loader.js', global: '__seStore' },
     'steamcommunity.com': { loader: '../web/community/loader.js', global: '__seCommunity' },
     'help.steampowered.com': { loader: '../web/help/loader.js', global: '__seHelp' },
-    'checkout.steampowered.com': { loader: '../web/checkout/loader.js', global: '__seCheckout' },
   };
   const site = SITES[location.hostname];
   if (!site) return;
@@ -145,11 +145,11 @@
   /*
    * Web pages › Sites (client/shared/settings/settings-schema.js): a Store or Community page whose
    * group is off (Front page, Game pages…: the site loader's `groups`, known once it has loaded),
-   * or Support or Checkout turned off, is left as Steam draws it, the theme out of the page
+   * or Support turned off, is left as Steam draws it, the theme out of the page
    * entirely but for options/web/restyle-off.css, which gives Steam's font back (core/font.css
    * reaches every web view). Decided as a page loads.
    */
-  const SITE_KEYS = { __seStore: 'store', __seCommunity: 'community', __seHelp: 'help', __seCheckout: 'checkout' };
+  const SITE_KEYS = { __seStore: 'store', __seCommunity: 'community', __seHelp: 'help' };
   const siteKey = SITE_KEYS[site.global];
   const webValues = readSettings().values ?? {};
   const isOn = (key, choice) => !Array.isArray(webValues[key]) || webValues[key].includes(choice);
@@ -386,7 +386,7 @@
   // __seClient isn't set yet, it loads after this file) and the sites the web boot above themes
   // (its SITES): any other page in the in-app browser could arm the storage keys below
   const onWeb = /^https?:$/.test(location.protocol) && location.hostname !== 'steamloopback.host';
-  if (onWeb && !/^(?:(?:store|help|checkout)\.steampowered\.com|steamcommunity\.com)$/.test(location.hostname)) return;
+  if (onWeb && !/^(?:(?:store|help)\.steampowered\.com|steamcommunity\.com)$/.test(location.hostname)) return;
   window.__seDevHotkeys = true;
   const coreSrc = document.currentScript?.src ||
     [...document.scripts].find((script) => /\/core\/core\.js(?:[?#]|$)/.test(script.src))?.src;

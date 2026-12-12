@@ -59,16 +59,16 @@
 
 .SteamLogoThrobber:not(.se-none):not(se-none):not(#se-none),
 html[data-se-startup] ._3CN5DkgNMvdtT9fJhNOj_v:not(#se-none),
-html:is(.se-store, .se-community, .se-help, .se-checkout) .LoadingThrobber:not(#se-none),
-html:is(.se-store, .se-community, .se-help, .se-checkout) .throbber:not(#se-none) {
+html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none),
+html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none) {
   position: relative;
 }
 
 /* Steam's own drawing keeps its space but isn't drawn. */
 :is(
   .SteamLogoThrobber,
-  html:is(.se-store, .se-community, .se-help, .se-checkout) .LoadingThrobber,
-  html:is(.se-store, .se-community, .se-help, .se-checkout) .throbber
+  html:is(.se-store, .se-community, .se-help) .LoadingThrobber,
+  html:is(.se-store, .se-community, .se-help) .throbber
 ):not(#se-none) > * {
   visibility: hidden !important;
   animation: none !important;
@@ -76,12 +76,12 @@ html:is(.se-store, .se-community, .se-help, .se-checkout) .throbber:not(#se-none
 
 .SteamLogoThrobber:not(.se-none):not(se-none):not(#se-none)::before,
 html[data-se-startup] ._3CN5DkgNMvdtT9fJhNOj_v:not(#se-none)::before,
-html:is(.se-store, .se-community, .se-help, .se-checkout) .LoadingThrobber:not(#se-none)::before,
-html:is(.se-store, .se-community, .se-help, .se-checkout) .throbber:not(#se-none)::before,
+html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none)::before,
+html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::before,
 .SteamLogoThrobber:not(.se-none):not(se-none):not(#se-none)::after,
 html[data-se-startup] ._3CN5DkgNMvdtT9fJhNOj_v:not(#se-none)::after,
-html:is(.se-store, .se-community, .se-help, .se-checkout) .LoadingThrobber:not(#se-none)::after,
-html:is(.se-store, .se-community, .se-help, .se-checkout) .throbber:not(#se-none)::after {
+html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none)::after,
+html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -99,16 +99,16 @@ html:is(.se-store, .se-community, .se-help, .se-checkout) .throbber:not(#se-none
  */
 .SteamLogoThrobber:not(.se-none):not(se-none):not(#se-none)::before,
 html[data-se-startup] ._3CN5DkgNMvdtT9fJhNOj_v:not(#se-none)::before,
-html:is(.se-store, .se-community, .se-help, .se-checkout) .LoadingThrobber:not(#se-none)::before,
-html:is(.se-store, .se-community, .se-help, .se-checkout) .throbber:not(#se-none)::before {
+html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none)::before,
+html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::before {
   z-index: 2;
   height: 100%;
 }
 
 .SteamLogoThrobber:not(.se-none):not(se-none):not(#se-none)::before,
 html[data-se-startup] ._3CN5DkgNMvdtT9fJhNOj_v:not(#se-none)::before,
-html:is(.se-store, .se-community, .se-help, .se-checkout) .LoadingThrobber:not(#se-none)::before,
-html:is(.se-store, .se-community, .se-help, .se-checkout) .throbber:not(#se-none)::before,
+html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none)::before,
+html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::before,
 .se-spin-arc:not(#se-none) {
   --_w: max(2px, var(--se-spin-w));
   --_y: calc(var(--_w) / 4);         /* band centre, from the top, in % of the box */
@@ -141,8 +141,8 @@ html:is(.se-store, .se-community, .se-help, .se-checkout) .throbber:not(#se-none
 /* Still (or floating, or breathing): the mark */
 .SteamLogoThrobber:not(.se-none):not(se-none):not(#se-none)::after,
 html[data-se-startup] ._3CN5DkgNMvdtT9fJhNOj_v:not(#se-none)::after,
-html:is(.se-store, .se-community, .se-help, .se-checkout) .LoadingThrobber:not(#se-none)::after,
-html:is(.se-store, .se-community, .se-help, .se-checkout) .throbber:not(#se-none)::after {
+html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none)::after,
+html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::after {
   z-index: 1;
   height: 70%;
   background: var(--se-brand-mark) center / contain no-repeat;
@@ -150,8 +150,8 @@ html:is(.se-store, .se-community, .se-help, .se-checkout) .throbber:not(#se-none
 }
 
 /* Web throbbers have no size of their own once their bars are hidden. */
-html:is(.se-store, .se-community, .se-help, .se-checkout) .LoadingThrobber:not(#se-none),
-html:is(.se-store, .se-community, .se-help, .se-checkout) .throbber:not(#se-none) {
+html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none),
+html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none) {
   width: var(--se-spinner-size, 48px) !important;
   height: var(--se-spinner-size, 48px) !important;
   margin-inline: auto !important;
@@ -167,14 +167,14 @@ html:is(.se-store, .se-community, .se-help, .se-checkout) .throbber:not(#se-none
  * (.se-spin-arc, and Steam's startup box) size themselves and are not capped.
  */
 .SteamLogoThrobber:not(._3CN5DkgNMvdtT9fJhNOj_v):not(se-none):not(#se-none)::before,
-html:is(.se-store, .se-community, .se-help, .se-checkout) .LoadingThrobber:not(#se-none)::before,
-html:is(.se-store, .se-community, .se-help, .se-checkout) .throbber:not(#se-none)::before {
+html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none)::before,
+html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::before {
   height: min(100%, var(--se-spinner-max));
 }
 
 .SteamLogoThrobber:not(._3CN5DkgNMvdtT9fJhNOj_v):not(se-none):not(#se-none)::after,
-html:is(.se-store, .se-community, .se-help, .se-checkout) .LoadingThrobber:not(#se-none)::after,
-html:is(.se-store, .se-community, .se-help, .se-checkout) .throbber:not(#se-none)::after {
+html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none)::after,
+html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::after {
   height: calc(min(100%, var(--se-spinner-max)) * .7);
 }
 

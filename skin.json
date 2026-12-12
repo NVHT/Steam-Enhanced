@@ -17,6 +17,10 @@
     {
       "MatchRegexString": ".*",
       "TargetJs": "client/loader.js"
+    },
+    {
+      "MatchRegexString": "https://checkout\\.steampowered\\.com/.*",
+      "TargetCss": "web/checkout/page.css"
     }
   ],
   "Steam-WebKit": "core/font.css"
