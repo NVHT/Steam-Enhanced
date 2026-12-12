@@ -715,15 +715,13 @@ button.DialogButton.Primary:not(#se-none):is(:disabled, .Disabled) {
  * Gamepad-style confirmations ("Exit game?" and other two-button prompts, in the overlay and the
  * desktop client) draw their buttons as <div class="DialogButton"> on Steam's slate card, which
  * the button.DialogButton skin above misses. Same skin and card here; Big Picture (.GamepadMode)
- * keeps Steam's look, the overlay (html[data-se-ov]) always takes the theme's.
+ * keeps Steam's look.
  */
-html[data-se-ov] .ModalPosition_Content:has(div.DialogButton):not(#se-none),
 .ModalPosition_Content:not(.GamepadMode *):not(se-none):has(div.DialogButton):not(#se-none),
-:is(html[data-se-ov] .ModalPosition_Content, .ModalPosition_Content:not(.GamepadMode *)) > :not(#se-none):is(div.DialogButton, :has(div.DialogButton), div.DialogButton ~ *, :has(div.DialogButton) ~ *, :has(~ div.DialogButton, ~ * div.DialogButton)) {
+.ModalPosition_Content:not(.GamepadMode *):not(se-none) > :not(#se-none):is(div.DialogButton, :has(div.DialogButton), div.DialogButton ~ *, :has(div.DialogButton) ~ *, :has(~ div.DialogButton, ~ * div.DialogButton)) {
   background: var(--se-surface) !important;
 }
 
-html[data-se-ov] div.DialogButton:not(#se-none),
 div.DialogButton:not(.GamepadMode *):not(se-none):not(#se-none) {
   display: inline-flex;
   align-items: center;
@@ -740,12 +738,10 @@ div.DialogButton:not(.GamepadMode *):not(se-none):not(#se-none) {
   transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease) !important;
 }
 
-html[data-se-ov] div.DialogButton:not(#se-none)::before,
 div.DialogButton:not(.GamepadMode *):not(se-none):not(#se-none)::before {
   display: none !important;
 }
 
-html[data-se-ov] div.DialogButton:not(#se-none):is(:hover, .gpfocus):not(.Disabled),
 div.DialogButton:not(.GamepadMode *):not(se-none):not(#se-none):is(:hover, .gpfocus):not(.Disabled) {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
@@ -754,24 +750,23 @@ div.DialogButton:not(.GamepadMode *):not(se-none):not(#se-none):is(:hover, .gpfo
   color: var(--se-text-strong) !important;
 }
 
-:is(html[data-se-ov] div.DialogButton, div.DialogButton:not(.GamepadMode *)).Primary:not(#se-none) {
+div.DialogButton:not(.GamepadMode *):not(se-none).Primary:not(#se-none) {
   background: var(--se-accent) !important;
   color: var(--se-bg-ink) !important;
 }
 
-:is(html[data-se-ov] div.DialogButton, div.DialogButton:not(.GamepadMode *)).Primary:not(#se-none):is(:hover, .gpfocus):not(.Disabled) {
+div.DialogButton:not(.GamepadMode *):not(se-none).Primary:not(#se-none):is(:hover, .gpfocus):not(.Disabled) {
   background: var(--se-accent-hover) !important;
   color: var(--se-bg-ink) !important;
 }
 
-:is(html[data-se-ov] div.DialogButton, div.DialogButton:not(.GamepadMode *)).Disabled:not(#se-none) {
+div.DialogButton:not(.GamepadMode *):not(se-none).Disabled:not(#se-none) {
   background: var(--se-white-04) !important;
   color: var(--se-white-25) !important;
 }
 
 /* Keyboard focus: the theme's ring on every control skinned in this file */
 button.DialogButton:not(#se-none):focus-visible,
-html[data-se-ov] div.DialogButton:not(#se-none):focus-visible,
 div.DialogButton:not(.GamepadMode *):not(se-none):not(#se-none):focus-visible {
   outline: var(--se-focus-outline) !important;
   outline-offset: var(--se-focus-offset);
