@@ -225,20 +225,15 @@ html.se-store-cart:not(#se-none) [data-se-cart~="price-changed"] {
   font: var(--se-type-badge);
 }
 
-/* The price, large, at the row's end */
+/* The price chip at the row's end (shared ui-price.css styles [data-se-price]) */
 html.se-store-cart:not(#se-none) [data-se-cart~="item-body"] [data-se-cart~="price"] {
   align-items: center;
-  margin-inline-start: auto;
+  margin-inline-start: auto !important;
 }
 
-html.se-store-cart:not(#se-none) [data-se-cart~="item-body"] [data-se-cart~="price"] div,
-html.se-store-cart:not(#se-none) [data-se-cart~="item-body"] [data-se-cart~="price"] span {
+html.se-store-cart:not(#se-none) [data-se-cart~="item-body"] [data-se-cart~="price"] div:not([data-se-price], [data-se-price] *),
+html.se-store-cart:not(#se-none) [data-se-cart~="item-body"] [data-se-cart~="price"] span:not([data-se-price], [data-se-price] *) {
   background: none;
-}
-
-html.se-store-cart:not(#se-none) [data-se-cart~="item-body"] [data-se-cart~="price-was"] {
-  color: var(--se-white);
-  font: 800 var(--se-fs-xl)/1.2 var(--se-font);
 }
 
 /* Item actions (Remove, gift options): quiet text buttons, no underline */
@@ -486,6 +481,8 @@ html.se-store-cart:not(#se-none) [data-se-cart~="rec-grid"] {
 }
 
 html.se-store-cart:not(#se-none) [data-se-cart~="rec-grid"] [data-se-cart~="rec"] {
+  position: relative;
+  overflow: hidden;
   border-radius: var(--se-radius-card);
   background: var(--se-surface);
   box-shadow: var(--se-edge);
@@ -501,18 +498,38 @@ html.se-store-cart:not(#se-none) [data-se-cart~="rec-grid"] [data-se-cart~="rec"
   transform: scale(var(--se-press-scale));
 }
 
+/* The tile's own link, not the hover card's parts opened in it (shared/ui-hover.css) */
+html.se-store-cart:not(#se-none) [data-se-cart~="rec-grid"] [data-se-cart~="rec"] a:not(.tWdu3iqQbcE- a) {
+  display: block;
+  position: relative;
+}
+
+html.se-store-cart:not(#se-none) [data-se-cart~="rec-grid"] .CapsuleImageCtn,
 html.se-store-cart:not(#se-none) [data-se-cart~="rec-grid"] .CapsuleImageCtn img {
   display: block;
   width: 100%;
+  border-radius: 0;
 }
 
-/* The bar under the art: no wash, the price chip at its end */
+/* Overlay the bar on the art's foot so the price chip rides the bottom-right corner */
 /* !important: the theme's shared rules (web/store/shared/sale/sale.css) set background, padding with
    !important */
 html.se-store-cart:not(#se-none) [data-se-cart~="rec-grid"] .CapsuleBottomBar {
+  box-sizing: border-box;
+  display: flex !important;
   justify-content: flex-end;
+  align-items: center;
+  position: absolute !important;
+  inset: auto 0 0 !important;
+  z-index: var(--se-z-raised-3);
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
   padding: var(--se-space-3) !important;
   background: none !important;
+  box-shadow: none;
+  pointer-events: none;
 }
 
 /* ---------- Narrow windows: Steam stacks the columns and hides the summary ---------- */

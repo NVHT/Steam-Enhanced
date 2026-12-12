@@ -148,7 +148,7 @@
   const tagPrice = (price) => {
     if (!price) return;
     mark(price, 'data-se-price');
-    if (!price.matches('.StoreSalePriceWidgetContainer')) return;
+    if (price.classList.contains('discount_block')) return;
     const children = [...price.children];
     const pct = children.find((child) => PERCENT.test(ownText(child)) || PERCENT.test(child.textContent.trim()));
     if (pct) {

@@ -64,7 +64,7 @@
     ['rec', '.FrKuhV62L-U-'],
   ];
   const PAGE = PARTS_MAP.find(([part]) => part === 'page')[1];
-  const PRICES = `:is(${PAGE}, [data-se-hcard]) .StoreSalePriceWidgetContainer`;
+  const PRICES = `:is(${PAGE}, [data-se-hcard]) .StoreSalePriceWidgetContainer, ${PAGE} .bKkQiLkI-vk- .dstuYF4eZu4-:has(.-nS4ZC0Bruo-)`;
   const CARD = 'data-se-hcard';
   const PICK_MENU = '.l39SV-qhMqE-';
   // The recommendations' hover card in the cart's store build (DU31Ug13.css: a gradient slab in
@@ -253,8 +253,12 @@
 
       for (const root of priceRoots) {
         for (const price of within(root, PRICES)) {
-          dom.tagPrice(price);
-          tagged.add(price);
+          const target = price.matches('.dstuYF4eZu4-') && price.children.length === 1 && price.firstElementChild.children.length >= 1
+            ? price.firstElementChild
+            : price;
+          if (target !== price) dom.untagPrice(price);
+          dom.tagPrice(target);
+          tagged.add(target);
         }
       }
       for (const price of tagged) if (!price.isConnected) tagged.delete(price);
