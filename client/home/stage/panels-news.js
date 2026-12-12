@@ -55,7 +55,7 @@
     const waiting = (!all.loading && hub?.waiting(wants)) || 0;
     cache.read = {
       items,
-      cards: items.map(cardHTML),
+      cards: items.map(cardOf),
       total: items.length + waiting,
       loading: all.loading || Boolean(hub?.retrying) || (waiting > 0 && !hub.error),
       failed: Boolean(hub?.error),
@@ -66,17 +66,17 @@
 
   // Its picture, else its game's header (a news item without one names Steam's root-relative copy,
   // which this window can't load): the next tried when one fails (ownPanel's listeners)
-  const cardHTML = (it) => {
+  const cardOf = (it) => {
     const appid = Number(it.ev?.appid) || 0;
     const own = /^https?:/.test(it.img || '') ? [it.img] : [];
     const urls = [...own, ...(appid ? SE.run(() => SE.headerURLs(appid, SE.appStore())) || [] : [])];
     const app = appid ? ns.appById(appid) : null;
     const icons = (app && SE.run(() => SE.iconURLs(app))) || [];
-    return (
+    const html =
       `<button type="button" class="se-news-card" data-key="${SE.esc(it.key)}">` +
       `<span class="se-news-art">${urls.length ? imgTag(urls, 'se-news-img') : ''}<span class="se-news-tag"></span></span>` +
-      `<span class="se-news-kind">${icons.length ? imgTag(icons, 'se-hs-nicon') : ''}<span>${SE.esc(it.game)}</span></span><span class="se-news-title">${SE.esc(it.title)}</span></button>`
-    );
+      `<span class="se-news-kind">${icons.length ? imgTag(icons, 'se-hs-nicon') : ''}<span>${SE.esc(it.game)}</span></span><span class="se-news-title">${SE.esc(it.title)}</span></button>`;
+    return { id: it.key, html, art: urls.join() };
   };
 
   // Four down, and across by the panel's width: 2, 4 or 6 for 4, 8 or 12 of the board's columns,
@@ -140,27 +140,21 @@
     if (near) more();
   }
 
-  // The cards: ones added at the end join those drawn (which keep their pictures), else all anew
+  // The cards, those already drawn keeping their place and picture (last session's, as the new come in)
   function drawCards(entry, track, { cards, loading, failed }) {
-    const before = entry.drawn || [];
-    const kept = before.length > 0 && before.length <= cards.length && before.every((html, i) => html === cards[i]);
-    if (kept && before.length === cards.length) {
-      if (entry.near) more();
-      return;
-    }
     // None loaded of the kinds on: the feed may have some listed
     if (!cards.length) more();
     const none = failed
       ? t("Couldn't load your games' news")
       : kindsOff().length ? t('No news of the kinds turned on this week') : t('No news from your games this week');
-    const empty = cards.length ? '' : loading ? t('Loading news…') : none;
-    if (empty && empty === entry.empty) return;
-    entry.drawn = cards;
-    entry.empty = empty;
-    if (kept) track.insertAdjacentHTML('beforeend', cards.slice(before.length).join(''));
-    else track.innerHTML = cards.join('') || `<span class="se-hs-empty">${SE.esc(empty)}</span>`;
-    entry.near = false;
-    paged.drawn(entry, (near) => onNear(entry, near));
+    const last = track.lastElementChild;
+    paged.fill(entry, cards, {
+      empty: `<span class="se-hs-empty">${SE.esc(loading ? t('Loading news…') : none)}</span>`,
+      art: '.se-news-img',
+      onNear: (near) => onNear(entry, near),
+    });
+    if (track.lastElementChild !== last) entry.near = false; // told anew
+    else if (entry.near) more();
   }
 
   function paintNews(cell) {
