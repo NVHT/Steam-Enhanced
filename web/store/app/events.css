@@ -57,11 +57,23 @@ html.se-store-app [data-featuretarget="events-row"] .early_access_announcements 
   text-decoration: none !important;
 }
 
-/* The events: two tiles side by side; a lone one keeps a tile's width, not the card's. */
+/* The events: two tiles side by side, or four across when more than two are shown. */
 html.se-store-app [data-featuretarget="events-row"] .early_access_announcements h2 + div {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--se-space-4);
+  overflow: visible; /* Steam's row scrolls, which cut the top off a tile raised on hover */
+}
+
+html.se-store-app [data-featuretarget="events-row"] .early_access_announcements h2 + div:has(> :nth-child(3)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--se-space-3);
+}
+
+@media (max-width: 900px) {
+  html.se-store-app [data-featuretarget="events-row"] .early_access_announcements h2 + div:has(> :nth-child(3)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 html.se-store-app [data-featuretarget="events-row"] .early_access_announcements h2 + div > div {
@@ -74,13 +86,15 @@ html.se-store-app [data-featuretarget="events-row"] .early_access_announcements 
 html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn {
   position: relative;
   display: block !important;
+  width: 100% !important;
   height: auto !important;
+  min-height: 0 !important;
   aspect-ratio: 16 / 9; /* the event's art's own shape (Steam's 400×225), shown whole */
   margin: 0 !important;
   border-radius: var(--se-radius-ml);
   overflow: hidden;
   background: var(--se-surface-2) !important;
-  box-shadow: var(--se-edge); /* a tile's edge, not the card's */
+  box-shadow: var(--se-edge);
   color: var(--se-text) !important;
   text-decoration: none !important;
 }
@@ -88,6 +102,61 @@ html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn {
 /* Steam's blurred copy of the art behind the tile: the art itself fills it now. */
 html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div[style*="background-image"] {
   display: none !important;
+}
+
+/*
+ * The hover summary (a tile's first child, in Steam's tiles and app/events.js's alike: the kind,
+ * then the text), fading in as the words at the foot fade out and the art blurs and dims under it.
+ * The dimming is the art's own: under a dark cover, a bright line of it showed along the rounded
+ * edge. The id in these selectors and the words' below: the sale pages' event card
+ * (sale/sale-sections.css) styles Steam's tiles with one.
+ */
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:first-child:not(:last-child) {
+  position: absolute;
+  inset: 0;
+  z-index: var(--se-z-raised-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-2);
+  width: auto;
+  height: auto;
+  padding: var(--se-space-3);
+  background: none;
+  opacity: 0;
+  transition: opacity var(--se-dur) var(--se-ease);
+  pointer-events: none;
+}
+
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn:is(:hover, :focus-visible) > div:first-child:not(:last-child) {
+  opacity: 1;
+}
+
+/* Steam blurs both lines in on hover: they come with their box */
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:first-child:not(:last-child) > div {
+  margin: 0;
+  filter: none;
+  transform: none;
+  transition: none;
+  color: var(--se-text);
+  font: 500 var(--se-fs-sm) / 1.45 var(--se-font);
+}
+
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:first-child:not(:last-child) > div:first-child {
+  color: var(--se-accent);
+  font: var(--se-eyebrow-font);
+  letter-spacing: var(--se-eyebrow-spacing);
+  text-transform: uppercase;
+}
+
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:first-child:not(:last-child) > div:last-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn:is(:hover, :focus-visible) > div:first-child:not(:last-child) ~ div:last-child > div:last-child {
+  opacity: 0;
 }
 
 html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:last-child {
@@ -114,15 +183,21 @@ html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div
   height: 100% !important;
   max-height: none !important;
   object-fit: cover;
-  transition: transform var(--se-dur-slow) var(--se-ease);
+  transition: transform var(--se-dur-slow) var(--se-ease), filter var(--se-dur) var(--se-ease);
 }
 
 html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn:is(:hover, :focus-visible) > div:last-child > div:first-child > img {
   transform: scale(1.04);
 }
 
+/* Larger, so the blur's soft edge stays outside the tile */
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn:is(:hover, :focus-visible) > div:first-child:not(:last-child) ~ div:last-child > div:first-child > img {
+  filter: blur(6px) brightness(.25);
+  transform: scale(1.12);
+}
+
 /* The words: at the foot over a fade to the page's ink, the kind and date as an eyebrow, the title. */
-html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:last-child > div:last-child {
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:last-child > div:last-child {
   position: absolute;
   inset: auto 0 0;
   display: flex !important;
@@ -133,10 +208,15 @@ html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div
   height: auto !important;
   padding: var(--se-space-7) var(--se-space-4) var(--se-space-4) !important;
   background: linear-gradient(0deg, color-mix(in srgb, var(--se-bg-ink) 94%, transparent) 30%, transparent) !important;
+  transition: opacity var(--se-dur) var(--se-ease); /* out as the hover summary comes in */
+}
+
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] .early_access_announcements h2 + div:has(> :nth-child(3)) a.OtherEvents_EventCtn > div:last-child > div:last-child {
+  padding: var(--se-space-5) var(--se-space-3) var(--se-space-3) !important;
 }
 
 /* Title (its first child), drawn last in the reversed column: under the eyebrow. */
-html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:last-child > div:last-child > div:first-child {
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:last-child > div:last-child > div:first-child {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -149,26 +229,32 @@ html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div
   text-shadow: var(--se-text-halo);
 }
 
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] .early_access_announcements h2 + div:has(> :nth-child(3)) a.OtherEvents_EventCtn > div:last-child > div:last-child > div:first-child {
+  font-size: var(--se-fs-base) !important;
+}
+
 /* The summary (its last child): the tile shows the title alone. */
-html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:last-child > div:last-child > div:last-child:not(:first-child) {
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:last-child > div:last-child > div:last-child:not(:first-child, :has(> span)) {
   display: none !important;
 }
 
 /* Kind and date (the row with a span): one eyebrow, the kind in the accent, "·", the date. */
-html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:last-child > div:last-child > div:has(> span) {
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:last-child > div:last-child > div:has(> span) {
   display: flex !important;
   flex-direction: row !important; /* !important: Steam's stack of kind over date */
   flex-wrap: nowrap !important;
   align-items: baseline !important;
-  gap: var(--se-space-2);
+  gap: var(--se-space-2) !important; /* !important: Steam's own gap, set on the row */
   width: auto !important;
   height: auto !important;
   margin: 0 !important;
 }
 
-html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:last-child > div:last-child > div:has(> span) > div {
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:last-child > div:last-child > div:has(> span) > div {
+  display: block; /* not the sale card's tag pill: its text sets the row's baseline */
   flex: none !important;
   width: auto !important;
+  height: auto;
   margin: 0 !important;
   padding: 0 !important;
   background: none !important;
@@ -178,18 +264,40 @@ html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div
   text-transform: uppercase !important;
 }
 
-html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:last-child > div:last-child > div:has(> span) > span {
-  flex: none !important;
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:last-child > div:last-child > div:has(> span) > span {
+  flex: 1 1 auto !important;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   width: auto !important;
   margin: 0 !important;
   color: var(--se-text-dim) !important;
   font: 500 var(--se-fs-sm) / 1.3 var(--se-font) !important;
 }
 
-html.se-store-app [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:last-child > div:last-child > div:has(> span) > span::before {
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn > div:last-child > div:last-child > div:has(> span) > span::before {
   content: "·";
   margin-inline-end: var(--se-space-2);
   color: var(--se-text-faint);
+}
+
+/* The kind and date as app/events.js writes them, over Steam's longer ones */
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn [data-se-ev-label]:not(.se-none):not(.se-none):not(.se-none) {
+  font-size: 0 !important; /* !important and the pads: the kind's and date's own fonts above */
+  line-height: 0 !important;
+}
+
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn [data-se-ev-label]::after {
+  content: attr(data-se-ev-label);
+  font: var(--se-eyebrow-font);
+  letter-spacing: var(--se-eyebrow-spacing); /* in em: the label's own size is 0 */
+}
+
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn span[data-se-ev-label]::before,
+html.se-store-app:not(#se-none) [data-featuretarget="events-row"] a.OtherEvents_EventCtn span[data-se-ev-label]::after {
+  font: 500 var(--se-fs-sm) / 1.3 var(--se-font);
+  letter-spacing: normal;
 }
 
 /* "See all updates (Latest: …)": the card's foot, its icon muted, the words a text link. */

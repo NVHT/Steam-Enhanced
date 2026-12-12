@@ -1,37 +1,20 @@
 /*
- * Game page: the right column's own Steam blocks (.rightcol.game_meta_data) as cards, in Steam's
- * own markup (no copies). First, as Steam orders them: "Is this game relevant to you?" (its
- * .block.heading over .recommendation_reasons, one card of the two), Features (#category_block,
- * under its .responsive_block_header, which Steam shows only on phones) and Languages
- * (#languageTable as a grid); plugins insert their blocks above, so these take the column's
- * first places. Then the details (#genresAndManufacturer: labels muted in a column, values quiet
- * links), the links under them (a.linkbar) as a card of chips, Steam Deck compatibility, the age
- * rating, Steam Achievements and Points Shop items (React blocks, named by their
- * data-featuretarget and their shape, never their hashed classes; the older #achievement_block
- * markup too), Embed and Report as the summary's buttons (summary-actions.css). Plugin blocks
- * (Achievement Guide, Augmented Steam's Current Players and links, SteamDB's player stats) are
- * cards here too; their insides are compat/<plugin>/app.css.
+ * Game page: the right column's own Steam blocks (.rightcol.game_meta_data) as cards, in their
+ * own markup and natural order (no copies, no CSS reordering). Includes: "Is this game relevant to
+ * you?" (its .block.heading over .recommendation_reasons, one card of the two), Features
+ * (#category_block, under its .responsive_block_header, which Steam shows only on phones),
+ * Languages (#languageTable as a grid), the details (#genresAndManufacturer: labels muted in a
+ * column, values quiet links), the links under them (a.linkbar) as a card of chips, Steam Deck
+ * compatibility, the age rating, Steam Achievements and Points Shop items (React blocks, named by
+ * their data-featuretarget and their shape, never their hashed classes; the older
+ * #achievement_block markup too), Embed and Report as the summary's buttons
+ * (summary-actions.css). Plugin blocks (Achievement Guide, Augmented Steam's Current Players and
+ * links, SteamDB's player stats) are cards here too; their insides are compat/<plugin>/app.css.
  * Augmented Steam's How Long to Beat and WSGF certifications are a card each of their heading
  * and block, as Steam's "Is this game relevant to you?".
  * Selectors start at .page_content > .rightcol.game_meta_data: Steam's column rules
  * (.rightcol.game_meta_data .block.…, game.css) weigh as much as a shorter prefix.
  */
-
-html.se-app-summary-on .page_content.middle_page > .rightcol.game_meta_data {
-  display: flex;
-  flex-direction: column;
-}
-
-/* -2: SteamHunters' block sets its own order: -1 inline. */
-html.se-app-summary-on .page_content > .rightcol.game_meta_data > .block.heading:has(+ .recommendation_reasons),
-html.se-app-summary-on .page_content > .rightcol.game_meta_data > .block.heading:has(+ .recommendation_noinfo),
-html.se-app-summary-on .page_content > .rightcol.game_meta_data > .block.recommendation_reasons,
-html.se-app-summary-on .page_content > .rightcol.game_meta_data > .block.recommendation_noinfo,
-html.se-app-summary-on .page_content > .rightcol.game_meta_data > .responsive_block_header:has(+ #category_block),
-html.se-app-summary-on .page_content > .rightcol.game_meta_data > #category_block,
-html.se-app-summary-on .page_content > .rightcol.game_meta_data > .block:has(> #languageTable) {
-  order: -2;
-}
 
 /* ---------- Cards ---------- */
 
@@ -47,7 +30,6 @@ html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="
 html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="achievements"]:has(img, svg, a),
 html.se-store-app .page_content > .rightcol.game_meta_data [data-featuretarget="points-shop-items"]:has(img, svg, a),
 html.se-store-app .page_content > .rightcol.game_meta_data > #achievement_block,
-html.se-store-app .page_content > .rightcol.game_meta_data > #shareEmbedRow,
 html.se-store-app .page_content > .rightcol.game_meta_data .achievement-guide,
 html.se-store-app .page_content > .rightcol.game_meta_data > .appPage,
 html.se-store-app .page_content > .rightcol.game_meta_data > .block.steamdb_stats,
@@ -1043,28 +1025,8 @@ html.se-store-app .page_content > .rightcol.game_meta_data > #achievement_block 
   color: var(--se-white);
 }
 
-/* ---------- Embed and Report ---------- */
+/* ---------- Embed and Report: hidden ---------- */
 
 html.se-store-app .page_content > .rightcol.game_meta_data > #shareEmbedRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--se-space-2);
-}
-
-html.se-store-app .page_content > .rightcol.game_meta_data > #shareEmbedRow > a {
-  float: none;
-  margin: 0;
-}
-
-html.se-store-app .page_content > .rightcol.game_meta_data > #shareEmbedRow > #ReportAppBtn {
-  margin-inline-start: auto;
-}
-
-/* Report's flag: the theme's icon for Steam's sprite. */
-html.se-store-app #ReportAppBtn .ico16 {
-  width: 16px;
-  height: 16px;
-  background: currentColor;
-  -webkit-mask: var(--se-icon-flag) center / contain no-repeat;
-  mask: var(--se-icon-flag) center / contain no-repeat;
+  display: none !important;
 }

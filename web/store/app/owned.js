@@ -124,7 +124,9 @@
       ]),
     ]);
 
-    owned.before(banner);
+    const rightCol = document.querySelector('.page_content.middle_page > .rightcol.game_meta_data');
+    if (rightCol) rightCol.prepend(banner);
+    else owned.before(banner);
     for (const node of [owned, activity?.parentElement, posted]) {
       if (node) life.mark(node, MARK);
     }

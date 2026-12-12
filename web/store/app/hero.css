@@ -163,23 +163,32 @@ html.se-app-hero-on .apphub_OtherSiteInfo {
 }
 
 .se-app-hero__tool {
-  display: grid;
+  display: grid !important;
   place-items: center;
+  box-sizing: border-box;
   width: 32px;
   height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--se-radius-control);
-  background: var(--se-glass-btn);
-  box-shadow: inset 0 0 0 1px var(--se-glass-btn-line), var(--se-glass-btn-shadow);
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: var(--se-radius-control) !important;
+  background: var(--se-glass-btn) !important;
+  box-shadow: inset 0 0 0 1px var(--se-glass-btn-line), var(--se-glass-btn-shadow) !important;
   backdrop-filter: var(--se-blur-chip);
-  color: var(--se-text);
+  color: var(--se-text) !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  text-decoration: none !important;
   cursor: pointer;
   transition: background var(--se-dur);
 }
 
+.se-app-hero__tool > * {
+  display: none !important;
+}
+
 .se-app-hero__tool:hover {
-  background: var(--se-glass-btn-hover);
+  background: var(--se-glass-btn-hover) !important;
 }
 
 .se-app-hero__tool::before {

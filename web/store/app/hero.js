@@ -430,8 +430,8 @@
     /* ---------- Share / Embed / Report, beside Community Hub ---------- */
 
     /*
-     * Steam's buttons call its own dialogs (ShowShareDialog, ShowEmbedWidget, the report
-     * dialog) from href or onclick, so ours click them rather than re-implement them.
+     * Relocate Steam's own Share / Embed / Report buttons into the hero's tool group so they keep
+     * their native href / onclick handlers without leaving duplicate copies in #shareEmbedRow.
      */
     const TOOLS = [
       { kind: 'share', label: t('Share'), find: () => document.querySelector('a[href*="ShowShareDialog"], a[onclick*="ShowShareDialog"]') },
@@ -439,23 +439,33 @@
       { kind: 'report', label: t('Report'), find: () => document.getElementById('ReportAppBtn') },
     ];
     const tools = el('div', { class: 'se-app-hero__tools', role: 'group', 'aria-label': t('Share and report') });
-    life.add(() => tools.remove());
+    const movedTools = new Map();
+    life.add(() => {
+      for (const [node, home] of movedTools) {
+        node.classList.remove('se-app-hero__tool');
+        node.removeAttribute('data-se-kind');
+        if (home.parent?.isConnected) home.parent.insertBefore(node, home.next?.isConnected ? home.next : null);
+      }
+      movedTools.clear();
+      tools.remove();
+    });
 
-    let toolsKey = '';
     const syncTools = () => {
       const found = TOOLS.map((tool) => ({ ...tool, node: tool.find() })).filter((tool) => tool.node);
       const hub = document.querySelector('.page_title_area .apphub_OtherSiteInfo');
-      const key = found.map((tool) => tool.kind).join(',');
-      if (key !== toolsKey) {
-        toolsKey = key;
-        tools.replaceChildren(
-          ...found.map((tool) => {
-            const label = text(tool.node) || tool.node.title || tool.label;
-            const button = el('button', { class: 'se-app-hero__tool', type: 'button', title: label, 'aria-label': label, 'data-se-kind': tool.kind });
-            button.addEventListener('click', () => tool.find()?.click());
-            return button;
-          }),
-        );
+      for (const tool of found) {
+        if (!movedTools.has(tool.node)) {
+          movedTools.set(tool.node, { parent: tool.node.parentElement, next: tool.node.nextSibling });
+        }
+        const label = text(tool.node) || tool.node.title || tool.label;
+        tool.node.classList.add('se-app-hero__tool');
+        tool.node.setAttribute('data-se-kind', tool.kind);
+        if (!tool.node.getAttribute('aria-label')) tool.node.setAttribute('aria-label', label);
+        if (!tool.node.hasAttribute('data-tooltip-text') && !tool.node.hasAttribute('data-tooltip-html') && !tool.node.title) {
+          tool.node.setAttribute('data-tooltip-text', label);
+          window.$J?.(tool.node).v_tooltip?.({ tooltipClass: 'store_tooltip', dataAttr: 'data-tooltip-text', defaultType: 'text', tooltipParent: document.body });
+        }
+        if (tool.node.parentElement !== tools) tools.append(tool.node);
       }
       tools.hidden = !found.length;
       if (hub && found.length && tools.parentElement !== hub) hub.prepend(tools);

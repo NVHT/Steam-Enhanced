@@ -28,6 +28,11 @@ html.se-store {
   --se-page-width: min(100vw - 2 * var(--se-page-gutter), var(--se-page-max));
 }
 
+html.se-store,
+html.se-store body {
+  overflow-x: clip;
+}
+
 /*
  * --store-page-width also sizes the React store bar and its dropdown panels. Classic pages
  * set it on body.v6; the React-only pages (age check and the like) have no body.v6, so they

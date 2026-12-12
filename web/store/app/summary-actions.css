@@ -82,9 +82,8 @@ html.se-app-summary-on #ignoreBtn:not([style*="none"]) {
   display: flex;
 }
 
-/* Every button: a pill on the raised surface (the right column's Embed and Report too, side.css). */
+/* Every button: a pill on the raised surface. */
 html.se-app-summary-on #queueActionsCtn .btnv6_blue_hoverfade,
-html.se-app-summary-on #shareEmbedRow .btnv6_blue_hoverfade,
 html.se-app-summary-on #queueActionsCtn .queue_menu_arrow {
   /* The words centred both ways (Steam's inline display: none still hides a button); top-aligned,
      so a button in Steam's wrapper div doesn't sit lower on its line of text */
@@ -104,13 +103,11 @@ html.se-app-summary-on #queueActionsCtn .queue_menu_arrow {
 }
 
 html.se-app-summary-on #queueActionsCtn .btnv6_blue_hoverfade:hover,
-html.se-app-summary-on #shareEmbedRow .btnv6_blue_hoverfade:hover,
 html.se-app-summary-on #queueActionsCtn .queue_menu_arrow:hover {
   background: var(--se-btn-bg-hover) !important;
 }
 
-html.se-app-summary-on #queueActionsCtn .btnv6_blue_hoverfade > span,
-html.se-app-summary-on #shareEmbedRow .btnv6_blue_hoverfade > span {
+html.se-app-summary-on #queueActionsCtn .btnv6_blue_hoverfade > span {
   display: flex !important;
   align-items: center;
   justify-content: center; /* View Your Queue is wider than its words */

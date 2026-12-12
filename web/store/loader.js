@@ -173,13 +173,14 @@
       { css: '../../compat/augmented-steam/purchase.css', js: '../../compat/augmented-steam/purchase.js', on: ['app'] },
       { css: 'app/buy.css', js: 'app/buy.js', on: ['app'] }, // after the purchase boxes' own rules
       { css: 'app/dlc.css', js: 'app/dlc.js', on: ['app'] }, // after buy.css: its art's flag glyphs
-      { css: 'app/events.css', on: ['app'] },
+      { css: 'app/events.css', js: 'app/events.js', on: ['app'] },
       { css: 'app/about.css', js: 'app/about.js', on: ['app'] },
       { css: 'app/user-reviews.css', js: 'app/user-reviews.js', on: ['app'] },
       { css: 'app/side.css', on: ['app'] }, // after summary.css: the right column's order
       { css: '../../compat/augmented-steam/app.css', on: ['app'] }, // after side.css: its cards
       { css: '../../compat/steamdb/app.css', on: ['app'] },
       { css: '../../compat/achievement-guide/app.css', on: ['app'] },
+      { css: '../../compat/hltb-for-steam/app.css', on: ['app'] },
       { css: 'package/page.css', on: ['package'] },
       { css: 'curators/page.css', js: 'curators/page.js', on: ['curators'] },
       { css: 'giftcards/page.css', on: ['giftcards'] },

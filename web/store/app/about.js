@@ -6,6 +6,8 @@
  * ("Minimum:") over li rows of a <strong> label ("OS:") and its value; a row with no label
  * ("Requires a 64-bit processor…") stays a line across the table. Steam's lists are hidden
  * ([data-se-sysreq]) while the table stands for them; the words are all Steam's.
+ * The description's banners: Steam writes each picture at its own width, all one size in its 780px
+ * column but not in the card's wider one, so those made for the whole column are marked to fill it.
  */
 (() => {
   'use strict';
@@ -13,6 +15,8 @@
 
   const BLOCK = '.game_description_column .game_area_sys_req';
   const MARK = 'data-se-sysreq';
+  const BANNER = 'data-se-banner';
+  const BANNER_MIN = 600; // px: Steam's column was 616, then 780; an icon or a small picture keeps its size
 
   web.define(async (dom) => {
     const { el, squash } = dom;
@@ -64,6 +68,9 @@
     };
 
     const pass = () => {
+      for (const picture of document.querySelectorAll(`.game_description_column .game_area_description .bb_img_ctn:not([${BANNER}]) .bb_img[width]`)) {
+        if (Number(picture.getAttribute('width')) >= BANNER_MIN) picture.closest('.bb_img_ctn').setAttribute(BANNER, '');
+      }
       for (const block of document.querySelectorAll(BLOCK)) {
         const known = tables.get(block);
         if (known?.isConnected) continue;
@@ -83,6 +90,7 @@
         block.removeAttribute(MARK);
       }
       tables.clear();
+      for (const box of document.querySelectorAll(`.game_description_column [${BANNER}]`)) box.removeAttribute(BANNER);
     });
 
     return () => $.destroy();

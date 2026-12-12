@@ -63,6 +63,13 @@ html.se-store-app .game_description_column .game_area_description .bb_img {
   border-radius: var(--se-radius-md);
 }
 
+/* A picture made for the whole column (app/about.js): the card's width. Steam's inline-block stays,
+   a block would leave an empty line at the <br> after it. */
+html.se-store-app .game_description_column .game_area_description [data-se-banner],
+html.se-store-app .game_description_column .game_area_description [data-se-banner] .bb_img {
+  width: 100%;
+}
+
 /* READ MORE: a quiet button over a fade to the card's colour. */
 html.se-store-app .game_description_column > .game_page_autocollapse_ctn > .game_page_autocollapse_fade,
 html.se-store-app #awardsTable .game_page_autocollapse_ctn > .game_page_autocollapse_fade {

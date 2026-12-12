@@ -604,7 +604,8 @@
       key: 'page-width', section: 'Layout', scope: 'web', tab: 'Web pages', label: t('Page width'),
       hint: t('How wide Store and Community pages run on a wide screen.'),
       values: [
-        opt('default', t('Default')), opt('comfortable', t('Comfortable'), 'options/web/width-comfortable.css'),
+        opt('default', t('Default')),
+        opt('steam', t('Steam'), 'options/web/width-steam.css'),
         opt('wide', t('Edge to edge'), 'options/web/width-wide.css'),
       ],
     },

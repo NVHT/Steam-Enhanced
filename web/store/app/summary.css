@@ -212,6 +212,7 @@ html.se-app-summary-on [data-se-owned-part] input[type="checkbox"] {
 .se-app-summary {
   box-sizing: border-box;
   width: var(--se-page-width);
+  max-width: 100%;
   margin: 0 auto var(--se-space-4); /* the cards' own gap, to the next card (the owned banner, the columns) */
   color: var(--se-text);
 }
@@ -238,6 +239,9 @@ html.se-app-summary-on [data-se-owned-part] input[type="checkbox"] {
   }
 
   html.se-app-summary-on .page_content.middle_page > .rightcol.game_meta_data {
+    flex: 0 0 calc((var(--se-page-width) - var(--se-space-4)) * 8 / 27 - var(--se-card-pad) / 3 + var(--se-space-2) / 6 - var(--se-space-4) / 2);
+    width: calc((var(--se-page-width) - var(--se-space-4)) * 8 / 27 - var(--se-card-pad) / 3 + var(--se-space-2) / 6 - var(--se-space-4) / 2);
+    min-width: 0;
     margin-inline-start: 0;
   }
 
