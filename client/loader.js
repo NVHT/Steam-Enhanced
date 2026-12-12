@@ -402,7 +402,7 @@
     const title = document.title;
     if (!/^notificationtoasts_/.test(title) || /_desktop$/.test(title)) return null;
     const chosen = settings.values || {};
-    if (chosen.toasts === 'off' || chosen['toasts-in-game'] === 'off' || chosen['toast-style'] === 'compact') return null;
+    if (chosen.toasts === 'off' || chosen['toasts-in-game'] === 'off') return null;
     const W = window.SteamClient?.Window;
     if (typeof W?.MoveTo !== 'function') return null;
     const native = W.MoveTo;

@@ -155,7 +155,7 @@
   }
 
   function startCompact() {
-    if (setting('toast-position') !== 'corner') installCentre();
+    installCentre();
     // React may redraw the toast (a grouped message): the eyebrow is put back when it does.
     live.compactWatcher = SE.watch(dressCompact, { throttle: 60, characterData: true, ignore: SE.inside(`.${EYEBROW}`) });
     dressCompact();

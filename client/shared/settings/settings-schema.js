@@ -176,7 +176,7 @@
       values: [
         opt('store', t('Store')), opt('library', t('Library')), opt('community', t('Community')),
         opt('profile', t('Profile')), opt('alerts', t('Alerts')), opt('news', t('News')), opt('games', t('Games')),
-        opt('downloads', t('Downloads')),
+        opt('downloads', t('Downloads')), opt('home', t('Home')), opt('friends', t('Friends')),
       ],
     },
     {
@@ -241,8 +241,7 @@
       key: 'spinner', section: 'Loading', visual: true, tab: 'Startup', label: t('Loading spinner'), from: 'Loading spinner', scope: 'both',
       hint: t('Everywhere: client windows and web pages.'),
       values: [
-        opt('refined', t('Refined'), null, 'Refined'), opt('comet', t('Comet'), 'options/startup/spinner-comet.css', 'Comet'),
-        opt('elastic', t('Elastic'), 'options/startup/spinner-elastic.css', 'Elastic'), opt('breathe', t('Breathe'), 'options/startup/spinner-breathe.css', 'Breathe'),
+        opt('refined', t('Refined'), null, 'Refined'),
         opt('classic', t('Classic'), 'options/startup/spinner-classic.css', 'Classic'),
       ],
     },
@@ -536,17 +535,7 @@
       values: [ON, off()],
     },
     {
-      key: 'toast-style', section: 'Look', visual: true, requires: [['toasts', 'on']], tab: 'Toasts', label: t('Toast style'), from: 'Toast style',
-      hint: t("Stage: one large card at a time, the rest queued behind it. Compact: Steam's toasts, restyled."),
-      values: [opt('stage', t('Stage'), null, 'Stage'), opt('compact', t('Compact'), null, 'Compact')],
-    },
-    {
-      key: 'toast-position', section: 'Look', visual: true, requires: [['toasts', 'on'], ['toast-style', 'compact']], tab: 'Toasts', label: t('Compact position'), from: 'Compact toast position',
-      hint: t("The centre of the screen edge, or Steam's corner."),
-      values: [opt('centre', t('Centre'), null, 'Centre'), opt('corner', t('Corner'), null, 'Corner')],
-    },
-    {
-      key: 'stage-position', section: 'Look', visual: true, requires: [['toasts', 'on'], ['toast-style', 'stage']],
+      key: 'stage-position', section: 'Look', visual: true, requires: [['toasts', 'on']],
       tab: 'Toasts', label: t('Stage position'), hint: t("Where the Stage card sits: the screen's bottom or top centre, or the bottom-right corner."),
       values: [
         opt('bottom', t('Bottom')), opt('top', t('Top'), 'options/toasts/stage-top.css'),
@@ -554,7 +543,7 @@
       ],
     },
     {
-      key: 'toast-ach-art', section: 'Look', visual: true, requires: [['toasts', 'on'], ['toast-style', 'stage']],
+      key: 'toast-ach-art', section: 'Look', visual: true, requires: [['toasts', 'on']],
       tab: 'Toasts', label: t('Achievement art'), hint: t("Behind an achievement toast: the game's art, or the achievement's icon."),
       values: [opt('game', t('Game art')), opt('icon', t('Icon only'))],
     },
@@ -569,7 +558,7 @@
       values: [opt('steam', t("Steam's")), opt('shorter', t('Shorter')), opt('longer', t('Longer'))],
     },
     {
-      key: 'toast-queue', section: 'Timing', visual: true, requires: [['toasts', 'on'], ['toast-style', 'stage']],
+      key: 'toast-queue', section: 'Timing', visual: true, requires: [['toasts', 'on']],
       tab: 'Toasts', label: t('Queue'), hint: t('The toasts waiting behind the Stage card.'),
       values: [
         opt('strip', t('Thumbnails')), opt('count', t('Count only'), 'options/toasts/queue-count.css'),

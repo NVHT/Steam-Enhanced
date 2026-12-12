@@ -97,7 +97,7 @@
     }],
   ];
 
-  const style = () => (SE.settings?.get('toast-style') === 'compact' ? 'compact' : 'stage');
+  const style = () => 'stage';
 
   // Draws one entry into a sample, greyed under "Toast off" when its toast is off
   const draw = (sample, entry, off) => {

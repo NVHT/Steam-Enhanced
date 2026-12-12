@@ -61,8 +61,8 @@
     font: 'typeface', 'font-custom': 'typeface', 'game-colour': 'palette', contrast: 'contrast', 'focus-ring': 'eye', corners: 'corner', avatars: 'user', glass: 'glass', backdrop: 'photo', 'backdrop-web': 'globe', 'blur-windows': 'glass', 'see-through-tint': 'contrast', popups: 'menu-shadow', 'menu-hints': 'list', 'rail-labels': 'rail-labels',
     'game-art': 'photo', motion: 'motion', entrance: 'play', 'startup-background': 'startup-screen',
     spinner: 'refresh', 'game-list-width': 'view-expanded', 'dock-width': 'view-expanded', toasts: 'bell',
-    'toasts-in-game': 'console', 'toast-style': 'view-compact', 'toast-position': 'move', overlay: 'tv',
-    'overlay-darkness': 'moon', 'click-opens': 'click', 'menu-hover': 'hover', shortcuts: 'key',
+    'toasts-in-game': 'console', overlay: 'tv',
+    'overlay-darkness': 'moon', 'click-opens': 'click', 'menu-hover': 'hover', shortcuts: 'key', search: 'search',
     'millennium-open': 'millennium', 'library-manager-open': 'library-manager',
     home: 'home', 'steam-home-parts': 'grid', 'whats-new-art': 'photo', 'whats-new-summary': 'news',
     'whats-new-cards': 'cards-row', 'stage-source': 'home-stage', 'stage-collection': 'folder', 'stage-count': 'list-ordered', 'stage-details': 'info',
@@ -103,7 +103,7 @@
   const CHIP_ICONS = {
     'rail-buttons': {
       store: 'store', library: 'library', community: 'community', profile: 'user', alerts: 'bell',
-      news: 'announcements', games: 'games', downloads: 'install',
+      news: 'announcements', games: 'games', downloads: 'install', home: 'home-stage', friends: 'friends',
     },
     'game-sections': {
       achievements: 'badge', friends: 'friends', activity: 'activity', screenshots: 'photo', cards: 'inventory',

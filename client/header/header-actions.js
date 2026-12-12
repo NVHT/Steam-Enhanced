@@ -849,6 +849,8 @@
       markRail(slot, !shown);
       SE.cssVar(slot, '--se-foot-n', shown ? String(n++) : null);
     }
+    markRail(homeButton, !on.includes('home'));
+    markRail(proxies.get('friends')?.button, !on.includes('friends'));
   }
 
   function schedule() {

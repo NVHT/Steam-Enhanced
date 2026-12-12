@@ -126,7 +126,7 @@
     const showToast = () =>
       sample?.show(
         SE.toastCard.entry('shot', { title: t('Screenshot saved'), text: game?.name || t('Your game'), appid: game?.appid || 0 }),
-        SE.settings?.get('toast-style') === 'compact' ? 'compact' : 'stage'
+        'stage'
       );
     if (sample) {
       toast.append(sample.root);

@@ -106,7 +106,7 @@
 
   function apply(popup) {
     const kind = wanted(popup.GetName(), popup.params);
-    if (kind === 'toasts' && SE.settings.get('toast-style') !== 'compact') return; // the Stage's ask
+    if (kind === 'toasts') return; // the Stage's ask
     turn(popup.window, kind);
   }
 
