@@ -90,10 +90,12 @@
     let current = null;
     const apply = (saved) => {
       const files = (Array.isArray(saved.web) ? saved.web : []).filter((file) => OPTION_FILE.test(file));
-      // The colour palette's base tokens, each name and colour checked
+      // The colour palette's base tokens and custom font, each name and value checked
       const pairs = Object.entries(saved.vars && typeof saved.vars === 'object' ? saved.vars : {}).filter(([name, value]) =>
         /^--se-[a-z0-9-]+$/.test(name) &&
-        /^(?:#[0-9a-f]{6}|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(?:0|1|0?\.\d+)\s*\))$/i.test(value));
+        (name === '--se-font'
+          ? /^(?:"[\w\s.-]+"|[a-z-]+)(?:,\s*(?:"[\w\s.-]+"|[a-z-]+))*$/i.test(value)
+          : /^(?:#[0-9a-f]{6}|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(?:0|1|0?\.\d+)\s*\))$/i.test(value)));
       const palette = pairs.length ? `:root:root{${pairs.map(([name, value]) => `${name}:${value}`).join(';')}}` : '';
       const imports = files.map((file) => `@import url("${versionedURL(`../${file}`, version)}");`);
       const css = [...imports, palette].join('\n');

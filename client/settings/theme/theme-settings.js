@@ -2,7 +2,7 @@
  * The theme's settings window: every setting (SE.settings, client/shared/settings/settings.js) in a Steam
  * popup window of its own. A sidebar (the theme's name and version, a search, a tab per group)
  * beside the tab's page. Appearance: the colour presets and Custom as swatch tiles by mood,
- * Custom's editor (every colour a preset sets, with contrast marks), then Fine-tune. Every other
+ * Custom's editor (every colour a preset sets, with contrast marks; its picker is colour-picker.js), then its sections. Every other
  * setting: a row with a segmented control, picture tiles (a visual one) or chips (a multi one).
  * A change applies at once, everywhere. The page's settings, or all of them, go back to their
  * defaults by a button of two presses.
@@ -44,10 +44,11 @@
     Library: t('Library'), Collections: t('Collections'), Friends: t('Friends'), Toasts: t('Toasts'),
     Overlay: t('Overlay'), 'Web pages': t('Web pages'), Millennium: 'Millennium',
     'Background art': t('Background art'), Background: t('Background'), Chats: t('Chats'),
+    Accessibility: t('Accessibility'),
     'Clicks and menus': t('Clicks and menus'), Covers: t('Covers'), Dock: t('Dock'), Downloads: t('Downloads'),
     Entrance: t('Entrance'), Extensions: t('Extensions'), 'Featured games': t('Featured games'), 'Friend cards': t('Friend cards'),
-    'Friend menu': t('Friend menu'), 'Game list': t('Game list'), 'Game page': t('Game page'), Header: t('Header'),
-    Keyboard: t('Keyboard'), Layout: t('Layout'), Loading: t('Loading'), Look: t('Look'), Opening: t('Opening'),
+    'Friend menu': t('Friend menu'), 'Game list': t('Game list'), 'Game page': t('Game page'), 'Glass & art': t('Glass & art'), Header: t('Header'),
+    Keyboard: t('Keyboard'), Layout: t('Layout'), Loading: t('Loading'), Look: t('Look'), Menus: t('Menus'), Opening: t('Opening'),
     Overview: t('Overview'), Panels: t('Panels'), Rail: t('Rail'), Sites: t('Sites'),
     'Switching games': t('Switching games'), Timing: t('Timing'), 'Title bar': t('Title bar'),
   };
@@ -57,7 +58,7 @@
   // Each setting's icon in its row's tile (a mask token, core/icons-*.css)
   const ICONS = {
     'theme-settings-open': 'sliders',
-    font: 'typeface', 'game-colour': 'palette', contrast: 'contrast', 'focus-ring': 'eye', corners: 'corner', avatars: 'user', glass: 'glass', backdrop: 'photo', 'backdrop-web': 'globe', popups: 'menu-shadow', 'menu-hints': 'list', 'rail-labels': 'rail-labels',
+    font: 'typeface', 'font-custom': 'typeface', 'game-colour': 'palette', contrast: 'contrast', 'focus-ring': 'eye', corners: 'corner', avatars: 'user', glass: 'glass', backdrop: 'photo', 'backdrop-web': 'globe', 'blur-windows': 'glass', 'see-through-tint': 'contrast', popups: 'menu-shadow', 'menu-hints': 'list', 'rail-labels': 'rail-labels',
     'game-art': 'photo', motion: 'motion', entrance: 'play', 'startup-background': 'startup-screen',
     spinner: 'refresh', 'game-list-width': 'view-expanded', 'dock-width': 'view-expanded', toasts: 'bell',
     'toasts-in-game': 'console', 'toast-style': 'view-compact', 'toast-position': 'move', overlay: 'tv',
@@ -154,6 +155,9 @@
     const y = luminance(b);
     return x == null || y == null ? Infinity : (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
   };
+
+  // Custom's colour picker (colour-picker.js, listed after this file)
+  const colourPicker = () => window.__seThemeSettingsParts?.colourPicker;
 
   let popup = null;
   let view = null; // the mounted view: { doc, destroy }
@@ -403,6 +407,40 @@
       return node;
     };
 
+    // A free-text setting: an input box committing on Enter, blur or a brief pause
+    const textInput = (item) => {
+      const box = make('label', 'se-ts-input');
+      const input = make('input');
+      input.type = 'text';
+      input.placeholder = item.placeholder || '';
+      input.maxLength = 200;
+      input.setAttribute('aria-label', item.label);
+      let timer = null;
+      const commit = () => {
+        clearTimeout(timer);
+        timer = null;
+        const next = input.value.trim();
+        if (next !== settings.get(item.key)) settings.set(item.key, next);
+      };
+      input.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(commit, 250);
+      });
+      input.addEventListener('change', commit);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          commit();
+        }
+      });
+      box.append(input);
+      updates.push(() => {
+        if (document.activeElement === input) return;
+        input.value = settings.get(item.key) || '';
+      });
+      return box;
+    };
+
     // A row: the setting's icon tile, its name and line, then its control
     const row = (item, withTab) => {
       const node = make('div', 'se-ts-row');
@@ -416,7 +454,7 @@
       // Chips, or more than four choices: the control goes under the text, which keeps its line
       if (item.type === 'multi' || item.visual || item.values.length > 4) node.classList.add('se-ts-row-wide');
       const control =
-        item.picker ? pickerButton(item) : item.type === 'multi' ? toggles(item) : item.visual ? pictures(item) : segmented(item);
+        item.picker ? pickerButton(item) : item.type === 'text' ? textInput(item) : item.type === 'multi' ? toggles(item) : item.visual ? pictures(item) : segmented(item);
       node.append(text, control);
       // A setting that applies only with others (requires) is hidden until they hold
       if (item.requires) {
@@ -538,14 +576,15 @@
       return box;
     };
 
-    // Custom's editor: every colour a preset sets, by group; a hex (or rgba() line) each
+    // Custom's editor: every colour a preset sets, by group; a swatch that opens the picker
+    // (colour-picker.js) and a hex (or rgba() line) each
     const customEditor = () => {
       const box = make('section', 'se-ts-custom');
       const head = make('div', 'se-ts-custom-head');
       const titles = make('div');
       titles.append(
         make('div', 'se-ts-label', t('Custom colours')),
-        make('div', 'se-ts-hint', t('Every colour a preset sets. Type a colour to change it; text marked AA is hard to read on its surface.'))
+        make('div', 'se-ts-hint', t('Every colour a preset sets. Click a swatch or type a colour to change it; text marked AA is hard to read on its surface.'))
       );
       const starts = make('div', 'se-ts-starts');
       starts.append(make('span', 'se-ts-hint', t('Start from')));
@@ -565,9 +604,22 @@
           byGroup.set(token.group, group);
           groups.append(group);
         }
-        const field = make('label', 'se-ts-colour');
-        const swatch = make('span', 'se-ts-colour-swatch');
-        swatch.setAttribute('aria-hidden', 'true');
+        const field = make('div', 'se-ts-colour');
+        const swatch = button('se-ts-colour-swatch');
+        const pickLabel = t('Pick a colour: {name}', { name: token.label });
+        swatch.setAttribute('aria-label', pickLabel);
+        swatch.setAttribute('aria-haspopup', 'dialog');
+        swatch.setAttribute('aria-expanded', 'false');
+        swatch.addEventListener('click', () => {
+          const value = settings.palette()[token.key];
+          colourPicker()?.open(swatch, {
+            label: pickLabel,
+            value,
+            // See-through: the lines, as every preset has them, or one typed so
+            alpha: [value, settings.presets[0].colors[token.key]].some((c) => c.startsWith('rgba')),
+            onChange: (next) => settings.setCustom({ [token.key]: next }),
+          });
+        });
         const name = make('span', 'se-ts-colour-name', token.label);
         const warn = make('span', 'se-ts-aa', 'AA');
         warn.title = t('Below 4.5:1 contrast on its surface');
@@ -622,15 +674,14 @@
       });
       const parts = [heading(t('Colours'), status), paletteCards()];
       if (settings.get('palette') === 'custom') parts.push(customEditor());
-      const rows = make('div', 'se-ts-rows');
-      rows.append(...items.filter((item) => item.key !== 'palette').map((item) => row(item)));
-      parts.push(heading(t('Fine-tune')), rows);
+      parts.push(...sections(items.filter((item) => item.key !== 'palette')));
       return parts;
     };
 
     // The page: the tab's, or every match of the search
     const render = () => {
       armed?.off();
+      colourPicker()?.close(); // its swatch goes
       updates = [resetAll.update];
       const words = query.toLowerCase().split(/\s+/).filter(Boolean);
       const matches = (item) => {
@@ -709,6 +760,7 @@
       cancelAnimationFrame(frame);
       clearTimeout(searchTimer);
       armed?.off();
+      colourPicker()?.close();
       off();
       host.replaceChildren();
       if (view?.doc === doc) view = null;

@@ -36,13 +36,20 @@
 
   const SCHEMA = [
     {
-      key: 'font', tab: 'Appearance', label: t('Font'), from: 'Font', scope: 'both',
+      key: 'font', section: 'Look', tab: 'Appearance', label: t('Font'), from: 'Font', scope: 'both',
       hint: t('The typeface everywhere, web pages too.'),
       values: [
         opt('sn-pro', 'SN Pro'),
         opt('xmind', 'Xmind', 'options/appearance/font-xmind.css'),
         opt('motiva', 'Motiva Sans', 'options/appearance/font-motiva-sans.css', 'Steam (Motiva Sans)'),
+        opt('custom', t('Custom')),
       ],
+    },
+    {
+      key: 'font-custom', section: 'Look', requires: [['font', 'custom']], tab: 'Appearance', label: t('Custom font'), type: 'text', scope: 'both',
+      placeholder: t('Font name'),
+      hint: t('The name of a font installed on your computer, web pages too.'),
+      values: [], def: '',
     },
     {
       key: 'palette', tab: 'Appearance', label: t('Colours'),
@@ -50,13 +57,13 @@
       values: [...PRESETS.map((preset) => opt(preset.v, preset.label)), opt('custom', t('Custom'))],
     },
     {
-      key: 'game-colour', tab: 'Appearance', label: t('Game colours'),
+      key: 'game-colour', section: 'Look', tab: 'Appearance', label: t('Game colours'),
       hint: t("On a game's page and Home's stage, the accent and a faint tint come from the game's art."),
       values: [opt('on', t('On')), opt('off', t('Off'))],
       def: 'off',
     },
     {
-      key: 'corners', tab: 'Appearance', label: t('Corners'), from: 'Corners', scope: 'both',
+      key: 'corners', section: 'Look', tab: 'Appearance', label: t('Corners'), from: 'Corners', scope: 'both',
       hint: t('How round corners are, web pages too.'),
       values: [
         opt('square', t('Square'), 'options/appearance/corners-square.css', 'Square'), opt('sharp', t('Sharp'), 'options/appearance/corners-sharp.css', 'Sharp'),
@@ -65,7 +72,7 @@
       def: 'default',
     },
     {
-      key: 'avatars', tab: 'Appearance', label: t('Avatars'), scope: 'both',
+      key: 'avatars', section: 'Look', tab: 'Appearance', label: t('Avatars'), scope: 'both',
       hint: t('The shape of profile pictures, web pages too.'),
       values: [
         opt('square', t('Square'), 'options/appearance/avatars-square.css'), opt('rounded', t('Rounded')),
@@ -74,38 +81,38 @@
       def: 'rounded',
     },
     {
-      key: 'contrast', tab: 'Appearance', label: t('Contrast'), scope: 'both',
+      key: 'contrast', section: 'Accessibility', tab: 'Appearance', label: t('Contrast'), scope: 'both',
       hint: t('High: brighter secondary text and stronger lines.'),
       values: [opt('standard', t('Standard')), opt('high', t('High'), 'options/appearance/contrast-high.css')],
     },
     {
-      key: 'focus-ring', tab: 'Appearance', label: t('Focus ring'), scope: 'both',
+      key: 'focus-ring', section: 'Accessibility', tab: 'Appearance', label: t('Focus ring'), scope: 'both',
       hint: t('The accent outline shown around a control when navigating with the keyboard.'),
       values: [opt('on', t('On')), opt('off', t('Off'), 'options/appearance/focus-ring-off.css')],
     },
     {
-      key: 'motion', tab: 'Appearance', label: t('Animations'), from: 'Animations', scope: 'both',
+      key: 'motion', section: 'Accessibility', tab: 'Appearance', label: t('Animations'), from: 'Animations', scope: 'both',
       hint: t('Reduced: hovers and panels change at once; spinners still play.'),
       values: [opt('full', t('Full'), null, 'Full'), opt('reduced', t('Reduced'), 'options/appearance/motion-reduced.css', 'Reduced')],
     },
     {
-      key: 'glass', tab: 'Appearance', label: t('Glass effects'), from: 'Glass effects', scope: 'both',
+      key: 'glass', section: 'Glass & art', tab: 'Appearance', label: t('Glass effects'), from: 'Glass effects', scope: 'both',
       hint: t('The frosted blur behind panels and bars. Off is lighter on slower PCs.'),
       values: [opt('on', t('On'), null, 'On'), opt('off', t('Off'), 'options/appearance/glass-off.css', 'Off')],
     },
     {
-      key: 'backdrop', requires: [['glass', 'on']], tab: 'Appearance', label: t('Window backdrop'),
+      key: 'backdrop', section: 'Glass & art', requires: [['glass', 'on']], tab: 'Appearance', label: t('Window backdrop'),
       hint: t("Game art: on a game's page, Home and Store or Community pages, the game's art, blurred, fills the window, with the page, game list and Friends dock straight on it."),
       values: [opt('off', t('Off')), opt('art', t('Game art'), 'options/appearance/backdrop-art.css')], // client/game-page/backdrop.js
     },
     {
-      key: 'backdrop-web', requires: [['glass', 'on'], ['backdrop', 'art']], tab: 'Appearance', label: t('Backdrop on web pages'),
+      key: 'backdrop-web', section: 'Glass & art', requires: [['glass', 'on'], ['backdrop', 'art']], tab: 'Appearance', label: t('Backdrop on web pages'),
       hint: t("Store and Community pages in the main window: the game's art behind the page too, the page as a browser draws it, or no art in the window at all while a page shows."),
       values: [opt('off', t('Off')), opt('browser', t('Browser look')), opt('art', t('Game art'))], // client/game-page/backdrop.js
       def: 'art',
     },
     {
-      key: 'game-art', tab: 'Appearance', label: t('Game art'),
+      key: 'game-art', section: 'Glass & art', tab: 'Appearance', label: t('Game art'),
       hint: t("A game's art behind the top of its dialogs and Game Properties."),
       values: [opt('on', t('On')), opt('off', t('Off'), 'options/appearance/game-art-off.css')],
     },
@@ -113,13 +120,13 @@
       // Steam asks for a see-through menu window on Windows alone (STEAM-NOTES.md): elsewhere its
       // transparent parts can draw black, the shadow's room and what's past the rounded corners. Solid
       // there unless chosen otherwise.
-      key: 'popups', tab: 'Appearance', label: t('Menu windows'),
+      key: 'popups', section: 'Menus', tab: 'Appearance', label: t('Menu windows'),
       hint: t('A black border round menus? Solid: no see-through window behind them, so no shadow either.'),
       values: [opt('shadowed', t('Shadowed')), opt('solid', t('Solid'), 'options/appearance/popups-solid.css')],
       def: /\bWindows\b/.test(navigator.userAgent) ? 'shadowed' : 'solid',
     },
     {
-      key: 'menu-hints', tab: 'Appearance', label: t('Menu hints'),
+      key: 'menu-hints', section: 'Menus', tab: 'Appearance', label: t('Menu hints'),
       hint: t("The short line under each menu row's name."),
       values: [opt('on', t('On')), opt('off', t('Off'), 'options/appearance/menu-hints-off.css')],
     },

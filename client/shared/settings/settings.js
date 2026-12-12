@@ -89,6 +89,16 @@
   const paletteColors = (values) =>
     values.palette === 'custom' ? fillPalette(values['palette-custom']) : { ...presetOf(values.palette).colors };
 
+  // A user-typed font list turned into a safe CSS font-family stack (empty if nothing valid)
+  const GENERIC_FONTS = new Set(['serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'ui-sans-serif', 'ui-serif', 'ui-monospace', 'ui-rounded']);
+  const customFontValue = (raw) => {
+    if (typeof raw !== 'string') return '';
+    const faces = raw.split(',').map((part) => part.trim().replace(/^['"]+|['"]+$/g, '').trim()).filter((name) => /^[\w\s.-]+$/.test(name));
+    if (!faces.length) return '';
+    const quoted = faces.map((name) => (GENERIC_FONTS.has(name.toLowerCase()) ? name.toLowerCase() : `"${name}"`));
+    return `${quoted.join(', ')}, "SN Pro", "Motiva Sans", Arial, sans-serif`;
+  };
+
   // What's kept: the values not at their default, the stylesheets the chosen values switch on
   // (a default's too: Menu windows defaults to Solid off Windows) and the palette's tokens (none
   // for Enhanced: tokens.css holds it)
@@ -123,6 +133,10 @@
     if (kept.palette) {
       const colors = paletteColors(kept);
       vars = Object.fromEntries(PALETTE_TOKENS.map(({ key, token }) => [token, colors[key]]));
+    }
+    if (kept.font === 'custom') {
+      const font = customFontValue(kept['font-custom']);
+      if (font) vars = { ...(vars || {}), '--se-font': font };
     }
     return { values: kept, client, web, vars, hide };
   };
