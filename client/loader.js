@@ -1033,20 +1033,15 @@
    * the cover is first drawn, which on a busy window comes later.
    */
   /*
-   * The startup window's sparks, where they were on screen as it closed (client/startup/startup.js
-   * handSparks), turned into this window's coordinates: each landing place takes one of its own
-   * colour, the earliest parts the nearest (so the first parts' sparks don't have far to go).
-   * None, or too old (a Reload UI, or a start without signing in): null, and each starts out its
-   * own way from the mark.
-   */
-  const SPARKS_KEY = 'se-startup-sparks';
-  const SPARKS_FRESH_MS = 30000;
-  /*
-   * The startup window keeps its own storage (it runs before you're signed in, so the hand-over it
-   * writes, SPARKS_KEY, isn't seen here), so its sparks are worked out again instead: the same
-   * seeded scatter as client/startup/startup.js sparksMarkup (keep the two in step), over Steam's
-   * sign-in window as it stands, centred on the work area, SIGNIN_BOX in screen units. Only when
-   * this window was made hidden, as it is behind the sign-in window; a Reload UI's is shown.
+   * The startup window's sparks, turned into this window's coordinates: each landing place takes one
+   * of its own colour, the earliest parts the nearest (so the first parts' sparks don't have far to
+   * go). None after a Reload UI: null, and each starts out its own way from the mark.
+   *
+   * The startup window keeps its own storage (it runs before you're signed in), so it can't hand
+   * them over: they're worked out again, the same seeded scatter as client/startup/startup.js
+   * sparksMarkup (keep the two in step), over Steam's sign-in window as it stands,
+   * centred on the work area, SIGNIN_BOX in screen units. Only when this window was made hidden,
+   * as it is behind the sign-in window; a Reload UI's is shown.
    */
   const SIGNIN_BOX = [690, 433];
   const SIGNIN_SPARKS = 80;
@@ -1082,7 +1077,7 @@
     const [boxWidth, boxHeight] = SIGNIN_BOX;
     const boxLeft = (screen.availWidth - boxWidth) / 2;
     const boxTop = (screen.availHeight - boxHeight) / 2;
-    // [x, y, colour, size, opacity], shares of the screen as measureSparks hands them over
+    // [x, y, colour, size, opacity], shares of the screen
     return sparkScatter(SIGNIN_SPARKS).map(([x, y, colour, z]) => [
       (boxLeft + (boxWidth * x) / 100) / screen.width,
       (boxTop + (boxHeight * y) / 100) / screen.height,
@@ -1092,16 +1087,10 @@
     ]);
   };
   const handedSparks = () => {
-    let handed = null;
-    try {
-      handed = JSON.parse(localStorage.getItem(SPARKS_KEY) || 'null');
-    } catch { /* worked out below */ }
-    let sparks = handed?.sparks?.length && Date.now() - handed.at < SPARKS_FRESH_MS ? handed.sparks : null;
-    if (!sparks && madeHidden) sparks = startupSparks();
+    const sparks = madeHidden ? startupSparks() : null;
     if (!sparks) return null;
     const { size, left, top } = markBox();
-    // From shares of the screen to this window's px (startup.js measureSparks): through this
-    // window's own place and size on the screen, each in its own measures
+    // From shares of the screen to this window's px: through this window's own place and size on the screen, each in its own measures
     const across = (outerWidth || innerWidth) / innerWidth;
     const down = (outerHeight || innerHeight) / innerHeight;
     const atLeft = screenX - (screen.availLeft || 0);
@@ -1193,12 +1182,6 @@
           if (i < landing.length) flight.effect.setKeyframes(keyframes(i));
           flight.startTime = clock.startTime;
         });
-        // Used once, now the build is on screen: a Reload UI later starts its own
-        if (handed) {
-          try {
-            localStorage.removeItem(SPARKS_KEY);
-          } catch { /* kept: it goes stale on its own (SPARKS_FRESH_MS) */ }
-        }
       } else if (tries++ < 240) requestAnimationFrame(sync);
     };
     requestAnimationFrame(sync);

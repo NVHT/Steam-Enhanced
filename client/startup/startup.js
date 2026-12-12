@@ -193,52 +193,6 @@
    */
   const SPARK_COUNT = 80;
   /*
-   * Where the sparks are on screen, for the main window's entrance to start its own from
-   * (client/loader.js handedSparks): the hand-over between the two windows. Measured as they are
-   * drawn (the pull's progress, each one's drift and twinkle, its size), and kept up to date every
-   * SPARK_HAND_MS while signed in, so what's kept is what was last on screen when the window
-   * closed. One row a spark: [x, y (its middle), colour, size, opacity], as shares of the
-   * screen (x and size of its width, y of its height): the two windows can be zoomed differently,
-   * and each window's own measures (its px, its screen position and size) only agree with each
-   * other, so each converts through the screen it's on; client/loader.js does the same the other
-   * way.
-   */
-  // A point in the window (px) as a share of the screen, through the window's place on it
-  const onScreen = () => {
-    const across = (outerWidth || innerWidth) / innerWidth;
-    const down = (outerHeight || innerHeight) / innerHeight;
-    const left = screenX - (screen.availLeft || 0);
-    const top = screenY - (screen.availTop || 0);
-    return (x, y) => [(left + x * across) / screen.width, (top + y * down) / screen.height, across / screen.width];
-  };
-  const measureSparks = () => {
-    if (!bgLayer || bgLayerKind !== 'sparks') return;
-    const share = onScreen();
-    const sparks = [...bgLayer.children].map((node, i) => {
-      // The star itself (its drift and twinkle are its own, the pull is its spark's)
-      const star = node.firstElementChild || node;
-      const box = star.getBoundingClientRect();
-      const [x, y, unit] = share(box.left + box.width / 2, box.top + box.height / 2);
-      return [
-        Math.round(x * 1e5) / 1e5,
-        Math.round(y * 1e5) / 1e5,
-        sparkPlaces[i]?.[2] ?? 0,
-        Math.round(box.width * unit * 1e6) / 1e6,
-        Math.round(Number(getComputedStyle(star).opacity) * 100) / 100,
-      ];
-    });
-    SE.run(() => localStorage.setItem(SPARKS_KEY, JSON.stringify({ at: Date.now(), sparks })));
-  };
-  const handSparks = () => {
-    if (sparkHand) return;
-    measureSparks();
-    sparkHand = setInterval(measureSparks, SPARK_HAND_MS);
-  };
-  const stopHanding = () => {
-    clearInterval(sparkHand);
-    sparkHand = null;
-  };
-  /*
    * The sparks' scatter, the same every start (a fixed seed): clear of the lockup, the heading and
    * the bar (SPARK_CLEAR, shares of the window: left, top, right, bottom), so they gather on the
    * right and between the words; most small and faint, a few bigger and brighter, for depth.
@@ -266,10 +220,8 @@
     return out;
   };
   const sparksMarkup = () => {
-    sparkPlaces = [];
     let out = '';
     for (const [x, y, colour, z, d, w] of sparkScatter(SPARK_COUNT)) {
-      sparkPlaces.push([x, y, colour]);
       // Its brightest: the bigger, the brighter
       const peak = 0.5 + 0.45 * Math.min(1, (z - 0.6) / 0.8);
       out +=
@@ -474,7 +426,6 @@
 
   const resetStartupState = () => {
     stopPolling();
-    stopHanding();
     removeChrome();
     clearSigninTags();
     for (const el of document.querySelectorAll('[data-se-startup-account]')) SE.unmark(el, 'data-se-startup-account');
@@ -499,9 +450,6 @@
       mountChrome(loginHost, true);
       updateSteps(phase, readAccount(statusBox));
       mountBackgroundLayer(bgKind);
-      // Signed in: the Library opens next, so the sparks are handed on now
-      if (phase === 'lib') handSparks();
-      else stopHanding();
       return;
     }
 

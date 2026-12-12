@@ -142,9 +142,8 @@ html[data-se-startup] .se-startup-glow:nth-child(3) {
 
 /*
  * Sparks (default): small stars in the mark's colours, each drifting up and twinkling on its own
- * rhythm (the star, <b>, in its place, <i>). Signed in, they stay as they are: the window notes
- * where each is on screen (startup.js handSparks) and the main window's Logo entrance starts its
- * own sparks there and flies them in onto the mark (client/loader.js), so nothing moves before the
+ * rhythm (the star, <b>, in its place, <i>). Signed in, they stay as they are: the main
+ * window's Logo entrance works out where each is, starts its own sparks there and flies them in onto the mark (client/loader.js), so nothing moves before the
  * window closes that the entrance would have to jump to catch up with.
  */
 /* Its own stacking: the sparks' z-index stays inside the background */
