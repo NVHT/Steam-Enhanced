@@ -49,7 +49,7 @@ html[data-se-tst-solid] .se-tst-stage {
 }
 
 /*
- * See-through (client/shared/window-blur.js marks the window while its toast is up): the window is
+ * Acrylic (client/shared/window-blur.js marks the window while its toast is up): the window is
  * the card, its size (placement.js) and corners Windows', the tint its own. The art eases into the
  * glass under the text. !important: the transparent window above, as for Linux.
  */

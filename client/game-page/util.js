@@ -133,7 +133,7 @@
   // Appearance › Window backdrop (backdrop.js), which glass effects off leaves out
   const backdropIs = (value) => SE.settings?.get('backdrop') === value && SE.settings.get('glass') !== 'off';
   const backdropOn = () => backdropIs('art');
-  // See-through, once the companion plugin has blurred this window (client/shared/window-blur.js)
+  // Acrylic, once the companion plugin has blurred this window (client/shared/window-blur.js)
   const backdropClear = () => backdropIs('clear') && document.documentElement.getAttribute('data-se-blur') === 'main';
 
   // A game's hero copies, then its cover's for a game without one (as its page has it,

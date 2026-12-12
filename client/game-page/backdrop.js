@@ -14,7 +14,7 @@
  * KNOWN-AND-LEFT.md). Its colours are the art's, evenly dimmed; only light art is held back further,
  * softly, so text over it reads.
  *
- * See-through (the setting's other choice, 'clear'): no picture; the same surfaces let the desktop,
+ * Acrylic (the setting's other choice, 'clear'): no picture; the same surfaces let the desktop,
  * which the companion plugin has Windows blur (client/shared/window-blur.js),
  * through instead, on every page (data-se-backdrop="clear", backdrop-art.css's end).
  *

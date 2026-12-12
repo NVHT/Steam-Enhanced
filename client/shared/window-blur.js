@@ -1,5 +1,5 @@
 /*
- * See-through (Appearance › Window backdrop): the desktop, blurred, behind Steam's windows. A page
+ * Acrylic (Appearance › Window backdrop): the desktop, blurred, behind Steam's windows. A page
  * can't ask Windows for that, so the Steam Enhanced Companion plugin does (SetBlur, by a window's
  * title). This says which windows, by Steam's name for each popup and the Blurred windows setting,
  * and marks their <html> data-se-blur="<kind>", which lets the blur through (window-blur.css; the

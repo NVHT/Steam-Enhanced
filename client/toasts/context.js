@@ -85,7 +85,7 @@
   const LINUX = /\bLinux\b/.test(navigator.userAgent);
 
   /*
-   * See-through's blur (client/shared/window-blur.js, Toasts among the Blurred windows): Windows
+   * Acrylic's blur (client/shared/window-blur.js, Toasts among the Blurred windows): Windows
    * blurs the whole window, so the Stage's is the tray's size exactly, as on Linux (SNUG).
    */
   const glass = IN_GAME || LINUX ? null : [...SE.owners()].map((owner) => SE.run(() => owner.__seToastGlass)).find(Boolean);

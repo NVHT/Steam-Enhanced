@@ -1,5 +1,5 @@
 /*
- * Theme setting (client/shared/settings/settings.js): Window backdrop, Game art and See-through (its
+ * Theme setting (client/shared/settings/settings.js): Window backdrop, Game art and Acrylic (its
  * own part at the end). The layer behind
  * the window and the surfaces that let it through (client/game-page/backdrop.js draws it, marks
  * Steam's boxes in between data-se-through, and sets data-se-backdrop on <html> while it shows, on
@@ -246,7 +246,7 @@ html[data-se-backdrop] ._2Nq6ov7A1hGcHXVOXNt_OE._3bkBJzcCjCELn8Prxy5Mkm {
 }
 
 /*
- * See-through: no art, the desktop behind the window, under one tint (See-through tint). The
+ * Acrylic: no art, the desktop behind the window, under one tint (Acrylic tint). The
  * blur is Windows', asked for by the companion plugin (client/shared/window-blur.js), and this is on
  * only once it's there. !important: the page roots' own grounds, Steam's and the startup cover's.
  */

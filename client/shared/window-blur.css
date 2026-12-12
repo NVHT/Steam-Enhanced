@@ -1,5 +1,5 @@
 /*
- * See-through: windows with Windows' blur behind them (client/shared/window-blur.js marks their
+ * Acrylic: windows with Windows' blur behind them (client/shared/window-blur.js marks their
  * <html> data-se-blur with their kind and asks the companion plugin for it). Each has one tint, on
  * the window; the panes on it have no ground of their own, the sidebars a faint one. Cards, fields
  * and dialogs drawn in the page stay solid. The main window: options/appearance/backdrop-art.css;

@@ -103,10 +103,10 @@
     {
       key: 'backdrop', section: 'Glass & art', requires: [['glass', 'on']], tab: 'Appearance', label: t('Window backdrop'),
       hint: t("Game art: on a game's page, Home and Store or Community pages, the game's art, blurred, fills the window, with the page, game list and Friends dock straight on it."),
-      // See-through: the desktop behind Steam's windows, with the companion plugin (Blurred windows)
+      // Acrylic: the desktop behind Steam's windows, with the companion plugin (Blurred windows)
       values: [
         opt('off', t('Off')), opt('art', t('Game art'), 'options/appearance/backdrop-art.css'),
-        opt('clear', t('See-through'), 'options/appearance/backdrop-art.css'),
+        opt('clear', t('Acrylic'), 'options/appearance/backdrop-art.css'),
       ], // client/game-page/backdrop.js
     },
     {
@@ -119,7 +119,7 @@
       ],
     },
     {
-      key: 'see-through-tint', section: 'Glass & art', requires: [['glass', 'on'], ['backdrop', 'clear']], tab: 'Appearance', label: t('See-through tint'),
+      key: 'see-through-tint', section: 'Glass & art', requires: [['glass', 'on'], ['backdrop', 'clear']], tab: 'Appearance', label: t('Acrylic tint'),
       hint: t('How dark the glass is. Light shows the most of the desktop, best over a dark one; Strong keeps text easiest to read.'),
       values: [
         opt('medium', t('Medium')), opt('light', t('Light'), 'options/appearance/see-through-light.css'),

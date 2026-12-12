@@ -135,7 +135,7 @@
     v.armed = h.playRev;
   }
 
-  // See-through: this window blurred while its tray is up, if it could be placed and sized to it
+  // Acrylic: this window blurred while its tray is up, if it could be placed and sized to it
   const blur = (on) => {
     if (ns.GLASS && (!on || live.mover >= 0)) run(() => ns.glass.set(window, on));
   };
