@@ -142,9 +142,14 @@
       }
     };
 
-    // A logo is a hit (kept a week); art without one a miss (a day), so a logo missed once is asked
-    // again soon. v3: v2 kept art without a logo a week, some from failed lookups
-    const artCache = createCache('se-store-library-art-v3', (entry) => Boolean(entry.logo));
+    // The library hero alone: the logo is kept by dom.logoURL. v3's older entries hold one too, unread
+    const artCache = createCache('se-store-library-art-v3', (entry) => Boolean(entry.hero));
+    // A game's hero and logo when both are known already, at once
+    const keptArt = (appid) => {
+      const entry = artCache.get(appid);
+      const logo = dom.keptLogo(appid);
+      return entry && logo !== undefined ? { hero: entry.hero, logo } : undefined;
+    };
     const detailsCache = createCache(`se-store-details-v4-${pageLanguage}`, (entry) => Boolean(entry.description || entry.shots?.length || entry.header));
     // Older versions' entries (details v1, 1.5.0's; v2 had no type; v3 no game; art v1 could hold a
     // bare logo name), unused: dropped from storage
@@ -155,10 +160,9 @@
 
     const fetchLibraryArt = async (appid) => {
       const [hero, logo] = await Promise.all([dom.firstLoaded(dom.artURLs(appid, 'hero')), dom.logoURL(appid)]);
-      const art = { logo, hero };
-      // A failed lookup or no art at all may be the network: not cached, so the next visit retries
-      if (logo !== undefined && (logo || hero)) artCache.set(appid, art);
-      return art;
+      // No art at all may be the network: not cached, so the next visit retries
+      if (logo || hero) artCache.set(appid, { hero });
+      return { logo, hero };
     };
 
     const decodeHtml = (html) => new DOMParser().parseFromString(html ?? '', 'text/html').body.textContent.trim();
@@ -273,9 +277,10 @@
       };
       // Cached data applies before the first paint.
       if (appid) {
-        applyLibraryArt(slide, artCache.get(appid));
+        const art = keptArt(appid);
+        applyLibraryArt(slide, art);
         applyStoreDetails(slide, detailsCache.get(appid));
-        if (slide.game && artCache.get(appid)) applyGameLogo(slide, artCache.get(slide.game.appid));
+        if (slide.game && art) applyGameLogo(slide, keptArt(slide.game.appid));
       }
       return slide;
     };
@@ -587,14 +592,14 @@
           if (life.alive && changed) refresh(slide);
         };
         const lookups = [];
-        if (!artCache.get(slide.appid)) lookups.push(fetchLibraryArt(slide.appid).then((art) => done(applyLibraryArt(slide, art))));
+        if (!keptArt(slide.appid)) lookups.push(fetchLibraryArt(slide.appid).then((art) => done(applyLibraryArt(slide, art))));
         if (!detailsCache.get(slide.appid)) lookups.push(fetchStoreDetails(slide.appid).then((details) => done(applyStoreDetails(slide, details))));
         // Once both are in: no logo of its own, and the game it belongs to
         const settled = Promise.all(lookups).then(async () => {
           if (!life.alive) return;
           if (!slide.logo.length && slide.game) {
             const { appid } = slide.game;
-            done(applyGameLogo(slide, artCache.get(appid) ?? (await fetchLibraryArt(appid))));
+            done(applyGameLogo(slide, keptArt(appid) ?? (await fetchLibraryArt(appid))));
           }
           // In the cache before its slide shows
           if (slide.logo.length) new Image().src = slide.logo[0];
@@ -701,7 +706,7 @@
         requested: false,
       };
       if (!appid) return slide;
-      applyLibraryArt(slide, artCache.get(appid));
+      applyLibraryArt(slide, keptArt(appid));
       applyStoreDetails(slide, detailsCache.get(appid));
       return slide;
     };

@@ -304,11 +304,12 @@
       return {}; /* storage unreadable: looked up again */
     }
   };
+  const LOGO_TIMEOUT_MS = 3000; // it answers in under a second; the front page's art waits for both tries
   const LOGO_RETRY_MS = 600;
   // One ask of the service: as logoURL answers, nothing kept
-  const askLogo = async (appid, timeout) => {
+  const askLogo = async (appid) => {
     try {
-      const response = await fetch(`${APPINFO_URL}${appid}`, { signal: AbortSignal.timeout(timeout) });
+      const response = await fetch(`${APPINFO_URL}${appid}`, { signal: AbortSignal.timeout(LOGO_TIMEOUT_MS) });
       if (!response.ok) return undefined;
       // No app info for it (the service answered without it): a failure, not a game with no logo
       const common = (await response.json())?.data?.[appid]?.common;
@@ -320,20 +321,25 @@
       return undefined; /* network: not kept, asked again next time */
     }
   };
+  const logoKey = (appid) => `${appid}-${pageLanguage}`;
+  // The answer kept for a game while it's fresh, at once; undefined: logoURL has to ask
+  const keptLogo = (appid) => {
+    const kept = logoAnswers()[logoKey(appid)];
+    return kept && Date.now() - kept.at < (kept.url ? LOGO_TTL_MS : LOGO_MISS_TTL_MS) ? kept.url : undefined;
+  };
   const logoURL = async (appid) => {
-    const key = `${appid}-${pageLanguage}`;
-    const kept = logoAnswers()[key];
-    if (kept && Date.now() - kept.at < (kept.url ? LOGO_TTL_MS : LOGO_MISS_TTL_MS)) return kept.url;
-    // With a logo to fall back on, a slow answer isn't worth the page's wait (its name shows at 2.5 s)
-    let url = await askLogo(appid, kept?.url ? 2000 : 6000);
-    if (url === undefined && kept?.url) return kept.url;
+    const fresh = keptLogo(appid);
+    if (fresh !== undefined) return fresh;
+    let url = await askLogo(appid);
     if (url === undefined) {
+      const last = logoAnswers()[logoKey(appid)]?.url;
+      if (last) return last;
       await new Promise((resolve) => setTimeout(resolve, LOGO_RETRY_MS));
-      url = await askLogo(appid, 6000);
+      url = await askLogo(appid);
     }
     if (url === undefined) return undefined;
     const answers = logoAnswers();
-    answers[key] = { url, at: Date.now() };
+    answers[logoKey(appid)] = { url, at: Date.now() };
     try {
       localStorage.setItem(LOGO_KEY, JSON.stringify(answers));
     } catch { /* storage refused: asked again next time */ }
@@ -630,5 +636,5 @@
     };
   };
 
-  web.dom = { OWN, mark, unmark, setText, setVar, cssURL, slidePill, squash, el, isOwn, ready, copy, copyButton, tagPrice, untagPrice, findDate, shortDay, artURLs, logoURL, cropLogo, isCroppedLogo, firstLoaded, observe, perFrame, afterLayout, scope, t: window.__seI18n.t };
+  web.dom = { OWN, mark, unmark, setText, setVar, cssURL, slidePill, squash, el, isOwn, ready, copy, copyButton, tagPrice, untagPrice, findDate, shortDay, artURLs, logoURL, keptLogo, cropLogo, isCroppedLogo, firstLoaded, observe, perFrame, afterLayout, scope, t: window.__seI18n.t };
 })();
