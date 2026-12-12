@@ -172,39 +172,11 @@
    * Sparks: the mark's colours (blue, white, a little gold) drifting and twinkling, each with its
    * way to the window's middle (--cx, --cy): once signed in (the Library phase) they gather there,
    * and the main window's Logo entrance builds its mark from sparks flying in (client/loader.js).
-   * Placed the same every start (a fixed seed).
+   * Placed the same every start (client/loader.js sparkScatter).
    */
-  const SPARK_COUNT = 80;
-  /*
-   * The sparks' scatter, the same every start (a fixed seed): clear of the lockup, the heading and
-   * the bar (SPARK_CLEAR, shares of the window: left, top, right, bottom), so they gather on the
-   * right and between the words; most small and faint, a few bigger and brighter, for depth.
-   * One row a spark: [x, y (%), colour (0 blue, 1 white, 2 gold), size, twinkle s, its offset s].
-   * client/loader.js startupSparks works the same scatter out again: keep the two in step.
-   */
-  const SPARK_CLEAR = [[0, 0, 50, 31], [0, 31, 48, 55], [0, 78, 100, 100]];
-  const sparkScatter = (count) => {
-    let seed = 7;
-    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const clear = (x, y) => SPARK_CLEAR.some(([l, t, r, b]) => x > l && x < r && y > t && y < b);
-    const out = [];
-    for (let i = 0; i < count; i++) {
-      let x = 0;
-      let y = 0;
-      let tries = 0;
-      do {
-        x = 3 + rand() * 94;
-        y = 4 + rand() * 72;
-      } while (tries++ < 12 && clear(x, y));
-      const colour = i % 8 === 0 ? 2 : i % 3 === 0 ? 1 : 0;
-      const z = rand() < 0.18 ? 1.1 + rand() * 0.3 : 0.6 + rand() * 0.35;
-      out.push([x, y, colour, z, 5 + rand() * 6, -rand() * 10]);
-    }
-    return out;
-  };
   const sparksMarkup = () => {
     let out = '';
-    for (const [x, y, colour, z, d, w] of sparkScatter(SPARK_COUNT)) {
+    for (const [x, y, colour, z, d, w] of window.__seClient.sparks.scatter()) {
       // Its brightest: the bigger, the brighter
       const peak = 0.5 + 0.45 * Math.min(1, (z - 0.6) / 0.8);
       out +=
@@ -212,24 +184,6 @@
         `--z:${z.toFixed(2)};--o:${peak.toFixed(2)};--d:${d.toFixed(1)}s;--w:${w.toFixed(1)}s"><b></b></i>`;
     }
     return out;
-  };
-
-  // The star in the sparks' three colours (the accent and the strong text as the palette has them,
-  // and the mark's gold): pictures, not a mask, which costs a layer more to draw (client/loader.js
-  // draws the entrance's the same way)
-  const SPARK_STAR = 'M50 0 C53 32 68 47 100 50 C68 53 53 68 50 100 C47 68 32 53 0 50 C32 47 47 32 50 0 Z';
-  const sparkPictures = () => {
-    const style = getComputedStyle(docRoot);
-    const token = (name, fallback) => {
-      const value = style.getPropertyValue(name).trim();
-      return /^(#[0-9a-f]{3,8}|rgba?\([^()]*\))$/i.test(value) ? value : fallback;
-    };
-    return [token('--se-accent', '#7cc4ff'), token('--se-text-strong', '#ffffff'), '#f0c060'].map(
-      (fill) =>
-        `url("data:image/svg+xml,${encodeURIComponent(
-          `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='${SPARK_STAR}' fill='${fill}'/></svg>`,
-        )}")`,
-    );
   };
 
   const removeBackgroundLayer = () => {
@@ -255,7 +209,7 @@
     bgLayer.setAttribute('aria-hidden', 'true');
     if (kind === 'sparks') {
       bgLayer.innerHTML = sparksMarkup();
-      sparkPictures().forEach((picture, i) => bgLayer.style.setProperty(`--se-spark-${i}`, picture));
+      window.__seClient.sparks.pictures().forEach((picture, i) => bgLayer.style.setProperty(`--se-spark-${i}`, picture));
     }
     host.append(bgLayer);
     bgLayerHost = host;

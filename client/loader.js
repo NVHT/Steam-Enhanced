@@ -469,9 +469,11 @@
 
   /*
    * The entrance (logo | fade | none) is the Startup style's, read from the settings above (Sparks,
-   * the default, isn't kept); <html data-se-entrance> carries it.
+   * the default, isn't kept) and Wait for Library's; <html data-se-entrance> carries it.
    */
-  const entrance = { quiet: 'fade', steam: 'none' }[settings.values?.startup] || 'logo';
+  const entrance =
+    { quiet: 'fade', steam: 'none' }[settings.values?.startup] ||
+    (settings.values?.['startup-wait'] === 'now' ? 'fade' : 'logo'); // "At once" leaves no time for the build
   // What the splash entrance, now removed, kept in storage: cleared by the main window
   const SPLASH_LEFTOVERS = ['se-splash-last', 'se-splash-game', 'se-splash-hero', 'se-splash-logo', 'se-start-view', 'se-home-board-drawn'];
   if (MAIN) {
@@ -591,7 +593,8 @@
    * The build, in order, top to bottom: the cards and shelf rise in one by one, the piston
    * slides in, then the name, a greeting (your avatar and name) and a status line (your games,
    * friends online), all in by MARK_BUILD_MS: paced to this PC, the middle of the main window's
-   * last PACE_KEEP settle times (startPace), so the name lands as the Library settles.
+   * last PACE_KEEP settle times less the sparks' lead (startPace), so the name lands as the
+   * Library settles.
    * Then the cover lifts: the mark glides into the title bar's lockup and the
    * avatar into your profile while the cover fades, the words fade out. A window
    * still loading by then keeps the finished build, its spark still turning, until it's ready.
@@ -604,6 +607,7 @@
    * their middle value, held between PACE_MIN_MS and PACE_MAX_MS; PACE_DEFAULT_MS before there are
    * any. Each part's start scales with it; the rise of each part (MARK_IN_MS) keeps its speed.
    */
+  const SPARK_LEAD_MS = LOGO_COVER ? 900 : 0; // the sparks' way in, before the build (below)
   const PACE_KEY = 'se-entrance-pace';
   const PACE_KEEP = 5;
   const PACE_DEFAULT_MS = 2650;
@@ -619,9 +623,8 @@
   };
   const startPace = () => {
     const paces = readPaces().sort((a, b) => a - b);
-    if (!paces.length) return PACE_DEFAULT_MS;
-    const middle = paces[Math.floor(paces.length / 2)];
-    return Math.round(Math.min(PACE_MAX_MS, Math.max(PACE_MIN_MS, middle)));
+    const middle = paces[Math.floor(paces.length / 2)] ?? PACE_DEFAULT_MS;
+    return Math.round(Math.min(PACE_MAX_MS, Math.max(PACE_MIN_MS, middle - SPARK_LEAD_MS)));
   };
   const rememberPace = (ms) => {
     if (!MAIN || !Number.isFinite(ms) || ms <= 0) return;
@@ -643,7 +646,6 @@
    * part rises as its sparks land, not before they're there. The whole build moves with it (its
    * parts' animations start late by the lead), the lift too (markWait).
    */
-  const SPARK_LEAD_MS = LOGO_COVER ? 900 : 0;
   const SPARK_HOLD_MS = 450;
   const MARK_FLY_MS = 650; // the lift's glide
   const WHO_OUT_STEP_MS = 60; // the words' fade-out, one after another
@@ -1006,7 +1008,8 @@
       const peak = 0.35 + rand() * 0.45;
       const dip = peak * (0.3 + rand() * 0.3);
       const at = (ms) => Math.min(1, Math.max(0, ms / total));
-      const blink = 500 + rand() * 900;
+      // A short build keeps the twinkle before the fade: offsets out of order throw
+      const blink = Math.min(500 + rand() * 900, (total - 750) / 2);
       return node.animate(
         [
           { offset: 0, transform: 'translate(0px,0px) scale(.6)', opacity: 0 },
@@ -1031,10 +1034,9 @@
    * of its own colour, the earliest parts the nearest (so the first parts' sparks don't have far to
    * go). None after a Reload UI: null, and each starts out its own way from the mark.
    *
-   * Worked out again, not handed over: the same seeded scatter as client/startup/startup.js
-   * sparksMarkup (keep the two in step), over Steam's sign-in window as it stands, centred
-   * on the work area, SIGNIN_BOX in screen units. Only when this window was made hidden, as it is
-   * behind the sign-in window; a Reload UI's is shown.
+   * Worked out again, not handed over: the same seeded scatter (sparkScatter)
+   * over Steam's sign-in window as it stands, centred on the work area, SIGNIN_BOX in screen
+   * units. Only when this window was made hidden, as it is behind the sign-in window; a Reload UI's is shown.
    */
   const SIGNIN_BOX = [690, 433];
   const SIGNIN_SPARKS = 80;
@@ -1044,7 +1046,7 @@
    * the bar (SPARK_CLEAR, shares of the window: left, top, right, bottom), so they gather on the
    * right and between the words; most small and faint, a few bigger and brighter, for depth.
    * One row a spark: [x, y (%), colour (0 blue, 1 white, 2 gold), size, twinkle s, its offset s].
-   * client/startup/startup.js draws it; this is its copy: keep the two in step.
+   * client/startup/startup.js draws it there (__seClient.sparks).
    */
   const SPARK_CLEAR = [[0, 0, 50, 31], [0, 31, 48, 55], [0, 78, 100, 100]];
   const sparkScatter = (count) => {
@@ -1686,6 +1688,8 @@
     moveHold,
     // Steam's opening of the Friends window at startup, held (client/friends/friends-background.js)
     friendsHold,
+    // The startup window's sparks, which the Logo entrance starts from (client/startup/startup.js)
+    sparks: { scatter: () => sparkScatter(SIGNIN_SPARKS), pictures: sparkPictures },
     devReload(scripts) {
       devReload(scripts);
       try {
