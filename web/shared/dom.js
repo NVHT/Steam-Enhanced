@@ -280,7 +280,8 @@
    * (common.library_assets_full), which api.steamcmd.net serves publicly with open CORS. The
    * Store's APIs list no logo, and the bare logo.png is missing or a past one for newer games.
    * null: the game has none; undefined: the lookup failed (network, or no app info in the answer;
-   * not kept). Answers are kept in localStorage, a logo for a week, none for a day.
+   * not kept). Answers are kept in localStorage, a logo for a week, none for a day. A failed lookup
+   * takes the last logo kept, however old; with none, it's asked once more.
    */
   const APPINFO_URL = 'https://api.steamcmd.net/v1/info/';
   const ASSET_BASE = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/';
@@ -303,23 +304,34 @@
       return {}; /* storage unreadable: looked up again */
     }
   };
-  const logoURL = async (appid) => {
-    const key = `${appid}-${pageLanguage}`;
-    const kept = logoAnswers()[key];
-    if (kept && Date.now() - kept.at < (kept.url ? LOGO_TTL_MS : LOGO_MISS_TTL_MS)) return kept.url;
-    let url;
+  const LOGO_RETRY_MS = 600;
+  // One ask of the service: as logoURL answers, nothing kept
+  const askLogo = async (appid, timeout) => {
     try {
-      const response = await fetch(`${APPINFO_URL}${appid}`, { signal: AbortSignal.timeout(6000) });
+      const response = await fetch(`${APPINFO_URL}${appid}`, { signal: AbortSignal.timeout(timeout) });
       if (!response.ok) return undefined;
       // No app info for it (the service answered without it): a failure, not a game with no logo
       const common = (await response.json())?.data?.[appid]?.common;
       if (!common) return undefined;
       const asset = common.library_assets_full?.library_logo;
       const file = pickLocalized(asset?.image2x) ?? pickLocalized(asset?.image);
-      url = file ? `${ASSET_BASE}${appid}/${file}` : null;
+      return file ? `${ASSET_BASE}${appid}/${file}` : null;
     } catch {
       return undefined; /* network: not kept, asked again next time */
     }
+  };
+  const logoURL = async (appid) => {
+    const key = `${appid}-${pageLanguage}`;
+    const kept = logoAnswers()[key];
+    if (kept && Date.now() - kept.at < (kept.url ? LOGO_TTL_MS : LOGO_MISS_TTL_MS)) return kept.url;
+    // With a logo to fall back on, a slow answer isn't worth the page's wait (its name shows at 2.5 s)
+    let url = await askLogo(appid, kept?.url ? 2000 : 6000);
+    if (url === undefined && kept?.url) return kept.url;
+    if (url === undefined) {
+      await new Promise((resolve) => setTimeout(resolve, LOGO_RETRY_MS));
+      url = await askLogo(appid, 6000);
+    }
+    if (url === undefined) return undefined;
     const answers = logoAnswers();
     answers[key] = { url, at: Date.now() };
     try {
