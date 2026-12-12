@@ -9,10 +9,9 @@
  *   - Status: Steam's status card (.profile_in_game) mirrored as a status line at the end of
  *     the real name and place. The side card then hides unless it carries a Join Game button.
  *   - Info row (.se-profile-chips, under the avatar and name), four columns: the favourite
- *     badge (moved in), the summary (moved in), the Steam ID and the profile link (click to copy;
- *     the value reads "Copied" for a moment), then two bars built from the side column's count
- *     links: the counts ("3,891 Games"; a zero
- *     count is left out) and the links without one (Inventory, Screenshots...) with a duotone
+ *     badge (moved in), the summary (moved in), the Steam ID and the profile link (each with the
+ *     copy button), then two bars built from the side column's count links: the counts ("3,891
+ *     Games"; a zero count is left out) and the links without one (Inventory, Screenshots...) with a duotone
  *     icon (shared/icons.js). The side column's plain link list hides; badge, award, group and
  *     friend previews stay. IDs come from Steam's own g_rgProfileData; without it no ID chips.
  *   - Level card: hovering the level badge (on the avatar's corner) shows the XP to the next
@@ -42,8 +41,6 @@
   const web = window.__seWeb;
 
   const WIDE = '(min-width: 911px)';
-  const COPIED_MS = 1400;
-  const COPIED_TEXT = web.dom.t('Copied');
   // Any of Steam's store art files (capsule_184x69.jpg, capsule_231x87.jpg, header.jpg...)
   const STORE_ART = /\/(?:capsule_[\w]+|header(?:_alt_assets_\d+)?)(\.(?:jpg|png|webp))/i;
   // Steam's unhashed store art path, by app ID. Newer art lives in per-file hashed folders, where
@@ -250,32 +247,15 @@
 
     /* ---------- ID chips ---------- */
 
-    // The whole chip is the copy button. "Copied" shows over the value for a moment (CSS, from
-    // [data-se-copied]): the value stays in place, so the chip keeps its width
-    const chip = (label, copy, shown, value) => {
-      const text = el('span', { class: 'se-profile-chip-value', text: shown });
-      const node = el('button', { class: 'se-profile-chip', type: 'button', 'aria-label': copy, title: copy }, [
+    // Its label, its value and the copy button; a click anywhere on the chip copies
+    const chip = (label, copy, shown, text) => {
+      const button = dom.copyButton({ text, label: copy });
+      const node = el('div', { class: 'se-profile-chip', title: copy }, [
         el('b', { text: label }),
-        text,
+        el('span', { class: 'se-profile-chip-value', text: shown }),
+        button,
       ]);
-      let timer = 0;
-      const reset = () => {
-        node.removeAttribute('data-se-copied');
-        text.removeAttribute('data-se-copied');
-      };
-      $.listen(node, 'click', async (event) => {
-        event.preventDefault();
-        try {
-          await navigator.clipboard.writeText(value);
-        } catch {
-          return;
-        }
-        node.setAttribute('data-se-copied', '');
-        text.setAttribute('data-se-copied', COPIED_TEXT);
-        clearTimeout(timer);
-        timer = setTimeout(reset, COPIED_MS);
-      });
-      $.add(() => clearTimeout(timer));
+      $.listen(node, 'click', () => button.click());
       return node;
     };
 

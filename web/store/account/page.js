@@ -76,7 +76,6 @@
 
   const STEAM_ID = /\b7656119\d{10}\b/;
   const STEAM_ID_BASE = 76561197960265728n; // SteamID64 of account 0 (individual, public universe)
-  const COPIED_MS = 1600;
   const CACHE_KEY = 'se-account-id';
 
   const iconVar = (name) => `var(--se-icon-${name})`;
@@ -163,21 +162,7 @@
     const makeChip = (account) => {
       const { id: steamId } = account;
       const label = account.label ?? t('Steam ID');
-      const copyIcon = icon('copy');
-      const copy = dom.el('button', { class: 'se-account-id-btn', type: 'button', 'aria-label': t('Copy {label}', { label }), title: t('Copy {label}', { label }) }, copyIcon);
-      let reset = 0;
-      $.listen(copy, 'click', async () => {
-        if (!(await dom.copy(steamId)) || !$.alive) return;
-        setIcon(copyIcon, 'check');
-        copy.dataset.copied = '';
-        clearTimeout(reset);
-        reset = setTimeout(() => {
-          setIcon(copyIcon, 'copy');
-          delete copy.dataset.copied;
-        }, COPIED_MS);
-      });
-      $.add(() => clearTimeout(reset));
-
+      const copy = dom.copyButton({ text: steamId, label: t('Copy {label}', { label }) });
       const profile = dom.el(
         'a',
         { class: 'se-account-id-btn', href: `https://steamcommunity.com/profiles/${steamId}`, 'aria-label': t('Open profile'), title: t('Open profile') },

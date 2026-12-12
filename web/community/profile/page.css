@@ -496,108 +496,43 @@ html.se-community-profile .se-profile-ids {
   gap: var(--se-space-3);
 }
 
-html.se-community-profile .se-profile-ids .se-profile-chip {
+html.se-community-profile .se-profile-chip {
   display: grid;
-  max-width: 100%;
-  border: 0;
-  border-radius: var(--se-radius-xs);
-  text-align: left;
-  cursor: pointer;
-  grid-template-areas:
-    "label"
-    "value";
-  grid-template-columns: minmax(0, auto);
+  grid-template:
+    "label label"
+    "value copy" / minmax(0, auto) auto;
   justify-content: start;
   align-items: center;
   gap: var(--se-space-1) var(--se-space-2);
-  height: auto;
-  padding: 0;
-  background: none;
-  box-shadow: none;
+  max-width: 100%;
+  cursor: pointer;
+  --se-copy-size: 22px;
 }
 
-html.se-community-profile .se-profile-ids .se-profile-chip-value {
+html.se-community-profile .se-profile-chip b {
+  grid-area: label;
+  color: var(--se-text-faint);
+  font: var(--se-type-caption);
+}
+
+html.se-community-profile .se-profile-chip-value {
   grid-area: value;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--se-text);
-  transition: color var(--se-dur);
   font: var(--se-type-body-lg);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--se-dur);
 }
 
-html.se-community-profile .se-profile-ids .se-profile-chip b {
-  grid-area: label;
-  color: var(--se-text-faint);
-  font: var(--se-type-caption);
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-html.se-community-profile .se-profile-ids .se-profile-chip:hover .se-profile-chip-value {
+html.se-community-profile .se-profile-chip:hover .se-profile-chip-value {
   color: var(--se-white);
-}
-
-html.se-community-profile .se-profile-ids .se-profile-chip[data-se-copied] {
-  box-shadow: none;
-}
-
-/* "Copied" over the value, which keeps its place (and the chip its width) */
-/* text-fill, not color: the hover colour must not bring the value back through "Copied" */
-html.se-community-profile .se-profile-chip .se-profile-chip-value[data-se-copied] {
-  position: relative;
-  -webkit-text-fill-color: transparent;
-}
-
-html.se-community-profile .se-profile-chip .se-profile-chip-value[data-se-copied]::after {
-  content: attr(data-se-copied);
-  position: absolute;
-  inset: 0 auto 0 0;
-  -webkit-text-fill-color: var(--se-cart);
-  white-space: nowrap;
 }
 
 html.se-community-profile .se-profile-ids:empty {
   display: none;
-}
-
-html.se-community-profile .se-profile-chip {
-  display: flex;
-  align-items: center;
-  gap: var(--se-space-2);
-  min-width: 0;
-  border: 0;
-  cursor: pointer;
-  height: var(--se-ctl-sm);
-  padding: 0 var(--se-space-1) 0 var(--se-space-3);
-  border-radius: var(--se-radius-control);
-  background: var(--se-pill);
-  box-shadow: var(--se-edge);
-  color: var(--se-text-muted);
-  font: var(--se-type-badge);
-  font-variant-numeric: tabular-nums;
-  transition: box-shadow var(--se-dur), color var(--se-dur);
-}
-
-html.se-community-profile .se-profile-chip b {
-  flex: none;
-  color: var(--se-text-faint);
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-
-html.se-community-profile .se-profile-chip-value {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-html.se-community-profile .se-profile-chip[data-se-copied] {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-cart) 50%, transparent);
-  color: var(--se-cart);
 }
 
 /* Favourite badge (moved in by profile/page.js): no box of its own, the art in a square on the

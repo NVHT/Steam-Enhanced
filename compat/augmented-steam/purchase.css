@@ -96,6 +96,16 @@ html.se-store-app .se-deal-strip__ids {
 
 html.se-store-app .se-deal-strip__sub {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--se-space-1);
+  --se-copy-size: 20px;
+  --se-copy-icon: 13px;
+}
+
+/* Taller than the line: its room comes out of the strip's padding */
+html.se-store-app .se-deal-strip__sub > .se-copy:not(#se-none) {
+  margin-block: calc(-1 * var(--se-space-half));
 }
 
 html.se-store-app .se-deal-strip__sub + .se-deal-strip__sub::before {

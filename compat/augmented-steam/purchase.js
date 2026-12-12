@@ -10,7 +10,8 @@
  *     hidden.
  *   - SteamDB's ID tags (a.steamdb_link, its extension, put first in .game_purchase_action: a
  *     sub's, a free licence's, a bundle's, a demo's or joined playtest's app ID, its link to /sub/,
- *     /bundle/ or /app/) join the strip, each still opening SteamDB; its own tags are hidden.
+ *     /bundle/ or /app/) join the strip, each still opening SteamDB, a copy button
+ *     beside it; its own tags are hidden.
  *   - The regional prices Augmented Steam shows on hovering a price (.es_regional--onmouse on
  *     <body>) are only restyled: it still decides when they show and where.
  * Each link in the strip clicks the extension's own, which opens it as the extension does.
@@ -124,7 +125,10 @@
           deals ? dealsPart(deals) : null,
           tags.length
             ? el('span', { class: 'se-deal-strip__ids' }, tags.map(({ tag, id, kind }) =>
-              relay(tag, 'se-deal-strip__sub', idWords(kind, id))))
+              el('span', { class: 'se-deal-strip__sub' }, [
+                relay(tag, '', idWords(kind, id)),
+                dom.copyButton({ text: id, label: t('Copy {label}', { label: ID_LABEL[kind](id) }) }),
+              ])))
             : null,
         ]);
         box.after(strip);

@@ -117,6 +117,21 @@
     return copied;
   };
 
+  const COPIED_MS = 1600;
+  /** The one copy button (.se-copy, web/shared/copy.css): copies `text`, then shows a tick a moment. */
+  const copyButton = ({ text, label }) => {
+    const button = el('button', { class: 'se-copy', type: 'button', title: label, 'aria-label': label });
+    let timer = 0;
+    button.addEventListener('click', async (event) => {
+      event.stopPropagation(); // a holder may pass its own clicks on to it
+      if (!(await copy(text)) || !button.isConnected) return;
+      clearTimeout(timer);
+      button.setAttribute('data-copied', '');
+      timer = setTimeout(() => button.removeAttribute('data-copied'), COPIED_MS);
+    });
+    return button;
+  };
+
   /* ---------- Price chip ---------- */
 
   const PERCENT = /^-?\d+%$/;
@@ -603,5 +618,5 @@
     };
   };
 
-  web.dom = { OWN, mark, unmark, setText, setVar, cssURL, slidePill, squash, el, isOwn, ready, copy, tagPrice, untagPrice, findDate, shortDay, artURLs, logoURL, cropLogo, isCroppedLogo, firstLoaded, observe, perFrame, afterLayout, scope, t: window.__seI18n.t };
+  web.dom = { OWN, mark, unmark, setText, setVar, cssURL, slidePill, squash, el, isOwn, ready, copy, copyButton, tagPrice, untagPrice, findDate, shortDay, artURLs, logoURL, cropLogo, isCroppedLogo, firstLoaded, observe, perFrame, afterLayout, scope, t: window.__seI18n.t };
 })();

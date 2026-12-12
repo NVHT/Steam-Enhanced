@@ -125,29 +125,28 @@ html.se-store-account:not(#se-none) .youraccount_steamid {
   margin-left: var(--se-space-1);
   padding-left: var(--se-space-2);
   box-shadow: inset 1px 0 0 var(--se-divider);
+  --se-copy-size: var(--se-ctl-sm);
+  --se-copy-icon: 16px;
 }
 
+/* The profile link, as the copy button beside it (web/shared/copy.css) */
 html.se-store-account:not(#se-none) .se-account-id-btn {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
+  width: var(--se-ctl-sm);
   height: var(--se-ctl-sm);
-  padding: 0;
-  border: 0;
-  border-radius: var(--se-radius-control);
-  background: var(--se-btn-ghost-bg);
-  color: var(--se-btn-ghost-color);
-  cursor: pointer;
-  transition: background-color var(--se-dur), color var(--se-dur);
+  border-radius: var(--se-radius-sm);
+  color: var(--se-text-faint);
+  transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
 }
 
 /* A --se-hit box around the smaller face, so the row keeps its look */
 .se-account-id-btn::before {
   content: "";
   position: absolute;
-  inset: calc((var(--se-ctl-sm) - var(--se-hit)) / 2) calc((30px - var(--se-hit)) / 2);
+  inset: calc((var(--se-ctl-sm) - var(--se-hit)) / 2);
 }
 
 .se-account-id-btn .se-account-icon {
@@ -156,13 +155,11 @@ html.se-store-account:not(#se-none) .se-account-id-btn {
 }
 
 html.se-store-account:not(#se-none) .se-account-id-btn:hover {
-  background: var(--se-btn-ghost-bg-hover);
-  color: var(--se-btn-ghost-color-hover);
-}
-
-html.se-store-account:not(#se-none) .se-account-id-btn[data-copied] {
-  background: var(--se-accent-surface);
-  color: var(--se-accent);
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  color: var(--se-text);
 }
 
 /* ---------- Layout: sidebar + cards ---------- */
