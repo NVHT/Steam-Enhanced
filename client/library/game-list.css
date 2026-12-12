@@ -417,7 +417,12 @@
   color: var(--se-text-faint);
 }
 
+/* The number (its ::after) the count's one flex item, centred: on the count's own line box it sat
+   on that line's baseline, high in a row taller than its words (the hover copy's) */
 ._2sYIghGVXJr6tsQVvcryy8 ._29uten9Yy8q-n7woDEOXVF[data-se-count]:not(#se-none) {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
   font-size: 0;
 }
 
@@ -438,6 +443,10 @@
 ._2sYIghGVXJr6tsQVvcryy8:hover ._29uten9Yy8q-n7woDEOXVF:not(#se-none),
 ._2sYIghGVXJr6tsQVvcryy8:hover ._29uten9Yy8q-n7woDEOXVF[data-se-count]::after {
   color: var(--se-text-muted);
+}
+
+._2sYIghGVXJr6tsQVvcryy8.Selected ._29uten9Yy8q-n7woDEOXVF[data-se-count]::after {
+  color: var(--se-text-strong);
 }
 
 ._2sYIghGVXJr6tsQVvcryy8 ._1PxXcZNpN0cCxbnjEoTdYT {
@@ -695,7 +704,7 @@
   color: var(--se-text);
 }
 
-/* Collection headers: tracked uppercase label, count as a badge */
+/* Collection headers: tracked uppercase label */
 .SectionHeaderContent {
   display: flex !important;
   align-items: center;
@@ -704,34 +713,4 @@
   padding-inline-end: var(--se-space-1);
   font-weight: 700;
   letter-spacing: .08em;
-}
-
-/* The badge (its ::after) the count's one flex item, centred: as an inline-block on the
-   count's own line box (its 14 px, the badge 17 px) it sat on that line's baseline, high in a row
-   taller than its words (the hover copy's) */
-.SectionHeaderContent [data-se-count] {
-  display: inline-flex;
-  align-items: center;
-  align-self: center;
-  margin-inline-start: auto !important;
-  font-size: 0 !important;
-}
-
-.SectionHeaderContent [data-se-count]::after {
-  content: attr(data-se-count);
-  display: inline-block;
-  margin-inline-start: 0;
-  padding: 0 var(--se-space-2);
-  border-radius: var(--se-radius-pill);
-  background: var(--se-surface-2);
-  color: var(--se-text-dim);
-  font-size: var(--se-fs-2xs);
-  font-weight: 700;
-  line-height: 17px;
-  letter-spacing: 0;
-}
-
-.Container.CollapseIconParent.Selected [data-se-count]::after {
-  background: var(--se-white-14);
-  color: var(--se-text-strong);
 }
