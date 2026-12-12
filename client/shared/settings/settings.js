@@ -6,7 +6,7 @@
  * Kept in localStorage "se-settings", which every client window shares:
  *   values   each setting not at its default, by key
  *   client   the option stylesheets (options/) those values switch on in client windows
- *   web      the same for Store, Community, Support and Checkout pages
+ *   web      the same for Store, Community and Support pages
  *   vars     the colour palette's base tokens ({ '--se-bg': '#…' }), when not the default
  *   hide     selectors whose matches go in client windows: a multi setting's choices that are
  *            off, through its `hide`
@@ -66,14 +66,18 @@
   // left off becomes its page groups all off. Kept as such from the next write.
   const WEB_KEYS = ['web-store', 'web-community', 'web-others'];
   function fromSites(saved) {
+    // Checkout was one of the other sites until Millennium kept scripts, and so settings, off it
+    const others = saved.values?.['web-others'];
+    if (Array.isArray(others) && others.includes('checkout')) {
+      return fromSites({ ...saved, values: { ...saved.values, 'web-others': others.filter((site) => site !== 'checkout') } });
+    }
     const sites = saved.values?.['web-sites'];
     if (!Array.isArray(sites)) return saved;
     const values = { ...saved.values };
     delete values['web-sites'];
     if (!sites.includes('store')) values['web-store'] = [];
     if (!sites.includes('community')) values['web-community'] = [];
-    const others = sites.filter((site) => site === 'help' || site === 'checkout');
-    if (others.length < 2) values['web-others'] = others;
+    if (!sites.includes('help')) values['web-others'] = [];
     return { ...saved, values };
   }
 
@@ -237,7 +241,7 @@
       .filter((manager) => typeof manager?.m_browser?.PostMessage === 'function');
   const browsers = () => managers().map((manager) => manager.m_browser);
   // The sites core/core.js themes (its SITES): any other page in the view is never heard
-  const THEMED_PAGE = /^https:\/\/(?:(?:store|help|checkout)\.steampowered\.com|steamcommunity\.com)(?:\/|$)/i;
+  const THEMED_PAGE = /^https:\/\/(?:(?:store|help)\.steampowered\.com|steamcommunity\.com)(?:\/|$)/i;
 
   // Pages ask as they load: each browser view gets one listener, added once it exists, which also
   // hands other features' messages on (SE.settings.pages.on)

@@ -584,8 +584,8 @@
     },
     {
       key: 'web-others', section: 'Sites', tab: 'Web pages', label: t('Other sites'), type: 'multi',
-      hint: t('Support and Checkout, each restyled or as Steam draws it, from its next page.'),
-      values: [opt('help', t('Support')), opt('checkout', t('Checkout'))],
+      hint: t('Support, restyled or as Steam draws it, from its next page.'),
+      values: [opt('help', t('Support'))],
     },
     {
       key: 'page-width', section: 'Layout', scope: 'web', tab: 'Web pages', label: t('Page width'),

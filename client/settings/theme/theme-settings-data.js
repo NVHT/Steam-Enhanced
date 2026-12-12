@@ -97,7 +97,7 @@
       profiles: 'user', workshop: 'workshop', market: 'inventory', discussions: 'bubble', hubs: 'activity', groups: 'group',
       other: 'more',
     },
-    'web-others': { help: 'help', checkout: 'cart' },
+    'web-others': { help: 'help' },
   };
 
   /*
