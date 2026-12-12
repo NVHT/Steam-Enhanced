@@ -400,7 +400,7 @@
     (document.head ?? document.documentElement).append(script);
   };
   const loadInspector = () => {
-    if (coreSrc) ['inspector-report.js', 'inspector-probes.js', 'inspector.js'].forEach((file) => load(file));
+    if (coreSrc) ['inspector-rules.js', 'inspector-report.js', 'inspector-probes.js', 'inspector.js'].forEach((file) => load(file));
     else console.warn('[Steam Enhanced] Element picker: theme folder not found from this window.');
   };
   const inClient = () => Boolean(window.__seClient && coreSrc);
