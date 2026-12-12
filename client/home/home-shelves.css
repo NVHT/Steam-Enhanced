@@ -53,7 +53,11 @@
 
 ._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none):is([data-se-hot], :hover)::before {
   order: 2;
-  font: 700 var(--se-fs-md)/1 var(--se-font), sans-serif;
+  /* A word longer than a small cover's bar ("Εγκατάσταση") is cut short beside its icon */
+  max-width: calc(100% - 40px); /* the icon, its gap and 8 px at each end */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: 700 var(--se-fs-md)/1.3 var(--se-font), sans-serif;
   white-space: nowrap;
 }
 
@@ -132,7 +136,11 @@
 ._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none):is([data-se-hot], :hover)::after,
 .WYgDg9NyCcMIVuMyZ_NBC:hover ._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none)::after {
   content: var(--se-t-install, "Install");
-  font: 700 var(--se-fs-md)/1 var(--se-font), sans-serif;
+  /* A word longer than a small cover's bar ("Εγκατάσταση") is cut short beside its icon */
+  max-width: calc(100% - 40px); /* the icon, its gap and 8 px at each end */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: 700 var(--se-fs-md)/1.3 var(--se-font), sans-serif;
   white-space: nowrap;
 }
 

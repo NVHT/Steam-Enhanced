@@ -137,7 +137,7 @@ html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .release_da
   position: static;
   order: 1;
   flex: none;
-  width: 96px;
+  width: 108px; /* "28 de mar. de 2026" */
   color: var(--se-text-muted);
   font-size: var(--se-fs-sm);
   text-align: right;

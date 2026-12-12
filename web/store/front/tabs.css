@@ -245,7 +245,7 @@ html.se-store-front:not(#se-none) [data-se-tabs] .tab_row_item .tab_item_capsule
 
 html.se-store-front:not(#se-none) .se-tabs__date {
   flex: none;
-  width: 96px;
+  width: 108px; /* "28 de mar. de 2026" */
   color: var(--se-text-muted);
   font-size: var(--se-fs-sm);
   text-align: right;

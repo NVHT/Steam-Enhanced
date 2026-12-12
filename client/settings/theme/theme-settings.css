@@ -531,7 +531,7 @@
 
 .se-ts-palette-group {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-columns: 84px minmax(0, 1fr); /* the longest mood's width ("Нейтральный") */
   gap: var(--se-space-3);
 }
 
