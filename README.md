@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>The Steam you always wanted.</b><br>
-  <sub>A redesign of the whole Steam desktop client, its in-game overlay and Steam's web pages, built for Millennium.</sub>
+  <sub>A redesign of the whole Steam desktop client and Steam's web pages, built for Millennium.</sub>
 </p>
 
 <p align="center">
@@ -43,7 +43,7 @@ Steam grew one feature at a time, and it shows. Steam Enhanced redraws it as one
     </td>
     <td width="33%" valign="top">
       <b>One design, every window</b><br>
-      <sub>The client, the overlay, Steam's Settings, toasts, the Store, Community and Support share the same cards, menus, buttons, type and colours.</sub>
+      <sub>The client, Steam's Settings, toasts, the Store, Community and Support share the same cards, menus, buttons, type and colours.</sub>
     </td>
     <td width="33%" valign="top">
       <b>Steam underneath</b><br>
@@ -117,14 +117,14 @@ Every screen, from the moment Steam starts to the moment you quit a game.
     <td valign="top">
       <img src="assets/features/overlay.gif" width="100%" alt="The overlay: play time and a clock over the game, then the achievements drawer"><br>
       <h3>In-game overlay</h3>
-      <sub>The same design in game: this session's and total play time beside the logo, a clock, a rail of views from Achievements to Notes, and a drawer that keeps the game in sight.</sub>
+      <sub>Steam's own overlay, over a backdrop as light or as dark as you like.</sub>
     </td>
   </tr>
   <tr>
     <td valign="top">
       <img src="assets/features/startup.gif" width="100%" alt="Startup: network and sign-in steps, then the theme's mark builds and greets you"><br>
       <h3>Startup</h3>
-      <sub>The theme's mark over the sign-in steps, then it builds with your greeting and glides into the title bar as the Library opens. Seven backgrounds, five spinners.</sub>
+      <sub>The theme's mark over the sign-in steps, then it builds with your greeting and glides into the title bar as the Library opens. Three styles, from sparks to Steam's own.</sub>
     </td>
     <td valign="top">
       <img src="assets/features/settings.gif" width="100%" alt="Steam Settings: picking an FPS counter corner lights it up in the page's preview"><br>
@@ -201,13 +201,13 @@ Open **Theme settings** from the rail's Settings menu, the Steam menu or <kbd>Ct
 | --- | --- |
 | **Appearance** | 13 colour presets or your own, the game's colours on its page, font, corners, glass, contrast, motion, the game's art behind the window |
 | **Navigation** | The rail's buttons and labels, what a click opens, menus on hover, your name or wallet under the avatar, shortcuts |
-| **Startup** | The window entrance, the startup background, one loading spinner for everything |
+| **Startup** | The startup style, whether it waits for the Library, one loading spinner for everything |
 | **Home** | The stage or Steam's Home; which games it features, how they cycle, what's behind them; the board's panels |
 | **Library** | Cover chips and badges, the play bar and Play button, game page sections and side cards, rarity tiers, the logo's place, the Downloads page |
 | **Collections** | A collection's header, how it scrolls and the art in it |
 | **Friends** | The dock at startup, where chats open, offline friends, friend cards, profile backgrounds |
-| **Toasts** | The theme's toasts or Steam's, Stage or Compact, where they sit and how long they stay |
-| **Overlay** | The theme's overlay or Steam's, its darkness, views, clock and play time |
+| **Toasts** | The theme's toasts or Steam's, where they sit and how long they stay |
+| **Overlay** | How dark the backdrop behind Steam's overlay is |
 | **Web pages** | Which sites the theme restyles, and how wide their pages run |
 | **Millennium** | Where Millennium's settings open: a window, over the client or as a page |
 
@@ -261,7 +261,7 @@ These Millennium plugins work with Steam Enhanced and take on its look.
 <summary><b>Can I keep part of Steam as it is?</b></summary>
 <br>
 
-Yes. In Theme settings: **Home** → Steam's, **Restyle toasts** and **Restyle the overlay** → Off, and **Themed sites** without the sites to leave alone. To go back to Steam entirely, pick another theme in **Steam → Millennium → Themes**; nothing of yours is changed.
+Yes. In Theme settings: **Home** → Steam's, **Restyle toasts** → Off, and under **Web pages** the pages to leave alone switched off. To go back to Steam entirely, pick another theme in **Steam → Millennium → Themes**; nothing of yours is changed.
 
 </details>
 
