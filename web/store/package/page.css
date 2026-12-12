@@ -4,8 +4,8 @@
  *
  *   - Page: the theme's page colour, the name as a page heading, the header art rounded on a
  *     plain surface (Steam's blurred dark band out).
- *   - Items: each a row on hover, its capsule rounded, the name in the theme's type, its price
- *     the shared chip (shared/purchase.js tags them with the purchase box's).
+ *   - Items: the store's item rows (shared/item-row.css), their prices the shared chip
+ *     (shared/purchase.js tags them with the purchase box's).
  *   - The purchase box and the totals: shared/purchase.css.
  *
  * Classes are Steam's (SteamTracking: store.steampowered.com/public/css/v6/game.css, store.css).
@@ -61,37 +61,20 @@ html.se-store-package:not(#se-none) .bundle_label .bundle_label_tooltip {
   font: var(--se-type-small);
 }
 
-/* ---------- Items ---------- */
+/* ---------- Items (the rows: shared/item-row.css) ---------- */
 
-html.se-store-package:not(#se-none) .tab_item {
-  border-radius: var(--se-radius-lg);
-  background: transparent;
-  transition: background-color var(--se-dur);
-}
-
-html.se-store-package:not(#se-none) .tab_item:hover {
-  background: var(--se-surface-2);
-}
-
-html.se-store-package:not(#se-none) .tab_item_cap,
-html.se-store-package:not(#se-none) .tab_item_overlay img {
-  overflow: hidden;
-  border-radius: var(--se-radius-md);
+/* Steam's link lies over the whole row: under the art's "•••" button, over the rest */
+html.se-store-package:not(#se-none) .tab_item_overlay {
+  z-index: var(--se-z-raised);
 }
 
 html.se-store-package:not(#se-none) .tab_item_overlay img {
+  height: 100%;
   border: 0;
 }
 
-html.se-store-package:not(#se-none) .tab_item_name {
-  color: var(--se-text);
-  font: var(--se-type-title);
-}
-
-html.se-store-package:not(#se-none) .tab_item_details,
-html.se-store-package:not(#se-none) .tab_item_top_tags {
-  color: var(--se-text-faint);
-  font: var(--se-type-small);
+html.se-store-package:not(#se-none) .tab_item .ds_flag {
+  pointer-events: none; /* above that link */
 }
 
 /* A set's item you already own: struck through, faint */

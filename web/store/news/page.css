@@ -16,7 +16,7 @@
  * pages' (shared/sale/sale-controls.css); the search field is the shared one (news/page.js tags
  * it). Rules use html.se-store-news:not(#se-none) for ID-level weight over Steam's.
  *
- * Continued in collections.css: a collection's heading, its Coming soon row and reminder button,
+ * Continued in collections.css: a collection's heading, its Coming soon row,
  * the empty feed.
  */
 
@@ -507,10 +507,6 @@ html.se-store-news:not(#se-none) .FjJKgh0dFDI- .DialogCheckbox_Container:hover {
   color: var(--se-text);
 }
 
-html.se-store-news:not(#se-none) .FjJKgh0dFDI- .DialogCheckbox {
-  float: none;
-}
-
 /* Steam names some sources in lower case ("wishlist", "following") beside "Recently Played":
    each choice starts with a capital. ::first-letter takes only a block: the span, the label's
    one child, made one (neither the label nor the span as Steam has them took it) */
@@ -520,12 +516,6 @@ html.se-store-news:not(#se-none) .FjJKgh0dFDI- .DialogToggle_Label > span {
 
 html.se-store-news:not(#se-none) .FjJKgh0dFDI- .DialogToggle_Label > span::first-letter {
   text-transform: uppercase;
-}
-
-/* Steam's gradient tick: the shared box draws its own */
-html.se-store-news:not(#se-none) .FjJKgh0dFDI- .DialogCheckbox svg,
-html.se-store-news:not(#se-none) .FjJKgh0dFDI- .DialogCheckbox_Container > div[style*="clear"] {
-  display: none;
 }
 
 html.se-store-news:not(#se-none) .FjJKgh0dFDI- .DialogToggle_Label {

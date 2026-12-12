@@ -386,11 +386,12 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="filter"]::after {
 /* ==========================================================================
  * Checkboxes: a small rounded box with a ring, filled in the accent with a check when on
  * (Steam's checkbox sprite or SVG tick gives way). Members: the search page's filter rows, the News
- * Hub's Options and Filters (web/store/news/page.css lays out the rows), Steam Achievement
- * Guide's filter dialog on the wishlist (its native boxes).
+ * Hub's Options and Filters (web/store/news/page.css lays out the rows), the reminder menu's choices
+ * (shared/reminder.css), Steam Achievement Guide's filter dialog on the wishlist (its native boxes).
  * ========================================================================== */
 html.se-store-search:not(#se-none) .tab_filter_control_checkbox,
 html.se-store-news:not(#se-none) .FjJKgh0dFDI- .DialogCheckbox,
+html.se-store:not(#se-none) ._8D33ZtA7ymg- .DialogCheckbox,
 html.se-store-wishlist:not(#se-none) dialog.stg-filter-dialog .stg-filter-toggle > input[type="checkbox"] {
   box-sizing: border-box;
   flex: none;
@@ -398,7 +399,9 @@ html.se-store-wishlist:not(#se-none) dialog.stg-filter-dialog .stg-filter-toggle
   place-items: center;
   width: var(--se-fs-lg);
   height: var(--se-fs-lg);
+  float: none;
   margin: 0;
+  border: 0;
   border-radius: var(--se-radius-xs);
   background: var(--se-field-bg);
   box-shadow: inset 0 0 0 1px var(--se-border-strong);
@@ -407,6 +410,7 @@ html.se-store-wishlist:not(#se-none) dialog.stg-filter-dialog .stg-filter-toggle
 
 html.se-store-search:not(#se-none) .tab_filter_control.checked .tab_filter_control_checkbox,
 html.se-store-news:not(#se-none) .FjJKgh0dFDI- [aria-checked="true"] .DialogCheckbox,
+html.se-store:not(#se-none) ._8D33ZtA7ymg- [aria-checked="true"] .DialogCheckbox,
 html.se-store-wishlist:not(#se-none) dialog.stg-filter-dialog .stg-filter-toggle > input[type="checkbox"]:checked {
   background: var(--se-accent);
   box-shadow: none;
@@ -414,6 +418,7 @@ html.se-store-wishlist:not(#se-none) dialog.stg-filter-dialog .stg-filter-toggle
 
 html.se-store-search:not(#se-none) .tab_filter_control.checked .tab_filter_control_checkbox::after,
 html.se-store-news:not(#se-none) .FjJKgh0dFDI- [aria-checked="true"] .DialogCheckbox::after,
+html.se-store:not(#se-none) ._8D33ZtA7ymg- [aria-checked="true"] .DialogCheckbox::after,
 html.se-store-wishlist:not(#se-none) dialog.stg-filter-dialog .stg-filter-toggle > input[type="checkbox"]:checked::after {
   content: "";
   width: 75%;
@@ -421,4 +426,12 @@ html.se-store-wishlist:not(#se-none) dialog.stg-filter-dialog .stg-filter-toggle
   background: var(--se-on-accent);
   -webkit-mask: var(--se-check-mask) center / contain no-repeat;
   mask: var(--se-check-mask) center / contain no-repeat;
+}
+
+/* Steam's gradient tick (the shared box draws its own) and its float clearer */
+html.se-store-news:not(#se-none) .FjJKgh0dFDI- .DialogCheckbox svg,
+html.se-store:not(#se-none) ._8D33ZtA7ymg- .DialogCheckbox svg,
+html.se-store-news:not(#se-none) .FjJKgh0dFDI- .DialogCheckbox_Container > div[style*="clear"],
+html.se-store:not(#se-none) ._8D33ZtA7ymg- .DialogCheckbox_Container > div[style*="clear"] {
+  display: none;
 }

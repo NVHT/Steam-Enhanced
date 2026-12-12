@@ -314,7 +314,13 @@ html.se-store-nextfest:not(#se-none) .text_section .SaleTextCtn h3.BB_Header3 ~ 
   font-size: var(--se-fs-base) !important;
 }
 
-/* ---------- Reminder ---------- */
+/* ---------- Reminder (the button and its menu: shared/reminder.css) ---------- */
+
+html.se-store-nextfest {
+  /* The button and its menu share one width, so the open menu reads as one piece. */
+  --se-nf-reminder-width: 248px;
+  --se-reminder-width: var(--se-nf-reminder-width); /* the menu's box */
+}
 
 html.se-store-nextfest:not(#se-none) .text_section .RemindMeBtn {
   position: relative;
@@ -323,88 +329,16 @@ html.se-store-nextfest:not(#se-none) .text_section .RemindMeBtn {
   margin: var(--se-space-3) 0 0 !important;
 }
 
+/* The page's main action: taller, its words a size up; its menu's copy too */
 html.se-store-nextfest:not(#se-none) .RemindMeWidget {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  gap: var(--se-space-2);
   box-sizing: border-box;
-  width: var(--se-nf-reminder-width) !important;
-  min-width: 0 !important;
+  width: var(--se-nf-reminder-width);
   height: 42px;
-  margin: 0 !important;
-  padding: 0 var(--se-space-4) 0 var(--se-space-5) !important;
-  border: 0 !important;
-  border-radius: var(--se-radius-control) !important;
-  background: var(--se-btn-primary-bg) !important;
-  box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--se-btn-primary-bg) 60%, transparent) !important;
-  color: var(--se-btn-primary-color) !important;
-  font-family: inherit !important;
-  font-size: var(--se-fs-md) !important;
-  font-weight: 700 !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-  cursor: pointer;
-  transition: background-color var(--se-dur), box-shadow var(--se-dur-slow);
+  padding: 0 var(--se-space-1) 0 var(--se-space-2);
+  font-size: var(--se-fs-md);
+  font-weight: 700;
 }
 
-html.se-store-nextfest:not(#se-none) .RemindMeWidget > * {
-  position: static !important;
-  display: flex !important;
-  align-items: center;
-  align-self: center;
-  height: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background-color: transparent !important;
-  color: inherit !important;
-  font: inherit !important;
-  /* After the shorthand, which would reset it. */
-  line-height: 1 !important;
-}
-
-/*
- * The dropdown arrow: Steam's is a white sprite (35x32 slot), invisible on the accent button and
- * leaving a blank gap that pushes the label off centre. It's redrawn as the theme's chevron,
- * a mask in the text colour, sized to the label: down on the page's button, up on the copy
- * the open menu lays over it.
- */
-html.se-store-nextfest:not(#se-none) .RemindMeWidget > :last-child:not(:first-child) {
-  flex: none;
-  width: 14px !important;
-  min-width: 0 !important;
-  height: 14px !important;
-  background: currentColor !important;
-  -webkit-mask: var(--se-icon-chevron) center / contain no-repeat;
-  mask: var(--se-icon-chevron) center / contain no-repeat;
-  transition: rotate var(--se-dur-slow) var(--se-ease);
-}
-
-html.se-store-nextfest {
-  /* The reminder button and its menu share one width, so the open menu reads as one piece. */
-  --se-nf-reminder-width: 248px;
-  --se-reminder-width: var(--se-nf-reminder-width); /* the menu's box, shared/reminder.css */
-}
-
-html.se-store-nextfest:not(#se-none) .RemindMeWidget svg,
-html.se-store-nextfest:not(#se-none) .RemindMeWidget path {
-  fill: currentColor !important;
-}
-
-html.se-store-nextfest:not(#se-none) .RemindMeWidget:hover {
-  background: var(--se-btn-primary-bg-hover) !important;
-  box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--se-btn-primary-bg) 75%, transparent) !important;
-}
-
-html.se-store-nextfest:not(#se-none) .RemindMeWidget[aria-expanded="true"] {
-  background: var(--se-accent-hover) !important;
-}
-
-/*
- * The reminder's menu: its look and its place over the button are shared/reminder.css and .js
- * (every store page); here only its copy of the button in a column over the panel.
- */
 /* The pop-up's column: its copy of the button, then the panel centred under it. */
 html.se-store-nextfest:not(#se-none) ._8D33ZtA7ymg- > div:has(> .RemindMeWidget) {
   display: flex !important;

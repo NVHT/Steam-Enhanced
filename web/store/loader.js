@@ -13,7 +13,8 @@
  *               Steam's "Set a reminder" menu (reminder.css/js),
  *               sale-page sections (sale);
  *               account.css: the account pages' cards, chips, icons, row links, green buttons;
- *               rows.css/js: the game rows of the front page, Explore and a game page's foot
+ *               rows.css/js: the game rows of the front page, Explore and a game page's foot;
+ *               item-row.css: Steam's .tab_item rows (Explore's lists, a bundle's items)
  *   front/      the store front (/)
  *   app/        game pages (/app/<id>/...); the parts summary.js uses (player, viewer,
  *               trailers, details) are listed before it; hero.js reaches its LIVE chip's
@@ -147,6 +148,7 @@
       { js: 'front/hero-takeover.js', on: ['front'] },
       { css: 'front/hero.css', js: 'front/hero.js', on: ['front'] },
       { css: 'shared/rows.css', js: 'shared/rows.js', on: ['rows'] },
+      { css: 'shared/item-row.css', on: ['explore', 'package'] },
       { css: 'front/sections.css', js: 'front/sections.js', on: ['front'] },
       { css: 'front/tabs.css', js: 'front/tabs.js', on: ['front'] },
       { css: 'app/hero.css', js: 'app/hero.js', on: ['app'] },

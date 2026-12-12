@@ -1,6 +1,6 @@
 /*
  * Continues page.css (in order, see web/store/loader.js): A collection's heading; Coming soon (a
- * collection's upcoming events, the Set a reminder button on its tiles); Empty feed.
+ * collection's upcoming events); Empty feed.
  */
 
 /* ---------- A collection's heading ---------- */
@@ -131,82 +131,6 @@ html.se-store-news:not(#se-none) .gPGNIeRVWCQ- > .HorizontalTileCtn[data-se-colu
 html.se-store-news:not(#se-none) .JTFHmASEfjQ- .fTNya0ypDaA- {
   color: var(--se-accent);
   font: var(--se-type-caption);
-}
-
-/* Set a reminder: Steam's bell, in the accent at rest; opened (on hover), the primary button
-   (Steam's blue gradient), its dropdown arrow the theme's chevron (Steam's is a white sprite) */
-html.se-store-news:not(#se-none) .JTFHmASEfjQ- .RemindMeWidget {
-  align-items: center;
-  border-radius: var(--se-radius-control);
-  background: none;
-  box-shadow: none;
-  color: var(--se-accent);
-  transition: background-color var(--se-dur) var(--se-ease-standard), color var(--se-dur) var(--se-ease-standard);
-}
-
-/* Open: hovered, focused (Steam keeps it open after a click), its menu open, or Steam's always-open
-   variant (.Rudc0MPiyKA-) */
-html.se-store-news:not(#se-none) .JTFHmASEfjQ- .RemindMeWidget:is(:hover, :focus, [aria-expanded="true"], .Rudc0MPiyKA-) {
-  background: var(--se-btn-primary-bg);
-  color: var(--se-btn-primary-color);
-}
-
-html.se-store-news:not(#se-none) .JTFHmASEfjQ- .RemindMeWidget:hover {
-  background: var(--se-btn-primary-bg-hover);
-}
-
-/* The bell: the theme's duotone one in place of Steam's solid SVG */
-html.se-store-news:not(#se-none) .JTFHmASEfjQ- .RemindMeWidget .XaxmL5123ZA- svg {
-  display: none;
-}
-
-html.se-store-news:not(#se-none) .JTFHmASEfjQ- .RemindMeWidget .XaxmL5123ZA-::before {
-  content: "";
-  display: block;
-  width: 22px;
-  height: 22px;
-  background: currentColor;
-  -webkit-mask: var(--se-icon-bell) center / contain no-repeat;
-  mask: var(--se-icon-bell) center / contain no-repeat;
-}
-
-/* Shut (the bell alone): its words and arrow hidden, in the same states the open rule above
-   leaves out (Steam's own hiding gave way to the padding below and showed a clipped word) */
-html.se-store-news:not(#se-none) .JTFHmASEfjQ- .RemindMeWidget:not(:hover, :focus, [aria-expanded="true"], .Rudc0MPiyKA-) .QcOIba5EbY0-,
-html.se-store-news:not(#se-none) .JTFHmASEfjQ- .RemindMeWidget:not(:hover, :focus, [aria-expanded="true"], .Rudc0MPiyKA-) .KtGRAufC8Rg- {
-  display: none;
-}
-
-/* Its words centred in the button's height: one 32px line (Steam pads them 6px from the top for
-   its own line height) */
-html.se-store-news:not(#se-none) .JTFHmASEfjQ- .RemindMeWidget .QcOIba5EbY0-,
-html.se-store-news:not(#se-none) ._8D33ZtA7ymg- .RemindMeWidget .QcOIba5EbY0- {
-  padding: 0 var(--se-space-2) 0 var(--se-space-3);
-  border: 0; /* Steam's separator before the arrow */
-  background: none; /* Steam shades the hovered half of its split button */
-  color: inherit;
-  font: var(--se-type-control);
-  line-height: var(--se-hit);
-  letter-spacing: normal;
-  text-transform: none;
-}
-
-html.se-store-news:not(#se-none) .JTFHmASEfjQ- .RemindMeWidget .KtGRAufC8Rg- {
-  flex: none;
-  align-self: center;
-  width: 14px;
-  height: 14px;
-  margin: 0 var(--se-space-3) 0 0;
-  border: 0;
-  background: currentColor;
-  -webkit-mask: var(--se-icon-chevron) center / contain no-repeat;
-  mask: var(--se-icon-chevron) center / contain no-repeat;
-}
-
-/* While its menu is open the arrow points up (the menu's copy of the button, which
-   shared/reminder.js lays over it, draws its own: shared/reminder.css) */
-html.se-store-news:not(#se-none) .JTFHmASEfjQ- .RemindMeWidget[aria-expanded="true"] .KtGRAufC8Rg- {
-  rotate: 180deg;
 }
 
 /* ---------- Empty feed ---------- */

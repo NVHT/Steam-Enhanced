@@ -122,30 +122,14 @@ html.se-store-explore:not(#se-none) [data-se-explore-tabs] .home_tabs_content > 
 }
 
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_content > .tab_item + .tab_item {
-  margin-top: var(--se-space-2) !important;
+  margin-top: var(--se-space-2);
 }
 
+/* The row itself is shared/item-row.css's: here its rank, tag chips, date and price column. */
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item {
-  position: relative;
-  display: flex !important;
-  align-items: center;
-  gap: var(--se-space-4);
-  height: auto !important;
-  min-height: 0;
-  margin: 0 !important;
-  padding: var(--se-space-2) var(--se-space-3) var(--se-space-2) var(--se-space-2) !important;
-  border-radius: var(--se-radius-lg);
-  background: transparent !important;
-  box-shadow: none !important;
-  color: var(--se-text);
-  text-decoration: none !important;
+  --se-item-art-x: calc(var(--se-space-2) + 28px + var(--se-space-4)); /* past the rank and its gap */
+  margin: 0;
   counter-increment: se-explore-rank;
-  transition: background-color var(--se-dur);
-}
-
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item:is(:hover, :focus-visible) {
-  background: var(--se-surface-2) !important;
-  outline: none;
 }
 
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item::before {
@@ -164,81 +148,9 @@ html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item:hover::befo
   color: var(--se-text);
 }
 
-/* Steam places the art and price absolutely and pads the text past them; all back in the row. */
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .tab_item_cap,
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .tab_item_discount,
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .tab_item_content,
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .release_date,
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .prepurchase_price_ctn {
-  position: static !important;
-  inset: auto !important;
-}
-
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_cap {
-  order: -1;
-  flex: none;
-  float: none !important;
-  width: 152px !important;
-  height: auto !important;
-  aspect-ratio: 184 / 69;
-  margin: 0 !important;
-  border-radius: var(--se-radius-md);
-  overflow: hidden;
-  background: var(--se-black-30);
-}
-
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_cap_img {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover;
-}
-
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_content {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex !important;
-  flex-direction: column;
-  gap: var(--se-space-1);
-  float: none !important;
-  width: auto !important;
-  height: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_name {
-  overflow: hidden;
-  color: var(--se-text) !important;
-  font-size: var(--se-fs-lg) !important;
-  font-weight: 700;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_details {
-  display: flex;
-  align-items: center;
-  gap: var(--se-space-2);
-  min-width: 0;
-}
-
 /* Steam's comma-joined tag line gives way to explore/page.js's chips. */
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item[data-se-explore-row] .tab_item_top_tags {
-  display: none !important;
-}
-
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .platform_img {
-  flex: none;
-  opacity: .55;
-}
-
-/* Price: the shared chip, right-aligned in a fixed column so prices line up row to row. */
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_discount {
-  order: 2;
-  flex: none;
-  float: none !important;
-  margin: 0 0 0 auto !important;
+  display: none;
 }
 
 /* Upcoming: release date, then Pre-Purchase over the price, at the row's end. */
@@ -246,60 +158,23 @@ html.se-store-explore:not(#se-none) [data-se-explore-tabs] {
   --se-explore-price-w: 190px;
 }
 
-/* A row with no price yet keeps its date in the same column as the others. */
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item:not(:has(.tab_item_discount)) .release_date {
-  margin-right: calc(var(--se-explore-price-w) + var(--se-space-4)) !important;
-}
-
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .release_date {
+  position: static;
   order: 1;
   flex: none;
   width: 96px;
-  margin: 0 !important;
-  padding: 0 !important;
-  color: var(--se-text-muted) !important;
-  font-size: var(--se-fs-sm) !important;
+  color: var(--se-text-muted);
+  font-size: var(--se-fs-sm);
   text-align: right;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+/* A row with no price yet keeps its date in the same column as the others. */
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item:not(:has(.tab_item_discount)) .release_date {
+  margin-right: calc(var(--se-explore-price-w) + var(--se-space-4));
 }
 
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .prepurchase_price_ctn {
-  order: 2;
-  flex: none;
-  display: flex !important;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--se-space-1);
-  width: var(--se-explore-price-w) !important; /* fixed column: dates line up row to row */
-  margin: 0 !important;
-  padding: 0 !important;
-  float: none !important;
-}
-
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .prepurchase_price_ctn .tab_item_discount {
-  margin: 0 !important;
-}
-
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item > div[style*="clear"] {
-  display: none !important;
-}
-
-/* The "•••" options button: on the art's top-right corner. Art starts at 8 + 28 + 16px and is 152px wide. */
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .ds_options {
-  position: absolute !important;
-  top: 12px !important;
-  left: calc(52px + 152px - var(--se-corner-h) - 4px) !important; /* 4px in, as the flag on the other corner */
-  right: auto !important;
-  z-index: var(--se-z-raised-2);
-  margin: 0 !important;
-}
-
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .ds_flag {
-  top: 12px !important;
-  left: 56px !important;
-  z-index: var(--se-z-raised-2);
+  width: var(--se-explore-price-w); /* fixed column: dates line up row to row */
 }
 
 /* A bucket heading's "Browse All" (span.right): the same pill, at the row's far end. */

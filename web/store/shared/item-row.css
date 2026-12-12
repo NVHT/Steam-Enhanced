@@ -1,0 +1,143 @@
+/*
+ * Item rows: Steam's .tab_item (its art, name, details, price), one look wherever Steam lists games
+ * that way: New On Steam's and Upcoming's lists, where the rank, tag chips, release date and
+ * pre-purchase column go on top (web/store/explore/tabs.css), and the items of a bundle or package
+ * (web/store/package/page.css). --se-item-art-x is where a row's art starts: its flag and "•••"
+ * button sit on the art's corners.
+ * Both roots carry an ID's weight over Steam's rules (store.css .tab_item…).
+ */
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item,
+html.se-store-package:not(#se-none) .tab_item {
+  --se-item-art-x: var(--se-space-2);
+  --se-item-art-w: 152px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-4);
+  height: auto;
+  padding: var(--se-space-2) var(--se-space-3) var(--se-space-2) var(--se-space-2);
+  border-radius: var(--se-radius-lg);
+  background: none;
+  color: var(--se-text);
+  text-decoration: none;
+  transition: background-color var(--se-dur);
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item:hover,
+html.se-store-package:not(#se-none) .tab_item:hover,
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item:focus-visible,
+html.se-store-package:not(#se-none) .tab_item:focus-visible {
+  background: var(--se-surface-2);
+  outline: none;
+}
+
+/* Steam places the art absolutely, floats the price and pads the text past them; all back in the row. */
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_cap,
+html.se-store-package:not(#se-none) .tab_item_cap {
+  position: static;
+  z-index: auto; /* Steam's 3 counts on a flex item too: it hid the "•••" button */
+  order: -1;
+  flex: none;
+  float: none;
+  width: var(--se-item-art-w);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 184 / 69;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--se-radius-md);
+  background: var(--se-black-30);
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_cap_img,
+html.se-store-package:not(#se-none) .tab_item_cap_img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_content,
+html.se-store-package:not(#se-none) .tab_item_content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-1);
+  min-width: 0;
+  padding: 0;
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_name,
+html.se-store-package:not(#se-none) .tab_item_name {
+  overflow: hidden;
+  color: var(--se-text);
+  font: var(--se-type-title);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_details,
+html.se-store-package:not(#se-none) .tab_item_details {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-2);
+  min-width: 0;
+  color: var(--se-text-faint);
+  font: var(--se-type-small);
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_top_tags,
+html.se-store-package:not(#se-none) .tab_item_top_tags {
+  min-width: 0;
+  height: auto;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .platform_img,
+html.se-store-package:not(#se-none) .platform_img {
+  flex: none;
+  opacity: .55;
+}
+
+/* The price (the shared chip, shared/ui-price.css) and its Pre-Purchase label, at the row's end */
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item_discount,
+html.se-store-package:not(#se-none) .tab_item_discount,
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .prepurchase_price_ctn,
+html.se-store-package:not(#se-none) .tab_item .prepurchase_price_ctn {
+  order: 2;
+  flex: none;
+  float: none;
+  margin: 0;
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .prepurchase_price_ctn,
+html.se-store-package:not(#se-none) .tab_item .prepurchase_price_ctn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--se-space-1);
+  height: auto;
+}
+
+/* Steam's float clearer: an empty flex item with a gap of its own */
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item > div[style*="clear"],
+html.se-store-package:not(#se-none) .tab_item > div[style*="clear"] {
+  display: none;
+}
+
+/* The "•••" options button and the flag, on the art's top corners, 4px in */
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .ds_options,
+html.se-store-package:not(#se-none) .tab_item .ds_options {
+  inset: 12px auto auto calc(var(--se-item-art-x) + var(--se-item-art-w) - var(--se-corner-h) - 4px);
+  z-index: var(--se-z-raised-2);
+  margin: 0;
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item .ds_flag,
+html.se-store-package:not(#se-none) .tab_item .ds_flag {
+  position: absolute;
+  inset: 12px auto auto calc(var(--se-item-art-x) + 4px);
+  z-index: var(--se-z-raised-2);
+}
