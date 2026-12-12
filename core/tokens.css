@@ -361,19 +361,19 @@
   --se-ease-spring: cubic-bezier(.34, 1.56, .64, 1); /* a small overshoot: a control popping into place */
   --se-ease-in: cubic-bezier(.5, 0, .75, 0); /* speeding up as it leaves (a toast closing) */
   --se-ease-inout: cubic-bezier(.65, 0, .35, 1); /* symmetric: a looping move that eases both ways */
-  --se-ease-standard: cubic-bezier(.4, 0, .2, 1); /* quick start, long settle: a whole view fading (the splash) */
+  --se-ease-standard: cubic-bezier(.4, 0, .2, 1); /* quick start, long settle: a whole view fading */
   --se-dur-fast: .12s;
   --se-dur: .15s;
   --se-dur-mid: .2s;
   --se-dur-slow: .25s;
   --se-dur-relaxed: .3s; /* a row or card settling (lists, toasts) */
-  --se-dur-settle: .35s; /* a view fading in or folding away (the splash, a toast's stage closing) */
+  --se-dur-settle: .35s; /* a view fading in or folding away (a toast's stage closing) */
   --se-dur-long: .4s;
   --se-dur-rise: .45s; /* lines rising into place (a toast's content) */
   --se-dur-slower: .5s;
   --se-dur-enter: .55s; /* a panel rising onto the screen (a toast's tray) */
   --se-dur-reveal: .6s; /* art unveiled (a toast's stage opening like a letterbox) */
-  --se-dur-shine: .7s; /* a light running once along a bar (the splash's Ready) */
+  --se-dur-shine: .7s; /* a light running once along a bar */
   --se-dur-crossfade: .8s; /* one picture fading into the next (a spotlight's art) */
   --se-press-scale: .97; /* a pressed control (:active), the same everywhere */
   --se-dur-ambient: 1.2s; /* slow art drift (the age check's backdrop settling in) */

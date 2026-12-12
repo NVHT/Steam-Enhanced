@@ -199,6 +199,158 @@
     const name = persona?.m_strPlayerName || '';
     SE.attr(account, 'data-se-name', (mode === 'wallet' && wallet ? '' : name) || null);
     SE.attr(account, 'data-se-wallet', wallet || null);
+    if (persona) rememberEntrance(persona, account);
+  }
+
+  /*
+   * What the main window's Logo entrance shows on the next start (client/loader.js reads it under
+   * ENTRANCE_KEY before anything of Steam's has loaded): your name and avatar for its greeting,
+   * your library's and online friends' counts for its status line, and those words in your
+   * language. Looked at every ENTRANCE_EVERY_MS at most, written only when it changed.
+   */
+  const ENTRANCE_KEY = 'se-entrance-who'; // client/loader.js reads it (not 'se-entrance': settings.js takes that one over)
+  const ENTRANCE_EVERY_MS = 10000;
+  let entranceAt = 0;
+  let entranceSaved = SE.run(() => localStorage.getItem(ENTRANCE_KEY)) || '';
+
+  // Your online friends, or null while Steam's friends list isn't there
+  const onlineFriends = () =>
+    SE.run(() => {
+      // Steam's list, as client/friends/list/friends-list.js reads it
+      const friends = SE.global('g_FriendsUIApp', (app) => app.FriendStore)?.FriendStore?.all_friends;
+      if (!friends) return null;
+      let online = 0;
+      for (const friend of friends) if (friend?.persona?.is_online) online++;
+      return online;
+    }) ?? null;
+  function rememberEntrance(persona, account) {
+    const now = Date.now();
+    if (now - entranceAt < ENTRANCE_EVERY_MS) return;
+    entranceAt = now;
+    // What's saved now, read fresh: early in a start Steam hasn't everything yet (the friends
+    // list comes late), and an empty read must never wipe a good one
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(ENTRANCE_KEY));
+    } catch { /* nothing saved, or unreadable */ }
+    if (!saved || typeof saved !== 'object') saved = {};
+    const keep = (value, last) => value ?? last ?? null;
+    const next = JSON.stringify({
+      name: persona?.m_strPlayerName || saved.name || null,
+      avatar: account?.querySelector('img')?.src || saved.avatar || null,
+      games: keep(lastViewCount ?? totalLibraryGameCount(), saved.games),
+      friends: keep(onlineFriends(), saved.friends),
+      words: {
+        morning: t('Good morning'),
+        afternoon: t('Good afternoon'),
+        evening: t('Good evening'),
+        night: t('Up late'),
+        updated: t('Updated to'),
+        games: t('games'),
+        friends: t('friends online'),
+        anniversary: t('Happy Steam anniversary'),
+        yearOnSteam: t('year on Steam'),
+        yearsOnSteam: t('years on Steam'),
+        sale: t('Steam sale'),
+        wishlistSale: t('wishlist games on sale'),
+      },
+    });
+    if (next === entranceSaved) return;
+    entranceSaved = next;
+    try {
+      localStorage.setItem(ENTRANCE_KEY, next);
+    } catch { /* storage refused (full or blocked): the next start greets without it */ }
+  }
+
+  /*
+   * Special days for the Logo entrance's status line (client/loader.js coverWords), kept under
+   * DAYS_KEY for your account: when you joined Steam (your profile's "member since", read once)
+   * and how many of your wishlist's games are discounted (read every DAYS_EVERY_MS, the first
+   * DAYS_DELAY_MS after the theme loads, so it never adds to a start). The wishlist is read in
+   * batches of WISHLIST_BATCH, at most WISHLIST_MAX games. A failed read keeps the last one.
+   */
+  const DAYS_KEY = 'se-entrance-days';
+  const DAYS_EVERY_MS = 6 * 60 * 60 * 1000;
+  const DAYS_DELAY_MS = 30000;
+  const WISHLIST_MAX = 500;
+  const WISHLIST_BATCH = 100;
+  let daysTimer = 0;
+  let daysOn = false;
+  const selfSteamId = () =>
+    SE.run(() => {
+      const id = SE.global('g_FriendsUIApp')?.FriendStore?.self?.steamid ?? resolveSelfPersona()?.m_steamid;
+      return id?.ConvertTo64BitString?.() || null;
+    }) ||
+    SE.run(() => SE.global('App').m_CurrentUser.strSteamID) ||
+    null;
+  const countryCode = () => SE.run(() => SE.global('App').m_CurrentUser.strCountryCode) || 'US';
+  const readDays = () => {
+    try {
+      const days = JSON.parse(localStorage.getItem(DAYS_KEY));
+      return days && typeof days === 'object' ? days : {};
+    } catch {
+      return {};
+    }
+  };
+  // Your profile's "member since" (its XML; your own reads even when private), as a time
+  async function memberSince(id) {
+    const response = await fetch(`https://steamcommunity.com/profiles/${id}/?xml=1`, { credentials: 'include' });
+    if (!response.ok) return null;
+    const xml = new DOMParser().parseFromString(await response.text(), 'text/xml');
+    const at = Date.parse(xml.querySelector('memberSince')?.textContent?.trim() || '');
+    return Number.isFinite(at) ? at : null;
+  }
+  // Your wishlist's games, and how many of them are discounted now
+  async function wishlistSale(id) {
+    const response = await fetch(`https://api.steampowered.com/IWishlistService/GetWishlist/v1/?steamid=${id}`, { credentials: 'omit' });
+    if (!response.ok) return null;
+    const items = (await response.json())?.response?.items || [];
+    const ids = items.map((item) => item?.appid).filter(Number.isFinite).slice(0, WISHLIST_MAX);
+    let count = 0;
+    for (let i = 0; i < ids.length; i += WISHLIST_BATCH) {
+      const input = {
+        ids: ids.slice(i, i + WISHLIST_BATCH).map((appid) => ({ appid })),
+        context: { language: 'english', country_code: countryCode() },
+        data_request: {},
+      };
+      const prices = await fetch(
+        `https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=${encodeURIComponent(JSON.stringify(input))}`,
+        { credentials: 'omit' },
+      );
+      if (!prices.ok) return null;
+      for (const item of (await prices.json())?.response?.store_items || []) {
+        if (item?.best_purchase_option?.discount_pct > 0) count++;
+      }
+    }
+    return { count, total: ids.length, at: Date.now() };
+  }
+  async function rememberDays() {
+    const id = selfSteamId();
+    if (!id) return;
+    const days = readDays();
+    if (days.id !== id) {
+      for (const key of Object.keys(days)) delete days[key];
+      days.id = id;
+    }
+    if (!Number.isFinite(days.since)) {
+      const since = await memberSince(id).catch(() => null);
+      if (since) days.since = since;
+    }
+    const sale = await wishlistSale(id).catch(() => null);
+    if (sale) days.sale = sale;
+    try {
+      localStorage.setItem(DAYS_KEY, JSON.stringify(days));
+    } catch { /* storage refused (full or blocked): the next start shows the usual line */ }
+  }
+  function watchDays() {
+    daysOn = true;
+    clearTimeout(daysTimer);
+    const tick = () => {
+      rememberDays().catch(() => {}).finally(() => {
+        if (daysOn) daysTimer = setTimeout(tick, DAYS_EVERY_MS);
+      });
+    };
+    daysTimer = setTimeout(tick, DAYS_DELAY_MS);
   }
 
   let offSettings = null;
@@ -443,10 +595,13 @@
       addEventListener('resize', markGeometry);
       // "Under avatar" switched (name or wallet): the label changes at once, not on the next pass
       offSettings ??= SE.settings?.on(() => syncAccountStatus()) || null;
+      if (!['fade', 'none'].includes(SE.settings?.get('entrance'))) watchDays(); // the Logo entrance's status line
     },
     destroy() {
       offSettings?.();
       offSettings = null;
+      daysOn = false;
+      clearTimeout(daysTimer);
       sizeObserver?.disconnect();
       watchedSizes.clear();
       removeEventListener('resize', markGeometry);

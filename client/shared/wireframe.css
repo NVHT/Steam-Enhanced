@@ -1,8 +1,8 @@
 /*
  * The client as a wireframe, drawn from the theme's real pages: rail, game list, Home (search
  * bar, stage, board) and friends; with a view, another page (store, activity, community or news
- * in place of Home; friends or bigpicture on its own). One drawing for the splash
- * (client/entrance/), the startup window's background (client/startup/) and the previews on
+ * in place of Home; friends or bigpicture on its own). One drawing for the startup window's
+ * background (client/startup/) and the previews on
  * Settings › Interface and Store (client/settings/dialog/), built by SE.wireframe()
  * (wireframe.js). Every size is a multiple of --u, 1 px of a 1920 x 1080 design scaled to the window (a caller may set its own);
  * the frame stands for the window at 0.88 of its size: the columns keep their widths, Home takes
@@ -328,7 +328,7 @@
   display: grid;
   flex: none;
   grid-template-columns: repeat(var(--se-wf-board-cols, 3), minmax(0, 1fr));
-  /* Its margins too, where the caller gives the room it takes (the splash: --se-wf-board-h) */
+  /* Its margins too, where the caller gives the room it takes (--se-wf-board-h) */
   height: calc(var(--se-wf-board-h, 261 * var(--u)) - 31 * var(--u));
   margin: calc(9 * var(--u)) calc(15 * var(--u)) calc(22 * var(--u));
   overflow: hidden;
@@ -463,7 +463,7 @@
 }
 
 /*
- * The columns as the window has them, where the caller says so (the splash: --se-wf-list-w,
+ * The columns as the window has them, where the caller says so (--se-wf-list-w,
  * --se-wf-dock-w, data-list and data-dock on the frame): hidden, or the dock's rail, pictures alone
  */
 .se-wf[data-list="hidden"] > .se-wf-list,
@@ -734,7 +734,7 @@
 }
 
 .se-wf-event > i:not(.se-wf-txt) {
-  /* Tall: the first holds the splash's art (client/entrance/), near Home stage's shape */
+  /* Tall: near Home stage's shape */
   height: calc(440 * var(--u));
   border-radius: calc(8 * var(--u));
   box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--se-wf-line);
@@ -1084,7 +1084,7 @@
 }
 
 /*
- * Busy ({ alive: true, busy: true }, the splash and the startup window): more of it moves, as if the Library were
+ * Busy ({ alive: true, busy: true }, the startup window): more of it moves, as if the Library were
  * loading. The board's capsules shimmer one after another, its activity lights up row by row
  * (2.5 s each), the search field's caret blinks, the updating game's dot and the Library tab
  * pulse. Transform and opacity on pseudo-elements only.

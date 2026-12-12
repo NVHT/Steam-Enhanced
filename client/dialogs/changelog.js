@@ -5,7 +5,7 @@
  * entry's summary, its changes under their area labels, a link to the full changelog on GitHub
  * and Got it. Opens by itself once after the theme updates to a new version (localStorage
  * se-changelog-seen; a first install only notes the version), once the window shows (the
- * startup cover and the splash gone), and from Theme settings' version line
+ * startup cover gone), and from Theme settings' version line
  * (window.__seChangelog.open()).
  */
 ((SE) => {
@@ -136,9 +136,9 @@
     } catch { /* storage refused: the dialog may show again next start */ }
   };
 
-  // The window shown: the loader's startup cover lifted (data-se-styled) and the splash gone
+  // The window shown: the loader's startup cover lifted (data-se-styled)
   const root = document.documentElement;
-  const shown = () => root.hasAttribute('data-se-styled') && !document.getElementById('se-entrance');
+  const shown = () => root.hasAttribute('data-se-styled');
   let watcher = null;
   let alive = true;
 
@@ -156,10 +156,10 @@
       });
     };
     if (shown()) return go();
-    // Its own observer, on <html> only, until the window shows: the cover's mark and the splash
-    // live there, outside the shared observer's <body>
+    // Its own observer, on <html> only, until the window shows: the cover lives there, outside
+    // the shared observer's <body>
     watcher = new MutationObserver(() => shown() && go());
-    watcher.observe(root, { attributes: true, attributeFilter: ['data-se-styled'], childList: true });
+    watcher.observe(root, { attributes: true, attributeFilter: ['data-se-styled'] });
   });
 
   window.__seChangelog = {

@@ -1,7 +1,7 @@
 /*
  * Reduced motion in the client windows (the web's counterpart is web/shared/base.css): transitions end
  * at once, so hovers, presses and panels change state without moving. Animations that carry
- * meaning keep their own reduced versions (core/spinner.css, client/entrance/entrance.css).
+ * meaning keep their own reduced versions (core/spinner.css, the startup cover in client/loader.js).
  */
 @media (prefers-reduced-motion: reduce) {
   *,

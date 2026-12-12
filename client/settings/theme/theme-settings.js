@@ -77,7 +77,7 @@
     'game-sections': 'grid', 'play-bar-style': 'play', 'play-button': 'palette', 'section-style': 'cards-row', 'game-list-icons': 'list-icons', 'dim-uninstalled': 'drive-download', 'cover-chips': 'check-circle', 'cover-chips-show': 'eye', 'cover-friends': 'friends', 'deck-badge-show': 'deck', 'release-chips': 'sparkle', 'rarity-tiers': 'badge', 'logo-place': 'move',
     'collection-header': 'fold', 'collection-art': 'motion', 'ach-rows': 'trophy', 'downloads-style': 'cards-row',
     'game-list-store': 'store', 'game-list-community': 'community', 'game-list-downloads': 'drive-download',
-    'splash-when': 'calendar', 'startup-wait': 'pause', 'splash-art': 'photo', 'background-motion': 'art-parallax',
+    'startup-wait': 'pause', 'background-motion': 'art-parallax',
   };
 
   /*
@@ -91,6 +91,7 @@
     '<i data-col="home"><b data-part="search"></b><b data-part="stage"></b><b data-part="board"></b></i>' +
     '<i data-col="friends"></i></span>';
   const STARTUP_SCENES = {
+    sparks: '<span class="se-ts-sb-sparks"></span>',
     aurora: '<i class="se-ts-sb-glow"></i>'.repeat(3) + MINI_WIREFRAME,
     library: MINI_WIREFRAME,
     mosaic: '<span class="se-ts-sb-mosaic"></span>',

@@ -2,15 +2,15 @@
  * SE.wireframe(): the Library as a wireframe, drawn from the theme's real Library: the rail,
  * the game list in collapsible sections, Home (the search bar, the stage flush to the column,
  * the board's three panels) and the friends column. Drawn by client/shared/wireframe.css. Used
- * by the splash (client/entrance/entrance.js) and the startup window's background
- * (client/startup/startup.js); returns markup, the caller places it.
+ * by the startup window's background (client/startup/startup.js); returns markup, the caller
+ * places it.
  * SE.wireframe({ alive: true }) draws it alive (wireframe.css): it draws itself in, the selection
  * steps down the Favorites rows and the friends in a game come online one at a time, each item's
  * turn in --se-wf-turn (of its column's --se-wf-turns). { alive: true, busy: true } (both)
  * moves more of it, as if loading: the board's capsules shimmer, its activity lights up row by
  * row, the search field's caret blinks, the updating game's dot and the Library tab pulse.
- * SE.wireframe({ board }) draws Home's board as given: { folded, cols, cells: [[panel, columns, open columns before it]] }
- * (client/home/stage/board.js keepDrawn); without it, three panels. Open or
+ * SE.wireframe({ board }) draws Home's board as given: { folded, cols, cells: [[panel, columns, open columns before it]] };
+ * without it, three panels. Open or
  * each in a card, as the Panel style setting has them.
  * SE.wireframe({ view }) draws another page in place of Home, beside the game list, the rail
  * lighting its tab: 'store' (the theme's front page: Cinema hero, deal tiles, the tabbed list),

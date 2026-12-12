@@ -185,25 +185,6 @@
   }
   const reveal = () => root.setAttribute('data-se-styled', '');
 
-  // The client hears when the page has its look (SteamEnhanced.Styled): the main window's splash
-  // lets a page Steam starts on show only then (client/library/start-on-page.js)
-  const tellStyled = () => {
-    try {
-      window.SteamClient?.BrowserView?.PostMessageToParent?.('SteamEnhanced.Styled', location.href);
-    } catch { /* Steam's window API refused (window closed or call missing): nothing to do */ }
-  };
-  if (root.hasAttribute('data-se-styled')) tellStyled();
-  else {
-    // Own observer on purpose: one attribute on <html>, on a page whose shared observer (dom.js)
-    // may not have loaded yet; disconnects once it's set
-    const styled = new MutationObserver(() => {
-      if (!root.hasAttribute('data-se-styled')) return;
-      styled.disconnect();
-      tellStyled();
-    });
-    styled.observe(root, { attributes: true, attributeFilter: ['data-se-styled'] });
-  }
-
   const SITE_LOADER = '../web/shared/site-loader.js';
 
   // The site loader, then the site's config: classic scripts, downloaded together and run in

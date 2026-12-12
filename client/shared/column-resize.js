@@ -16,8 +16,7 @@
  * handle carries [data-dragging].
  *
  * SE.columns: the two columns themselves, what each is kept under, its limits and the window width
- * it folds at (list, dock), and atStart(), how each opens: the splash draws them so before they
- * exist (client/entrance/entrance.js).
+ * it folds at (list, dock).
  */
 ((SE) => {
   if (!SE || SE.columnResize) return;
@@ -75,26 +74,13 @@
   const widthCSS = ({ min, max }, share) =>
     `clamp(${min}px, ${(share * 100).toFixed(3)}vw, min(${max.px}px, ${max.share * 100}vw))`;
 
-  // The dragged widths at once, before a column's handle is made: the splash reads them
+  // The dragged widths at once, before a column's handle is made, so the columns open at them
   for (const spec of Object.values(COLUMNS)) {
     const stored = readStored(spec.storageKey);
     if (stored) SE.cssVar(document.documentElement, spec.cssVar, widthCSS(spec, stored.share));
   }
 
-  /** How the columns open in a window this wide: list 'open' | 'hidden', dock 'open' | 'rail' | 'hidden'. */
-  function atStart() {
-    const { list, dock } = COLUMNS;
-    // Open or Folded (Dock at startup) stands over how it was left
-    const start = SE.settings?.get('dock-start');
-    const set = start === 'open' || start === 'folded';
-    const rail = innerWidth <= dock.foldAt || (set ? start === 'folded' : kept(dock.modeKey) === 'rail');
-    return {
-      list: innerWidth <= list.foldAt || kept(list.hiddenKey) === '1' ? 'hidden' : 'open',
-      dock: !set && kept(dock.hiddenKey) === '1' ? 'hidden' : rail ? 'rail' : 'open',
-    };
-  }
-
-  SE.columns = { ...COLUMNS, atStart };
+  SE.columns = { ...COLUMNS };
 
   // A resize handle: the seam along the edge, the grip bar with its three dots, and the width chip
   // shown while held (its last child). The columns' and Home's panel edges (board-resize.js)

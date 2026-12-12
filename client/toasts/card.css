@@ -173,10 +173,10 @@
 /* ---------- Ambient ground: toasts with no art ---------- */
 
 .se-tst-art[data-ambient] {
-  background: var(--se-bg-ink); /* the splash's ground */
+  background: var(--se-bg-ink); /* the startup cover's ground */
 }
 
-/* The splash's wireframe Library, lit in the toast's color. */
+/* A wireframe Library, lit in the toast's color. */
 .se-tst-wf {
   position: absolute;
   inset: 0;
@@ -224,7 +224,7 @@
   85% { transform: translateY(11px); }
 }
 
-/* The hero panel's glow, where the splash has the mark. */
+/* The hero panel's glow. */
 .se-tst-wf-glow-stop {
   stop-color: var(--c);
 }
@@ -251,7 +251,7 @@
   15%, 30% { stroke: color-mix(in srgb, var(--c) 80%, transparent); fill: color-mix(in srgb, var(--c) 10%, transparent); }
 }
 
-/* Friends' status rings, as in the splash: green in game, blue online, grey offline. */
+/* Friends' status rings: green in game, blue online, grey offline. */
 .se-tst-wf-fr {
   fill: none;
   stroke-width: 1.2;

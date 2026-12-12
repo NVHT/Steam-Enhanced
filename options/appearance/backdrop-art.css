@@ -174,8 +174,7 @@ html[data-se-backdrop] ._27RcNu8aXKBpYkHcNNrt-X {
 /*
  * Home (client/home/stage/): no ground of its own. The art melts into the backdrop on every side, as
  * the hero does, in place of the stage's blurred fill; its darks stay off the page's edges, where
- * they'd be cut. [data-se-hs] is Steam's Home container. The splash draws the same art outside the
- * stage, untouched.
+ * they'd be cut. [data-se-hs] is Steam's Home container.
  */
 html[data-se-backdrop] [data-se-hs]:not(#se-none) {
   background: none !important; /* !important: artwork.css's ground for Home */

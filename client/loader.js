@@ -75,17 +75,11 @@
     ['all', 'client/shared/', ['popups/popup-layer.css', 'search-field.css', 'segmented.css']],
     // The theme's settings, kept in step in every window (their stylesheets: applyOptions below)
     ['all', 'client/shared/', ['settings/settings-palette.js', 'settings/settings-schema.js', 'settings/settings.js']],
-    /*
-     * The splash next (main window: client/entrance/), with only what it needs: the spinner (it also
-     * holds the mark), the Library wireframe and the columns' sizes (SE.columns). Listed later, it
-     * mounted only once the shared parts before it had loaded and run, which on a Reload UI (Steam
-     * busy with its own reload) showed as a late splash. Scripts run in list order, stylesheets
-     * import in it
-     */
+    // The spinner (it also holds the mark), the Library wireframe (the startup window's background)
+    // and the columns' sizes (SE.columns), ahead of what uses them
     ['content', 'core/', ['spinner.css']],
     ['content', 'client/shared/', ['wireframe.css', 'wireframe.js']],
     ['main', 'client/shared/', ['column-resize.js']],
-    ['main', 'client/entrance/', ['entrance.css', 'entrance.js']],
     // A friend's profile background and Steam's "?" picture (toasts, tray, chat, friend dialogs)
     ['content', 'client/shared/', ['mini-profile.js']],
     ['toasts', 'client/shared/', ['mini-profile.js']],
@@ -111,7 +105,7 @@
       'card.css', 'toasts.css', 'card.js', 'context.js', 'config.js', 'steam.js', 'stage.js', 'hub.js', 'placement.js',
       'scan.js', 'compact.js', 'main.js',
     ]],
-    // Startup and sign-in (the spinner and the wireframe they use: above, with the splash)
+    // Startup and sign-in (the spinner and the wireframe they use: above)
     ['content', 'client/startup/', ['startup.css', 'startup.js', 'sign-in.css']],
     ['desktop', 'client/shared/', ['native-tooltips.js']],
     // Library, title bar and navigation
@@ -348,8 +342,8 @@
    * window, which draws underneath it as normal. Lifting it fades that one sheet (opacity, on
    * the compositor), so the entrance stays smooth however busy the page is; animating the
    * window itself would repaint all of it every frame, at exactly the busiest moment. With the
-   * logo entrance, if the wait passes LOGO_MS, the theme's mark (html::before) fades in on the cover and breathes;
-   * on the lift it swells and dissolves while the cover fades from under it.
+   * logo entrance, the mark builds on the cover (#se-cover-mark, markCSS) and the cover lifts as
+   * its name comes in; the mark swells and dissolves while the cover fades from under it.
    *
    * Transparent windows (overlay, toasts, Big Picture side menus) can't take a cover over the
    * game: their body is just hidden until ready, then shown.
@@ -359,7 +353,6 @@
   if (MENU) root.setAttribute('data-se-menu-window', '');
   const TRANSPARENT = /^(?:SP Overlay:|notificationtoasts_|OverlayBrowser_|OverlayTab\d+_|QuickAccess_|MainMenu_)/;
   const MAIN = groups.has('main');
-  const LOGO_MS = 250;
   const SETTLE_STEP_MS = 150;
   const SETTLE_QUIET_MS = 450;
   const SETTLE_MAX_MS = 3000;
@@ -377,8 +370,6 @@
   const WAIT = 'html:not([data-se-styled])';
   const LIFT = 'html[data-se-lifting]';
   const LOGO_LIFT = 'html[data-se-lifting="logo"]';
-  // The theme's mark (--se-brand-icon in client/navigation/nav-rail.css), used as a mask
-  const BRAND = 'url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2266 66 380 380%22%3E%3Cg transform=%22translate(0 7.92)%22%3E%3Cdefs%3E%3Cmask id=%22h%22 maskUnits=%22userSpaceOnUse%22 x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22%3E%3Crect x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22302%22 cy=%22212%22 r=%2235.5%22 fill=%22%23000%22/%3E%3Ccircle cx=%22302%22 cy=%22212%22 r=%2219.7%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22218%22 cy=%22304%22 r=%2234.3%22 fill=%22%23000%22/%3E%3Cpath d=%22M 218 304 L 106.0 257.0%22 stroke=%22%23000%22 stroke-width=%2260.3%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M 218 304 L 106.0 257.0%22 stroke=%22%23fff%22 stroke-width=%2235%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%22218%22 cy=%22304%22 r=%2218.5%22 fill=%22%23fff%22/%3E%3C/mask%3E%3Cmask id=%22p%22 maskUnits=%22userSpaceOnUse%22 x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22%3E%3Crect x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22 fill=%22%23fff%22/%3E%3Cpath d=%22M 189.2 282.4 L 262.1 178.4 A 52 52 0 1 1 335.6 251.9 L 241.6 330.8 A 36 36 0 1 1 189.2 282.4 Z%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%2231.7%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M 218 304 L 106.0 257.0%22 stroke=%22%23000%22 stroke-width=%2266.7%22 stroke-linecap=%22round%22/%3E%3C/mask%3E%3Cmask id=%22s%22 maskUnits=%22userSpaceOnUse%22 x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22%3E%3Crect x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22 fill=%22%23fff%22/%3E%3Cpath d=%22M50 0 C53 32 68 47 100 50 C68 53 53 68 50 100 C47 68 32 53 0 50 C32 47 47 32 50 0 Z%22 fill=%22%23000%22 transform=%22translate(199.00 49.00) scale(1.14)%22/%3E%3C/mask%3E%3Cmask id=%22q0%22 maskUnits=%22userSpaceOnUse%22 x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22%3E%3Crect x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22 fill=%22%23fff%22/%3E%3Crect width=%2281.0%22 height=%22111.0%22 rx=%2216%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%2237.2%22 transform=%22translate(248.0 230.0) rotate(0) translate(-40.5 -55.5)%22/%3E%3Crect width=%2281.0%22 height=%22111.0%22 rx=%2216%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%2237.2%22 transform=%22translate(285.5 239.0) rotate(20) translate(-40.5 -55.5)%22/%3E%3C/mask%3E%3Cmask id=%22q1%22 maskUnits=%22userSpaceOnUse%22 x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22%3E%3Crect x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22 fill=%22%23fff%22/%3E%3Crect width=%2281.0%22 height=%22111.0%22 rx=%2216%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%2237.2%22 transform=%22translate(285.5 239.0) rotate(20) translate(-40.5 -55.5)%22/%3E%3C/mask%3E%3Cmask id=%22q2%22 maskUnits=%22userSpaceOnUse%22 x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22%3E%3Crect x=%2266%22 y=%2266%22 width=%22380%22 height=%22380%22 fill=%22%23fff%22/%3E%3C/mask%3E%3C/defs%3E%3Cg mask=%22url(%23p)%22%3E%3Cg mask=%22url(%23s)%22%3E%3Cpath d=%22M256.00 106.00 A150 150 0 0 1 256.00 406.00%22 fill=%22none%22 stroke=%22%23000%22 stroke-opacity=%220.32%22 stroke-width=%2231.7%22/%3E%3Cpath d=%22M256.00 406.00 A150 150 0 0 1 255.97 106.00%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%2231.7%22/%3E%3Cg mask=%22url(%23q0)%22%3E%3Crect width=%2278.0%22 height=%22108.0%22 rx=%2216%22 fill=%22%23000%22 fill-opacity=%220.32%22 stroke=%22%23000%22 stroke-width=%2218.2%22 transform=%22translate(210.5 239.0) rotate(-22) translate(-39.0 -54.0)%22/%3E%3C/g%3E%3Cg mask=%22url(%23q1)%22%3E%3Crect width=%2281.0%22 height=%22111.0%22 rx=%2216%22 fill=%22%23000%22 fill-opacity=%220.32%22 stroke=%22%23000%22 stroke-width=%2218.2%22 transform=%22translate(248.0 230.0) rotate(0) translate(-40.5 -55.5)%22/%3E%3C/g%3E%3Cg mask=%22url(%23q2)%22%3E%3Crect width=%2281.0%22 height=%22111.0%22 rx=%2216%22 fill=%22%23000%22 fill-opacity=%220.32%22 stroke=%22%23000%22 stroke-width=%2218.2%22 transform=%22translate(285.5 239.0) rotate(20) translate(-40.5 -55.5)%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg mask=%22url(%23h)%22%3E%3Cpath d=%22M 189.2 282.4 L 262.1 178.4 A 52 52 0 1 1 335.6 251.9 L 241.6 330.8 A 36 36 0 1 1 189.2 282.4 Z%22 fill=%22%23000%22/%3E%3Cpath d=%22M 218 304 L 106.0 257.0%22 stroke=%22%23000%22 stroke-width=%2235%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cpath d=%22M50 0 C53 32 68 47 100 50 C68 53 53 68 50 100 C47 68 32 53 0 50 C32 47 47 32 50 0 Z%22 fill=%22%23000%22 transform=%22translate(218.00 68.00) scale(0.76)%22/%3E%3C/g%3E%3C/svg%3E")';
   /*
    * The theme's settings (client/shared/settings/settings.js, localStorage "se-settings", shared by every
    * client window): the option stylesheets they switch on and the colour palette, in one
@@ -444,74 +435,342 @@
   })();
 
   /*
-   * The entrance is a setting (splash | logo | fade | none), read from the settings above;
-   * <html data-se-entrance> carries it.
-   *
-   * "splash" is the main window's: client/entrance/ mounts the splash over the cover, and the
-   * reveal hands over to it (finish()) instead of lifting the cover, so its "Ready" lands on the
-   * finished Library. Other windows take the logo entrance with it, and the main window falls
-   * back to a plain lift if the splash never mounted.
+   * The entrance is a setting (logo | fade | none), read from the settings above; <html
+   * data-se-entrance> carries it. A saved choice the theme no longer has (Splash) takes Logo.
    */
-  const ENTRANCES = ['splash', 'logo', 'fade', 'none'];
-  const chosen = ENTRANCES.includes(settings.values?.entrance) ? settings.values.entrance : 'splash';
-
-  /*
-   * "Show splash" (every start | daily | first): when the main window may play the splash; a
-   * start that may not takes Logo. The last splash's time is kept in localStorage.
-   */
-  const SPLASH_KEY = 'se-splash-last';
-  const splashDue = () => {
-    const rule = settings.values?.['splash-when'];
-    if (!MAIN || !rule) return true;
-    let last = 0;
+  const ENTRANCES = ['logo', 'fade', 'none'];
+  const entrance = ENTRANCES.includes(settings.values?.entrance) ? settings.values.entrance : 'logo';
+  // What the splash entrance, now removed, kept in storage: cleared by the main window
+  const SPLASH_LEFTOVERS = ['se-splash-last', 'se-splash-game', 'se-splash-hero', 'se-splash-logo', 'se-start-view', 'se-home-board-drawn'];
+  if (MAIN) {
     try {
-      last = Number(localStorage.getItem(SPLASH_KEY)) || 0;
-    } catch { /* storage unreadable: the default stands */ }
-    if (rule === 'first') return !last;
-    return new Date(last).toDateString() !== new Date().toDateString(); // daily
-  };
-  const entrance = chosen === 'splash' && !splashDue() ? 'logo' : chosen;
-  if (MAIN && entrance === 'splash') {
-    try {
-      localStorage.setItem(SPLASH_KEY, String(Date.now()));
-    } catch { /* storage refused (full or blocked): kept in memory only */ }
+      for (const key of SPLASH_LEFTOVERS) localStorage.removeItem(key);
+    } catch { /* storage unreadable: they stay, unused */ }
   }
 
-  // The cover each entrance uses: the splash draws its own over a plain one
-  const coverKind = (setting = entrance) => (setting !== 'splash' ? setting : MAIN ? 'fade' : 'logo');
+  /*
+   * The Logo entrance: the cover builds the theme's mark and its name, and lifts into the window
+   * as the name comes in. It's drawn in pieces (the three game cards and their shelf, the piston, its spark), each a
+   * still picture on its own layer, moved only by transform and opacity: the compositor runs it,
+   * so it stays smooth while the window is busy loading (one animated SVG would be redrawn on the
+   * main thread every frame). The pieces share the mark's 380-unit view, so they stack into the
+   * whole mark: the same drawing as dev/brand.py's (its shapes are those below), kept in step by
+   * hand.
+   */
+  // The Logo cover is the main window's (as coverKind below, which comes later)
+  const LOGO_COVER = MAIN && entrance === 'logo';
+  // dev/brand.py draws the whole mark 6 right and 2 down (WINDOW); here that shift is in each piece
+  const MARK_PISTON = 'translate(261 254) scale(1.15) translate(-229 -250)';
+  const MARK_HEAD = 'M 189.2 282.4 L 262.1 178.4 A 52 52 0 1 1 335.6 251.9 L 241.6 330.8 A 36 36 0 1 1 189.2 282.4 Z';
+  const MARK_STAR = 'M50 0 C53 32 68 47 100 50 C68 53 53 68 50 100 C47 68 32 53 0 50 C32 47 47 32 50 0 Z';
+  const MARK_ROD = 'M 218 304 L 106 257';
+  const markSvg = (body) =>
+    `url("data:image/svg+xml,${encodeURIComponent(
+      `<svg xmlns='http://www.w3.org/2000/svg' viewBox='66 66 380 380'>${body}</svg>`,
+    )}")`;
+  const markMask = (id, body) =>
+    `<mask id='${id}' maskUnits='userSpaceOnUse' x='66' y='66' width='380' height='380'>` +
+    `<rect x='66' y='66' width='380' height='380' fill='#fff'/>${body}</mask>`;
+  // The large mark (dev/brand.py's, the Brand sheet's primary): three game cards fanned from the
+  // Library on a shelf. Each piece is whole: the gap around the piston is the piston's own
+  // (MARK_GAP), so it arrives with the piston and leaves no hole before it; the side cards carry
+  // their cut around the front card, which rises first
+  const markPart = (body) => markSvg(`<g transform='translate(6 2)'>${body}</g>`);
+  const MARK_FRONT_CUT =
+    `<mask id='f' maskUnits='userSpaceOnUse' x='66' y='66' width='380' height='380'><rect x='66' y='66' width='380' height='380' fill='#fff'/>` +
+    `<rect x='176' y='120' width='160' height='232' rx='24' stroke='#000' stroke-width='34'/></mask>`;
+  const markSide = (x, angle, cx) =>
+    `<defs>${MARK_FRONT_CUT}</defs><g mask='url(#f)'><g transform='rotate(${angle} ${cx} 236)'>` +
+    `<rect x='${x}' y='156' width='108' height='160' rx='20' fill='#fff' fill-opacity='.32' stroke='#fff' stroke-width='16'/>` +
+    `<rect x='${x + 14}' y='170' width='80' height='78' rx='10' fill='#fff' fill-opacity='.4'/>` +
+    `<rect x='${x + 14}' y='262' width='54' height='9' rx='4.5' fill='#fff' fill-opacity='.6'/></g></g>`;
+  // The gap around the piston: its outline, wider, filled with the cover's ground over the window
+  const MARK_GAP = markSvg(
+    `<g transform='${MARK_PISTON}'><path d='${MARK_HEAD}' stroke='#000' stroke-width='27.54' stroke-linejoin='round'/>` +
+      `<path d='${MARK_ROD}' stroke='#000' stroke-width='62.54' stroke-linecap='round'/></g>`,
+  );
+  // In build order: the front card (its art, title, Play and achievements), the left card, the
+  // right card, the shelf
+  const MARK_PARTS = [
+    `<rect x='176' y='120' width='160' height='232' rx='24' fill='#fff' fill-opacity='.32' stroke='#fff' stroke-width='16'/>` +
+      `<rect x='192' y='136' width='128' height='118' rx='12' fill='#fff' fill-opacity='.5'/>` +
+      `<rect x='192' y='268' width='92' height='12' rx='6' fill='#fff' fill-opacity='.7'/>` +
+      `<rect x='192' y='290' width='60' height='8' rx='4' fill='#fff' fill-opacity='.4'/>` +
+      `<rect x='192' y='312' width='58' height='24' rx='12' fill='#fff' fill-opacity='.9'/>` +
+      `<circle cx='290' cy='324' r='8' fill='#fff' fill-opacity='.45'/><circle cx='312' cy='324' r='8' fill='#fff' fill-opacity='.45'/>`,
+    markSide(112, -11, 166),
+    markSide(292, 11, 346),
+    `<rect x='150' y='370' width='212' height='10' rx='5' fill='#fff' fill-opacity='.35'/>`,
+  ].map(markPart);
+  // The piston, with the joint's ring and the spark's round seat cut out of it. The star-shaped
+  // gap around the spark's points is the spark's own (MARK_SEAT), so it turns and shrinks with it
+  // and leaves no empty star behind.
+  const MARK_BODY = markSvg(
+    `<defs>${markMask(
+      'h',
+      `<circle cx='302' cy='212' r='33'/>` +
+        `<circle cx='218' cy='304' r='34.3'/><path d='${MARK_ROD}' stroke='#000' stroke-width='60.3' stroke-linecap='round'/>` +
+        `<path d='${MARK_ROD}' stroke='#fff' stroke-width='35' stroke-linecap='round'/><circle cx='218' cy='304' r='18.5' fill='#fff'/>`,
+    )}</defs><g transform='${MARK_PISTON}'><g mask='url(#h)'><path d='${MARK_HEAD}' fill='#fff'/>` +
+      `<path d='${MARK_ROD}' stroke='#fff' stroke-width='35' stroke-linecap='round'/></g></g>`,
+  );
+  // The gap around the spark: a slightly larger star, filled with the cover's ground
+  const MARK_SEAT = markSvg(
+    `<g transform='${MARK_PISTON}'><path d='${MARK_STAR}' transform='translate(247 157) scale(1.1)'/></g>`,
+  );
+  const MARK_SPARK = markSvg(
+    `<g transform='${MARK_PISTON}'><path d='${MARK_STAR}' fill='#f0c060' transform='translate(257 167) scale(.9)'/></g>`,
+  );
+  // The spark alone, as the special-day line's icon
+  const SPARK_ICON = `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='${MARK_STAR}' fill='#f0c060'/></svg>`,
+  )}")`;
+  // The spark's centre in the box (its turn and pulse), and the piston's slide-in offset: the
+  // mark's units over the 380-unit view
+  const MARK_SPARK_AT = '73.41% 37.97%';
+  const MARK_SLIDE = '-7.26% 3.03%';
+  const MARK_RISE = '0 4.74%';
+  /*
+   * The sparks (the Sparks startup background, client/startup/startup.js, carried on into the
+   * build): each flies in from across the window and lands on its part as that part finishes
+   * rising, then goes out: blue on the cards and shelf (in their order), white on the piston, gold in
+   * the spark's seat. One a row: [part (0-3 the cards and shelf, 4 the piston, 5 the seat), x, y (its landing
+   * place, as a share of the mark's box), colour (0 blue, 1 white, 2 gold), size (a share of the
+   * box), where it starts (vw, vh)]; the landing places are points on the mark's own outlines.
+   * At the lift a short trail follows the mark into the title bar (trailSparks).
+   */
+  const SPARK_LAND = [
+    [0,0.353,0.147,0,0.055,28.3,29.2], [0,0.516,0.147,0,0.065,44.5,38.1], [0,0.695,0.147,0,0.045,29.4,18.8], [0,0.726,0.353,0,0.055,57.7,59.0],
+    [0,0.726,0.616,0,0.065,26.5,64.3], [0,0.516,0.758,0,0.055,48.5,74.8], [0,0.305,0.458,0,0.055,72.1,77.6], [1,0.106,0.309,0,0.065,18.0,62.3],
+    [1,0.136,0.464,0,0.065,79.0,52.3], [1,0.167,0.619,0,0.045,83.9,42.5], [1,0.146,0.264,0,0.055,81.4,70.0], [1,0.223,0.249,0,0.045,79.8,27.8],
+    [1,0.252,0.672,0,0.055,57.7,67.4], [1,0.317,0.660,0,0.065,67.9,28.4], [2,0.925,0.309,0,0.065,50.0,44.1], [2,0.895,0.464,0,0.045,85.9,53.7],
+    [2,0.865,0.619,0,0.055,67.3,76.0], [2,0.886,0.264,0,0.055,79.5,32.3], [2,0.808,0.249,0,0.065,26.8,52.7], [2,0.780,0.672,0,0.055,55.2,83.6],
+    [2,0.715,0.660,0,0.055,82.7,67.4], [3,0.274,0.818,0,0.065,67.3,66.4], [3,0.361,0.818,0,0.045,80.8,51.6], [3,0.447,0.818,0,0.065,35.3,27.0],
+    [3,0.516,0.818,0,0.065,44.5,59.6], [3,0.584,0.818,0,0.055,68.1,60.3], [3,0.671,0.818,0,0.055,27.3,72.2], [3,0.758,0.818,0,0.045,49.2,34.1],
+    [4,0.610,0.279,1,0.065,75.8,30.0], [4,0.460,0.495,1,0.055,56.2,70.6], [4,0.868,0.319,1,0.065,24.0,30.9], [4,0.531,0.758,1,0.045,41.1,42.8],
+    [4,0.357,0.550,1,0.045,70.0,74.9], [4,0.092,0.495,1,0.055,55.5,83.8], [4,0.642,0.661,1,0.045,49.0,75.2], [4,0.363,0.724,1,0.065,72.5,48.8],
+    [4,0.739,0.229,1,0.045,16.0,78.3], [4,0.184,0.590,1,0.045,50.0,47.4], [4,0.813,0.516,1,0.055,54.5,46.5], [4,0.726,0.590,1,0.065,63.9,74.8],
+    [5,0.770,0.395,2,0.045,41.0,33.0], [5,0.730,0.419,2,0.055,71.1,79.1], [5,0.695,0.389,2,0.045,56.9,38.7], [5,0.713,0.346,2,0.045,67.7,32.9],
+    [5,0.759,0.350,2,0.045,24.5,72.5],
+  ];
+  const SPARK_OUT_MS = 180;
+  const SPARK_TRAIL = 9;
+  /*
+   * The build, in order, top to bottom: the cards and shelf rise in one by one, the piston
+   * slides in, then the name, a greeting (your avatar and name) and a status line (your games,
+   * friends online), all in by MARK_BUILD_MS: paced to this PC, the middle of the main window's
+   * last PACE_KEEP settle times (startPace), so the name lands as the Library settles.
+   * Then the cover lifts: the mark glides into the title bar's lockup and the
+   * avatar into your profile while the cover fades, the words fade out. A window
+   * still loading by then keeps the finished build, its spark still turning, until it's ready.
+   * The greeting and status come from the last start (ENTRANCE_KEY, written by client/navigation/
+   * title-bar.js): this early nothing of Steam's is loaded. A first start shows only the name.
+   */
+  /*
+   * The build's pace: the main window's settle times (whenSettled, from the loader starting to the
+   * Library settled) are kept under PACE_KEY, the last PACE_KEEP of them, and the build plays over
+   * their middle value, held between PACE_MIN_MS and PACE_MAX_MS; PACE_DEFAULT_MS before there are
+   * any. Each part's start scales with it; the rise of each part (MARK_IN_MS) keeps its speed.
+   */
+  const PACE_KEY = 'se-entrance-pace';
+  const PACE_KEEP = 5;
+  const PACE_DEFAULT_MS = 2650;
+  const PACE_MIN_MS = 1800;
+  const PACE_MAX_MS = 3600;
+  const readPaces = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PACE_KEY));
+      return Array.isArray(saved) ? saved.filter((ms) => Number.isFinite(ms) && ms > 0).slice(-PACE_KEEP) : [];
+    } catch {
+      return [];
+    }
+  };
+  const startPace = () => {
+    const paces = readPaces().sort((a, b) => a - b);
+    if (!paces.length) return PACE_DEFAULT_MS;
+    const middle = paces[Math.floor(paces.length / 2)];
+    return Math.round(Math.min(PACE_MAX_MS, Math.max(PACE_MIN_MS, middle)));
+  };
+  const rememberPace = (ms) => {
+    if (!MAIN || !Number.isFinite(ms) || ms <= 0) return;
+    try {
+      localStorage.setItem(PACE_KEY, JSON.stringify([...readPaces(), Math.round(ms)].slice(-PACE_KEEP)));
+    } catch { /* storage refused (full or blocked): the next build keeps the last pace */ }
+  };
+  const MARK_IN_MS = 400; // each part's rise
+  const MARK_TAIL_MS = 350; // the status line's rise, past its start
+  const MARK_BUILD_MS = LOGO_COVER ? startPace() : PACE_DEFAULT_MS; // the status line in
+  const markAt = (ms) => Math.round((ms * (MARK_BUILD_MS - MARK_TAIL_MS)) / (PACE_DEFAULT_MS - MARK_TAIL_MS));
+  const MARK_TILE_MS = markAt(240);
+  const MARK_PISTON_MS = markAt(1000);
+  const MARK_NAME_MS = markAt(1500);
+  const MARK_GREET_MS = markAt(1900);
+  const MARK_STATUS_MS = MARK_BUILD_MS - MARK_TAIL_MS;
+  /*
+   * With the Sparks startup background the build waits SPARK_LEAD_MS first: the sparks handed on
+   * from the startup window (or the cover's own) need that long to reach the mark, and each part
+   * rises as its sparks land, not before they're there. The whole build moves with it (its parts'
+   * animations start late by the lead), the lift too (markWait).
+   */
+  const SPARKS_ON = LOGO_COVER && (settings.values?.['startup-background'] || 'sparks') === 'sparks';
+  const SPARK_LEAD_MS = SPARKS_ON ? 900 : 0;
+  const SPARK_HOLD_MS = 450;
+  const MARK_FLY_MS = 650; // the lift's glide
+  const WHO_OUT_STEP_MS = 60; // the words' fade-out, one after another
+  // The build's cover stays until the window is ready, however long Steam's start takes, so it
+  // always ends in the lift and its glide; its own fallback is only a safety for a window that
+  // never says it's ready
+  const COVER_FALLBACK_MS = LOGO_COVER ? SETTLE_MAX_MS + 7000 : FALLBACK_MS;
+  const ENTRANCE_KEY = 'se-entrance-who'; // not 'se-entrance': client/shared/settings/settings.js takes that one over
+  const who = (() => {
+    if (!LOGO_COVER) return null;
+    try {
+      const saved = JSON.parse(localStorage.getItem(ENTRANCE_KEY));
+      return saved && typeof saved === 'object' ? saved : null;
+    } catch {
+      return null;
+    }
+  })();
+  /*
+   * The words' face: the "Font" setting's own, loaded here (FontFace, held invisible until it's in)
+   * so the name never shows in a system face first; the same files core/font.css loads. Motiva
+   * Sans is Steam's own face, there once Steam's CSS is.
+   */
+  const COVER_FONTS = {
+    'sn-pro': ['SN Pro', 'core/fonts/SNPro-Variable.woff', '200 900'],
+    xmind: ['Xmind', 'core/fonts/Xmind-Variable.woff2', '100 900'],
+  };
+  const coverFont = () => {
+    const chosen = settings.values?.font;
+    if (chosen === 'motiva') return '"Motiva Sans",';
+    const [family, file, weight] = COVER_FONTS[chosen] || COVER_FONTS['sn-pro'];
+    try {
+      const face = new FontFace('se-cover', `url("${asset(file)}")`, { weight, display: 'block' });
+      document.fonts.add(face);
+      face.load().catch(() => {});
+      return '"se-cover",';
+    } catch {
+      return `"${family}",`; // no FontFace: the theme's own face once core/font.css is in
+    }
+  };
+  // The greeting's avatar takes the "Avatars" setting's shape (options/appearance/avatars-*.css;
+  // Rounded is core/tokens.css --se-avatar-radius)
+  const AVATAR_RADIUS = { square: '0%', circle: '50%', rounded: '23%' };
+  const coverAvatarRadius = () => AVATAR_RADIUS[settings.values?.avatars] || AVATAR_RADIUS.rounded;
+  // The sparks' landing: each part's rise done (the seat's just after the piston's)
+  const sparkLands = (part) =>
+    part < 4 ? part * MARK_TILE_MS + MARK_IN_MS : MARK_PISTON_MS + MARK_IN_MS + (part === 5 ? 80 : 0);
+  /*
+   * The sparks' layer (coverSparks): the whole window. Each spark is moved by its own animation
+   * (playSparks), in px worked out once, transform and opacity only, so the compositor runs them
+   * however busy the window is; no CSS variables in their keyframes (those keep an animation off
+   * the compositor). A star picture in each colour, not a mask: a masked layer costs more.
+   */
+  const sparkCSS = () =>
+    '#se-cover-sparks{display:none;position:fixed;inset:0;z-index:2147483647;pointer-events:none;overflow:hidden;contain:strict}' +
+    `${WAIT} #se-cover-sparks,${LOGO_LIFT} #se-cover-sparks{display:block}` +
+    `${WAIT} #se-cover-sparks{animation:se-cover-out .3s ${COVER_FALLBACK_MS}ms forwards}` +
+    'html[data-se-styled] #se-cover-sparks>i{visibility:hidden}' +
+    '#se-cover-sparks>*{position:absolute;left:0;top:0;background:center/contain no-repeat;opacity:0;will-change:transform,opacity}' +
+    '@media (prefers-reduced-motion:reduce){#se-cover-sparks{display:none!important}}';
+  // The cover's build, its pieces as layers (see coverCSS)
+  const markCSS = () => {
+    // A keyframe's place in the build, from its time; every part's animation lasts the whole build
+    const at = (ms) => `${((ms / MARK_BUILD_MS) * 100).toFixed(2)}%`;
+    const build = (name) => `animation:${name} ${MARK_BUILD_MS}ms linear ${SPARK_LEAD_MS}ms both`;
+    // A part that rises in at `ms`: its own keyframes, the base `x` translate kept
+    const rise = (name, ms, from, to = '0 0') =>
+      `@keyframes ${name}{0%,${at(ms)}{opacity:0;translate:${from};animation-timing-function:cubic-bezier(.2,0,.2,1)}` +
+      `${at(ms + MARK_IN_MS)},100%{opacity:1;translate:${to}}}`;
+    const parts = MARK_PARTS.map((image, i) =>
+      `#se-cover-mark .t${i}{background-image:${image};${build(`se-mark-t${i}`)}}` +
+      rise(`se-mark-t${i}`, i * MARK_TILE_MS, MARK_RISE),
+    ).join('');
+    const SHOWN = (id) => `${WAIT} #${id},${LOGO_LIFT} #${id}`;
+    return (
+      '#se-cover-mark,#se-cover-who{display:none}' +
+      `${WAIT},${LOGO_LIFT}{--se-cm-s:clamp(140px,20vmin,280px);--se-cm-k:clamp(34px,5vmin,70px)}` +
+      // The mark: centred, lifted so the mark and the words under it sit centred as one
+      `${SHOWN('se-cover-mark')}{display:block;position:fixed;top:50%;left:50%;z-index:2147483647;` +
+      'width:var(--se-cm-s);height:var(--se-cm-s);translate:-50% calc(-50% - var(--se-cm-k));' +
+      'pointer-events:none;will-change:opacity,transform}' +
+      `${WAIT} #se-cover-mark{opacity:0;animation:se-logo-in .3s ease-out forwards,` +
+      `se-cover-out .3s ${COVER_FALLBACK_MS}ms forwards}` +
+      `${LOGO_LIFT} #se-cover-mark{opacity:1;animation:none}` +
+      '#se-cover-mark i,#se-cover-mark b{position:absolute;inset:0;background:center/contain no-repeat;' +
+      'will-change:opacity,translate}' +
+      parts +
+      `#se-cover-mark .p{${build('se-mark-p')}}` +
+      rise('se-mark-p', MARK_PISTON_MS, MARK_SLIDE) +
+      `#se-cover-mark .p i{background-image:${MARK_BODY}}` +
+      // Under the piston, its gap: the ground, through the gap's shape, over the cards it rides onto
+      `#se-cover-mark .p .g{background:var(--se-bg,#171a20);-webkit-mask:${MARK_GAP} center/contain no-repeat;` +
+      `mask:${MARK_GAP} center/contain no-repeat}` +
+      // The spark layer is its gap (the ground, through the seat's shape) with the spark on top
+      `#se-cover-mark .p .s{background:var(--se-bg,#171a20);-webkit-mask:${MARK_SEAT} center/contain no-repeat;` +
+      `mask:${MARK_SEAT} center/contain no-repeat;transform-origin:${MARK_SPARK_AT};` +
+      'will-change:rotate,scale;animation:se-mark-turn 1.4s cubic-bezier(.6,0,.2,1) infinite,' +
+      'se-mark-pulse 1.4s ease-in-out infinite}' +
+      `#se-cover-mark .p .s::after{content:"";position:absolute;inset:0;background:${MARK_SPARK} center/contain no-repeat}` +
+      '@keyframes se-mark-turn{to{rotate:90deg}}' +
+      '@keyframes se-mark-pulse{50%{scale:.72}}' +
+      sparkCSS() +
+      // The words under it: the name as the lockups set it ("Steam" quiet, "Enhanced" strong), the
+      // greeting, the status; in the theme's face from the first frame (coverFont)
+      `${SHOWN('se-cover-who')}{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.2vmin,14px);` +
+      // Tucked up under the mark: its box has a little room below the shelf (about a sixth of it)
+      'position:fixed;left:50%;top:calc(50% - var(--se-cm-k) + var(--se-cm-s) * .4 + clamp(10px,1.4vmin,18px));' +
+      'translate:-50% 0;z-index:2147483647;pointer-events:none;white-space:nowrap;' +
+      `font-family:${coverFont()}var(--se-font,"SN Pro","Segoe UI",sans-serif)}` +
+      `${WAIT} #se-cover-who{animation:se-cover-out .3s ${COVER_FALLBACK_MS}ms forwards}` +
+      '#se-cover-who>*{will-change:opacity,translate}' +
+      '#se-cover-who .w{font-weight:600;font-size:clamp(16px,2.4vmin,30px);line-height:1;letter-spacing:-.01em;' +
+      `color:var(--se-text-strong,#fff);${build('se-mark-w')}}` +
+      '#se-cover-who .w span{color:var(--se-text-muted,#a2acb7);font-weight:500}' +
+      rise('se-mark-w', MARK_NAME_MS, '0 40%') +
+      '#se-cover-who .g{display:flex;align-items:center;gap:.55em;font-weight:500;font-size:clamp(13px,1.7vmin,20px);' +
+      `line-height:1.4;color:var(--se-text-muted,#a2acb7);${build('se-mark-g')}}` +
+      rise('se-mark-g', MARK_GREET_MS, '0 6px') +
+      `#se-cover-who .g img{width:1.45em;height:1.45em;border-radius:${coverAvatarRadius()};object-fit:cover;` +
+      'box-shadow:0 0 0 2px var(--se-bg,#171a20),0 0 0 3px var(--se-online,#4cb4ff);will-change:transform,opacity}' +
+      '#se-cover-who .st{font-weight:500;font-size:clamp(12px,1.5vmin,18px);line-height:1.3;' +
+      `color:var(--se-text-faint,#8994a2);${build('se-mark-st')}}` +
+      rise('se-mark-st', MARK_STATUS_MS, '0 6px') +
+      // A special day's line: gold, after the spark
+      '#se-cover-who .st.sp,#se-cover-who .st.up{display:flex;align-items:center;gap:.45em;color:#f0c060}' +
+      '#se-cover-who .st.up{color:var(--se-accent,#7cc4ff)}' +
+      `#se-cover-who .st.sp::before,#se-cover-who .st.up::before{content:"";width:.85em;height:.85em;background:${SPARK_ICON} center/contain no-repeat}` +
+      // The lift: the words fade out where they are, the build in reverse (status, greeting, name,
+      // WHO_OUT_STEP_MS apart); the avatar flies (see flyCover)
+      `${LOGO_LIFT} #se-cover-who .st{animation:se-who-out .18s ease-out both}` +
+      `${LOGO_LIFT} #se-cover-who .g span{animation:se-who-out .18s ease-out ${WHO_OUT_STEP_MS}ms both}` +
+      `${LOGO_LIFT} #se-cover-who .w{animation:se-who-out .18s ease-out ${WHO_OUT_STEP_MS * 2}ms both}` +
+      `${LOGO_LIFT} #se-cover-who .g{animation:none;opacity:1;translate:0 0}` +
+      '@keyframes se-who-out{from{opacity:1}to{opacity:0}}' +
+      // Reduced motion: the whole build, still
+      '@media (prefers-reduced-motion:reduce){#se-cover-mark i,#se-cover-mark b,#se-cover-who>*' +
+      '{animation:none!important;opacity:1;translate:none}}'
+    );
+  };
+  // The cover each entrance uses: the Logo's build is the main window's; other windows open too
+  // quickly to see it, so they fade
+  const coverKind = (setting = entrance) => (setting === 'logo' && !MAIN ? 'fade' : setting);
   // The cover for each entrance (see the top of this section)
   const coverCSS = (setting) => {
     const kind = coverKind(setting);
     const lift = kind === 'none' ? 0 : LIFT_MS;
     // The lift's animations have their own names: a CSS animation that keeps its name keeps its
     // clock, so reusing the fallback's would start the lift part-way through (or already over).
-    let css =
+    const css =
       `${WAIT},${LIFT}{background:var(--se-bg,#171a20)!important}` + // the token once loaded; its value before
       `${WAIT}::after,${LIFT}::after{content:"";position:fixed;inset:0;z-index:2147483646;` +
       'background:var(--se-bg,#171a20);will-change:opacity}' +
-      `${WAIT}::after{animation:se-cover-out ${lift}ms ease ${FALLBACK_MS}ms forwards}` +
+      `${WAIT}::after{animation:se-cover-out ${lift}ms ease ${COVER_FALLBACK_MS}ms forwards}` +
       `${LIFT}::after{pointer-events:none;animation:se-cover-lift ${lift + 60}ms cubic-bezier(.4,0,.2,1) 40ms both}` +
       '@keyframes se-cover-out{to{opacity:0;visibility:hidden}}' + // hidden lets clicks through
       '@keyframes se-cover-lift{from{opacity:1}to{opacity:0}}';
     if (kind !== 'logo') return css;
-    // The mark: fades in, breathes while the window loads; on the lift it swells and dissolves.
-    // The cover gets a faint blue halo where it sits.
-    css +=
-      `${WAIT}::after,${LIFT}::after{background:radial-gradient(circle at 50% 50%,` +
-      'color-mix(in srgb,var(--se-color-accent,#7cc4ff) 9%,transparent),transparent 160px) var(--se-bg,#171a20)}' +
-      `${WAIT}::before,${LOGO_LIFT}::before{content:"";position:fixed;top:50%;left:50%;z-index:2147483647;` +
-      'width:72px;height:72px;margin:-36px 0 0 -36px;pointer-events:none;background:var(--se-text,#e6e8eb);' + // --se-text
-      `-webkit-mask:${BRAND} center/contain no-repeat;mask:${BRAND} center/contain no-repeat;` +
-      'will-change:opacity,scale}' +
-      `${WAIT}::before{opacity:0;animation:se-logo-in .4s ease-out ${LOGO_MS}ms forwards,` +
-      `se-logo-breathe 2.4s ease-in-out ${LOGO_MS}ms infinite,se-cover-out .3s ${FALLBACK_MS}ms forwards}` +
-      `${LOGO_LIFT}::before{animation:se-logo-lift ${LIFT_MS}ms cubic-bezier(.2,.6,.3,1) forwards}` +
-      '@keyframes se-logo-in{from{opacity:0}to{opacity:.92}}' +
-      '@keyframes se-logo-breathe{0%,100%{scale:1}50%{scale:.94}}' +
-      '@keyframes se-logo-lift{from{opacity:.92;scale:1}60%{opacity:0}to{opacity:0;scale:1.5}}' +
-      `@media (prefers-reduced-motion:reduce){${WAIT}::before{animation-name:se-logo-in,none,se-cover-out}` +
-      '@keyframes se-logo-lift{from{opacity:.92}to{opacity:0}}}';
-    return css;
+    return css + '@keyframes se-logo-in{from{opacity:0}to{opacity:1}}' + markCSS();
   };
   const HIDE =
     `${WAIT} body{visibility:hidden;animation:se-guard ${FALLBACK_MS}ms step-end forwards}` +
@@ -526,21 +785,530 @@
     root.dataset.seEntrance = entrance;
   }
 
+  /*
+   * The Logo cover's build (markCSS): the mark's pieces (one layer each) and the
+   * words, on the window's root so they show before <body> exists. Gone once the cover has lifted.
+   */
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  };
+  // The words under the mark: the name, and from the last start the greeting and status
+  /*
+   * A special day swaps the status line (gold, with the spark; the greeting too on your
+   * anniversary), from what client/navigation/title-bar.js keeps under DAYS_KEY: the day you joined
+   * Steam, a year or more on; else a Steam sale, taken as one when at least SALE_MIN games and
+   * SALE_SHARE of your wishlist were discounted at a read under SALE_FRESH_MS old. Nothing saved, or
+   * the words not yet in your language: the usual line.
+   */
+  const DAYS_KEY = 'se-entrance-days';
+  const SALE_MIN = 5;
+  const SALE_SHARE = 0.25;
+  const SALE_FRESH_MS = 36 * 60 * 60 * 1000;
+  let specialMemo;
+  const specialDay = (say) => {
+    if (specialMemo !== undefined) return specialMemo;
+    specialMemo = null;
+    let days = null;
+    try {
+      days = JSON.parse(localStorage.getItem(DAYS_KEY));
+    } catch { /* unreadable: the usual line */ }
+    if (!days || typeof days !== 'object') return specialMemo;
+    const today = new Date();
+    const joined = Number.isFinite(days.since) ? new Date(days.since) : null;
+    const years = joined ? today.getFullYear() - joined.getFullYear() : 0;
+    if (joined && years >= 1 && joined.getMonth() === today.getMonth() && joined.getDate() === today.getDate() &&
+      say.anniversary && say.yearsOnSteam) {
+      const games = Number.isFinite(who?.games) && say.games ? ` · ${who.games.toLocaleString()} ${say.games}` : '';
+      specialMemo = { hello: say.anniversary, status: `${years} ${years === 1 ? say.yearOnSteam : say.yearsOnSteam}${games}` };
+      return specialMemo;
+    }
+    const sale = days.sale;
+    if (sale && Date.now() - sale.at < SALE_FRESH_MS && sale.count >= SALE_MIN && sale.count >= sale.total * SALE_SHARE &&
+      say.sale && say.wishlistSale) {
+      specialMemo = { status: `${say.sale} · ${sale.count.toLocaleString()} ${say.wishlistSale}` };
+    }
+    return specialMemo;
+  };
+  // Late: "Up late" from NIGHT_FROM, "Good morning" again from MORNING_FROM
+  const NIGHT_FROM = 22;
+  const MORNING_FROM = 5;
+  /*
+   * The theme's version (skin.json), read as the build starts and kept under VERSION_KEY: a start
+   * on a newer one than last time says so in the status line ("Updated to 1.7.22", in the accent,
+   * after the spark), in place of the counts; the next start is the usual line. A first start only
+   * notes it. The words are in your language once client/navigation/title-bar.js has saved them.
+   */
+  const VERSION_KEY = 'se-version-seen';
+  const noteUpdate = (status, say) => {
+    fetch(asset('skin.json'))
+      .then((response) => (response.ok ? response.json() : null))
+      .then((skin) => {
+        const version = typeof skin?.version === 'string' ? skin.version : '';
+        if (!version) return;
+        let seen = null;
+        try {
+          seen = localStorage.getItem(VERSION_KEY);
+          localStorage.setItem(VERSION_KEY, version);
+        } catch { /* storage unreadable: no notice */ }
+        if (!seen || seen === version || !status || status.classList.contains('sp')) return;
+        status.textContent = `${say.updated || 'Updated to'} ${version}`;
+        status.className = 'st up';
+      })
+      .catch(() => {});
+  };
+  const coverWords = () => {
+    const words = el('div');
+    words.id = 'se-cover-who';
+    words.setAttribute('aria-hidden', 'true');
+    const name = el('span', 'w');
+    name.append(el('span', '', 'Steam'), ' Enhanced');
+    words.append(name);
+    const say = who?.words || {};
+    if (who?.name) {
+      const hour = new Date().getHours();
+      const late = hour >= NIGHT_FROM || hour < MORNING_FROM;
+      const hello = specialDay(say)?.hello ||
+        (late ? say.night || say.evening : hour < 12 ? say.morning : hour < 18 ? say.afternoon : say.evening);
+      const greet = el('span', 'g');
+      if (who.avatar) {
+        const avatar = el('img');
+        avatar.src = who.avatar;
+        avatar.alt = '';
+        greet.append(avatar);
+      }
+      greet.append(el('span', '', `${hello || 'Hello'}, ${who.name}`));
+      words.append(greet);
+    }
+    const games = Number.isFinite(who?.games) && say.games ? `${who.games.toLocaleString()} ${say.games}` : '';
+    const special = specialDay(say);
+    const status = special?.status || [
+      games,
+      Number.isFinite(who?.friends) && say.friends ? `${who.friends.toLocaleString()} ${say.friends}` : '',
+    ].filter(Boolean).join(' · ');
+    // A first start (nothing saved yet): a welcome, in English since no words are saved either
+    const first = !who;
+    if (first) {
+      const welcome = el('span', 'g');
+      welcome.append(el('span', '', 'Welcome. Your Library, restyled.')); // a span: it fades at the lift
+      words.append(welcome);
+    }
+    const line = el('span', special ? 'st sp' : 'st', first ? 'Make it yours in the theme’s settings' : status);
+    if (first || status) words.append(line);
+    noteUpdate(first ? null : line, say);
+    return words;
+  };
+  // The mark's box as markCSS places it (--se-cm-s, --se-cm-k), in px
+  const markBox = () => {
+    const vmin = Math.min(innerWidth, innerHeight) / 100;
+    const size = Math.min(280, Math.max(140, 20 * vmin));
+    const lift = Math.min(70, Math.max(34, 5 * vmin));
+    return { size, left: innerWidth / 2 - size / 2, top: innerHeight / 2 - lift - size / 2 };
+  };
+  // The star in the sparks' three colours: the accent and the strong text as the palette has them
+  const sparkPictures = () => {
+    const style = getComputedStyle(root);
+    const token = (name, fallback) => {
+      const value = style.getPropertyValue(name).trim();
+      return /^(#[0-9a-f]{3,8}|rgba?\([^()]*\))$/i.test(value) ? value : fallback;
+    };
+    return [token('--se-accent', '#7cc4ff'), token('--se-text-strong', '#ffffff'), '#f0c060'].map(
+      (fill) =>
+        `url("data:image/svg+xml,${encodeURIComponent(
+          `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='${MARK_STAR}' fill='${fill}'/></svg>`,
+        )}")`,
+    );
+  };
+  let sparkLook = null;
+  // A spark: placed by its centre at (x, y), its size and colour fixed
+  const sparkNode = (tag, colour, x, y, size) => {
+    const node = el(tag);
+    const half = size / 2;
+    node.style.cssText = `width:${size}px;height:${size}px;left:${x - half}px;top:${y - half}px;background-image:${sparkLook[colour]}`;
+    return node;
+  };
+  // The sparks' layer: one spark a row of SPARK_LAND, laid out where it lands (on the mark's box,
+  // so a window resized before the build still has them land true); playSparks starts each off
+  // where it comes from
+  const coverSparks = () => {
+    const layer = el('div');
+    layer.id = 'se-cover-sparks';
+    layer.setAttribute('aria-hidden', 'true');
+    sparkLook = sparkPictures();
+    for (const [, x, y, colour, share] of SPARK_LAND) {
+      const node = el('i');
+      node.style.cssText =
+        `width:calc(var(--se-cm-s) * ${share});height:calc(var(--se-cm-s) * ${share});` +
+        `left:calc(50vw + (${x} - ${share / 2} - .5) * var(--se-cm-s));` +
+        `top:calc(50vh - var(--se-cm-k) + (${y} - ${share / 2} - .5) * var(--se-cm-s));background-image:${sparkLook[colour]}`;
+      layer.append(node);
+    }
+    // The field: more sparks over the whole window that don't land (ambientSparks)
+    let seed = 23;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < SPARK_FIELD; i++) {
+      const x = 3 + rand() * 94;
+      const y = 4 + rand() * 92;
+      const colour = i % 9 === 0 ? 2 : i % 3 === 0 ? 1 : 0;
+      const px = 6 + rand() * 7;
+      const node = el('i', 'f');
+      node.style.cssText = `width:${px}px;height:${px}px;left:calc(${x}vw - ${px / 2}px);top:calc(${y}vh - ${px / 2}px);background-image:${sparkLook[colour]}`;
+      layer.append(node);
+    }
+    return layer;
+  };
+  /*
+   * The field: SPARK_FIELD sparks over the whole window around the ones that land, so the cover
+   * isn't a small cluster on an empty screen. Each fades up and twinkles where it is, drifts a
+   * little toward the middle, and is gone as the build finishes (before the lift).
+   */
+  const SPARK_FIELD = 70;
+  const ambientSparks = (nodes) => {
+    let seed = 31;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const total = MARK_BUILD_MS + SPARK_LEAD_MS;
+    return nodes.map((node) => {
+      const box = node.getBoundingClientRect();
+      const dx = (innerWidth / 2 - (box.left + box.width / 2)) * (0.1 + rand() * 0.12);
+      const dy = (innerHeight / 2 - (box.top + box.height / 2)) * (0.1 + rand() * 0.12);
+      const peak = 0.35 + rand() * 0.45;
+      const dip = peak * (0.3 + rand() * 0.3);
+      const at = (ms) => Math.min(1, Math.max(0, ms / total));
+      const blink = 500 + rand() * 900;
+      return node.animate(
+        [
+          { offset: 0, transform: 'translate(0px,0px) scale(.6)', opacity: 0 },
+          { offset: at(250 + rand() * 300), opacity: peak },
+          { offset: at(250 + blink), opacity: dip },
+          { offset: at(250 + blink * 2), opacity: peak },
+          { offset: at(total - 500), opacity: peak * 0.8 },
+          { offset: 1, transform: `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(.6)`, opacity: 0 },
+        ],
+        { duration: total, fill: 'both', easing: 'linear' },
+      );
+    });
+  };
+  /*
+   * The sparks' flight, on the build's own clock: each is on its way from the first frame, one
+   * unbroken glide in that lands as its part's rise ends, then goes out. Started now and then set to the build's
+   * start (the name's animation, as markWait reads it), once that has one: the build starts when
+   * the cover is first drawn, which on a busy window comes later.
+   */
+  /*
+   * The startup window's sparks, where they were on screen as it closed (client/startup/startup.js
+   * handSparks), turned into this window's coordinates: each landing place takes one of its own
+   * colour, the earliest parts the nearest (so the first parts' sparks don't have far to go).
+   * None, or too old (a Reload UI, or a start without signing in): null, and each starts out its
+   * own way from the mark.
+   */
+  const SPARKS_KEY = 'se-startup-sparks';
+  const SPARKS_FRESH_MS = 30000;
+  /*
+   * The startup window keeps its own storage (it runs before you're signed in, so the hand-over it
+   * writes, SPARKS_KEY, isn't seen here), so its sparks are worked out again instead: the same
+   * seeded scatter as client/startup/startup.js sparksMarkup (keep the two in step), over Steam's
+   * sign-in window as it stands, centred on the work area, SIGNIN_BOX in screen units. Only when
+   * this window was made hidden, as it is behind the sign-in window; a Reload UI's is shown.
+   */
+  const SIGNIN_BOX = [690, 433];
+  const SIGNIN_SPARKS = 80;
+  const madeHidden = document.visibilityState === 'hidden';
+  /*
+   * The sparks' scatter, the same every start (a fixed seed): clear of the lockup, the heading and
+   * the bar (SPARK_CLEAR, shares of the window: left, top, right, bottom), so they gather on the
+   * right and between the words; most small and faint, a few bigger and brighter, for depth.
+   * One row a spark: [x, y (%), colour (0 blue, 1 white, 2 gold), size, twinkle s, its offset s].
+   * client/startup/startup.js draws it; this is its copy: keep the two in step.
+   */
+  const SPARK_CLEAR = [[0, 0, 50, 31], [0, 31, 48, 55], [0, 78, 100, 100]];
+  const sparkScatter = (count) => {
+    let seed = 7;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const clear = (x, y) => SPARK_CLEAR.some(([l, t, r, b]) => x > l && x < r && y > t && y < b);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      let x = 0;
+      let y = 0;
+      let tries = 0;
+      do {
+        x = 3 + rand() * 94;
+        y = 4 + rand() * 72;
+      } while (tries++ < 12 && clear(x, y));
+      const colour = i % 8 === 0 ? 2 : i % 3 === 0 ? 1 : 0;
+      const z = rand() < 0.18 ? 1.1 + rand() * 0.3 : 0.6 + rand() * 0.35;
+      out.push([x, y, colour, z, 5 + rand() * 6, -rand() * 10]);
+    }
+    return out;
+  };
+  const startupSparks = () => {
+    const [boxWidth, boxHeight] = SIGNIN_BOX;
+    const boxLeft = (screen.availWidth - boxWidth) / 2;
+    const boxTop = (screen.availHeight - boxHeight) / 2;
+    // [x, y, colour, size, opacity], shares of the screen as measureSparks hands them over
+    return sparkScatter(SIGNIN_SPARKS).map(([x, y, colour, z]) => [
+      (boxLeft + (boxWidth * x) / 100) / screen.width,
+      (boxTop + (boxHeight * y) / 100) / screen.height,
+      colour,
+      (12 * z) / screen.width,
+      0.6 * (0.5 + 0.45 * Math.min(1, (z - 0.6) / 0.8)) + 0.2,
+    ]);
+  };
+  const handedSparks = () => {
+    let handed = null;
+    try {
+      handed = JSON.parse(localStorage.getItem(SPARKS_KEY) || 'null');
+    } catch { /* worked out below */ }
+    let sparks = handed?.sparks?.length && Date.now() - handed.at < SPARKS_FRESH_MS ? handed.sparks : null;
+    if (!sparks && madeHidden) sparks = startupSparks();
+    if (!sparks) return null;
+    const { size, left, top } = markBox();
+    // From shares of the screen to this window's px (startup.js measureSparks): through this
+    // window's own place and size on the screen, each in its own measures
+    const across = (outerWidth || innerWidth) / innerWidth;
+    const down = (outerHeight || innerHeight) / innerHeight;
+    const atLeft = screenX - (screen.availLeft || 0);
+    const atTop = screenY - (screen.availTop || 0);
+    const pool = sparks.map(([x, y, colour, size = 0, opacity = 0.85]) => ({
+      x: (x * screen.width - atLeft) / across,
+      y: (y * screen.height - atTop) / down,
+      colour,
+      size: (size * screen.width) / across,
+      opacity,
+    }));
+    const order = SPARK_LAND.map((row, i) => i).sort((a, b) => sparkLands(SPARK_LAND[a][0]) - sparkLands(SPARK_LAND[b][0]));
+    const starts = [];
+    for (const i of order) {
+      const [, x, y, colour] = SPARK_LAND[i];
+      const tx = left + x * size;
+      const ty = top + y * size;
+      let best = -1;
+      let bestFar = Infinity;
+      pool.forEach((spark, k) => {
+        if (spark.used) return;
+        const far = Math.hypot(spark.x - tx, spark.y - ty) + (spark.colour === colour ? 0 : 1e6);
+        if (far < bestFar) [best, bestFar] = [k, far];
+      });
+      if (best < 0) return null;
+      pool[best].used = true;
+      starts[i] = pool[best];
+    }
+    return starts;
+  };
+  const playSparks = (layer) => {
+    // Its keyframes, from the window as it is now
+    let handed = handedSparks();
+    const keyframes = (i) => {
+      const { size, left, top } = markBox();
+      const [part, x, y, , , sx, sy] = SPARK_LAND[i];
+      const at = (ms) => Math.min(1, ms / (MARK_BUILD_MS + SPARK_LEAD_MS));
+      const land = SPARK_LEAD_MS + sparkLands(part);
+      // Handed on from the startup window: it starts as that one's spark was last drawn (where,
+      // how big, how bright), brightens as it sets off, and glides in
+      const start = handed?.[i];
+      if (start) {
+        const own = SPARK_LAND[i][4] * size;
+        const grow = start.size && own ? Math.min(3, Math.max(0.3, start.size / own)) : 1;
+        const from = `translate(${(start.x - (left + x * size)).toFixed(1)}px,${(start.y - (top + y * size)).toFixed(1)}px) scale(${grow.toFixed(2)})`;
+        // Held where it was for SPARK_HOLD_MS first: the build's clock starts a beat before the
+        // window is on screen, and a spark already on its way looks like a jump
+        return [
+          { offset: 0, transform: from, opacity: Math.min(1, Math.max(0.15, start.opacity)) },
+          { offset: at(SPARK_HOLD_MS), transform: from, easing: 'cubic-bezier(.3,0,.25,1)' },
+          { offset: at(SPARK_HOLD_MS + 300), opacity: 0.9 },
+          { offset: at(land), transform: 'translate(0px,0px) scale(.55)', opacity: 1 },
+          { offset: at(land + SPARK_OUT_MS), transform: 'translate(0px,0px) scale(.3)', opacity: 0 },
+          { offset: 1, transform: 'translate(0px,0px) scale(.3)', opacity: 0 },
+        ];
+      }
+      // Where it comes from: its own direction from the mark's middle, held between 1.3 and 3.4
+      // marks away, so a big window doesn't send it flying across the screen in a blink
+      const cx = left + size / 2;
+      const cy = top + size / 2;
+      const vx = (sx / 100) * innerWidth - cx;
+      const vy = (sy / 100) * innerHeight - cy;
+      const far = Math.hypot(vx, vy) || 1;
+      const reach = size * (1.3 + 2.1 * Math.min(1, far / (0.5 * Math.max(innerWidth, innerHeight))));
+      const ox = cx + (vx / far) * reach - (left + x * size);
+      const oy = cy + (vy / far) * reach - (top + y * size);
+      // One unbroken flight from the first frame: in from where it is, easing into its place
+      // as its part finishes rising (the near ones land first, the far ones still on their way)
+      return [
+        { offset: 0, transform: `translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(1)`, opacity: 0, easing: 'cubic-bezier(.4,0,.25,1)' },
+        { offset: at(Math.min(160, land / 3)), opacity: 0.9 },
+        { offset: at(land), transform: 'translate(0px,0px) scale(.55)', opacity: 1 },
+        { offset: at(land + SPARK_OUT_MS), transform: 'translate(0px,0px) scale(.3)', opacity: 0 },
+        { offset: 1, transform: 'translate(0px,0px) scale(.3)', opacity: 0 },
+      ];
+    };
+    const landing = [...layer.children].filter((node) => !node.classList.contains('f'));
+    const flights = landing.map((node, i) => node.animate(keyframes(i), { duration: MARK_BUILD_MS + SPARK_LEAD_MS, fill: 'both' }));
+    flights.push(...ambientSparks([...layer.querySelectorAll('i.f')]));
+    // Once the build has started: its start, and the starting places measured again (the window
+    // may have been resized since the sparks went in)
+    let tries = 0;
+    const sync = () => {
+      if (!layer.isConnected) return;
+      const clock = coverParts?.words.querySelector('.w')?.getAnimations?.()[0];
+      if (typeof clock?.startTime === 'number') {
+        handed = handedSparks();
+        flights.forEach((flight, i) => {
+          if (i < landing.length) flight.effect.setKeyframes(keyframes(i));
+          flight.startTime = clock.startTime;
+        });
+        // Used once, now the build is on screen: a Reload UI later starts its own
+        if (handed) {
+          try {
+            localStorage.removeItem(SPARKS_KEY);
+          } catch { /* kept: it goes stale on its own (SPARKS_FRESH_MS) */ }
+        }
+      } else if (tries++ < 240) requestAnimationFrame(sync);
+    };
+    requestAnimationFrame(sync);
+  };
+  let coverParts = null;
+  if (guard && LOGO_COVER) {
+    const mark = el('div');
+    mark.id = 'se-cover-mark';
+    mark.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < MARK_PARTS.length; i++) mark.append(el('i', `t${i}`));
+    const piston = el('b', 'p');
+    piston.append(el('i', 'g'), el('i'), el('i', 's'));
+    mark.append(piston);
+    coverParts = { mark, words: coverWords() };
+    // With the Sparks startup background (the default) the startup window's sparks build the mark
+    if (SPARKS_ON) coverParts.sparks = coverSparks();
+    root.append(...Object.values(coverParts));
+    if (coverParts.sparks && !matchMedia('(prefers-reduced-motion: reduce)').matches) playSparks(coverParts.sparks);
+  }
+
+  /*
+   * The lift's glide: the mark onto the title bar's lockup mark, the avatar onto your profile's,
+   * each measured now (the Library is in), moved by transform only and faded as it lands. A
+   * target that isn't there (the lockup hidden, no avatar) just has its piece fade out.
+   */
+  /*
+   * The spark's last turn: its turn and pulse (se-mark-turn, se-mark-pulse) finish the round
+   * they're in and stop, the turn's own easing bringing it to rest as the mark lands. A quarter
+   * turn ends where it began (the star repeats every 90°), so the stop never jumps.
+   */
+  const settleSpark = () => {
+    const spark = coverParts?.mark.querySelector('.p .s');
+    for (const animation of spark?.getAnimations?.() || []) {
+      const { currentIteration } = animation.effect?.getComputedTiming?.() || {};
+      if (!Number.isFinite(currentIteration)) continue;
+      try {
+        animation.effect.updateTiming({ iterations: currentIteration + 1 });
+      } catch { /* left turning: it fades with the mark */ }
+    }
+  };
+  /*
+   * The sparks' trail: SPARK_TRAIL sparks behind the mark as it glides into the lockup, each a
+   * beat later, and a few twinkling out from it as it lands. Measured before the glide moves the
+   * mark; shown past the lift's end (the layer's own display), then gone with the layer.
+   */
+  const trailSparks = (target) => {
+    const layer = coverParts?.sparks;
+    const from = coverParts?.mark.getBoundingClientRect();
+    const to = target?.getBoundingClientRect();
+    if (!layer || !from?.width || !to?.width) return;
+    layer.style.display = 'block';
+    const fx = from.left + from.width / 2;
+    const fy = from.top + from.height / 2;
+    const tx = to.left + to.width / 2;
+    const ty = to.top + to.height / 2;
+    const size = Math.max(6, from.width * 0.05);
+    const spark = (colour, x, y) => {
+      const node = sparkNode('b', colour, x, y, size);
+      layer.append(node);
+      return node;
+    };
+    for (let i = 0; i < SPARK_TRAIL; i++) {
+      const off = (((i * 7) % 5) - 2) * size * 0.4;
+      spark(i % 3, fx + off, fy + off).animate(
+        [
+          { transform: 'translate(0,0) scale(1)', opacity: 0 },
+          { opacity: 0.9 - i * 0.06, offset: 0.1 },
+          { transform: `translate(${tx - fx - off}px,${ty - fy - off}px) scale(.35)`, opacity: 0 },
+        ],
+        { duration: MARK_FLY_MS, delay: i * 22, easing: 'cubic-bezier(.5,0,.15,1)', fill: 'both' },
+      );
+    }
+    for (let i = 0; i < 6; i++) {
+      const turn = (i / 6) * Math.PI * 2 + 0.3;
+      const reach = to.width * (0.7 + (i % 2) * 0.3);
+      spark(i % 3, tx, ty).animate(
+        [
+          { transform: 'scale(.3)', opacity: 0 },
+          { opacity: 1, offset: 0.2 },
+          { transform: `translate(${Math.cos(turn) * reach}px,${Math.sin(turn) * reach}px) scale(.5)`, opacity: 0 },
+        ],
+        { duration: 450, delay: MARK_FLY_MS - 60, easing: 'cubic-bezier(.2,0,.2,1)', fill: 'both' },
+      );
+    }
+  };
+  const flyCover = () => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fly = (node, target) => {
+      if (!node) return;
+      const from = node.getBoundingClientRect();
+      const to = target?.getBoundingClientRect();
+      node.style.transition = `transform ${MARK_FLY_MS}ms cubic-bezier(.5,0,.15,1),opacity 160ms linear ${still ? 0 : MARK_FLY_MS - 160}ms`;
+      if (!still && to?.width && from.width) {
+        const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+        const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+        node.style.transform = `translate(${dx}px,${dy}px) scale(${to.width / from.width})`;
+      }
+      node.style.opacity = '0';
+    };
+    const C = window.__se?.C;
+    const account = C && document.querySelector(`.${C.FocusNavigationRoot_TitleBarControls} .${C.AccountMenu}`);
+    const lockup = document.querySelector('.se-list-brand-mark');
+    if (!still) trailSparks(lockup);
+    fly(coverParts.mark, lockup);
+    settleSpark();
+    fly(coverParts.words.querySelector('.g img'), account?.querySelector('img'));
+  };
+
   const started = performance.now();
+  // How long the lift waits for the build (see MARK_BUILD_MS); 0 when there's none or it's done
+  const markWait = (waited) => {
+    if (!coverParts) return 0;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+    // The build's own clock: its animations start when the cover is first drawn, which on a
+    // busy window can be well after the elements went in, so the time is read off the name's
+    // animation itself (not yet started: the start of the build)
+    const clock = coverParts.words.querySelector('.w')?.getAnimations?.()[0]?.currentTime;
+    const now = typeof clock === 'number' ? clock : 0;
+    if (now >= MARK_BUILD_MS + SPARK_LEAD_MS) return 0;
+    return Math.min(MARK_BUILD_MS + SPARK_LEAD_MS - now, Math.max(0, COVER_FALLBACK_MS - 100 - waited));
+  };
   const reveal = () => {
     if (revealed || pending) return;
     revealed = true;
     step(settledBy ? `revealed (settled ${settledBy})` : 'revealed');
-    const waited = performance.now() - started;
-    const splash = MAIN && entrance === 'splash' ? window.__seEntrance : null;
-    if (!splash) window.__seEntrance?.destroy(); // mounted from a stale saved setting
-    if (splash) {
-      splash.finish(); // the splash covers the window; the cover underneath just goes
-    } else if (waited < FALLBACK_MS && entrance !== 'none' && !TRANSPARENT.test(document.title)) {
-      root.setAttribute('data-se-lifting', coverKind() === 'logo' && waited > LOGO_MS ? 'logo' : '');
-      setTimeout(() => root.removeAttribute('data-se-lifting'), LIFT_MS + 120);
-    }
-    root.setAttribute('data-se-styled', '');
+    const lift = () => {
+      const waited = performance.now() - started;
+      // The build's glide outlasts the plain lift
+      const liftMs = (coverParts ? MARK_FLY_MS : LIFT_MS) + 120;
+      if (waited < COVER_FALLBACK_MS && entrance !== 'none' && !TRANSPARENT.test(document.title)) {
+        root.setAttribute('data-se-lifting', coverParts ? 'logo' : '');
+        setTimeout(() => root.removeAttribute('data-se-lifting'), liftMs);
+      }
+      root.setAttribute('data-se-styled', '');
+      if (coverParts) {
+        if (root.hasAttribute('data-se-lifting')) flyCover();
+        setTimeout(() => {
+          for (const part of Object.values(coverParts)) if (part !== coverParts.sparks) part.remove();
+        }, liftMs);
+        // The sparks' trail and twinkle outlast the glide (trailSparks)
+        setTimeout(() => coverParts.sparks?.remove(), liftMs + 500);
+      }
+    };
+    const wait = markWait(performance.now() - started);
+    if (wait) setTimeout(lift, wait);
+    else lift();
   };
   // Steam's big loading spinner (the main window's, before the Library), not the small ones
   // inside panels
@@ -566,6 +1334,8 @@
       over = true;
       observer?.disconnect();
       settledBy = how || '';
+      // A start seen through (not one loaded in the background) paces the next build
+      if (document.visibilityState === 'visible') rememberPace(performance.now() - started);
       reveal();
     };
     /*

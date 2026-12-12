@@ -1,6 +1,6 @@
 /*
  * The startup window, scoped to `html[data-se-startup]` (client/startup/startup.js): the
- * background (`aurora`, the default, `library`, `mosaic`, `wall`, `plain`, `dots`, `steam`), the
+ * background (`sparks`, the default, `aurora`, `library`, `mosaic`, `wall`, `plain`, `dots`, `steam`), the
  * lockup, the status screen and the two-step bar.
  */
 /* Also client/startup/sign-in.css */
@@ -93,7 +93,7 @@ html[data-se-startup] .se-startup-mosaic > span {
 }
 
 /*
- * Aurora (default): three soft glows (the accent, a teal and a violet mixed from theme colours)
+ * Aurora: three soft glows (the accent, a teal and a violet mixed from theme colours)
  * drifting slowly on the right and top, the Library's wireframe faint over them, behind the shade. Gradients moved by transform only, so
  * the drift stays on the compositor.
  */
@@ -140,6 +140,58 @@ html[data-se-startup] .se-startup-glow:nth-child(3) {
   }
 }
 
+/*
+ * Sparks (default): small stars in the mark's colours, each drifting up and twinkling on its own
+ * rhythm (the star, <b>, in its place, <i>). Signed in, they stay as they are: the window notes
+ * where each is on screen (startup.js handSparks) and the main window's Logo entrance starts its
+ * own sparks there and flies them in onto the mark (client/loader.js), so nothing moves before the
+ * window closes that the entrance would have to jump to catch up with.
+ */
+/* Its own stacking: the sparks' z-index stays inside the background */
+html[data-se-startup] .se-startup-bg[data-kind="sparks"] {
+  isolation: isolate;
+}
+
+html[data-se-startup] .se-startup-bg[data-kind="sparks"] > i {
+  position: absolute;
+  z-index: 1; /* over the shade: they're small enough to leave the words clear */
+  width: calc(12px * var(--z));
+  height: calc(12px * var(--z));
+  margin: calc(-6px * var(--z));
+}
+
+html[data-se-startup] .se-startup-bg[data-kind="sparks"] > i > b {
+  position: absolute;
+  inset: 0;
+  background: var(--se-spark) center / contain no-repeat;
+  will-change: transform, opacity;
+  animation: se-startup-spark var(--d) var(--se-ease-inout) var(--w) infinite alternate;
+}
+
+/* The star in each colour (startup.js sparkPictures) */
+html[data-se-startup] .se-startup-bg[data-kind="sparks"] > .c0 {
+  --se-spark: var(--se-spark-0);
+}
+
+html[data-se-startup] .se-startup-bg[data-kind="sparks"] > .c1 {
+  --se-spark: var(--se-spark-1);
+}
+
+html[data-se-startup] .se-startup-bg[data-kind="sparks"] > .c2 {
+  --se-spark: var(--se-spark-2);
+}
+
+@keyframes se-startup-spark {
+  from {
+    opacity: calc(var(--o, .6) * .45);
+    transform: translateY(0) scale(.85);
+  }
+  to {
+    opacity: var(--o, .6);
+    transform: translateY(-1.5vh) scale(1);
+  }
+}
+
 /* Wall: Steam's picture, still, blurred and dimmed */
 html[data-se-startup] .se-startup-bg[data-kind="wall"]::before {
   content: "";
@@ -169,8 +221,7 @@ html[data-se-startup] .se-startup-bg[data-kind="dots"]::before {
 }
 
 /*
- * Library: the Library's wireframe (client/shared/wireframe.css, the splash's drawing), framed as
- * in the splash, drawn alive and busy (wireframe.css).
+ * Library: the Library's wireframe (client/shared/wireframe.css), drawn alive and busy.
  */
 html[data-se-startup] .se-startup-bg .se-wf {
   position: absolute;
@@ -183,7 +234,7 @@ html[data-se-startup] .se-startup-bg[data-kind="aurora"] .se-wf {
   opacity: .4;
 }
 
-/* A brighter sweep than the splash's */
+/* A brighter sweep than the wireframe's own */
 html[data-se-startup] .se-startup-bg .se-wf-sweep {
   background: linear-gradient(100deg, transparent 38%, color-mix(in srgb, var(--se-accent) 22%, transparent) 50%, transparent 62%);
 }
@@ -236,23 +287,17 @@ html[data-se-startup] .se-startup-tile {
   background: var(--se-brand-logo) center / contain no-repeat;
 }
 
+/* The wordmark as every lockup sets it (the Brand sheet's): "Steam" quiet, "Enhanced" strong, one line */
 html[data-se-startup] .se-startup-word {
-  display: flex;
-  flex-direction: column;
-  gap: var(--se-space-2);
-}
-
-html[data-se-startup] .se-startup-word small {
-  color: var(--se-text-muted);
-  font: 400 var(--se-fs-base)/1 var(--se-font);
-  letter-spacing: .42em;
-  text-transform: uppercase;
-}
-
-html[data-se-startup] .se-startup-word b {
   color: var(--se-text-strong);
-  font: 400 36px/.92 var(--se-font);
-  letter-spacing: -.02em;
+  font: 600 32px/1 var(--se-font);
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
+html[data-se-startup] .se-startup-word span {
+  color: var(--se-text-muted);
+  font-weight: 500;
 }
 
 html[data-se-startup] ._1TR3CCCdSmI-0MXucYBuP2._2ngG3CCc-g0zyXymxnDnM0,
@@ -453,6 +498,10 @@ html[data-se-startup] .se-startup-avatar[src] {
 @media (prefers-reduced-motion: reduce) {
   html[data-se-startup] .se-startup-glow {
     animation: none;
+  }
+  html[data-se-startup] .se-startup-bg[data-kind="sparks"] > i > b {
+    animation: none;
+    opacity: var(--o, .6);
   }
   html[data-se-startup] .se-startup-mosaic > span {
     animation: none;

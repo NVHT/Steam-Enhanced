@@ -176,9 +176,9 @@
     },
     {
       key: 'entrance', section: 'Entrance', visual: true, tab: 'Startup', label: t('Window entrance'), from: 'Window entrance',
-      hint: t('How a window appears once loaded. Splash plays in the main window; other windows use Logo.'),
+      hint: t('How the main window appears once loaded. Other windows fade in (with None, they appear at once).'),
       values: [
-        opt('splash', t('Splash'), null, 'Splash'), opt('logo', t('Logo'), null, 'Logo'),
+        opt('logo', t('Logo'), null, 'Logo'),
         opt('fade', t('Fade'), null, 'Fade'), opt('none', t('None'), null, 'None'),
       ],
     },
@@ -188,21 +188,11 @@
       values: [opt('ready', t('Until ready')), opt('now', t('At once'))],
     },
     {
-      key: 'splash-when', section: 'Entrance', requires: [['entrance', 'splash']], tab: 'Startup', label: t('Show splash'),
-      hint: t('When the main window opens with the splash; other starts use Logo.'),
-      values: [opt('every', t('Every start')), opt('daily', t('Once a day')), opt('first', t('First start only'))],
-    },
-    {
-      key: 'splash-art', section: 'Entrance', requires: [['entrance', 'splash'], ['home', 'theme']], tab: 'Startup', label: t('Splash art'),
-      // 'last': Home's first game. With Steam's Home there's no stage to land in: no art
-      hint: t("The game the splash shows. Home's game moves into the Home stage as it opens."),
-      values: [opt('last', t("Home's game")), opt('random', t('Random recent')), opt('none', t('None'))],
-    },
-    {
       key: 'startup-background', section: 'Background', visual: true, tab: 'Startup', label: t('Startup background'), from: 'Startup background',
       hint: t('Behind the sign-in and startup screens.'),
       values: [
-        opt('aurora', t('Aurora'), null, 'Aurora'), opt('library', t('Library'), null, 'Library'),
+        opt('sparks', t('Sparks'), null, 'Sparks'), opt('aurora', t('Aurora'), null, 'Aurora'),
+        opt('library', t('Library'), null, 'Library'),
         opt('mosaic', t('Mosaic'), null, 'Mosaic'), opt('wall', t('Wall'), null, 'Wall'),
         opt('plain', t('Plain'), null, 'Plain'), opt('dots', t('Dots'), null, 'Dots'),
         opt('steam', 'Steam'),
@@ -215,7 +205,7 @@
     },
     {
       key: 'spinner', section: 'Loading', visual: true, tab: 'Startup', label: t('Loading spinner'), from: 'Loading spinner', scope: 'both',
-      hint: t('Everywhere: client windows, the splash and web pages.'),
+      hint: t('Everywhere: client windows and web pages.'),
       values: [
         opt('refined', t('Refined'), null, 'Refined'), opt('comet', t('Comet'), 'options/startup/spinner-comet.css', 'Comet'),
         opt('elastic', t('Elastic'), 'options/startup/spinner-elastic.css', 'Elastic'), opt('breathe', t('Breathe'), 'options/startup/spinner-breathe.css', 'Breathe'),

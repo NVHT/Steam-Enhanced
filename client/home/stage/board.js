@@ -375,49 +375,6 @@
     return Math.ceil(around + (heights.length ? Math.max(...heights) : most));
   }
 
-  /*
-   * How the board was last drawn, for the splash to draw before Home exists (client/entrance/
-   * entrance.js): the room it took under the stage (px, its margin too) and the window's height
-   * then (the splash scales the one to its own window: a board kept while Steam's window was
-   * smaller, opening or restored, drew short in a maximized one), folded or not, the page's
-   * panels and their columns, the art's widest (stage.js) and the most of the room the board may
-   * take (boardShare). Written as soon as it changes, but never while a panel still loads (its
-   * placeholder marked data-se-loading: panels-friends.js, panels-news.js) or the window goes
-   * (pagehide: Steam closing or reloading its UI), the two passing boards the splash drew short.
-   * No wait for it to hold still: Home lays out all the time, and a wait restarted by each pass
-   * kept nothing.
-   */
-  const DRAWN_KEY = 'se-home-board-drawn';
-  let drawn = null;
-  let leavingPage = false;
-  let hearingPageHide = false; // added with the first record, gone with a full teardown (dropBoard)
-  const onPageHide = () => {
-    leavingPage = true;
-  };
-  function keepDrawn(height, heroMax, share) {
-    if (!hearingPageHide) {
-      hearingPageHide = true;
-      addEventListener('pagehide', onPageHide);
-    }
-    if (leavingPage || cellsEl?.querySelector('[data-se-loading]')) return;
-    const { panels } = boardLayout();
-    const folded = panels.length > 0 && boardLine(); // with no panel on: no names, no cells
-    const cells = !panels.length || folded || !cellsEl
-      ? []
-      : [...cellsEl.children].map((cell) => [
-        cell.dataset.panel,
-        Number(/span (\d+)/.exec(cell.style.gridColumn)?.[1]) || 1,
-        openOf(cell),
-      ]);
-    const cols = Number(cellsEl?.style.getPropertyValue('--se-hs-cols')) || 12;
-    const next = JSON.stringify({ height, win: innerHeight, folded, cols, cells, heroMax, share });
-    if (next === drawn) return;
-    drawn = next;
-    try {
-      localStorage.setItem(DRAWN_KEY, next);
-    } catch { /* storage refused: the splash draws its own board */ }
-  }
-
   // Its height; raised, how far over the stage it reaches past its line (stage-tray.css)
   function sizeBoard(px, lift = 0) {
     if (!board) return;
@@ -587,8 +544,6 @@
     pagesMenu?.release();
     board?.remove();
     if (!leaving) {
-      removeEventListener('pagehide', onPageHide);
-      hearingPageHide = false;
       refresh?.disconnect();
       refresh = null;
       cells.clear();
@@ -795,7 +750,6 @@
     boardShare,
     boardWidth,
     dropBoard,
-    keepDrawn,
     openHomeMenu,
     panelOf,
     paintBoard,

@@ -1,6 +1,6 @@
 /*
  * The startup window (client/startup/startup.css, sign-in.css): the lockup and the two-step bar
- * (Network, then signing in; the Library's own bar is the splash's), the background layer, and
+ * (Network, then signing in), the background layer, and
  * the sign-in form's tags.
  */
 ((SE) => {
@@ -29,7 +29,7 @@
   const LOGIN_PHASES = { 2: 'net', 3: 'server', 4: 'lib', 6: 'off' };
   // The failure screen's `failure` prop (sp.js, the login module's failure enum): 3 = Network
   const FAILURE_NETWORK = 3;
-  const VALID_BACKGROUNDS = ['aurora', 'library', 'mosaic', 'wall', 'plain', 'dots', 'steam'];
+  const VALID_BACKGROUNDS = ['sparks', 'aurora', 'library', 'mosaic', 'wall', 'plain', 'dots', 'steam'];
 
   const docRoot = document.documentElement;
   const MOSAIC_COLS = 12;
@@ -47,7 +47,7 @@
   // The Startup background setting (client/shared/settings/settings.js), read live
   const resolveBackgroundSetting = () => {
     const val = SE.settings?.get('startup-background');
-    return VALID_BACKGROUNDS.includes(val) ? val : 'aurora';
+    return VALID_BACKGROUNDS.includes(val) ? val : 'sparks';
   };
 
   const resolveLoginStore = () => SE.global('loginStore', (s) => typeof s.loginState === 'number');
@@ -65,7 +65,7 @@
     el.className = 'se-startup-lockup';
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML =
-      '<div class="se-startup-brand"><span class="se-startup-tile"></span><span class="se-startup-word"><small>Steam</small><b>Enhanced</b></span></div>' +
+      '<div class="se-startup-brand"><span class="se-startup-tile"></span><span class="se-startup-word"><span>Steam</span> Enhanced</span></div>' +
       '<div class="se-startup-heading"><b></b><span></span></div>';
     return el;
   };
@@ -94,7 +94,7 @@
 
   /*
    * Each step's state, fill and words: a login screen waits on the second step; the Library
-   * phase is the signed-in beat (its own progress is the splash's bar); shutting down ends both.
+   * phase is the signed-in beat; shutting down ends both.
    */
   const stepStates = (phase, account) => {
     const who = account?.name;
@@ -185,6 +185,118 @@
     return `url("${new URL(`/images/${file}`, location.href).href}")`;
   };
 
+  /*
+   * Sparks: the mark's colours (blue, white, a little gold) drifting and twinkling, each with its
+   * way to the window's middle (--cx, --cy): once signed in (the Library phase) they gather there,
+   * and the main window's Logo entrance builds its mark from sparks flying in (client/loader.js).
+   * Placed the same every start (a fixed seed).
+   */
+  const SPARK_COUNT = 80;
+  /*
+   * Where the sparks are on screen, for the main window's entrance to start its own from
+   * (client/loader.js handedSparks): the hand-over between the two windows. Measured as they are
+   * drawn (the pull's progress, each one's drift and twinkle, its size), and kept up to date every
+   * SPARK_HAND_MS while signed in, so what's kept is what was last on screen when the window
+   * closed. One row a spark: [x, y (its middle), colour, size, opacity], as shares of the
+   * screen (x and size of its width, y of its height): the two windows can be zoomed differently,
+   * and each window's own measures (its px, its screen position and size) only agree with each
+   * other, so each converts through the screen it's on; client/loader.js does the same the other
+   * way.
+   */
+  // A point in the window (px) as a share of the screen, through the window's place on it
+  const onScreen = () => {
+    const across = (outerWidth || innerWidth) / innerWidth;
+    const down = (outerHeight || innerHeight) / innerHeight;
+    const left = screenX - (screen.availLeft || 0);
+    const top = screenY - (screen.availTop || 0);
+    return (x, y) => [(left + x * across) / screen.width, (top + y * down) / screen.height, across / screen.width];
+  };
+  const measureSparks = () => {
+    if (!bgLayer || bgLayerKind !== 'sparks') return;
+    const share = onScreen();
+    const sparks = [...bgLayer.children].map((node, i) => {
+      // The star itself (its drift and twinkle are its own, the pull is its spark's)
+      const star = node.firstElementChild || node;
+      const box = star.getBoundingClientRect();
+      const [x, y, unit] = share(box.left + box.width / 2, box.top + box.height / 2);
+      return [
+        Math.round(x * 1e5) / 1e5,
+        Math.round(y * 1e5) / 1e5,
+        sparkPlaces[i]?.[2] ?? 0,
+        Math.round(box.width * unit * 1e6) / 1e6,
+        Math.round(Number(getComputedStyle(star).opacity) * 100) / 100,
+      ];
+    });
+    SE.run(() => localStorage.setItem(SPARKS_KEY, JSON.stringify({ at: Date.now(), sparks })));
+  };
+  const handSparks = () => {
+    if (sparkHand) return;
+    measureSparks();
+    sparkHand = setInterval(measureSparks, SPARK_HAND_MS);
+  };
+  const stopHanding = () => {
+    clearInterval(sparkHand);
+    sparkHand = null;
+  };
+  /*
+   * The sparks' scatter, the same every start (a fixed seed): clear of the lockup, the heading and
+   * the bar (SPARK_CLEAR, shares of the window: left, top, right, bottom), so they gather on the
+   * right and between the words; most small and faint, a few bigger and brighter, for depth.
+   * One row a spark: [x, y (%), colour (0 blue, 1 white, 2 gold), size, twinkle s, its offset s].
+   * client/loader.js startupSparks works the same scatter out again: keep the two in step.
+   */
+  const SPARK_CLEAR = [[0, 0, 50, 31], [0, 31, 48, 55], [0, 78, 100, 100]];
+  const sparkScatter = (count) => {
+    let seed = 7;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const clear = (x, y) => SPARK_CLEAR.some(([l, t, r, b]) => x > l && x < r && y > t && y < b);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      let x = 0;
+      let y = 0;
+      let tries = 0;
+      do {
+        x = 3 + rand() * 94;
+        y = 4 + rand() * 72;
+      } while (tries++ < 12 && clear(x, y));
+      const colour = i % 8 === 0 ? 2 : i % 3 === 0 ? 1 : 0;
+      const z = rand() < 0.18 ? 1.1 + rand() * 0.3 : 0.6 + rand() * 0.35;
+      out.push([x, y, colour, z, 5 + rand() * 6, -rand() * 10]);
+    }
+    return out;
+  };
+  const sparksMarkup = () => {
+    sparkPlaces = [];
+    let out = '';
+    for (const [x, y, colour, z, d, w] of sparkScatter(SPARK_COUNT)) {
+      sparkPlaces.push([x, y, colour]);
+      // Its brightest: the bigger, the brighter
+      const peak = 0.5 + 0.45 * Math.min(1, (z - 0.6) / 0.8);
+      out +=
+        `<i class="c${colour}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;` +
+        `--z:${z.toFixed(2)};--o:${peak.toFixed(2)};--d:${d.toFixed(1)}s;--w:${w.toFixed(1)}s"><b></b></i>`;
+    }
+    return out;
+  };
+
+  // The star in the sparks' three colours (the accent and the strong text as the palette has them,
+  // and the mark's gold): pictures, not a mask, which costs a layer more to draw (client/loader.js
+  // draws the entrance's the same way)
+  const SPARK_STAR = 'M50 0 C53 32 68 47 100 50 C68 53 53 68 50 100 C47 68 32 53 0 50 C32 47 47 32 50 0 Z';
+  const sparkPictures = () => {
+    const style = getComputedStyle(docRoot);
+    const token = (name, fallback) => {
+      const value = style.getPropertyValue(name).trim();
+      return /^(#[0-9a-f]{3,8}|rgba?\([^()]*\))$/i.test(value) ? value : fallback;
+    };
+    return [token('--se-accent', '#7cc4ff'), token('--se-text-strong', '#ffffff'), '#f0c060'].map(
+      (fill) =>
+        `url("data:image/svg+xml,${encodeURIComponent(
+          `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='${SPARK_STAR}' fill='${fill}'/></svg>`,
+        )}")`,
+    );
+  };
+
   const syncMosaicGrid = () => {
     if (!bgLayer || bgLayerKind !== 'mosaic') return;
     const grid = bgLayer.querySelector('.se-startup-mosaic');
@@ -233,6 +345,10 @@
     bgLayer.style.setProperty('--se-startup-wall', wallImg);
 
     if (kind === 'mosaic') bgLayer.innerHTML = '<div class="se-startup-mosaic"></div>';
+    if (kind === 'sparks') {
+      bgLayer.innerHTML = sparksMarkup();
+      sparkPictures().forEach((picture, i) => bgLayer.style.setProperty(`--se-spark-${i}`, picture));
+    }
     // The Library's wireframe, alive and busy (client/shared/wireframe.js); Aurora draws it
     // faintly over three glows (startup.css)
     const wireframe = SE.wireframe?.({ alive: true, busy: true, view: SE.settings?.get('home') === 'steam' ? 'steamhome' : 'library' }) || '';
@@ -358,6 +474,7 @@
 
   const resetStartupState = () => {
     stopPolling();
+    stopHanding();
     removeChrome();
     clearSigninTags();
     for (const el of document.querySelectorAll('[data-se-startup-account]')) SE.unmark(el, 'data-se-startup-account');
@@ -382,6 +499,9 @@
       mountChrome(loginHost, true);
       updateSteps(phase, readAccount(statusBox));
       mountBackgroundLayer(bgKind);
+      // Signed in: the Library opens next, so the sparks are handed on now
+      if (phase === 'lib') handSparks();
+      else stopHanding();
       return;
     }
 

@@ -140,16 +140,6 @@
   animation-play-state: paused;
 }
 
-/*
- * Under the splash (client/entrance/, a child of <html>): the first turn and its push wait for it
- * to go, so the art it hands over (held at the push's first frame, entrance.css) lands on a push not
- * yet begun and the first game gets its whole turn
- */
-html:has(> #se-entrance) .se-hs-prog::before,
-html:has(> #se-entrance) .se-hs-layer[data-on] .se-hs-hero {
-  animation-play-state: paused;
-}
-
 .se-hs-stage[data-se-hs-idle] .se-hs-hero,
 .se-hs-stage[data-se-hs-idle] .se-ach-shine i {
   animation-play-state: paused;
@@ -583,8 +573,8 @@ html:has(> #se-entrance) .se-hs-layer[data-on] .se-hs-hero {
 /*
  * A portrait window: the stage is far taller than its width asks for. The art is drawn larger (its
  * sides cropped) to reach down to the game's block, the block and the strip are sized up, and the
- * strip takes its own row until there's room beside the block. By the window, not the container: the
- * splash draws the same art (client/entrance/) outside one. The board takes more rows there too
+ * strip takes its own row until there's room beside the block. By the window, not the container.
+ * The board takes more rows there too
  * (panels-news.js, panels-favorites.js).
  */
 @media (orientation: portrait) {
