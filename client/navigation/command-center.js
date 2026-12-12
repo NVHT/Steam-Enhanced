@@ -19,6 +19,8 @@
   const WIDTH_MIN = 440;
   const HEIGHT_MAX = 560;
   const LIST_ID = 'se-cmd-list';
+  const HOLD_MS = 500; // how long after opening, or a key, a web page can take the focus (left())
+  const BACK_MS = 300; // how long that focus has to come back
 
   let layer = null; // the open panel (SE.layer.panel)
   let box = null; // its root, kept across redraws
@@ -29,6 +31,8 @@
   let active = 0;
   let over = false; // the pointer is on the panel
   let frame = 0;
+  let heldAt = -Infinity; // when the field was last opened or typed in
+  let backTimer = 0;
 
   const isOpen = () => Boolean(layer && !layer.released);
 
@@ -173,7 +177,7 @@
     });
     box.addEventListener('pointerleave', () => {
       over = false;
-      if (document.activeElement !== input) close();
+      if (document.activeElement !== input || !document.hasFocus()) close();
     });
     box.addEventListener('click', (event) => {
       const index = Number(rowAt(event)?.dataset.row ?? -1);
@@ -211,6 +215,7 @@
       input.setAttribute(name, value);
     }
     addEventListener('resize', close);
+    heldAt = performance.now();
     layer.show(under, build);
   }
 
@@ -219,6 +224,7 @@
     const open = layer;
     layer = null;
     cancelAnimationFrame(frame);
+    clearTimeout(backTimer);
     frame = 0;
     rows = [];
     find = null;
@@ -247,6 +253,7 @@
   /* ---------- The field ---------- */
 
   function key(event) {
+    heldAt = performance.now();
     if (event.isComposing) return;
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -276,10 +283,30 @@
     } else choose(active, event.ctrlKey || event.metaKey);
   }
 
+  /*
+   * Over a Store or Community page, the page takes the focus ~200 ms after a popup window opens
+   * (popup-layer.js raise()), and again as one is resized for new results: the window blurs, the
+   * field still its active element. Taken back, or the panel would close as it opens and the keys
+   * go to the page. Focus that doesn't come back closes it, as any other blur does.
+   */
+  const takenByPage = () =>
+    isOpen() && document.activeElement === input && performance.now() - heldAt < HOLD_MS && SE.browserShown();
+
+  function takeBack() {
+    clearTimeout(backTimer);
+    backTimer = setTimeout(() => {
+      run(() => SE.global('MainWindowBrowserManager').m_browser.SetFocus(false));
+      run(() => window.SteamClient.Window.SetKeyFocus(true));
+      input.focus({ preventScroll: true });
+      backTimer = setTimeout(() => document.hasFocus() || leave(), BACK_MS);
+    }, 0);
+  }
+
   // Focus gone elsewhere, another window too (left out of the field, or coming back would open the
   // panel again). A press on the panel's own window can take it on the way to its click.
   function left() {
-    if (!over) leave();
+    if (takenByPage()) takeBack();
+    else if (!over) leave();
   }
 
   ns.commands = { show, key, left, close };

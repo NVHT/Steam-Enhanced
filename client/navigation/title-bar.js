@@ -513,9 +513,10 @@
     const metrics = titleMetrics;
     writeListBrandWidth(metrics?.brandWidth);
     syncTitleBar(metrics, isVisible);
-    // The toggles go in the search's views slot (title-bar.css places it)
+    // The toggles go in the search's views slot (title-bar.css places it); over a Store or Community
+    // page they don't show, and a slot kept for them would hold Ctrl+K away from Filters
     const views = list?.querySelector(`.${C.CheckboxWithImage}`)?.parentElement?.parentElement;
-    ns.search.syncViews(isVisible && !downloadsList ? views : null);
+    ns.search.syncViews(isVisible && !downloadsList && !SE.browserShown() ? views : null);
   }
 
   /*
