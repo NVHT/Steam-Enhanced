@@ -354,10 +354,7 @@
       if (item.requires) {
         let wasOff = null;
         updates.push(() => {
-          const off = !item.requires.every(([key, value]) => {
-            const now = settings.get(key);
-            return Array.isArray(now) ? now.includes(value) : now === value;
-          });
+          const off = !settings.applies(item);
           node.toggleAttribute('data-se-ts-off', off);
           shown(node, !off, wasOff === null ? null : !wasOff);
           wasOff = off;
@@ -589,7 +586,8 @@
       }
       let parts;
       if (words.length) {
-        const found = settings.schema.filter(matches);
+        const hits = settings.schema.filter(matches);
+        const found = hits.some(settings.applies) ? hits : []; // none that shows: say so
         const rows = make('div', 'se-ts-rows');
         rows.append(...found.map((item) => row(item, true)));
         if (!found.length) rows.append(make('p', 'se-ts-empty', t('No settings match.')));

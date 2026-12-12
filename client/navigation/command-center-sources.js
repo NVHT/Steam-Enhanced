@@ -192,6 +192,7 @@
       return [page, ...inside.map((name) => ({ ...page, label: String(name), sub: label }))];
     });
     for (const item of SE.settings?.schema || []) {
+      if (!SE.settings.applies(item)) continue; // its row is hidden there
       rows.push({ label: item.label, sub: t('Theme settings'), icon: '--se-icon-sliders', run: () => window.__seThemeSettings?.open(item.label) });
     }
     return rows;

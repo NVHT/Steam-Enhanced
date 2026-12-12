@@ -59,7 +59,7 @@
   const read = () => {
     if (cached) return cached;
     const saved = run(() => JSON.parse(localStorage.getItem(KEY)));
-    return (cached = fromEntrance(fromSites(saved && typeof saved === 'object' ? saved : {})));
+    return (cached = fromRail(fromEntrance(fromSites(saved && typeof saved === 'object' ? saved : {}))));
   };
 
   // Themed sites was one choice per site ('web-sites': store, community, help, checkout): a site
@@ -90,6 +90,14 @@
     return { ...saved, values: { startup: styleOf(entrance, background), ...values } };
   }
 
+  // Rail buttons kept before Home and Friends joined them names neither, which isn't both off: they
+  // are on until the next write, which pack() marks
+  function fromRail(saved) {
+    const on = saved.values?.['rail-buttons'];
+    if (saved.rail || !Array.isArray(on) || on.includes('home') || on.includes('friends')) return saved;
+    return { ...saved, values: { ...saved.values, 'rail-buttons': [...on, 'home', 'friends'] } };
+  }
+
   const get = (key) => {
     const item = byKey.get(key);
     if (!item) return undefined;
@@ -98,15 +106,23 @@
     return item.type === 'multi' ? ordered(item, value) : value;
   };
 
+  // Whether a setting applies with the others as set (its requires)
+  const applies = (item) =>
+    (item.requires || []).every(([key, value]) => {
+      const now = get(key);
+      return Array.isArray(now) ? now.includes(value) : now === value;
+    });
+
   // The palette's colours: the preset's, or Custom's (kept, else the last preset's copy)
   const paletteColors = (values) =>
     values.palette === 'custom' ? fillPalette(values['palette-custom']) : { ...presetOf(values.palette).colors };
 
   // A user-typed font list turned into a safe CSS font-family stack (empty if nothing valid)
   const GENERIC_FONTS = new Set(['serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'ui-sans-serif', 'ui-serif', 'ui-monospace', 'ui-rounded']);
+  // (the letters a name may hold: core/core.js and client/loader.js check the same ones)
   const customFontValue = (raw) => {
     if (typeof raw !== 'string') return '';
-    const faces = raw.split(',').map((part) => part.trim().replace(/^[\x27\x22]+|[\x27\x22]+$/g, '').trim()).filter((name) => /^[\w\s.-]+$/.test(name));
+    const faces = raw.split(',').map((part) => part.trim().replace(/^[\x27\x22]+|[\x27\x22]+$/g, '').trim()).filter((name) => /^[\p{L}\p{M}\p{N}_\s.-]+$/u.test(name));
     if (!faces.length) return '';
     const quoted = faces.map((name) => (GENERIC_FONTS.has(name.toLowerCase()) ? name.toLowerCase() : `"${name}"`));
     return `${quoted.join(', ')}, "SN Pro", "Motiva Sans", Arial, sans-serif`;
@@ -151,7 +167,7 @@
       const font = customFontValue(kept['font-custom']);
       if (font) vars = { ...(vars || {}), '--se-font': font };
     }
-    return { values: kept, client, web, vars, hide };
+    return { values: kept, client, web, vars, hide, rail: 1 }; // rail: see fromRail
   };
 
   const listeners = new Set();
@@ -380,6 +396,7 @@
     readOn: READ_ON,
     get,
     set,
+    applies,
     changedKeys,
     reset,
     palette,

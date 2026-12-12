@@ -1546,7 +1546,7 @@
     const pairs = Object.entries(vars && typeof vars === 'object' ? vars : {}).filter(([name, value]) =>
       /^--se-[a-z0-9-]+$/.test(name) &&
       (name === '--se-font'
-        ? /^(?:"[\w\s.-]+"|[a-z-]+)(?:,\s*(?:"[\w\s.-]+"|[a-z-]+))*$/i.test(value)
+        ? /^(?:"[\p{L}\p{M}\p{N}_\s.-]+"|[a-z-]+)(?:,\s*(?:"[\p{L}\p{M}\p{N}_\s.-]+"|[a-z-]+))*$/iu.test(value)
         : /^(?:#[0-9a-f]{6}|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(?:0|1|0?\.\d+)\s*\))$/i.test(value)));
     return pairs.length ? `:root:root{${pairs.map(([name, value]) => `${name}:${value}`).join(';')}}` : '';
   };
