@@ -84,10 +84,11 @@
   --se-pb-glyph-size: 106%;
 }
 
-/* Not yet marked (the page's first frame): held, so Steam's green face never shows */
+/* Not yet marked (the page's first frame): held, so Steam's green face never shows. Only for a
+   moment: if the marks never come, Steam's button fades in rather than staying hidden */
 ._1U7LKpx70kEsz3jJwAFOi- ._1FnJ6dPuknQFQ2RTpKTI16:not([data-se-pb-tone]),
 ._39RheXihcN6H2k2muQTjkI ._1FnJ6dPuknQFQ2RTpKTI16:not([data-se-pb-tone]) {
-  opacity: 0;
+  animation: se-fade-in var(--se-dur-mid) var(--se-ease) calc(2 * var(--se-dur-slower)) backwards;
 }
 
 /*
@@ -138,6 +139,8 @@
 ._1U7LKpx70kEsz3jJwAFOi- ._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone] ._3ydigb6zZAjJ0JCDgHwSYA:not(#se-none),
 ._39RheXihcN6H2k2muQTjkI ._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone] ._3ydigb6zZAjJ0JCDgHwSYA:not(#se-none) {
   display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
   align-items: center !important;
   justify-content: flex-start !important;
   box-sizing: border-box;
@@ -177,10 +180,7 @@
 }
 
 /* Steam's own icon, word, throbber and remote-play line: the theme's stand in (play-button.js) */
-._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone] ._3ydigb6zZAjJ0JCDgHwSYA > svg:not(#se-none),
-._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone] ._3ydigb6zZAjJ0JCDgHwSYA > ._33cnXIqTRgRr49_FNXIHj6:not(#se-none),
-._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone] ._3ydigb6zZAjJ0JCDgHwSYA > ._2hr-ya0WBzjL1_hWG9Hhgs:not(#se-none),
-._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone] ._3ydigb6zZAjJ0JCDgHwSYA > .yYVX6xZhkIqeF3gI42_q4:not(#se-none) {
+._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone] ._3ydigb6zZAjJ0JCDgHwSYA > :not(.se-pb-icon, .se-pb-text):not(#se-none) {
   display: none !important;
 }
 
@@ -252,7 +252,9 @@
 }
 
 .se-pb-label {
+  overflow: hidden;
   white-space: nowrap;
+  text-overflow: ellipsis;
   font: 700 var(--se-fs-xl)/1.15 var(--se-font);
   color: var(--se-white);
 }

@@ -175,13 +175,19 @@
     return box;
   }
 
+  function fallbackLabel(button) {
+    const clone = button.cloneNode(true);
+    for (const el of clone.querySelectorAll(`.${FACE}-icon, .${FACE}-text`)) el.remove();
+    return textOf(clone);
+  }
+
   function placeFace(container) {
-    const button = container.querySelector(`:scope > ${BUTTON}`);
+    const button = container.querySelector(BUTTON);
     if (!button) return;
     const overview = SE.appOf(container);
     const status = statusOf(container);
     const [tone, glyph, still] = lookOf(container, button, status, overview);
-    const label = textOf(button.querySelector(TEXT)) || status?.word || '';
+    const label = textOf(button.querySelector(TEXT)) || status?.word || fallbackLabel(button);
     const steamValue = valueOf(container, label, status, overview, tone);
     const resting = steamValue ? '' : restingValue(container, overview, tone, glyph, still);
     const value = steamValue || resting;
