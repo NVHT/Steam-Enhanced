@@ -234,26 +234,8 @@ html.se-community-media #ScreenshotManagementInstructions {
   color: var(--se-text-muted);
 }
 
-html.se-community-media #ScreenshotManagementToggle,
-html.se-community-media #ScreenshotUploadLink,
-html.se-community-media #VideoUploadLink,
-html.se-community-media .ScreenshotManagementButton {
-  border-radius: var(--se-radius-control);
-  background: var(--se-btn-bg);
-  box-shadow: var(--se-btn-edge);
-  color: var(--se-btn-color);
-  font: var(--se-type-label);
-  transition: background-color var(--se-dur), color var(--se-dur);
-}
-
-html.se-community-media #ScreenshotManagementToggle:hover,
-html.se-community-media #ScreenshotUploadLink:hover,
-html.se-community-media #VideoUploadLink:hover,
-html.se-community-media a.ScreenshotManagementButton:hover {
-  background: var(--se-btn-bg-hover);
-  color: var(--se-btn-color-hover);
-}
-
+/* The buttons themselves: shared/ui.css */
 html.se-community-media a.ScreenshotManagementButtonInactive {
   opacity: var(--se-btn-disabled-opacity);
+  cursor: default;
 }

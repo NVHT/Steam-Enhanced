@@ -42,18 +42,10 @@ html.se-community-workshop .detailBox p {
   font: var(--se-type-body);
 }
 
-html.se-community-workshop .general_btn {
-  border-radius: var(--se-radius-control);
-  background: var(--se-btn-bg);
-  box-shadow: var(--se-btn-edge);
-  color: var(--se-btn-color);
+/* Buttons: shared/ui.css. Follow and Subscribe keep Steam's box, at its 30px line */
+html.se-community-workshop .general_btn:is(.follow, .subscribe) {
   font: var(--se-type-label);
-  transition: background-color var(--se-dur), color var(--se-dur);
-}
-
-html.se-community-workshop .general_btn:hover {
-  background: var(--se-btn-bg-hover);
-  color: var(--se-btn-color-hover);
+  line-height: 30px;
 }
 
 /* ---------- A game's Workshop header and browse menu ---------- */
