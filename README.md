@@ -144,7 +144,7 @@ Every screen, from the moment Steam starts to the moment you quit a game.
 <br>
 
 - **Navigation rail:** Store, Library, Community and Profile, each a page or, with a right-click, a menu of its pages; notifications, announcements, downloads and settings at the foot, above your avatar and Steam Wallet.
-- **Title bar:** Library search with filters, the Home switch, Friends &amp; Chat, and an account menu that says what each row does.
+- **Title bar:** a search that finds games, friends, pages, settings and actions, the Library's filters, the Home switch, Friends &amp; Chat, and an account menu that says what each row does.
 - **Menus:** one design for all of them. A game's right-click menu has no submenus: Play, Favorite, Files, Hide and Uninstall in a bar, and a searchable Collections list.
 - **Tray:** your status, the active download, recent games and Steam's pages as tiles.
 - **Dialogs:** install, uninstall, backup, activation, collections, group settings and a friend's nickname, rebuilt around the game's art or the friend's picture.
@@ -175,7 +175,7 @@ The redesign carries on past the client. Store, Community, Support and Checkout 
 
 - **Store:** a full-width hero with game tabs, ranked lists beside a spotlight, and game pages with a title card over the art, the trailer as a card and About This Game as a reading view.
 - **Browse and search:** New &amp; Upcoming, Charts, Labs, DLC, Next Fest and sale pages; search results as cards with dates, reviews and prices in aligned columns.
-- **Wishlist, cart and checkout:** a filter column from your top tags, then one cart and checkout flow with the total always in view.
+- **Wishlist, cart and checkout:** a filter column from your top tags, then one cart and checkout flow, the payment step included, with the total always in view.
 - **Account:** one settings page with a sidebar, from purchase history to Family View; agreements as documents with a table of contents.
 - **Community:** profiles as cards over their own background, the Activity feed, Hubs with a news reader and Guides, Discussions, the inventory and the Market.
 - **Support:** every help.steampowered.com page, from the help wizard to refunds.
@@ -199,8 +199,8 @@ Open **Theme settings** from the rail's Settings menu, the Steam menu or <kbd>Ct
 
 | Tab | What you can change |
 | --- | --- |
-| **Appearance** | 13 colour presets or your own, the game's colours on its page, font, corners, glass, contrast, motion, the game's art behind the window |
-| **Navigation** | The rail's buttons and labels, what a click opens, menus on hover, your name or wallet under the avatar, shortcuts |
+| **Appearance** | 13 colour presets or your own, the game's colours on its page, any installed font, corners, glass, contrast, motion, the game's art behind the window |
+| **Navigation** | The rail's buttons and labels, what the search looks through, what a click opens, menus on hover, your name or wallet under the avatar, shortcuts |
 | **Startup** | The startup style, whether it waits for the Library, one loading spinner for everything |
 | **Home** | The stage or Steam's Home; which games it features, how they cycle, what's behind them; the board's panels |
 | **Library** | Cover chips and badges, the play bar and Play button, game page sections and side cards, rarity tiers, the logo's place, the Downloads page |

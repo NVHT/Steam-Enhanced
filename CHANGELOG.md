@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.8.0**](#v1-8-0) | Dec 12, 2026 | A new mark and startup, search as a command center, Checkout themed, Steam's own overlay back |
 | [**1.7.23**](#v1-7-23) | Dec 11, 2026 | Home's auto-switch keeps running with Reduced animations |
 | [**1.7.22**](#v1-7-22) | Dec 11, 2026 | Store & Community polish, uncropped art and hover cards, Focus ring and Achievement Guide colours |
 | [**1.7.21**](#v1-7-21) | Dec 9, 2026 | Customer reviews redesigned, more game page parts in cards, a backdrop Off choice |
@@ -65,14 +66,62 @@
 
 <br>
 
+<a name="v1-8-0"></a>
+
+## 1.8.0 · Dec 12, 2026
+
+> A new mark, and a start that builds it piece by piece and greets you. The title bar's search becomes a command center for everything in Steam. Checkout, the cart, Community friends and the Store's game pages are redrawn, and the theme leaves the in-game overlay to Steam.
+
+**Startup**
+- **Logo entrance**: the main window builds the theme's new mark, greets you by name, then the mark settles into the title bar and your avatar into the profile. The status line marks a Steam anniversary, a wishlist sale or a theme update.
+- **Startup style**: one setting for the whole start, **Sparks**, **Quiet** or **Steam**, in place of the separate splash and background ones. Your saved choice moves to the nearest.
+- **Friends window**: no longer flashes or stays over the start; one left open when Steam closed still comes back.
+
+**Search**
+- **Command center**: the title bar's search finds games, friends, pages, settings and actions, over Store and Community pages too. **Navigation › Search › Game list** keeps the old way.
+
+**Appearance**
+- **Custom colours and fonts**: a colour picker for each colour, and any font installed on your computer, in any alphabet, on web pages too.
+- **Acrylic**: a Window backdrop that shows the desktop, blurred, behind the windows you choose. It needs the Steam Enhanced Companion plugin, on Windows; without it nothing changes.
+- **Tidier settings**: Appearance sits under Look, Accessibility, Glass & art and Menus, and the rail can hide Home and Friends.
+
+**Library and downloads**
+- **What's New**: your games' last posts show at once while the new ones load, and stay when they can't be read.
+- **Downloads**: drag a scheduled or unscheduled game into Up Next, or send it there with the arrow key.
+
+**Store**
+- **Checkout**: the whole flow in the theme, the payment step included, with the field that's wrong outlined.
+- **Cart**: prices on items and recommendations take the Store's price chip.
+- **Game pages**: recent events fill their row, every card on the right has a heading, and Share, Embed and Report sit in the hero.
+- **Lists**: bundles and the ranked list share one item row; the reminder button and checkboxes look the same on every page.
+- **Logos**: a game's logo comes back after a failed lookup instead of dropping to its name.
+
+**Community**
+- **Friends**: your profile's background as the header, friends by state as even tiles, and Add a Friend in the theme's cards. Manage Friends works.
+
+**Changed**
+- **In-game overlay**: Steam's own again. The theme's overlay layout and its settings are gone; how dark the backdrop is stays yours to set.
+- **Toasts and spinners**: the Compact toast and all spinners but **Refined** and **Classic** are gone.
+
+**Fixes**
+- **Play button**: never left hidden on a game page (#73).
+- **Steam's beta client**: scripts that failed to load there run again (#65).
+- **Startup on fast PCs**: a very short start no longer stops the theme from loading.
+- **Personal Calendar**: the right day, month and weekday in every language.
+- **Other languages**: buttons, dates and colour names have room for longer words.
+
+<br>
+
 <a name="v1-7-23"></a>
 
-## 1.7.23 · Dec 11, 2026
-
-> Home's stage auto-switch now keeps switching games when Animations is set to Reduced, while still holding the hero push-in animation still.
+<details>
+<summary><b>1.7.23</b> · Dec 11, 2026 · Home's stage auto-switch now keeps switching games when Animations is set to Reduced, while still holding the hero push-in animation still.</summary>
+<br>
 
 **Home**
 - **Auto-switch**: continues switching games and showing the progress bar under **Animations: Reduced** without running the hero's push-in zoom.
+
+</details>
 
 <br>
 
