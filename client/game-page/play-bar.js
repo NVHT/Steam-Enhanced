@@ -200,7 +200,7 @@
   const SC_STAT = 'se-sc-stat';
   const SC_ROW = `.${C.InPage} .${C.GameStatsSection}`;
   // Steam keeps the target quoted ("C:\…\app.exe")
-  const unquote = (path) => String(path || '').trim().replace(/^"([^"]*)".*$/, '$1');
+  const unquote = (path) => String(path || '').trim().replace(/^\x22([^\x22]*)\x22.*$/, '$1');
 
   function scStat(row, kind, label, value, tip) {
     let el = row.querySelector(`:scope > .${SC_STAT}[data-se-sc="${kind}"]`);

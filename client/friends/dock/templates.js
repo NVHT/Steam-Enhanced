@@ -344,7 +344,7 @@
    * copy shows the next (friends-dock.css .se-fd-flyhead). Non-Steam games (appid 0) have none,
    * and the head keeps its plain surface.
    */
-  const cssURL = (url) => `url("${url.replace(/["\\\n]/g, encodeURIComponent)}")`;
+  const cssURL = (url) => `url("${url.replace(/[\x22\\\n]/g, encodeURIComponent)}")`;
   const headArt = (appid) => {
     const urls = (appid && run(() => SE.headerURLs(appid))) || [];
     return urls.length ? ` style="${esc(`--art:${urls.map(cssURL).join(', ')}`)}"` : '';

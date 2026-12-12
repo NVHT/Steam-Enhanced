@@ -267,7 +267,7 @@
       if (me) mark(pic, 'data-se-fr-state', ns.frState(me));
       if (box.firstElementChild !== pic) box.prepend(pic);
       const said = time.textContent.trim();
-      const m = said.match(/^You['’]ve played for ([\d.,]+)\s+(\S+)$/i);
+      const m = said.match(/^You[\x27’]ve played for ([\d.,]+)\s+(\S+)$/i);
       SE.attr(time, 'data-se-rv-text', m ? SE.t('played it for {amount} {unit}', { amount: m[1], unit: m[2] }) : null);
       const btns = [...box.querySelectorAll(RV_BTN)];
       const pics = btns.filter((b) => b.querySelector('svg, img'));

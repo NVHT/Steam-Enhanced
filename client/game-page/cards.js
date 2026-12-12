@@ -209,7 +209,7 @@
   function dlcShortName(title, game) {
     const words = String(game || '').replace(/[™®©]/g, '').trim().split(/\s+/).filter(Boolean);
     if (!words.length) return title;
-    const char = (c) => (/['’]/.test(c) ? "['’]" : c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) + markOr;
+    const char = (c) => (/[\x27’]/.test(c) ? "['’]" : c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) + markOr;
     const lead = new RegExp(`^\\s*${words.map((w) => [...w].map(char).join('')).join('\\s+')}(?=[\\s\\-–—:]|$)\\s*[-–—:]*\\s*`, 'i');
     const rest = title.replace(lead, '');
     return rest && rest !== title ? rest : title;

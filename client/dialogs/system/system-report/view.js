@@ -23,7 +23,7 @@
     let html = '';
     let from = 0;
     let strings = 0;
-    for (const match of line.matchAll(/"[^"]*"|[{}]|\/\/.*$/g)) {
+    for (const match of line.matchAll(/\x22[^\x22]*\x22|[{}]|\/\/.*$/g)) {
       html += escapeHTML(line.slice(from, match.index));
       const token = match[0];
       const kind = token.startsWith('//') ? 'c' : token === '{' || token === '}' ? 'b' : strings++ ? (/^"-?[\d.]+"$/.test(token) ? 'n' : 'v') : 'k';
@@ -309,7 +309,7 @@
       const { tiles, maker } = summarise(values);
       const entries = sections.reduce((sum, section) => sum + section.entries.reduce((n, node) => n + leafCount(node), 0), 0);
       // Not KeyValues, or too little of it read to be useful: the report is shown raw only
-      const parsed = /^\s*"/.test(report) && entries >= 3 && (!error || entries >= 20);
+      const parsed = /^\s*\x22/.test(report) && entries >= 3 && (!error || entries >= 20);
       if (error) console.warn(`[Steam Enhanced] System Report: read ${entries} entries before: ${error}`);
       SE.attr?.(root, 'data-se-sysreport-parsed', parsed ? '' : null);
 

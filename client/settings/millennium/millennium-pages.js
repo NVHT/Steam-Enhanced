@@ -76,7 +76,7 @@
           ? data.header_image
           : null;
       setAttr(f, 'data-se-thumb', img ? '' : null);
-      const want = img ? `url("${img.replace(/["\\]/g, '')}")` : '';
+      const want = img ? `url("${img.replace(/[\x22\\]/g, '')}")` : '';
       SE.cssVar(f, '--se-thumb', want);
     }
   }
@@ -286,7 +286,7 @@
     let out = '';
     let depth = 0;
     let inValue = false;
-    const re = /\/\*[\s\S]*?(?:\*\/|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|[{}:;]|[^{}:;"'/]+|\//g;
+    const re = /\/\*[\s\S]*?(?:\*\/|$)|\x22(?:\\.|[^\x22\\\n])*\x22?|\x27(?:\\.|[^\x27\\\n])*\x27?|[{}:;]|[^{}:;\x22\x27/]+|\//g;
     for (const [t] of css.matchAll(re)) {
       if (t.startsWith('/*')) {
         out += `<span class="c">${esc(t)}</span>`;

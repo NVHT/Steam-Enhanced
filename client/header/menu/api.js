@@ -118,7 +118,7 @@
     const MenuItems = items && mod[exported[items[1]]];
     const feat = /parentalFeature\s*:\s*([\w$]+)\s*=\s*([\w$]+)\.([\w$]+)/.exec(src);
     const perm = feat && new RegExp(`([\\w$]+)\\s*=\\s*\\(\\s*0\\s*,\\s*([\\w$]+)\\.([\\w$]+)\\s*\\)\\s*\\(\\s*${feat[1].replace(/\$/g, '\\$')}\\s*\\)\\s*,\\s*[\\w$]+\\s*=\\s*\\1\\s*!==?\\s*([\\w$]+)\\.([\\w$]+)`).exec(src);
-    const loc = /\(\s*0\s*,\s*([\w$]+)\.([\w$]+)\s*\)\s*\(\s*"#/.exec(src);
+    const loc = /\(\s*0\s*,\s*([\w$]+)\.([\w$]+)\s*\)\s*\(\s*\x22#/.exec(src);
 
     let React;
     let menuStyles;

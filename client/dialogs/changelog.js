@@ -47,7 +47,7 @@
   // Markdown's inline marks as nodes: **bold**, `code`, [a link](…) as its words
   function inline(doc, text) {
     const frag = doc.createDocumentFragment();
-    const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/);
+    const parts = text.split(/(\*\*[^*]+\*\*|\x60[^\x60]+\x60|\[[^\]]+\]\([^)]+\))/);
     for (const part of parts) {
       if (!part) continue;
       let node;

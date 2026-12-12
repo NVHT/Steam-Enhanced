@@ -81,7 +81,7 @@
   };
 
   // CSS strings, quoted for a custom property's value
-  const cssString = (text) => `"${String(text).replace(/[\\"]/g, '\\$&').replace(/\n/g, '\\a ')}"`;
+  const cssString = (text) => `"${String(text).replace(/[\\\x22]/g, '\\$&').replace(/\n/g, '\\a ')}"`;
   const add = (dictionary, css) => {
     Object.assign(words, dictionary);
     const lines = Object.entries(css || {}).map(([slug, text]) => `--se-t-${slug}:${cssString(text)};`);

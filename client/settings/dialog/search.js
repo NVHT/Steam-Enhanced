@@ -23,7 +23,7 @@
   let pendingHit = null;
   let hitTries = 0;
 
-  const norm = (t) => (t || '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+  const norm = (t) => (t || '').toLowerCase().replace(/[’\x27]/g, "'").replace(/\s+/g, ' ').trim();
 
   function pageItems() {
     const list = document.querySelector(LIST);

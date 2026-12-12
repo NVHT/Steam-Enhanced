@@ -187,7 +187,7 @@
   /* [url=x], [url="x"] and [url href="x"] all name the link */
   const bbHref = (arg) => {
     const raw = (arg || '').trim();
-    const quoted = raw.match(/(?:^|\s)href\s*=\s*"([^"]*)"/i)?.[1] ?? raw.replace(/^=?\s*["']?|["']$/g, '');
+    const quoted = raw.match(/(?:^|\s)href\s*=\s*\x22([^\x22]*)\x22/i)?.[1] ?? raw.replace(/^=?\s*[\x22\x27]?|[\x22\x27]$/g, '');
     return /^https?:\/\//i.test(quoted) ? quoted : '';
   };
 

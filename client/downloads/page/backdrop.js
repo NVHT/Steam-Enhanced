@@ -31,7 +31,7 @@
       page.prepend(layer);
       mountedNodes.add(layer);
     }
-    SE.cssVar(layer, '--se-dl-art', `url("${art.replace(/["\\]/g, '\\$&')}")`);
+    SE.cssVar(layer, '--se-dl-art', `url("${art.replace(/[\x22\\]/g, '\\$&')}")`);
     setAttr(page, 'data-se-dl-art', '1');
   }
 

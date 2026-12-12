@@ -138,7 +138,7 @@
       .join('')
       .toUpperCase() || '#';
 
-  const esc = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => HTML_ENTITIES[ch]);
+  const esc = (value) => String(value == null ? '' : value).replace(/[&<>\x22\x27]/g, (ch) => HTML_ENTITIES[ch]);
 
   // Motion held still: the system's reduced motion or the theme's Motion setting
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

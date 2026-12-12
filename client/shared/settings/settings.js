@@ -93,7 +93,7 @@
   const GENERIC_FONTS = new Set(['serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'ui-sans-serif', 'ui-serif', 'ui-monospace', 'ui-rounded']);
   const customFontValue = (raw) => {
     if (typeof raw !== 'string') return '';
-    const faces = raw.split(',').map((part) => part.trim().replace(/^['"]+|['"]+$/g, '').trim()).filter((name) => /^[\w\s.-]+$/.test(name));
+    const faces = raw.split(',').map((part) => part.trim().replace(/^[\x27\x22]+|[\x27\x22]+$/g, '').trim()).filter((name) => /^[\w\s.-]+$/.test(name));
     if (!faces.length) return '';
     const quoted = faces.map((name) => (GENERIC_FONTS.has(name.toLowerCase()) ? name.toLowerCase() : `"${name}"`));
     return `${quoted.join(', ')}, "SN Pro", "Motiva Sans", Arial, sans-serif`;

@@ -290,7 +290,7 @@
     const stats = header.querySelector('.chatRoomGroupStats');
     if (stats) {
       const parseDigits = (el) => {
-        const match = el && el.textContent.replace(/[\s.,\u00a0\u202f']/g, '').match(/\d+/);
+        const match = el && el.textContent.replace(/[\s.,\u00a0\u202f\x27]/g, '').match(/\d+/);
         return match ? +match[0] : null;
       };
 

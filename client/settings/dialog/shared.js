@@ -112,7 +112,7 @@
     [/^family view/i, 'security'],
     [/^account name/i, 'account'],
     [/^steam guard$/i, 'check'],
-    [/^don't save account credentials/i, 'device'],
+    [/^don\x27t save account credentials/i, 'device'],
     [/^backup steam guard codes/i, 'key'],
     [/^deauthori[sz]e all/i, 'signout'],
     [/^enable steam cloud/i, 'cloud'],

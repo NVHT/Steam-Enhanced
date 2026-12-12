@@ -141,7 +141,7 @@
   /* A command line ("C:\dir\app.exe" --flag, or unquoted without arguments) to { exe, args } */
   const parseCmdline = (cmdline) => {
     const text = String(cmdline ?? '').trim();
-    const quoted = text.match(/^"([^"]*)"\s*(.*)$/);
+    const quoted = text.match(/^\x22([^\x22]*)\x22\s*(.*)$/);
     return quoted ? { exe: quoted[1], args: quoted[2] } : { exe: text, args: '' };
   };
 

@@ -212,7 +212,7 @@
   function clanImage(text) {
     const m =
       /\[img(?:\s+src=["']?([^"'\]\s]+)["']?)?\]\s*([^\[\s]*)/i.exec(text || '') ||
-      /(\{STEAM_CLAN_IMAGE\}[^\s"'\[\]]+)/.exec(text || '');
+      /(\{STEAM_CLAN_IMAGE\}[^\s\x22\x27\[\]]+)/.exec(text || '');
     const raw = (m && (m[1] || m[2])) || '';
     return raw
       .replace('{STEAM_CLAN_IMAGE}', 'https://clan.akamai.steamstatic.com/images')
