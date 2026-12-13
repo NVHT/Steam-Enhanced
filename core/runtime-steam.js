@@ -33,6 +33,37 @@
     return undefined;
   };
 
+  // One of a game's overlay windows: Steam keeps the game's process with each popup (its address doesn't show it)
+  const inOverlay = (win) =>
+    [...owners()].some((owner) => run(() => owner.g_PopupManager.GetPopupForWindow(win).browser_info.m_unPID) > 0);
+
+  /*
+   * A window's place in the screen's pixels: `read()` -> { x, y, width, height }, `move(x, y)`,
+   * `size(width, height)`. On the desktop Steam takes and gives them as they are; a game's overlay
+   * windows (`overlay`, for a caller that knows) are moved and sized in CSS pixels, which Steam
+   * scales by the screen's scale. Which of the two it reads back there is told from the window's
+   * own size: ask `read()` before the first move.
+   */
+  const windowPlace = (win, overlay = inOverlay(win)) => {
+    const steam = win.SteamClient.Window;
+    const unit = () => (overlay && win.devicePixelRatio) || 1;
+    const near = (a, b) => Math.abs(a - b) < .02 * b;
+    let given = 0;
+    return {
+      async read() {
+        const scale = unit();
+        const inner = win.innerWidth * scale;
+        const { x, y, width, height } = await steam.GetWindowDimensions();
+        // A window still opening has no size to tell by yet
+        if (!given) given = [scale, 1].find((one) => near(inner, width * one)) || 0;
+        const by = given || scale;
+        return { x: x * by, y: y * by, width: width * by, height: height * by };
+      },
+      move: (x, y) => steam.MoveTo(Math.round(x / unit()), Math.round(y / unit()), false),
+      size: (width, height) => steam.ResizeTo(Math.round(width / unit()), Math.round(height / unit()), false),
+    };
+  };
+
   // The game is running: in Steam's RunningApps, read from whichever window holds Steam's store
   const isRunning = (appid) =>
     Number(appid) > 0 &&
@@ -186,7 +217,7 @@
   };
 
   Object.assign(SE, {
-    owners, steamCall, isRunning, mainWindow, navigate, requires, findModule, importOf, global,
+    owners, steamCall, isRunning, windowPlace, mainWindow, navigate, requires, findModule, importOf, global,
     railMode, libraryShown, browserShown, leadApp, lastMenuApp, noteMenuApp,
   });
 })();

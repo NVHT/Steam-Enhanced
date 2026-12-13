@@ -24,6 +24,7 @@
  */
 ((SE) => {
   const MAX_CAPSULES = 3;
+  const GROW_MS = 300; // a window's resize, at most
   const { el, t } = SE;
 
   // An image through its copies inside `box`, which is marked ready on load; on failure onFail
@@ -105,32 +106,53 @@
    * `true`, as Settings sizes its window in client/settings/dialog/window.js). With shrink, a
    * window taller than the rebuilt dialog sheds the room between its body's lowest part and its
    * footer (pinned to the window's foot), down to the footer's usual gap.
+   * ResizeTo keeps the window's top left corner, so a grown one moves back by half of what it
+   * gained, to the middle Steam opened it on. Not with shrink: that one is fitted again while in
+   * use, and its top would jump under the pointer.
    */
+  const recentre = async (place, was, grown, gainedW, gainedH) => {
+    try {
+      const { x, y } = await was;
+      place.move(x - (gainedW * devicePixelRatio) / 2, y - (gainedH * devicePixelRatio) / 2);
+      await Promise.all([grown, place.read()]); // sized, and answered once it has moved
+    } catch { /* the window closed meanwhile, or Steam dropped the call: it stays where it grew */ }
+  };
   const fitWindow = (root, { shrink = false } = {}) => {
-    const frame = requestAnimationFrame(() => {
-      const win = window.SteamClient?.Window;
-      if (document.title === 'Steam' || !win?.ResizeTo) return;
-      // A body that scrolls hides its overflow from the dialog's own height: add what it hides
-      const body = root.querySelector('.DialogBody');
-      const hidden = body ? body.scrollHeight - body.clientHeight : 0;
-      const box = root.getBoundingClientRect();
-      const need = Math.ceil(Math.max(box.top + root.scrollHeight, innerHeight + hidden));
-      // A dialog wider than Steam's (its min-width) is cut at the window's right edge: the same
-      // margin both sides
-      const needW = Math.ceil(Math.max(2 * Math.max(box.left, 0) + root.scrollWidth, innerWidth));
-      if (need > innerHeight + 1 || needW > innerWidth + 1) {
-        SE.run(() => win.ResizeTo(Math.min(needW, screen.availWidth || needW), Math.min(need, screen.availHeight || need), true));
-        return;
-      }
-      if (!shrink) return;
-      const footer = root.querySelector('.DialogFooter');
-      const parts = [...(root.querySelector('.DialogBody')?.children || [])].filter((node) => node.getClientRects().length);
-      if (!footer || !parts.length) return;
-      const bottom = Math.max(...parts.map((node) => node.getBoundingClientRect().bottom));
-      const slack = Math.floor(footer.getBoundingClientRect().top - bottom - SE.px('--se-space-6'));
-      if (slack > 8) SE.run(() => win.ResizeTo(innerWidth, innerHeight - slack, true));
-    });
+    const frame = requestAnimationFrame(() => fit(root, shrink));
     return () => cancelAnimationFrame(frame);
+  };
+  const fit = (root, shrink) => {
+    const win = window.SteamClient?.Window;
+    if (document.title === 'Steam' || !win?.ResizeTo) return undefined;
+    // A body that scrolls hides its overflow from the dialog's own height: add what it hides
+    const body = root.querySelector('.DialogBody');
+    const hidden = body ? body.scrollHeight - body.clientHeight : 0;
+    const box = root.getBoundingClientRect();
+    const need = Math.ceil(Math.max(box.top + root.scrollHeight, innerHeight + hidden));
+    // A dialog wider than Steam's (its min-width) is cut at the window's right edge: the same
+    // margin both sides
+    const needW = Math.ceil(Math.max(2 * Math.max(box.left, 0) + root.scrollWidth, innerWidth));
+    if (need > innerHeight + 1 || needW > innerWidth + 1) {
+      const width = Math.min(needW, screen.availWidth || needW);
+      const height = Math.min(need, screen.availHeight || need);
+      const [gainedW, gainedH] = [width - innerWidth, height - innerHeight]; // read before the resize
+      const place = shrink ? null : SE.windowPlace(window);
+      const was = place?.read(); // asked before the resize too
+      const grown = new Promise((done) => {
+        addEventListener('resize', done, { once: true });
+        setTimeout(done, GROW_MS);
+      });
+      SE.run(() => win.ResizeTo(width, height, true));
+      return place && recentre(place, was, grown, gainedW, gainedH);
+    }
+    if (!shrink) return undefined;
+    const footer = root.querySelector('.DialogFooter');
+    const parts = [...(root.querySelector('.DialogBody')?.children || [])].filter((node) => node.getClientRects().length);
+    if (!footer || !parts.length) return undefined;
+    const bottom = Math.max(...parts.map((node) => node.getBoundingClientRect().bottom));
+    const slack = Math.floor(footer.getBoundingClientRect().top - bottom - SE.px('--se-space-6'));
+    if (slack > 8) SE.run(() => win.ResizeTo(innerWidth, innerHeight - slack, true));
+    return undefined;
   };
 
   // The first two names, then how many more

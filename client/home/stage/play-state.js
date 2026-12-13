@@ -90,7 +90,8 @@
     const gameid = String(app.gameid || run(() => app.GetGameID()) || app.appid);
     const ask = run(exitDialog);
     if (ask && run(() => {
-      ask(gameid, app.appid);
+      // Without this window Steam opens it in its shared one, where the dialog crashes
+      ask(gameid, app.appid, undefined, undefined, window);
       return true;
     })) return;
     const asked = SE.steamConfirm?.({

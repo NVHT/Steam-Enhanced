@@ -62,7 +62,6 @@
       root,
       destroy() {
         unfit();
-        SE.attr(html, WINDOW, null);
         for (const node of nodes) node?.remove();
         SE.unmark(root, ROOT);
         SE.unmark(ok, 'aria-label');
@@ -85,6 +84,8 @@
   window.__seExitGame = {
     destroy() {
       mounted.destroy();
+      // Here alone: cleared as the dialog closes, the window's corners turned black on its way out
+      SE.attr(document.documentElement, WINDOW, null);
       delete window.__seExitGame;
     },
   };
