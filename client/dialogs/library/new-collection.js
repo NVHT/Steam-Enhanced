@@ -137,7 +137,7 @@
     };
 
     const cancel = () => {
-      const onCancel = SE.fromProps(root, 8, (props) => (typeof props.onCancel === 'function' ? props.onCancel : undefined));
+      const onCancel = SE.fromProps(root, 16, (props) => (typeof props.onCancel === 'function' ? props.onCancel : undefined));
       attempt(() => onCancel?.());
     };
 
