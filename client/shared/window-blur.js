@@ -69,7 +69,9 @@
     return kind && chosen().includes(kind) ? kind : '';
   };
 
+  // The plugin clears every window with the title: not while another one blurred here has it
   const clear = (title) => {
+    if ([...blurred.values()].includes(title)) return;
     call('SetBlur', [title, false]).catch(() => { /* the plugin went, and cleared its windows as it did */ });
   };
 
@@ -98,7 +100,8 @@
       blurred.set(win, '');
       blur(win);
     } else if (!kind && blurred.has(win)) {
-      const title = blurred.get(win);
+      // Its title now, not the one it was blurred by: a chat's follows its tab
+      const title = blurred.get(win) && (SE.run(() => win.document.title) || blurred.get(win));
       blurred.delete(win);
       if (title) clear(title);
     }
