@@ -290,7 +290,10 @@
       // Nothing yet: a button for it, where the panel has one (words.start, its link's)
       const start = apps && words.start && !source()?.length ? `<button type="button" class="se-hs-start">${SE.esc(words.start)}</button>` : '';
       paged.fill(entry, capsules, {
-        empty: `<span class="se-hs-empty">${SE.esc(apps ? none : missing)}${start}</span>`,
+        empty:
+          !apps && missing === t('Loading games…')
+            ? `<span class="se-hs-empty se-hs-skel" role="status" aria-label="${SE.esc(missing)}">${'<i></i>'.repeat(6)}</span>`
+            : `<span class="se-hs-empty">${SE.esc(apps ? none : missing)}${start}</span>`,
         art: '.se-hs-cap-img',
         onMove: () => SE.gameCard?.leave(),
         onNear: (near) => {

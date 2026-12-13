@@ -149,7 +149,9 @@
       : kindsOff().length ? t('No news of the kinds turned on this week') : t('No news from your games this week');
     const last = track.lastElementChild;
     paged.fill(entry, cards, {
-      empty: `<span class="se-hs-empty">${SE.esc(loading ? t('Loading news…') : none)}</span>`,
+      empty: loading
+        ? `<span class="se-hs-empty se-hs-skel" role="status" aria-label="${SE.esc(t('Loading news…'))}"><i></i><i></i><i></i><i></i></span>`
+        : `<span class="se-hs-empty">${SE.esc(none)}</span>`,
       art: '.se-news-img',
       onNear: (near) => onNear(entry, near),
     });
