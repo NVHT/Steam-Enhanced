@@ -39,7 +39,7 @@
   let poller = null;
   let loginEvents = null;
   let watcher = null;
-  // The Startup style (client/shared/settings/settings.js), read live: 'sparks', 'quiet' or 'steam'
+  // The Startup style (client/shared/settings/settings.js), read live: 'sparks', 'splash', 'quiet' or 'steam'
   const startupStyle = () => SE.settings?.get('startup') || 'sparks';
 
   const resolveLoginStore = () => SE.global('loginStore', (s) => typeof s.loginState === 'number');
@@ -186,6 +186,29 @@
     return out;
   };
 
+  /*
+   * Splash: the art of the last games played, upright side by side (client/startup/
+   * splash-keep.js keeps it as you use Steam), the game Home opens on in the middle, the rest
+   * on either side of it by turns. Signed in, it lights up and the others dim; the main window
+   * picks them up where they stand (splash.js, which draws the same strips).
+   */
+  const stripsNode = () => {
+    const strips = window.__seClient.splashGames();
+    if (!strips.length) return null;
+    const row = SE.el('div', 'se-strips');
+    strips.forEach((game, i) => {
+      const strip = SE.el('span', 'se-strip');
+      strip.style.setProperty('--i', i);
+      if (game.main) strip.dataset.main = '';
+      const art = SE.el('img');
+      art.alt = '';
+      art.src = game.art;
+      strip.append(art);
+      row.append(strip);
+    });
+    return row;
+  };
+
   const removeBackgroundLayer = () => {
     bgLayer?.remove();
     bgLayer = null;
@@ -207,6 +230,9 @@
     bgLayer.className = 'se-startup-bg';
     bgLayer.dataset.kind = kind;
     bgLayer.setAttribute('aria-hidden', 'true');
+    const strips = kind === 'splash' ? stripsNode() : null;
+    if (strips) bgLayer.append(strips);
+    else if (kind === 'splash') bgLayer.dataset.kind = 'quiet'; // no game kept yet: the plain ground
     if (kind === 'sparks') {
       bgLayer.innerHTML = sparksMarkup();
       window.__seClient.sparks.pictures().forEach((picture, i) => bgLayer.style.setProperty(`--se-spark-${i}`, picture));

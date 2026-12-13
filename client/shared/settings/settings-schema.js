@@ -215,6 +215,7 @@
       hint: t('From signing in to the Library, as one.'),
       values: [
         { ...opt('sparks', t('Sparks')), line: t('Sparks build the logo, which settles into the Library.') },
+        { ...opt('splash', t('Splash')), line: t('The art of your last games. One opens into Home.') },
         { ...opt('quiet', t('Quiet')), line: t('A plain background, then a fade.') },
         { ...opt('steam', 'Steam'), line: t("Steam's own wall of games, then the window at once.") },
       ],

@@ -11,19 +11,25 @@
 }
 
 /*
- * Startup style: the start in frames, left to right (theme-settings-data.js STARTUP_SCENES), on the
- * window's ground: the sign-in window, the main window coming in, the Library. Steam has no
- * entrance, so no middle frame. The tile's ring is drawn by ::after, over the frames. Drawn bolder
- * than the screens (brighter parts): at this size their faint layers would all read the same.
+ * Startup style: the start in frames, left to right (theme-settings-data.js STARTUP_SCENES): the
+ * sign-in window with its lockup and two-step bar, the main window coming in, the Library. Steam
+ * has no entrance, so no middle frame: its wall takes the room. The tile's ring is drawn by
+ * ::after, over the frames. Drawn bolder than the screens: at this size their faint layers would
+ * all read the same. --se-ts-scene is the game Home opens on, the same in every frame it's in.
  */
 .se-ts-picks[data-setting="startup"] {
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
 }
 
 .se-ts-pick-art[data-setting="startup"] {
+  --se-ts-scene:
+    radial-gradient(circle at 70% 26%, var(--se-art-warm-light) 0 5px, transparent 6px),
+    linear-gradient(155deg, transparent 62%, color-mix(in srgb, var(--se-kind-violet) 30%, var(--se-bg-ink)) 63%),
+    linear-gradient(205deg, transparent 54%, color-mix(in srgb, var(--se-kind-violet) 48%, var(--se-bg-ink)) 55%),
+    linear-gradient(180deg, color-mix(in srgb, var(--se-kind-violet) 75%, var(--se-bg-ink)), color-mix(in srgb, var(--se-kind-pink) 80%, var(--se-bg-ink)) 70%);
   display: flex;
   gap: var(--se-space-half);
-  height: 76px;
+  height: 84px;
 }
 
 .se-ts-pick-art[data-setting="startup"]::after {
@@ -42,66 +48,144 @@
 .se-ts-su-frame {
   position: relative;
   flex: 1;
+  overflow: hidden;
   background: var(--se-bg);
 }
 
-/* The sign-in window: small stars in the mark's colours; a faint accent glow; Steam's covers */
+/* The sign-in window's lockup (the mark and the name, top left) and its bar's two steps (the foot) */
+.se-ts-su-frame > [data-part="lockup"],
+.se-ts-su-frame > [data-part="steps"] {
+  position: absolute;
+  left: 8px;
+}
+
+.se-ts-su-frame > [data-part="lockup"] {
+  top: 8px;
+  width: 42px;
+  height: 12px;
+  background:
+    var(--se-brand-mark) 0 50% / 12px no-repeat,
+    linear-gradient(var(--se-text-muted), var(--se-text-muted)) 15px 50% / 10px 2px no-repeat,
+    linear-gradient(var(--se-text-strong), var(--se-text-strong)) 27px 50% / 15px 2px no-repeat;
+}
+
+.se-ts-su-frame > [data-part="steps"] {
+  right: 8px;
+  bottom: 8px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--se-accent) calc(50% - 1px), transparent 0 calc(50% + 1px), var(--se-accent) 0 85%, var(--se-accent-line) 0);
+}
+
+/* Sparks: small stars in the mark's colours, then the mark they build over the name and its line */
 .se-ts-su-frame[data-frame="sparks"] {
   background:
-    radial-gradient(circle at 71% 22%, var(--se-accent) .9px, transparent 1.4px),
+    radial-gradient(circle at 71% 34%, var(--se-accent) 1px, transparent 1.5px),
     radial-gradient(circle at 88% 58%, var(--se-accent) .9px, transparent 1.4px),
-    radial-gradient(circle at 56% 74%, var(--se-accent) 1.1px, transparent 1.6px),
-    radial-gradient(circle at 34% 30%, var(--se-accent) .8px, transparent 1.3px),
-    radial-gradient(circle at 18% 66%, var(--se-accent) .9px, transparent 1.4px),
-    radial-gradient(circle at 80% 38%, var(--se-text-strong) .9px, transparent 1.4px),
-    radial-gradient(circle at 44% 52%, var(--se-text-strong) .8px, transparent 1.3px),
-    radial-gradient(circle at 64% 88%, var(--se-text-strong) .8px, transparent 1.3px),
-    radial-gradient(circle at 92% 16%, #f0c060 1.2px, transparent 1.8px),
-    radial-gradient(circle at 26% 84%, #f0c060 1px, transparent 1.6px),
+    radial-gradient(circle at 56% 72%, var(--se-accent) 1.1px, transparent 1.6px),
+    radial-gradient(circle at 34% 40%, var(--se-accent) .8px, transparent 1.3px),
+    radial-gradient(circle at 18% 64%, var(--se-accent) .9px, transparent 1.4px),
+    radial-gradient(circle at 80% 46%, var(--se-text-strong) .9px, transparent 1.4px),
+    radial-gradient(circle at 46% 54%, var(--se-text-strong) .8px, transparent 1.3px),
+    radial-gradient(circle at 74% 78%, var(--se-text-strong) .8px, transparent 1.3px),
+    radial-gradient(circle at 88% 16%, var(--se-gold) 1.2px, transparent 1.8px),
+    radial-gradient(circle at 30% 78%, var(--se-gold) 1px, transparent 1.6px),
+    var(--se-bg);
+}
+
+.se-ts-su-frame[data-frame="logo"] {
+  background:
+    radial-gradient(circle at 16% 30%, var(--se-accent) .9px, transparent 1.4px),
+    radial-gradient(circle at 84% 20%, var(--se-gold) 1.1px, transparent 1.7px),
+    radial-gradient(circle at 88% 52%, var(--se-text-strong) .8px, transparent 1.3px),
+    var(--se-brand-mark) 50% 12px / 42px no-repeat,
+    linear-gradient(var(--se-text-strong), var(--se-text-strong)) 50% 62px / 34px 3px no-repeat,
+    linear-gradient(var(--se-text-faint), var(--se-text-faint)) 50% 70px / 22px 2px no-repeat,
     var(--se-bg);
 }
 
 .se-ts-su-frame[data-frame="quiet"] {
-  background: radial-gradient(ellipse 90% 55% at 50% 22%, color-mix(in srgb, var(--se-accent) 35%, transparent), transparent 70%), var(--se-bg);
+  background: radial-gradient(ellipse 80% 50% at 50% 22%, color-mix(in srgb, var(--se-accent) 22%, transparent), transparent 70%), var(--se-bg);
 }
 
+/* Steam's wall, as Steam shows it: no shade over it */
 .se-ts-su-frame[data-frame="wall"] {
+  flex: 2;
   background: var(--se-ts-wall) center / cover, var(--se-bg);
 }
 
-/* The entrance: the mark the sparks build (core/spinner.css); the Library half in */
-.se-ts-su-frame[data-frame="logo"] {
-  background: var(--se-brand-mark) center / 48px no-repeat, var(--se-bg);
+/* Splash: a strip per game, signed in: the middle one lit, the others dimmed */
+.se-ts-su-frame[data-frame="splash"] {
+  display: flex;
+  gap: 1px;
 }
 
+.se-ts-su-frame[data-frame="splash"] > i {
+  flex: 1;
+  background: linear-gradient(170deg, color-mix(in srgb, var(--tone) 60%, var(--se-bg)), color-mix(in srgb, var(--tone) 18%, var(--se-bg)) 70%);
+}
+
+.se-ts-su-frame[data-frame="splash"] > i:nth-child(1) { --tone: var(--se-kind-teal); }
+.se-ts-su-frame[data-frame="splash"] > i:nth-child(2) { --tone: var(--se-gold); }
+.se-ts-su-frame[data-frame="splash"] > i:nth-child(4) { --tone: var(--se-running); }
+.se-ts-su-frame[data-frame="splash"] > i:nth-child(5) { --tone: var(--se-accent); }
+
+.se-ts-su-frame[data-frame="splash"] > i:nth-child(3) {
+  flex: 1.6; /* bolder than it is, for its art to show */
+  background: var(--se-ts-scene);
+}
+
+/* The words over the art: the greeting, the logo's place and the bar, gold at Ready */
+.se-ts-su-frame[data-frame="opening"] [data-part="stage"] {
+  background:
+    linear-gradient(var(--se-text-strong), var(--se-text-strong)) 4px calc(100% - 13px) / 13px 2px no-repeat,
+    linear-gradient(var(--se-text-strong), var(--se-text-strong)) 4px calc(100% - 8px) / 20px 3px no-repeat,
+    linear-gradient(var(--se-gold), var(--se-gold)) 4px calc(100% - 4px) / 26px 1.5px no-repeat,
+    linear-gradient(0deg, color-mix(in srgb, var(--se-bg-ink) 70%, transparent), transparent 60%),
+    var(--se-ts-scene);
+}
+
+/* Quiet's fade: the Library half in */
 .se-ts-su-frame[data-frame="fade"] > .se-ts-su-wf {
   opacity: .35;
 }
 
-/* The Library: the rail, the game list, Home (its stage and board), friends */
+/* The Library: the rail, the game list, Home (its stage with Play, and its board), friends */
 .se-ts-su-wf {
   position: absolute;
-  inset: 7px 6px;
+  inset: 0;
   display: flex;
-  border-radius: 3px;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-accent) 60%, transparent);
 }
 
 .se-ts-su-wf > i {
   flex: none;
   box-sizing: border-box;
+  background: no-repeat var(--se-surface);
 }
 
 .se-ts-su-wf > [data-col="rail"] {
-  width: 4px;
-  border-right: 1px solid color-mix(in srgb, var(--se-accent) 40%, transparent);
+  width: 5px;
+  background-image: repeating-linear-gradient(180deg, var(--se-text-faint) 0 2px, transparent 2px 6px);
+  background-position: 1.5px 6px;
+  background-size: 2px 26px;
 }
 
-/* The game list and the friends: a line per row */
+/* A game: its icon and name; a friend: a picture and a name */
 .se-ts-su-wf > [data-col="list"],
 .se-ts-su-wf > [data-col="friends"] {
-  width: 11px;
-  background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--se-accent) 55%, transparent) 0 1px, transparent 1px 4px) 3px 5px / 5px calc(100% - 9px) no-repeat;
+  width: 13px;
+  background-image:
+    repeating-linear-gradient(180deg, var(--row) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(180deg, var(--se-text-faint) 0 1px, transparent 1px 5px);
+  background-position: 2px 6px, 5px 6.5px;
+  background-size: 2px calc(100% - 10px), 6px calc(100% - 10px);
+}
+
+.se-ts-su-wf > [data-col="list"] {
+  --row: var(--se-kind-teal);
+}
+
+.se-ts-su-wf > [data-col="friends"] {
+  --row: var(--se-online);
 }
 
 .se-ts-su-wf > [data-col="home"] {
@@ -109,21 +193,50 @@
   flex: 1;
   flex-direction: column;
   gap: var(--se-space-half);
-  padding: var(--se-space-half) 0;
-}
-
-.se-ts-su-wf b {
-  border-radius: 1px;
+  padding-bottom: var(--se-space-half);
+  background: none;
 }
 
 .se-ts-su-wf [data-part="stage"] {
   flex: 1;
-  background: color-mix(in srgb, var(--se-accent) 45%, transparent);
+  background:
+    linear-gradient(var(--se-play), var(--se-play)) 4px calc(100% - 4px) / 12px 5px no-repeat,
+    linear-gradient(var(--se-text-strong), var(--se-text-strong)) 4px calc(100% - 12px) / 20px 3px no-repeat,
+    linear-gradient(0deg, color-mix(in srgb, var(--se-bg-ink) 70%, transparent), transparent 60%),
+    var(--se-ts-scene);
 }
 
+/* The board: three panels side by side */
 .se-ts-su-wf [data-part="board"] {
-  height: 14px;
-  background: color-mix(in srgb, var(--se-accent) 20%, transparent);
+  height: 20px;
+  margin: 0 var(--se-space-half);
+  background: linear-gradient(90deg, var(--se-surface-2) calc(33.3% - 1px), transparent 0 calc(33.3% + 1px), var(--se-surface-2) 0 calc(66.6% - 1px), transparent 0 calc(66.6% + 1px), var(--se-surface-2) 0);
+}
+
+/* Splash's middle frame: the Library still in lines, only its art in */
+.se-ts-su-frame[data-frame="opening"] .se-ts-su-wf > i {
+  background-color: transparent;
+}
+
+.se-ts-su-frame[data-frame="opening"] [data-col="rail"],
+.se-ts-su-frame[data-frame="opening"] [data-col="list"] {
+  border-right: 1px solid var(--se-accent-strong);
+}
+
+.se-ts-su-frame[data-frame="opening"] [data-col="friends"] {
+  border-left: 1px solid var(--se-accent-strong);
+}
+
+.se-ts-su-frame[data-frame="opening"] [data-col="rail"],
+.se-ts-su-frame[data-frame="opening"] [data-col="list"],
+.se-ts-su-frame[data-frame="opening"] [data-col="friends"] {
+  --row: var(--se-accent-strong);
+  --se-text-faint: var(--se-accent-strong);
+}
+
+.se-ts-su-frame[data-frame="opening"] [data-part="board"] {
+  background: linear-gradient(90deg, transparent calc(33.3% - 1px), var(--se-accent-strong) 0 33.3%, transparent 0 66.6%, var(--se-accent-strong) 0 calc(66.6% + 1px), transparent 0);
+  box-shadow: inset 0 0 0 1px var(--se-accent-strong);
 }
 
 /*

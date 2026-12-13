@@ -74,10 +74,13 @@
     '<i data-col="home"><b data-part="stage"></b><b data-part="board"></b></i>' +
     '<i data-col="friends"></i></span>';
   const frame = (kind, inner = '') => `<span class="se-ts-su-frame" data-frame="${kind}">${inner}</span>`;
+  // The sign-in window: its lockup and two-step bar over the style's background
+  const signin = (kind, inner = '') => frame(kind, `${inner}<b data-part="lockup"></b><b data-part="steps"></b>`);
   const STARTUP_SCENES = {
-    sparks: frame('sparks') + frame('logo') + frame('library', MINI_LIBRARY),
-    quiet: frame('quiet') + frame('fade', MINI_LIBRARY) + frame('library', MINI_LIBRARY),
-    steam: frame('wall') + frame('library', MINI_LIBRARY),
+    sparks: signin('sparks') + frame('logo') + frame('library', MINI_LIBRARY),
+    splash: signin('splash', '<i></i><i></i><i></i><i></i><i></i>') + frame('opening', MINI_LIBRARY) + frame('library', MINI_LIBRARY),
+    quiet: signin('quiet') + frame('fade', MINI_LIBRARY) + frame('library', MINI_LIBRARY),
+    steam: signin('wall') + frame('library', MINI_LIBRARY),
   };
 
   // A multi setting's choices' icons, by setting (Rail buttons: each rail button's own)

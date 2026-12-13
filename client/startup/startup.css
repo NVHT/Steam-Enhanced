@@ -1,6 +1,6 @@
 /*
  * The startup window, scoped to `html[data-se-startup]` (client/startup/startup.js): the
- * background (the Startup style: `sparks`, the default, `quiet` or `steam`), the
+ * background (the Startup style: `sparks`, the default, `splash`, `quiet` or `steam`), the
  * lockup, the status screen and the two-step bar.
  */
 /* Also client/startup/sign-in.css */
@@ -94,6 +94,74 @@ html[data-se-startup] .se-startup-bg[data-kind="sparks"] > .c2 {
     opacity: var(--o, .6);
     transform: translateY(-1.5vh) scale(1);
   }
+}
+
+/*
+ * Splash (startup.js stripsNode): a strip per game, thin gaps between, coming in from above and
+ * below by turns. Each is dimmed by a layer of the ground over it, its opacity alone changing.
+ * .se-strips, .se-strip: also the main window's entrance (splash.js), so no startup prefix.
+ */
+.se-strips {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: var(--se-space-half);
+  overflow: hidden;
+}
+
+.se-strip {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.se-strip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65.2% 0; /* splash-keep.js FOCAL: where a wide picture's subject mostly is */
+}
+
+.se-strip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--se-bg);
+  opacity: .38;
+  transition: opacity var(--se-dur-long) var(--se-ease-standard);
+}
+
+html[data-se-startup] .se-strip {
+  animation: se-strip-in .6s var(--se-ease) calc(80ms + var(--i) * 90ms) both;
+}
+
+html[data-se-startup] .se-strip:nth-child(odd) {
+  --from: -101%;
+}
+
+@keyframes se-strip-in {
+  from { transform: translateY(var(--from, 101%)); }
+}
+
+/* Signed in: the game Home opens on lights up, the others dim */
+html[data-se-startup-phase="lib"] .se-strip::after {
+  opacity: .68;
+}
+
+html[data-se-startup-phase="lib"] .se-strip[data-main]::after {
+  opacity: 0;
+}
+
+/* Steam's own forms and account list, across the window: the art far back behind them */
+html[data-se-login] .se-strip::after {
+  opacity: .84;
+}
+
+/* A lighter shade than the sparks': the art is the picture, the words on its left and foot */
+html .se-startup-bg[data-kind="splash"]::after {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--se-bg) 94%, transparent) 12%, transparent 62%), linear-gradient(0deg, var(--se-bg), transparent 42%);
 }
 
 /* Quiet: the theme's ground with a faint accent glow behind the spinner */
@@ -364,6 +432,9 @@ html[data-se-startup] .se-startup-avatar[src] {
   html[data-se-startup] .se-startup-bg[data-kind="sparks"] > i > b {
     animation: none;
     opacity: var(--o, .6);
+  }
+  html[data-se-startup] .se-strip {
+    animation: none;
   }
   html[data-se-startup] .se-startup-track [data-state="current"] i {
     animation: none;

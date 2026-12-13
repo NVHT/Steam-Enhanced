@@ -165,6 +165,8 @@
     // Library Home
     ['main', 'client/home/', ['home-shelves.css', 'home-shelves.js', 'whats-new.css', 'shelf-arrange.css', 'shelf-arrange.js', 'shelf-picker.js', 'shelf-expand.js', 'shelf-hover.css', 'shelf-hover.js', 'shelf-spacing.js', 'sort-tags.js']],
     ['main', 'client/home/stage/', ['stage.css', 'stage-hero.css', 'stage-settings.css', 'stage-tray.css', 'stage-shelves.css', 'stage-panels.css', 'stage-narrow.css', 'util.js', 'tray.js', 'picks.js', 'stage-settings.js', 'paged.js', 'panels-favorites.js', 'panels-news.js', 'panels-friends.js', 'board-drag.js', 'board-resize.js', 'board.js', 'home-mode.js', 'stage.js', 'play-state.js', 'stage-art.js', 'stage-colour.js', 'stage-rest.js', 'data.js', 'main.js']],
+    // What the Splash start draws, kept for the next one (its entrance: SPLASH_FILES, below)
+    ['main', 'client/startup/', ['splash-keep.js']],
     // Menus, hover cards, notifications, dialogs
     ['all', 'client/dialogs/', ['dialogs.css', 'dialogs-rebuilt.css', 'confirm.css']],
     ['content', 'client/dialogs/', ['library/install.css', 'library/eula.css']],
@@ -339,8 +341,8 @@
    * window, which draws underneath it as normal. Lifting it fades that one sheet (opacity, on
    * the compositor), so the entrance stays smooth however busy the page is; animating the
    * window itself would repaint all of it every frame, at exactly the busiest moment. With the
-   * logo entrance, the mark builds on the cover (#se-cover-mark, markCSS) and the cover lifts as
-   * its name comes in; the mark swells and dissolves while the cover fades from under it.
+   * logo entrance, the mark builds on the cover (#se-cover-mark, markCSS), then its cards are dealt
+   * onto the Library's places (dealCards) and the cover fades from under them.
    *
    * Transparent windows (overlay, toasts, Big Picture side menus) can't take a cover over the
    * game: their body is just hidden until ready, then shown.
@@ -468,14 +470,14 @@
   })();
 
   /*
-   * The entrance (logo | fade | none) is the Startup style's, read from the settings above (Sparks,
+   * The entrance (logo | splash | fade | none) is the Startup style's, read from the settings above (Sparks,
    * the default, isn't kept) and Wait for Library's; <html data-se-entrance> carries it.
    */
   const entrance =
     { quiet: 'fade', steam: 'none' }[settings.values?.startup] ||
-    (settings.values?.['startup-wait'] === 'now' ? 'fade' : 'logo'); // "At once" leaves no time for the build
-  // What the splash entrance, now removed, kept in storage: cleared by the main window
-  const SPLASH_LEFTOVERS = ['se-splash-last', 'se-splash-game', 'se-splash-hero', 'se-splash-logo', 'se-start-view', 'se-home-board-drawn'];
+    (settings.values?.['startup-wait'] === 'now' ? 'fade' : settings.values?.startup === 'splash' ? 'splash' : 'logo'); // "At once" leaves no time for either
+  // What the first splash entrance, since replaced, kept in storage: cleared by the main window
+  const SPLASH_LEFTOVERS = ['se-last-games', 'se-last-home', 'se-splash-last', 'se-splash-game', 'se-splash-hero', 'se-splash-logo', 'se-start-view', 'se-home-board-drawn'];
   if (MAIN) {
     try {
       for (const key of SPLASH_LEFTOVERS) localStorage.removeItem(key);
@@ -493,6 +495,13 @@
    */
   // The Logo cover is the main window's (as coverKind below, which comes later)
   const LOGO_COVER = MAIN && entrance === 'logo';
+  /*
+   * Splash: the sign-in window's strips carried on into Home (client/startup/splash.js),
+   * drawn over a plain cover, which reveal() then drops. Its two files go in ahead of the runtime
+   * (load), so it's up before this window shows.
+   */
+  const SPLASH_COVER = MAIN && entrance === 'splash' && !revealed;
+  const SPLASH_FILES = ['client/startup/splash.css', 'client/startup/splash.js'];
   // dev/brand.py draws the whole mark 6 right and 2 down (WINDOW); here that shift is in each piece
   const MARK_PISTON = 'translate(261 254) scale(1.15) translate(-229 -250)';
   const MARK_HEAD = 'M 189.2 282.4 L 262.1 178.4 A 52 52 0 1 1 335.6 251.9 L 241.6 330.8 A 36 36 0 1 1 189.2 282.4 Z';
@@ -595,8 +604,8 @@
    * friends online), all in by MARK_BUILD_MS: paced to this PC, the middle of the main window's
    * last PACE_KEEP settle times less the sparks' lead (startPace), so the name lands as the
    * Library settles.
-   * Then the cover lifts: the mark glides into the title bar's lockup and the
-   * avatar into your profile while the cover fades, the words fade out. A window
+   * Then the mark's cards are dealt into the Library (dealCards), the mark glides into the title
+   * bar's lockup and the avatar into your profile, the words fade out and the cover lifts. A window
    * still loading by then keeps the finished build, its spark still turning, until it's ready.
    * The greeting and status come from the last start (ENTRANCE_KEY, written by client/navigation/
    * title-bar.js): this early nothing of Steam's is loaded. A first start shows only the name.
@@ -648,11 +657,13 @@
    */
   const SPARK_HOLD_MS = 450;
   const MARK_FLY_MS = 650; // the lift's glide
+  const DEAL_MS = 700; // the mark's cards on their way to the Library's places (dealCards)
+  const DEAL_OPEN_MS = 480; // the cover lifts as the cards settle, straight onto the window
   const WHO_OUT_STEP_MS = 60; // the words' fade-out, one after another
   // The build's cover stays until the window is ready, however long Steam's start takes, so it
   // always ends in the lift and its glide; its own fallback is only a safety for a window that
   // never says it's ready
-  const COVER_FALLBACK_MS = LOGO_COVER ? SETTLE_MAX_MS + 7000 : FALLBACK_MS;
+  const COVER_FALLBACK_MS = LOGO_COVER || SPLASH_COVER ? SETTLE_MAX_MS + 7000 : FALLBACK_MS;
   const ENTRANCE_KEY = 'se-entrance-who'; // not 'se-entrance': client/shared/settings/settings.js takes that one over
   const who = (() => {
     if (!LOGO_COVER) return null;
@@ -705,6 +716,20 @@
     'html[data-se-styled] #se-cover-sparks>i{visibility:hidden}' +
     '#se-cover-sparks>*{position:absolute;left:0;top:0;background:center/contain no-repeat;opacity:0;will-change:transform,opacity}' +
     '@media (prefers-reduced-motion:reduce){#se-cover-sparks{display:none!important}}';
+  /*
+   * The deal's layer (dealCards), under the mark: a pane a card lands on (.p), in a panel's own
+   * colour, with its card's white (.f) and, on the front one, the game's art (.a).
+   */
+  const dealCSS = () =>
+    '#se-cover-deal{position:fixed;inset:0;z-index:2147483647;pointer-events:none;overflow:hidden;contain:strict}' +
+    '#se-cover-deal .p{position:absolute;overflow:hidden;background:var(--se-surface,#1f242b);will-change:transform,opacity}' +
+    '#se-cover-deal .p>*{position:absolute;inset:0;will-change:opacity}' +
+    '#se-cover-deal .p>.f{background:#fff;opacity:0}' +
+    '#se-cover-deal .p>.a{width:100%;height:100%;object-fit:cover;object-position:center top}' +
+    // The stage's own foot (client/home/stage/stage-hero.css .se-hs-grade), so the two pictures meet
+    '#se-cover-deal .p>.a+i{background:linear-gradient(180deg,transparent calc(100% - 260px),' +
+    'color-mix(in srgb,var(--se-bg,#171a20) 72%,transparent) calc(100% - 40px))}' +
+    `${LOGO_LIFT}[data-se-deal]::after{animation-delay:${DEAL_OPEN_MS}ms}`;
   // The cover's build, its pieces as layers (see coverCSS)
   const markCSS = () => {
     // A keyframe's place in the build, from its time; every part's animation lasts the whole build
@@ -747,6 +772,7 @@
       '@keyframes se-mark-turn{to{rotate:90deg}}' +
       '@keyframes se-mark-pulse{50%{scale:.72}}' +
       sparkCSS() +
+      dealCSS() +
       // The words under it: the name as the lockups set it ("Steam" quiet, "Enhanced" strong), the
       // greeting, the status; in the theme's face from the first frame (coverFont)
       `${SHOWN('se-cover-who')}{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.2vmin,14px);` +
@@ -786,7 +812,7 @@
   };
   // The cover each entrance uses: the Logo's build is the main window's; other windows open too
   // quickly to see it, so they fade
-  const coverKind = (setting = entrance) => (setting === 'logo' && !MAIN ? 'fade' : setting);
+  const coverKind = (setting = entrance) => (setting === 'splash' || (setting === 'logo' && !MAIN) ? 'fade' : setting);
   // The cover for each entrance (see the top of this section)
   const coverCSS = (setting) => {
     const kind = coverKind(setting);
@@ -1068,6 +1094,32 @@
     }
     return out;
   };
+  // The sign-in window's place in this window's px (as handedSparks turns its sparks)
+  const signinPlace = () => {
+    const [width, height] = SIGNIN_BOX;
+    const across = (outerWidth || innerWidth) / innerWidth;
+    const down = (outerHeight || innerHeight) / innerHeight;
+    return {
+      x: ((screen.availWidth - width) / 2 - (screenX - (screen.availLeft || 0))) / across,
+      y: ((screen.availHeight - height) / 2 - (screenY - (screen.availTop || 0))) / down,
+      w: width / across,
+      h: height / down,
+    };
+  };
+  /*
+   * The last games as the strips stand, left to right: the one Home opens on (`main`) in the
+   * middle, the rest on either side of it by turns (client/startup/splash-keep.js keeps them).
+   */
+  const splashGames = () => {
+    const strips = [];
+    try {
+      const games = JSON.parse(localStorage.getItem('se-splash-games'))?.games || [];
+      games.filter((game) => /^data:image\//.test(game?.art || '')).forEach((game, i) => {
+        strips[i % 2 ? 'unshift' : 'push']({ ...game, main: !i });
+      });
+    } catch { /* nothing kept, or unreadable: no strips */ }
+    return strips;
+  };
   const startupSparks = () => {
     const [boxWidth, boxHeight] = SIGNIN_BOX;
     const boxLeft = (screen.availWidth - boxWidth) / 2;
@@ -1262,13 +1314,101 @@
       );
     }
   };
-  const flyCover = () => {
+  /*
+   * The deal: the mark's cards fly out and become the Library, which is laid out under the cover by
+   * now, so each lands on the real place: the left card the game list, the right one the Friends
+   * dock, the shelf Home's panels, the front one Home's stage with its game's art (on another page,
+   * the page's area, plain). The cover lifts as they settle, and they fade off the window itself.
+   * Panes are laid out where they land and flown by transform and opacity only. Everything is
+   * measured before anything is added.
+   */
+  // Each card in the mark's box (shares of it): [left, top, width, height, turn in degrees]
+  const DEAL_LEFT = [0.1, 0.216, 0.326, 0.463, -11];
+  const DEAL_RIGHT = [0.574, 0.216, 0.326, 0.463, 11];
+  const DEAL_FRONT = [0.268, 0.121, 0.463, 0.653, 0];
+  const DEAL_SHELF = [0.237, 0.805, 0.558, 0.026, 0];
+  const dealPlan = () => {
+    const C = window.__se?.C;
+    const from = coverParts?.mark.getBoundingClientRect();
+    if (!C || !from?.width || document.visibilityState !== 'visible') return null;
+    const placed = (el) => {
+      const r = el?.getBoundingClientRect();
+      return r && r.width > 8 && r.height > 4 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth ? r : null;
+    };
+    const panes = [];
+    const deal = (el, card) => {
+      const box = placed(el);
+      if (!box) return null;
+      const pane = { box, card, radius: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0 };
+      panes.push(pane);
+      return pane;
+    };
+    const list = document.querySelector(`.${C.LeftListSizableContainer}`);
+    const dock = document.querySelector('.se-fdock');
+    const stage = document.querySelector('.se-hs-stage');
+    const listed = deal(list, DEAL_LEFT);
+    const docked = deal(dock, DEAL_RIGHT);
+    const cells = [...document.querySelectorAll('.se-hs-cell')].filter(placed);
+    cells.forEach((cell, i) => {
+      const [left, top, width, height] = DEAL_SHELF;
+      deal(cell, [left + (width / cells.length) * i, top, width / cells.length, height, 0]);
+    });
+    const front = deal(stage, DEAL_FRONT);
+    if (front) front.art = stage.querySelector('.se-hs-layer[data-on] .se-hs-hero')?.currentSrc || '';
+    else if (listed) {
+      // Another page than the theme's Home: the area between the two columns
+      const { top, bottom, right } = listed.box;
+      const end = docked ? docked.box.left : innerWidth;
+      if (end - right > 8) panes.push({ box: { left: right, top, right: end, bottom, width: end - right, height: bottom - top }, card: DEAL_FRONT, radius: 0 });
+    }
+    return panes.length ? { from, panes } : null;
+  };
+  const dealCards = ({ from, panes }) => {
+    const layer = el('div');
+    layer.id = 'se-cover-deal';
+    layer.setAttribute('aria-hidden', 'true');
+    const run = (node, frames, duration, delay = 0, easing = 'linear') =>
+      node.animate(frames, { duration, delay, easing, fill: 'both' });
+    for (const { box, card, radius, art } of panes) {
+      const [left, top, width, height, turn] = card;
+      const pane = el('div', 'p');
+      pane.style.cssText = `left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px`;
+      layer.append(pane);
+      if (radius) pane.style.borderRadius = `${radius}px`;
+      if (art) {
+        const picture = el('img', 'a');
+        picture.alt = '';
+        picture.src = art;
+        pane.append(picture, el('i'));
+        run(picture, [{ opacity: 0 }, { opacity: 1 }], DEAL_MS * 0.4, DEAL_MS * 0.1);
+      }
+      const white = pane.appendChild(el('i', 'f'));
+      run(white, [{ opacity: 0.34 }, { opacity: 0 }], DEAL_MS * 0.6);
+      const dx = from.left + (left + width / 2) * from.width - (box.left + box.width / 2);
+      const dy = from.top + (top + height / 2) * from.height - (box.top + box.height / 2);
+      const small = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) rotate(${turn}deg) ` +
+        `scale(${((width * from.width) / box.width).toFixed(4)},${((height * from.height) / box.height).toFixed(4)})`;
+      run(pane, [{ transform: small }, { transform: 'translate(0px,0px) rotate(0deg) scale(1,1)' }], DEAL_MS, 0, 'cubic-bezier(.5,0,.15,1)');
+      // The art goes last: the stage's own picture is under it by then, so it never dips to the ground
+      pane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: DEAL_OPEN_MS + (art ? 160 : 40), fill: 'forwards' });
+    }
+    // The mark's own cards go as the panes set off, and are back as it lands in the lockup
+    for (const node of coverParts.mark.querySelectorAll(':scope > i')) {
+      run(node, [{ opacity: 1 }, { opacity: 0, offset: 0.2 }, { opacity: 0, offset: 0.7 }, { opacity: 1 }], MARK_FLY_MS);
+    }
+    root.insertBefore(layer, coverParts.mark);
+    coverParts.deal = layer; // gone with the cover's other parts
+  };
+  const flyCover = (plan) => {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Dealt: the mark and avatar stay until they've landed, the cover lifting off the real ones
+    const landed = plan ? MARK_FLY_MS : MARK_FLY_MS - 160;
+    if (plan) dealCards(plan);
     const fly = (node, target) => {
       if (!node) return;
       const from = node.getBoundingClientRect();
       const to = target?.getBoundingClientRect();
-      node.style.transition = `transform ${MARK_FLY_MS}ms cubic-bezier(.5,0,.15,1),opacity 160ms linear ${still ? 0 : MARK_FLY_MS - 160}ms`;
+      node.style.transition = `transform ${MARK_FLY_MS}ms cubic-bezier(.5,0,.15,1),opacity 160ms linear ${still ? 0 : landed}ms`;
       if (!still && to?.width && from.width) {
         const dx = to.left + to.width / 2 - (from.left + from.width / 2);
         const dy = to.top + to.height / 2 - (from.top + from.height / 2);
@@ -1302,17 +1442,30 @@
     if (revealed || pending) return;
     revealed = true;
     step(settledBy ? `revealed (settled ${settledBy})` : 'revealed');
+    // Splash: its own ground covers the window by now; it hands over once Home is ready
+    if (SPLASH_COVER && window.__seSplash) {
+      root.setAttribute('data-se-styled', '');
+      window.__seSplash.finish();
+      return;
+    }
     const lift = () => {
       const waited = performance.now() - started;
-      // The build's glide outlasts the plain lift
-      const liftMs = (coverParts ? MARK_FLY_MS : LIFT_MS) + 120;
-      if (waited < COVER_FALLBACK_MS && entrance !== 'none' && !TRANSPARENT.test(document.title)) {
+      const lifts = waited < COVER_FALLBACK_MS && entrance !== 'none' && !TRANSPARENT.test(document.title);
+      // Measured before the lift's marks change anything
+      const plan = lifts && coverParts && !matchMedia('(prefers-reduced-motion: reduce)').matches ? dealPlan() : null;
+      // The build's glide outlasts the plain lift; the deal, its cover's later lift
+      const liftMs = (plan ? DEAL_OPEN_MS + LIFT_MS + 60 : coverParts ? MARK_FLY_MS : LIFT_MS) + 120;
+      if (lifts) {
+        if (plan) root.setAttribute('data-se-deal', '');
         root.setAttribute('data-se-lifting', coverParts ? 'logo' : '');
-        setTimeout(() => root.removeAttribute('data-se-lifting'), liftMs);
+        setTimeout(() => {
+          root.removeAttribute('data-se-lifting');
+          root.removeAttribute('data-se-deal');
+        }, liftMs);
       }
       root.setAttribute('data-se-styled', '');
       if (coverParts) {
-        if (root.hasAttribute('data-se-lifting')) flyCover();
+        if (root.hasAttribute('data-se-lifting')) flyCover(plan);
         setTimeout(() => {
           for (const part of Object.values(coverParts)) if (part !== coverParts.sparks) part.remove();
         }, liftMs);
@@ -1614,6 +1767,12 @@
       if (file.endsWith('.css')) sheets.set(file, asset(file));
       else scripts.push(file);
     }
+    if (SPLASH_COVER && !added.has(SPLASH_FILES[1])) {
+      const [css, js] = SPLASH_FILES;
+      added.add(css).add(js);
+      sheets.set(css, asset(css));
+      addScript(js);
+    }
     if (sheets.size) addStylesheets();
     if (!onWeb && !optionsStyle) applyOptions();
     if (window.__se) {
@@ -1688,6 +1847,8 @@
     moveHold,
     // Steam's opening of the Friends window at startup, held (client/friends/friends-background.js)
     friendsHold,
+    // The last games' strips (client/startup/startup.js, splash.js, splash-keep.js)
+    splashGames, signinPlace, signinBox: SIGNIN_BOX, madeHidden,
     // The startup window's sparks, which the Logo entrance starts from (client/startup/startup.js)
     sparks: { scatter: () => sparkScatter(SIGNIN_SPARKS), pictures: sparkPictures },
     devReload(scripts) {
