@@ -2200,6 +2200,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Şimdi indirmek için bırak",
  "exit-game": "Oyundan çık",
  "featured-badge": "Öne çıkan rozet · ",
+ "features": "Özellikler",
  "filtered-by": "Filtre",
  "free": "Ücretsiz",
  "friends": "Arkadaşlar",

@@ -2293,6 +2293,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Suelta para descargar ahora",
  "exit-game": "Salir del juego",
  "featured-badge": "Insignia destacada · ",
+ "features": "Características",
  "filtered-by": "Filtrado por",
  "free": "Gratis",
  "friends": "Amigos",

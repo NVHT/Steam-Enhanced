@@ -2107,6 +2107,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "放開以立即下載",
  "exit-game": "結束遊戲",
  "featured-badge": "展示徽章 · ",
+ "features": "功能",
  "filtered-by": "篩選條件",
  "free": "免費",
  "friends": "好友",

@@ -2200,6 +2200,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Loslaten om nu te downloaden",
  "exit-game": "Game afsluiten",
  "featured-badge": "Uitgelichte badge · ",
+ "features": "Functies",
  "filtered-by": "Gefilterd op",
  "free": "Gratis",
  "friends": "Vrienden",

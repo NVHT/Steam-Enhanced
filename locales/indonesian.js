@@ -2107,6 +2107,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Lepas untuk mengunduh sekarang",
  "exit-game": "Keluar dari permainan",
  "featured-badge": "Lencana unggulan · ",
+ "features": "Fitur",
  "filtered-by": "Difilter menurut",
  "free": "Gratis",
  "friends": "Teman",

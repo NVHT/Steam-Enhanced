@@ -2107,6 +2107,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "วางเพื่อดาวน์โหลดทันที",
  "exit-game": "ออกจากเกม",
  "featured-badge": "เหรียญตราที่แสดง · ",
+ "features": "คุณสมบัติ",
  "filtered-by": "กรองตาม",
  "free": "ฟรี",
  "friends": "เพื่อน",

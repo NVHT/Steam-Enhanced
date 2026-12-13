@@ -2200,6 +2200,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Pudota ladataksesi nyt",
  "exit-game": "Lopeta peli",
  "featured-badge": "Esittelymerkki · ",
+ "features": "Ominaisuudet",
  "filtered-by": "Suodatin",
  "free": "Ilmainen",
  "friends": "Kaverit",

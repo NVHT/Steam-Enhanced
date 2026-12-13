@@ -2204,6 +2204,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Rilascia per scaricare ora",
  "exit-game": "Esci dal gioco",
  "featured-badge": "Medaglia in evidenza · ",
+ "features": "Funzionalità",
  "filtered-by": "Filtrato per",
  "free": "Gratis",
  "friends": "Amici",

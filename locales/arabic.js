@@ -2572,6 +2572,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "أفلت للتنزيل الآن",
  "exit-game": "الخروج من اللعبة",
  "featured-badge": "الشارة المميزة · ",
+ "features": "الميزات",
  "filtered-by": "مصفّاة حسب",
  "free": "مجاني",
  "friends": "الأصدقاء",

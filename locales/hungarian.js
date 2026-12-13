@@ -2200,6 +2200,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Engedd el az azonnali letöltéshez",
  "exit-game": "Kilépés a játékból",
  "featured-badge": "Kiemelt jelvény ·",
+ "features": "Funkciók",
  "filtered-by": "Szűrve:",
  "free": "Ingyenes",
  "friends": "Barátok",

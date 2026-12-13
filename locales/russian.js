@@ -2386,6 +2386,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Отпустите, чтобы загрузить сейчас",
  "exit-game": "Выйти из игры",
  "featured-badge": "Значок на витрине · ",
+ "features": "Особенности",
  "filtered-by": "Фильтр",
  "free": "Бесплатно",
  "friends": "Друзья",

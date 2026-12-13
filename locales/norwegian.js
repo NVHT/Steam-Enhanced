@@ -2200,6 +2200,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Slipp for å laste ned nå",
  "exit-game": "Avslutt spill",
  "featured-badge": "Fremhevet merke · ",
+ "features": "Funksjoner",
  "filtered-by": "Filtrert etter",
  "free": "Gratis",
  "friends": "Venner",

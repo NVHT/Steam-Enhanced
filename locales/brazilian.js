@@ -2204,6 +2204,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Solte para baixar agora",
  "exit-game": "Sair do jogo",
  "featured-badge": "Insígnia em destaque · ",
+ "features": "Recursos",
  "filtered-by": "Filtrado por",
  "free": "Gratuito",
  "friends": "Amigos",

@@ -2200,6 +2200,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Пуснете, за да се изтегли сега",
  "exit-game": "Изход от играта",
  "featured-badge": "Представена значка · ",
+ "features": "Характеристики",
  "filtered-by": "Филтрирано по",
  "free": "Безплатно",
  "friends": "Приятели",

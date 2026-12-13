@@ -2107,6 +2107,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "ドロップして今すぐダウンロード",
  "exit-game": "ゲームを終了",
  "featured-badge": "注目のバッジ · ",
+ "features": "機能",
  "filtered-by": "絞り込み：",
  "free": "無料",
  "friends": "フレンド",

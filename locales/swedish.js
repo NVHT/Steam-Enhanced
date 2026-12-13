@@ -2200,6 +2200,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Släpp för att ladda ned nu",
  "exit-game": "Avsluta spel",
  "featured-badge": "Utvalt märke · ",
+ "features": "Funktioner",
  "filtered-by": "Filtrerat efter",
  "free": "Gratis",
  "friends": "Vänner",

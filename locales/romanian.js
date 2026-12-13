@@ -2293,6 +2293,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Plasează pentru a descărca acum",
  "exit-game": "Ieși din joc",
  "featured-badge": "Insignă prezentată · ",
+ "features": "Funcționalități",
  "filtered-by": "Filtrat după",
  "free": "Gratuit",
  "friends": "Prieteni",

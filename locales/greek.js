@@ -2200,6 +2200,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Αφήστε το για λήψη τώρα",
  "exit-game": "Έξοδος από το παιχνίδι",
  "featured-badge": "Προβαλλόμενο έμβλημα · ",
+ "features": "Χαρακτηριστικά",
  "filtered-by": "Φιλτράρισμα κατά",
  "free": "Δωρεάν",
  "friends": "Φίλοι",

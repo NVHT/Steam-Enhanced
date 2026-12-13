@@ -2107,6 +2107,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "놓으면 지금 다운로드",
  "exit-game": "게임 종료",
  "featured-badge": "대표 배지 · ",
+ "features": "기능",
  "filtered-by": "필터:",
  "free": "무료",
  "friends": "친구",

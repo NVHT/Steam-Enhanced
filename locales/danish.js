@@ -2200,6 +2200,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Slip for at downloade nu",
  "exit-game": "Afslut spil",
  "featured-badge": "Fremhævet emblem · ",
+ "features": "Funktioner",
  "filtered-by": "Filtreret efter",
  "free": "Gratis",
  "friends": "Venner",

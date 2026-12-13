@@ -2386,6 +2386,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Pusťte pro okamžité stažení",
  "exit-game": "Ukončit hru",
  "featured-badge": "Vystavený odznak · ",
+ "features": "Funkce",
  "filtered-by": "Filtrováno podle",
  "free": "Zdarma",
  "friends": "Přátelé",

@@ -2386,6 +2386,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Upuść, aby pobrać teraz",
  "exit-game": "Wyjdź z gry",
  "featured-badge": "Wyróżniona odznaka · ",
+ "features": "Funkcje",
  "filtered-by": "Filtrowane według",
  "free": "Za darmo",
  "friends": "Znajomi",

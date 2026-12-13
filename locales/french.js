@@ -2293,6 +2293,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Déposer pour télécharger maintenant",
  "exit-game": "Quitter le jeu",
  "featured-badge": "Badge mis en avant ·",
+ "features": "Fonctionnalités",
  "filtered-by": "Filtré par",
  "free": "Gratuit",
  "friends": "Amis",

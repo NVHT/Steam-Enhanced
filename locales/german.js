@@ -2200,6 +2200,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Ablegen, um jetzt herunterzuladen",
  "exit-game": "Spiel beenden",
  "featured-badge": "Vorgestelltes Abzeichen · ",
+ "features": "Funktionen",
  "filtered-by": "Gefiltert nach",
  "free": "Kostenlos",
  "friends": "Freunde",

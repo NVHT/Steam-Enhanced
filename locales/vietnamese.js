@@ -2107,6 +2107,7 @@ window.__seI18n?.add(
  "drop-to-download-now": "Thả để tải xuống ngay",
  "exit-game": "Thoát trò chơi",
  "featured-badge": "Huy hiệu nổi bật · ",
+ "features": "Tính năng",
  "filtered-by": "Lọc theo",
  "free": "Miễn phí",
  "friends": "Bạn bè",
