@@ -1698,17 +1698,49 @@
    * Its load event comes once every import is in.
    */
   const sheetImports = () => [...sheets.values()].map((href) => `@import url("${href}");`).join('\n');
+  // A window's sheets as one file (tools/bundle.mjs), named by a hash of the list it holds
+  const listKey = (files) => {
+    let h = 0x811c9dc5;
+    for (const ch of files.join('\n')) {
+      h ^= ch.charCodeAt(0);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(16).padStart(8, '0');
+  };
+  const bundleImport = () => `@import url("${asset(`dist/css/${listKey([...sheets.keys()])}.css`)}");`;
   const addStylesheets = () => {
     const style = document.createElement('style');
     style.id = 'se-sheets';
     style.setAttribute('blocking', 'render'); // no flash of Steam's own look on a window's first paint
-    style.textContent = sheetImports();
+    let bundled = !fresh;
+    style.textContent = bundled ? bundleImport() : sheetImports();
     if (MENU) style.addEventListener('load', remeasureMenu, { once: true });
+    // No bundle for this list (a window the generator doesn't know, a stale checkout): the imports
+    let settled = revealed;
+    if (!revealed) {
+      pending++;
+      waiting.add('stylesheets');
+    }
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      waiting.delete('stylesheets');
+      if (--pending === 0) settle();
+    };
     style.addEventListener('load', () => ran.set('stylesheets', performance.now()), { once: true });
-    track(style, 'stylesheets');
+    style.addEventListener('load', finish);
+    style.addEventListener('error', () => {
+      if (bundled) {
+        bundled = false;
+        style.textContent = sheetImports();
+        return;
+      }
+      failed.add('stylesheets');
+      finish();
+    });
     if (toastLog) {
-      style.addEventListener('load', () => toastLog('stylesheets in'), { once: true });
-      style.addEventListener('error', () => toastLog('stylesheets failed'), { once: true });
+      style.addEventListener('load', () => toastLog('stylesheets in'));
+      style.addEventListener('error', () => toastLog('stylesheets failed'));
     }
     head.append(style);
   };
