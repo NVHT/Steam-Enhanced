@@ -76,7 +76,6 @@
 
   /* ---------- A game as the Store's hover shows it (enter's store) ---------- */
 
-  const STEAMID64_BASE = 76561197960265728n;
   // Steam's ELanguage order: the language name its Store calls take
   const LANGUAGES = [
     'english', 'german', 'french', 'italian', 'koreana', 'spanish', 'schinese', 'tchinese', 'russian',
@@ -113,36 +112,6 @@
     return tagNames;
   }
 
-  // Steam's Player service call for a game's friends lists (owns, played...), its request, and
-  // Steam's message wrapper, each found once
-  const playerService = () =>
-    SE.findModule('game-card:player-service', (src, id, req) => {
-      if (!src.includes('CPlayer_GetFriendsGameplayInfo_Request')) return null;
-      const ex = exportsOf(id, req);
-      const service = ex.find((v) => typeof v?.GetFriendsGameplayInfo === 'function');
-      const Request = ex.find((v) => typeof v === 'function' && run(() => v.prototype.getClassName?.()) === 'CPlayer_GetFriendsGameplayInfo_Request');
-      return service && Request ? { service, Request } : null;
-    });
-  const messageOf = (Request) =>
-    SE.findModule('game-card:message', (src, id, req) =>
-      src.includes('InitHeaderFromPacket')
-        ? exportsOf(id, req).find((v) => typeof v?.Init === 'function' && typeof run(() => v.Init(Request))?.Body === 'function') || null
-        : null);
-
-  async function ownersOf(appid) {
-    const svc = playerService();
-    const Message = svc && messageOf(svc.Request);
-    const cm = connection();
-    if (!Message || !cm) return [];
-    const request = Message.Init(svc.Request);
-    request.Body().set_appid(appid);
-    const answer = await svc.service.GetFriendsGameplayInfo(cm.GetServiceTransport(), request);
-    const store = run(() => friendsApp().FriendStore);
-    return (run(() => answer.Body().toObject().owns) || [])
-      .map(({ steamid }) => run(() => store.GetPlayer(Number(BigInt(steamid) - STEAMID64_BASE))))
-      .filter((player) => player?.persona);
-  }
-
   async function storeItemOf(appid) {
     const cache = SE.global('StoreItemCache', (c) => typeof c.GetApp === 'function');
     if (!cache) return null;
@@ -159,7 +128,7 @@
       storeData.set(appid, Promise.all([
         storeItemOf(appid).catch(() => null),
         tagNamesOf(),
-        ownersOf(appid).catch(() => []),
+        SE.friendPlays(appid).then(({ owns }) => owns, () => []),
       ]).then(([item, names, owners]) => {
         if (!item) storeData.delete(appid); // not found yet: asked again on the next hover
         const reviews = run(() => item.GetUnfilteredReviewSummary() || item.GetFilteredReviewSummary());
