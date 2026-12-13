@@ -17,7 +17,7 @@
   'use strict';
   const web = window.__seWeb;
 
-  const AREA = '#game_area_purchase';
+  const AREA = ':is(#game_area_purchase, .game_area_purchase)';
   const PRICE = `${AREA} .discount_block:not(.empty), ${AREA} .game_purchase_price, .tab_item .discount_block:not(.empty)`;
   const BOX = `${AREA} .game_area_purchase_game`;
   const CART = '.btn_addtocart > a[href*="ToCart("]';

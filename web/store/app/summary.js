@@ -30,7 +30,7 @@
 
   web.define(async (dom) => {
     const { el, squash, ready, scope, t } = dom;
-    const [{ createViewer }, { readTrailers, readTrailerMedia, openTrailer }, { createPlayer }] = await Promise.all([
+    const [{ createViewer }, { findCarousel, readTrailers, readTrailerMedia, openTrailer }, { createPlayer }] = await Promise.all([
       Promise.resolve(web.parts.viewer),
       Promise.resolve(web.parts.trailers),
       Promise.resolve(web.parts.player),
@@ -249,27 +249,45 @@
 
     // The first SHOTS screenshots; with more, the last tile reads "+N". Re-read on every page change.
     const SHOTS = 6;
-    // Every Steam screenshot URL names its file ss_<hex>[.<w>x<h>].jpg, whatever markup carries it.
-    const SHOT_FILE = /(ss_[0-9a-f]{8,})(?:\.\d+x\d+)?\.jpg/i;
+    // A screenshot's file stem (ss_<hex>, or pre-2011 numeric 0000002354), optional size suffix and extension.
+    const SHOT_URL = /\/([^/?#]+?)(?:_thumb|\.\d+x\d+)?\.(jpe?g|png)(?=[?#]|$)/i;
 
     /**
-     * Steam's screenshots in page order, one per ss_ id, read from any link or image in the media
-     * block (player links, strip thumbnails, React or classic). From the same file: the 1920×1080
-     * size for the viewer and the 600×338 size for tiles (Steam's CDN serves both beside it).
+     * Steam's screenshots in page order: the React carousel's data-props first (Steam's own
+     * 600×338 and 1920×1080 URLs), then its non-trailer strip images, classic player links and
+     * strip thumbnails, and any ss_ nodes.
      */
     const readShots = () => {
       const found = new Map();
+      const add = (id, tile, full) => {
+        const key = id.toLowerCase();
+        if (!found.has(key)) found.set(key, { id, tile, full });
+      };
+      const carousel = findCarousel();
+      try {
+        const props = JSON.parse(carousel?.dataset.props ?? '{}').screenshots;
+        if (Array.isArray(props)) {
+          for (const shot of props) {
+            const full = shot?.full || shot?.standard || shot?.thumbnail || '';
+            const tile = shot?.standard || shot?.full || shot?.thumbnail || '';
+            const stem = SHOT_URL.exec(full)?.[1] || shot?.name || '';
+            if (stem && tile && full) add(stem, tile, full);
+          }
+        }
+      } catch { /* malformed carousel data-props: fall back to the DOM below */ }
+
+      const stripImgs = [...(carousel?.querySelectorAll(':scope > div > div > :not([popover]) img') ?? [])]
+        .filter((img) => !img.parentElement?.querySelector('svg'));
       const roots = [document.getElementById('highlight_player_area'), media].filter(Boolean);
-      const nodes = roots.flatMap((root) => [...root.querySelectorAll('a[href*="ss_"], img[src*="ss_"]')]);
-      for (const node of nodes) {
+      const domNodes = roots.flatMap((root) => [
+        ...root.querySelectorAll('.highlight_screenshot a[href], .highlight_strip_screenshot img[src], a[href*="ss_"], img[src*="ss_"]'),
+      ]);
+      for (const node of [...stripImgs, ...domNodes]) {
         const url = node.href || node.src;
-        const match = SHOT_FILE.exec(url);
-        if (!match || found.has(match[1].toLowerCase())) continue;
-        found.set(match[1].toLowerCase(), {
-          id: match[1],
-          full: url.replace(SHOT_FILE, `${match[1]}.1920x1080.jpg`),
-          tile: url.replace(SHOT_FILE, `${match[1]}.600x338.jpg`),
-        });
+        const match = SHOT_URL.exec(url);
+        if (!match) continue;
+        const [, stem, ext] = match;
+        add(stem, url.replace(SHOT_URL, `/${stem}.600x338.${ext}`), url.replace(SHOT_URL, `/${stem}.1920x1080.${ext}`));
       }
       return [...found.values()];
     };

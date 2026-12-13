@@ -46,3 +46,16 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .block.steamdb_stat
   width: 100%;
   height: 100%;
 }
+
+/* ---------- Package and bundle pages (/sub/<id>, /bundle/<id>) ----------
+ * SteamDB adds .block > a.action_btn ("View on SteamDB") at the top of .rightcol.game_meta_data
+ * (package/page.css styles the card and chip). Hidden when Augmented Steam's "Other sites" card
+ * already carries its own SteamDB chip; otherwise titled "Other sites" to match. */
+html.se-store-package:not(#se-none) .page_content > .rightcol.game_meta_data > .appPage:has(a.steamdb_ico) ~ .block:has(> a.action_btn[href*="steamdb.info"]:only-child) {
+  display: none;
+}
+
+html.se-store-package:not(#se-none) .page_content > .rightcol.game_meta_data > .block:has(> a.action_btn[href*="steamdb.info"])::before {
+  content: var(--se-t-other-sites, "Other sites");
+  display: block;
+}

@@ -1,10 +1,12 @@
 /*
- * Augmented Steam in a game page's right column (its cards are web/store/app/side.css's):
+ * Augmented Steam in a game or package page's right column (its cards are web/store/app/side.css
+ * and web/store/package/page.css):
  *
  *   - Current Players (.block_content_inner.as_players, three .as_stat: the number, its label a
  *     <span> drawn above by column-reverse): each number over its label, start-aligned, as
  *     three columns.
- *   - Its links (.appPage > a.es_app_btn, Steam's .btnv6_blue_hoverfade.btn_medium > span >
+ *   - Its links (.appPage > a.es_app_btn, wrapped there on package pages by
+ *     compat/augmented-steam/app.js; Steam's .btnv6_blue_hoverfade.btn_medium > span >
  *     i.ico16 + words) as a card of chips, as Steam's links card (a.linkbar), each keeping its
  *     site's icon.
  *   - How Long to Beat (.block.es_hltb under its .block.heading, one card of the two: side.css):
@@ -44,20 +46,20 @@ html.se-store-app .page_content > .rightcol.game_meta_data .as_players .as_stat 
 
 /* ---------- Links: a card of chips ---------- */
 
-html.se-store-app .page_content > .rightcol.game_meta_data > .appPage {
+html:is(.se-store-app, .se-store-package) .page_content > .rightcol.game_meta_data > .appPage {
   display: flex;
   flex-wrap: wrap;
   gap: var(--se-space-2);
 }
 
-html.se-store-app .page_content > .rightcol.game_meta_data > .appPage::before {
+html:is(.se-store-app, .se-store-package) .page_content > .rightcol.game_meta_data > .appPage::before {
   content: var(--se-t-other-sites, "Other sites");
   flex: 0 0 100%; /* a line of its own over the chips */
 }
 
 /* !important: Steam's .btnv6_blue_hoverfade sets its colour !important (buttons.css), the
    extension's .es_app_btn its display !important (Svelte-scoped). */
-html.se-store-app .page_content > .rightcol.game_meta_data > .appPage a.es_app_btn {
+html:is(.se-store-app, .se-store-package) .page_content > .rightcol.game_meta_data > .appPage a.es_app_btn {
   display: inline-flex !important;
   align-items: center;
   height: var(--se-chip-h);
@@ -73,7 +75,7 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .appPage a.es_app_b
   transition: background-color var(--se-dur), color var(--se-dur);
 }
 
-html.se-store-app .page_content > .rightcol.game_meta_data > .appPage a.es_app_btn:hover {
+html:is(.se-store-app, .se-store-package) .page_content > .rightcol.game_meta_data > .appPage a.es_app_btn:hover {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -81,7 +83,7 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .appPage a.es_app_b
   color: var(--se-white) !important;
 }
 
-html.se-store-app .page_content > .rightcol.game_meta_data > .appPage a.es_app_btn > span {
+html:is(.se-store-app, .se-store-package) .page_content > .rightcol.game_meta_data > .appPage a.es_app_btn > span {
   display: flex;
   align-items: center;
   gap: var(--se-space-2);
@@ -92,7 +94,7 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .appPage a.es_app_b
 }
 
 /* !important: the extension's own margin on the icon is. */
-html.se-store-app .page_content > .rightcol.game_meta_data > .appPage a.es_app_btn .ico16 {
+html:is(.se-store-app, .se-store-package) .page_content > .rightcol.game_meta_data > .appPage a.es_app_btn .ico16 {
   flex: none;
   width: 14px;
   height: 14px;
@@ -104,7 +106,7 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .appPage a.es_app_b
 
 /* IsThereAnyDeal's and SteamDB's icons swap to a black copy on hover, made for Steam's light
    hover fill: turned white again on the theme's dark one. */
-html.se-store-app .page_content > .rightcol.game_meta_data > .appPage a.es_app_btn:is(.itad_ico, .steamdb_ico):hover .ico16 {
+html:is(.se-store-app, .se-store-package) .page_content > .rightcol.game_meta_data > .appPage a.es_app_btn:is(.itad_ico, .steamdb_ico):hover .ico16 {
   filter: invert(1);
 }
 

@@ -70,7 +70,7 @@
     // A row never climbs past its module: one .home_pagecontent_ctn on the front page; New On
     // Steam's classic sections are .home_ctn blocks; a game page's rows, its React blocks
     // ([data-featuretarget]): a row never takes the next one's title
-    const isApp = document.documentElement.classList.contains('se-store-app');
+    const isApp = document.documentElement.matches('.se-store-app, .se-store-package');
     const MODULE = isFront ? '.home_pagecontent_ctn' : isApp ? '[data-featuretarget]' : '.home_pagecontent_ctn, .home_ctn';
 
     /*

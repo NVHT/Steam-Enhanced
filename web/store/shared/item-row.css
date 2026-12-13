@@ -30,7 +30,8 @@ html.se-store-front:not(#se-none) [data-se-tabs] .tab_row_item {
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item:hover,
 html.se-store-package:not(#se-none) .tab_item:hover,
 html.se-store-explore:not(#se-none) [data-se-explore-tabs] .tab_item:focus-visible,
-html.se-store-package:not(#se-none) .tab_item:focus-visible {
+html.se-store-package:not(#se-none) .tab_item:focus-visible,
+html.se-store-package:not(#se-none) .tab_item:has(> .tab_item_overlay:focus-visible) {
   background: var(--se-surface-2);
   outline: none;
 }
@@ -135,10 +136,37 @@ html.se-store-package:not(#se-none) .tab_item_top_tags {
   text-overflow: ellipsis;
 }
 
-html.se-store-explore:not(#se-none) [data-se-explore-tabs] .platform_img,
-html.se-store-package:not(#se-none) .platform_img {
+/* The platforms: the theme's duotone icons (as purchase.css and search/page.css draw them), in
+   place of Steam's 20px sprites. !important: store.css span.platform_img sizes and places each. */
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .platform_img:is(.win, .mac, .linux, .music),
+html.se-store-package:not(#se-none) .tab_item .platform_img:is(.win, .mac, .linux, .music) {
   flex: none;
-  opacity: .55;
+  width: var(--se-icon-md) !important;
+  height: var(--se-icon-md) !important;
+  margin: 0 !important;
+  background: var(--se-text-muted) !important;
+  -webkit-mask: var(--se-item-platform) center / contain no-repeat;
+  mask: var(--se-item-platform) center / contain no-repeat;
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .platform_img.win,
+html.se-store-package:not(#se-none) .tab_item .platform_img.win {
+  --se-item-platform: var(--se-icon-windows);
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .platform_img.mac,
+html.se-store-package:not(#se-none) .tab_item .platform_img.mac {
+  --se-item-platform: var(--se-icon-apple);
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .platform_img.linux,
+html.se-store-package:not(#se-none) .tab_item .platform_img.linux {
+  --se-item-platform: var(--se-icon-steam);
+}
+
+html.se-store-explore:not(#se-none) [data-se-explore-tabs] .platform_img.music,
+html.se-store-package:not(#se-none) .tab_item .platform_img.music {
+  --se-item-platform: var(--se-icon-music);
 }
 
 /* The price (the shared chip, shared/ui-price.css) and its Pre-Purchase label, at the row's end */

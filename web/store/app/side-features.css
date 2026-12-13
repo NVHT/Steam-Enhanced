@@ -1,9 +1,8 @@
 /*
  * Continues web/store/app/side.css: Features.
- * Steam's rows (icon and label) in two columns, each icon the theme's for the feature, told by
- * Steam's icon file (ico_cloud.png…; the same in every store language; unknown ones get the
- * sparkle). The React blocks under them (Accessibility Features, controller support) as quieter
- * groups; the notices (third-party DRM, anti-cheat, accounts and EULAs) in gold.
+ * Steam's feature rows (a.game_area_details_specs_ctn) and notices (.DRM_notice, .VR_warning,
+ * .anticheat_nonkernel_notice) are shared/features.css, laid out here in two columns; the React
+ * blocks under them (Accessibility Features, controller support) sit as quieter groups.
  */
 
 html.se-store-app .page_content > .rightcol.game_meta_data > #category_block {
@@ -19,89 +18,6 @@ html.se-store-app #category_block .game_area_features_list_ctn {
   margin: 0;
   padding: 0;
 }
-
-html.se-store-app #category_block a.game_area_details_specs_ctn {
-  --se-ico: var(--se-icon-sparkle);
-  display: flex;
-  align-items: center;
-  gap: var(--se-space-3);
-  min-height: 28px;
-  margin: 0;
-  padding: 0;
-  background: none;
-  color: var(--se-text);
-  font-size: var(--se-fs-base);
-  font-weight: 600;
-  line-height: 1.3;
-  text-decoration: none;
-  transition: color var(--se-dur);
-}
-
-html.se-store-app #category_block a.game_area_details_specs_ctn:hover {
-  color: var(--se-accent-hover);
-}
-
-html.se-store-app #category_block a.game_area_details_specs_ctn .icon {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  padding: 0;
-  background: var(--se-text-dim);
-  -webkit-mask: var(--se-ico) center / contain no-repeat;
-  mask: var(--se-ico) center / contain no-repeat;
-}
-
-html.se-store-app #category_block a.game_area_details_specs_ctn .icon img {
-  display: none;
-}
-
-/* Steam's label is a tinted, blue box of its own: the row's text instead. */
-html.se-store-app #category_block a.game_area_details_specs_ctn .label {
-  width: auto;
-  height: auto;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  background: none;
-  color: inherit;
-  line-height: inherit;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* The icon per feature: later lines win, so the most specific names come last. */
-#category_block a.game_area_details_specs_ctn:has(img[src*="ico_lan" i]) { --se-ico: var(--se-icon-lan); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="caption" i]),
-#category_block a.game_area_details_specs_ctn:has(img[src*="commentary" i]),
-#category_block a.game_area_details_specs_ctn:has(img[src*="subtitle" i]) { --se-ico: var(--se-icon-captions); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="ico_cart" i]),
-#category_block a.game_area_details_specs_ctn:has(img[src*="purchase" i]) { --se-ico: var(--se-icon-cart); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="ico_vac" i]),
-#category_block a.game_area_details_specs_ctn:has(img[src*="cheat" i]) { --se-ico: var(--se-icon-shield); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="ico_hdr" i]) { --se-ico: var(--se-icon-sun); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="workshop" i]),
-#category_block a.game_area_details_specs_ctn:has(img[src*="editor" i]),
-#category_block a.game_area_details_specs_ctn:has(img[src*="ico_mod" i]) { --se-ico: var(--se-icon-workshop); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="ico_vr" i]) { --se-ico: var(--se-icon-vr); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="controller" i]),
-#category_block a.game_area_details_specs_ctn:has(img[src*="gamepad" i]) { --se-ico: var(--se-icon-gamepad); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="family" i]) { --se-ico: var(--se-icon-family); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="remote" i]) { --se-ico: var(--se-icon-remote-play); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="ico_stat" i]) { --se-ico: var(--se-icon-chart); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="cloud" i]) { --se-ico: var(--se-icon-cloud); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="card" i]) { --se-ico: var(--se-icon-cards); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="leaderboard" i]) { --se-ico: var(--se-icon-podium); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="achievement" i]) { --se-ico: var(--se-icon-trophy); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="shared" i]),
-#category_block a.game_area_details_specs_ctn:has(img[src*="split" i]) { --se-ico: var(--se-icon-split-screen); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="multi" i]) { --se-ico: var(--se-icon-friends); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="single" i]) { --se-ico: var(--se-icon-user); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="coop" i]),
-#category_block a.game_area_details_specs_ctn:has(img[src*="co_op" i]) { --se-ico: var(--se-icon-coop); }
-#category_block a.game_area_details_specs_ctn:has(img[src*="pvp" i]),
-#category_block a.game_area_details_specs_ctn:has(img[src*="versus" i]) { --se-ico: var(--se-icon-versus); }
 
 /* The React groups (controller support…): a heading over rows set like the features (Steam's
    dark icon box and tinted label band gone), the developer's note under them quiet. A controller
@@ -363,21 +279,4 @@ html.se-store-app #category_block [data-featuretarget="store-sidebar-accessibili
   height: auto;
   padding: 0;
   font: var(--se-chip-font);
-}
-
-html.se-store-app #category_block .DRM_notice {
-  margin: 0;
-  padding: var(--se-space-2) var(--se-space-3);
-  border-radius: var(--se-radius-md);
-  background: var(--se-gold-surface);
-  color: var(--se-text);
-  font-size: var(--se-fs-sm);
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-
-html.se-store-app #category_block .DRM_notice a {
-  color: var(--se-gold);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }

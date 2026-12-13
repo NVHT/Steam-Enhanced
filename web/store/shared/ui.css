@@ -87,6 +87,7 @@ html.se-store:not(#se-none) .JFSzUCtMXFw-,
 html.se-store-wishlist:not(#se-none) [data-se-wl="menu"],
 html.se-store-wishlist:not(#se-none) [data-se-wl="card"] > .itad-pricing,
 html.se-store-app:not(#se-none) .es_regional--onmouse,
+html.se-store-package:not(#se-none) .es_regional--onmouse,
 html.se-store-search:not(#se-none) #sort_by_droplist,
 html.se-store-search:not(#se-none) #term_options,
 html.se-store:not(#se-none) .PFP2RDjCi0w-,
@@ -271,7 +272,8 @@ html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionHeader,
 html.se-store:not(#se-none) .SaleOuterContainer .social_share .mlr-XtYml6w-,
 html.se-store-charts:not(#se-none) .GpbRWedhZd4-,
 html.se-store-charts:not(#se-none) .Kdj9Bbw3CHY-,
-html.se-store-labs:not(#se-none) .labs-content h1 {
+html.se-store-labs:not(#se-none) .labs-content h1,
+html.se-store-package:not(#se-none) .leftcol > h2 {
   padding: 0 !important;
   border: 0 !important;
   background: none !important;

@@ -68,7 +68,8 @@ html[data-se-backdrop]:not(#se-none):not(#se-none) .responsive_page_content,
 html[data-se-backdrop]:not(#se-none):not(#se-none) .responsive_page_template_content,
 html[data-se-backdrop]:not(#se-none):not(#se-none) .page_header_ctn,
 html[data-se-backdrop]:not(#se-none):not(#se-none) .page_content_ctn,
-html[data-se-backdrop]:not(#se-none):not(#se-none) .game_page_background.game {
+html[data-se-backdrop]:not(#se-none):not(#se-none) .game_page_background.game,
+html[data-se-backdrop]:not(#se-none):not(#se-none) .game_page_background.bundle {
   background-color: transparent !important;
 }
 

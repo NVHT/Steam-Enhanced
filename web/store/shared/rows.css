@@ -749,9 +749,9 @@ html.se-store-rows:not(#se-none) [data-se-event-backdrop] {
   display: none;
 }
 
-/* The lighter band Steam paints behind a game page's rows (.related_items_ctn's radial gradient):
-   the page's ground, as the cards above */
-html.se-store-rows.se-store-app:not(#se-none) .related_items_ctn {
+/* The lighter band Steam paints behind a game or package page's rows (.related_items_ctn's radial
+   gradient): the page's ground, as the cards above */
+html.se-store-rows:is(.se-store-app, .se-store-package):not(#se-none) .related_items_ctn {
   background: none;
 }
 
@@ -759,22 +759,22 @@ html.se-store-rows.se-store-app:not(#se-none) .related_items_ctn {
    empty item takes too: the tiles end short of the heading's buttons. Each slide carries half the
    gap on both sides instead and the slider reaches that far past the row, so the first and last
    tile sit on its edges and a page turn moves by whole slides. */
-html.se-store-rows.se-store-app:not(#se-none) [data-se-shelf] .SaleSectionCarousel .carousel__slider-tray {
+html.se-store-rows:is(.se-store-app, .se-store-package):not(#se-none) [data-se-shelf] .SaleSectionCarousel .carousel__slider-tray {
   gap: 0;
 }
 
-html.se-store-rows.se-store-app:not(#se-none) [data-se-shelf] .SaleSectionCarousel .carousel__slide {
+html.se-store-rows:is(.se-store-app, .se-store-package):not(#se-none) [data-se-shelf] .SaleSectionCarousel .carousel__slide {
   box-sizing: border-box;
   padding-inline: calc(var(--se-space-3) / 2);
 }
 
-html.se-store-rows.se-store-app:not(#se-none) [data-se-shelf] .SaleSectionCarousel .carousel__slider {
+html.se-store-rows:is(.se-store-app, .se-store-package):not(#se-none) [data-se-shelf] .SaleSectionCarousel .carousel__slider {
   width: calc(100% + var(--se-space-3));
   margin-inline: calc(var(--se-space-3) / -2);
 }
 
 /* A developer's row there is Steam's panel (padding, shadow, its art's box): a row like the others */
-html.se-store-rows.se-store-app:not(#se-none) [data-se-shelf="bare"] {
+html.se-store-rows:is(.se-store-app, .se-store-package):not(#se-none) [data-se-shelf="bare"] {
   padding: 0;
   border-radius: 0;
   box-shadow: none;

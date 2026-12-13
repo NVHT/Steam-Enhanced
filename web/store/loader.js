@@ -13,8 +13,9 @@
  *               Steam's "Set a reminder" menu (reminder.css/js),
  *               sale-page sections (sale);
  *               account.css: the account pages' cards, chips, icons, row links, green buttons;
- *               rows.css/js: the game rows of the front page, Explore and a game page's foot;
- *               item-row.css: Steam's game rows (the front page's and Explore's lists, a bundle's items)
+ *               rows.css/js: the game rows of the front page, Explore and a game or package page's foot;
+ *               item-row.css: Steam's game rows (the front page's and Explore's lists, a bundle's items);
+ *               features.css: Steam's feature rows and DRM / anti-cheat notices (app/, package/)
  *   front/      the store front (/)
  *   app/        game pages (/app/<id>/...); the parts summary.js uses (player, viewer,
  *               trailers, details) are listed before it; hero.js reaches its LIVE chip's
@@ -62,6 +63,7 @@
   const isFront = (path) => path === '/';
   const isExplore = (path) => /^\/explore(?:\/(?:new|upcoming))?\/?$/i.test(path);
   const isApp = (path) => /^\/app\/\d+(?:\/|$)/i.test(path);
+  const isPackage = (path) => /^\/(?:bundle|sub)\/\d+(?:\/|$)/i.test(path);
 
   window.__seWeb.configure({
     siteClass: 'se-store',
@@ -74,7 +76,7 @@
       calendar: { test: (path) => /^\/personalcalendar\/?$/i.test(path), root: 'se-store-calendar' },
       recommender: { test: (path) => /^\/recommender\/?$/i.test(path), root: 'se-store-recommender' },
       labs: { test: (path) => /^\/labs\/?$/i.test(path), root: 'se-store-labs' },
-      package: { test: (path) => /^\/(?:bundle|sub)\/\d+(?:\/|$)/i.test(path), root: 'se-store-package' },
+      package: { test: isPackage, root: 'se-store-package' },
       giftcards: { test: (path) => /^\/digitalgiftcards(?:\/|$)/i.test(path), root: 'se-store-giftcards' },
       itemstore: { test: (path) => /^\/itemstore\/\d+(?:\/|$)/i.test(path), root: 'se-store-itemstore' },
       about: { test: (path) => /^\/about\/?$/i.test(path), root: 'se-store-about' },
@@ -105,8 +107,8 @@
       addFunds: { test: (path) => /^\/steamaccount\/addfunds\/?$/i.test(path), root: 'se-store-addfunds' },
       phone: { test: (path) => /^\/phone\/manage\/?$/i.test(path), root: 'se-store-phone' },
       parental: { test: (path) => /^\/parental(?:\/[\w-]+)?\/?$/i.test(path), root: 'se-store-parental' },
-      // A game page's rows at its foot too (more from its developer, more like it)
-      rows: { test: (path) => isFront(path) || isExplore(path) || isApp(path), root: 'se-store-rows' },
+      // A game or package page's rows at its foot too (more from its developer, more like it)
+      rows: { test: (path) => isFront(path) || isExplore(path) || isApp(path) || isPackage(path), root: 'se-store-rows' },
     },
     // Web pages › Sites › Store (the schema's web-store choices): a page's group, the first
     // holding one of its pages; anything else (About, the survey, legal pages…) is 'other'
@@ -172,22 +174,24 @@
       { css: 'recommender/page.css', js: 'recommender/page.js', on: ['recommender'] },
       { css: 'labs/page.css', js: 'labs/page.js', on: ['labs'] },
       { css: 'shared/purchase.css', js: 'shared/purchase.js', on: ['app', 'package'] },
-      { css: '../../compat/augmented-steam/purchase.css', js: '../../compat/augmented-steam/purchase.js', on: ['app'] },
+      { css: '../../compat/augmented-steam/purchase.css', js: '../../compat/augmented-steam/purchase.js', on: ['app', 'package'] },
       { css: 'app/buy.css', js: 'app/buy.js', on: ['app'] }, // after the purchase boxes' own rules
       { css: 'app/dlc.css', js: 'app/dlc.js', on: ['app'] }, // after buy.css: its art's flag glyphs
       { css: 'app/events.css', js: 'app/events.js', on: ['app'] },
       { css: 'app/about.css', js: 'app/about.js', on: ['app'] },
       { css: 'app/user-reviews.css', js: 'app/user-reviews.js', on: ['app'] },
+      { css: 'shared/features.css', on: ['app', 'package'] },
       { css: 'app/side.css', on: ['app'] }, // after summary.css
       { css: 'app/side-reasons.css', on: ['app'] },
       { css: 'app/side-features.css', on: ['app'] },
       { css: 'app/side-languages.css', on: ['app'] },
       { css: 'app/side-scores.css', on: ['app'] },
-      { css: '../../compat/augmented-steam/app.css', on: ['app'] }, // after side.css: its cards
-      { css: '../../compat/steamdb/app.css', on: ['app'] },
+      { css: 'package/page.css', on: ['package'] },
+      { css: '../../compat/augmented-steam/app.css', on: ['app', 'package'] }, // after side.css and package/page.css: their cards
+      { js: '../../compat/augmented-steam/app.js', on: ['package'] },
+      { css: '../../compat/steamdb/app.css', on: ['app', 'package'] },
       { css: '../../compat/achievement-guide/app.css', on: ['app'] },
       { css: '../../compat/hltb-for-steam/app.css', on: ['app'] },
-      { css: 'package/page.css', on: ['package'] },
       { css: 'curators/page.css', js: 'curators/page.js', on: ['curators'] },
       { css: 'giftcards/page.css', on: ['giftcards'] },
       { css: 'itemstore/page.css', on: ['itemstore'] },

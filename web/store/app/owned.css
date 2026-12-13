@@ -1,5 +1,5 @@
 /*
- * Game page: an owned game's banner (app/owned.js), a card of the page column after the strip:
+ * Game page: an owned game's banner (app/owned.js), first card in the right column:
  * "In library", the hours played, then your review and its buttons. Tokens: core/tokens.css.
  */
 
@@ -201,24 +201,16 @@ html.se-store-app .page_content.middle_page > .rightcol.game_meta_data:has(> .se
   color: var(--se-btn-primary-color) !important;
 }
 
-/* Steam's parts the banner shows: the library bar, the stats row and the posted review. */
-html.se-app-banner-on [data-se-in-banner] {
+/* Steam's parts the banner replaces: the library bar, the stats row, the posted review and the
+   stats card holding #review_container (app/review.js moves the form to the dialog while open). */
+html.se-app-banner-on [data-se-in-banner],
+html.se-app-banner-on .game_area_play_stats {
   display: none !important; /* !important: Steam's block and the owned parts' card (summary.css) */
 }
 
-/* The stats card then holds only the review form: hidden while Steam keeps that hidden too
-   (a review posted, until Edit review shows the form; jQuery's inline display). */
-html.se-app-banner-on .game_area_play_stats:not(:has(> #review_container:not([style*="none"]))) {
-  display: none !important; /* !important: the owned parts' card (summary.css) */
-}
-
-/* Not reviewed yet: the thumb quiet, Steam's form folded until Write a review (app/owned.js). */
+/* Not reviewed yet: the thumb quiet until reviewed (app/owned.js). */
 .se-app-banner__thumb[data-se-none] {
   background: var(--se-surface-2);
   box-shadow: var(--se-edge);
   color: var(--se-text-muted);
-}
-
-html.se-app-banner-on .se-app-banner[data-se-review-folded] ~ .game_area_play_stats {
-  display: none !important; /* !important: the owned parts' card (summary.css) */
 }

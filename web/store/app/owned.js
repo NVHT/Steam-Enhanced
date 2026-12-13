@@ -1,6 +1,6 @@
 /*
- * Game page: an owned game's banner (app/owned.css), where Steam's library bar was (after the
- * strip, above the media): "In library", the hours played and your review.
+ * Game page: an owned game's banner (app/owned.css), first in the right column: "In library",
+ * the hours played and your review.
  * Read once from Steam's owned parts in .queue_and_playtime (server-drawn; posting or editing a
  * review reloads the page):
  *   .game_area_already_owned        the "In library" flag, its words
@@ -10,10 +10,8 @@
  *                                    found it helpful), .thumb img (icon_thumbsUp / _thumbsDown),
  *                                    .review_controls_right a (#recommendation_submit: Edit review,
  *                                    which shows the form; View your review)
- * Steam's bar, stats row and posted review hide behind it ([data-se-in-banner]). Its review form
- * (#review_container) opens as a dialog (app/review.js) from Write a review or Edit review; its
- * card stays folded: the banner carries [data-se-review-folded] and the card after it hides
- * (app/owned.css), so nothing of Steam's holds the state.
+ * Steam's bar and stats card hide behind it; its review form (#review_container) opens as a
+ * dialog (app/review.js) from Write a review or Edit review.
  */
 (() => {
   'use strict';
@@ -116,7 +114,7 @@
 
     /* ---------- Assemble ---------- */
 
-    const banner = el('section', { class: 'se-app-banner', 'aria-label': t('Your game'), 'data-se-review-folded': form ? '' : null }, [
+    const banner = el('section', { class: 'se-app-banner', 'aria-label': t('Your game') }, [
       el('div', { class: 'se-app-banner__body' }, [
         play,
         review,

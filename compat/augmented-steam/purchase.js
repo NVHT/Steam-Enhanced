@@ -21,7 +21,7 @@
   'use strict';
   const web = window.__seWeb;
 
-  const AREA = '#game_area_purchase';
+  const AREA = ':is(#game_area_purchase, .game_area_purchase)';
   const BOX = `${AREA} .game_area_purchase_game`;
   const FOLDED = 'data-se-folded';
 
@@ -47,9 +47,9 @@
     /** A price's own amount, without Augmented Steam's converted one in brackets. */
     const amount = (price) => Number(price.split(' (')[0].replace(/\D/g, ''));
 
-    /** IsThereAnyDeal's block before the box's wrapper: { best, low }, each { label, link, price, cut, where }. */
+    /** IsThereAnyDeal's block before the box (or its wrapper): { best, low }, each { label, link, price, cut, where }. */
     const readDeals = (box) => {
-      const block = box.closest('.game_area_purchase_game_wrapper')?.previousElementSibling;
+      const block = (box.closest('.game_area_purchase_game_wrapper') ?? box).previousElementSibling;
       if (!block?.matches('.itad-pricing')) return null;
       const rows = {};
       for (const price of block.querySelectorAll(':scope > .itad-pricing__price')) {
