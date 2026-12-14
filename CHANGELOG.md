@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.8.3**](#v1-8-3) | Dec 14, 2026 | Mica backdrops and blurred menus, a movable chat over web pages, smoother Wishlist and Home |
 | [**1.8.2**](#v1-8-2) | Dec 14, 2026 | Recent games on the rail, a Developer tab with a debug report, non-Steam game page fixes |
 | [**1.8.1**](#v1-8-1) | Dec 13, 2026 | Hide any game page section, recent games in the tray, a Splash start, fixes from your reports |
 | [**1.8.0**](#v1-8-0) | Dec 12, 2026 | A new mark and startup, search as a command center, Checkout themed, Steam's own overlay back |
@@ -68,11 +69,36 @@
 
 <br>
 
+<a name="v1-8-3"></a>
+
+## 1.8.3 · Dec 14, 2026
+
+> Window backdrop gains Mica beside Acrylic and blurs menus too. A chat over a Store or Community page becomes a window you can move and size, and the Wishlist and Home scroll without stutter or jumps.
+
+**Library**
+- **Non-Steam games**: your custom cover shows on the game page where Steam draws none, and the blurred art at the top follows a cover set while the page is open.
+- **Home**: shelf grids no longer jump back while you scroll; the stage's Update resumes a queued or paused update.
+
+**Client**
+- **Window backdrop**: Acrylic becomes Desktop, with a Material setting for Acrylic or Mica on Windows 11. Menus are blurred too, and a restored window no longer shows its caption buttons over the backdrop.
+- **Friends dock**: over a Store or Community page a chat opens in a window of its own; Steam's menus no longer close it. Chats › Movable lets you move and size a chat, and a double-click on its header puts it back.
+- **Developer tab**: Debug mode and Record now cover the Store or Community page showing, and a slow frame names its cause.
+
+**Store**
+- **Wishlist**: scrolls smoothly, and is themed when the Store's heart opens it at /wishlist/; Share there copies a link to your list.
+
+**Fixes and polish**
+- **Splash**: recent games without art are no longer fetched every 15 seconds; the first Splash shows no English words.
+- **Theme settings**: Record and Copy report no longer leave each other's label stuck.
+- **Debug mode**: no stray errors from the news feed or an open news post.
+
+<br>
+
 <a name="v1-8-2"></a>
 
-## 1.8.2 · Dec 14, 2026
-
-> Your recent games can fill the rail's empty middle, and a new Developer tab helps with bug reports: a debug mode, a short recording for jitter or flashing, and a report to copy. Non-Steam games get a tidier game page.
+<details>
+<summary><b>1.8.2</b> · Dec 14, 2026 · Your recent games can fill the rail's empty middle, and a new Developer tab helps with bug reports: a debug mode, a short recording for jitter or flashing, and a report to copy. Non-Steam games get a tidier game page.</summary>
+<br>
 
 **Library**
 - **Non-Steam games**: Steam's "some information is unavailable" note becomes a card, the left column keeps its width, and Game page sections can hide it (Notices). Another game's news no longer shows on their page.
@@ -81,6 +107,8 @@
 **Client**
 - **Recent games on the rail**: Navigation › Rail › Recent games puts your last played games in the rail's free middle, as many as fit. A click plays one, a right click opens its menu, and the game you're in is marked.
 - **Developer tab**: Steam developer mode switches Steam's own console and developer menus. Debug mode keeps the errors the theme would skip. Record traces the main window for 15 seconds, for jitter, flashing or freezes. Copy report puts all of it on the clipboard for a bug report, without your account, friends or folders.
+
+</details>
 
 <br>
 
