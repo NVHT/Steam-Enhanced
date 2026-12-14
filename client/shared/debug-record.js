@@ -31,6 +31,13 @@
     return `${el.tagName.toLowerCase()}${classes ? `.${classes}` : ''}${marks.length ? `[${marks.join(',')}]` : ''}`;
   };
   const path = (el) => [el?.parentElement, el].filter(Boolean).map(describe).join(' > ');
+  // Where an element is laid out, transforms left out (Steam's covers sit in a 3D perspective,
+  // which moved their rects as the page scrolled): its offsets summed up the chain
+  const laidTop = (el) => {
+    let y = 0;
+    for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
+    return y;
+  };
   const short = (url) => SE.debug.scrub(String(url || '').replace(/^[a-z]+:\/\/[^/]+/i, '').replace(/\?.*$/, '')).slice(-80);
 
   // Steam's grids on the page: each CSSGrid_Measure's next sibling is the grid's own element
@@ -67,11 +74,12 @@
           const { iFirstRenderableChild: first = 0, iLastRenderableChild: lastChild = 0 } = grid.state || {};
           const perRow = grid.props?.iItemsPerRow || 1;
           const rowH = run(() => grid.fScaledPaddedChildHeight) || 0;
-          // The first drawn cover (after Steam's pad cells): where it is against where the spacer puts it
+          // The first drawn cover (after Steam's pad cells): where it is laid out against where the
+          // spacer and the grid's own top padding put it
           const cells = box.children[1];
           const firstCell = cells?.querySelector('[role="row"] > *');
-          const drawnAt = firstCell ? Math.round(firstCell.getBoundingClientRect().top - rect.top) : null;
-          const expected = Math.round(spacer);
+          const drawnAt = firstCell ? Math.round(laidTop(firstCell) - laidTop(box)) : null;
+          const expected = Math.round(spacer + (parseFloat(getComputedStyle(cells || box).paddingTop) || 0));
           const off = drawnAt == null ? 0 : drawnAt - expected;
           const width = Math.round(measure.getBoundingClientRect().width);
           const key = `${first}-${lastChild}|${perRow}|${rowH}|${width}|${Math.round(off)}`;
@@ -79,7 +87,7 @@
           last.set(grid, key);
           const offText = Math.abs(off) > OFF_PX ? `, DRAWN ${off > 0 ? '+' : ''}${off}px OFF` : '';
           if (offText) counts.gridOff++;
-          note(`grid ${n}: covers ${first}–${lastChild}, ${perRow} a row, row ${rowH}px, measure ${width}px, spacer ${expected}px${offText}`);
+          note(`grid ${n}: covers ${first}–${lastChild}, ${perRow} a row, row ${rowH}px, measure ${width}px, spacer ${Math.round(spacer)}px${offText}`);
         }
       };
 
