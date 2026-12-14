@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.8.2**](#v1-8-2) | Dec 14, 2026 | Recent games on the rail, a Developer tab with a debug report, non-Steam game page fixes |
 | [**1.8.1**](#v1-8-1) | Dec 13, 2026 | Hide any game page section, recent games in the tray, a Splash start, fixes from your reports |
 | [**1.8.0**](#v1-8-0) | Dec 12, 2026 | A new mark and startup, search as a command center, Checkout themed, Steam's own overlay back |
 | [**1.7.23**](#v1-7-23) | Dec 11, 2026 | Home's auto-switch keeps running with Reduced animations |
@@ -67,11 +68,27 @@
 
 <br>
 
+<a name="v1-8-2"></a>
+
+## 1.8.2 · Dec 14, 2026
+
+> Your recent games can fill the rail's empty middle, and a new Developer tab helps with bug reports: a debug mode, a short recording for jitter or flashing, and a report to copy. Non-Steam games get a tidier game page.
+
+**Library**
+- **Non-Steam games**: Steam's "some information is unavailable" note becomes a card, the left column keeps its width, and Game page sections can hide it (Notices). Another game's news no longer shows on their page.
+- **Game Properties**: no empty band above the settings when a game has no art, or with Game art off.
+
+**Client**
+- **Recent games on the rail**: Navigation › Rail › Recent games puts your last played games in the rail's free middle, as many as fit. A click plays one, a right click opens its menu, and the game you're in is marked.
+- **Developer tab**: Steam developer mode switches Steam's own console and developer menus. Debug mode keeps the errors the theme would skip. Record traces the main window for 15 seconds, for jitter, flashing or freezes. Copy report puts all of it on the clipboard for a bug report, without your account, friends or folders.
+
+<br>
+
 <a name="v1-8-1"></a>
 
-## 1.8.1 · Dec 13, 2026
-
-> Every part of a game page can now be hidden, the tray lists your recent games, and a new Splash start shows your last games as you sign in. Package pages read like game pages, and a round of fixes from your reports.
+<details>
+<summary><b>1.8.1</b> · Dec 13, 2026 · Every part of a game page can now be hidden, the tray lists your recent games, and a new Splash start shows your last games as you sign in. Package pages read like game pages, and a round of fixes from your reports.</summary>
+<br>
 
 **Library**
 - **Game page sections**: hide the cover, the info card, How Long To Beat, News, the Post-Game Summary, Controller and Additional content, as well as the rest; the page closes up around what's left. Hiding Achievements or Friends who play now works.
@@ -95,6 +112,8 @@
 - **New collection**: Cancel closes the dialog again (#78, thanks to p4tit0).
 - **Exit game**: Home's Stop opens it in its own window; it no longer crashes or leaves black corners.
 - **Blurred windows**: a chat window loses its blur when it closes, whichever tab it was on.
+
+</details>
 
 <br>
 
