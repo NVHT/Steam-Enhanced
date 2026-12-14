@@ -315,6 +315,59 @@
   -webkit-app-region: no-drag;
 }
 
+/* Developer › Debug report's Copy report: the theme's button (Web components' tokens) */
+.se-ts-action {
+  all: unset;
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--se-btn-gap);
+  height: var(--se-btn-h);
+  min-width: 128px;
+  padding: var(--se-btn-pad);
+  border-radius: var(--se-radius-control);
+  background: var(--se-btn-bg);
+  box-shadow: var(--se-btn-edge);
+  color: var(--se-btn-color);
+  font: var(--se-btn-font);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
+}
+
+.se-ts-action::before {
+  content: '';
+  flex: none;
+  width: var(--se-icon-md);
+  height: var(--se-icon-md);
+  background: currentColor;
+  -webkit-mask: var(--se-icon-copy) center / contain no-repeat;
+  mask: var(--se-icon-copy) center / contain no-repeat;
+}
+
+.se-ts-action[data-se-record]::before {
+  -webkit-mask-image: var(--se-icon-record);
+  mask-image: var(--se-icon-record);
+}
+
+.se-ts-action:hover {
+  background: var(--se-btn-bg-hover);
+  color: var(--se-btn-color-hover);
+}
+
+.se-ts-action:active {
+  transform: scale(var(--se-press-scale));
+}
+
+.se-ts-action:disabled {
+  color: var(--se-text-faint);
+  opacity: .5; /* as segmented.css's disabled choice */
+  cursor: default;
+  transform: none;
+}
+
 .se-ts-reset-all {
   margin-top: auto;
 }

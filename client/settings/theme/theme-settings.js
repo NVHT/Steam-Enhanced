@@ -569,6 +569,73 @@
       return parts;
     };
 
+    /*
+     * Developer: its settings, then the debug report (client/shared/debug-report.js) as a row of
+     * its own, a button that copies it (the report isn't a setting, so search doesn't list it)
+     */
+    // Record (client/shared/debug-record.js): a timed trace of the main window for the report
+    const RECORD_S = 15;
+    const recordRow = () => {
+      const node = make('div', 'se-ts-row');
+      const tile = make('span', 'se-ts-row-icon');
+      tile.setAttribute('aria-hidden', 'true');
+      tile.style.setProperty('--se-ts-icon', 'var(--se-icon-record)');
+      const text = make('div', 'se-ts-text');
+      text.append(
+        make('div', 'se-ts-label', t('Record')),
+        make('div', 'se-ts-hint', t('For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.')),
+      );
+      const start = button('se-ts-action', t('Record {n} s', { n: RECORD_S }));
+      start.setAttribute('data-se-record', '');
+      start.setAttribute('aria-live', 'polite');
+      start.disabled = !SE.debugRecord;
+      start.addEventListener('click', async () => {
+        if (SE.debugRecord.running()) return;
+        start.disabled = true;
+        await SE.debugRecord.start(RECORD_S, (left) => {
+          if (start.isConnected) start.textContent = t('Recording… {n} s', { n: left });
+        });
+        if (!start.isConnected) return;
+        start.disabled = false;
+        start.textContent = t('Recorded');
+        clearTimeout(copiedTimer);
+        copiedTimer = setTimeout(() => {
+          start.textContent = t('Record {n} s', { n: RECORD_S });
+        }, COPIED_MS);
+      });
+      node.append(tile, text, start);
+      return node;
+    };
+    const COPIED_MS = 2000;
+    let copiedTimer = 0;
+    const developer = (items) => {
+      const node = make('div', 'se-ts-row');
+      const tile = make('span', 'se-ts-row-icon');
+      tile.setAttribute('aria-hidden', 'true');
+      tile.style.setProperty('--se-ts-icon', 'var(--se-icon-report)');
+      const text = make('div', 'se-ts-text');
+      text.append(
+        make('div', 'se-ts-label', t('Debug report')),
+        make('div', 'se-ts-hint', t('Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.')),
+      );
+      const copy = button('se-ts-action', t('Copy report'));
+      copy.setAttribute('aria-live', 'polite');
+      copy.disabled = !SE.debugReport;
+      copy.addEventListener('click', async () => {
+        const report = await Promise.resolve(run(() => SE.debugReport())).catch(() => null);
+        const done = report && (await SE.copy(report, doc.defaultView));
+        clearTimeout(copiedTimer);
+        copy.textContent = done ? t('Copied') : t('Not copied');
+        copiedTimer = setTimeout(() => {
+          copy.textContent = t('Copy report');
+        }, COPIED_MS);
+      });
+      node.append(tile, text, copy);
+      const rows = make('div', 'se-ts-rows');
+      rows.append(node, recordRow());
+      return [...sections(items), heading(t('Bug report')), rows];
+    };
+
     // The page: the tab's, or every match of the search
     const render = () => {
       armed?.off();
@@ -594,7 +661,7 @@
         parts = [header(t.n(found.length, '{n} setting', '{n} settings')), rows];
       } else {
         const items = settings.schema.filter((item) => item.tab === tab);
-        const body = tab === 'Appearance' ? appearance(items) : sections(items);
+        const body = tab === 'Appearance' ? appearance(items) : tab === 'Developer' ? developer(items) : sections(items);
         parts = [header(nameOf(tab), TABS[tab]?.[1], items), ...body];
       }
       const [head, ...body] = parts;
@@ -651,6 +718,7 @@
     const destroy = () => {
       cancelAnimationFrame(frame);
       clearTimeout(searchTimer);
+      clearTimeout(copiedTimer);
       armed?.off();
       colourPicker()?.close();
       off();

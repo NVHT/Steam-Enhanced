@@ -75,6 +75,9 @@
     ['all', 'client/shared/', ['popups/popup-layer.css', 'search-field.css', 'segmented.css', 'window-blur.css']],
     // The theme's settings, kept in step in every window (their stylesheets: applyOptions below)
     ['all', 'client/shared/', ['settings/settings-palette.js', 'settings/settings-schema.js', 'settings/settings.js']],
+    // Theme settings › Developer: Debug mode in every window, Steam developer mode and the report (main)
+    ['main', 'client/shared/', ['debug-record.js']],
+    ['all', 'client/shared/', ['debug-report.js']],
     // The spinner (it also holds the mark), the Library wireframe (Settings' previews)
     // and the columns' sizes (SE.columns), ahead of what uses them
     ['content', 'core/', ['spinner.css']],
@@ -1630,7 +1633,10 @@
     if (window.__seClient) window.__seClient.step = `${name} at ${Math.round(performance.now() - started)} ms`;
     toastLog?.(name);
   };
+  // Files that failed to load, for the debug report (client/shared/debug-report.js)
+  const failed = new Set();
   const track = (el, name) => {
+    el.addEventListener('error', () => failed.add(name), { once: true });
     if (revealed) return;
     pending++;
     waiting.add(name);
@@ -1840,7 +1846,7 @@
   });
 
   window.__seClient = {
-    groups, files: added, sheets, waiting, applyOptions,
+    groups, files: added, failed, sheets, waiting, applyOptions,
     // The toast recorder, null unless armed in a toast window (client/toasts/)
     toastLog,
     // Steam's moves held for the stage in an in-game toast window (null elsewhere): its `native`

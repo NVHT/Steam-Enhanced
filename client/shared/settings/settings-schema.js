@@ -648,6 +648,18 @@
       ],
       def: 'overlay',
     },
+    {
+      // client/shared/debug-report.js: Steam's own switch (setDevMode)
+      key: 'steam-dev-mode', section: 'Steam', tab: 'Developer', label: t('Steam developer mode'),
+      hint: t("Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme."),
+      values: [off(), ON],
+    },
+    {
+      // core/runtime.js SE.debug, client/shared/debug-report.js
+      key: 'debug-mode', section: 'Theme', tab: 'Developer', label: t('Debug mode'),
+      hint: t("Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept."),
+      values: [off(), ON],
+    },
   ];
   // A 'multi' setting is a set of the choices turned on (all by default), kept in list order
   for (const item of SCHEMA) item.def ??= item.type === 'multi' ? item.values.map((c) => c.v) : item.values[0].v;

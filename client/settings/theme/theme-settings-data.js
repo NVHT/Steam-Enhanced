@@ -20,13 +20,14 @@
     Overlay: ['--se-icon-tv', t('The in-game Steam Overlay.')],
     'Web pages': ['--se-icon-globe', t('Store, Community, Support and Checkout.')],
     Millennium: ['--se-icon-millennium', t("Millennium's own settings.")],
+    Developer: ['--se-icon-code', t("Steam's developer mode, and what to send with a bug report.")],
   };
 
   // The schema's tab and section names (kept in English as keys) as they're drawn
   const NAMES = {
     Appearance: t('Appearance'), Navigation: t('Navigation'), Startup: t('Startup'), Home: t('Home'),
     Library: t('Library'), Collections: t('Collections'), Friends: t('Friends'), Toasts: t('Toasts'),
-    Overlay: t('Overlay'), 'Web pages': t('Web pages'), Millennium: 'Millennium',
+    Overlay: t('Overlay'), 'Web pages': t('Web pages'), Millennium: 'Millennium', Developer: t('Developer'), Steam: 'Steam', Theme: t('Theme'),
     'Background art': t('Background art'), Chats: t('Chats'),
     Accessibility: t('Accessibility'),
     'Clicks and menus': t('Clicks and menus'), Covers: t('Covers'), Dock: t('Dock'), Downloads: t('Downloads'),
@@ -41,6 +42,7 @@
   // Each setting's icon in its row's tile (a mask token, core/icons-*.css)
   const ICONS = {
     'theme-settings-open': 'sliders',
+    'steam-dev-mode': 'console', 'debug-mode': 'code',
     font: 'typeface', 'font-custom': 'typeface', 'game-colour': 'palette', contrast: 'contrast', 'focus-ring': 'eye', corners: 'corner', avatars: 'user', glass: 'glass', backdrop: 'photo', 'backdrop-web': 'globe', 'blur-windows': 'glass', 'see-through-tint': 'contrast', popups: 'menu-shadow', 'menu-hints': 'list', 'tray-games': 'games', 'rail-labels': 'rail-labels',
     'game-art': 'photo', motion: 'motion', startup: 'startup-screen',
     spinner: 'refresh', 'game-list-width': 'view-expanded', 'dock-width': 'view-expanded', toasts: 'bell',

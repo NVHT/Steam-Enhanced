@@ -15,10 +15,76 @@
   // The class map (core/classmap.js, loaded just before this file)
   const C = window.__seClassMap || {};
 
+  /*
+   * Debug mode (Theme settings › Developer, client/shared/debug-report.js turns it on in each
+   * window): the errors SE.run would swallow are logged to the console and kept for the debug
+   * report, in localStorage so every window's land in one list. Off, nothing is kept.
+   */
+  const DEBUG_KEY = 'se-debug-log';
+  const DEBUG_MAX = 200;
+  let debugOn = false;
+  let debugQueue = [];
+  let debugTimer = 0;
+  // A window's kind, never its title (a chat window's title is a friend's name)
+  const windowKind = () => {
+    const title = document.title;
+    if (title === 'Steam') return 'main';
+    if (/^SP Overlay:/.test(title)) return 'overlay';
+    if (/^notificationtoasts_/.test(title)) return 'toast';
+    if (/Menu$/.test(title)) return 'menu';
+    return 'window';
+  };
+  // No user's own paths: a Windows profile folder or a home folder becomes <path>
+  const scrub = (text) => String(text || '').replace(/[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s:\x27\x22]+/gi, '<path>').replace(/\/(?:home|Users)\/[^/\s:\x27\x22]+/g, '<path>');
+  const flushDebug = () => {
+    debugTimer = 0;
+    const fresh = debugQueue;
+    debugQueue = [];
+    try {
+      const kept = JSON.parse(localStorage.getItem(DEBUG_KEY) || '[]');
+      localStorage.setItem(DEBUG_KEY, JSON.stringify([...kept, ...fresh].slice(-DEBUG_MAX)));
+    } catch { /* storage refused or the list unreadable: this batch is dropped */ }
+  };
+  const noteError = (err, where = '') => {
+    if (!debugOn) return;
+    console.warn('[Steam Enhanced]', where || 'caught', err);
+    const stack = String(err?.stack || '').split('\n').slice(1, 4).map((line) => line.trim()).join(' | ');
+    debugQueue.push({ at: Date.now(), win: windowKind(), where, message: scrub(err?.message ?? err), stack: scrub(stack) });
+    // One write a second at most: an error inside an observer pass can repeat every frame
+    debugTimer ||= setTimeout(flushDebug, 1000);
+  };
+  const debug = {
+    get on() {
+      return debugOn;
+    },
+    set(on) {
+      debugOn = Boolean(on);
+      if (debugOn) return;
+      clearTimeout(debugTimer);
+      debugTimer = 0;
+      debugQueue = [];
+    },
+    note: noteError,
+    errors: () => {
+      try {
+        return JSON.parse(localStorage.getItem(DEBUG_KEY) || '[]');
+      } catch {
+        return []; // unreadable: as if empty
+      }
+    },
+    clear: () => {
+      try {
+        localStorage.removeItem(DEBUG_KEY);
+      } catch { /* storage refused: nothing kept to clear */ }
+    },
+    scrub,
+  };
+
   const run = (fn, ...args) => {
     try {
       return fn(...args);
-    } catch {
+    } catch (err) {
+      if (debugOn) noteError(err);
       return undefined;
     }
   };
@@ -755,7 +821,8 @@
     try {
       return fn();
     } catch (err) {
-      console.warn(`[Steam Enhanced] ${label}:`, err);
+      if (debugOn) noteError(err, label); // logs it too
+      else console.warn(`[Steam Enhanced] ${label}:`, err);
       return fallback;
     }
   };
@@ -906,6 +973,7 @@
     attempt,
     listenInto,
     copy,
+    debug,
     themeVersion,
     onChange,
     mount,
