@@ -116,9 +116,11 @@
           logo: whole ? await picture(SE.logoURLs(app.appid, store), LOGO) : '',
         });
       }
-      if (destroyed || !games.length) return;
-      write(GAMES_KEY, { games });
+      if (destroyed) return;
+      // No art from any of them (non-Steam games, offline): not tried again until the list changes
       keptSig = sig;
+      if (!games.length) return;
+      write(GAMES_KEY, { games });
     } finally {
       keeping = false;
     }

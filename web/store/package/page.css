@@ -477,5 +477,5 @@ html.se-store-package:not(#se-none) .rightcol.game_meta_data .block.responsive_a
 
 html.se-store-package:not(#se-none) .related_items_ctn {
   margin-top: 0;
-  padding: 0 0 var(--se-space-8);
+  padding: 0 0 var(--se-space-7);
 }

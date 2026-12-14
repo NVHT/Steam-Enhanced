@@ -40,10 +40,11 @@
     try {
       return JSON.parse(localStorage.getItem('se-splash-home')) || {};
     } catch {
-      return {}; // unreadable: the places below, and the words in English
+      return {}; // unreadable: the places below, and no words
     }
   })();
-  const words = { hello: 'Welcome', back: 'Welcome back', loading: 'Loading your library', ready: 'Ready', count: '', ...home.words };
+  // Before the theme's words load: the language's words kept from the last run, else none
+  const words = { hello: '', back: '', loading: '', ready: '', count: '', ...home.words };
   const strips = client.splashGames();
   const main = strips.findIndex((strip) => strip.main);
   const game = strips[main] || null;

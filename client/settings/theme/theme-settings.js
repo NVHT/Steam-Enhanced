@@ -598,8 +598,8 @@
         if (!start.isConnected) return;
         start.disabled = false;
         start.textContent = t('Recorded');
-        clearTimeout(copiedTimer);
-        copiedTimer = setTimeout(() => {
+        clearTimeout(recordTimer);
+        recordTimer = setTimeout(() => {
           start.textContent = t('Record {n} s', { n: RECORD_S });
         }, COPIED_MS);
       });
@@ -607,7 +607,8 @@
       return node;
     };
     const COPIED_MS = 2000;
-    let copiedTimer = 0;
+    let recordTimer = 0;
+    let copyTimer = 0;
     const developer = (items) => {
       const node = make('div', 'se-ts-row');
       const tile = make('span', 'se-ts-row-icon');
@@ -624,9 +625,9 @@
       copy.addEventListener('click', async () => {
         const report = await Promise.resolve(run(() => SE.debugReport())).catch(() => null);
         const done = report && (await SE.copy(report, doc.defaultView));
-        clearTimeout(copiedTimer);
+        clearTimeout(copyTimer);
         copy.textContent = done ? t('Copied') : t('Not copied');
-        copiedTimer = setTimeout(() => {
+        copyTimer = setTimeout(() => {
           copy.textContent = t('Copy report');
         }, COPIED_MS);
       });
@@ -718,7 +719,8 @@
     const destroy = () => {
       cancelAnimationFrame(frame);
       clearTimeout(searchTimer);
-      clearTimeout(copiedTimer);
+      clearTimeout(recordTimer);
+      clearTimeout(copyTimer);
       armed?.off();
       colourPicker()?.close();
       off();
