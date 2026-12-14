@@ -7,3 +7,8 @@
 .se-phead-art {
   display: none;
 }
+
+/* The hero is hidden, not removed: the page drops its band (client/settings/dialog/game-properties.css) */
+[data-se-props] .PagedSettingsDialog:has(> .se-phead-art) .CFTLX2wIKOK3hNV-fS7_V {
+  padding-top: var(--se-space-6) !important; /* beats game-properties.css's band padding (same reach, later) */
+}

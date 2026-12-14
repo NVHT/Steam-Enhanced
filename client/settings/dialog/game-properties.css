@@ -115,7 +115,13 @@
   --se-props-head: 208px; /* the cover, a gap, "Properties" and a two-line name, with the sidebar's padding */
 }
 
-[data-se-props] .CFTLX2wIKOK3hNV-fS7_V {
+/* No hero and no cover (most non-Steam shortcuts): the band holds only "Properties" and the name */
+[data-se-props] .PagedSettingsDialog:not(:has(> .se-phead-art, [data-se-cover])) {
+  --se-props-head: 112px;
+}
+
+/* Only under the hero: without it (none, or Game art Off) the page keeps layout.css's padding */
+[data-se-props] .PagedSettingsDialog:has(> .se-phead-art) .CFTLX2wIKOK3hNV-fS7_V {
   padding-top: var(--se-props-head) !important; /* beats layout.css's page padding (same reach) */
 }
 
