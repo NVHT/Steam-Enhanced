@@ -43,10 +43,12 @@
 }
 
 /*
- * No cover drawn (layout-missing.css): its column would follow the band's height, a cover's width
- * too thin for the cards; it takes the side's width instead
+ * No cover drawn, or the theme's own alone (layout-missing.css): its column would follow the band's
+ * height, a cover's width too thin for the cards; it takes the side's width instead (an own cover
+ * fills it at 2:3)
  */
-._27RcNu8aXKBpYkHcNNrt-X[data-se-no-cover] {
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-cover],
+._27RcNu8aXKBpYkHcNNrt-X[data-se-own-cover] {
   --se-gp-cover: var(--se-gp-side);
 }
 

@@ -30,12 +30,15 @@
         if (box) clear(banner);
         continue;
       }
-      if (box?.dataset.app === String(appid)) continue;
-      clear(banner);
       const urls = SE.coverURLs(SE.run(() => SE.appStore().GetAppOverviewByAppID(appid)), SE.appStore());
+      // Built again when its addresses change: a cover set on the open page (a shortcut's custom
+      // art) comes under a new address, and the last box gave up on the old ones
+      const key = `${appid} ${urls[0] || ''}`;
+      if (box?.dataset.app === key) continue;
+      clear(banner);
       if (!urls.length) continue;
       const next = own('div', HERO);
-      next.dataset.app = String(appid);
+      next.dataset.app = key;
       next.setAttribute('aria-hidden', 'true');
       // No copy of it loads: the box stays, empty, so it isn't tried at every pass
       next.append(SE.art.img(urls, `${HERO}-img`, () => unmark(banner, ON)));

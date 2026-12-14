@@ -61,6 +61,34 @@
     p.classList.contains(C.ConciseContainer_Container) ||
     p.classList.contains(C.InnerContainer);
 
+  /*
+   * A non-Steam game's page with no info card (STEAM-NOTES.md, Game page): its custom cover in the
+   * cover's place, the theme's own box, laid out as Steam's Portrait alone (layout-missing.css).
+   * Built again when its address changes (a cover set while the page shows); none without art.
+   */
+  const COVER = 'se-gp-cover';
+  function ownCover(c, info) {
+    const box = c.querySelector(`:scope > .${COVER}`);
+    const appid = info ? 0 : appIdOf(c);
+    const app = appid ? SE.run(() => SE.appStore().GetAppOverviewByAppID(appid)) : null;
+    // Steam's own sources only: a shortcut has nothing on the CDN
+    const urls = app && SE.isShortcut(app) ? SE.coverURLs(app, SE.appStore(), { steam: true }) : [];
+    const key = urls.length ? `${appid} ${urls[0]}` : '';
+    if (box && box.dataset.app === key) return box.hidden ? null : box;
+    drop(box);
+    if (!key) return null;
+    const next = own('div', COVER);
+    next.dataset.app = key;
+    next.setAttribute('aria-hidden', 'true');
+    // No copy of it loads: the box stays, hidden, so it isn't tried at every pass
+    next.append(SE.art.img(urls, `${COVER}-img`, () => {
+      next.hidden = true;
+      schedule();
+    }));
+    c.prepend(next);
+    return next;
+  }
+
   function tagSections(c) {
     const cols = c.querySelector(COLUMNS);
     // The review prompt and the Post-Game Summary (your entries, summary.js) move under
@@ -134,11 +162,14 @@
     // ("alone": nothing beside it in the band either); one without art is Steam's title on a
     // plain ground
     const info = c.querySelector(`${INFO} > .${C.InnerContainer}`);
-    const bare = info?.childElementCount === 1;
+    // Without a plugin Steam draws no info card for one: the theme's cover alone (ownCover)
+    const cover = ownCover(c, info);
+    SE.attr(c, 'data-se-own-cover', cover ? '' : null);
+    const bare = Boolean(cover) || info?.childElementCount === 1;
     const alone = bare && c.hasAttribute('data-se-no-ach') && !c.querySelector(':scope > .se-hltb-card');
     SE.attr(c, 'data-se-bare', bare ? (alone ? 'alone' : '') : null);
     // No info card at all (a non-Steam game without art): no cover either, and no band measured
-    SE.attr(c, 'data-se-no-cover', (alone && info.textContent.trim()) || !info?.firstElementChild ? '' : null);
+    SE.attr(c, 'data-se-no-cover', !cover && ((alone && info.textContent.trim()) || !info?.firstElementChild) ? '' : null);
     // A short side card whose partner is missing takes the column's whole width (layout.css); on a
     // narrow page (layout-narrow.css), or with the side cards on the left
     // (options/library/side-cards-left.css: a column too narrow for two), every card does
@@ -189,7 +220,7 @@
         else out.push(el);
       }
     }
-    out.push(...c.querySelectorAll(':scope > :is(.se-hltb-card, .se-news)'));
+    out.push(...c.querySelectorAll(':scope > :is(.se-gp-cover, .se-hltb-card, .se-news)'));
     return out;
   }
 

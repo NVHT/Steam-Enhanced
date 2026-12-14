@@ -198,6 +198,7 @@
     'data-se-gp-off',
     'data-se-bare',
     'data-se-no-cover',
+    'data-se-own-cover',
     'data-se-cover-hero',
     'data-se-quick',
     'data-se-gp-narrow',
