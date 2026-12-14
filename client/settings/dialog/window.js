@@ -8,6 +8,7 @@
   if (!ns) return;
   const { fromProps } = SE;
   const { SIZE, pageNameOf } = ns;
+  const LINUX = /\bLinux\b/.test(navigator.userAgent);
 
   /*
    * Steam Settings in any language: first by its pages' identifiers when React exposes them,
@@ -39,7 +40,10 @@
     const win = window.SteamClient?.Window;
     if (!win?.ResizeTo || document.visibilityState !== 'visible') return;
     if (document.body?.classList.contains(SE.C.OverlayPopupBody)) return;
-    const s = window.screen;
+    // On Linux (XWayland) a new window reads the screen at 0,0, the leftmost, not its own: centre
+    // on the main window's instead (issue #75)
+    const main = LINUX ? SE.run(() => SE.mainWindow()?.BrowserWindow?.screen) : null;
+    const s = main?.width > 200 ? main : window.screen;
     const availW = s.availWidth || size.w;
     const availH = s.availHeight || size.h;
     const w = Math.min(size.w, availW - 32);

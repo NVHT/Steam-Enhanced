@@ -211,7 +211,13 @@
     }
     return null;
   }
-  const placeScreen = () => (window.screen.width > 200 ? window.screen : (IN_GAME && overlayScreen()) || window.screen);
+  // On Linux (XWayland) a new window reads the screen at 0,0, the leftmost, not its own: a desktop
+  // toast takes the main window's (issue #75)
+  const mainScreen = () => {
+    const s = LINUX && !IN_GAME ? run(() => SE.mainWindow()?.BrowserWindow?.screen) : null;
+    return s?.width > 200 ? s : null;
+  };
+  const placeScreen = () => mainScreen() || (window.screen.width > 200 ? window.screen : (IN_GAME && overlayScreen()) || window.screen);
   const placeable = () => placeScreen().width > 200;
 
   // trayH: the tray's height now when SNUG (followTray, kept in live.trayH so every re-placing,
