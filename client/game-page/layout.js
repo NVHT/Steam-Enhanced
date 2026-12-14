@@ -114,12 +114,22 @@
       }
     }
     const feed = cols.querySelector('[data-se-sec="activity"]');
-    const heading = ask && feed?.querySelector(HEADING)?.textContent.trim();
+    // Turned off in Game page sections (reviewask: the review prompt and the Post-Game Summary), the
+    // feed keeps its own heading
+    const askShown = SE.settings?.get('game-sections');
+    const askOff = Array.isArray(askShown) && !askShown.includes('reviewask');
+    const heading = ask && !askOff && feed?.querySelector(HEADING)?.textContent.trim();
     SE.attr(ask, 'data-se-heading', heading || null);
     SE.attr(c, 'data-se-rv-ask', heading ? '' : null);
     // A game without achievements (Steam keeps the section, empty): the band's middle takes the
-    // room (layout-missing.css)
-    SE.attr(c, 'data-se-no-ach', cols.querySelector('[data-se-sec="achievements"]')?.firstElementChild ? null : '');
+    // room (layout-missing.css); so does one Game page sections turns off
+    const shown = SE.settings?.get('game-sections');
+    const achOff = Array.isArray(shown) && !shown.includes('achievements');
+    // The band's parts off: it closes up round them (layout-missing.css). The cover stays in place,
+    // unseen: the band is measured from it (bandReads)
+    const bandOff = Array.isArray(shown) ? ['cover', 'info', 'hltb', 'achievements'].filter((part) => !shown.includes(part)).join(' ') : '';
+    SE.attr(c, 'data-se-gp-off', bandOff || null);
+    SE.attr(c, 'data-se-no-ach', !achOff && cols.querySelector('[data-se-sec="achievements"]')?.firstElementChild ? null : '');
     // A non-Steam game's info card (a plugin's, Steam Cartridges) can hold its cover alone
     // ("alone": nothing beside it in the band either); one without art is Steam's title on a
     // plain ground
@@ -135,7 +145,9 @@
     for (const [a, b] of PAIRS) {
       const one = cols.querySelector(`[data-se-sec="${a}"]`);
       const two = cols.querySelector(`[data-se-sec="${b}"]`);
-      for (const el of [one, two]) SE.attr(el, 'data-se-solo', one && two && !whole ? null : '');
+      // A partner Game page sections turns off counts as missing
+      const both = one && two && (!Array.isArray(shown) || (shown.includes(a) && shown.includes(b)));
+      for (const el of [one, two]) SE.attr(el, 'data-se-solo', both && !whole ? null : '');
     }
   }
 
@@ -215,6 +227,8 @@
       }
       const el = entry.target;
       el.__seH = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
+      // Without the info card the achievements sit under How Long To Beat, past its height (layout-missing.css)
+      if (el.classList.contains('se-hltb-card')) setVar(el.parentElement, '--se-gp-hltb', `${Math.ceil(el.__seH)}px`);
       const mate = partnerOf(el);
       if (mate?.__seH === undefined) {
         setVar(el, '--se-span', spanOf(el.__seH));
@@ -343,11 +357,17 @@
       // The description at its whole height (scrollHeight), cut or not, so a cut never feeds the next read
       const desc = first.parentElement.querySelector(`:scope > .${DESC}`);
       let content = 0;
+      let hltbShown = false;
       for (const el of [...first.parentElement.children, c.querySelector(':scope > .se-hltb-card')]) {
         if (!el || el === first || el.classList.contains('se-gp-desc-more')) continue;
         const r = el.getBoundingClientRect();
         if (r.top < at.bottom - 1) content += el === desc ? desc.scrollHeight : r.height;
+        if (el.classList.contains('se-hltb-card')) hltbShown = r.height > 0;
       }
+      // How Long To Beat's foot margin ends the band (layout.css); without it (none for the game, or
+      // Game page sections turns it off) the gap above takes that room, or what follows rose into the
+      // first screen
+      const footless = hltbShown ? 0 : cardPad() ? CARD_GAP : BAND_FOOT;
       const more = first.parentElement.querySelector(':scope > .se-gp-facts') ? MORE_GAP : 0;
       // Never shorter than the middle needs: in a smaller window (1080p) its text took more than
       // the room, the grid grew to hold it, and the cover (its width) and the
@@ -358,7 +378,7 @@
       const cut = descCut(c, desc, Math.ceil(content + TOP_GAPS + more + least) - room - heroGive(hero));
       content -= cut?.[1] ?? 0;
       const band = Math.max(h, BAND_LEAST + cardPad(), Math.ceil(content + TOP_GAPS + more + least));
-      const gap = Math.max(least, Math.floor(band - content - TOP_GAPS - more));
+      const gap = Math.max(least, Math.floor(band - content - TOP_GAPS - more)) + footless;
       out.push([c, band, gap, scrolled ? undefined : fitHero(hero, room - band), cut]);
     }
     return out;

@@ -163,6 +163,7 @@
     if (!root) {
       root = own('section', ROOT);
       root.setAttribute('aria-label', SE.t('News'));
+      root.dataset.seSec = 'news'; // Game page sections can turn it off
       root.innerHTML = `<div class="${ROOT}-head"></div><div class="${ROOT}-track"></div>`;
       root.addEventListener('click', onClick);
       // A game art copy that fails moves on to the next (SE.art); load and error don't bubble

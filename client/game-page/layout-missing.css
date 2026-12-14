@@ -74,3 +74,106 @@
   line-height: 1.5;
   color: var(--se-text-muted);
 }
+
+/*
+ * Game page sections without the cover (layout.js: data-se-gp-off): the middle and How Long To Beat
+ * start at the page's left edge. The cover stays in its place, unseen, for the band's measure
+ * (layout.js bandReads); on a narrow page, where it sizes its row at 2:3, with no height. Two
+ * :not(#se-none): over a narrow page's and a game without achievements' places. !important: theirs are.
+ */
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"] ._1Id6ZFEUVa5PKEMIvSg4nE:not(#se-none):not(#se-none) {
+  visibility: hidden;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-gp-narrow] ._1Id6ZFEUVa5PKEMIvSg4nE:not(#se-none):not(#se-none) {
+  height: 0 !important;
+  aspect-ratio: auto;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"] ._3cntzF30xAuwn1ARWJjvCb:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"] ._2AMl0koRXkR77BaY7Sa3Ie:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"] .nkIX48cHLbjc0eaP5CNmM:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"] .se-gp-facts:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"] .se-gp-desc-more:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"] [data-se-sec="hltb"]:not(#se-none):not(#se-none) {
+  /* Stats, Description, FeaturesList, more facts, More, How Long To Beat */
+  grid-column: 1 / 4 !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-no-ach] ._3cntzF30xAuwn1ARWJjvCb:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-no-ach] ._2AMl0koRXkR77BaY7Sa3Ie:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-no-ach] .nkIX48cHLbjc0eaP5CNmM:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-no-ach] .se-gp-facts:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-no-ach] .se-gp-desc-more:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-no-ach] [data-se-sec="hltb"]:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-gp-narrow] ._3cntzF30xAuwn1ARWJjvCb:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-gp-narrow] ._2AMl0koRXkR77BaY7Sa3Ie:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-gp-narrow] .nkIX48cHLbjc0eaP5CNmM:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-gp-narrow] .se-gp-facts:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-gp-narrow] .se-gp-desc-more:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-gp-narrow] [data-se-sec="hltb"]:not(#se-none):not(#se-none) {
+  grid-column: 1 / -1 !important;
+}
+
+/*
+ * Without the info card: its pieces go, and How Long To Beat takes the band's top, as beside a cover
+ * alone (above). !important: the pieces' display (overview.css) and the band's places.
+ */
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="info"] ._3cntzF30xAuwn1ARWJjvCb:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="info"] ._2AMl0koRXkR77BaY7Sa3Ie:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="info"] .nkIX48cHLbjc0eaP5CNmM:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="info"] .se-gp-facts:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="info"] .se-gp-desc-more:not(#se-none):not(#se-none) {
+  display: none !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="info"] [data-se-sec="hltb"]:not(#se-none):not(#se-none) {
+  grid-row: 3 / 8 !important;
+  align-self: start;
+}
+
+/* Its rule and room on top are the open look's (Cards keeps its padding: sections-cards.css outweighs this) */
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="info"] [data-se-sec="hltb"]:not(#se-none) {
+  padding-top: 0;
+  box-shadow: none;
+}
+
+/* The info card's pieces held the band's height: the cover holds it then, seen or not */
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="info"]:not([data-se-gp-narrow]) ._1Id6ZFEUVa5PKEMIvSg4nE:not(#se-none):not(#se-none) {
+  min-height: var(--se-gp-band, 252px);
+}
+
+/* Nothing left in the band: no room kept for it. The cover stays, flat, for the band's measure */
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-gp-off~="info"][data-se-gp-off~="hltb"][data-se-gp-off~="achievements"] ._1Id6ZFEUVa5PKEMIvSg4nE:not(#se-none):not(#se-none) {
+  min-height: 0;
+  height: 0 !important;
+  margin: 0 !important;
+}
+
+/*
+ * Without the info card the achievements take its room, past the cover (beside it, or from the left
+ * edge without it): under How Long To Beat, which spans the same width at the band's top, or alone.
+ * A narrow page keeps its places (its achievements under the band). Two :not(#se-none) and the marks
+ * over every page's place (Side cards: Left's too); the open look's divider and room go (Cards
+ * keeps its own: sections-cards.css outweighs them).
+ */
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="info"]:not([data-se-gp-narrow]) [data-se-sec="hltb"]:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="info"]:not([data-se-gp-narrow]) [data-se-sec="achievements"]:not(#se-none):not(#se-none) {
+  grid-column: 2 / -1 !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="info"][data-se-gp-off~="cover"]:not([data-se-gp-narrow]) [data-se-sec="hltb"]:not(#se-none):not(#se-none),
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="info"][data-se-gp-off~="cover"]:not([data-se-gp-narrow]) [data-se-sec="achievements"]:not(#se-none):not(#se-none) {
+  grid-column: 1 / -1 !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="info"]:not([data-se-gp-off~="hltb"], [data-se-gp-narrow]) [data-se-sec="achievements"]:not(#se-none):not(#se-none) {
+  /* Under How Long To Beat (its height: layout.js), the cards' one gap between. !important: the grid
+     pieces' margin (layout.css) */
+  margin-top: calc(var(--se-gp-hltb, 0px) + var(--se-space-4)) !important;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="info"]:not([data-se-gp-narrow]) [data-se-sec="achievements"]:not(#se-none) {
+  padding-left: 0;
+  box-shadow: none;
+}

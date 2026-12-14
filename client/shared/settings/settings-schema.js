@@ -335,10 +335,13 @@
     {
       key: 'game-sections', section: 'Game page', tab: 'Library', label: t('Game page sections'), type: 'multi',
       hint: t("The sections a game's page shows; the rest go."),
-      hide: '[data-se-sec="%"]', // client/game-page/layout.js tags each section
+      // client/game-page/layout.js tags each section; the cover and the info card, the band's anchor and
+      // its pieces, aren't tagged: it marks the page instead (data-se-gp-off, layout-missing.css)
+      hide: '[data-se-sec="%"]',
       values: [
-        opt('achievements', t('Achievements')), opt('friends', t('Friends who play')), opt('activity', t('Activity')),
-        opt('screenshots', t('Screenshots')), opt('cards', t('Trading cards')), opt('dlc', t('DLC')),
+        opt('cover', t('Cover')), opt('info', t('Info card')), opt('hltb', t('How Long To Beat')),
+        opt('achievements', t('Achievements')), opt('friends', t('Friends who play')), opt('news', t('News')), opt('reviewask', t('Post-game summary')), opt('activity', t('Activity')),
+        opt('screenshots', t('Screenshots')), opt('cards', t('Trading cards')), opt('dlc', t('DLC')), opt('additionalcontent', t('Additional content')), opt('controller', t('Controller')),
         opt('workshop', t('Workshop')), opt('review', t('My review')), opt('notes', t('Notes')),
       ],
     },

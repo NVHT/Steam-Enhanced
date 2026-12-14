@@ -90,8 +90,8 @@
       news: 'announcements', games: 'games', downloads: 'install', home: 'home-stage', friends: 'friends',
     },
     'game-sections': {
-      achievements: 'badge', friends: 'friends', activity: 'activity', screenshots: 'photo', cards: 'inventory',
-      dlc: 'gift', workshop: 'workshop', review: 'thumb', notes: 'edit',
+      cover: 'art-zoom', info: 'info', hltb: 'hourglass', achievements: 'badge', friends: 'friends', news: 'news', reviewask: 'record', activity: 'activity', screenshots: 'photo', cards: 'inventory',
+      dlc: 'gift', additionalcontent: 'archive', controller: 'gamepad', workshop: 'workshop', review: 'thumb', notes: 'edit',
     },
     'web-store': {
       front: 'home', games: 'games', browse: 'compass', wishlist: 'heart', account: 'wallet', events: 'tag', other: 'more',

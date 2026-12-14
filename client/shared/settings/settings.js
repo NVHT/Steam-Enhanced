@@ -59,7 +59,7 @@
   const read = () => {
     if (cached) return cached;
     const saved = run(() => JSON.parse(localStorage.getItem(KEY)));
-    return (cached = fromRail(fromEntrance(fromSites(saved && typeof saved === 'object' ? saved : {}))));
+    return (cached = fromBand(fromRail(fromEntrance(fromSites(saved && typeof saved === 'object' ? saved : {})))));
   };
 
   // Themed sites was one choice per site ('web-sites': store, community, help, checkout): a site
@@ -96,6 +96,19 @@
     const on = saved.values?.['rail-buttons'];
     if (saved.rail || !Array.isArray(on) || on.includes('home') || on.includes('friends')) return saved;
     return { ...saved, values: { ...saved.values, 'rail-buttons': [...on, 'home', 'friends'] } };
+  }
+
+  // Game page sections kept before a part joined them names none of its group: they are on until the
+  // next write, which pack() marks (band: the cover, info card and How Long To Beat; news: News; extras:
+  // Additional content and Controller; summary: the Post-Game Summary and review prompt)
+  const JOINED = [['band', ['cover', 'info', 'hltb']], ['news', ['news']], ['extras', ['additionalcontent', 'controller']], ['summary', ['reviewask']]];
+  function fromBand(saved) {
+    let on = saved.values?.['game-sections'];
+    if (!Array.isArray(on)) return saved;
+    for (const [mark, parts] of JOINED) {
+      if (!saved[mark] && !parts.some((part) => on.includes(part))) on = [...parts, ...on];
+    }
+    return on === saved.values['game-sections'] ? saved : { ...saved, values: { ...saved.values, 'game-sections': on } };
   }
 
   const get = (key) => {
@@ -167,7 +180,7 @@
       const font = customFontValue(kept['font-custom']);
       if (font) vars = { ...(vars || {}), '--se-font': font };
     }
-    return { values: kept, client, web, vars, hide, rail: 1 }; // rail: see fromRail
+    return { values: kept, client, web, vars, hide, rail: 1, band: 1, news: 1, extras: 1, summary: 1 }; // see fromRail, fromBand
   };
 
   const listeners = new Set();

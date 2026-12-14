@@ -185,3 +185,18 @@
 ._27RcNu8aXKBpYkHcNNrt-X ._2aor4XVOYzN1PBSREk0UbO ._1Q2q_tQ9_Eq8YdEHNAHS3F:not(#se-none) {
   color: var(--se-label-color) !important;
 }
+
+/* Game page sections without the cover or the info card (layout-missing.css): the card behind the
+   info card's pieces follows them, or goes with them */
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"]:not(#se-none)::before {
+  grid-column: 1 / 4;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-no-ach]:not(#se-none)::before,
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="cover"][data-se-gp-narrow]:not(#se-none)::before {
+  grid-column: 1 / -1;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-off~="info"]::before {
+  content: none;
+}
