@@ -1,8 +1,9 @@
 /*
  * Acrylic (Appearance › Window backdrop): the desktop, blurred, behind Steam's windows. A page
  * can't ask Windows for that, so the Steam Enhanced Companion plugin does (SetBlur, by a window's
- * title). This says which windows, by Steam's name for each popup and the Blurred windows setting,
- * and marks their <html> data-se-blur="<kind>", which lets the blur through (window-blur.css; the
+ * title), or Mica (Material). This says which windows, by Steam's name for each
+ * popup and the Blurred windows setting, and marks their <html> data-se-blur="<kind>", which lets
+ * the blur through (window-blur.css; the
  * main window: options/appearance/backdrop-art.css). Without the plugin nothing is marked, so no
  * window is left with a tint over nothing.
  *
@@ -23,12 +24,16 @@
   const PLUGIN = 'steam-enhanced-companion';
   const MARK = 'data-se-blur';
   const MENUS = 'data-se-blur-menus'; // on this window: its menus' windows are blurred (no shadow's room)
+  const NATIVE = 'data-se-blur-native'; // Windows' own acrylic, tinted already (window-blur.css)
   const SHARE = '__seToastGlass';
   const COMPOSITED = 256; // sp.js's window flag
   // Windows gets a popup's title a moment after its page: asked again until the plugin finds it
   const TRIES_MS = [0, 60, 200, 600, 1500];
   // The plugin can start after the theme
   const FIND_MS = [0, 1000, 3000, 8000];
+  // Steam gives a restored window its system menu back, and Windows its caption buttons with it over
+  // the stretched frame: the window is asked for again once a resize settles
+  const RESIZE_MS = 250;
 
   const shared = [...SE.owners()].find((owner) => SE.run(() => owner.g_PopupManager));
   if (!shared) return;
@@ -36,6 +41,8 @@
 
   let destroyed = false;
   let ready = false; // the plugin answered
+  let native = false; // Windows draws its own backdrops (11 22H2+)
+  let material = ''; // the one the blurred windows were asked for
   const timers = new Set();
   const blurred = new Map(); // a popup's window → the title it was blurred by
 
@@ -69,26 +76,41 @@
     return kind && chosen().includes(kind) ? kind : '';
   };
 
-  // The plugin clears every window with the title: not while another one blurred here has it
-  const clear = (title) => {
-    if ([...blurred.values()].includes(title)) return;
-    call('SetBlur', [title, false]).catch(() => { /* the plugin went, and cleared its windows as it did */ });
+  /*
+   * How the plugin finds a window: by its title, read at each ask (a chat's changes with its tab).
+   * A menu's window has no title in Windows, and its page reads the main window's place and a
+   * stale size (Steam places it natively): the plugin takes every untitled Steam window, all of
+   * them menus' (UNTITLED).
+   */
+  const UNTITLED = '\0menus';
+  const targetOf = (win, kind) => (kind === 'menus' ? UNTITLED : SE.run(() => win.document.title) || null);
+  const ask = (target, on) =>
+    // An older plugin takes no material (Acrylic) and has no SetBlurUntitled
+    target === UNTITLED ? call('SetBlurUntitled', [on, material]) : call('SetBlur', [target, on, material]);
+
+  // The plugin clears every window with the title (every menu's at once): not while another one
+  // blurred here has it
+  const clear = (target) => {
+    if ([...blurred.values()].some((entry) => entry.target === target)) return;
+    ask(target, false).catch(() => { /* the plugin went, and cleared its windows as it did */ });
   };
 
-  // The title is read at each try: a chat's changes with its tab
   function blur(win, left = TRIES_MS) {
     if (!left.length) return;
-    const ask = async () => {
-      if (win.closed || !blurred.has(win)) return;
-      const title = SE.run(() => win.document.title);
-      const found = title ? Number(await call('SetBlur', [title, true]).catch(() => 0)) : 0;
-      if (!found) blur(win, left.slice(1));
-      else if (blurred.has(win)) blurred.set(win, title);
-      else clear(title); // switched off while the plugin was asked
+    const once = async () => {
+      const entry = blurred.get(win);
+      if (win.closed || !entry) return;
+      const target = targetOf(win, entry.kind);
+      const found = target ? Number(await ask(target, true).catch(() => 0)) : 0;
+      // Menus: every try, as another menu's window may be what was found before this one shows
+      if (!found || target === UNTITLED) blur(win, left.slice(1));
+      if (!found) return;
+      if (blurred.get(win) === entry) entry.target = target;
+      else clear(target); // switched off while the plugin was asked
     };
     // No timer for the first: a hidden window's (Steam minimised as a toast comes) run late
-    if (left[0]) later(ask, left[0]);
-    else ask();
+    if (left[0]) later(once, left[0]);
+    else once();
   }
 
   function turn(win, kind) {
@@ -96,14 +118,26 @@
     if (!root) return;
     for (const old of blurred.keys()) if (old.closed) blurred.delete(old);
     SE.attr(root, MARK, kind || null);
+    SE.attr(root, NATIVE, kind && native ? '' : null);
     if (kind && !blurred.has(win)) {
-      blurred.set(win, '');
+      const entry = { kind, target: null, timer: 0, resized: null };
+      blurred.set(win, entry);
       blur(win);
+      if (kind !== 'menus') {
+        entry.resized = () => {
+          clearTimeout(entry.timer);
+          entry.timer = setTimeout(() => blur(win, [0]), RESIZE_MS);
+        };
+        win.addEventListener('resize', entry.resized);
+      }
     } else if (!kind && blurred.has(win)) {
-      // Its title now, not the one it was blurred by: a chat's follows its tab
-      const title = blurred.get(win) && (SE.run(() => win.document.title) || blurred.get(win));
+      // Where it is now, not where it was blurred: a chat's title follows its tab
+      const entry = blurred.get(win);
+      const target = entry.target && (targetOf(win, entry.kind) || entry.target);
+      clearTimeout(entry.timer);
+      if (entry.resized) SE.run(() => win.removeEventListener('resize', entry.resized));
       blurred.delete(win);
-      if (title) clear(title);
+      if (target) clear(target);
     }
   }
 
@@ -114,6 +148,12 @@
   }
 
   function sync() {
+    const now = SE.settings?.get('blur-material') || 'acrylic';
+    if (now !== material) {
+      material = now;
+      // The plugin switches a blurred window's material in place
+      for (const win of blurred.keys()) if (!win.closed) blur(win);
+    }
     for (const popup of [...manager.GetPopups()]) SE.run(() => apply(popup));
     SE.attr(document.documentElement, MENUS, chosen().includes('menus') ? '' : null);
     // The main window's grounds (client/game-page/backdrop.js)
@@ -142,6 +182,8 @@
     if (!left.length || destroyed) return;
     later(async () => {
       ready = Boolean(await call('Version', []).catch(() => ''));
+      // An older plugin has no HasBackdrops: the page keeps its tint
+      if (ready) native = (await call('HasBackdrops', []).catch(() => false)) === true;
       if (destroyed) return;
       if (ready) sync();
       else find(left.slice(1));

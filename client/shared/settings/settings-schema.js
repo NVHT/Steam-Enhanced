@@ -103,10 +103,10 @@
     {
       key: 'backdrop', section: 'Glass & art', requires: [['glass', 'on']], tab: 'Appearance', label: t('Window backdrop'),
       hint: t("Game art: on a game's page, Home and Store or Community pages, the game's art, blurred, fills the window, with the page, game list and Friends dock straight on it."),
-      // Acrylic: the desktop behind Steam's windows, with the companion plugin (Blurred windows)
+      // Desktop: Acrylic or Mica behind Steam's windows (Material), with the companion plugin (Blurred windows)
       values: [
         opt('off', t('Off')), opt('art', t('Game art'), 'options/appearance/backdrop-art.css'),
-        opt('clear', t('Acrylic'), 'options/appearance/backdrop-art.css'),
+        opt('clear', t('Desktop'), 'options/appearance/backdrop-art.css'),
       ], // client/game-page/backdrop.js
     },
     {
@@ -119,7 +119,15 @@
       ],
     },
     {
-      key: 'see-through-tint', section: 'Glass & art', requires: [['glass', 'on'], ['backdrop', 'clear']], tab: 'Appearance', label: t('Acrylic tint'),
+      key: 'blur-material', section: 'Glass & art', requires: [['glass', 'on'], ['backdrop', 'clear']], tab: 'Appearance', label: t('Material'),
+      hint: t('Acrylic blurs whatever is behind the window; Mica shows your wallpaper, tinted. Mica needs Windows 11, else Acrylic is used.'),
+      // Mica brings Windows' own tint: its file lays a lighter one and stands in for Acrylic tint
+      values: [
+        opt('acrylic', t('Acrylic')), opt('mica', t('Mica'), 'options/appearance/material-mica.css'),
+      ], // client/shared/window-blur.js
+    },
+    {
+      key: 'see-through-tint', section: 'Glass & art', requires: [['glass', 'on'], ['backdrop', 'clear'], ['blur-material', 'acrylic']], tab: 'Appearance', label: t('Acrylic tint'),
       hint: t('How dark the glass is. Light shows the most of the desktop, best over a dark one; Strong keeps text easiest to read.'),
       values: [
         opt('medium', t('Medium')), opt('light', t('Light'), 'options/appearance/see-through-light.css'),

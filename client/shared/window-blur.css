@@ -63,6 +63,8 @@ html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .se-ts-side {
  * Menus: the window is the panel. No room for a shadow round it (Windows blurs the whole window,
  * the room too; read in the main window as well, which places them), the corners Windows rounds its
  * windows to, and the panel see-through. Over popups-solid.css's window in the surface colour.
+ * Windows 11's own acrylic and Mica (data-se-blur-native) are tinted already: no tint of the page's
+ * over them, as Windows' own menus.
  */
 :root:root[data-se-blur-menus],
 :root:root[data-se-blur="menus"] {
@@ -76,6 +78,10 @@ html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .se-ts-side {
   --se-panel-bg: var(--se-surface);
   --se-radius-lg: var(--se-radius-sm);
   --se-radius-menu: var(--se-radius-sm);
+}
+
+:root:root:root[data-se-blur="menus"][data-se-blur-native] {
+  --se-surface: transparent;
 }
 
 html[data-se-blur="menus"]:not(#se-none):not(#se-none),
