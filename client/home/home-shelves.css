@@ -17,7 +17,8 @@
   visibility: hidden;
 }
 
-/* Shelf covers start on the shelf's edge (the script measures the stray gap) */
+/* Shelf covers start on the shelf's edge (the script measures the stray gap); a grid's
+   CSSGrid_Measure takes the same shift, so Steam counts the columns the grid draws */
 .V7RuDNUxhxoBRaiGWbk3B [data-se-shifted] {
   margin-inline-start: calc(-1 * var(--se-cover-shift, 0px)) !important;
 }

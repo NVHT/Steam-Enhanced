@@ -180,6 +180,15 @@
     if (!shelfIds.has(shelf)) shelfIds.set(shelf, SE.fromProps(shelf, 8, (p) => p.showcase?.nShowcaseId ?? null) ?? '');
     return `${shelfIds.get(shelf)}|${box.className}`;
   };
+  /*
+   * A grid's box and Steam's measure right before it (CSSGrid_Measure) shift together: Steam
+   * counts a row's covers from the measure's width, and a grid made wider than it drew a cover
+   * more a row than Steam laid out, its rows off the spacer (Home jumped back and forth as it
+   * scrolled)
+   */
+  const shifted = (box) =>
+    box.previousElementSibling?.classList.contains('CSSGrid_Measure') ? [box, box.previousElementSibling] : [box];
+
   const applyKnownShifts = () => {
     if (!knownShift.size) return;
     for (const shelf of document.querySelectorAll(SHELF_SELECTOR)) {
@@ -187,8 +196,10 @@
         if (box.hasAttribute('data-se-shifted')) continue;
         const shift = knownShift.get(shiftKey(shelf, box));
         if (!shift) continue;
-        box.style.setProperty('--se-cover-shift', `${shift}px`);
-        box.setAttribute('data-se-shifted', '');
+        for (const el of shifted(box)) {
+          el.style.setProperty('--se-cover-shift', `${shift}px`);
+          el.setAttribute('data-se-shifted', '');
+        }
       }
     }
   };
@@ -196,8 +207,10 @@
   const applyShelfShifts = (measurements) => {
     for (const [shelf, container, appliedShift, targetShift] of measurements) {
       knownShift.set(shiftKey(shelf, container), targetShift);
-      if (targetShift !== appliedShift) SE.cssVar(container, '--se-cover-shift', targetShift ? `${targetShift}px` : null);
-      SE.attr(container, 'data-se-shifted', targetShift ? '' : null);
+      for (const el of shifted(container)) {
+        if (targetShift !== appliedShift) SE.cssVar(el, '--se-cover-shift', targetShift ? `${targetShift}px` : null);
+        SE.attr(el, 'data-se-shifted', targetShift ? '' : null);
+      }
     }
   };
 
