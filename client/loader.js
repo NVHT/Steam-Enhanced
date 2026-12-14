@@ -1708,12 +1708,13 @@
 
   /*
    * What a chip setting turns off (its `hide` selectors, client/shared/settings/settings.js), each checked
-   * to be a plain attribute selector or a single class (a Steam one). !important beats the
-   * features' own display rules and Steam's.
+   * to be a plain attribute selector or a single class (a Steam one). !important beats Steam's
+   * display rules; two id pads outweigh the features' own !important ones (a game page's
+   * Achievements and Friends who play: an id and two attributes or classes)
    */
   const hideCSS = (selectors) => {
     const list = (Array.isArray(selectors) ? selectors : []).filter((s) => /^(?:\[data-[a-z-]+="[a-z0-9-]+"\]|\.-?[A-Za-z_][\w-]*)$/.test(s));
-    return list.length ? `${list.join(',')}{display:none!important}` : '';
+    return list.length ? `${list.map((s) => `${s}:not(#se-none):not(#se-none)`).join(',')}{display:none!important}` : '';
   };
 
   // The settings' stylesheets and palette (see the top of the entrance section), after se-sheets
