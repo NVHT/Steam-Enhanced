@@ -1,6 +1,6 @@
 /*
  * Game page › the news carousel on top of the feed (client/game-page/news.js): a heading row (News,
- * View all news, the arrows) over four cards to a view, each its picture (the
+ * View all news, the arrows) over four or six cards to a view, each its picture (the
  * newest tagged Latest), its kind and date and its title. The feed's own copies are hidden. Home's
  * What's New draws the same cards and arrows (client/home/stage/stage-panels.css fits them there).
  */
@@ -86,7 +86,7 @@
   cursor: default;
 }
 
-/* Four cards to a view, paged by the arrows (no bar: --se-bar) */
+/* Four cards to a view (more on a wide page, below), paged by the arrows (no bar: --se-bar) */
 .se-news-track {
   display: grid;
   grid-auto-flow: column;
@@ -95,6 +95,18 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   --se-bar: none;
+}
+
+/* A wide game page: six to a view (a page's width: news-cards.js). Home's What's New sets
+   its own (stage-panels.css) */
+._27RcNu8aXKBpYkHcNNrt-X > .se-news {
+  container-type: inline-size;
+}
+
+@container (min-width: 1800px) {
+  ._27RcNu8aXKBpYkHcNNrt-X > .se-news .se-news-track {
+    grid-auto-columns: calc((100% - 5 * var(--se-space-5)) / 6);
+  }
 }
 
 .se-news-card {
