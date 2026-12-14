@@ -62,9 +62,9 @@
     }
     if (kind === 'busy') return { ...install, label: t('Installing'), value: t('One moment'), icon: 'spin', still: true, act: '' };
     if (kind === 'paused') return { ...install, label: t('Resume'), value: at ? t('Paused at {percent}', { percent: percentText(at) }) : t('Paused'), at, act: 'resume' };
-    if (kind === 'queued') return { ...install, label: word, value: t('In the queue'), icon: 'clock', act: 'queue' };
+    if (kind === 'queued') return { ...install, label: word, value: t('In the queue'), icon: 'clock', act: 'resume' };
     if (kind === 'required') {
-      return { ...install, label: word, value: update ? t('Update needed') : t('Not installed'), icon: update ? 'refresh' : 'install', act: 'queue' };
+      return { ...install, label: word, value: update ? t('Update needed') : t('Not installed'), icon: update ? 'refresh' : 'install', act: 'resume' };
     }
     if (kind === 'error') return { ...install, label: t('Retry'), value: update ? t('Update failed') : t('Install failed'), tone: 'error', icon: 'refresh', act: 'resume' };
     if (kind === 'cloud') return { ...state, value: t('Cloud not in sync'), tone: 'warn', icon: 'warning' };
@@ -111,7 +111,6 @@
     else if (act === 'stop') stop(app);
     else if (act === 'pause') SE.steamCall('Downloads', 'EnableAllDownloads', false);
     else if (act === 'resume') SE.steamCall('Downloads', 'ResumeAppUpdate', app.appid);
-    else if (act === 'queue') SE.steamCall('Downloads', 'QueueAppUpdate', app.appid);
     else if (act === 'install') SE.installGame(app);
     else navigate(`/library/app/${app.appid}`);
     follow();
