@@ -1,7 +1,8 @@
 /*
  * More of the game's facts, in the band under the description and features (layout.css places
- * them): Steam's review standing, Metacritic, when it joined your library and Steam Deck support,
- * each a label over its value like the developer and publisher above. Only what Steam has for the
+ * them): Steam's review standing, Metacritic, when it joined your library, whose copy you play
+ * (Steam Families, play-bar-copy.js) and Steam Deck support, each a label over its value like the
+ * developer and publisher above. Only what Steam has for the
  * game; none, no row. Steam's own Deck compatibility bar under the band steps out: the Steam
  * Deck verdict opens its dialog.
  */
@@ -22,8 +23,8 @@
   // Steam Deck compatibility: 0 unknown, 1 unsupported, 2 playable, 3 verified
   const DECK = ['', t('Unsupported'), t('Playable'), t('Verified')];
 
-  // [label, value, tone] for each fact Steam has
-  function factsOf(app) {
+  // [label, value, tone] for each fact Steam has; the copy's value is [words, can change]
+  function factsOf(app, c) {
     const out = [];
     const score = SE.run(() => app.review_score);
     const pct = SE.run(() => app.review_percentage);
@@ -33,7 +34,10 @@
     const mc = SE.run(() => app.metacritic_score);
     if (mc > 0) out.push(['Metacritic', String(mc), mc >= 70 ? 'good' : mc >= 50 ? 'mixed' : 'bad']);
     const bought = SE.run(() => app.rt_purchased_time);
-    if (bought > 0) out.push([t('In library since'), day(bought), '']);
+    // A copy borrowed from your Steam Family isn't yours: no date it joined your library
+    if (bought > 0 && !SE.run(() => app.BIsBorrowed())) out.push([t('In library since'), day(bought), '']);
+    const row = ns.copyRow?.(c);
+    if (row) out.push([t('Copy [game copy]'), [ns.copyWords(row), !!row.querySelector(ns.CHOOSE)], 'copy']);
     const compat = SE.run(() => app.steam_deck_compat_category);
     if (DECK[compat]) out.push(['Steam Deck', DECK[compat], compat === 3 ? 'good' : compat === 2 ? 'mixed' : 'bad']);
     return out;
@@ -46,10 +50,26 @@
     return (bar && [...bar.querySelectorAll('button, [role="button"], .DialogButton')].pop()) || null;
   }
 
-  // The Steam Deck verdict pressed: Steam's own Details button, found then
+  // The Steam Deck verdict pressed: Steam's own Details button, found then; the copy's Change:
+  // Steam's own link
   function onDetails(e) {
-    const c = e.target.closest?.('.se-gp-fact-link') && e.target.closest(CONTAINER);
-    if (c) deckDetails(c)?.click();
+    const c = e.target.closest?.(CONTAINER);
+    if (!c) return;
+    if (e.target.closest('.se-gp-fact-change')) ns.changeCopy(c);
+    else if (e.target.closest('.se-gp-fact-link')) deckDetails(c)?.click();
+  }
+
+  function valueHTML(label, value, tone, details) {
+    // The Steam Deck verdict opens Steam's compatibility dialog
+    if (label === 'Steam Deck' && details) {
+      return `<button type="button" class="se-gp-fact-value se-gp-fact-link">${esc(value)}</button>`;
+    }
+    if (tone === 'copy') {
+      const [words, canChange] = value;
+      const change = canChange ? ` <button type="button" class="se-gp-fact-change">${esc(t('Change'))}</button>` : '';
+      return `<span class="se-gp-fact-value">${esc(words)}${change}</span>`;
+    }
+    return `<span class="se-gp-fact-value">${esc(value)}</span>`;
   }
 
   function placeFacts() {
@@ -59,7 +79,7 @@
       let row = c.querySelector('.se-gp-facts');
       const appid = features && appIdOf(features);
       const app = appid && SE.run(() => SE.appStore()?.GetAppOverviewByAppID(appid));
-      const facts = app ? factsOf(app) : [];
+      const facts = app ? factsOf(app, c) : [];
       if (!facts.length) {
         drop(row);
         continue;
@@ -73,10 +93,7 @@
           ([label, value, tone]) =>
             `<div class="se-gp-fact"${tone ? ` data-tone="${tone}"` : ''}>` +
             `<span class="se-gp-fact-label">${esc(label)}</span>` +
-            // The Steam Deck verdict opens Steam's compatibility dialog
-            (label === 'Steam Deck' && details
-              ? `<button type="button" class="se-gp-fact-value se-gp-fact-link">${esc(value)}</button>`
-              : `<span class="se-gp-fact-value">${esc(value)}</span>`) +
+            valueHTML(label, value, tone, details) +
             '</div>'
         )
         .join('');

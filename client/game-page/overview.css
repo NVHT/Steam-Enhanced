@@ -228,6 +228,29 @@
   text-underline-offset: 3px;
 }
 
+/* The copy's Change (Steam Families): a quiet link after Steam's words, its hit area 32 px */
+.se-gp-fact-change {
+  position: relative;
+  margin-left: var(--se-space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--se-accent);
+  font: var(--se-type-small);
+  cursor: pointer;
+}
+
+.se-gp-fact-change::after {
+  content: '';
+  position: absolute;
+  inset: -9px -4px;
+}
+
+.se-gp-fact-change:hover {
+  color: var(--se-text-strong);
+  text-decoration: underline;
+}
+
 .se-gp-fact[data-tone="positive"] .se-gp-fact-value {
   color: var(--se-review-positive);
 }

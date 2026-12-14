@@ -145,8 +145,8 @@
     // A card Steam adds (a page building in stages: DLC, achievements, the feed) is tagged and
     // measured in the same task, before it paints: through the throttled pass it showed a frame
     // or more on one grid row, over the others. Only childList inside the game pages' holder.
-    // The links and the copy stat go into the bar in that task too: Steam's rows under it otherwise
-    // showed a frame.
+    // The links go into the bar, and Steam's copy row under it is hidden, in that task too: Steam's
+    // rows under it otherwise showed a frame.
     // So do the page's holds (page-reveal.js): the play bar showed a frame before its own; and a
     // logo-less game's name, over Steam's.
     placer = SE.watch(() => {

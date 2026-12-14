@@ -246,8 +246,7 @@
   outline-offset: var(--se-focus-offset);
 }
 
-.se-sc-stat-text,
-.se-copy-text {
+.se-sc-stat-text {
   display: flex;
   flex-direction: column;
   gap: var(--se-space-half);
@@ -656,8 +655,8 @@
 
 /*
  * Steam Families' copy row under the bar (SharedLibrary, its "Change preferred copy"), once the
- * bar holds it as a stat (play-bar-copy.js): kept laid out but not drawn, out of flow, so the
- * bar keeps one height; its button stays live for the stat's Change to click.
+ * info card holds it as a fact (play-bar-copy.js, facts.js): kept laid out but not drawn, out of
+ * flow, so the bar keeps one height; its button stays live for the fact's Change to click.
  */
 .z8GYwNt_nbBZrf7OVjs-s[data-se-copy-row] {
   /* SharedLibrary */
@@ -669,37 +668,4 @@
   margin: 0;
   padding: 0;
   overflow: hidden;
-}
-
-/* The copy stat: a family's icon; Steam's words for whose copy it is, kept to one line, then a quiet Change */
-._1U7LKpx70kEsz3jJwAFOi- .se-copy-stat {
-  --se-stat-icon: var(--se-ic-family);
-}
-
-.se-copy-stat .se-copy-value {
-  display: flex;
-  align-items: baseline;
-  gap: var(--se-space-2);
-  white-space: nowrap;
-}
-
-.se-copy-stat .se-copy-words {
-  overflow: hidden;
-  max-width: 22ch;
-  text-overflow: ellipsis;
-}
-
-.se-copy-stat .se-copy-change {
-  flex: none;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--se-accent);
-  font: var(--se-type-small);
-  cursor: pointer;
-}
-
-.se-copy-stat .se-copy-change:hover {
-  color: var(--se-text-strong);
-  text-decoration: underline;
 }
