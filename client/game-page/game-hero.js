@@ -30,7 +30,9 @@
         if (box) clear(banner);
         continue;
       }
-      const urls = SE.coverURLs(SE.run(() => SE.appStore().GetAppOverviewByAppID(appid)), SE.appStore());
+      const app = SE.run(() => SE.appStore().GetAppOverviewByAppID(appid));
+      // A non-Steam game has nothing on Steam's CDN: its own art only
+      const urls = SE.coverURLs(app, SE.appStore(), { steam: SE.isShortcut(app) });
       // Built again when its addresses change: a cover set on the open page (a shortcut's custom
       // art) comes under a new address, and the last box gave up on the old ones
       const key = `${appid} ${urls[0] || ''}`;

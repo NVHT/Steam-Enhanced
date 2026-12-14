@@ -64,12 +64,13 @@
   /*
    * A non-Steam game's page with no info card (STEAM-NOTES.md, Game page): its custom cover in the
    * cover's place, the theme's own box, laid out as Steam's Portrait alone (layout-missing.css).
-   * Built again when its address changes (a cover set while the page shows); none without art.
+   * Built again when its address changes (a cover set while the page shows); none without art, and
+   * none with a card in the band beside it (the band's places would put it under the card).
    */
   const COVER = 'se-gp-cover';
-  function ownCover(c, info) {
+  function ownCover(c, skip) {
     const box = c.querySelector(`:scope > .${COVER}`);
-    const appid = info ? 0 : appIdOf(c);
+    const appid = skip ? 0 : appIdOf(c);
     const app = appid ? SE.run(() => SE.appStore().GetAppOverviewByAppID(appid)) : null;
     // Steam's own sources only: a shortcut has nothing on the CDN
     const urls = app && SE.isShortcut(app) ? SE.coverURLs(app, SE.appStore(), { steam: true }) : [];
@@ -163,10 +164,11 @@
     // plain ground
     const info = c.querySelector(`${INFO} > .${C.InnerContainer}`);
     // Without a plugin Steam draws no info card for one: the theme's cover alone (ownCover)
-    const cover = ownCover(c, info);
+    const free = c.hasAttribute('data-se-no-ach') && !c.querySelector(':scope > .se-hltb-card');
+    const cover = ownCover(c, Boolean(info) || !free);
     SE.attr(c, 'data-se-own-cover', cover ? '' : null);
     const bare = Boolean(cover) || info?.childElementCount === 1;
-    const alone = bare && c.hasAttribute('data-se-no-ach') && !c.querySelector(':scope > .se-hltb-card');
+    const alone = bare && free;
     SE.attr(c, 'data-se-bare', bare ? (alone ? 'alone' : '') : null);
     // No info card at all (a non-Steam game without art): no cover either, and no band measured
     SE.attr(c, 'data-se-no-cover', !cover && ((alone && info.textContent.trim()) || !info?.firstElementChild) ? '' : null);
