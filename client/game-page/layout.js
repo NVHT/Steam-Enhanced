@@ -137,7 +137,8 @@
     const bare = info?.childElementCount === 1;
     const alone = bare && c.hasAttribute('data-se-no-ach') && !c.querySelector(':scope > .se-hltb-card');
     SE.attr(c, 'data-se-bare', bare ? (alone ? 'alone' : '') : null);
-    SE.attr(c, 'data-se-no-cover', alone && info.textContent.trim() ? '' : null);
+    // No info card at all (a non-Steam game without art): no cover either, and no band measured
+    SE.attr(c, 'data-se-no-cover', (alone && info.textContent.trim()) || !info?.firstElementChild ? '' : null);
     // A short side card whose partner is missing takes the column's whole width (layout.css); on a
     // narrow page (layout-narrow.css), or with the side cards on the left
     // (options/library/side-cards-left.css: a column too narrow for two), every card does

@@ -100,8 +100,9 @@
 
   // Game page sections kept before a part joined them names none of its group: they are on until the
   // next write, which pack() marks (band: the cover, info card and How Long To Beat; news: News; extras:
-  // Additional content and Controller; summary: the Post-Game Summary and review prompt)
-  const JOINED = [['band', ['cover', 'info', 'hltb']], ['news', ['news']], ['extras', ['additionalcontent', 'controller']], ['summary', ['reviewask']]];
+  // Additional content and Controller; summary: the Post-Game Summary and review prompt; notice: Steam's
+  // notes, a non-Steam game's)
+  const JOINED = [['band', ['cover', 'info', 'hltb']], ['news', ['news']], ['extras', ['additionalcontent', 'controller']], ['summary', ['reviewask']], ['notice', ['notice']]];
   function fromBand(saved) {
     let on = saved.values?.['game-sections'];
     if (!Array.isArray(on)) return saved;
@@ -180,7 +181,7 @@
       const font = customFontValue(kept['font-custom']);
       if (font) vars = { ...(vars || {}), '--se-font': font };
     }
-    return { values: kept, client, web, vars, hide, rail: 1, band: 1, news: 1, extras: 1, summary: 1 }; // see fromRail, fromBand
+    return { values: kept, client, web, vars, hide, rail: 1, band: 1, news: 1, extras: 1, summary: 1, notice: 1 }; // see fromRail, fromBand
   };
 
   const listeners = new Set();

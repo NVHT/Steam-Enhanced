@@ -71,7 +71,8 @@
     [placeFeedVideos, FEED],
     [placeFeedEvents, FEED],
     [placeFeedGroups, FEED],
-    [placeNews, FEED],
+    // Ungated: a page with no feed (a non-Steam game) drops the last game's carousel, as Steam reuses the container
+    [placeNews],
     [placePostBox, FEED],
     [placeEmptyFeed, FEED],
     [placeReviewPrompt],

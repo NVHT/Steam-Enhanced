@@ -153,7 +153,9 @@
   function placeNewsIn(container) {
     let root = container.querySelector(`:scope > .${ROOT}`);
     const appid = container.querySelector(SEC) ? Number(appIdOf(container)) : 0;
-    const posts = appid ? postsOf(appid) : null;
+    // A non-Steam game's id is no Steam app's: asked for its news, Steam answers with some other partner's
+    const shortcut = appid && SE.isShortcut(run(() => SE.appStore().GetAppOverviewByAppID(appid)));
+    const posts = appid && !shortcut ? postsOf(appid) : null;
     if (!posts?.length) {
       drop(root);
       hideFeedNews(container, false);

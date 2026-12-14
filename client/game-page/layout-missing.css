@@ -54,25 +54,56 @@
   display: none;
 }
 
-/* Steam's section for a non-Steam game (AppDetailsSectionContainer, its Body): a plain note, not a
-   dashed box in a card. !important: overview.css's card and Body rules */
+/*
+ * Steam's section for a non-Steam game (AppDetailsSectionContainer, its Body): one card, the side
+ * cards' look in either section style, the info glyph at its start. Steam's own box inside goes
+ * flat. !important: overview.css's card and Body rules
+ */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notice"]:has(._1TGl52GwsFQg3CXUYvThP-):not(#se-none) {
+  padding: var(--se-space-4);
+  border-radius: var(--se-radius-lg);
+  background: var(--se-surface);
+  box-shadow: var(--se-edge);
+}
+
+/* The open look's divider beside the feed: a card needs none */
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notice"]:has(._1TGl52GwsFQg3CXUYvThP-):not(#se-none)::after {
+  content: none;
+}
+
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notice"] > ._31ptFGGMZrSQc5BCX1e5lm:has(._1TGl52GwsFQg3CXUYvThP-):not(#se-none) {
   margin: 0 !important;
+  padding: 0 !important;
   border-radius: 0 !important;
   background: none !important;
   box-shadow: none !important;
 }
 
 ._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notice"] ._1TGl52GwsFQg3CXUYvThP-:not(#se-none) {
+  /* The glyph is placed, not a flex item: the text sits in Steam's own child box */
+  position: relative;
   display: block;
-  min-height: 0;
+  min-height: 20px;
   margin: 0;
-  padding: 0 !important;
+  padding: 0 0 0 calc(20px + var(--se-space-3)) !important;
   border: 0;
   background: none;
   font-size: var(--se-fs-sm);
   line-height: 1.5;
   color: var(--se-text-muted);
+  text-wrap: pretty;
+}
+
+._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notice"] ._1TGl52GwsFQg3CXUYvThP-:not(#se-none)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background: var(--se-text-faint);
+  -webkit-mask: var(--se-icon-info) center / contain no-repeat;
+  mask: var(--se-icon-info) center / contain no-repeat;
 }
 
 /*

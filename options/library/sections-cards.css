@@ -150,8 +150,10 @@
   grid-column: 2 / -1;
 }
 
-/* The cover alone: no text to hold */
-._27RcNu8aXKBpYkHcNNrt-X[data-se-bare]::before {
+/* The cover alone: no text to hold. No info card at all: nothing either, and its 16 px foot
+   margin would hold the band's rows open, pushing what follows below the side cards */
+._27RcNu8aXKBpYkHcNNrt-X[data-se-bare]::before,
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-cover]::before {
   content: none;
 }
 

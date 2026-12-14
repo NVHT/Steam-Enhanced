@@ -42,6 +42,14 @@
   left: auto;
 }
 
+/*
+ * No cover drawn (layout-missing.css): its column would follow the band's height, a cover's width
+ * too thin for the cards; it takes the side's width instead
+ */
+._27RcNu8aXKBpYkHcNNrt-X[data-se-no-cover] {
+  --se-gp-cover: var(--se-gp-side);
+}
+
 /* Nothing beside the cover (layout-missing.css): Steam's note takes the row's rest */
 ._27RcNu8aXKBpYkHcNNrt-X[data-se-bare="alone"]:not([data-se-no-cover]) [data-se-sec="notice"] {
   grid-column: 2 / -1;

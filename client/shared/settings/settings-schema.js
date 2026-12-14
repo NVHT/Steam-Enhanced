@@ -343,6 +343,7 @@
         opt('achievements', t('Achievements')), opt('friends', t('Friends who play')), opt('news', t('News')), opt('reviewask', t('Post-game summary')), opt('activity', t('Activity')),
         opt('screenshots', t('Screenshots')), opt('cards', t('Trading cards')), opt('dlc', t('DLC')), opt('additionalcontent', t('Additional content')), opt('controller', t('Controller')),
         opt('workshop', t('Workshop')), opt('review', t('My review')), opt('notes', t('Notes')),
+        opt('notice', t('Notices')),
       ],
     },
     {
