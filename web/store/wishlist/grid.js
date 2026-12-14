@@ -100,7 +100,9 @@
     [/price/, (a, b) => cents(a) - cents(b)],
     [/discount/, (a, b) => discount(b) - discount(a)],
     [/added/, (a, b) => num(b.date_added) - num(a.date_added)],
-    [/release/, (a, b) => (released(b) || Infinity) - (released(a) || Infinity)],
+    // Newest first, a game without a date last, as Steam's list has it (Infinity put those first, and
+    // two of them compared as NaN)
+    [/release/, (a, b) => (released(b) || 0) - (released(a) || 0)],
     [/review/, (a, b) => num(review(b)?.review_score) - num(review(a)?.review_score) || num(review(b)?.percent_positive) - num(review(a)?.percent_positive)],
   ];
   const byRank = (a, b) => a.rank - b.rank;
