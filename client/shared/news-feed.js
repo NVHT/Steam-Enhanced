@@ -21,7 +21,8 @@
 
   function language() {
     for (const o of SE.owners()) {
-      const l = run(() => o.LocalizationManager.GetELanguageFallbackOrder()[0]);
+      // Most owners have no LocalizationManager: skipped, not thrown
+      const l = run(() => o.LocalizationManager?.GetELanguageFallbackOrder?.()[0]);
       if (typeof l === 'number') return l;
     }
     return 0;

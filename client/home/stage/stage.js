@@ -241,7 +241,7 @@
 
   // Appearance › Window backdrop: the game whose art it draws while Home is the page
   // (client/game-page/backdrop.js), 0 for Steam's own Home or a news post open over it
-  const newsOpen = () => Boolean(SE.run(() => SE.mainWindow().m_history.location.state.event_to_show));
+  const newsOpen = () => Boolean(SE.run(() => SE.mainWindow().m_history.location.state?.event_to_show)); // no state: a route opened without one
   const backdropApp = () => (ns.homeMode() === 'steam' || newsOpen() ? 0 : live.apps[live.selected]?.appid || 0);
   const paintBackdrop = () => window.__seGamePageParts?.placeBackdrop?.();
 
