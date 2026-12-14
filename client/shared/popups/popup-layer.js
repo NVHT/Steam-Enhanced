@@ -13,8 +13,10 @@
  *   menu()              the theme's action menu (.se-menu): rows of actions, keyboard and
  *                       outside clicks handled (the dock's menus, Settings); controls that
  *                       stay open use the settings menu (client/shared/popups/menu.js)
- *   take(owner)         a ready popup window for content of the caller's own (the chat
- *                       flyout), given back with finish(entry)
+ *   take(owner)         a ready popup window for content of the caller's own, given back
+ *                       with finish(entry)
+ *   own(options)        a window of our own, not a menu (the chat flyout): Steam's menus never
+ *                       take it down; placed with place, taken down with close
  *   open / place / close  the windows themselves: open one at a rect of the main window, move
  *                       and size it, take it down
  *
@@ -140,8 +142,14 @@
    */
   const pageOrigin = { x: NaN, y: NaN };
   const trackOrigin = (event) => {
-    pageOrigin.x = event.screenX - event.clientX;
-    pageOrigin.y = event.screenY - event.clientY;
+    const x = event.screenX - event.clientX;
+    const y = event.screenY - event.clientY;
+    // The main window moved (Steam tells no move): a window of our own follows it. A first
+    // reading moves nothing; menus are short-lived and stay put.
+    const moved = Number.isFinite(pageOrigin.x) && (x !== pageOrigin.x || y !== pageOrigin.y);
+    pageOrigin.x = x;
+    pageOrigin.y = y;
+    if (moved) for (const entry of placed) if (entry.own) position(entry);
   };
   addEventListener('pointermove', trackOrigin, { capture: true, passive: true });
   const originX = () => (Number.isFinite(pageOrigin.x) ? pageOrigin.x : screenX);
@@ -268,7 +276,7 @@
       menuElement.style.setProperty('height', `${rect.height}px`, 'important');
     }
     // A change inside the popup is what makes Steam re-measure (and re-place) its window.
-    entry.sizeSignal.replaceChildren(entry.doc.createTextNode(''));
+    entry.sizeSignal?.replaceChildren(entry.doc.createTextNode(''));
     entry.movedAt = performance.now();
     position(entry);
     placed.add(entry);
@@ -296,13 +304,17 @@
     run(() => entry.restorePositioner?.());
     entry.restorePositioner = null;
     run(() => entry.doc?.defaultView?.removeEventListener('beforeunload', entry.onHide));
-    entry.anchor.remove();
+    entry.anchor?.remove();
   }
 
   function close(entry) {
-    if (!entry?.anchor || entry.closed) return; // never opened, or already down
+    if (!(entry?.anchor || entry?.own) || entry.closed) return; // never opened, or already down
     entry.closed = true;
     release(entry);
+    if (entry.own) {
+      run(() => entry.doc?.defaultView?.close());
+      return;
+    }
     run(() => entry.handle?.Hide());
     run(() => entry.manager.ReleaseHiddenMenu?.(entry.handle));
   }
@@ -436,6 +448,70 @@
       close(entry);
       return null;
     }
+  }
+
+  /* ---------- Windows of our own ---------- */
+
+  /*
+   * Steam's menu manager shows one menu window at a time and hides the last for the next
+   * (ShowMenu), so content that stays up while Steam's menus come and go gets a window from the
+   * popup manager's CreatePopup instead. Flagged as Steam flags a standalone menu (see-through
+   * on Windows, as Steam asks; see-through.js adds it on Linux), kept on top as a layer window
+   * is, and able to take focus. Placed, raised and closed as the layer's windows are.
+   */
+  // Steam's EPopupCreationFlags (sp.js): no taskbar button, always on top, no shadow, no rounded
+  // corners, override-redirect, transparent parent window; composited
+  const OWN_FLAGS = 8 | 8192 | 16384 | 262144 | 1048576 | 4194304 | (/\bWindows\b/.test(navigator.userAgent) ? 256 : 0);
+
+  /*
+   * options:
+   *   name       the window's name, one per window
+   *   rect       { left, top, width, height } in main-window pixels
+   *   onMount    (node, entry) once its document is up: within own() (Steam writes it at once)
+   *   onClose    (entry) when Steam or the window closes it (not on close())
+   *   entry      an object of the caller's to fill in
+   * Returns the entry, or null if Steam's popup manager is missing.
+   */
+  function own(options) {
+    const owner = [...SE.owners()].find((win) => run(() => win.g_PopupManager));
+    const Popups = run(() => owner.g_PopupManager.constructor);
+    if (typeof Popups?.CreatePopup !== 'function') return null;
+    const { rect } = options;
+    const entry = Object.assign(options.entry || {}, {
+      own: true, rect, doc: null, node: null, closed: false, placed: false, details: null,
+    });
+    const made = run(() => Popups.CreatePopup(options.name, {
+      // "... Menu": client/loader.js gives menu windows the theme's `all` files, uncovered
+      title: 'Steam Enhanced Window Menu',
+      html_class: 'se-layer-document',
+      // Near its place from the start; place() then puts it there exactly
+      dimensions: {
+        left: Math.round(originX() + rect.left),
+        top: Math.round(originY() + rect.top),
+        width: Math.max(1, Math.round(rect.width)),
+        height: Math.max(1, Math.round(rect.height)),
+      },
+      eCreationFlags: OWN_FLAGS,
+      window_opener_id: run(() => window.SteamClient.Browser.GetBrowserID()),
+      owner_window: owner,
+    }));
+    const win = made?.popup;
+    if (!win || !made.element) return null;
+    entry.doc = win.document;
+    entry.node = made.element;
+    entry.onHide = () => {
+      if (entry.closed) return;
+      entry.closed = true;
+      release(entry);
+      options.onClose?.(entry);
+    };
+    win.addEventListener('beforeunload', entry.onHide);
+    trackPointer(entry);
+    options.onMount?.(entry.node, entry);
+    if (!entry.placed && !entry.closed) place(entry, entry.rect);
+    // Steam can give a new window its SteamClient a moment after it opens: placed again then
+    win.requestAnimationFrame(() => entry.closed || place(entry, entry.rect));
+    return entry;
   }
 
   /* ---------- Window content: styles and page state ---------- */
@@ -653,10 +729,11 @@
     copyRootState,
     sheetsFor,
     restyleOn,
-    menuOpen,
     gone,
     take,
     finish,
+    own,
+    close,
     // The base's own teardown; the menu part's destroy() adds the rest.
     destroy() {
       removeEventListener('pointermove', trackOrigin, { capture: true });

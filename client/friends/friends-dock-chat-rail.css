@@ -26,11 +26,111 @@
   background: transparent;
 }
 
+/* While the chat's window reloads its history (chat-popup.js data-se-settling): Steam's loading
+   pill and scroll button stay unseen, and Hidden lands with no fade (sp.css transitions) */
+.se-fdock.se-fd-popup-host[data-se-settling] .LoadingOlderMessages,
+.se-fdock.se-fd-popup-host[data-se-settling] .ScrollToBottomButton {
+  visibility: hidden;
+  transition: none;
+}
+
 .se-fdock.se-fd-popup-host[data-chat-minimized="1"] .se-fd-chat-chip {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+/*
+ * Chat placement, Movable (client/friends/dock/chat-frame.js): its edges and corners, a band over
+ * the chat box's own edges, placed as the box is (its group width too). In the chat's own window
+ * the host's variables put it over the whole window.
+ */
+.se-fd-chat-grips {
+  display: none;
+}
+
+.se-fdock[data-chat="1"]:not([data-chat-minimized="1"]) > .se-fd-chat-grips:not([hidden]) {
+  position: fixed;
+  right: var(--se-chat-right);
+  bottom: var(--se-chat-bottom);
+  z-index: calc(var(--se-z-dropdown) + 1);
+  display: block;
+  width: min(var(--se-chat-width), calc(100vw - var(--se-chat-right) - var(--se-chat-edge)));
+  height: var(--se-chat-height);
+  pointer-events: none;
+}
+
+.se-fdock[data-chat="1"]:has(.multiChatDialog .MultiUserChat:not([data-activechat="false"])) > .se-fd-chat-grips:not([hidden]) {
+  width: min(var(--se-chat-group-width), calc(100vw - var(--se-chat-right) - var(--se-chat-edge)));
+}
+
+.se-fd-chat-grip {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.se-fd-chat-grip[data-edge="n"],
+.se-fd-chat-grip[data-edge="s"] {
+  inset-inline: var(--se-space-3);
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.se-fd-chat-grip[data-edge="e"],
+.se-fd-chat-grip[data-edge="w"] {
+  inset-block: var(--se-space-3);
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.se-fd-chat-grip[data-edge="ne"],
+.se-fd-chat-grip[data-edge="nw"],
+.se-fd-chat-grip[data-edge="se"],
+.se-fd-chat-grip[data-edge="sw"] {
+  width: var(--se-space-3);
+  height: var(--se-space-3);
+}
+
+.se-fd-chat-grip[data-edge="n"],
+.se-fd-chat-grip[data-edge="ne"],
+.se-fd-chat-grip[data-edge="nw"] {
+  top: 0;
+}
+
+.se-fd-chat-grip[data-edge="s"],
+.se-fd-chat-grip[data-edge="se"],
+.se-fd-chat-grip[data-edge="sw"] {
+  bottom: 0;
+}
+
+.se-fd-chat-grip[data-edge="e"],
+.se-fd-chat-grip[data-edge="ne"],
+.se-fd-chat-grip[data-edge="se"] {
+  right: 0;
+}
+
+.se-fd-chat-grip[data-edge="w"],
+.se-fd-chat-grip[data-edge="nw"],
+.se-fd-chat-grip[data-edge="sw"] {
+  left: 0;
+}
+
+.se-fd-chat-grip[data-edge="nw"],
+.se-fd-chat-grip[data-edge="se"] {
+  cursor: nwse-resize;
+}
+
+.se-fd-chat-grip[data-edge="ne"],
+.se-fd-chat-grip[data-edge="sw"] {
+  cursor: nesw-resize;
+}
+
+/* Movable: the header moves the chat */
+.se-fdock[data-chat="1"]:has(> .se-fd-chat-grips:not([hidden])) .multiChatDialog .se-chat-head,
+.se-fdock[data-chat="1"]:has(> .se-fd-chat-grips:not([hidden])) .multiChatDialog .chatRoomGroupHeader {
+  cursor: move;
 }
 
 /*

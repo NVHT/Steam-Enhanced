@@ -321,7 +321,9 @@
       hideFly(true);
     }
     ns.chatMinimize.hidden = dock.dataset.chat !== '1' || dock.dataset.chatMinimized === '1';
-    ns.syncChatOverlay(show && storePage);
+    // Not while the main window is hidden (minimized, closed to the tray): the chat's window is
+    // always on top and would stay on the desktop. It opens again as the window comes back.
+    ns.syncChatOverlay(show && storePage && !document.hidden);
   }
 
   Object.assign(ns, { dock, fly, onAvatarError, onLibrary, onSearch, onStore, own, place, render });

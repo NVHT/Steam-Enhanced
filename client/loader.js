@@ -162,7 +162,7 @@
     ]],
     ['main', 'client/friends/dock/', [
       'templates.js', 'data.js', 'ui.js', 'routing.js', 'routing-patches.js', 'flyouts.js', 'member-list.js', 'embed.js',
-      'dock.js', 'chat-popup.js', 'friend-card.js', 'main.js',
+      'dock.js', 'chat-popup.js', 'chat-frame.js', 'friend-card.js', 'main.js',
     ]],
     ['main', 'client/friends/', ['playing-card.js']],
     ['main', 'client/library/', ['sort-segments.css', 'sort-segments.js']],

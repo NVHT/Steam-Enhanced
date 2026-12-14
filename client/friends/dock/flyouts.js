@@ -328,7 +328,7 @@
       return;
     }
     ns.updateChatChip();
-    if (live.chatPopup && !live.chatPopup.restored && live.chatPopup.handle?.visible && ns.dock.dataset.chat === '1') {
+    if (live.chatPopup && !live.chatPopup.restored && !live.chatPopup.closed && ns.dock.dataset.chat === '1') {
       const minimized = ns.dock.dataset.chatMinimized === '1';
       const geometry = ns.chatGeometry(minimized);
       if (

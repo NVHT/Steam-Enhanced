@@ -504,6 +504,11 @@
       values: [opt('dock', t('Dock')), opt('window', t('Window'))],
     },
     {
+      key: 'chat-frame', section: 'Chats', requires: [['chat-open', 'dock']], tab: 'Friends', label: t('Chat placement'),
+      hint: t("Movable: drag a chat's header to move it and its edges to size it. Double-click the header to put it back."),
+      values: [opt('docked', t('Beside the dock')), opt('movable', t('Movable'))],
+    },
+    {
       key: 'offline-members', section: 'Chats', tab: 'Friends', label: t('Offline group members'),
       hint: t("Offline members in a group chat's member list."),
       values: [opt('hidden', t('Hidden')), opt('shown', t('Shown'))],

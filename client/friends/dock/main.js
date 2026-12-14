@@ -58,6 +58,7 @@
   chatBack.textContent = '×';
   chatBack.setAttribute('aria-label', t('Close chat'));
   chatBack.hidden = true;
+  if (ns.chatFrame) dock.appendChild(ns.chatFrame.grips);
   dock.appendChild(chatBack);
   chatMinimize.type = 'button';
   chatMinimize.className = 'se-fd-chat-back se-fd-chat-minimize';
@@ -187,6 +188,8 @@
   const chatWatcher = SE.watch(syncChatTabs, { scope: '.se-fd-steam', throttle: 100 });
   window.addEventListener('focus', onDesktopChatFocus, { signal });
   document.addEventListener('visibilitychange', requestChatHandoff, { signal });
+  // The chat's own window goes with the main window and comes back with it (dock.js place)
+  document.addEventListener('visibilitychange', place, { signal });
 
   // Offline friends and Offline group members, changed: the theme's own list (shown when Steam's
   // can't be) drops or brings back its Offline section, and group members lists redraw
@@ -336,6 +339,7 @@
       restoreChatRouting();
       ns.friendCard.dispose();
       dockResize?.destroy();
+      ns.chatFrame?.destroy();
       live.fold?.destroy();
       dock.remove();
       fly.remove();

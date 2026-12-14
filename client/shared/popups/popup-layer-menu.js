@@ -315,7 +315,6 @@
     missing: ns.missing,
     place: ns.place,
     copyStyles: ns.copyStyles,
-    menuOpen: ns.menuOpen,
     panel,
     hover: ns.hover,
     menu,
@@ -324,6 +323,8 @@
     react: ns.react,
     take: ns.take,
     finish: ns.finish,
+    own: ns.own,
+    close: ns.close,
     // How long a panel can wait for its window before the layer gives up on it (one retry).
     giveUpMs: ns.MOUNT_TIMEOUT_MS * 2,
     destroy() {
