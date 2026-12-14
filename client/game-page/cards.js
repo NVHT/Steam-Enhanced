@@ -203,18 +203,6 @@
 
   const hideLabel = () => label?.removeAttribute('data-on');
 
-  // A DLC's name without its game's ("Assassin's Creed Mirage - Jinn Pack" → "Jinn Pack"), for a
-  // tile showing it over the game's art; the name whole when it doesn't start with the game's
-  const markOr = '[™®©]?';
-  function dlcShortName(title, game) {
-    const words = String(game || '').replace(/[™®©]/g, '').trim().split(/\s+/).filter(Boolean);
-    if (!words.length) return title;
-    const char = (c) => (/[\x27’]/.test(c) ? "['’]" : c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) + markOr;
-    const lead = new RegExp(`^\\s*${words.map((w) => [...w].map(char).join('')).join('\\s+')}(?=[\\s\\-–—:]|$)\\s*[-–—:]*\\s*`, 'i');
-    const rest = title.replace(lead, '');
-    return rest && rest !== title ? rest : title;
-  }
-
   /*
    * A DLC tile: its header through its copies; a DLC with no art anywhere (one not on the Store, an
    * activation key's) shows the game's own header, as the other tiles show theirs (game: { name,
@@ -276,7 +264,7 @@
 
     const name = document.createElement('span');
     name.className = 'se-dlc-name';
-    name.textContent = dlcShortName(title, game?.name);
+    name.textContent = SE.dlcName(title, game?.name);
     b.append(img, name);
 
     b.addEventListener('click', (e) => {

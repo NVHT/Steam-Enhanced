@@ -140,9 +140,21 @@
 
   const esc = (value) => String(value == null ? '' : value).replace(/[&<>\x22\x27]/g, (ch) => HTML_ENTITIES[ch]);
 
+  // A DLC's name without its game's ("Assassin's Creed Mirage - Jinn Pack" → "Jinn Pack"), for a
+  // place that shows the game already; the name whole when it doesn't start with the game's
+  const MARK_OR = '[™®©]?';
+  const dlcName = (title, game) => {
+    const words = String(game || '').replace(/[™®©]/g, '').trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return title;
+    const char = (c) => (/[\x27’]/.test(c) ? "['’]" : c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) + MARK_OR;
+    const lead = new RegExp(`^\\s*${words.map((w) => [...w].map(char).join('')).join('\\s+')}(?=[\\s\\-–—:]|$)\\s*[-–—:]*\\s*`, 'i');
+    const rest = title.replace(lead, '');
+    return rest && rest !== title ? rest : title;
+  };
+
   // Motion held still: the system's reduced motion or the theme's Motion setting
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const still = () => reducedMotion.matches || SE.settings?.get('motion') === 'reduced';
 
-  Object.assign(SE, { el, setText, icons, ago, day: dayLabel, bytes, amount, percent, initials, esc, still, t });
+  Object.assign(SE, { el, setText, icons, ago, day: dayLabel, bytes, amount, percent, initials, esc, still, dlcName, t });
 })();
