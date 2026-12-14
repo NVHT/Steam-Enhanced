@@ -731,7 +731,10 @@
       settingsButton?.remove();
       gamesButton?.remove();
       homeButton?.remove();
-      document.body?.classList.remove('se-header-actions-ready');
+      if (document.body?.classList.contains('se-header-actions-ready')) {
+        document.body.classList.remove('se-header-actions-ready');
+        dispatchEvent(new Event('se-rail'));
+      }
       return;
     }
 
@@ -762,6 +765,8 @@
     syncRailButtons();
     if (!document.body.classList.contains('se-header-actions-ready')) {
       document.body.classList.add('se-header-actions-ready');
+      // The rail is up: what places itself on it hears (client/navigation/rail-recent.js)
+      dispatchEvent(new Event('se-rail'));
     }
   }
 

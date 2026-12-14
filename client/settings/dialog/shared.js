@@ -211,15 +211,7 @@
     return found;
   };
 
-  // Your Library's played games, last played first: { store, apps } (at most count)
-  const recentGames = (count) => {
-    const store = SE.run(() => SE.global('appStore', (st) => st.allApps));
-    const apps = (SE.run(() => store.allApps) || [])
-      .filter((a) => a?.rt_last_time_played > 0 && SE.isLibraryGame(a))
-      .sort((a, b) => b.rt_last_time_played - a.rt_last_time_played)
-      .slice(0, count);
-    return { store, apps };
-  };
+  const { recentGames } = SE;
 
   // Your last played game: { appid, name, played, store } or null
   const lastGame = () => {

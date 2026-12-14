@@ -190,6 +190,12 @@
       values: [opt('off', t('Off')), opt('on', t('On'), 'options/appearance/rail-labels.css')],
     },
     {
+      // client/navigation/rail-recent.js
+      key: 'rail-recent', section: 'Rail', tab: 'Navigation', label: t('Recent games'),
+      hint: t("Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu."),
+      values: [off(), ON],
+    },
+    {
       key: 'avatar-name', section: 'Rail', tab: 'Navigation', label: t('Under avatar'),
       hint: t('Under the avatar at the foot of the rail: your name, your Steam Wallet balance (blurred until you point at it), or both.'),
       values: [

@@ -124,6 +124,7 @@
       'title-bar-search.js', 'command-center-sources.js', 'command-center.js', 'title-bar.js', 'title-bar-tips.js',
       'nav-rail.js', 'filters-panel.js',
     ]],
+    ['main', 'client/navigation/', ['rail-recent.css', 'rail-recent.js']],
     ['main', 'client/library/', [
       'library.css', 'library-home.css', 'library-covers.css', 'game-list.css', 'game-list.js',
       'game-drag.css', 'game-drag.js', 'sort-labels.js', 'open-game-menu.js', 'ready-filter.js',

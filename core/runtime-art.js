@@ -46,6 +46,16 @@
     app.visible_in_game_list !== false &&
     !(collections && run(() => collections.BIsHidden(app.appid)));
 
+  // Your Library's played games, last played first: { store, apps } (at most count)
+  const recentGames = (count) => {
+    const store = run(() => global('appStore', (st) => st.allApps));
+    const apps = (run(() => store.allApps) || [])
+      .filter((a) => a?.rt_last_time_played > 0 && isLibraryGame(a))
+      .sort((a, b) => b.rt_last_time_played - a.rt_last_time_played)
+      .slice(0, count);
+    return { store, apps };
+  };
+
   // { steam: true }: only Steam's own sources, as its cover asks for them (its custom art, the
   // cached copy, the CDN), so a copy loaded ahead is the one Steam's image finds in the cache
   const coverURLs = (app, store, { steam = false } = {}) => {
@@ -559,6 +569,7 @@
     headerURLs,
     heroURLs,
     iconURLs,
+    recentGames,
     logoURLs,
     libraryArt,
     logoSource,
