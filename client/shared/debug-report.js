@@ -96,6 +96,19 @@
   const off = settings.on(apply);
   apply();
 
+  // The errors of the page the main window shows (core/core.js), kept with the client's: the page
+  // has storage of its own. Its stack comes as one line, so it rides under a first line as a stack's
+  const offPage = MAIN
+    ? settings.pages.on('SteamEnhanced.DebugError', (args) => {
+        let error = null;
+        try {
+          error = JSON.parse(args);
+        } catch { /* not the page's report: dropped */ }
+        if (typeof error?.message !== 'string') return;
+        SE.debug.note({ message: error.message, stack: `Error\n${error.stack || ''}` }, String(error.where || ''), 'web');
+      })
+    : null;
+
   /* ---------- The report (main window) ---------- */
 
   const params = new URLSearchParams(location.search);
@@ -106,7 +119,7 @@
     const kinds = new Map();
     const seen = new Set();
     for (const owner of SE.owners?.() || [window]) {
-      const popups = run(() => owner.g_PopupManager.m_mapPopups);
+      const popups = run(() => owner.g_PopupManager?.m_mapPopups); // a window of Steam's without its popup manager
       if (!popups?.values || seen.has(popups)) continue;
       seen.add(popups);
       for (const popup of popups.values()) {
@@ -164,6 +177,7 @@
     destroy() {
       alive = false;
       off();
+      offPage?.();
       listen(false);
       SE.debug.set(false); // the next run sets it again from the setting
       if (SE.debugReport === report) delete SE.debugReport;

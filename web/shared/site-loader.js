@@ -136,6 +136,7 @@
           permanent.add(file);
         } catch (error) {
           console.error(`[Steam Enhanced] ${file} failed:`, error);
+          window.__seWebNote?.(error, file);
         }
         return null;
       })();
@@ -152,6 +153,7 @@
           destroy?.();
         } catch (error) {
           console.error(`[Steam Enhanced] ${file} destroy failed:`, error);
+          window.__seWebNote?.(error, `${file} destroy`);
         }
       });
       stopping.set(file, done);

@@ -495,7 +495,7 @@ window.__seI18n?.add(
  "Font name": "Nazwa czcionki",
  "For everyone in the chat": "Dla wszystkich na czacie",
  "For everyone in the group": "Dla wszystkich w grupie",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Na przycięcia, migotanie lub zawieszenia, które nie zgłaszają błędu: naciśnij Nagrywaj, przejdź do problemu w oknie głównym i wywołuj go, aż czas minie. Nagranie trafi do raportu.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Na drgania, migotanie lub zawieszenia, które nie dają błędu: naciśnij Nagraj, przejdź do problemu w oknie głównym i wywołuj go, aż czas minie. Strona Sklepu lub Społeczności widoczna w chwili naciśnięcia też zostanie nagrana. Nagranie trafia do raportu.",
  "Forest": "Las",
  "Formatting": "Formatowanie",
  "Forums for every game": "Fora każdej gry",

@@ -495,7 +495,7 @@ window.__seI18n?.add(
  "Font name": "Název písma",
  "For everyone in the chat": "Pro všechny v chatu",
  "For everyone in the group": "Pro všechny ve skupině",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Na trhání, blikání nebo zamrzání, které nehlásí chybu: stiskněte Nahrát, přejděte v hlavním okně k problému a vyvolávejte ho, dokud čas nevyprší. Záznam se přidá do zprávy.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Pro chvění, blikání nebo zamrzání, které nehlásí chybu: stiskněte Nahrát, přejděte k problému v hlavním okně a vyvolávejte ho, dokud čas nevyprší. Nahraje se i stránka Obchodu nebo Komunity zobrazená při stisknutí. Záznam se přidá do hlášení.",
  "Forest": "Les",
  "Formatting": "Formátování",
  "Forums for every game": "Fóra ke každé hře",

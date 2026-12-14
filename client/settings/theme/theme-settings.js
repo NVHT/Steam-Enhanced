@@ -583,7 +583,7 @@
       const text = make('div', 'se-ts-text');
       text.append(
         make('div', 'se-ts-label', t('Record')),
-        make('div', 'se-ts-hint', t('For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.')),
+        make('div', 'se-ts-hint', t('For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.')),
       );
       const start = button('se-ts-action', t('Record {n} s', { n: RECORD_S }));
       start.setAttribute('data-se-record', '');

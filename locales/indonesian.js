@@ -468,7 +468,7 @@ window.__seI18n?.add(
  "Font name": "Nama font",
  "For everyone in the chat": "Untuk semua orang di obrolan",
  "For everyone in the group": "Untuk semua orang di grup",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Untuk patah-patah, berkedip, atau macet, yang tidak memunculkan galat: tekan Rekam, buka masalahnya di jendela utama, dan picu terus sampai waktu habis. Rekamannya masuk ke laporan.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Untuk getaran, kedipan, atau macet yang tidak memunculkan galat: tekan Rekam, buka masalahnya di jendela utama, dan buat terjadi sampai waktunya habis. Halaman Toko atau Komunitas yang tampil saat Anda menekannya juga direkam. Rekamannya masuk ke laporan.",
  "Forest": "Hutan",
  "Formatting": "Pemformatan",
  "Forums for every game": "Forum untuk setiap permainan",

@@ -262,6 +262,8 @@
       values: Object.fromEntries(WEB_KEYS.filter((key) => Array.isArray(saved.values?.[key])).map((key) => [key, saved.values[key]])),
       web: Array.isArray(saved.web) ? saved.web : [],
       vars: saved.vars || null,
+      // Debug mode reaches the page too (core/core.js): its errors and Record
+      debug: get('debug-mode') === 'on',
     });
   };
 

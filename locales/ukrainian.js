@@ -495,7 +495,7 @@ window.__seI18n?.add(
  "Font name": "Назва шрифту",
  "For everyone in the chat": "Для всіх у чаті",
  "For everyone in the group": "Для всіх у групі",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Для ривків, мерехтіння чи зависань, які не дають помилок: натисніть «Запис», перейдіть до проблеми в головному вікні й викликайте її, доки не мине час. Запис потрапить у звіт.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Для посмикувань, мерехтіння чи зависань, які не дають помилки: натисніть «Записати», перейдіть до проблеми в головному вікні й викликайте її, доки не мине час. Сторінка крамниці або спільноти, відкрита в момент натискання, теж записується. Запис потрапляє до звіту.",
  "Forest": "Ліс",
  "Formatting": "Форматування",
  "Forums for every game": "Форуми для кожної гри",

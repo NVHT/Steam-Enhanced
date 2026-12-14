@@ -477,7 +477,7 @@ window.__seI18n?.add(
  "Font name": "Lettertypenaam",
  "For everyone in the chat": "Voor iedereen in de chat",
  "For everyone in the group": "Voor iedereen in de groep",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Voor haperen, flikkeren of vastlopen, die geen fout geven: druk op Opnemen, ga in het hoofdvenster naar het probleem en laat het gebeuren tot de tijd om is. De opname komt in het rapport.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Voor trillen, flikkeren of vastlopen, wat geen fout geeft: druk op Opnemen, ga naar het probleem in het hoofdvenster en laat het gebeuren tot de tijd om is. Een Winkel- of Communitypagina die openstaat als je drukt, wordt ook opgenomen. De opname komt in het rapport.",
  "Forest": "Bos",
  "Formatting": "Opmaak",
  "Forums for every game": "Forums voor elke game",

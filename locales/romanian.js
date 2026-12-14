@@ -486,7 +486,7 @@ window.__seI18n?.add(
  "Font name": "Numele fontului",
  "For everyone in the chat": "Pentru toți cei din chat",
  "For everyone in the group": "Pentru toți cei din grup",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Pentru sacadări, pâlpâiri sau blocări, care nu dau nicio eroare: apasă Înregistrează, mergi la problemă în fereastra principală și provoac-o până expiră timpul. Înregistrarea intră în raport.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Pentru sacadări, pâlpâiri sau blocări, care nu dau eroare: apasă Înregistrează, mergi la problemă în fereastra principală și provoac-o până expiră timpul. O pagină din Magazin sau Comunitate afișată când apeși este înregistrată și ea. Înregistrarea intră în raport.",
  "Forest": "Pădure",
  "Formatting": "Formatare",
  "Forums for every game": "Forumuri pentru fiecare joc",

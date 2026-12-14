@@ -477,7 +477,7 @@ window.__seI18n?.add(
  "Font name": "Fontin nimi",
  "For everyone in the chat": "Kaikille keskustelussa",
  "For everyone in the group": "Kaikille ryhmässä",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Nykimiseen, välkkymiseen tai jumiutumiseen, jotka eivät anna virhettä: paina Tallenna, mene ongelman kohtaan pääikkunassa ja toista se, kunnes aika loppuu. Tallenne liitetään raporttiin.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Nykimiseen, välkkymiseen tai jumiutumiseen, jotka eivät anna virhettä: paina Tallenna, mene ongelman kohtaan pääikkunassa ja toista sitä, kunnes aika loppuu. Myös painaessa näkyvä Kauppa- tai Yhteisö-sivu tallennetaan. Tallenne lisätään raporttiin.",
  "Forest": "Metsä",
  "Formatting": "Muotoilu",
  "Forums for every game": "Foorumit jokaiselle pelille",

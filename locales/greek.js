@@ -477,7 +477,7 @@ window.__seI18n?.add(
  "Font name": "Όνομα γραμματοσειράς",
  "For everyone in the chat": "Για όλους στη συνομιλία",
  "For everyone in the group": "Για όλους στην ομάδα",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Για τρεμοπαίξιμο, αναβοσβήσματα ή παγώματα, που δεν βγάζουν σφάλμα: πατήστε Εγγραφή, πηγαίνετε στο πρόβλημα στο κύριο παράθυρο και προκαλέστε το μέχρι να λήξει ο χρόνος. Η εγγραφή μπαίνει στην αναφορά.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Για τρεμόπαιγμα, αναβοσβήσιμο ή παγώματα, που δεν βγάζουν σφάλμα: πατήστε Εγγραφή, πηγαίνετε στο πρόβλημα στο κύριο παράθυρο και προκαλέστε το μέχρι να τελειώσει ο χρόνος. Μια σελίδα του Καταστήματος ή της Κοινότητας που εμφανίζεται όταν πατάτε καταγράφεται επίσης. Η εγγραφή μπαίνει στην αναφορά.",
  "Forest": "Δάσος",
  "Formatting": "Μορφοποίηση",
  "Forums for every game": "Φόρουμ για κάθε παιχνίδι",

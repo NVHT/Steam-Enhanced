@@ -479,7 +479,7 @@ window.__seI18n?.add(
  "Font name": "Nome del carattere",
  "For everyone in the chat": "Per tutti nella chat",
  "For everyone in the group": "Per tutti nel gruppo",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Per scatti, sfarfallii o blocchi, che non danno errori: premi Registra, vai al problema nella finestra principale e riproducilo finché il tempo non scade. La registrazione finisce nel rapporto.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Per scatti, sfarfallii o blocchi, che non generano errori: premi Registra, vai al problema nella finestra principale e fallo accadere finché il tempo non scade. Viene registrata anche una pagina del Negozio o della Comunità visibile quando premi. La registrazione finisce nel rapporto.",
  "Forest": "Foresta",
  "Formatting": "Formattazione",
  "Forums for every game": "Forum per ogni gioco",

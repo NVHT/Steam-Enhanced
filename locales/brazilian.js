@@ -479,7 +479,7 @@ window.__seI18n?.add(
  "Font name": "Nome da fonte",
  "For everyone in the chat": "Para todos no chat",
  "For everyone in the group": "Para todos no grupo",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Para travadas, piscadas ou congelamentos, que não geram erro: clique em Gravar, vá até o problema na janela principal e provoque-o até o tempo acabar. A gravação vai para o relatório.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Para tremidas, piscadas ou travamentos, que não geram erro: pressione Gravar, vá até o problema na janela principal e faça-o acontecer até o tempo acabar. Uma página da Loja ou da Comunidade aberta quando você pressiona também é gravada. A gravação vai para o relatório.",
  "Forest": "Floresta",
  "Formatting": "Formatação",
  "Forums for every game": "Fóruns de todos os jogos",

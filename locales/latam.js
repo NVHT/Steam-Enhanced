@@ -486,7 +486,7 @@ window.__seI18n?.add(
  "Font name": "Nombre de la fuente",
  "For everyone in the chat": "Para todos en el chat",
  "For everyone in the group": "Para todos en el grupo",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Para tirones, parpadeos o congelamientos, que no dan ningún error: presiona Grabar, ve al problema en la ventana principal y provócalo hasta que termine el tiempo. La grabación va en el informe.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Para tirones, parpadeos o bloqueos, que no generan errores: presiona Grabar, ve al problema en la ventana principal y haz que ocurra hasta que se acabe el tiempo. También se graba una página de la Tienda o la Comunidad que se muestre al presionar. La grabación se incluye en el informe.",
  "Forest": "Bosque",
  "Formatting": "Formato",
  "Forums for every game": "Foros para cada juego",

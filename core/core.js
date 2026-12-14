@@ -143,6 +143,51 @@
   }
 
   /*
+   * Debug mode (Theme settings › Developer), sent with the settings: the theme's errors on this
+   * page, caught (window.__seWebNote: web/shared/site-loader.js, dom.js) or uncaught from its own
+   * files, go to the client's list (client/shared/debug-report.js); Record, asked by the client,
+   * records this page too (core/debug-record.js, loaded then). The page is named by its site and
+   * kind only (a wishlist's address holds its owner's name).
+   */
+  if (!window.__seWebDebug) {
+    window.__seWebDebug = true;
+    const debugOn = () => readSettings().debug === true;
+    const themeBase = new URL('../', coreSrc).href;
+    const pageName = () => `${siteKey} ${location.pathname.split('/')[1] || 'front'}`;
+    const toClient = (message, data) => {
+      try {
+        window.SteamClient?.BrowserView?.PostMessageToParent?.(message, data);
+      } catch { /* no message channel to the client: nothing kept */ }
+    };
+    window.__seWebNote = (error, where = '') => {
+      if (!debugOn()) return;
+      console.warn('[Steam Enhanced]', where || 'caught', error);
+      const stack = String(error?.stack || '').split('\n').slice(1, 4).map((line) => line.trim().replaceAll(themeBase, '')).join(' | ');
+      toClient('SteamEnhanced.DebugError', JSON.stringify({ where: `${pageName()}${where ? `, ${where}` : ''}`, message: String(error?.message ?? error).slice(0, 300), stack }));
+    };
+    addEventListener('error', (event) => {
+      if (String(event.filename || event.error?.stack || '').includes(themeBase)) window.__seWebNote(event.error || event.message, 'uncaught');
+    });
+    addEventListener('unhandledrejection', (event) => {
+      if (String(event.reason?.stack || '').includes(themeBase)) window.__seWebNote(event.reason, 'unhandled promise');
+    });
+    addEventListener('se-client-message', (event) => {
+      if (event.detail?.message !== 'SteamEnhanced.Record' || !debugOn()) return;
+      const seconds = Math.min(Number(event.detail.args) || 0, 60);
+      if (!seconds) return;
+      const go = () => window.__seRecorder?.record(seconds, { where: pageName() }).then((text) => toClient('SteamEnhanced.RecordDone', text));
+      if (window.__seRecorder) {
+        go();
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = versionedURL('debug-record.js', read(VERSION_KEY));
+      script.addEventListener('load', go, { once: true });
+      (document.head ?? document.documentElement).append(script);
+    });
+  }
+
+  /*
    * Web pages › Sites (client/shared/settings/settings-schema.js): a Store or Community page whose
    * group is off (Front page, Game pages…: the site loader's `groups`, known once it has loaded),
    * or Support turned off, is left as Steam draws it, the theme out of the page

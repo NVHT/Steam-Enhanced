@@ -477,7 +477,7 @@ window.__seI18n?.add(
  "Font name": "Schriftname",
  "For everyone in the chat": "Für alle im Chat",
  "For everyone in the group": "Für alle in der Gruppe",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Für Ruckeln, Flackern oder Hänger, die keinen Fehler melden: Drücke Aufnehmen, geh im Hauptfenster zum Problem und löse es aus, bis die Zeit um ist. Die Aufnahme kommt in den Bericht.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Für Ruckeln, Flackern oder Hänger, die keinen Fehler auslösen: Drücke Aufnehmen, geh im Hauptfenster zum Problem und lass es auftreten, bis die Zeit um ist. Eine Shop- oder Community-Seite, die beim Drücken angezeigt wird, wird mit aufgenommen. Die Aufnahme kommt in den Bericht.",
  "Forest": "Wald",
  "Formatting": "Formatierung",
  "Forums for every game": "Foren für jedes Spiel",

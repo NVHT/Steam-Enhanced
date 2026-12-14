@@ -477,7 +477,7 @@ window.__seI18n?.add(
  "Font name": "Skriftnavn",
  "For everyone in the chat": "For alle i chatten",
  "For everyone in the group": "For alle i gruppen",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "For hakking, flimring eller frys, som ikke gir noen feil: trykk Ta opp, gå til problemet i hovedvinduet og fremkall det til tiden er ute. Opptaket kommer med i rapporten.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "For hakking, blinking eller frysing, som ikke gir feil: trykk på Ta opp, gå til problemet i hovedvinduet og få det til å skje til tiden er ute. En Butikk- eller Fellesskap-side som vises når du trykker, tas også opp. Opptaket legges i rapporten.",
  "Forest": "Skog",
  "Formatting": "Formatering",
  "Forums for every game": "Forum for alle spill",

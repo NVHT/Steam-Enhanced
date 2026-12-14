@@ -468,7 +468,7 @@ window.__seI18n?.add(
  "Font name": "フォント名",
  "For everyone in the chat": "チャットの全員に",
  "For everyone in the group": "グループの全員に",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "エラーを出さないカクつき、ちらつき、フリーズ用：「記録」を押し、メインウィンドウで問題の場所へ行き、時間が終わるまで再現してください。記録はレポートに入ります。",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "エラーの出ないカクつき、ちらつき、フリーズには：［録画］を押し、メインウィンドウで問題の箇所に移動して、時間が終わるまで再現してください。押したときに表示中のストアやコミュニティのページも録画されます。録画はレポートに含まれます。",
  "Forest": "フォレスト",
  "Formatting": "書式設定",
  "Forums for every game": "すべてのゲームのフォーラム",

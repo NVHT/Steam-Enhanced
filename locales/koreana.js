@@ -468,7 +468,7 @@ window.__seI18n?.add(
  "Font name": "글꼴 이름",
  "For everyone in the chat": "채팅의 모든 사람에게",
  "For everyone in the group": "그룹의 모든 사람에게",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "오류가 나지 않는 끊김, 깜박임, 멈춤용: 녹화를 누르고 메인 창에서 문제가 있는 곳으로 가서 시간이 끝날 때까지 재현하세요. 녹화 내용은 보고서에 들어갑니다.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "오류가 나지 않는 끊김, 깜박임, 멈춤의 경우: 녹화를 누르고 메인 창에서 문제가 있는 곳으로 가서 시간이 끝날 때까지 재현하세요. 누를 때 표시된 상점 또는 커뮤니티 페이지도 함께 녹화됩니다. 녹화는 보고서에 들어갑니다.",
  "Forest": "숲",
  "Formatting": "서식",
  "Forums for every game": "모든 게임의 포럼",

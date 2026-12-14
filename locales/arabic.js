@@ -513,7 +513,7 @@ window.__seI18n?.add(
  "Font name": "اسم الخط",
  "For everyone in the chat": "لكل من في الدردشة",
  "For everyone in the group": "لكل من في المجموعة",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "للتقطّع أو الوميض أو التجمّد، التي لا تُظهر أي خطأ: اضغط تسجيل، واذهب إلى المشكلة في النافذة الرئيسية وكرّرها حتى ينتهي الوقت. يُضاف التسجيل إلى التقرير.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "للارتجاف أو الوميض أو التجمّد، التي لا تُظهر أي خطأ: اضغط تسجيل، وانتقل إلى المشكلة في النافذة الرئيسية واجعلها تحدث حتى ينتهي الوقت. تُسجَّل أيضًا صفحة المتجر أو المجتمع المعروضة عند الضغط. يُضاف التسجيل إلى التقرير.",
  "Forest": "غابة",
  "Formatting": "التنسيق",
  "Forums for every game": "منتديات لكل لعبة",

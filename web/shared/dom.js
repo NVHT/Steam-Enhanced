@@ -459,6 +459,7 @@
         sub.callback(records);
       } catch (error) {
         console.error('[Steam Enhanced]', error);
+        window.__seWebNote?.(error);
       }
     }
   };
@@ -544,6 +545,7 @@
         fn();
       } catch (error) {
         console.error('[Steam Enhanced]', error);
+        window.__seWebNote?.(error);
       }
     }
   };
@@ -630,6 +632,7 @@
             undo.pop()();
           } catch (error) {
             console.error('[Steam Enhanced]', error);
+            window.__seWebNote?.(error);
           }
         }
       },

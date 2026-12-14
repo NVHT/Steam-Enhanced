@@ -468,7 +468,7 @@ window.__seI18n?.add(
  "Font name": "字型名稱",
  "For everyone in the chat": "給聊天中的所有人",
  "For everyone in the group": "給群組中的所有人",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "用於不會報錯的卡頓、閃爍或凍結：點擊「記錄」，在主視窗中前往問題所在處並反覆重現，直到時間結束。記錄會加入報告。",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "對於不會報錯的卡頓、閃爍或凍結：按下「錄製」，在主視窗中前往問題所在，並讓它反覆發生直到時間結束。按下時顯示的商店或社群頁面也會一併錄製。錄製內容會寫入報告。",
  "Forest": "森林",
  "Formatting": "格式",
  "Forums for every game": "每款遊戲的論壇",

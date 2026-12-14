@@ -468,7 +468,7 @@ window.__seI18n?.add(
  "Font name": "Tên phông chữ",
  "For everyone in the chat": "Cho mọi người trong cuộc trò chuyện",
  "For everyone in the group": "Cho mọi người trong nhóm",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Cho hiện tượng giật, nhấp nháy hoặc treo, vốn không báo lỗi: nhấn Ghi, đến chỗ lỗi trong cửa sổ chính và làm nó xảy ra cho đến khi hết giờ. Bản ghi sẽ có trong báo cáo.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Với hiện tượng giật, nhấp nháy hoặc treo không báo lỗi: nhấn Ghi, đến chỗ có vấn đề trong cửa sổ chính và làm nó xảy ra cho đến khi hết giờ. Trang Cửa hàng hoặc Cộng đồng đang hiển thị khi bạn nhấn cũng được ghi lại. Bản ghi được đưa vào báo cáo.",
  "Forest": "Rừng",
  "Formatting": "Định dạng",
  "Forums for every game": "Diễn đàn cho mọi trò chơi",

@@ -477,7 +477,7 @@ window.__seI18n?.add(
  "Font name": "Yazı tipi adı",
  "For everyone in the chat": "Sohbetteki herkes için",
  "For everyone in the group": "Gruptaki herkes için",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Hata vermeyen takılma, titreme veya donmalar için: Kaydet’e basın, ana pencerede soruna gidin ve süre dolana kadar onu tekrarlayın. Kayıt rapora eklenir.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Hata vermeyen takılma, titreme veya donmalar için: Kaydet'e basın, ana pencerede soruna gidin ve süre dolana kadar onu tekrarlayın. Bastığınızda gösterilen Mağaza veya Topluluk sayfası da kaydedilir. Kayıt rapora eklenir.",
  "Forest": "Orman",
  "Formatting": "Biçimlendirme",
  "Forums for every game": "Her oyun için forumlar",

@@ -486,7 +486,7 @@ window.__seI18n?.add(
  "Font name": "Nom de la police",
  "For everyone in the chat": "Pour tous les membres de la discussion",
  "For everyone in the group": "Pour tous les membres du groupe",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Pour les saccades, clignotements ou blocages, qui ne signalent aucune erreur : appuyez sur Enregistrer, allez au problème dans la fenêtre principale et reproduisez-le jusqu'à la fin du temps. L'enregistrement est joint au rapport.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Pour les saccades, clignotements ou blocages, qui ne produisent aucune erreur : appuyez sur Enregistrer, allez au problème dans la fenêtre principale et provoquez-le jusqu'à la fin du temps. Une page du Magasin ou de la Communauté affichée au moment d'appuyer est aussi enregistrée. L'enregistrement est ajouté au rapport.",
  "Forest": "Forêt",
  "Formatting": "Mise en forme",
  "Forums for every game": "Des forums pour chaque jeu",

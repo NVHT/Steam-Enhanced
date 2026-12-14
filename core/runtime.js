@@ -45,11 +45,11 @@
       localStorage.setItem(DEBUG_KEY, JSON.stringify([...kept, ...fresh].slice(-DEBUG_MAX)));
     } catch { /* storage refused or the list unreadable: this batch is dropped */ }
   };
-  const noteError = (err, where = '') => {
+  const noteError = (err, where = '', win = windowKind()) => {
     if (!debugOn) return;
     console.warn('[Steam Enhanced]', where || 'caught', err);
     const stack = String(err?.stack || '').split('\n').slice(1, 4).map((line) => line.trim()).join(' | ');
-    debugQueue.push({ at: Date.now(), win: windowKind(), where, message: scrub(err?.message ?? err), stack: scrub(stack) });
+    debugQueue.push({ at: Date.now(), win, where, message: scrub(err?.message ?? err), stack: scrub(stack) });
     // One write a second at most: an error inside an observer pass can repeat every frame
     debugTimer ||= setTimeout(flushDebug, 1000);
   };

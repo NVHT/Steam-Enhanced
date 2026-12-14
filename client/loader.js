@@ -76,6 +76,7 @@
     // The theme's settings, kept in step in every window (their stylesheets: applyOptions below)
     ['all', 'client/shared/', ['settings/settings-palette.js', 'settings/settings-schema.js', 'settings/settings.js']],
     // Theme settings › Developer: Debug mode in every window, Steam developer mode and the report (main)
+    ['main', 'core/', ['debug-record.js']],
     ['main', 'client/shared/', ['debug-record.js']],
     ['all', 'client/shared/', ['debug-report.js']],
     // The spinner (it also holds the mark), the Library wireframe (Settings' previews)

@@ -468,7 +468,7 @@ window.__seI18n?.add(
  "Font name": "ชื่อฟอนต์",
  "For everyone in the chat": "สำหรับทุกคนในแชท",
  "For everyone in the group": "สำหรับทุกคนในกลุ่ม",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "สำหรับอาการกระตุก กะพริบ หรือค้าง ซึ่งไม่แสดงข้อผิดพลาด: กดบันทึก ไปที่ปัญหาในหน้าต่างหลัก และทำให้เกิดขึ้นจนกว่าจะหมดเวลา การบันทึกจะรวมอยู่ในรายงาน",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "สำหรับอาการกระตุก กะพริบ หรือค้าง ที่ไม่แสดงข้อผิดพลาด: กดบันทึก ไปที่ปัญหาในหน้าต่างหลัก แล้วทำให้เกิดขึ้นจนหมดเวลา หน้าร้านค้าหรือชุมชนที่แสดงอยู่ตอนกดจะถูกบันทึกด้วย การบันทึกจะรวมอยู่ในรายงาน",
  "Forest": "ป่า",
  "Formatting": "การจัดรูปแบบ",
  "Forums for every game": "ฟอรัมสำหรับทุกเกม",

@@ -477,7 +477,7 @@ window.__seI18n?.add(
  "Font name": "Betűtípus neve",
  "For everyone in the chat": "A csevegés minden résztvevőjének",
  "For everyone in the group": "A csoport minden tagjának",
- "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Akadáshoz, villódzáshoz vagy fagyáshoz, amelyek nem adnak hibát: nyomd meg a Felvételt, menj a fő ablakban a hibához, és idézd elő, amíg le nem telik az idő. A felvétel a jelentésbe kerül.",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.": "Rángatáshoz, villogáshoz vagy fagyáshoz, amelyek nem adnak hibát: nyomd meg a Felvétel gombot, menj a problémához a főablakban, és idézd elő, amíg le nem telik az idő. A gomb megnyomásakor látható Áruház- vagy Közösség-oldal is felvételre kerül. A felvétel bekerül a jelentésbe.",
  "Forest": "Erdő",
  "Formatting": "Formázás",
  "Forums for every game": "Fórumok minden játékhoz",
