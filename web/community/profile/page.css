@@ -494,6 +494,9 @@ html.se-community-profile .se-profile-ids {
   flex-direction: column;
   justify-content: center;
   gap: var(--se-space-3);
+  /* Room for a label and a few characters of the value: in Steam's narrower browser view it shrank
+     until the labels broke onto two lines and the values went */
+  min-width: 150px;
 }
 
 html.se-community-profile .se-profile-chip {
@@ -511,6 +514,7 @@ html.se-community-profile .se-profile-chip {
 
 html.se-community-profile .se-profile-chip b {
   grid-area: label;
+  white-space: nowrap;
   color: var(--se-text-faint);
   font: var(--se-type-caption);
 }
@@ -727,6 +731,8 @@ html.se-community-profile a[data-se-level] .friendPlayerLevel {
 /* Under 100 the badge is a ring with an open middle: filled so the number reads over the avatar */
 html.se-community-profile a[data-se-level] .friendPlayerLevel:not([class*="lvl_"][class*="00"]) {
   background-color: var(--se-profile-card-solid);
+  /* Inside the ring: under it, the fill showed past its edge */
+  background-clip: padding-box;
 }
 
 html.se-community-profile a[data-se-level] .persona_level {
@@ -738,11 +744,15 @@ html.se-community-profile a[data-se-level] .persona_level {
 html.se-community-profile .profile_header_badgeinfo .friendPlayerLevel {
   flex: none;
   margin: 0 !important;
+  /* The number centred in the badge: a 32px line sat low inside the ring */
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 html.se-community-profile .profile_header_badgeinfo .friendPlayerLevelNum {
   color: var(--se-white) !important;
-  font: 700 var(--se-fs-sm)/32px var(--se-font) !important;
+  font: 700 var(--se-fs-sm)/1 var(--se-font) !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
 }

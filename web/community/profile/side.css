@@ -353,10 +353,14 @@ html.se-community-profile .profile_topfriends .friendPlayerLevel {
   flex: none;
   float: none !important;
   margin: 0 0 0 auto !important;
+  /* The number centred in the badge, as the mini profile does: a 32px line sat low inside the ring */
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 html.se-community-profile .profile_topfriends .friendPlayerLevelNum {
-  font: 700 var(--se-fs-xs)/32px var(--se-font) !important;
+  font: 700 var(--se-fs-xs)/1 var(--se-font) !important;
 }
 
 /* ---------- Comments ----------
