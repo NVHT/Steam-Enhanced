@@ -105,6 +105,10 @@
     attr(hint, 'data-running', running ? '' : null);
     const when = SE.ago(Number(overview.rt_last_time_played) || 0);
     setText(hint, running ? t('Running') : when ? t('Played {when}', { when }) : t('Not played yet'));
+    // Tray games: Icons (options/appearance/tray-games-icons.css) hides the words: they show on hover
+    const label = SE.settings?.get('tray-games') === 'icons' ? `${name.textContent.trim()} · ${hint.textContent}` : null;
+    attr(row, 'title', label);
+    attr(row, 'aria-label', label);
   }
 
   /* ---------- You ---------- */

@@ -152,6 +152,11 @@
       values: [opt('on', t('On')), opt('off', t('Off'), 'options/appearance/menu-hints-off.css')],
     },
     {
+      key: 'tray-games', section: 'Menus', tab: 'Appearance', label: t('Tray games'),
+      hint: t("Your recent games in the tray menu: each with its name and when you played it, or icons alone, five to a line."),
+      values: [opt('names', t('Names')), opt('icons', t('Icons'), 'options/appearance/tray-games-icons.css')],
+    },
+    {
       key: 'click-opens', section: 'Clicks and menus', tab: 'Navigation', label: t('Click opens'),
       hint: t("What a click on a rail button, Friends or Downloads opens: its page or its menu. A right-click opens the other."),
       values: [opt('page', t('Page')), opt('menu', t('Menu'))],

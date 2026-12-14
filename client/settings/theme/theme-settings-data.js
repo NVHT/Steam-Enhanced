@@ -41,7 +41,7 @@
   // Each setting's icon in its row's tile (a mask token, core/icons-*.css)
   const ICONS = {
     'theme-settings-open': 'sliders',
-    font: 'typeface', 'font-custom': 'typeface', 'game-colour': 'palette', contrast: 'contrast', 'focus-ring': 'eye', corners: 'corner', avatars: 'user', glass: 'glass', backdrop: 'photo', 'backdrop-web': 'globe', 'blur-windows': 'glass', 'see-through-tint': 'contrast', popups: 'menu-shadow', 'menu-hints': 'list', 'rail-labels': 'rail-labels',
+    font: 'typeface', 'font-custom': 'typeface', 'game-colour': 'palette', contrast: 'contrast', 'focus-ring': 'eye', corners: 'corner', avatars: 'user', glass: 'glass', backdrop: 'photo', 'backdrop-web': 'globe', 'blur-windows': 'glass', 'see-through-tint': 'contrast', popups: 'menu-shadow', 'menu-hints': 'list', 'tray-games': 'games', 'rail-labels': 'rail-labels',
     'game-art': 'photo', motion: 'motion', startup: 'startup-screen',
     spinner: 'refresh', 'game-list-width': 'view-expanded', 'dock-width': 'view-expanded', toasts: 'bell',
     'toasts-in-game': 'console', overlay: 'tv',
