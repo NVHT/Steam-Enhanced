@@ -224,7 +224,7 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="own-meta"] {
 
 /* Share, notifications and the ranking line are the owner's: Steam's Share button only shows
    on your own wishlist. */
-html.se-store-wishlist:not(#se-none) [data-se-wl="page"]:not(:has([data-se-wl="share"])) [data-se-wl="own-meta"] {
+html.se-store-wishlist:not(#se-none) [data-se-wl="page"][data-se-wl-friend] [data-se-wl="own-meta"] {
   display: none;
 }
 
@@ -329,7 +329,7 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="giftcard"] * {
 /* ---------- Main column: count and active filters ---------- */
 
 /* Steam's "300 items": read by the header's stat tile. */
-html.se-store-wishlist:not(#se-none) [data-se-wl="page"]:has([data-se-wl="own-stat"]:not([hidden])) [data-se-wl="count"] {
+html.se-store-wishlist:not(#se-none) [data-se-wl="page"][data-se-wl-counted] [data-se-wl="count"] {
   display: none;
 }
 
@@ -402,7 +402,7 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="card"] {
 }
 
 /* A friend's list has no rank column: the capsule starts the card. */
-html.se-store-wishlist:not(#se-none) [data-se-wl="card"]:not(:has([data-se-wl="handle"])) {
+html.se-store-wishlist:not(#se-none) [data-se-wl="page"][data-se-wl-friend] [data-se-wl="card"] {
   --se-wl-handle-w: 0px;
   padding-inline-start: 0;
 }
@@ -834,7 +834,7 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="cart"]::before {
   mask: var(--se-icon-cart) center / contain no-repeat;
 }
 
-html.se-store-wishlist:not(#se-none) [data-se-wl="page"]:not(:has([data-se-wl="share"])) [data-se-wl="cart"]::before {
+html.se-store-wishlist:not(#se-none) [data-se-wl="page"][data-se-wl-friend] [data-se-wl="cart"]::before {
   -webkit-mask-image: var(--se-icon-gift);
   mask-image: var(--se-icon-gift);
 }

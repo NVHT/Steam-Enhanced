@@ -1,5 +1,5 @@
 /*
- * Wishlist (/wishlist/id/<name>/, /wishlist/profiles/<steamid>/):
+ * Wishlist (/wishlist/id/<name>/, /wishlist/profiles/<steamid>/, your own at /wishlist/):
  *  - Tags Steam's React wishlist by part ([data-se-wl="<part>"]), so wishlist/page.css and the
  *    shared looks (shared/ui.css) style meaning, not hashed classes. Every hashed class the page
  *    depends on is in the maps below (the wishlist's own CSS chunks; this file is their only
@@ -39,9 +39,11 @@
   const DATE = 'data-se-wl-date';
   const ON = 'data-se-wl-on';
   // page.css keys by these (a :has() over its rules restyled the page per node inserted): an
-  // owner showing the theme's heading, and a page without Share (a friend's wishlist)
+  // owner showing the theme's heading, a page without Share (a friend's wishlist), and a page
+  // whose Items tile stands in for Steam's count
   const TITLED = 'data-se-wl-titled';
   const FRIEND = 'data-se-wl-friend';
+  const COUNTED = 'data-se-wl-counted';
   const REVIEW = 'data-se-wl-review';
   const TOP_TAGS = 8; // tags shown before "Show all" (the column's Tags section)
 
@@ -381,6 +383,8 @@
       const total = listTotal ?? page?.querySelector(SEL.count)?.textContent.match(/\d[\d,.\s]*/)?.[0].trim() ?? '';
       dom.setText(items.value, total);
       items.node.hidden = !total;
+      if (page && total) dom.mark(page, COUNTED);
+      else dom.unmark(page, COUNTED);
       syncTags();
 
       if (!options?.isConnected) return;
@@ -574,7 +578,9 @@
 
     let shareReset = 0;
     $.listen(share, 'click', async () => {
-      const copied = await dom.copy(`${location.origin}${location.pathname}`);
+      // At /wishlist/ (the Store's heart) the address names no one: the link names you
+      const own = /^\/wishlist\/?$/i.test(location.pathname) && web.parts.wishlistData?.ownId();
+      const copied = await dom.copy(own ? `${location.origin}/wishlist/profiles/${own}/` : `${location.origin}${location.pathname}`);
       if (!$.alive) return;
       dom.setText(shareLabel, copied ? t('Link copied') : t('Couldn’t copy'));
       clearTimeout(shareReset);
@@ -675,7 +681,7 @@
         node.style.removeProperty('--se-wl-menu-w');
         node.style.removeProperty('--se-wl-menu-dx');
       }
-      for (const name of [ROLE, OPT, VIEW, LAYOUT, DATE, ON, REVIEW, TITLED, FRIEND]) {
+      for (const name of [ROLE, OPT, VIEW, LAYOUT, DATE, ON, REVIEW, TITLED, FRIEND, COUNTED]) {
         for (const node of document.querySelectorAll(`[${name}]`)) node.removeAttribute(name);
       }
       for (const node of document.querySelectorAll('input[type="range"]')) node.style.removeProperty(FILL);

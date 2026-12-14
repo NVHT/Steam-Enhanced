@@ -38,7 +38,7 @@
  *               publisher's or franchise's, a game's DLC hub (/dlc/<appid>/...)
  *   agecheck/   Age check gate (/agecheck/app|sub|bundle/<id>)
  *   cart/       Shopping cart (/cart/)
- *   wishlist/   Wishlist (/wishlist/id/<name>/, /wishlist/profiles/<steamid>/)
+ *   wishlist/   Wishlist (/wishlist/id/<name>/, /wishlist/profiles/<steamid>/, your own at /wishlist/)
  *   search/     Search results (/search/)
  *   nextfest/   Steam Next Fest (/sale/nextfest/)
  *   awards/     The Steam Awards: results.* (/steamawards/2016 ...), archive.* (/steamawards/archive)
@@ -87,7 +87,7 @@
       agecheck: { test: (path) => /^\/agecheck\/(?:app|sub|bundle)\/\d+(?:\/|$)/i.test(path), root: 'se-store-agecheck' },
       cart: { test: (path) => /^\/cart\/?$/i.test(path), root: 'se-store-cart' },
       search: { test: (path) => /^\/search\/?$/i.test(path), root: 'se-store-search' },
-      wishlist: { test: (path) => /^\/wishlist\/(?:id|profiles)\/[^/]+\/?$/i.test(path), root: 'se-store-wishlist' },
+      wishlist: { test: (path) => /^\/wishlist\/(?:(?:id|profiles)\/[^/]+\/?)?$/i.test(path), root: 'se-store-wishlist' },
       nextfest: { test: (path) => /^\/sale\/nextfest\/?$/i.test(path), root: 'se-store-nextfest' },
       // Its script sets .se-store-awards itself: it measures Steam's own layout first.
       awards: { test: (path) => /^\/steamawards\/\d{4}\/?$/i.test(path), root: null },

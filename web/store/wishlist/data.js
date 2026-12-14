@@ -259,5 +259,5 @@
     };
   };
 
-  web.parts.wishlistData = { load: loadWishlist, comingSoon };
+  web.parts.wishlistData = { load: loadWishlist, comingSoon, ownId: () => pageConfig().steamid ?? null };
 })();
