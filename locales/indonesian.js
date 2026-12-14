@@ -6,6 +6,9 @@ window.__seI18n?.add(
  "+{n} more": {
   "other": "+{n} lagi"
  },
+ "+{n} to download": {
+  "other": "+{n} akan diunduh"
+ },
  "1 min": "1 mnt",
  "10 s": "10 dtk",
  "20 s": "20 dtk",
@@ -35,6 +38,9 @@ window.__seI18n?.add(
  "A notification for each new message": "Notifikasi untuk setiap pesan baru",
  "A picture of your own behind the game": "Gambar milik Anda sendiri di belakang permainan",
  "A plain background, then a fade.": "Latar belakang polos, lalu memudar masuk.",
+ "A private collection of {n} item": {
+  "other": "Koleksi pribadi berisi {n} item"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Menu tombol rel, atau kartu unduhan, terbuka saat penunjuk berhenti di atasnya.",
  "A rare achievement, just unlocked": "Prestasi langka, baru saja terbuka",
  "A toast you point at waits until the pointer leaves.": "Notifikasi yang Anda tunjuk menunggu sampai penunjuk pergi.",
@@ -178,6 +184,7 @@ window.__seI18n?.add(
  "Browser API {v}": "API Peramban {v}",
  "Browser look": "Tampilan peramban",
  "Buffer": "Buffer",
+ "Bug report": "Laporan bug",
  "Built {day}": "Dibuat {day}",
  "Bulleted list": "Daftar berpoin",
  "Bundle {id}": "Bundel {id}",
@@ -282,6 +289,7 @@ window.__seI18n?.add(
  "Controller connected": "Pengontrol terhubung",
  "Cool": "Sejuk",
  "Copied": "Disalin",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Menyalin versi tema, Steam, dan Millennium, plugin Anda, pengaturan yang Anda ubah, dan galat yang disimpan mode debug, untuk ditempel ke laporan bug. Tidak ada apa pun tentang akun, teman, atau folder Anda.",
  "Copy": "Salin",
  "Copy Steam ID": "Salin Steam ID",
  "Copy [game copy]": "Salinan",
@@ -292,6 +300,7 @@ window.__seI18n?.add(
  "Copy link": "Salin tautan",
  "Copy link to this section": "Salin tautan ke bagian ini",
  "Copy profile link": "Salin tautan profil",
+ "Copy report": "Salin laporan",
  "Copy section": "Salin bagian",
  "Copy selector": "Salin selektor",
  "Copy specs": "Salin spesifikasi",
@@ -325,6 +334,8 @@ window.__seI18n?.add(
  "Dark": "Gelap",
  "Date Added to Library": "Tanggal Ditambahkan ke Pustaka",
  "Deals across the store": "Penawaran di seluruh toko",
+ "Debug mode": "Mode debug",
+ "Debug report": "Laporan debug",
  "Deepest ink": "Tinta terdalam",
  "Default": "Bawaan",
  "Delete": "Hapus",
@@ -436,6 +447,9 @@ window.__seI18n?.add(
  "Find an emoticon": "Cari emotikon",
  "Find it in your library": "Temukan di pustaka Anda",
  "Find something new": "Temukan sesuatu yang baru",
+ "First keep your current {n} item as a collection": {
+  "other": "Simpan dulu {n} item Anda saat ini sebagai koleksi"
+ },
  "First plays": "Pertama kali dimainkan",
  "Fixed": "Tetap",
  "Focus ring": "Bingkai fokus",
@@ -450,6 +464,7 @@ window.__seI18n?.add(
  "Font name": "Nama font",
  "For everyone in the chat": "Untuk semua orang di obrolan",
  "For everyone in the group": "Untuk semua orang di grup",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Untuk patah-patah, berkedip, atau macet, yang tidak memunculkan galat: tekan Rekam, buka masalahnya di jendela utama, dan picu terus sampai waktu habis. Rekamannya masuk ke laporan.",
  "Forest": "Hutan",
  "Formatting": "Pemformatan",
  "Forums for every game": "Forum untuk setiap permainan",
@@ -650,6 +665,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Sisakan hanya rel permainan",
  "Keep panels open": "Biarkan panel tetap terbuka",
  "Keep playing": "Lanjut bermain",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Menyimpan galat yang biasanya dilewati tema tanpa suara, dan mencatatnya di konsol Steam, untuk laporan bug. Saat mati, tidak ada yang disimpan.",
  "Keeps the last {n} minutes, ready to clip": "Menyimpan {n} menit terakhir, siap dipotong",
  "Keeps your recent play, ready to clip": "Menyimpan permainan terbaru Anda, siap dipotong",
  "Keyboard": "Keyboard",
@@ -799,6 +815,9 @@ window.__seI18n?.add(
  "Nebula": "Nebula",
  "Needs an update": "Perlu pembaruan",
  "Needs attention": "Perlu perhatian",
+ "Needs {n} item": {
+  "other": "Butuh {n} item"
+ },
  "Needs {size} more": "Perlu {size} lagi",
  "Negative": "Negatif",
  "Network": "Jaringan",
@@ -867,6 +886,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Tidak ada permainan Anda yang terpasang",
  "None of your newest games is installed": "Tidak ada permainan terbaru Anda yang terpasang",
  "None of your recent games is installed": "Tidak ada permainan terkini Anda yang terpasang",
+ "Not copied": "Tidak disalin",
  "Not in a collection": "Tidak dalam koleksi",
  "Not in your library": "Tidak ada di pustaka Anda",
  "Not installed": "Belum dipasang",
@@ -889,6 +909,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Belum ada yang dipilih",
  "Nothing to show from the friends and kinds turned on": "Tidak ada yang ditampilkan dari teman dan jenis yang diaktifkan",
  "Nothing unlocked yet": "Belum ada yang terbuka",
+ "Notices": "Pemberitahuan",
  "Notification": "Notifikasi",
  "Notification settings": "Pengaturan notifikasi",
  "Notifications": "Notifikasi",
@@ -1095,10 +1116,14 @@ window.__seI18n?.add(
  "Recently played": "Baru dimainkan",
  "Recommendations": "Rekomendasi",
  "Reconnecting…": "Menghubungkan ulang…",
+ "Record": "Rekam",
  "Record gameplay in the background or on demand": "Rekam permainan di latar belakang atau sesuai permintaan",
+ "Record {n} s": "Rekam {n} dtk",
+ "Recorded": "Terekam",
  "Recording and clips": "Perekaman dan klip",
  "Recording in the background": "Merekam di latar belakang",
  "Recording when you ask": "Merekam saat Anda minta",
+ "Recording… {n} s": "Merekam… {n} dtk",
  "Redeem": "Tukarkan",
  "Redeem Wallet Code": "Tukarkan Kode Dompet",
  "Reduced": "Dikurangi",
@@ -1361,6 +1386,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam ditutup dan dibuka lagi: panggilan berakhir dan unduhan dijeda sampai Steam kembali.",
  "Steam couldn't join this group chat (error {code}).": "Steam tidak dapat bergabung ke obrolan grup ini (galat {code}).",
  "Steam creates the backup files in this folder": "Steam membuat berkas cadangan di folder ini",
+ "Steam developer mode": "Mode pengembang Steam",
  "Steam forums": "Forum Steam",
  "Steam group": "Grup Steam",
  "Steam official": "Resmi Steam",
@@ -1371,9 +1397,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam tidak akan merekam permainan Anda",
  "Steam's": "Milik Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Teman & Obrolan Steam tidak dapat ditampilkan di sini ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "Mode pengembang Steam, dan apa yang dikirim bersama laporan bug.",
  "Steam's friend activity didn't load": "Aktivitas teman Steam tidak dapat dimuat",
  "Steam's notification toasts in the theme's design.": "Notifikasi Steam dalam desain tema.",
  "Steam's notification toasts.": "Notifikasi Steam.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Fitur pengembang milik Steam sendiri: konsolnya dan entri pengembang di menunya. Mengubah pengaturan Steam, bukan tema.",
  "Steam's own wall of games, then the window at once.": "Dinding game milik Steam, lalu jendela langsung muncul.",
  "Steam's suggestions": "Saran Steam",
  "Still": "Diam",
@@ -1393,6 +1421,9 @@ window.__seI18n?.add(
  "Strong": "Kuat",
  "Strong border": "Garis tepi kuat",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "other": "Langgani bersama {n} item wajib"
+ },
  "Suggest every dismissed game again": "Sarankan lagi setiap permainan yang ditolak",
  "Suggest it again": "Sarankan lagi",
  "Summary": "Ringkasan",
@@ -1685,6 +1716,7 @@ window.__seI18n?.add(
  "Your games and what's new": "Permainan Anda dan yang baru",
  "Your games' news, as Steam's Home shows it": "Berita permainan Anda, seperti yang ditampilkan Beranda Steam",
  "Your gift inventory": "Inventaris hadiah Anda",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "Game yang terakhir Anda mainkan di ruang kosong bilah samping, di antara tombol atas dan bawahnya, sebanyak yang muat. Klik memainkan game, klik kanan membuka menunya.",
  "Your library shuffled, new each time you come back to Home": "Pustaka Anda diacak, baru setiap kali Anda kembali ke Beranda",
  "Your name and picture": "Nama dan gambar Anda",
  "Your own cover for the game": "Sampul Anda sendiri untuk permainan ini",
@@ -1857,6 +1889,9 @@ window.__seI18n?.add(
  "{n} byte": {
   "other": "{n} byte"
  },
+ "{n} change note": {
+  "other": "{n} catatan perubahan"
+ },
  "{n} change waiting": {
   "other": "{n} perubahan menunggu"
  },
@@ -1918,12 +1953,24 @@ window.__seI18n?.add(
  "{n} h": "{n} jam",
  "{n} h ago": "{n} jam lalu",
  "{n} h left": "{n} jam lagi",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "other": "{n} prestasi tersembunyi tidak ikut dicari, agar tidak ada yang terbongkar"
+ },
+ "{n} image": {
+  "other": "{n} gambar"
+ },
  "{n} in the queue": {
   "other": "{n} dalam antrean"
  },
  "{n} installed": "{n} terpasang",
+ "{n} installed · {size}": {
+  "other": "Terpasang: {n} · {size}"
+ },
  "{n} item": {
   "other": "{n} item"
+ },
+ "{n} item needs you": {
+  "other": "{n} item butuh perhatian Anda"
  },
  "{n} left": "{n} lagi",
  "{n} letter or digit": {
@@ -1981,6 +2028,12 @@ window.__seI18n?.add(
  "{n} post": {
   "other": "{n} postingan"
  },
+ "{n} rating": {
+  "other": "{n} penilaian"
+ },
+ "{n} reply": {
+  "other": "{n} balasan"
+ },
  "{n} result": {
   "other": "{n} hasil"
  },
@@ -2010,6 +2063,12 @@ window.__seI18n?.add(
  "{n} soundtrack": {
   "other": "{n} soundtrack"
  },
+ "{n} stay": {
+  "other": "{n} tetap"
+ },
+ "{n} subscriber": {
+  "other": "{n} pelanggan"
+ },
  "{n} text channel": {
   "other": "{n} saluran teks"
  },
@@ -2028,6 +2087,9 @@ window.__seI18n?.add(
  },
  "{n} update available": {
   "other": "{n} pembaruan tersedia"
+ },
+ "{n} video": {
+  "other": "{n} video"
  },
  "{n} viewer": {
   "other": "{n} penonton"
@@ -2083,7 +2145,10 @@ window.__seI18n?.add(
   "other": "{what} · dengan {n} DLC-nya"
  },
  "· by {name}": "· oleh {name}",
- "“{name}” is another collection's name: saving replaces that collection": "“{name}” adalah nama koleksi lain: menyimpan akan menggantikan koleksi itu"
+ "“{name}” is another collection's name: saving replaces that collection": "“{name}” adalah nama koleksi lain: menyimpan akan menggantikan koleksi itu",
+ "−{n} unsubscribed": {
+  "other": "−{n} berhenti berlangganan"
+ }
 },
 {
  "accessibility": "Aksesibilitas",

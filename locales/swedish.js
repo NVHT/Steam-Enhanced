@@ -7,6 +7,10 @@ window.__seI18n?.add(
   "one": "+{n} till",
   "other": "+{n} till"
  },
+ "+{n} to download": {
+  "one": "+{n} att ladda ned",
+  "other": "+{n} att ladda ned"
+ },
  "1 min": "1 min",
  "10 s": "10 s",
  "20 s": "20 s",
@@ -36,6 +40,10 @@ window.__seI18n?.add(
  "A notification for each new message": "En avisering för varje nytt meddelande",
  "A picture of your own behind the game": "En egen bild bakom spelet",
  "A plain background, then a fade.": "En enkel bakgrund, sedan en toning.",
+ "A private collection of {n} item": {
+  "one": "En privat samling med {n} objekt",
+  "other": "En privat samling med {n} objekt"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "En knappfältsknapps meny, eller nedladdningskortet, öppnas när pekaren vilar på den.",
  "A rare achievement, just unlocked": "En sällsynt prestation, nyss upplåst",
  "A toast you point at waits until the pointer leaves.": "En notis du pekar på väntar tills pekaren lämnar den.",
@@ -182,6 +190,7 @@ window.__seI18n?.add(
  "Browser API {v}": "Webbläsar-API {v}",
  "Browser look": "Webbläsarutseende",
  "Buffer": "Buffert",
+ "Bug report": "Felrapport",
  "Built {day}": "Byggd {day}",
  "Bulleted list": "Punktlista",
  "Bundle {id}": "Paket {id}",
@@ -288,6 +297,7 @@ window.__seI18n?.add(
  "Controller connected": "Handkontroll ansluten",
  "Cool": "Kall",
  "Copied": "Kopierat",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Kopierar versionerna av temat, Steam och Millennium, dina tillägg, inställningarna du ändrat och felen som felsökningsläget sparat, att klistra in i en felrapport. Inget om ditt konto, dina vänner eller mappar.",
  "Copy": "Kopiera",
  "Copy Steam ID": "Kopiera Steam-ID",
  "Copy [game copy]": "Kopia",
@@ -298,6 +308,7 @@ window.__seI18n?.add(
  "Copy link": "Kopiera länk",
  "Copy link to this section": "Kopiera länk till det här avsnittet",
  "Copy profile link": "Kopiera profillänk",
+ "Copy report": "Kopiera rapport",
  "Copy section": "Kopiera avsnitt",
  "Copy selector": "Kopiera selektor",
  "Copy specs": "Kopiera specifikationer",
@@ -331,6 +342,8 @@ window.__seI18n?.add(
  "Dark": "Mörk",
  "Date Added to Library": "Datum tillagt i biblioteket",
  "Deals across the store": "Erbjudanden i hela butiken",
+ "Debug mode": "Felsökningsläge",
+ "Debug report": "Felsökningsrapport",
  "Deepest ink": "Djupaste bläck",
  "Default": "Standard",
  "Delete": "Radera",
@@ -442,6 +455,10 @@ window.__seI18n?.add(
  "Find an emoticon": "Hitta en emoticon",
  "Find it in your library": "Hitta det i ditt bibliotek",
  "Find something new": "Hitta något nytt",
+ "First keep your current {n} item as a collection": {
+  "one": "Spara först ditt nuvarande objekt som en samling",
+  "other": "Spara först dina {n} nuvarande objekt som en samling"
+ },
  "First plays": "Första spelningar",
  "Fixed": "Fast",
  "Focus ring": "Fokusram",
@@ -456,6 +473,7 @@ window.__seI18n?.add(
  "Font name": "Typsnittsnamn",
  "For everyone in the chat": "För alla i chatten",
  "For everyone in the group": "För alla i gruppen",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "För hack, flimmer eller frysningar, som inte ger något fel: tryck på Spela in, gå till problemet i huvudfönstret och framkalla det tills tiden är slut. Inspelningen hamnar i rapporten.",
  "Forest": "Skog",
  "Formatting": "Formatering",
  "Forums for every game": "Forum för varje spel",
@@ -657,6 +675,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Behåll bara en rad med spel",
  "Keep panels open": "Håll paneler öppna",
  "Keep playing": "Fortsätt spela",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Sparar felen som temat annars tyst hoppar över och skriver dem till Steams konsol, för en felrapport. Av: inget sparas.",
  "Keeps the last {n} minutes, ready to clip": "Behåller de senaste {n} minuterna, redo att klippa",
  "Keeps your recent play, ready to clip": "Behåller ditt senaste spelande, redo att klippa",
  "Keyboard": "Tangentbord",
@@ -807,6 +826,10 @@ window.__seI18n?.add(
  "Nebula": "Nebulosa",
  "Needs an update": "Behöver en uppdatering",
  "Needs attention": "Behöver åtgärdas",
+ "Needs {n} item": {
+  "one": "Kräver {n} objekt",
+  "other": "Kräver {n} objekt"
+ },
  "Needs {size} more": "Behöver {size} till",
  "Negative": "Negativa",
  "Network": "Nätverk",
@@ -875,6 +898,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Inget av dina spel är installerat",
  "None of your newest games is installed": "Inget av dina nyaste spel är installerat",
  "None of your recent games is installed": "Inget av dina senaste spel är installerat",
+ "Not copied": "Inte kopierad",
  "Not in a collection": "Inte i någon samling",
  "Not in your library": "Inte i ditt bibliotek",
  "Not installed": "Inte installerat",
@@ -897,6 +921,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Inget valt ännu",
  "Nothing to show from the friends and kinds turned on": "Inget att visa från de påslagna vännerna och typerna",
  "Nothing unlocked yet": "Inget upplåst ännu",
+ "Notices": "Meddelanden",
  "Notification": "Avisering",
  "Notification settings": "Aviseringsinställningar",
  "Notifications": "Aviseringar",
@@ -1104,10 +1129,14 @@ window.__seI18n?.add(
  "Recently played": "Nyligen spelade",
  "Recommendations": "Rekommendationer",
  "Reconnecting…": "Återansluter …",
+ "Record": "Spela in",
  "Record gameplay in the background or on demand": "Spela in spelande i bakgrunden eller på begäran",
+ "Record {n} s": "Spela in {n} s",
+ "Recorded": "Inspelat",
  "Recording and clips": "Inspelning och klipp",
  "Recording in the background": "Spelar in i bakgrunden",
  "Recording when you ask": "Spelar in när du ber om det",
+ "Recording… {n} s": "Spelar in… {n} s",
  "Redeem": "Lös in",
  "Redeem Wallet Code": "Lös in plånbokskod",
  "Reduced": "Reducerad",
@@ -1377,6 +1406,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam stängs och öppnas igen: ett samtal avslutas och nedladdningar pausas tills det är tillbaka.",
  "Steam couldn't join this group chat (error {code}).": "Steam kunde inte gå med i den här gruppchatten (fel {code}).",
  "Steam creates the backup files in this folder": "Steam skapar säkerhetskopiorna i den här mappen",
+ "Steam developer mode": "Steams utvecklarläge",
  "Steam forums": "Steam-forum",
  "Steam group": "Steam-grupp",
  "Steam official": "Officiellt från Steam",
@@ -1387,9 +1417,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam spelar inte in dina spel",
  "Steam's": "Steams",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Steams Vänner och chatt kunde inte visas här ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "Steams utvecklarläge och vad du skickar med en felrapport.",
  "Steam's friend activity didn't load": "Vänaktiviteten från Steam kunde inte läsas in",
  "Steam's notification toasts in the theme's design.": "Steams aviseringsnotiser i temats design.",
  "Steam's notification toasts.": "Steams aviseringsnotiser.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Steams egna utvecklarfunktioner: konsolen och utvecklarposterna i menyerna. Ändrar en inställning i Steam, inte temat.",
  "Steam's own wall of games, then the window at once.": "Steams egen vägg av spel, sedan fönstret direkt.",
  "Steam's suggestions": "Steams förslag",
  "Still": "Stilla",
@@ -1409,6 +1441,10 @@ window.__seI18n?.add(
  "Strong": "Stark",
  "Strong border": "Tydlig kant",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "one": "Prenumerera med {n} nödvändigt objekt",
+  "other": "Prenumerera med {n} nödvändiga objekt"
+ },
  "Suggest every dismissed game again": "Föreslå alla avfärdade spel igen",
  "Suggest it again": "Föreslå det igen",
  "Summary": "Sammanfattning",
@@ -1702,6 +1738,7 @@ window.__seI18n?.add(
  "Your games and what's new": "Dina spel och vad som är nytt",
  "Your games' news, as Steam's Home shows it": "Nyheter om dina spel, som Steams Hem visar dem",
  "Your gift inventory": "Ditt gåvoinventarie",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "Dina senast spelade spel i sidofältets lediga plats mellan knapparna upptill och nedtill, så många som får plats. Ett klick startar spelet, ett högerklick öppnar dess meny.",
  "Your library shuffled, new each time you come back to Home": "Ditt bibliotek blandat, nytt varje gång du kommer tillbaka till Hem",
  "Your name and picture": "Ditt namn och din bild",
  "Your own cover for the game": "Ditt eget omslag för spelet",
@@ -1892,6 +1929,10 @@ window.__seI18n?.add(
   "one": "{n} byte",
   "other": "{n} byte"
  },
+ "{n} change note": {
+  "one": "{n} ändringsanteckning",
+  "other": "{n} ändringsanteckningar"
+ },
  "{n} change waiting": {
   "one": "{n} ändring väntar",
   "other": "{n} ändringar väntar"
@@ -1972,14 +2013,30 @@ window.__seI18n?.add(
  "{n} h": "{n} h",
  "{n} h ago": "för {n} h sedan",
  "{n} h left": "{n} h kvar",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "one": "{n} dold prestation är inte med i sökningen, så att inget avslöjas",
+  "other": "{n} dolda prestationer är inte med i sökningen, så att inget avslöjas"
+ },
+ "{n} image": {
+  "one": "{n} bild",
+  "other": "{n} bilder"
+ },
  "{n} in the queue": {
   "one": "{n} i kön",
   "other": "{n} i kön"
  },
  "{n} installed": "{n} installerade",
+ "{n} installed · {size}": {
+  "one": "Installerade: {n} · {size}",
+  "other": "Installerade: {n} · {size}"
+ },
  "{n} item": {
   "one": "{n} föremål",
   "other": "{n} föremål"
+ },
+ "{n} item needs you": {
+  "one": "{n} objekt behöver dig",
+  "other": "{n} objekt behöver dig"
  },
  "{n} left": "{n} kvar",
  "{n} letter or digit": {
@@ -2052,6 +2109,14 @@ window.__seI18n?.add(
   "one": "{n} inlägg",
   "other": "{n} inlägg"
  },
+ "{n} rating": {
+  "one": "{n} betyg",
+  "other": "{n} betyg"
+ },
+ "{n} reply": {
+  "one": "{n} svar",
+  "other": "{n} svar"
+ },
  "{n} result": {
   "one": "{n} resultat",
   "other": "{n} resultat"
@@ -2090,6 +2155,14 @@ window.__seI18n?.add(
   "one": "{n} soundtrack",
   "other": "{n} soundtrack"
  },
+ "{n} stay": {
+  "one": "{n} stannar",
+  "other": "{n} stannar"
+ },
+ "{n} subscriber": {
+  "one": "{n} prenumerant",
+  "other": "{n} prenumeranter"
+ },
  "{n} text channel": {
   "one": "{n} textkanal",
   "other": "{n} textkanaler"
@@ -2114,6 +2187,10 @@ window.__seI18n?.add(
  "{n} update available": {
   "one": "{n} uppdatering tillgänglig",
   "other": "{n} uppdateringar tillgängliga"
+ },
+ "{n} video": {
+  "one": "{n} video",
+  "other": "{n} videor"
  },
  "{n} viewer": {
   "one": "{n} tittare",
@@ -2176,7 +2253,11 @@ window.__seI18n?.add(
   "other": "{what} · med sina {n} DLC"
  },
  "· by {name}": "· av {name}",
- "“{name}” is another collection's name: saving replaces that collection": "”{name}” är en annan samlings namn: om du sparar ersätts den samlingen"
+ "“{name}” is another collection's name: saving replaces that collection": "”{name}” är en annan samlings namn: om du sparar ersätts den samlingen",
+ "−{n} unsubscribed": {
+  "one": "−{n} avslutade",
+  "other": "−{n} avslutade"
+ }
 },
 {
  "accessibility": "Tillgänglighet",

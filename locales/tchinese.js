@@ -6,6 +6,9 @@ window.__seI18n?.add(
  "+{n} more": {
   "other": "+{n} 個"
  },
+ "+{n} to download": {
+  "other": "+{n} 個待下載"
+ },
  "1 min": "1 分鐘",
  "10 s": "10 秒",
  "20 s": "20 秒",
@@ -35,6 +38,9 @@ window.__seI18n?.add(
  "A notification for each new message": "每則新訊息都通知",
  "A picture of your own behind the game": "在遊戲後方顯示你自己的圖片",
  "A plain background, then a fade.": "純色背景,接著淡入。",
+ "A private collection of {n} item": {
+  "other": "含 {n} 個物品的私人收藏集"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "指標停留時開啟側邊欄按鈕的選單或下載卡片。",
  "A rare achievement, just unlocked": "剛解鎖的稀有成就",
  "A toast you point at waits until the pointer leaves.": "指標指向的通知會等到指標離開才消失。",
@@ -178,6 +184,7 @@ window.__seI18n?.add(
  "Browser API {v}": "Browser API {v}",
  "Browser look": "瀏覽器外觀",
  "Buffer": "緩衝",
+ "Bug report": "錯誤回報",
  "Built {day}": "建置於 {day}",
  "Bulleted list": "項目符號清單",
  "Bundle {id}": "組合包 {id}",
@@ -282,6 +289,7 @@ window.__seI18n?.add(
  "Controller connected": "控制器已連接",
  "Cool": "冷色",
  "Copied": "已複製",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "複製佈景主題、Steam 與 Millennium 的版本、你的外掛程式、你變更過的設定，以及偵錯模式保留的錯誤，以便貼到錯誤回報中。不包含你的帳戶、好友或資料夾的任何資訊。",
  "Copy": "複製",
  "Copy Steam ID": "複製 Steam ID",
  "Copy [game copy]": "副本",
@@ -292,6 +300,7 @@ window.__seI18n?.add(
  "Copy link": "複製連結",
  "Copy link to this section": "複製此區塊的連結",
  "Copy profile link": "複製個人檔案連結",
+ "Copy report": "複製報告",
  "Copy section": "複製區塊",
  "Copy selector": "複製選擇器",
  "Copy specs": "複製規格",
@@ -325,6 +334,8 @@ window.__seI18n?.add(
  "Dark": "深色",
  "Date Added to Library": "加入收藏庫日期",
  "Deals across the store": "全商店優惠",
+ "Debug mode": "偵錯模式",
+ "Debug report": "偵錯報告",
  "Deepest ink": "最深墨色",
  "Default": "預設",
  "Delete": "刪除",
@@ -436,6 +447,9 @@ window.__seI18n?.add(
  "Find an emoticon": "尋找表情",
  "Find it in your library": "在你的收藏庫中尋找",
  "Find something new": "發現新內容",
+ "First keep your current {n} item as a collection": {
+  "other": "先將你目前的 {n} 個物品儲存為收藏集"
+ },
  "First plays": "首次遊玩",
  "Fixed": "固定",
  "Focus ring": "焦點框",
@@ -450,6 +464,7 @@ window.__seI18n?.add(
  "Font name": "字型名稱",
  "For everyone in the chat": "給聊天中的所有人",
  "For everyone in the group": "給群組中的所有人",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "用於不會報錯的卡頓、閃爍或凍結：點擊「記錄」，在主視窗中前往問題所在處並反覆重現，直到時間結束。記錄會加入報告。",
  "Forest": "森林",
  "Formatting": "格式",
  "Forums for every game": "每款遊戲的論壇",
@@ -650,6 +665,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "只保留一列遊戲",
  "Keep panels open": "保持面板開啟",
  "Keep playing": "繼續遊玩",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "保留佈景主題原本會默默略過的錯誤，並記錄到 Steam 主控台，供錯誤回報使用。關閉時不保留任何內容。",
  "Keeps the last {n} minutes, ready to clip": "保留最後 {n} 分鐘，隨時可剪輯",
  "Keeps your recent play, ready to clip": "保留你最近的遊玩過程，隨時可剪輯",
  "Keyboard": "鍵盤",
@@ -799,6 +815,9 @@ window.__seI18n?.add(
  "Nebula": "星雲",
  "Needs an update": "需要更新",
  "Needs attention": "需要注意",
+ "Needs {n} item": {
+  "other": "需要 {n} 個物品"
+ },
  "Needs {size} more": "還需要 {size}",
  "Negative": "負評",
  "Network": "網路",
@@ -867,6 +886,7 @@ window.__seI18n?.add(
  "None of your games is installed": "你的遊戲都未安裝",
  "None of your newest games is installed": "你最新的遊戲都未安裝",
  "None of your recent games is installed": "你最近的遊戲都未安裝",
+ "Not copied": "未複製",
  "Not in a collection": "不在收藏分類中",
  "Not in your library": "不在你的收藏庫中",
  "Not installed": "未安裝",
@@ -889,6 +909,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "尚未選擇任何項目",
  "Nothing to show from the friends and kinds turned on": "已開啟的好友與類型中沒有可顯示的內容",
  "Nothing unlocked yet": "尚未解鎖任何成就",
+ "Notices": "通知",
  "Notification": "通知",
  "Notification settings": "通知設定",
  "Notifications": "通知",
@@ -1095,10 +1116,14 @@ window.__seI18n?.add(
  "Recently played": "最近玩過",
  "Recommendations": "推薦",
  "Reconnecting…": "正在重新連線…",
+ "Record": "記錄",
  "Record gameplay in the background or on demand": "在背景或依需求錄製遊戲過程",
+ "Record {n} s": "記錄 {n} 秒",
+ "Recorded": "已記錄",
  "Recording and clips": "錄影與剪輯",
  "Recording in the background": "背景錄影中",
  "Recording when you ask": "依你要求時錄影",
+ "Recording… {n} s": "記錄中… {n} 秒",
  "Redeem": "兌換",
  "Redeem Wallet Code": "兌換錢包代碼",
  "Reduced": "減少",
@@ -1361,6 +1386,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam 會關閉後再次開啟：通話會結束，下載會暫停直到它恢復。",
  "Steam couldn't join this group chat (error {code}).": "Steam 無法加入此群組聊天（錯誤 {code}）。",
  "Steam creates the backup files in this folder": "Steam 會在此資料夾中建立備份檔案",
+ "Steam developer mode": "Steam 開發人員模式",
  "Steam forums": "Steam 論壇",
  "Steam group": "Steam 群組",
  "Steam official": "Steam 官方",
@@ -1371,9 +1397,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam 不會錄製你的遊戲",
  "Steam's": "Steam 的",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "無法在此顯示 Steam 的好友與聊天（{reason}）。",
+ "Steam's developer mode, and what to send with a bug report.": "Steam 的開發人員模式，以及隨錯誤回報傳送的內容。",
  "Steam's friend activity didn't load": "Steam 的好友動態未能載入",
  "Steam's notification toasts in the theme's design.": "以主題設計呈現的 Steam 通知。",
  "Steam's notification toasts.": "Steam 的通知。",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Steam 本身的開發人員功能：其主控台與選單中的開發人員項目。變更的是 Steam 的設定，而不是佈景主題。",
  "Steam's own wall of games, then the window at once.": "Steam 自己的遊戲牆,接著直接顯示視窗。",
  "Steam's suggestions": "Steam 的建議",
  "Still": "靜止",
@@ -1393,6 +1421,9 @@ window.__seI18n?.add(
  "Strong": "強",
  "Strong border": "粗邊框",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "other": "連同 {n} 個必要物品一起訂閱"
+ },
  "Suggest every dismissed game again": "再次建議所有略過的遊戲",
  "Suggest it again": "再次建議",
  "Summary": "摘要",
@@ -1685,6 +1716,7 @@ window.__seI18n?.add(
  "Your games and what's new": "你的遊戲與新消息",
  "Your games' news, as Steam's Home shows it": "你遊戲的新聞，如 Steam 首頁所顯示",
  "Your gift inventory": "你的禮物物品庫",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "在側欄上下按鈕之間的空白處顯示你最近玩過的遊戲，能放多少放多少。點擊啟動遊戲，按右鍵開啟其選單。",
  "Your library shuffled, new each time you come back to Home": "隨機排列的收藏庫，每次回到首頁都會更換",
  "Your name and picture": "你的名稱與頭像",
  "Your own cover for the game": "你為此遊戲設定的封面",
@@ -1857,6 +1889,9 @@ window.__seI18n?.add(
  "{n} byte": {
   "other": "{n} 位元組"
  },
+ "{n} change note": {
+  "other": "{n} 則更新說明"
+ },
  "{n} change waiting": {
   "other": "{n} 項變更待處理"
  },
@@ -1918,12 +1953,24 @@ window.__seI18n?.add(
  "{n} h": "{n} 小時",
  "{n} h ago": "{n} 小時前",
  "{n} h left": "剩餘 {n} 小時",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "other": "{n} 個隱藏成就未納入搜尋，以免劇透"
+ },
+ "{n} image": {
+  "other": "{n} 張圖片"
+ },
  "{n} in the queue": {
   "other": "佇列中有 {n} 個"
  },
  "{n} installed": "已安裝 {n} 個",
+ "{n} installed · {size}": {
+  "other": "已安裝 {n} 個 · {size}"
+ },
  "{n} item": {
   "other": "{n} 個項目"
+ },
+ "{n} item needs you": {
+  "other": "{n} 個物品需要處理"
  },
  "{n} left": "還剩 {n} 個",
  "{n} letter or digit": {
@@ -1981,6 +2028,12 @@ window.__seI18n?.add(
  "{n} post": {
   "other": "{n} 則貼文"
  },
+ "{n} rating": {
+  "other": "{n} 則評價"
+ },
+ "{n} reply": {
+  "other": "{n} 則回覆"
+ },
  "{n} result": {
   "other": "{n} 個結果"
  },
@@ -2010,6 +2063,12 @@ window.__seI18n?.add(
  "{n} soundtrack": {
   "other": "{n} 張原聲帶"
  },
+ "{n} stay": {
+  "other": "{n} 個保留"
+ },
+ "{n} subscriber": {
+  "other": "{n} 位訂閱者"
+ },
  "{n} text channel": {
   "other": "{n} 個文字頻道"
  },
@@ -2028,6 +2087,9 @@ window.__seI18n?.add(
  },
  "{n} update available": {
   "other": "有 {n} 個可用更新"
+ },
+ "{n} video": {
+  "other": "{n} 部影片"
  },
  "{n} viewer": {
   "other": "{n} 位觀眾"
@@ -2083,7 +2145,10 @@ window.__seI18n?.add(
   "other": "{what} · 含其 {n} 個 DLC"
  },
  "· by {name}": "· 由 {name}",
- "“{name}” is another collection's name: saving replaces that collection": "「{name}」是另一個收藏分類的名稱：儲存會取代該收藏分類"
+ "“{name}” is another collection's name: saving replaces that collection": "「{name}」是另一個收藏分類的名稱：儲存會取代該收藏分類",
+ "−{n} unsubscribed": {
+  "other": "−{n} 個取消訂閱"
+ }
 },
 {
  "accessibility": "協助工具",

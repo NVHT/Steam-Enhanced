@@ -6,6 +6,9 @@ window.__seI18n?.add(
  "+{n} more": {
   "other": "+{n}件"
  },
+ "+{n} to download": {
+  "other": "+{n} 件をダウンロード"
+ },
  "1 min": "1分",
  "10 s": "10秒",
  "20 s": "20秒",
@@ -35,6 +38,9 @@ window.__seI18n?.add(
  "A notification for each new message": "新しいメッセージごとに通知",
  "A picture of your own behind the game": "ゲームの背景に自分の画像",
  "A plain background, then a fade.": "シンプルな背景のあと、フェードで表示します。",
+ "A private collection of {n} item": {
+  "other": "{n} 件の非公開コレクション"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "レールボタンのメニューやダウンロードカードを、ポインターを置いたときに開きます。",
  "A rare achievement, just unlocked": "レアな実績を解除しました",
  "A toast you point at waits until the pointer leaves.": "ポインターを置いたトーストは、ポインターが離れるまで表示されたままになります。",
@@ -178,6 +184,7 @@ window.__seI18n?.add(
  "Browser API {v}": "Browser API {v}",
  "Browser look": "ブラウザの見た目",
  "Buffer": "バッファ",
+ "Bug report": "バグ報告",
  "Built {day}": "{day}にビルド",
  "Bulleted list": "箇条書き",
  "Bundle {id}": "バンドル {id}",
@@ -282,6 +289,7 @@ window.__seI18n?.add(
  "Controller connected": "コントローラーが接続されました",
  "Cool": "クール",
  "Copied": "コピーしました",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "テーマ、Steam、Millennium のバージョン、プラグイン、変更した設定、デバッグモードが保持したエラーをコピーし、バグ報告に貼り付けられるようにします。アカウント、フレンド、フォルダーに関する情報は含みません。",
  "Copy": "コピー",
  "Copy Steam ID": "Steam IDをコピー",
  "Copy [game copy]": "コピー",
@@ -292,6 +300,7 @@ window.__seI18n?.add(
  "Copy link": "リンクをコピー",
  "Copy link to this section": "このセクションへのリンクをコピー",
  "Copy profile link": "プロフィールのリンクをコピー",
+ "Copy report": "レポートをコピー",
  "Copy section": "セクションをコピー",
  "Copy selector": "セレクターをコピー",
  "Copy specs": "スペックをコピー",
@@ -325,6 +334,8 @@ window.__seI18n?.add(
  "Dark": "ダーク",
  "Date Added to Library": "ライブラリへの追加日",
  "Deals across the store": "ストア全体のお買い得情報",
+ "Debug mode": "デバッグモード",
+ "Debug report": "デバッグレポート",
  "Deepest ink": "最も濃いインク",
  "Default": "デフォルト",
  "Delete": "削除",
@@ -436,6 +447,9 @@ window.__seI18n?.add(
  "Find an emoticon": "エモーティコンを検索",
  "Find it in your library": "ライブラリで探す",
  "Find something new": "新しいゲームを探す",
+ "First keep your current {n} item as a collection": {
+  "other": "先に現在の {n} 件をコレクションとして保存"
+ },
  "First plays": "初プレイ",
  "Fixed": "固定",
  "Focus ring": "フォーカス枠",
@@ -450,6 +464,7 @@ window.__seI18n?.add(
  "Font name": "フォント名",
  "For everyone in the chat": "チャットの全員に",
  "For everyone in the group": "グループの全員に",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "エラーを出さないカクつき、ちらつき、フリーズ用：「記録」を押し、メインウィンドウで問題の場所へ行き、時間が終わるまで再現してください。記録はレポートに入ります。",
  "Forest": "フォレスト",
  "Formatting": "書式設定",
  "Forums for every game": "すべてのゲームのフォーラム",
@@ -650,6 +665,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "ゲームのレールだけを残す",
  "Keep panels open": "パネルを開いたままにする",
  "Keep playing": "プレイを続ける",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "テーマが通常は黙ってスキップするエラーを保持し、バグ報告用に Steam のコンソールに記録します。オフのときは何も保持しません。",
  "Keeps the last {n} minutes, ready to clip": "直近{n}分間を保持し、クリップ可能にします",
  "Keeps your recent play, ready to clip": "最近のプレイを保持し、クリップ可能にします",
  "Keyboard": "キーボード",
@@ -799,6 +815,9 @@ window.__seI18n?.add(
  "Nebula": "ネビュラ",
  "Needs an update": "アップデートが必要",
  "Needs attention": "要確認",
+ "Needs {n} item": {
+  "other": "{n} 件のアイテムが必要"
+ },
  "Needs {size} more": "あと{size}必要",
  "Negative": "不評",
  "Network": "ネットワーク",
@@ -867,6 +886,7 @@ window.__seI18n?.add(
  "None of your games is installed": "ゲームはどれもインストールされていません",
  "None of your newest games is installed": "最新のゲームはどれもインストールされていません",
  "None of your recent games is installed": "最近のゲームはどれもインストールされていません",
+ "Not copied": "コピーされませんでした",
  "Not in a collection": "コレクションに未登録",
  "Not in your library": "ライブラリにありません",
  "Not installed": "未インストール",
@@ -889,6 +909,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "まだ何も選択されていません",
  "Nothing to show from the friends and kinds turned on": "オンにしたフレンドと種類からの表示はありません",
  "Nothing unlocked yet": "まだ何も解除していません",
+ "Notices": "お知らせ",
  "Notification": "通知",
  "Notification settings": "通知設定",
  "Notifications": "通知",
@@ -1095,10 +1116,14 @@ window.__seI18n?.add(
  "Recently played": "最近プレイ",
  "Recommendations": "おすすめ",
  "Reconnecting…": "再接続しています…",
+ "Record": "記録",
  "Record gameplay in the background or on demand": "バックグラウンドまたは必要時にゲームプレイを録画",
+ "Record {n} s": "{n} 秒記録",
+ "Recorded": "記録しました",
  "Recording and clips": "録画とクリップ",
  "Recording in the background": "バックグラウンドで録画中",
  "Recording when you ask": "指示したときに録画",
+ "Recording… {n} s": "記録中… {n} 秒",
  "Redeem": "引き換え",
  "Redeem Wallet Code": "ウォレットコードを引き換える",
  "Reduced": "軽減",
@@ -1361,6 +1386,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steamが一度閉じて再び開きます：通話は終了し、ダウンロードは復帰まで一時停止します。",
  "Steam couldn't join this group chat (error {code}).": "Steamはこのグループチャットに参加できませんでした（エラー {code}）。",
  "Steam creates the backup files in this folder": "Steamはこのフォルダーにバックアップファイルを作成します",
+ "Steam developer mode": "Steam 開発者モード",
  "Steam forums": "Steamフォーラム",
  "Steam group": "Steamグループ",
  "Steam official": "Steam公式",
@@ -1371,9 +1397,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steamはゲームを録画しません",
  "Steam's": "Steam標準",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Steamのフレンド＆チャットをここに表示できませんでした（{reason}）。",
+ "Steam's developer mode, and what to send with a bug report.": "Steam の開発者モードと、バグ報告に添えるもの。",
  "Steam's friend activity didn't load": "Steam のフレンドのアクティビティを読み込めませんでした",
  "Steam's notification toasts in the theme's design.": "Steamの通知トーストをテーマのデザインで表示。",
  "Steam's notification toasts.": "Steamの通知トースト。",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Steam 自身の開発者機能：コンソールとメニュー内の開発者向け項目。テーマではなく Steam の設定を変更します。",
  "Steam's own wall of games, then the window at once.": "Steam 標準のゲームの壁のあと、すぐにウィンドウを表示します。",
  "Steam's suggestions": "Steamのおすすめ",
  "Still": "静止",
@@ -1393,6 +1421,9 @@ window.__seI18n?.add(
  "Strong": "強",
  "Strong border": "強い境界線",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "other": "必須アイテム {n} 件と一緒に購読"
+ },
  "Suggest every dismissed game again": "除外したゲームをすべて再びおすすめする",
  "Suggest it again": "再びおすすめする",
  "Summary": "概要",
@@ -1685,6 +1716,7 @@ window.__seI18n?.add(
  "Your games and what's new": "あなたのゲームと最新情報",
  "Your games' news, as Steam's Home shows it": "Steamのホームと同様に表示されるゲームのニュース",
  "Your gift inventory": "ギフトインベントリ",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "最近プレイしたゲームを、レールの上下のボタンの間の空きスペースに入るだけ表示します。クリックでゲームを起動し、右クリックでメニューを開きます。",
  "Your library shuffled, new each time you come back to Home": "ライブラリをシャッフル（ホームに戻るたびに変わります）",
  "Your name and picture": "名前と画像",
  "Your own cover for the game": "ゲームの独自カバー",
@@ -1857,6 +1889,9 @@ window.__seI18n?.add(
  "{n} byte": {
   "other": "{n}バイト"
  },
+ "{n} change note": {
+  "other": "変更履歴 {n} 件"
+ },
  "{n} change waiting": {
   "other": "{n}件の変更が保留中"
  },
@@ -1918,12 +1953,24 @@ window.__seI18n?.add(
  "{n} h": "{n}時間",
  "{n} h ago": "{n}時間前",
  "{n} h left": "残り{n}時間",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "other": "ネタバレを防ぐため、非公開の実績{n}個は検索対象外です"
+ },
+ "{n} image": {
+  "other": "画像 {n} 枚"
+ },
  "{n} in the queue": {
   "other": "キューに{n}件"
  },
  "{n} installed": "{n}件インストール済み",
+ "{n} installed · {size}": {
+  "other": "インストール済み {n} 件 · {size}"
+ },
  "{n} item": {
   "other": "{n}個のアイテム"
+ },
+ "{n} item needs you": {
+  "other": "{n} 件のアイテムに対応が必要"
  },
  "{n} left": "残り{n}",
  "{n} letter or digit": {
@@ -1981,6 +2028,12 @@ window.__seI18n?.add(
  "{n} post": {
   "other": "{n}件の投稿"
  },
+ "{n} rating": {
+  "other": "評価 {n} 件"
+ },
+ "{n} reply": {
+  "other": "返信 {n} 件"
+ },
  "{n} result": {
   "other": "{n}件の結果"
  },
@@ -2010,6 +2063,12 @@ window.__seI18n?.add(
  "{n} soundtrack": {
   "other": "{n}個のサウンドトラック"
  },
+ "{n} stay": {
+  "other": "{n} 件はそのまま"
+ },
+ "{n} subscriber": {
+  "other": "購読者 {n} 人"
+ },
  "{n} text channel": {
   "other": "{n}個のテキストチャンネル"
  },
@@ -2028,6 +2087,9 @@ window.__seI18n?.add(
  },
  "{n} update available": {
   "other": "{n}件のアップデートがあります"
+ },
+ "{n} video": {
+  "other": "動画 {n} 本"
  },
  "{n} viewer": {
   "other": "{n}人が視聴中"
@@ -2083,7 +2145,10 @@ window.__seI18n?.add(
   "other": "{what} · {n}個のDLCを含む"
  },
  "· by {name}": " · 作成者：{name}",
- "“{name}” is another collection's name: saving replaces that collection": "「{name}」は別のコレクションの名前です：保存するとそのコレクションが置き換えられます"
+ "“{name}” is another collection's name: saving replaces that collection": "「{name}」は別のコレクションの名前です：保存するとそのコレクションが置き換えられます",
+ "−{n} unsubscribed": {
+  "other": "−{n} 件の購読解除"
+ }
 },
 {
  "accessibility": "アクセシビリティ",

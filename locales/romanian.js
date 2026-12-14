@@ -8,6 +8,11 @@ window.__seI18n?.add(
   "one": "+încă {n}",
   "other": "+încă {n}"
  },
+ "+{n} to download": {
+  "few": "+{n} de descărcat",
+  "one": "+{n} de descărcat",
+  "other": "+{n} de descărcat"
+ },
  "1 min": "1 min",
  "10 s": "10 s",
  "20 s": "20 s",
@@ -37,6 +42,11 @@ window.__seI18n?.add(
  "A notification for each new message": "O notificare pentru fiecare mesaj nou",
  "A picture of your own behind the game": "O imagine proprie în spatele jocului",
  "A plain background, then a fade.": "Un fundal simplu, apoi o estompare.",
+ "A private collection of {n} item": {
+  "few": "Colecție privată, obiecte: {n}",
+  "one": "Colecție privată, obiecte: {n}",
+  "other": "Colecție privată, obiecte: {n}"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Meniul unui buton din bară sau cardul descărcărilor se deschide când indicatorul stă pe el.",
  "A rare achievement, just unlocked": "O realizare rară, abia deblocată",
  "A toast you point at waits until the pointer leaves.": "O notificare spre care indici așteaptă până pleacă indicatorul.",
@@ -186,6 +196,7 @@ window.__seI18n?.add(
  "Browser API {v}": "API browser {v}",
  "Browser look": "Aspect de browser",
  "Buffer": "Buffer",
+ "Bug report": "Raport de eroare",
  "Built {day}": "Compilat {day}",
  "Bulleted list": "Listă cu marcatori",
  "Bundle {id}": "Pachet {id}",
@@ -294,6 +305,7 @@ window.__seI18n?.add(
  "Controller connected": "Controller conectat",
  "Cool": "Rece",
  "Copied": "Copiat",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Copiază versiunile temei, Steam și Millennium, pluginurile tale, setările pe care le-ai schimbat și erorile păstrate de modul de depanare, pentru a le lipi într-un raport de eroare. Nimic despre contul, prietenii sau folderele tale.",
  "Copy": "Copiază",
  "Copy Steam ID": "Copiază ID-ul Steam",
  "Copy [game copy]": "Copie",
@@ -304,6 +316,7 @@ window.__seI18n?.add(
  "Copy link": "Copiază linkul",
  "Copy link to this section": "Copiază linkul către această secțiune",
  "Copy profile link": "Copiază linkul profilului",
+ "Copy report": "Copiază raportul",
  "Copy section": "Copiază secțiunea",
  "Copy selector": "Copiază selectorul",
  "Copy specs": "Copiază specificațiile",
@@ -337,6 +350,8 @@ window.__seI18n?.add(
  "Dark": "Întunecat",
  "Date Added to Library": "Data adăugării în bibliotecă",
  "Deals across the store": "Oferte din tot magazinul",
+ "Debug mode": "Mod de depanare",
+ "Debug report": "Raport de depanare",
  "Deepest ink": "Cerneala cea mai adâncă",
  "Default": "Implicit",
  "Delete": "Șterge",
@@ -448,6 +463,11 @@ window.__seI18n?.add(
  "Find an emoticon": "Caută un emoticon",
  "Find it in your library": "Găsește-l în biblioteca ta",
  "Find something new": "Găsește ceva nou",
+ "First keep your current {n} item as a collection": {
+  "few": "Mai întâi păstrează obiectele actuale ({n}) ca o colecție",
+  "one": "Mai întâi păstrează obiectele actuale ({n}) ca o colecție",
+  "other": "Mai întâi păstrează obiectele actuale ({n}) ca o colecție"
+ },
  "First plays": "Primele jocuri",
  "Fixed": "Fix",
  "Focus ring": "Contur de focalizare",
@@ -462,6 +482,7 @@ window.__seI18n?.add(
  "Font name": "Numele fontului",
  "For everyone in the chat": "Pentru toți cei din chat",
  "For everyone in the group": "Pentru toți cei din grup",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Pentru sacadări, pâlpâiri sau blocări, care nu dau nicio eroare: apasă Înregistrează, mergi la problemă în fereastra principală și provoac-o până expiră timpul. Înregistrarea intră în raport.",
  "Forest": "Pădure",
  "Formatting": "Formatare",
  "Forums for every game": "Forumuri pentru fiecare joc",
@@ -664,6 +685,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Păstrează doar o bară de jocuri",
  "Keep panels open": "Păstrează panourile deschise",
  "Keep playing": "Continuă să joci",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Păstrează erorile pe care tema altfel le-ar sări în tăcere și le scrie în consola Steam, pentru un raport de eroare. Dezactivat, nu se păstrează nimic.",
  "Keeps the last {n} minutes, ready to clip": "Păstrează ultimele {n} minute, gata de decupat",
  "Keeps your recent play, ready to clip": "Păstrează jocul recent, gata de decupat",
  "Keyboard": "Tastatură",
@@ -815,6 +837,11 @@ window.__seI18n?.add(
  "Nebula": "Nebuloasă",
  "Needs an update": "Necesită o actualizare",
  "Needs attention": "Necesită atenție",
+ "Needs {n} item": {
+  "few": "Obiecte necesare: {n}",
+  "one": "Obiecte necesare: {n}",
+  "other": "Obiecte necesare: {n}"
+ },
  "Needs {size} more": "Mai are nevoie de {size}",
  "Negative": "Negative",
  "Network": "Rețea",
@@ -883,6 +910,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Niciunul dintre jocurile tale nu e instalat",
  "None of your newest games is installed": "Niciunul dintre cele mai noi jocuri ale tale nu e instalat",
  "None of your recent games is installed": "Niciunul dintre jocurile tale recente nu e instalat",
+ "Not copied": "Necopiat",
  "Not in a collection": "Nu e într-o colecție",
  "Not in your library": "Nu e în biblioteca ta",
  "Not installed": "Neinstalat",
@@ -905,6 +933,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Nimic selectat încă",
  "Nothing to show from the friends and kinds turned on": "Nimic de afișat de la prietenii și tipurile activate",
  "Nothing unlocked yet": "Nimic deblocat încă",
+ "Notices": "Notificări",
  "Notification": "Notificare",
  "Notification settings": "Setări notificări",
  "Notifications": "Notificări",
@@ -1113,10 +1142,14 @@ window.__seI18n?.add(
  "Recently played": "Jucate recent",
  "Recommendations": "Recomandări",
  "Reconnecting…": "Se reconectează…",
+ "Record": "Înregistrează",
  "Record gameplay in the background or on demand": "Înregistrează jocul în fundal sau la cerere",
+ "Record {n} s": "Înregistrează {n} s",
+ "Recorded": "Înregistrat",
  "Recording and clips": "Înregistrare și clipuri",
  "Recording in the background": "Se înregistrează în fundal",
  "Recording when you ask": "Se înregistrează când ceri",
+ "Recording… {n} s": "Se înregistrează… {n} s",
  "Redeem": "Revendică",
  "Redeem Wallet Code": "Revendică un cod de portofel",
  "Reduced": "Redusă",
@@ -1393,6 +1426,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam se închide și se redeschide: un apel se încheie și descărcările se întrerup până revine.",
  "Steam couldn't join this group chat (error {code}).": "Steam nu s-a putut alătura acestui chat de grup (eroarea {code}).",
  "Steam creates the backup files in this folder": "Steam creează fișierele de backup în acest dosar",
+ "Steam developer mode": "Modul dezvoltator Steam",
  "Steam forums": "Forumuri Steam",
  "Steam group": "Grup Steam",
  "Steam official": "Oficial Steam",
@@ -1403,9 +1437,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam nu îți va înregistra jocurile",
  "Steam's": "Al Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Prieteni și chat Steam nu a putut fi afișat aici ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "Modul dezvoltator al Steam și ce să trimiți cu un raport de eroare.",
  "Steam's friend activity didn't load": "Activitatea prietenilor de pe Steam nu s-a încărcat",
  "Steam's notification toasts in the theme's design.": "Notificările Steam în designul temei.",
  "Steam's notification toasts.": "Notificările Steam.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Funcțiile de dezvoltator ale Steam: consola și opțiunile pentru dezvoltatori din meniuri. Schimbă o setare Steam, nu tema.",
  "Steam's own wall of games, then the window at once.": "Peretele de jocuri al Steam, apoi fereastra imediat.",
  "Steam's suggestions": "Sugestiile Steam",
  "Still": "Static",
@@ -1425,6 +1461,11 @@ window.__seI18n?.add(
  "Strong": "Puternic",
  "Strong border": "Chenar puternic",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "few": "Abonează-te cu obiectele necesare ({n})",
+  "one": "Abonează-te cu obiectele necesare ({n})",
+  "other": "Abonează-te cu obiectele necesare ({n})"
+ },
  "Suggest every dismissed game again": "Sugerează din nou fiecare joc respins",
  "Suggest it again": "Sugerează-l din nou",
  "Summary": "Rezumat",
@@ -1719,6 +1760,7 @@ window.__seI18n?.add(
  "Your games and what's new": "Jocurile tale și noutățile",
  "Your games' news, as Steam's Home shows it": "Știrile jocurilor tale, cum le arată Acasă din Steam",
  "Your gift inventory": "Inventarul tău de cadouri",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "Ultimele jocuri jucate, în spațiul liber al barei laterale, între butoanele de sus și de jos, câte încap. Un clic pornește jocul, un clic dreapta îi deschide meniul.",
  "Your library shuffled, new each time you come back to Home": "Biblioteca ta amestecată, nouă de fiecare dată când revii pe Acasă",
  "Your name and picture": "Numele și imaginea ta",
  "Your own cover for the game": "Coperta ta proprie pentru joc",
@@ -1927,6 +1969,11 @@ window.__seI18n?.add(
   "one": "{n} octet",
   "other": "{n} de octeți"
  },
+ "{n} change note": {
+  "few": "Note de modificări: {n}",
+  "one": "Note de modificări: {n}",
+  "other": "Note de modificări: {n}"
+ },
  "{n} change waiting": {
   "few": "{n} modificări în așteptare",
   "one": "{n} modificare în așteptare",
@@ -2026,16 +2073,36 @@ window.__seI18n?.add(
  "{n} h": "{n} h",
  "{n} h ago": "acum {n} h",
  "{n} h left": "{n} h rămase",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "few": "{n} realizări ascunse nu sunt căutate, ca să nu se dezvăluie nimic",
+  "one": "{n} realizare ascunsă nu este căutată, ca să nu se dezvăluie nimic",
+  "other": "{n} de realizări ascunse nu sunt căutate, ca să nu se dezvăluie nimic"
+ },
+ "{n} image": {
+  "few": "Imagini: {n}",
+  "one": "Imagini: {n}",
+  "other": "Imagini: {n}"
+ },
  "{n} in the queue": {
   "few": "{n} în coadă",
   "one": "{n} în coadă",
   "other": "{n} în coadă"
  },
  "{n} installed": "{n} instalate",
+ "{n} installed · {size}": {
+  "few": "Instalate: {n} · {size}",
+  "one": "Instalate: {n} · {size}",
+  "other": "Instalate: {n} · {size}"
+ },
  "{n} item": {
   "few": "{n} obiecte",
   "one": "{n} obiect",
   "other": "{n} de obiecte"
+ },
+ "{n} item needs you": {
+  "few": "Necesită atenție: {n}",
+  "one": "Necesită atenție: {n}",
+  "other": "Necesită atenție: {n}"
  },
  "{n} left": "mai sunt {n}",
  "{n} letter or digit": {
@@ -2123,6 +2190,16 @@ window.__seI18n?.add(
   "one": "{n} postare",
   "other": "{n} de postări"
  },
+ "{n} rating": {
+  "few": "Evaluări: {n}",
+  "one": "Evaluări: {n}",
+  "other": "Evaluări: {n}"
+ },
+ "{n} reply": {
+  "few": "{n} răspunsuri",
+  "one": "{n} răspuns",
+  "other": "{n} de răspunsuri"
+ },
  "{n} result": {
   "few": "{n} rezultate",
   "one": "{n} rezultat",
@@ -2170,6 +2247,16 @@ window.__seI18n?.add(
   "one": "{n} coloană sonoră",
   "other": "{n} de coloane sonore"
  },
+ "{n} stay": {
+  "few": "Rămân: {n}",
+  "one": "Rămân: {n}",
+  "other": "Rămân: {n}"
+ },
+ "{n} subscriber": {
+  "few": "Abonați: {n}",
+  "one": "Abonați: {n}",
+  "other": "Abonați: {n}"
+ },
  "{n} text channel": {
   "few": "{n} canale text",
   "one": "{n} canal text",
@@ -2200,6 +2287,11 @@ window.__seI18n?.add(
   "few": "{n} actualizări disponibile",
   "one": "{n} actualizare disponibilă",
   "other": "{n} de actualizări disponibile"
+ },
+ "{n} video": {
+  "few": "Videoclipuri: {n}",
+  "one": "Videoclipuri: {n}",
+  "other": "Videoclipuri: {n}"
  },
  "{n} viewer": {
   "few": "{n} spectatori",
@@ -2269,7 +2361,12 @@ window.__seI18n?.add(
   "other": "{what} · cu cele {n} de DLC-uri"
  },
  "· by {name}": "· de {name}",
- "“{name}” is another collection's name: saving replaces that collection": "„{name}” e numele altei colecții: salvarea înlocuiește acea colecție"
+ "“{name}” is another collection's name: saving replaces that collection": "„{name}” e numele altei colecții: salvarea înlocuiește acea colecție",
+ "−{n} unsubscribed": {
+  "few": "Dezabonate: −{n}",
+  "one": "Dezabonate: −{n}",
+  "other": "Dezabonate: −{n}"
+ }
 },
 {
  "accessibility": "Accesibilitate",

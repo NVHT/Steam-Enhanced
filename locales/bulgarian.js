@@ -7,6 +7,10 @@ window.__seI18n?.add(
   "one": "+{n} още",
   "other": "+{n} още"
  },
+ "+{n} to download": {
+  "one": "За изтегляне: +{n}",
+  "other": "За изтегляне: +{n}"
+ },
  "1 min": "1 мин",
  "10 s": "10 с",
  "20 s": "20 с",
@@ -36,6 +40,10 @@ window.__seI18n?.add(
  "A notification for each new message": "Известие за всяко ново съобщение",
  "A picture of your own behind the game": "Ваша собствена картинка зад играта",
  "A plain background, then a fade.": "Обикновен фон, после плавна поява.",
+ "A private collection of {n} item": {
+  "one": "Частна колекция, предмети: {n}",
+  "other": "Частна колекция, предмети: {n}"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Менюто на бутон от лентата или картата с изтегляния се отваря, когато показалецът спре върху тях.",
  "A rare achievement, just unlocked": "Рядко постижение, току-що отключено",
  "A toast you point at waits until the pointer leaves.": "Известие, което посочите, изчаква, докато показалецът се отмести.",
@@ -182,6 +190,7 @@ window.__seI18n?.add(
  "Browser API {v}": "API на браузъра {v}",
  "Browser look": "Като в браузър",
  "Buffer": "Буфер",
+ "Bug report": "Доклад за грешка",
  "Built {day}": "Компилирано {day}",
  "Bulleted list": "Списък с точки",
  "Bundle {id}": "Пакет {id}",
@@ -288,6 +297,7 @@ window.__seI18n?.add(
  "Controller connected": "Контролерът е свързан",
  "Cool": "Хладно",
  "Copied": "Копирано",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Копира версиите на темата, Steam и Millennium, вашите добавки, променените настройки и грешките, запазени от режима за отстраняване на грешки, за поставяне в доклад за грешка. Нищо за вашия акаунт, приятели или папки.",
  "Copy": "Копирай",
  "Copy Steam ID": "Копирай Steam ID",
  "Copy [game copy]": "Копие",
@@ -298,6 +308,7 @@ window.__seI18n?.add(
  "Copy link": "Копирай връзката",
  "Copy link to this section": "Копирай връзка към този раздел",
  "Copy profile link": "Копирай връзката към профила",
+ "Copy report": "Копиране на доклада",
  "Copy section": "Копирай раздела",
  "Copy selector": "Копирай селектора",
  "Copy specs": "Копирай спецификациите",
@@ -331,6 +342,8 @@ window.__seI18n?.add(
  "Dark": "Тъмно",
  "Date Added to Library": "Дата на добавяне в библиотеката",
  "Deals across the store": "Оферти в целия магазин",
+ "Debug mode": "Режим за отстраняване на грешки",
+ "Debug report": "Доклад за отстраняване на грешки",
  "Deepest ink": "Най-дълбоко мастило",
  "Default": "По подразбиране",
  "Delete": "Изтрий",
@@ -442,6 +455,10 @@ window.__seI18n?.add(
  "Find an emoticon": "Търсене на емотикона",
  "Find it in your library": "Намерете го в библиотеката си",
  "Find something new": "Открийте нещо ново",
+ "First keep your current {n} item as a collection": {
+  "one": "Първо запазване на текущите предмети ({n}) като колекция",
+  "other": "Първо запазване на текущите предмети ({n}) като колекция"
+ },
  "First plays": "Първи игри",
  "Fixed": "Фиксирано",
  "Focus ring": "Рамка на фокуса",
@@ -456,6 +473,7 @@ window.__seI18n?.add(
  "Font name": "Име на шрифта",
  "For everyone in the chat": "За всички в чата",
  "For everyone in the group": "За всички в групата",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "За накъсване, премигване или замръзване, които не дават грешка: натиснете Запис, отидете до проблема в главния прозорец и го предизвиквайте, докато времето изтече. Записът влиза в доклада.",
  "Forest": "Гора",
  "Formatting": "Форматиране",
  "Forums for every game": "Форуми за всяка игра",
@@ -657,6 +675,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Само лента с игри",
  "Keep panels open": "Панелите да остават отворени",
  "Keep playing": "Продължете да играете",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Запазва грешките, които темата иначе тихо би пропуснала, и ги записва в конзолата на Steam, за доклад за грешка. Изключен: нищо не се запазва.",
  "Keeps the last {n} minutes, ready to clip": "Пази последните {n} минути, готови за изрязване",
  "Keeps your recent play, ready to clip": "Пази последната ви игра, готова за изрязване",
  "Keyboard": "Клавиатура",
@@ -807,6 +826,10 @@ window.__seI18n?.add(
  "Nebula": "Мъглявина",
  "Needs an update": "Нуждае се от обновление",
  "Needs attention": "Изисква внимание",
+ "Needs {n} item": {
+  "one": "Нужни предмети: {n}",
+  "other": "Нужни предмети: {n}"
+ },
  "Needs {size} more": "Нужни са още {size}",
  "Negative": "Отрицателни",
  "Network": "Мрежа",
@@ -875,6 +898,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Никоя от игрите ви не е инсталирана",
  "None of your newest games is installed": "Никоя от най-новите ви игри не е инсталирана",
  "None of your recent games is installed": "Никоя от скорошните ви игри не е инсталирана",
+ "Not copied": "Не е копирано",
  "Not in a collection": "Не е в колекция",
  "Not in your library": "Не е в библиотеката ви",
  "Not installed": "Не е инсталирана",
@@ -897,6 +921,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Още нищо не е избрано",
  "Nothing to show from the friends and kinds turned on": "Нищо за показване от включените приятели и видове",
  "Nothing unlocked yet": "Още нищо не е отключено",
+ "Notices": "Известия",
  "Notification": "Известие",
  "Notification settings": "Настройки на известията",
  "Notifications": "Известия",
@@ -1104,10 +1129,14 @@ window.__seI18n?.add(
  "Recently played": "Наскоро играни",
  "Recommendations": "Препоръки",
  "Reconnecting…": "Повторно свързване…",
+ "Record": "Запис",
  "Record gameplay in the background or on demand": "Записвайте игра на заден план или при поискване",
+ "Record {n} s": "Запис {n} с",
+ "Recorded": "Записано",
  "Recording and clips": "Записване и клипове",
  "Recording in the background": "Записване на заден план",
  "Recording when you ask": "Записване при поискване",
+ "Recording… {n} s": "Запис… {n} с",
  "Redeem": "Осребри",
  "Redeem Wallet Code": "Осребряване на код за портфейл",
  "Reduced": "Намалено",
@@ -1377,6 +1406,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam се затваря и отваря отново: разговорът приключва, а изтеглянията са на пауза, докато не се върне.",
  "Steam couldn't join this group chat (error {code}).": "Steam не успя да се присъедини към този групов чат (грешка {code}).",
  "Steam creates the backup files in this folder": "Steam създава файловете на резервното копие в тази папка",
+ "Steam developer mode": "Режим за разработчици на Steam",
  "Steam forums": "Форуми на Steam",
  "Steam group": "Група в Steam",
  "Steam official": "Официално от Steam",
@@ -1387,9 +1417,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam няма да записва игрите ви",
  "Steam's": "На Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "„Приятели и чат“ на Steam не можа да се покаже тук ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "Режимът за разработчици на Steam и какво да изпратите с доклад за грешка.",
  "Steam's friend activity didn't load": "Активността на приятелите в Steam не се зареди",
  "Steam's notification toasts in the theme's design.": "Известията на Steam в дизайна на темата.",
  "Steam's notification toasts.": "Известията на Steam.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Собствените функции за разработчици на Steam: конзолата и елементите за разработчици в менютата. Променя настройка на Steam, не темата.",
  "Steam's own wall of games, then the window at once.": "Стената с игри на Steam, после прозорецът веднага.",
  "Steam's suggestions": "Предложенията на Steam",
  "Still": "Неподвижно",
@@ -1409,6 +1441,10 @@ window.__seI18n?.add(
  "Strong": "Силно",
  "Strong border": "Плътна рамка",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "one": "Абониране с нужните предмети ({n})",
+  "other": "Абониране с нужните предмети ({n})"
+ },
  "Suggest every dismissed game again": "Предлагай отново всички отхвърлени игри",
  "Suggest it again": "Предлагай я отново",
  "Summary": "Резюме",
@@ -1702,6 +1738,7 @@ window.__seI18n?.add(
  "Your games and what's new": "Вашите игри и какво ново",
  "Your games' news, as Steam's Home shows it": "Новините за игрите ви, както ги показва Начало на Steam",
  "Your gift inventory": "Инвентарът ви с подаръци",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "Последно играните ви игри в свободното място на страничната лента, между горните и долните ѝ бутони, колкото се съберат. Щракване стартира играта, десен бутон отваря менюто ѝ.",
  "Your library shuffled, new each time you come back to Home": "Библиотеката ви, разбъркана наново всеки път, когато се връщате в Начало",
  "Your name and picture": "Името и снимката ви",
  "Your own cover for the game": "Ваша собствена обложка за играта",
@@ -1892,6 +1929,10 @@ window.__seI18n?.add(
   "one": "{n} байт",
   "other": "{n} байта"
  },
+ "{n} change note": {
+  "one": "Бележки за промени: {n}",
+  "other": "Бележки за промени: {n}"
+ },
  "{n} change waiting": {
   "one": "{n} промяна чака",
   "other": "{n} промени чакат"
@@ -1972,14 +2013,30 @@ window.__seI18n?.add(
  "{n} h": "{n} ч",
  "{n} h ago": "преди {n} ч",
  "{n} h left": "остават {n} ч",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "one": "{n} скрито постижение не се търси, за да не се издаде нищо",
+  "other": "{n} скрити постижения не се търсят, за да не се издаде нищо"
+ },
+ "{n} image": {
+  "one": "Изображения: {n}",
+  "other": "Изображения: {n}"
+ },
  "{n} in the queue": {
   "one": "{n} в опашката",
   "other": "{n} в опашката"
  },
  "{n} installed": "{n} инсталирани",
+ "{n} installed · {size}": {
+  "one": "Инсталирани: {n} · {size}",
+  "other": "Инсталирани: {n} · {size}"
+ },
  "{n} item": {
   "one": "{n} предмет",
   "other": "{n} предмета"
+ },
+ "{n} item needs you": {
+  "one": "Изискват внимание: {n}",
+  "other": "Изискват внимание: {n}"
  },
  "{n} left": "остават {n}",
  "{n} letter or digit": {
@@ -2052,6 +2109,14 @@ window.__seI18n?.add(
   "one": "{n} публикация",
   "other": "{n} публикации"
  },
+ "{n} rating": {
+  "one": "Оценки: {n}",
+  "other": "Оценки: {n}"
+ },
+ "{n} reply": {
+  "one": "{n} отговор",
+  "other": "{n} отговора"
+ },
  "{n} result": {
   "one": "{n} резултат",
   "other": "{n} резултата"
@@ -2090,6 +2155,14 @@ window.__seI18n?.add(
   "one": "{n} саундтрак",
   "other": "{n} саундтрака"
  },
+ "{n} stay": {
+  "one": "Остават: {n}",
+  "other": "Остават: {n}"
+ },
+ "{n} subscriber": {
+  "one": "Абонати: {n}",
+  "other": "Абонати: {n}"
+ },
  "{n} text channel": {
   "one": "{n} текстов канал",
   "other": "{n} текстови канала"
@@ -2114,6 +2187,10 @@ window.__seI18n?.add(
  "{n} update available": {
   "one": "{n} налично обновление",
   "other": "{n} налични обновления"
+ },
+ "{n} video": {
+  "one": "Видеоклипове: {n}",
+  "other": "Видеоклипове: {n}"
  },
  "{n} viewer": {
   "one": "{n} зрител",
@@ -2176,7 +2253,11 @@ window.__seI18n?.add(
   "other": "{what} · с {n} DLC"
  },
  "· by {name}": "· от {name}",
- "“{name}” is another collection's name: saving replaces that collection": "„{name}“ е името на друга колекция: запазването ще замени тази колекция"
+ "“{name}” is another collection's name: saving replaces that collection": "„{name}“ е името на друга колекция: запазването ще замени тази колекция",
+ "−{n} unsubscribed": {
+  "one": "Прекратени: −{n}",
+  "other": "Прекратени: −{n}"
+ }
 },
 {
  "accessibility": "Достъпност",

@@ -7,6 +7,10 @@ window.__seI18n?.add(
   "one": "+{n} daha",
   "other": "+{n} daha"
  },
+ "+{n} to download": {
+  "one": "+{n} indirilecek",
+  "other": "+{n} indirilecek"
+ },
  "1 min": "1 dk",
  "10 s": "10 sn",
  "20 s": "20 sn",
@@ -36,6 +40,10 @@ window.__seI18n?.add(
  "A notification for each new message": "Her yeni mesaj için bir bildirim",
  "A picture of your own behind the game": "Oyunun arkasında kendi resmin",
  "A plain background, then a fade.": "Sade bir arka plan, ardından yumuşak bir geçiş.",
+ "A private collection of {n} item": {
+  "one": "{n} öğelik özel koleksiyon",
+  "other": "{n} öğelik özel koleksiyon"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Bir şerit düğmesinin menüsü veya indirmeler kartı, işaretçi üzerinde durunca açılır.",
  "A rare achievement, just unlocked": "Nadir bir başarım, az önce açıldı",
  "A toast you point at waits until the pointer leaves.": "Üzerine geldiğin bildirim, işaretçi ayrılana kadar bekler.",
@@ -182,6 +190,7 @@ window.__seI18n?.add(
  "Browser API {v}": "Tarayıcı API {v}",
  "Browser look": "Tarayıcı görünümü",
  "Buffer": "Arabellek",
+ "Bug report": "Hata raporu",
  "Built {day}": "Derlenme: {day}",
  "Bulleted list": "Madde işaretli liste",
  "Bundle {id}": "Paket {id}",
@@ -288,6 +297,7 @@ window.__seI18n?.add(
  "Controller connected": "Oyun kumandası bağlandı",
  "Cool": "Soğuk",
  "Copied": "Kopyalandı",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Tema, Steam ve Millennium sürümlerini, eklentilerinizi, değiştirdiğiniz ayarları ve hata ayıklama modunun sakladığı hataları bir hata raporuna yapıştırmak için kopyalar. Hesabınız, arkadaşlarınız veya klasörleriniz hakkında hiçbir şey içermez.",
  "Copy": "Kopyala",
  "Copy Steam ID": "Steam ID'yi kopyala",
  "Copy [game copy]": "Kopya",
@@ -298,6 +308,7 @@ window.__seI18n?.add(
  "Copy link": "Bağlantıyı kopyala",
  "Copy link to this section": "Bu bölümün bağlantısını kopyala",
  "Copy profile link": "Profil bağlantısını kopyala",
+ "Copy report": "Raporu kopyala",
  "Copy section": "Bölümü kopyala",
  "Copy selector": "Seçiciyi kopyala",
  "Copy specs": "Özellikleri kopyala",
@@ -331,6 +342,8 @@ window.__seI18n?.add(
  "Dark": "Koyu",
  "Date Added to Library": "Kütüphaneye Eklenme Tarihi",
  "Deals across the store": "Mağazadaki fırsatlar",
+ "Debug mode": "Hata ayıklama modu",
+ "Debug report": "Hata ayıklama raporu",
  "Deepest ink": "En koyu mürekkep",
  "Default": "Varsayılan",
  "Delete": "Sil",
@@ -442,6 +455,10 @@ window.__seI18n?.add(
  "Find an emoticon": "İfade ara",
  "Find it in your library": "Kütüphanende bul",
  "Find something new": "Yeni bir şey keşfet",
+ "First keep your current {n} item as a collection": {
+  "one": "Önce mevcut {n} öğeni koleksiyon olarak sakla",
+  "other": "Önce mevcut {n} öğeni koleksiyon olarak sakla"
+ },
  "First plays": "İlk oynanışlar",
  "Fixed": "Sabit",
  "Focus ring": "Odak çerçevesi",
@@ -456,6 +473,7 @@ window.__seI18n?.add(
  "Font name": "Yazı tipi adı",
  "For everyone in the chat": "Sohbetteki herkes için",
  "For everyone in the group": "Gruptaki herkes için",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Hata vermeyen takılma, titreme veya donmalar için: Kaydet’e basın, ana pencerede soruna gidin ve süre dolana kadar onu tekrarlayın. Kayıt rapora eklenir.",
  "Forest": "Orman",
  "Formatting": "Biçimlendirme",
  "Forums for every game": "Her oyun için forumlar",
@@ -657,6 +675,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Yalnızca bir oyun şeridi bırak",
  "Keep panels open": "Panelleri açık tut",
  "Keep playing": "Oynamaya devam et",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Temanın normalde sessizce atlayacağı hataları saklar ve bir hata raporu için Steam konsoluna yazar. Kapalıyken hiçbir şey saklanmaz.",
  "Keeps the last {n} minutes, ready to clip": "Son {n} dakikayı klip yapmaya hazır tutar",
  "Keeps your recent play, ready to clip": "Son oynanışını klip yapmaya hazır tutar",
  "Keyboard": "Klavye",
@@ -807,6 +826,10 @@ window.__seI18n?.add(
  "Nebula": "Bulutsu",
  "Needs an update": "Güncelleme gerekiyor",
  "Needs attention": "İlgilenilmesi gerekiyor",
+ "Needs {n} item": {
+  "one": "{n} öğe gerekli",
+  "other": "{n} öğe gerekli"
+ },
  "Needs {size} more": "{size} daha gerekiyor",
  "Negative": "Olumsuz",
  "Network": "Ağ",
@@ -875,6 +898,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Oyunlarının hiçbiri yüklü değil",
  "None of your newest games is installed": "En yeni oyunlarının hiçbiri yüklü değil",
  "None of your recent games is installed": "Son oyunlarının hiçbiri yüklü değil",
+ "Not copied": "Kopyalanmadı",
  "Not in a collection": "Bir koleksiyonda değil",
  "Not in your library": "Kütüphanende değil",
  "Not installed": "Yüklü değil",
@@ -897,6 +921,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Henüz bir şey seçilmedi",
  "Nothing to show from the friends and kinds turned on": "Açık arkadaşlar ve türlerden gösterilecek bir şey yok",
  "Nothing unlocked yet": "Henüz açılan bir şey yok",
+ "Notices": "Bildirimler",
  "Notification": "Bildirim",
  "Notification settings": "Bildirim ayarları",
  "Notifications": "Bildirimler",
@@ -1104,10 +1129,14 @@ window.__seI18n?.add(
  "Recently played": "Son oynananlar",
  "Recommendations": "Öneriler",
  "Reconnecting…": "Yeniden bağlanılıyor…",
+ "Record": "Kaydet",
  "Record gameplay in the background or on demand": "Oynanışı arka planda veya isteğe bağlı kaydet",
+ "Record {n} s": "{n} sn kaydet",
+ "Recorded": "Kaydedildi",
  "Recording and clips": "Kayıt ve klipler",
  "Recording in the background": "Arka planda kaydediliyor",
  "Recording when you ask": "İstediğinde kaydediliyor",
+ "Recording… {n} s": "Kaydediliyor… {n} sn",
  "Redeem": "Kullan",
  "Redeem Wallet Code": "Cüzdan Kodu Kullan",
  "Reduced": "Azaltılmış",
@@ -1377,6 +1406,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam kapanıp yeniden açılır: arama sona erer ve indirmeler Steam geri gelene kadar duraklar.",
  "Steam couldn't join this group chat (error {code}).": "Steam bu grup sohbetine katılamadı (hata {code}).",
  "Steam creates the backup files in this folder": "Steam yedek dosyalarını bu klasörde oluşturur",
+ "Steam developer mode": "Steam geliştirici modu",
  "Steam forums": "Steam forumları",
  "Steam group": "Steam grubu",
  "Steam official": "Steam resmi",
@@ -1387,9 +1417,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam oyunlarını kaydetmez",
  "Steam's": "Steam'inki",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Steam'in Arkadaşlar ve Sohbet'i burada gösterilemedi ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "Steam’in geliştirici modu ve bir hata raporuyla ne gönderileceği.",
  "Steam's friend activity didn't load": "Steam'deki arkadaş etkinliği yüklenemedi",
  "Steam's notification toasts in the theme's design.": "Steam'in bildirimleri temanın tasarımında.",
  "Steam's notification toasts.": "Steam'in bildirimleri.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Steam’in kendi geliştirici özellikleri: konsolu ve menülerindeki geliştirici öğeleri. Temayı değil, Steam’in ayarını değiştirir.",
  "Steam's own wall of games, then the window at once.": "Steam'in kendi oyun duvarı, ardından hemen pencere.",
  "Steam's suggestions": "Steam'in önerileri",
  "Still": "Durgun",
@@ -1409,6 +1441,10 @@ window.__seI18n?.add(
  "Strong": "Güçlü",
  "Strong border": "Güçlü kenarlık",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "one": "{n} gerekli öğeyle abone ol",
+  "other": "{n} gerekli öğeyle abone ol"
+ },
  "Suggest every dismissed game again": "Kapatılan tüm oyunları yeniden öner",
  "Suggest it again": "Yeniden öner",
  "Summary": "Özet",
@@ -1702,6 +1738,7 @@ window.__seI18n?.add(
  "Your games and what's new": "Oyunların ve yenilikler",
  "Your games' news, as Steam's Home shows it": "Oyunlarının haberleri, Steam'in Ana Sayfası'nın gösterdiği gibi",
  "Your gift inventory": "Hediye envanterin",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "Son oynadığınız oyunlar, kenar çubuğunun üst ve alt düğmeleri arasındaki boş alanda, sığdığı kadar. Tıklama oyunu başlatır, sağ tıklama menüsünü açar.",
  "Your library shuffled, new each time you come back to Home": "Kütüphanen karıştırılmış, Ana Sayfa'ya her dönüşünde yeni",
  "Your name and picture": "Adın ve resmin",
  "Your own cover for the game": "Oyun için kendi kapağın",
@@ -1892,6 +1929,10 @@ window.__seI18n?.add(
   "one": "{n} bayt",
   "other": "{n} bayt"
  },
+ "{n} change note": {
+  "one": "{n} değişiklik notu",
+  "other": "{n} değişiklik notu"
+ },
  "{n} change waiting": {
   "one": "{n} değişiklik bekliyor",
   "other": "{n} değişiklik bekliyor"
@@ -1972,14 +2013,30 @@ window.__seI18n?.add(
  "{n} h": "{n} sa",
  "{n} h ago": "{n} sa önce",
  "{n} h left": "{n} sa kaldı",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "one": "Hiçbir şey açığa çıkmasın diye {n} gizli başarım aranmıyor",
+  "other": "Hiçbir şey açığa çıkmasın diye {n} gizli başarım aranmıyor"
+ },
+ "{n} image": {
+  "one": "{n} görsel",
+  "other": "{n} görsel"
+ },
  "{n} in the queue": {
   "one": "Sırada {n}",
   "other": "Sırada {n}"
  },
  "{n} installed": "{n} yüklü",
+ "{n} installed · {size}": {
+  "one": "Yüklü: {n} · {size}",
+  "other": "Yüklü: {n} · {size}"
+ },
  "{n} item": {
   "one": "{n} öge",
   "other": "{n} öge"
+ },
+ "{n} item needs you": {
+  "one": "{n} öğe ilgini bekliyor",
+  "other": "{n} öğe ilgini bekliyor"
  },
  "{n} left": "{n} kaldı",
  "{n} letter or digit": {
@@ -2052,6 +2109,14 @@ window.__seI18n?.add(
   "one": "{n} gönderi",
   "other": "{n} gönderi"
  },
+ "{n} rating": {
+  "one": "{n} değerlendirme",
+  "other": "{n} değerlendirme"
+ },
+ "{n} reply": {
+  "one": "{n} yanıt",
+  "other": "{n} yanıt"
+ },
  "{n} result": {
   "one": "{n} sonuç",
   "other": "{n} sonuç"
@@ -2090,6 +2155,14 @@ window.__seI18n?.add(
   "one": "{n} film müziği",
   "other": "{n} film müziği"
  },
+ "{n} stay": {
+  "one": "{n} kalacak",
+  "other": "{n} kalacak"
+ },
+ "{n} subscriber": {
+  "one": "{n} abone",
+  "other": "{n} abone"
+ },
  "{n} text channel": {
   "one": "{n} metin kanalı",
   "other": "{n} metin kanalı"
@@ -2114,6 +2187,10 @@ window.__seI18n?.add(
  "{n} update available": {
   "one": "{n} güncelleme mevcut",
   "other": "{n} güncelleme mevcut"
+ },
+ "{n} video": {
+  "one": "{n} video",
+  "other": "{n} video"
  },
  "{n} viewer": {
   "one": "{n} izleyici",
@@ -2176,7 +2253,11 @@ window.__seI18n?.add(
   "other": "{what} · {n} DLC'leriyle"
  },
  "· by {name}": "· {name} tarafından",
- "“{name}” is another collection's name: saving replaces that collection": "“{name}” başka bir koleksiyonun adı: kaydetmek o koleksiyonun yerini alır"
+ "“{name}” is another collection's name: saving replaces that collection": "“{name}” başka bir koleksiyonun adı: kaydetmek o koleksiyonun yerini alır",
+ "−{n} unsubscribed": {
+  "one": "−{n} abonelikten çıkıldı",
+  "other": "−{n} abonelikten çıkıldı"
+ }
 },
 {
  "accessibility": "Erişilebilirlik",

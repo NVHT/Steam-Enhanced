@@ -7,6 +7,10 @@ window.__seI18n?.add(
   "one": "+{n} mais",
   "other": "+{n} mais"
  },
+ "+{n} to download": {
+  "one": "+{n} para transferir",
+  "other": "+{n} para transferir"
+ },
  "1 min": "1 min",
  "10 s": "10 s",
  "20 s": "20 s",
@@ -36,6 +40,10 @@ window.__seI18n?.add(
  "A notification for each new message": "Uma notificação por cada nova mensagem",
  "A picture of your own behind the game": "Uma imagem tua por trás do jogo",
  "A plain background, then a fade.": "Um fundo simples e depois um esbatimento.",
+ "A private collection of {n} item": {
+  "one": "Uma coleção privada de {n} item",
+  "other": "Uma coleção privada de {n} itens"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "O menu de um botão da barra, ou o cartão das transferências, abre quando o ponteiro repousa sobre ele.",
  "A rare achievement, just unlocked": "Uma conquista rara, acabada de desbloquear",
  "A toast you point at waits until the pointer leaves.": "Um aviso para o qual apontas espera até o ponteiro sair.",
@@ -184,6 +192,7 @@ window.__seI18n?.add(
  "Browser API {v}": "API do navegador {v}",
  "Browser look": "Aspeto do navegador",
  "Buffer": "Buffer",
+ "Bug report": "Relatório de erro",
  "Built {day}": "Compilado {day}",
  "Bulleted list": "Lista com marcas",
  "Bundle {id}": "Pacote {id}",
@@ -290,6 +299,7 @@ window.__seI18n?.add(
  "Controller connected": "Comando ligado",
  "Cool": "Frios",
  "Copied": "Copiado",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Copia as versões do tema, do Steam e do Millennium, os teus plugins, as definições que alteraste e os erros guardados pelo modo de depuração, para colar num relatório de erro. Nada sobre a tua conta, amigos ou pastas.",
  "Copy": "Copiar",
  "Copy Steam ID": "Copiar ID Steam",
  "Copy [game copy]": "Cópia",
@@ -300,6 +310,7 @@ window.__seI18n?.add(
  "Copy link": "Copiar ligação",
  "Copy link to this section": "Copiar ligação para esta secção",
  "Copy profile link": "Copiar ligação do perfil",
+ "Copy report": "Copiar relatório",
  "Copy section": "Copiar secção",
  "Copy selector": "Copiar seletor",
  "Copy specs": "Copiar especificações",
@@ -333,6 +344,8 @@ window.__seI18n?.add(
  "Dark": "Escuro",
  "Date Added to Library": "Data de adição à biblioteca",
  "Deals across the store": "Ofertas em toda a loja",
+ "Debug mode": "Modo de depuração",
+ "Debug report": "Relatório de depuração",
  "Deepest ink": "Tinta mais escura",
  "Default": "Predefinido",
  "Delete": "Eliminar",
@@ -444,6 +457,10 @@ window.__seI18n?.add(
  "Find an emoticon": "Procurar emoticon",
  "Find it in your library": "Encontra-o na tua biblioteca",
  "Find something new": "Descobre algo novo",
+ "First keep your current {n} item as a collection": {
+  "one": "Primeiro guardar o teu item atual como coleção",
+  "other": "Primeiro guardar os teus {n} itens atuais como coleção"
+ },
  "First plays": "Primeiras partidas",
  "Fixed": "Fixo",
  "Focus ring": "Contorno de foco",
@@ -458,6 +475,7 @@ window.__seI18n?.add(
  "Font name": "Nome do tipo de letra",
  "For everyone in the chat": "Para todos na conversa",
  "For everyone in the group": "Para todos no grupo",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Para engasgos, cintilação ou congelamentos, que não dão erro: carrega em Gravar, vai ao problema na janela principal e provoca-o até o tempo acabar. A gravação vai para o relatório.",
  "Forest": "Floresta",
  "Formatting": "Formatação",
  "Forums for every game": "Fóruns para todos os jogos",
@@ -659,6 +677,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Manter só uma barra de jogos",
  "Keep panels open": "Manter painéis abertos",
  "Keep playing": "Continuar a jogar",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Guarda os erros que o tema ignoraria em silêncio e regista-os na consola do Steam, para um relatório de erro. Desligado, nada é guardado.",
  "Keeps the last {n} minutes, ready to clip": "Guarda os últimos {n} minutos, prontos para recortar",
  "Keeps your recent play, ready to clip": "Guarda o que jogaste recentemente, pronto para recortar",
  "Keyboard": "Teclado",
@@ -809,6 +828,10 @@ window.__seI18n?.add(
  "Nebula": "Nebulosa",
  "Needs an update": "Precisa de atualização",
  "Needs attention": "Requer atenção",
+ "Needs {n} item": {
+  "one": "Precisa de {n} item",
+  "other": "Precisa de {n} itens"
+ },
  "Needs {size} more": "Precisa de mais {size}",
  "Negative": "Negativas",
  "Network": "Rede",
@@ -877,6 +900,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Nenhum dos teus jogos está instalado",
  "None of your newest games is installed": "Nenhum dos teus jogos mais recentes está instalado",
  "None of your recent games is installed": "Nenhum dos teus jogos recentes está instalado",
+ "Not copied": "Não copiado",
  "Not in a collection": "Fora de qualquer coleção",
  "Not in your library": "Não está na tua biblioteca",
  "Not installed": "Não instalado",
@@ -899,6 +923,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Ainda nada selecionado",
  "Nothing to show from the friends and kinds turned on": "Nada para mostrar dos amigos e tipos ativados",
  "Nothing unlocked yet": "Ainda nada desbloqueado",
+ "Notices": "Avisos",
  "Notification": "Notificação",
  "Notification settings": "Definições de notificações",
  "Notifications": "Notificações",
@@ -1106,10 +1131,14 @@ window.__seI18n?.add(
  "Recently played": "Jogados recentemente",
  "Recommendations": "Recomendações",
  "Reconnecting…": "A ligar novamente…",
+ "Record": "Gravar",
  "Record gameplay in the background or on demand": "Grava o jogo em segundo plano ou quando pedires",
+ "Record {n} s": "Gravar {n} s",
+ "Recorded": "Gravado",
  "Recording and clips": "Gravação e clipes",
  "Recording in the background": "A gravar em segundo plano",
  "Recording when you ask": "A gravar quando pedes",
+ "Recording… {n} s": "A gravar… {n} s",
  "Redeem": "Resgatar",
  "Redeem Wallet Code": "Resgatar código da carteira",
  "Reduced": "Reduzido",
@@ -1379,6 +1408,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "O Steam fecha e volta a abrir: uma chamada termina e as transferências ficam em pausa até voltar.",
  "Steam couldn't join this group chat (error {code}).": "O Steam não conseguiu entrar nesta conversa de grupo (erro {code}).",
  "Steam creates the backup files in this folder": "O Steam cria os ficheiros da cópia de segurança nesta pasta",
+ "Steam developer mode": "Modo de programador do Steam",
  "Steam forums": "Fóruns do Steam",
  "Steam group": "Grupo Steam",
  "Steam official": "Oficial do Steam",
@@ -1389,9 +1419,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "O Steam não vai gravar os teus jogos",
  "Steam's": "Do Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Não foi possível mostrar aqui os Amigos e Conversas do Steam ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "O modo de programador do Steam e o que enviar num relatório de erro.",
  "Steam's friend activity didn't load": "A atividade dos amigos do Steam não carregou",
  "Steam's notification toasts in the theme's design.": "Os avisos de notificação do Steam no design do tema.",
  "Steam's notification toasts.": "Os avisos de notificação do Steam.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "As funções de programador do próprio Steam: a consola e as entradas de programador nos menus. Altera uma definição do Steam, não o tema.",
  "Steam's own wall of games, then the window at once.": "A parede de jogos do próprio Steam e depois logo a janela.",
  "Steam's suggestions": "Sugestões do Steam",
  "Still": "Estático",
@@ -1411,6 +1443,10 @@ window.__seI18n?.add(
  "Strong": "Forte",
  "Strong border": "Margem forte",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "one": "Subscrever com {n} item necessário",
+  "other": "Subscrever com {n} itens necessários"
+ },
  "Suggest every dismissed game again": "Voltar a sugerir todos os jogos dispensados",
  "Suggest it again": "Voltar a sugeri-lo",
  "Summary": "Resumo",
@@ -1705,6 +1741,7 @@ window.__seI18n?.add(
  "Your games and what's new": "Os teus jogos e as novidades",
  "Your games' news, as Steam's Home shows it": "As notícias dos teus jogos, como o Início do Steam as mostra",
  "Your gift inventory": "O teu inventário de presentes",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "Os teus últimos jogos no espaço livre da barra lateral, entre os botões de cima e de baixo, tantos quantos couberem. Um clique inicia o jogo; um clique direito abre o seu menu.",
  "Your library shuffled, new each time you come back to Home": "A tua biblioteca baralhada, nova sempre que voltas ao Início",
  "Your name and picture": "O teu nome e imagem",
  "Your own cover for the game": "A tua própria capa para o jogo",
@@ -1895,6 +1932,10 @@ window.__seI18n?.add(
   "one": "{n} byte",
   "other": "{n} bytes"
  },
+ "{n} change note": {
+  "one": "{n} nota de alterações",
+  "other": "{n} notas de alterações"
+ },
  "{n} change waiting": {
   "one": "{n} alteração pendente",
   "other": "{n} alterações pendentes"
@@ -1975,14 +2016,31 @@ window.__seI18n?.add(
  "{n} h": "{n} h",
  "{n} h ago": "há {n} h",
  "{n} h left": "faltam {n} h",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "many": "{n} conquistas ocultas não são pesquisadas, para não revelar nada",
+  "one": "{n} conquista oculta não é pesquisada, para não revelar nada",
+  "other": "{n} conquistas ocultas não são pesquisadas, para não revelar nada"
+ },
+ "{n} image": {
+  "one": "{n} imagem",
+  "other": "{n} imagens"
+ },
  "{n} in the queue": {
   "one": "{n} na fila",
   "other": "{n} na fila"
  },
  "{n} installed": "{n} instalados",
+ "{n} installed · {size}": {
+  "one": "Instalados: {n} · {size}",
+  "other": "Instalados: {n} · {size}"
+ },
  "{n} item": {
   "one": "{n} item",
   "other": "{n} itens"
+ },
+ "{n} item needs you": {
+  "one": "{n} item precisa de ti",
+  "other": "{n} itens precisam de ti"
  },
  "{n} left": "faltam {n}",
  "{n} letter or digit": {
@@ -2055,6 +2113,15 @@ window.__seI18n?.add(
   "one": "{n} publicação",
   "other": "{n} publicações"
  },
+ "{n} rating": {
+  "one": "{n} avaliação",
+  "other": "{n} avaliações"
+ },
+ "{n} reply": {
+  "many": "{n} de respostas",
+  "one": "{n} resposta",
+  "other": "{n} respostas"
+ },
  "{n} result": {
   "one": "{n} resultado",
   "other": "{n} resultados"
@@ -2093,6 +2160,14 @@ window.__seI18n?.add(
   "one": "{n} banda sonora",
   "other": "{n} bandas sonoras"
  },
+ "{n} stay": {
+  "one": "{n} fica",
+  "other": "{n} ficam"
+ },
+ "{n} subscriber": {
+  "one": "{n} subscritor",
+  "other": "{n} subscritores"
+ },
  "{n} text channel": {
   "one": "{n} canal de texto",
   "other": "{n} canais de texto"
@@ -2117,6 +2192,10 @@ window.__seI18n?.add(
  "{n} update available": {
   "one": "{n} atualização disponível",
   "other": "{n} atualizações disponíveis"
+ },
+ "{n} video": {
+  "one": "{n} vídeo",
+  "other": "{n} vídeos"
  },
  "{n} viewer": {
   "many": "{n} espectadores",
@@ -2180,7 +2259,11 @@ window.__seI18n?.add(
   "other": "{what} · com os seus {n} DLC"
  },
  "· by {name}": "· por {name}",
- "“{name}” is another collection's name: saving replaces that collection": "“{name}” é o nome de outra coleção: guardar substitui essa coleção"
+ "“{name}” is another collection's name: saving replaces that collection": "“{name}” é o nome de outra coleção: guardar substitui essa coleção",
+ "−{n} unsubscribed": {
+  "one": "−{n} anulados",
+  "other": "−{n} anulados"
+ }
 },
 {
  "accessibility": "Acessibilidade",

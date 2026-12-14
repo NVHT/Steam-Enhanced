@@ -7,6 +7,10 @@ window.__seI18n?.add(
   "one": "+{n} til",
   "other": "+{n} til"
  },
+ "+{n} to download": {
+  "one": "+{n} skal lastes ned",
+  "other": "+{n} skal lastes ned"
+ },
  "1 min": "1 min",
  "10 s": "10 s",
  "20 s": "20 s",
@@ -36,6 +40,10 @@ window.__seI18n?.add(
  "A notification for each new message": "Et varsel for hver ny melding",
  "A picture of your own behind the game": "Et eget bilde bak spillet",
  "A plain background, then a fade.": "En enkel bakgrunn, deretter en toning.",
+ "A private collection of {n} item": {
+  "one": "En privat samling med {n} element",
+  "other": "En privat samling med {n} elementer"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Menyen til en sidelinjeknapp, eller nedlastingskortet, åpnes når pekeren hviler på den.",
  "A rare achievement, just unlocked": "En sjelden prestasjon, nettopp låst opp",
  "A toast you point at waits until the pointer leaves.": "Et varsel du peker på venter til pekeren forsvinner.",
@@ -182,6 +190,7 @@ window.__seI18n?.add(
  "Browser API {v}": "Nettleser-API {v}",
  "Browser look": "Nettleserutseende",
  "Buffer": "Buffer",
+ "Bug report": "Feilrapport",
  "Built {day}": "Bygget {day}",
  "Bulleted list": "Punktliste",
  "Bundle {id}": "Pakke {id}",
@@ -288,6 +297,7 @@ window.__seI18n?.add(
  "Controller connected": "Kontroller tilkoblet",
  "Cool": "Kjølig",
  "Copied": "Kopiert",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Kopierer versjonene av temaet, Steam og Millennium, programtilleggene dine, innstillingene du har endret og feilene feilsøkingsmodus har tatt vare på, for å lime inn i en feilrapport. Ingenting om kontoen, vennene eller mappene dine.",
  "Copy": "Kopier",
  "Copy Steam ID": "Kopier Steam-ID",
  "Copy [game copy]": "Kopi",
@@ -298,6 +308,7 @@ window.__seI18n?.add(
  "Copy link": "Kopier lenke",
  "Copy link to this section": "Kopier lenke til denne seksjonen",
  "Copy profile link": "Kopier profillenke",
+ "Copy report": "Kopier rapport",
  "Copy section": "Kopier seksjon",
  "Copy selector": "Kopier selektor",
  "Copy specs": "Kopier spesifikasjoner",
@@ -331,6 +342,8 @@ window.__seI18n?.add(
  "Dark": "Mørk",
  "Date Added to Library": "Dato lagt til i biblioteket",
  "Deals across the store": "Tilbud i hele butikken",
+ "Debug mode": "Feilsøkingsmodus",
+ "Debug report": "Feilsøkingsrapport",
  "Deepest ink": "Dypeste blekk",
  "Default": "Standard",
  "Delete": "Slett",
@@ -442,6 +455,10 @@ window.__seI18n?.add(
  "Find an emoticon": "Finn en emotikon",
  "Find it in your library": "Finn det i biblioteket ditt",
  "Find something new": "Finn noe nytt",
+ "First keep your current {n} item as a collection": {
+  "one": "Lagre først det nåværende elementet ditt som en samling",
+  "other": "Lagre først de {n} nåværende elementene dine som en samling"
+ },
  "First plays": "Første spilløkter",
  "Fixed": "Fast",
  "Focus ring": "Fokusramme",
@@ -456,6 +473,7 @@ window.__seI18n?.add(
  "Font name": "Skriftnavn",
  "For everyone in the chat": "For alle i chatten",
  "For everyone in the group": "For alle i gruppen",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "For hakking, flimring eller frys, som ikke gir noen feil: trykk Ta opp, gå til problemet i hovedvinduet og fremkall det til tiden er ute. Opptaket kommer med i rapporten.",
  "Forest": "Skog",
  "Formatting": "Formatering",
  "Forums for every game": "Forum for alle spill",
@@ -657,6 +675,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Behold bare en stripe med spill",
  "Keep panels open": "Hold paneler åpne",
  "Keep playing": "Fortsett å spille",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Tar vare på feilene temaet ellers hopper stille over, og skriver dem til Steams konsoll, for en feilrapport. Av: ingenting lagres.",
  "Keeps the last {n} minutes, ready to clip": "Tar vare på de siste {n} minuttene, klare til å klippes",
  "Keeps your recent play, ready to clip": "Tar vare på det du nylig spilte, klart til å klippes",
  "Keyboard": "Tastatur",
@@ -807,6 +826,10 @@ window.__seI18n?.add(
  "Nebula": "Stjernetåke",
  "Needs an update": "Trenger en oppdatering",
  "Needs attention": "Trenger tilsyn",
+ "Needs {n} item": {
+  "one": "Trenger {n} element",
+  "other": "Trenger {n} elementer"
+ },
  "Needs {size} more": "Trenger {size} til",
  "Negative": "Negative",
  "Network": "Nettverk",
@@ -875,6 +898,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Ingen av spillene dine er installert",
  "None of your newest games is installed": "Ingen av de nyeste spillene dine er installert",
  "None of your recent games is installed": "Ingen av de nylige spillene dine er installert",
+ "Not copied": "Ikke kopiert",
  "Not in a collection": "Ikke i en samling",
  "Not in your library": "Ikke i biblioteket ditt",
  "Not installed": "Ikke installert",
@@ -897,6 +921,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Ingenting valgt ennå",
  "Nothing to show from the friends and kinds turned on": "Ingenting å vise fra vennene og typene som er slått på",
  "Nothing unlocked yet": "Ingenting låst opp ennå",
+ "Notices": "Merknader",
  "Notification": "Varsel",
  "Notification settings": "Varslingsinnstillinger",
  "Notifications": "Varsler",
@@ -1104,10 +1129,14 @@ window.__seI18n?.add(
  "Recently played": "Nylig spilt",
  "Recommendations": "Anbefalinger",
  "Reconnecting…": "Kobler til på nytt …",
+ "Record": "Ta opp",
  "Record gameplay in the background or on demand": "Ta opp spilling i bakgrunnen eller ved behov",
+ "Record {n} s": "Ta opp {n} s",
+ "Recorded": "Tatt opp",
  "Recording and clips": "Opptak og klipp",
  "Recording in the background": "Tar opp i bakgrunnen",
  "Recording when you ask": "Tar opp når du ber om det",
+ "Recording… {n} s": "Tar opp… {n} s",
  "Redeem": "Løs inn",
  "Redeem Wallet Code": "Løs inn lommebokkode",
  "Reduced": "Redusert",
@@ -1377,6 +1406,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam lukkes og åpnes igjen: en samtale avsluttes og nedlastinger settes på pause til den er tilbake.",
  "Steam couldn't join this group chat (error {code}).": "Steam kunne ikke bli med i denne gruppechatten (feil {code}).",
  "Steam creates the backup files in this folder": "Steam oppretter sikkerhetskopifilene i denne mappen",
+ "Steam developer mode": "Steams utviklermodus",
  "Steam forums": "Steam-forum",
  "Steam group": "Steam-gruppe",
  "Steam official": "Offisielt fra Steam",
@@ -1387,9 +1417,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam tar ikke opp spillene dine",
  "Steam's": "Steams",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Steams Venner og chat kunne ikke vises her ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "Steams utviklermodus, og hva du sender med en feilrapport.",
  "Steam's friend activity didn't load": "Venneaktiviteten fra Steam ble ikke lastet inn",
  "Steam's notification toasts in the theme's design.": "Steams varsler i temaets design.",
  "Steam's notification toasts.": "Steams varsler.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Steams egne utviklerfunksjoner: konsollen og utvikleroppføringene i menyene. Endrer en innstilling i Steam, ikke temaet.",
  "Steam's own wall of games, then the window at once.": "Steams egen vegg av spill, deretter vinduet med en gang.",
  "Steam's suggestions": "Steams forslag",
  "Still": "Stille",
@@ -1409,6 +1441,10 @@ window.__seI18n?.add(
  "Strong": "Sterk",
  "Strong border": "Sterk kant",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "one": "Abonner med {n} nødvendig element",
+  "other": "Abonner med {n} nødvendige elementer"
+ },
  "Suggest every dismissed game again": "Foreslå alle avviste spill igjen",
  "Suggest it again": "Foreslå det igjen",
  "Summary": "Sammendrag",
@@ -1702,6 +1738,7 @@ window.__seI18n?.add(
  "Your games and what's new": "Spillene dine og hva som er nytt",
  "Your games' news, as Steam's Home shows it": "Nyheter om spillene dine, slik Steams Hjem viser dem",
  "Your gift inventory": "Gaveinventaret ditt",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "De sist spilte spillene dine i sidefeltets ledige plass mellom knappene øverst og nederst, så mange som får plass. Et klikk starter spillet, et høyreklikk åpner menyen.",
  "Your library shuffled, new each time you come back to Home": "Biblioteket ditt stokket, nytt hver gang du kommer tilbake til Hjem",
  "Your name and picture": "Navnet og bildet ditt",
  "Your own cover for the game": "Ditt eget omslag for spillet",
@@ -1892,6 +1929,10 @@ window.__seI18n?.add(
   "one": "{n} byte",
   "other": "{n} byte"
  },
+ "{n} change note": {
+  "one": "{n} endringsnotat",
+  "other": "{n} endringsnotater"
+ },
  "{n} change waiting": {
   "one": "{n} endring venter",
   "other": "{n} endringer venter"
@@ -1972,14 +2013,30 @@ window.__seI18n?.add(
  "{n} h": "{n} t",
  "{n} h ago": "{n} t siden",
  "{n} h left": "{n} t igjen",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "one": "{n} skjult prestasjon er ikke med i søket, så ingenting røpes",
+  "other": "{n} skjulte prestasjoner er ikke med i søket, så ingenting røpes"
+ },
+ "{n} image": {
+  "one": "{n} bilde",
+  "other": "{n} bilder"
+ },
  "{n} in the queue": {
   "one": "{n} i køen",
   "other": "{n} i køen"
  },
  "{n} installed": "{n} installert",
+ "{n} installed · {size}": {
+  "one": "Installert: {n} · {size}",
+  "other": "Installert: {n} · {size}"
+ },
  "{n} item": {
   "one": "{n} element",
   "other": "{n} elementer"
+ },
+ "{n} item needs you": {
+  "one": "{n} element trenger deg",
+  "other": "{n} elementer trenger deg"
  },
  "{n} left": "{n} igjen",
  "{n} letter or digit": {
@@ -2052,6 +2109,14 @@ window.__seI18n?.add(
   "one": "{n} innlegg",
   "other": "{n} innlegg"
  },
+ "{n} rating": {
+  "one": "{n} vurdering",
+  "other": "{n} vurderinger"
+ },
+ "{n} reply": {
+  "one": "{n} svar",
+  "other": "{n} svar"
+ },
  "{n} result": {
   "one": "{n} resultat",
   "other": "{n} resultater"
@@ -2090,6 +2155,14 @@ window.__seI18n?.add(
   "one": "{n} lydspor",
   "other": "{n} lydspor"
  },
+ "{n} stay": {
+  "one": "{n} blir",
+  "other": "{n} blir"
+ },
+ "{n} subscriber": {
+  "one": "{n} abonnent",
+  "other": "{n} abonnenter"
+ },
  "{n} text channel": {
   "one": "{n} tekstkanal",
   "other": "{n} tekstkanaler"
@@ -2114,6 +2187,10 @@ window.__seI18n?.add(
  "{n} update available": {
   "one": "{n} oppdatering tilgjengelig",
   "other": "{n} oppdateringer tilgjengelig"
+ },
+ "{n} video": {
+  "one": "{n} video",
+  "other": "{n} videoer"
  },
  "{n} viewer": {
   "one": "{n} seer",
@@ -2176,7 +2253,11 @@ window.__seI18n?.add(
   "other": "{what} · med {n} DLC"
  },
  "· by {name}": "· av {name}",
- "“{name}” is another collection's name: saving replaces that collection": "«{name}» er navnet på en annen samling: å lagre erstatter den samlingen"
+ "“{name}” is another collection's name: saving replaces that collection": "«{name}» er navnet på en annen samling: å lagre erstatter den samlingen",
+ "−{n} unsubscribed": {
+  "one": "−{n} avsluttet",
+  "other": "−{n} avsluttet"
+ }
 },
 {
  "accessibility": "Tilgjengelighet",

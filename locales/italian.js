@@ -7,6 +7,10 @@ window.__seI18n?.add(
   "one": "+{n} altro",
   "other": "+{n} altri"
  },
+ "+{n} to download": {
+  "one": "+{n} da scaricare",
+  "other": "+{n} da scaricare"
+ },
  "1 min": "1 min",
  "10 s": "10 s",
  "20 s": "20 s",
@@ -36,6 +40,10 @@ window.__seI18n?.add(
  "A notification for each new message": "Una notifica per ogni nuovo messaggio",
  "A picture of your own behind the game": "Un'immagine tua dietro il gioco",
  "A plain background, then a fade.": "Uno sfondo semplice, poi una dissolvenza.",
+ "A private collection of {n} item": {
+  "one": "Una raccolta privata di {n} oggetto",
+  "other": "Una raccolta privata di {n} oggetti"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Il menu di un pulsante della barra, o la scheda dei download, si apre quando il puntatore si ferma sopra.",
  "A rare achievement, just unlocked": "Un obiettivo raro, appena sbloccato",
  "A toast you point at waits until the pointer leaves.": "Una notifica su cui passi il puntatore attende che esca.",
@@ -184,6 +192,7 @@ window.__seI18n?.add(
  "Browser API {v}": "API browser {v}",
  "Browser look": "Aspetto del browser",
  "Buffer": "Buffer",
+ "Bug report": "Segnalazione bug",
  "Built {day}": "Compilato {day}",
  "Bulleted list": "Elenco puntato",
  "Bundle {id}": "Bundle {id}",
@@ -290,6 +299,7 @@ window.__seI18n?.add(
  "Controller connected": "Controller collegato",
  "Cool": "Freddo",
  "Copied": "Copiato",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Copia le versioni di tema, Steam e Millennium, i tuoi plugin, le impostazioni modificate e gli errori conservati dalla modalità debug, da incollare in una segnalazione. Niente sul tuo account, sui tuoi amici o sulle tue cartelle.",
  "Copy": "Copia",
  "Copy Steam ID": "Copia ID di Steam",
  "Copy [game copy]": "Copia",
@@ -300,6 +310,7 @@ window.__seI18n?.add(
  "Copy link": "Copia link",
  "Copy link to this section": "Copia link a questa sezione",
  "Copy profile link": "Copia link al profilo",
+ "Copy report": "Copia rapporto",
  "Copy section": "Copia sezione",
  "Copy selector": "Copia selettore",
  "Copy specs": "Copia specifiche",
@@ -333,6 +344,8 @@ window.__seI18n?.add(
  "Dark": "Scuro",
  "Date Added to Library": "Data di aggiunta alla Libreria",
  "Deals across the store": "Offerte in tutto il negozio",
+ "Debug mode": "Modalità debug",
+ "Debug report": "Rapporto di debug",
  "Deepest ink": "Inchiostro profondo",
  "Default": "Predefinito",
  "Delete": "Elimina",
@@ -444,6 +457,10 @@ window.__seI18n?.add(
  "Find an emoticon": "Trova un'emoticon",
  "Find it in your library": "Trovalo nella tua libreria",
  "Find something new": "Scopri qualcosa di nuovo",
+ "First keep your current {n} item as a collection": {
+  "one": "Prima salva il tuo oggetto attuale come raccolta",
+  "other": "Prima salva i tuoi {n} oggetti attuali come raccolta"
+ },
  "First plays": "Prime partite",
  "Fixed": "Fissa",
  "Focus ring": "Contorno di focus",
@@ -458,6 +475,7 @@ window.__seI18n?.add(
  "Font name": "Nome del carattere",
  "For everyone in the chat": "Per tutti nella chat",
  "For everyone in the group": "Per tutti nel gruppo",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Per scatti, sfarfallii o blocchi, che non danno errori: premi Registra, vai al problema nella finestra principale e riproducilo finché il tempo non scade. La registrazione finisce nel rapporto.",
  "Forest": "Foresta",
  "Formatting": "Formattazione",
  "Forums for every game": "Forum per ogni gioco",
@@ -659,6 +677,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Tieni solo una fila di giochi",
  "Keep panels open": "Tieni aperti i pannelli",
  "Keep playing": "Continua a giocare",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Conserva gli errori che il tema altrimenti salterebbe in silenzio e li scrive nella console di Steam, per una segnalazione. Disattivata, non viene conservato nulla.",
  "Keeps the last {n} minutes, ready to clip": "Conserva gli ultimi {n} minuti, pronti per una clip",
  "Keeps your recent play, ready to clip": "Conserva le tue partite recenti, pronte per una clip",
  "Keyboard": "Tastiera",
@@ -809,6 +828,10 @@ window.__seI18n?.add(
  "Nebula": "Nebulosa",
  "Needs an update": "Richiede un aggiornamento",
  "Needs attention": "Richiede attenzione",
+ "Needs {n} item": {
+  "one": "Richiede {n} oggetto",
+  "other": "Richiede {n} oggetti"
+ },
  "Needs {size} more": "Servono altri {size}",
  "Negative": "Negative",
  "Network": "Rete",
@@ -877,6 +900,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Nessuno dei tuoi giochi è installato",
  "None of your newest games is installed": "Nessuno dei tuoi giochi più nuovi è installato",
  "None of your recent games is installed": "Nessuno dei tuoi giochi recenti è installato",
+ "Not copied": "Non copiato",
  "Not in a collection": "In nessuna collezione",
  "Not in your library": "Non nella tua libreria",
  "Not installed": "Non installato",
@@ -899,6 +923,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Ancora nulla di selezionato",
  "Nothing to show from the friends and kinds turned on": "Nulla da mostrare dagli amici e dai tipi attivi",
  "Nothing unlocked yet": "Ancora nulla di sbloccato",
+ "Notices": "Avvisi",
  "Notification": "Notifica",
  "Notification settings": "Impostazioni delle notifiche",
  "Notifications": "Notifiche",
@@ -1106,10 +1131,14 @@ window.__seI18n?.add(
  "Recently played": "Giocati di recente",
  "Recommendations": "Consigli",
  "Reconnecting…": "Riconnessione…",
+ "Record": "Registra",
  "Record gameplay in the background or on demand": "Registra il gameplay in background o su richiesta",
+ "Record {n} s": "Registra {n} s",
+ "Recorded": "Registrato",
  "Recording and clips": "Registrazione e clip",
  "Recording in the background": "Registrazione in background",
  "Recording when you ask": "Registrazione su richiesta",
+ "Recording… {n} s": "Registrazione… {n} s",
  "Redeem": "Riscatta",
  "Redeem Wallet Code": "Riscatta un codice per il portafoglio",
  "Reduced": "Ridotto",
@@ -1379,6 +1408,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam si chiude e si riapre: una chiamata termina e i download restano in pausa finché non torna.",
  "Steam couldn't join this group chat (error {code}).": "Steam non è riuscito a unirsi a questa chat di gruppo (errore {code}).",
  "Steam creates the backup files in this folder": "Steam crea i file di backup in questa cartella",
+ "Steam developer mode": "Modalità sviluppatore di Steam",
  "Steam forums": "Forum di Steam",
  "Steam group": "Gruppo di Steam",
  "Steam official": "Ufficiale di Steam",
@@ -1389,9 +1419,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam non registrerà i tuoi giochi",
  "Steam's": "Di Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Impossibile mostrare qui Amici e chat di Steam ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "La modalità sviluppatore di Steam e cosa inviare con una segnalazione.",
  "Steam's friend activity didn't load": "L'attività degli amici di Steam non è stata caricata",
  "Steam's notification toasts in the theme's design.": "Le notifiche di Steam nello stile del tema.",
  "Steam's notification toasts.": "Le notifiche di Steam.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Le funzioni per sviluppatori di Steam: la sua console e le voci per sviluppatori nei suoi menu. Cambia un’impostazione di Steam, non il tema.",
  "Steam's own wall of games, then the window at once.": "La parete di giochi di Steam, poi subito la finestra.",
  "Steam's suggestions": "Suggerimenti di Steam",
  "Still": "Fermo",
@@ -1411,6 +1443,10 @@ window.__seI18n?.add(
  "Strong": "Forte",
  "Strong border": "Bordo marcato",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "one": "Iscriviti con {n} oggetto richiesto",
+  "other": "Iscriviti con {n} oggetti richiesti"
+ },
  "Suggest every dismissed game again": "Suggerisci di nuovo ogni gioco ignorato",
  "Suggest it again": "Suggeriscilo di nuovo",
  "Summary": "Riepilogo",
@@ -1705,6 +1741,7 @@ window.__seI18n?.add(
  "Your games and what's new": "I tuoi giochi e le novità",
  "Your games' news, as Steam's Home shows it": "Le notizie dei tuoi giochi, come le mostra la Home di Steam",
  "Your gift inventory": "Il tuo inventario regali",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "Gli ultimi giochi giocati nello spazio libero della barra, tra i pulsanti in alto e in basso, quanti ne entrano. Un clic avvia il gioco, un clic destro apre il suo menu.",
  "Your library shuffled, new each time you come back to Home": "La tua libreria mescolata, nuova ogni volta che torni alla Home",
  "Your name and picture": "Il tuo nome e la tua immagine",
  "Your own cover for the game": "Una tua copertina per il gioco",
@@ -1895,6 +1932,10 @@ window.__seI18n?.add(
   "one": "{n} byte",
   "other": "{n} byte"
  },
+ "{n} change note": {
+  "one": "{n} nota sulle modifiche",
+  "other": "{n} note sulle modifiche"
+ },
  "{n} change waiting": {
   "one": "{n} modifica in attesa",
   "other": "{n} modifiche in attesa"
@@ -1975,14 +2016,31 @@ window.__seI18n?.add(
  "{n} h": "{n} h",
  "{n} h ago": "{n} h fa",
  "{n} h left": "{n} h rimanenti",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "many": "{n} obiettivi nascosti sono esclusi dalla ricerca, per non svelare nulla",
+  "one": "{n} obiettivo nascosto è escluso dalla ricerca, per non svelare nulla",
+  "other": "{n} obiettivi nascosti sono esclusi dalla ricerca, per non svelare nulla"
+ },
+ "{n} image": {
+  "one": "{n} immagine",
+  "other": "{n} immagini"
+ },
  "{n} in the queue": {
   "one": "{n} in coda",
   "other": "{n} in coda"
  },
  "{n} installed": "{n} installati",
+ "{n} installed · {size}": {
+  "one": "Installati: {n} · {size}",
+  "other": "Installati: {n} · {size}"
+ },
  "{n} item": {
   "one": "{n} oggetto",
   "other": "{n} oggetti"
+ },
+ "{n} item needs you": {
+  "one": "{n} oggetto ha bisogno di te",
+  "other": "{n} oggetti hanno bisogno di te"
  },
  "{n} left": "{n} rimanenti",
  "{n} letter or digit": {
@@ -2055,6 +2113,15 @@ window.__seI18n?.add(
   "one": "{n} post",
   "other": "{n} post"
  },
+ "{n} rating": {
+  "one": "{n} valutazione",
+  "other": "{n} valutazioni"
+ },
+ "{n} reply": {
+  "many": "{n} di risposte",
+  "one": "{n} risposta",
+  "other": "{n} risposte"
+ },
  "{n} result": {
   "one": "{n} risultato",
   "other": "{n} risultati"
@@ -2093,6 +2160,14 @@ window.__seI18n?.add(
   "one": "{n} colonna sonora",
   "other": "{n} colonne sonore"
  },
+ "{n} stay": {
+  "one": "{n} resta",
+  "other": "{n} restano"
+ },
+ "{n} subscriber": {
+  "one": "{n} iscritto",
+  "other": "{n} iscritti"
+ },
  "{n} text channel": {
   "one": "{n} canale testuale",
   "other": "{n} canali testuali"
@@ -2117,6 +2192,10 @@ window.__seI18n?.add(
  "{n} update available": {
   "one": "{n} aggiornamento disponibile",
   "other": "{n} aggiornamenti disponibili"
+ },
+ "{n} video": {
+  "one": "{n} video",
+  "other": "{n} video"
  },
  "{n} viewer": {
   "many": "{n} spettatori",
@@ -2180,7 +2259,11 @@ window.__seI18n?.add(
   "other": "{what} · con i loro {n} DLC"
  },
  "· by {name}": "· di {name}",
- "“{name}” is another collection's name: saving replaces that collection": "“{name}” è il nome di un'altra collezione: salvare sostituisce quella collezione"
+ "“{name}” is another collection's name: saving replaces that collection": "“{name}” è il nome di un'altra collezione: salvare sostituisce quella collezione",
+ "−{n} unsubscribed": {
+  "one": "−{n} disiscritto",
+  "other": "−{n} disiscritti"
+ }
 },
 {
  "accessibility": "Accessibilità",

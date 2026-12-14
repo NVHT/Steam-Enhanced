@@ -7,6 +7,10 @@ window.__seI18n?.add(
   "one": "+{n} további",
   "other": "+{n} további"
  },
+ "+{n} to download": {
+  "one": "+{n} letöltendő",
+  "other": "+{n} letöltendő"
+ },
  "1 min": "1 perc",
  "10 s": "10 mp",
  "20 s": "20 mp",
@@ -36,6 +40,10 @@ window.__seI18n?.add(
  "A notification for each new message": "Értesítés minden új üzenetről",
  "A picture of your own behind the game": "Saját kép a játék mögött",
  "A plain background, then a fade.": "Egyszerű háttér, majd áttűnés.",
+ "A private collection of {n} item": {
+  "one": "Privát gyűjtemény, {n} elem",
+  "other": "Privát gyűjtemény, {n} elem"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Egy sávgomb menüje vagy a letöltések kártyája megnyílik, ha a mutató rajta pihen.",
  "A rare achievement, just unlocked": "Egy ritka teljesítmény, épp most feloldva",
  "A toast you point at waits until the pointer leaves.": "Az értesítés, amelyre rámutatsz, megvárja, amíg a mutató elhagyja.",
@@ -182,6 +190,7 @@ window.__seI18n?.add(
  "Browser API {v}": "Böngésző API {v}",
  "Browser look": "Böngésző megjelenés",
  "Buffer": "Puffer",
+ "Bug report": "Hibajelentés",
  "Built {day}": "Build: {day}",
  "Bulleted list": "Felsorolás",
  "Bundle {id}": "Csomag {id}",
@@ -288,6 +297,7 @@ window.__seI18n?.add(
  "Controller connected": "Kontroller csatlakoztatva",
  "Cool": "Hűvös",
  "Copied": "Másolva",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Kimásolja a téma, a Steam és a Millennium verzióját, a bővítményeidet, a módosított beállításokat és a hibakereső mód által megőrzött hibákat, hogy beilleszthesd egy hibajelentésbe. Semmit a fiókodról, barátaidról vagy mappáidról.",
  "Copy": "Másolás",
  "Copy Steam ID": "Steam-azonosító másolása",
  "Copy [game copy]": "Példány",
@@ -298,6 +308,7 @@ window.__seI18n?.add(
  "Copy link": "Hivatkozás másolása",
  "Copy link to this section": "Hivatkozás másolása erre a szakaszra",
  "Copy profile link": "Profilhivatkozás másolása",
+ "Copy report": "Jelentés másolása",
  "Copy section": "Szakasz másolása",
  "Copy selector": "Szelektor másolása",
  "Copy specs": "Specifikációk másolása",
@@ -331,6 +342,8 @@ window.__seI18n?.add(
  "Dark": "Sötét",
  "Date Added to Library": "Könyvtárhoz adás dátuma",
  "Deals across the store": "Ajánlatok az egész áruházban",
+ "Debug mode": "Hibakereső mód",
+ "Debug report": "Hibakeresési jelentés",
  "Deepest ink": "Legmélyebb tinta",
  "Default": "Alapértelmezett",
  "Delete": "Törlés",
@@ -442,6 +455,10 @@ window.__seI18n?.add(
  "Find an emoticon": "Hangulatjel keresése",
  "Find it in your library": "Keresd meg a könyvtáradban",
  "Find something new": "Fedezz fel valami újat",
+ "First keep your current {n} item as a collection": {
+  "one": "Előbb a jelenlegi {n} elemed mentése gyűjteményként",
+  "other": "Előbb a jelenlegi {n} elemed mentése gyűjteményként"
+ },
  "First plays": "Első indítások",
  "Fixed": "Rögzített",
  "Focus ring": "Fókuszkeret",
@@ -456,6 +473,7 @@ window.__seI18n?.add(
  "Font name": "Betűtípus neve",
  "For everyone in the chat": "A csevegés minden résztvevőjének",
  "For everyone in the group": "A csoport minden tagjának",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Akadáshoz, villódzáshoz vagy fagyáshoz, amelyek nem adnak hibát: nyomd meg a Felvételt, menj a fő ablakban a hibához, és idézd elő, amíg le nem telik az idő. A felvétel a jelentésbe kerül.",
  "Forest": "Erdő",
  "Formatting": "Formázás",
  "Forums for every game": "Fórumok minden játékhoz",
@@ -657,6 +675,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Csak egy játéksáv megtartása",
  "Keep panels open": "Panelek nyitva tartása",
  "Keep playing": "Játék folytatása",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Megőrzi azokat a hibákat, amelyeket a téma különben csendben kihagyna, és kiírja őket a Steam konzoljára, egy hibajelentéshez. Kikapcsolva semmit sem őriz meg.",
  "Keeps the last {n} minutes, ready to clip": "Megtartja az utolsó {n} percet, vágásra készen",
  "Keeps your recent play, ready to clip": "Megtartja a legutóbbi játékmenetet, vágásra készen",
  "Keyboard": "Billentyűzet",
@@ -807,6 +826,10 @@ window.__seI18n?.add(
  "Nebula": "Köd",
  "Needs an update": "Frissítésre szorul",
  "Needs attention": "Figyelmet igényel",
+ "Needs {n} item": {
+  "one": "{n} elemet igényel",
+  "other": "{n} elemet igényel"
+ },
  "Needs {size} more": "Még {size} szükséges",
  "Negative": "Negatív",
  "Network": "Hálózat",
@@ -875,6 +898,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Egyik játékod sincs telepítve",
  "None of your newest games is installed": "Egyik legújabb játékod sincs telepítve",
  "None of your recent games is installed": "Egyik legutóbbi játékod sincs telepítve",
+ "Not copied": "Nincs másolva",
  "Not in a collection": "Nincs gyűjteményben",
  "Not in your library": "Nincs a könyvtáradban",
  "Not installed": "Nincs telepítve",
@@ -897,6 +921,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Még nincs kiválasztva semmi",
  "Nothing to show from the friends and kinds turned on": "Nincs mit mutatni a bekapcsolt barátoktól és típusokból",
  "Nothing unlocked yet": "Még semmi sincs feloldva",
+ "Notices": "Közlemények",
  "Notification": "Értesítés",
  "Notification settings": "Értesítési beállítások",
  "Notifications": "Értesítések",
@@ -1104,10 +1129,14 @@ window.__seI18n?.add(
  "Recently played": "Nemrég játszott",
  "Recommendations": "Ajánlások",
  "Reconnecting…": "Újracsatlakozás…",
+ "Record": "Felvétel",
  "Record gameplay in the background or on demand": "Játékmenet rögzítése a háttérben vagy igény szerint",
+ "Record {n} s": "{n} mp felvétele",
+ "Recorded": "Felvéve",
  "Recording and clips": "Felvétel és klipek",
  "Recording in the background": "Felvétel a háttérben",
  "Recording when you ask": "Felvétel kérésre",
+ "Recording… {n} s": "Felvétel… {n} mp",
  "Redeem": "Beváltás",
  "Redeem Wallet Code": "Pénztárca-kód beváltása",
  "Reduced": "Csökkentett",
@@ -1377,6 +1406,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "A Steam bezárul és újra megnyílik: egy hívás véget ér, és a letöltések szünetelnek, amíg vissza nem tér.",
  "Steam couldn't join this group chat (error {code}).": "A Steam nem tudott csatlakozni ehhez a csoportos csevegéshez (hiba: {code}).",
  "Steam creates the backup files in this folder": "A Steam ebben a mappában hozza létre a mentési fájlokat",
+ "Steam developer mode": "Steam fejlesztői mód",
  "Steam forums": "Steam-fórumok",
  "Steam group": "Steam-csoport",
  "Steam official": "Hivatalos Steam",
@@ -1387,9 +1417,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "A Steam nem rögzíti a játékaidat",
  "Steam's": "A Steamé",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "A Steam Barátok és csevegés nem jeleníthető meg itt ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "A Steam fejlesztői módja, és mit küldj egy hibajelentéssel.",
  "Steam's friend activity didn't load": "A Steam ismerőstevékenysége nem töltődött be",
  "Steam's notification toasts in the theme's design.": "A Steam értesítései a téma kinézetében.",
  "Steam's notification toasts.": "A Steam értesítései.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "A Steam saját fejlesztői funkciói: a konzolja és a menük fejlesztői elemei. A Steam beállítását módosítja, nem a témát.",
  "Steam's own wall of games, then the window at once.": "A Steam saját játékfala, majd azonnal az ablak.",
  "Steam's suggestions": "A Steam javaslatai",
  "Still": "Álló",
@@ -1409,6 +1441,10 @@ window.__seI18n?.add(
  "Strong": "Erős",
  "Strong border": "Erős szegély",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "one": "Feliratkozás {n} szükséges elemmel",
+  "other": "Feliratkozás {n} szükséges elemmel"
+ },
  "Suggest every dismissed game again": "Minden elvetett játék újbóli javaslata",
  "Suggest it again": "Javasold újra",
  "Summary": "Összefoglaló",
@@ -1702,6 +1738,7 @@ window.__seI18n?.add(
  "Your games and what's new": "Játékaid és az újdonságok",
  "Your games' news, as Steam's Home shows it": "Játékaid hírei, ahogy a Steam Kezdőlapja mutatja",
  "Your gift inventory": "Ajándékleltárad",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "A legutóbb játszott játékaid az oldalsáv szabad helyén, a felső és alsó gombjai között, ahány elfér. Kattintásra elindul a játék, jobb kattintásra megnyílik a menüje.",
  "Your library shuffled, new each time you come back to Home": "Könyvtárad összekeverve, minden alkalommal új, amikor visszatérsz a Kezdőlapra",
  "Your name and picture": "Neved és képed",
  "Your own cover for the game": "Saját borító a játékhoz",
@@ -1892,6 +1929,10 @@ window.__seI18n?.add(
   "one": "{n} bájt",
   "other": "{n} bájt"
  },
+ "{n} change note": {
+  "one": "{n} változásjegyzet",
+  "other": "{n} változásjegyzet"
+ },
  "{n} change waiting": {
   "one": "{n} módosítás vár",
   "other": "{n} módosítás vár"
@@ -1972,14 +2013,30 @@ window.__seI18n?.add(
  "{n} h": "{n} ó",
  "{n} h ago": "{n} órája",
  "{n} h left": "{n} ó van hátra",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "one": "{n} rejtett teljesítmény kimarad a keresésből, hogy semmi ne derüljön ki",
+  "other": "{n} rejtett teljesítmény kimarad a keresésből, hogy semmi ne derüljön ki"
+ },
+ "{n} image": {
+  "one": "{n} kép",
+  "other": "{n} kép"
+ },
  "{n} in the queue": {
   "one": "{n} a sorban",
   "other": "{n} a sorban"
  },
  "{n} installed": "{n} telepítve",
+ "{n} installed · {size}": {
+  "one": "Telepítve: {n} · {size}",
+  "other": "Telepítve: {n} · {size}"
+ },
  "{n} item": {
   "one": "{n} tárgy",
   "other": "{n} tárgy"
+ },
+ "{n} item needs you": {
+  "one": "{n} elem igényli a figyelmed",
+  "other": "{n} elem igényli a figyelmed"
  },
  "{n} left": "{n} van hátra",
  "{n} letter or digit": {
@@ -2052,6 +2109,14 @@ window.__seI18n?.add(
   "one": "{n} bejegyzés",
   "other": "{n} bejegyzés"
  },
+ "{n} rating": {
+  "one": "{n} értékelés",
+  "other": "{n} értékelés"
+ },
+ "{n} reply": {
+  "one": "{n} válasz",
+  "other": "{n} válasz"
+ },
  "{n} result": {
   "one": "{n} találat",
   "other": "{n} találat"
@@ -2090,6 +2155,14 @@ window.__seI18n?.add(
   "one": "{n} filmzene",
   "other": "{n} filmzene"
  },
+ "{n} stay": {
+  "one": "{n} marad",
+  "other": "{n} marad"
+ },
+ "{n} subscriber": {
+  "one": "{n} feliratkozó",
+  "other": "{n} feliratkozó"
+ },
  "{n} text channel": {
   "one": "{n} szöveges csatorna",
   "other": "{n} szöveges csatorna"
@@ -2114,6 +2187,10 @@ window.__seI18n?.add(
  "{n} update available": {
   "one": "{n} frissítés érhető el",
   "other": "{n} frissítés érhető el"
+ },
+ "{n} video": {
+  "one": "{n} videó",
+  "other": "{n} videó"
  },
  "{n} viewer": {
   "one": "{n} néző",
@@ -2176,7 +2253,11 @@ window.__seI18n?.add(
   "other": "{what} · a(z) {n} DLC-jükkel"
  },
  "· by {name}": "· készítette: {name}",
- "“{name}” is another collection's name: saving replaces that collection": "A(z) „{name}” egy másik gyűjtemény neve: a mentés lecseréli azt a gyűjteményt"
+ "“{name}” is another collection's name: saving replaces that collection": "A(z) „{name}” egy másik gyűjtemény neve: a mentés lecseréli azt a gyűjteményt",
+ "−{n} unsubscribed": {
+  "one": "−{n} leiratkozva",
+  "other": "−{n} leiratkozva"
+ }
 },
 {
  "accessibility": "Akadálymentesítés",

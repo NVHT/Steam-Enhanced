@@ -9,6 +9,12 @@ window.__seI18n?.add(
   "one": "+{n} další",
   "other": "+{n} dalších"
  },
+ "+{n} to download": {
+  "few": "Ke stažení: +{n}",
+  "many": "Ke stažení: +{n}",
+  "one": "Ke stažení: +{n}",
+  "other": "Ke stažení: +{n}"
+ },
  "1 min": "1 min",
  "10 s": "10 s",
  "20 s": "20 s",
@@ -38,6 +44,12 @@ window.__seI18n?.add(
  "A notification for each new message": "Oznámení u každé nové zprávy",
  "A picture of your own behind the game": "Vlastní obrázek za hrou",
  "A plain background, then a fade.": "Prosté pozadí, pak prolnutí.",
+ "A private collection of {n} item": {
+  "few": "Soukromá kolekce, položky: {n}",
+  "many": "Soukromá kolekce, položky: {n}",
+  "one": "Soukromá kolekce, položky: {n}",
+  "other": "Soukromá kolekce, položky: {n}"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Nabídka tlačítka lišty nebo karta stahování se otevře, když na ní spočine ukazatel.",
  "A rare achievement, just unlocked": "Vzácný úspěch, právě odemčený",
  "A toast you point at waits until the pointer leaves.": "Oznámení, na které ukážete, počká, dokud ukazatel neodjede.",
@@ -190,6 +202,7 @@ window.__seI18n?.add(
  "Browser API {v}": "API prohlížeče {v}",
  "Browser look": "Vzhled prohlížeče",
  "Buffer": "Vyrovnávací paměť",
+ "Bug report": "Hlášení chyby",
  "Built {day}": "Sestaveno {day}",
  "Bulleted list": "Odrážkový seznam",
  "Bundle {id}": "Balíček {id}",
@@ -300,6 +313,7 @@ window.__seI18n?.add(
  "Controller connected": "Ovladač připojen",
  "Cool": "Chladné",
  "Copied": "Zkopírováno",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Zkopíruje verze motivu, Steamu a Millennia, vaše doplňky, změněná nastavení a chyby uložené režimem ladění, pro vložení do hlášení chyby. Nic o vašem účtu, přátelích ani složkách.",
  "Copy": "Kopírovat",
  "Copy Steam ID": "Kopírovat Steam ID",
  "Copy [game copy]": "Kopie",
@@ -310,6 +324,7 @@ window.__seI18n?.add(
  "Copy link": "Kopírovat odkaz",
  "Copy link to this section": "Kopírovat odkaz na tuto sekci",
  "Copy profile link": "Kopírovat odkaz na profil",
+ "Copy report": "Kopírovat zprávu",
  "Copy section": "Kopírovat sekci",
  "Copy selector": "Kopírovat selektor",
  "Copy specs": "Kopírovat parametry",
@@ -343,6 +358,8 @@ window.__seI18n?.add(
  "Dark": "Tmavé",
  "Date Added to Library": "Datum přidání do knihovny",
  "Deals across the store": "Nabídky napříč obchodem",
+ "Debug mode": "Režim ladění",
+ "Debug report": "Zpráva o ladění",
  "Deepest ink": "Nejhlubší inkoust",
  "Default": "Výchozí",
  "Delete": "Smazat",
@@ -454,6 +471,12 @@ window.__seI18n?.add(
  "Find an emoticon": "Najít emotikon",
  "Find it in your library": "Najít ve vaší knihovně",
  "Find something new": "Objevte něco nového",
+ "First keep your current {n} item as a collection": {
+  "few": "Nejprve uložit současné položky ({n}) jako kolekci",
+  "many": "Nejprve uložit současné položky ({n}) jako kolekci",
+  "one": "Nejprve uložit současné položky ({n}) jako kolekci",
+  "other": "Nejprve uložit současné položky ({n}) jako kolekci"
+ },
  "First plays": "První hraní",
  "Fixed": "Pevná",
  "Focus ring": "Rámeček fokusu",
@@ -468,6 +491,7 @@ window.__seI18n?.add(
  "Font name": "Název písma",
  "For everyone in the chat": "Pro všechny v chatu",
  "For everyone in the group": "Pro všechny ve skupině",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Na trhání, blikání nebo zamrzání, které nehlásí chybu: stiskněte Nahrát, přejděte v hlavním okně k problému a vyvolávejte ho, dokud čas nevyprší. Záznam se přidá do zprávy.",
  "Forest": "Les",
  "Formatting": "Formátování",
  "Forums for every game": "Fóra ke každé hře",
@@ -671,6 +695,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Ponechat jen lištu her",
  "Keep panels open": "Nechat panely otevřené",
  "Keep playing": "Hrát dál",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Uchovává chyby, které by motiv jinak tiše přeskočil, a zapisuje je do konzole Steamu, pro hlášení chyby. Vypnuto: nic se neuchovává.",
  "Keeps the last {n} minutes, ready to clip": "Uchovává posledních {n} minut, připravených k vystřižení",
  "Keeps your recent play, ready to clip": "Uchovává vaše nedávné hraní, připravené k vystřižení",
  "Keyboard": "Klávesnice",
@@ -823,6 +848,12 @@ window.__seI18n?.add(
  "Nebula": "Mlhovina",
  "Needs an update": "Vyžaduje aktualizaci",
  "Needs attention": "Vyžaduje pozornost",
+ "Needs {n} item": {
+  "few": "Vyžadované položky: {n}",
+  "many": "Vyžadované položky: {n}",
+  "one": "Vyžadované položky: {n}",
+  "other": "Vyžadované položky: {n}"
+ },
  "Needs {size} more": "Potřebuje o {size} více",
  "Negative": "Negativní",
  "Network": "Síť",
@@ -891,6 +922,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Žádná z vašich her není nainstalována",
  "None of your newest games is installed": "Žádná z vašich nejnovějších her není nainstalována",
  "None of your recent games is installed": "Žádná z vašich nedávných her není nainstalována",
+ "Not copied": "Nezkopírováno",
  "Not in a collection": "Není ve sbírce",
  "Not in your library": "Není ve vaší knihovně",
  "Not installed": "Nenainstalováno",
@@ -913,6 +945,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Zatím nic nevybráno",
  "Nothing to show from the friends and kinds turned on": "Od zapnutých přátel a druhů není co zobrazit",
  "Nothing unlocked yet": "Zatím nic odemčeno",
+ "Notices": "Upozornění",
  "Notification": "Oznámení",
  "Notification settings": "Nastavení oznámení",
  "Notifications": "Oznámení",
@@ -1122,10 +1155,14 @@ window.__seI18n?.add(
  "Recently played": "Nedávno hrané",
  "Recommendations": "Doporučení",
  "Reconnecting…": "Obnovování připojení…",
+ "Record": "Nahrát",
  "Record gameplay in the background or on demand": "Nahrávejte hraní na pozadí nebo na požádání",
+ "Record {n} s": "Nahrát {n} s",
+ "Recorded": "Nahráno",
  "Recording and clips": "Nahrávání a klipy",
  "Recording in the background": "Nahrávání na pozadí",
  "Recording when you ask": "Nahrávání na požádání",
+ "Recording… {n} s": "Nahrávání… {n} s",
  "Redeem": "Uplatnit",
  "Redeem Wallet Code": "Uplatnit kód do peněženky",
  "Reduced": "Omezený",
@@ -1409,6 +1446,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam se zavře a znovu otevře: hovor skončí a stahování se pozastaví, dokud se nevrátí.",
  "Steam couldn't join this group chat (error {code}).": "Steam se nemohl připojit k tomuto skupinovému chatu (chyba {code}).",
  "Steam creates the backup files in this folder": "Steam vytvoří záložní soubory v této složce",
+ "Steam developer mode": "Vývojářský režim Steamu",
  "Steam forums": "Fóra Steamu",
  "Steam group": "Skupina Steam",
  "Steam official": "Oficiální Steam",
@@ -1419,9 +1457,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam nebude nahrávat vaše hry",
  "Steam's": "Od Steamu",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Přátele a chat Steamu zde nelze zobrazit ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "Vývojářský režim Steamu a co poslat s hlášením chyby.",
  "Steam's friend activity didn't load": "Aktivitu přátel ze Steamu se nepodařilo načíst",
  "Steam's notification toasts in the theme's design.": "Oznámení Steamu v designu motivu.",
  "Steam's notification toasts.": "Oznámení Steamu.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Vlastní vývojářské funkce Steamu: jeho konzole a vývojářské položky v nabídkách. Mění nastavení Steamu, ne motiv.",
  "Steam's own wall of games, then the window at once.": "Vlastní stěna her Steamu, pak hned okno.",
  "Steam's suggestions": "Návrhy Steamu",
  "Still": "Statické",
@@ -1441,6 +1481,12 @@ window.__seI18n?.add(
  "Strong": "Výrazný",
  "Strong border": "Výrazný okraj",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "few": "Odebírat i s vyžadovanými položkami ({n})",
+  "many": "Odebírat i s vyžadovanými položkami ({n})",
+  "one": "Odebírat i s vyžadovanými položkami ({n})",
+  "other": "Odebírat i s vyžadovanými položkami ({n})"
+ },
  "Suggest every dismissed game again": "Znovu navrhovat všechny odmítnuté hry",
  "Suggest it again": "Znovu ji navrhovat",
  "Summary": "Shrnutí",
@@ -1736,6 +1782,7 @@ window.__seI18n?.add(
  "Your games and what's new": "Vaše hry a co je nového",
  "Your games' news, as Steam's Home shows it": "Novinky vašich her tak, jak je ukazuje Domů od Steamu",
  "Your gift inventory": "Váš inventář dárků",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "Naposledy hrané hry ve volném místě postranní lišty mezi tlačítky nahoře a dole, kolik se jich vejde. Kliknutí spustí hru, pravé tlačítko otevře její nabídku.",
  "Your library shuffled, new each time you come back to Home": "Vaše knihovna zamíchaná, nová při každém návratu na Domů",
  "Your name and picture": "Vaše jméno a obrázek",
  "Your own cover for the game": "Vlastní obal hry",
@@ -1962,6 +2009,12 @@ window.__seI18n?.add(
   "one": "{n} bajt",
   "other": "{n} bajtů"
  },
+ "{n} change note": {
+  "few": "Poznámky ke změnám: {n}",
+  "many": "Poznámky ke změnám: {n}",
+  "one": "Poznámky ke změnám: {n}",
+  "other": "Poznámky ke změnám: {n}"
+ },
  "{n} change waiting": {
   "few": "{n} čekající změny",
   "many": "{n} čekající změny",
@@ -2080,6 +2133,18 @@ window.__seI18n?.add(
  "{n} h": "{n} h",
  "{n} h ago": "před {n} h",
  "{n} h left": "zbývá {n} h",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "few": "{n} skryté úspěchy se neprohledávají, aby se nic neprozradilo",
+  "many": "{n} skrytého úspěchu se neprohledává, aby se nic neprozradilo",
+  "one": "{n} skrytý úspěch se neprohledává, aby se nic neprozradilo",
+  "other": "{n} skrytých úspěchů se neprohledává, aby se nic neprozradilo"
+ },
+ "{n} image": {
+  "few": "Obrázky: {n}",
+  "many": "Obrázky: {n}",
+  "one": "Obrázky: {n}",
+  "other": "Obrázky: {n}"
+ },
  "{n} in the queue": {
   "few": "{n} ve frontě",
   "many": "{n} ve frontě",
@@ -2087,11 +2152,23 @@ window.__seI18n?.add(
   "other": "{n} ve frontě"
  },
  "{n} installed": "nainstalováno: {n}",
+ "{n} installed · {size}": {
+  "few": "Nainstalováno: {n} · {size}",
+  "many": "Nainstalováno: {n} · {size}",
+  "one": "Nainstalováno: {n} · {size}",
+  "other": "Nainstalováno: {n} · {size}"
+ },
  "{n} item": {
   "few": "{n} položky",
   "many": "{n} položky",
   "one": "{n} položka",
   "other": "{n} položek"
+ },
+ "{n} item needs you": {
+  "few": "Položky vyžadující pozornost: {n}",
+  "many": "Položky vyžadující pozornost: {n}",
+  "one": "Položky vyžadující pozornost: {n}",
+  "other": "Položky vyžadující pozornost: {n}"
  },
  "{n} left": "zbývá {n}",
  "{n} letter or digit": {
@@ -2194,6 +2271,18 @@ window.__seI18n?.add(
   "one": "{n} příspěvek",
   "other": "{n} příspěvků"
  },
+ "{n} rating": {
+  "few": "Hodnocení: {n}",
+  "many": "Hodnocení: {n}",
+  "one": "Hodnocení: {n}",
+  "other": "Hodnocení: {n}"
+ },
+ "{n} reply": {
+  "few": "{n} odpovědi",
+  "many": "{n} odpovědi",
+  "one": "{n} odpověď",
+  "other": "{n} odpovědí"
+ },
  "{n} result": {
   "few": "{n} výsledky",
   "many": "{n} výsledku",
@@ -2250,6 +2339,18 @@ window.__seI18n?.add(
   "one": "{n} soundtrack",
   "other": "{n} soundtracků"
  },
+ "{n} stay": {
+  "few": "Zůstává: {n}",
+  "many": "Zůstává: {n}",
+  "one": "Zůstává: {n}",
+  "other": "Zůstává: {n}"
+ },
+ "{n} subscriber": {
+  "few": "Odběratelé: {n}",
+  "many": "Odběratelé: {n}",
+  "one": "Odběratelé: {n}",
+  "other": "Odběratelé: {n}"
+ },
  "{n} text channel": {
   "few": "{n} textové kanály",
   "many": "{n} textového kanálu",
@@ -2286,6 +2387,12 @@ window.__seI18n?.add(
   "many": "{n} dostupné aktualizace",
   "one": "{n} dostupná aktualizace",
   "other": "{n} dostupných aktualizací"
+ },
+ "{n} video": {
+  "few": "Videa: {n}",
+  "many": "Videa: {n}",
+  "one": "Videa: {n}",
+  "other": "Videa: {n}"
  },
  "{n} viewer": {
   "few": "{n} diváci",
@@ -2362,7 +2469,13 @@ window.__seI18n?.add(
   "other": "{what} · včetně {n} DLC"
  },
  "· by {name}": "· od {name}",
- "“{name}” is another collection's name: saving replaces that collection": "„{name}“ je název jiné sbírky: uložením ji nahradíte"
+ "“{name}” is another collection's name: saving replaces that collection": "„{name}“ je název jiné sbírky: uložením ji nahradíte",
+ "−{n} unsubscribed": {
+  "few": "Zrušeno: −{n}",
+  "many": "Zrušeno: −{n}",
+  "one": "Zrušeno: −{n}",
+  "other": "Zrušeno: −{n}"
+ }
 },
 {
  "accessibility": "Přístupnost",

@@ -6,6 +6,9 @@ window.__seI18n?.add(
  "+{n} more": {
   "other": "+อีก {n}"
  },
+ "+{n} to download": {
+  "other": "+{n} รอดาวน์โหลด"
+ },
  "1 min": "1 นาที",
  "10 s": "10 วิ",
  "20 s": "20 วิ",
@@ -35,6 +38,9 @@ window.__seI18n?.add(
  "A notification for each new message": "การแจ้งเตือนสำหรับข้อความใหม่แต่ละข้อความ",
  "A picture of your own behind the game": "รูปของคุณเองด้านหลังเกม",
  "A plain background, then a fade.": "พื้นหลังเรียบ ๆ แล้วค่อย ๆ ปรากฏ",
+ "A private collection of {n} item": {
+  "other": "คอลเลกชันส่วนตัว {n} ไอเทม"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "เมนูของปุ่มแถบข้าง หรือการ์ดดาวน์โหลด จะเปิดเมื่อวางตัวชี้ไว้",
  "A rare achievement, just unlocked": "ความสำเร็จหายาก เพิ่งปลดล็อก",
  "A toast you point at waits until the pointer leaves.": "ป้ายแจ้งเตือนที่คุณชี้อยู่จะรอจนกว่าตัวชี้จะออกไป",
@@ -178,6 +184,7 @@ window.__seI18n?.add(
  "Browser API {v}": "Browser API {v}",
  "Browser look": "แบบเบราว์เซอร์",
  "Buffer": "บัฟเฟอร์",
+ "Bug report": "รายงานข้อผิดพลาด",
  "Built {day}": "สร้างเมื่อ {day}",
  "Bulleted list": "รายการสัญลักษณ์แสดงหัวข้อย่อย",
  "Bundle {id}": "ชุดรวม {id}",
@@ -282,6 +289,7 @@ window.__seI18n?.add(
  "Controller connected": "เชื่อมต่อคอนโทรลเลอร์แล้ว",
  "Cool": "เย็น",
  "Copied": "คัดลอกแล้ว",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "คัดลอกเวอร์ชันของธีม Steam และ Millennium ปลั๊กอินของคุณ การตั้งค่าที่คุณเปลี่ยน และข้อผิดพลาดที่โหมดดีบักเก็บไว้ เพื่อวางในรายงานข้อผิดพลาด ไม่มีข้อมูลเกี่ยวกับบัญชี เพื่อน หรือโฟลเดอร์ของคุณ",
  "Copy": "คัดลอก",
  "Copy Steam ID": "คัดลอก Steam ID",
  "Copy [game copy]": "สำเนา",
@@ -292,6 +300,7 @@ window.__seI18n?.add(
  "Copy link": "คัดลอกลิงก์",
  "Copy link to this section": "คัดลอกลิงก์ไปยังส่วนนี้",
  "Copy profile link": "คัดลอกลิงก์โปรไฟล์",
+ "Copy report": "คัดลอกรายงาน",
  "Copy section": "คัดลอกส่วน",
  "Copy selector": "คัดลอกตัวเลือก",
  "Copy specs": "คัดลอกสเปก",
@@ -325,6 +334,8 @@ window.__seI18n?.add(
  "Dark": "มืด",
  "Date Added to Library": "วันที่เพิ่มลงในคลัง",
  "Deals across the store": "ดีลทั่วทั้งร้านค้า",
+ "Debug mode": "โหมดดีบัก",
+ "Debug report": "รายงานดีบัก",
  "Deepest ink": "หมึกที่ลึกที่สุด",
  "Default": "ค่าเริ่มต้น",
  "Delete": "ลบ",
@@ -436,6 +447,9 @@ window.__seI18n?.add(
  "Find an emoticon": "ค้นหาอีโมติคอน",
  "Find it in your library": "ค้นหาในคลังของคุณ",
  "Find something new": "ค้นหาสิ่งใหม่",
+ "First keep your current {n} item as a collection": {
+  "other": "บันทึกไอเทมปัจจุบัน {n} รายการเป็นคอลเลกชันก่อน"
+ },
  "First plays": "เล่นครั้งแรก",
  "Fixed": "คงที่",
  "Focus ring": "กรอบโฟกัส",
@@ -450,6 +464,7 @@ window.__seI18n?.add(
  "Font name": "ชื่อฟอนต์",
  "For everyone in the chat": "สำหรับทุกคนในแชท",
  "For everyone in the group": "สำหรับทุกคนในกลุ่ม",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "สำหรับอาการกระตุก กะพริบ หรือค้าง ซึ่งไม่แสดงข้อผิดพลาด: กดบันทึก ไปที่ปัญหาในหน้าต่างหลัก และทำให้เกิดขึ้นจนกว่าจะหมดเวลา การบันทึกจะรวมอยู่ในรายงาน",
  "Forest": "ป่า",
  "Formatting": "การจัดรูปแบบ",
  "Forums for every game": "ฟอรัมสำหรับทุกเกม",
@@ -650,6 +665,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "เก็บไว้เพียงแถบเกม",
  "Keep panels open": "เปิดแผงค้างไว้",
  "Keep playing": "เล่นต่อ",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "เก็บข้อผิดพลาดที่ธีมจะข้ามไปอย่างเงียบ ๆ และบันทึกลงในคอนโซลของ Steam เพื่อใช้ในรายงานข้อผิดพลาด เมื่อปิด จะไม่เก็บอะไรไว้",
  "Keeps the last {n} minutes, ready to clip": "เก็บ {n} นาทีล่าสุด พร้อมตัดคลิป",
  "Keeps your recent play, ready to clip": "เก็บการเล่นล่าสุดของคุณ พร้อมตัดคลิป",
  "Keyboard": "คีย์บอร์ด",
@@ -799,6 +815,9 @@ window.__seI18n?.add(
  "Nebula": "เนบิวลา",
  "Needs an update": "ต้องอัปเดต",
  "Needs attention": "ต้องให้ความสนใจ",
+ "Needs {n} item": {
+  "other": "ต้องใช้ {n} ไอเทม"
+ },
  "Needs {size} more": "ต้องการเพิ่มอีก {size}",
  "Negative": "แง่ลบ",
  "Network": "เครือข่าย",
@@ -867,6 +886,7 @@ window.__seI18n?.add(
  "None of your games is installed": "ไม่มีเกมของคุณที่ติดตั้งอยู่",
  "None of your newest games is installed": "ไม่มีเกมใหม่ล่าสุดของคุณที่ติดตั้งอยู่",
  "None of your recent games is installed": "ไม่มีเกมที่เล่นล่าสุดของคุณที่ติดตั้งอยู่",
+ "Not copied": "ไม่ได้คัดลอก",
  "Not in a collection": "ไม่อยู่ในคอลเลกชัน",
  "Not in your library": "ไม่อยู่ในคลังของคุณ",
  "Not installed": "ยังไม่ได้ติดตั้ง",
@@ -889,6 +909,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "ยังไม่ได้เลือกอะไร",
  "Nothing to show from the friends and kinds turned on": "ไม่มีอะไรจะแสดงจากเพื่อนและประเภทที่เปิดไว้",
  "Nothing unlocked yet": "ยังไม่ได้ปลดล็อกอะไร",
+ "Notices": "ประกาศ",
  "Notification": "การแจ้งเตือน",
  "Notification settings": "การตั้งค่าการแจ้งเตือน",
  "Notifications": "การแจ้งเตือน",
@@ -1095,10 +1116,14 @@ window.__seI18n?.add(
  "Recently played": "เล่นล่าสุด",
  "Recommendations": "คำแนะนำ",
  "Reconnecting…": "กำลังเชื่อมต่อใหม่…",
+ "Record": "บันทึก",
  "Record gameplay in the background or on demand": "บันทึกการเล่นเกมในพื้นหลังหรือเมื่อต้องการ",
+ "Record {n} s": "บันทึก {n} วิ",
+ "Recorded": "บันทึกแล้ว",
  "Recording and clips": "การบันทึกและคลิป",
  "Recording in the background": "บันทึกในพื้นหลัง",
  "Recording when you ask": "บันทึกเมื่อคุณสั่ง",
+ "Recording… {n} s": "กำลังบันทึก… {n} วิ",
  "Redeem": "แลกรับ",
  "Redeem Wallet Code": "แลกรับรหัสกระเป๋าเงิน",
  "Reduced": "ลดลง",
@@ -1361,6 +1386,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam จะปิดและเปิดอีกครั้ง: การโทรจะจบ และการดาวน์โหลดจะหยุดชั่วคราวจนกว่าจะกลับมา",
  "Steam couldn't join this group chat (error {code}).": "Steam ไม่สามารถเข้าร่วมแชทกลุ่มนี้ได้ (ข้อผิดพลาด {code})",
  "Steam creates the backup files in this folder": "Steam จะสร้างไฟล์สำรองในโฟลเดอร์นี้",
+ "Steam developer mode": "โหมดนักพัฒนาของ Steam",
  "Steam forums": "ฟอรัม Steam",
  "Steam group": "กลุ่ม Steam",
  "Steam official": "ทางการของ Steam",
@@ -1371,9 +1397,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam จะไม่บันทึกเกมของคุณ",
  "Steam's": "ของ Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "ไม่สามารถแสดงเพื่อนและแชทของ Steam ที่นี่ได้ ({reason})",
+ "Steam's developer mode, and what to send with a bug report.": "โหมดนักพัฒนาของ Steam และสิ่งที่ควรส่งไปพร้อมรายงานข้อผิดพลาด",
  "Steam's friend activity didn't load": "ไม่สามารถโหลดกิจกรรมของเพื่อนใน Steam ได้",
  "Steam's notification toasts in the theme's design.": "ป้ายแจ้งเตือนของ Steam ในดีไซน์ของธีม",
  "Steam's notification toasts.": "ป้ายแจ้งเตือนของ Steam",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "ฟีเจอร์สำหรับนักพัฒนาของ Steam เอง: คอนโซลและรายการสำหรับนักพัฒนาในเมนู การตั้งค่านี้เปลี่ยนการตั้งค่าของ Steam ไม่ใช่ธีม",
  "Steam's own wall of games, then the window at once.": "กำแพงเกมของ Steam เอง แล้วหน้าต่างปรากฏทันที",
  "Steam's suggestions": "คำแนะนำของ Steam",
  "Still": "นิ่ง",
@@ -1393,6 +1421,9 @@ window.__seI18n?.add(
  "Strong": "เข้ม",
  "Strong border": "ขอบเข้ม",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "other": "ติดตามพร้อมไอเทมที่จำเป็น {n} รายการ"
+ },
  "Suggest every dismissed game again": "แนะนำทุกเกมที่ปิดไปอีกครั้ง",
  "Suggest it again": "แนะนำอีกครั้ง",
  "Summary": "สรุป",
@@ -1685,6 +1716,7 @@ window.__seI18n?.add(
  "Your games and what's new": "เกมของคุณและสิ่งใหม่",
  "Your games' news, as Steam's Home shows it": "ข่าวเกมของคุณ ตามที่หน้าหลักของ Steam แสดง",
  "Your gift inventory": "คลังของขวัญของคุณ",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "เกมที่คุณเล่นล่าสุดในพื้นที่ว่างของแถบข้าง ระหว่างปุ่มด้านบนและด้านล่าง เท่าที่ใส่ได้ คลิกเพื่อเล่นเกม คลิกขวาเพื่อเปิดเมนู",
  "Your library shuffled, new each time you come back to Home": "คลังของคุณแบบสุ่ม ใหม่ทุกครั้งที่คุณกลับมาที่หน้าหลัก",
  "Your name and picture": "ชื่อและรูปของคุณ",
  "Your own cover for the game": "ปกของคุณเองสำหรับเกม",
@@ -1857,6 +1889,9 @@ window.__seI18n?.add(
  "{n} byte": {
   "other": "{n} ไบต์"
  },
+ "{n} change note": {
+  "other": "บันทึกการเปลี่ยนแปลง {n} รายการ"
+ },
  "{n} change waiting": {
   "other": "มีการเปลี่ยนแปลงรออยู่ {n} รายการ"
  },
@@ -1918,12 +1953,24 @@ window.__seI18n?.add(
  "{n} h": "{n} ชม.",
  "{n} h ago": "{n} ชม. ที่แล้ว",
  "{n} h left": "เหลือ {n} ชม.",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "other": "ไม่ค้นหาความสำเร็จที่ซ่อนอยู่ {n} รายการ เพื่อไม่ให้เปิดเผยอะไร"
+ },
+ "{n} image": {
+  "other": "รูปภาพ {n} รูป"
+ },
  "{n} in the queue": {
   "other": "{n} รายการในคิว"
  },
  "{n} installed": "ติดตั้งแล้ว {n}",
+ "{n} installed · {size}": {
+  "other": "ติดตั้งแล้ว {n} รายการ · {size}"
+ },
  "{n} item": {
   "other": "{n} รายการ"
+ },
+ "{n} item needs you": {
+  "other": "{n} ไอเทมรอคุณจัดการ"
  },
  "{n} left": "เหลือ {n}",
  "{n} letter or digit": {
@@ -1981,6 +2028,12 @@ window.__seI18n?.add(
  "{n} post": {
   "other": "{n} โพสต์"
  },
+ "{n} rating": {
+  "other": "{n} คะแนน"
+ },
+ "{n} reply": {
+  "other": "{n} การตอบกลับ"
+ },
  "{n} result": {
   "other": "{n} ผลลัพธ์"
  },
@@ -2010,6 +2063,12 @@ window.__seI18n?.add(
  "{n} soundtrack": {
   "other": "เพลงประกอบ {n} รายการ"
  },
+ "{n} stay": {
+  "other": "คงไว้ {n}"
+ },
+ "{n} subscriber": {
+  "other": "ผู้ติดตาม {n} คน"
+ },
  "{n} text channel": {
   "other": "ช่องข้อความ {n} ช่อง"
  },
@@ -2028,6 +2087,9 @@ window.__seI18n?.add(
  },
  "{n} update available": {
   "other": "มีอัปเดต {n} รายการ"
+ },
+ "{n} video": {
+  "other": "วิดีโอ {n} รายการ"
  },
  "{n} viewer": {
   "other": "ผู้ชม {n} คน"
@@ -2083,7 +2145,10 @@ window.__seI18n?.add(
   "other": "{what} · พร้อม DLC {n} รายการ"
  },
  "· by {name}": "· โดย {name}",
- "“{name}” is another collection's name: saving replaces that collection": "“{name}” เป็นชื่อของคอลเลกชันอื่น: การบันทึกจะแทนที่คอลเลกชันนั้น"
+ "“{name}” is another collection's name: saving replaces that collection": "“{name}” เป็นชื่อของคอลเลกชันอื่น: การบันทึกจะแทนที่คอลเลกชันนั้น",
+ "−{n} unsubscribed": {
+  "other": "−{n} เลิกติดตาม"
+ }
 },
 {
  "accessibility": "การช่วยการเข้าถึง",

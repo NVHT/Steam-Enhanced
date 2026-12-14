@@ -6,6 +6,9 @@ window.__seI18n?.add(
  "+{n} more": {
   "other": "+{n} khác"
  },
+ "+{n} to download": {
+  "other": "+{n} sẽ tải xuống"
+ },
  "1 min": "1 phút",
  "10 s": "10 giây",
  "20 s": "20 giây",
@@ -35,6 +38,9 @@ window.__seI18n?.add(
  "A notification for each new message": "Thông báo cho mỗi tin nhắn mới",
  "A picture of your own behind the game": "Ảnh của riêng bạn phía sau trò chơi",
  "A plain background, then a fade.": "Nền đơn giản, rồi mờ dần hiện ra.",
+ "A private collection of {n} item": {
+  "other": "Bộ sưu tập riêng tư gồm {n} vật phẩm"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Menu của nút trên thanh bên, hoặc thẻ tải xuống, mở khi con trỏ dừng trên đó.",
  "A rare achievement, just unlocked": "Một thành tựu hiếm, vừa mở khóa",
  "A toast you point at waits until the pointer leaves.": "Thông báo bạn trỏ vào sẽ chờ đến khi con trỏ rời đi.",
@@ -178,6 +184,7 @@ window.__seI18n?.add(
  "Browser API {v}": "API trình duyệt {v}",
  "Browser look": "Giao diện trình duyệt",
  "Buffer": "Bộ đệm",
+ "Bug report": "Báo lỗi",
  "Built {day}": "Dựng {day}",
  "Bulleted list": "Danh sách dấu đầu dòng",
  "Bundle {id}": "Gói {id}",
@@ -282,6 +289,7 @@ window.__seI18n?.add(
  "Controller connected": "Đã kết nối tay cầm",
  "Cool": "Lạnh",
  "Copied": "Đã sao chép",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Sao chép phiên bản của giao diện, Steam và Millennium, các plugin của bạn, các cài đặt bạn đã đổi và các lỗi mà chế độ gỡ lỗi đã giữ lại, để dán vào báo lỗi. Không có gì về tài khoản, bạn bè hay thư mục của bạn.",
  "Copy": "Sao chép",
  "Copy Steam ID": "Sao chép Steam ID",
  "Copy [game copy]": "Bản sao",
@@ -292,6 +300,7 @@ window.__seI18n?.add(
  "Copy link": "Sao chép liên kết",
  "Copy link to this section": "Sao chép liên kết đến phần này",
  "Copy profile link": "Sao chép liên kết hồ sơ",
+ "Copy report": "Sao chép báo cáo",
  "Copy section": "Sao chép phần",
  "Copy selector": "Sao chép bộ chọn",
  "Copy specs": "Sao chép cấu hình",
@@ -325,6 +334,8 @@ window.__seI18n?.add(
  "Dark": "Tối",
  "Date Added to Library": "Ngày thêm vào Thư viện",
  "Deals across the store": "Ưu đãi trên khắp cửa hàng",
+ "Debug mode": "Chế độ gỡ lỗi",
+ "Debug report": "Báo cáo gỡ lỗi",
  "Deepest ink": "Mực đậm nhất",
  "Default": "Mặc định",
  "Delete": "Xóa",
@@ -436,6 +447,9 @@ window.__seI18n?.add(
  "Find an emoticon": "Tìm biểu tượng cảm xúc",
  "Find it in your library": "Tìm trong thư viện",
  "Find something new": "Tìm điều gì đó mới",
+ "First keep your current {n} item as a collection": {
+  "other": "Trước tiên lưu {n} vật phẩm hiện tại thành bộ sưu tập"
+ },
  "First plays": "Lần chơi đầu",
  "Fixed": "Cố định",
  "Focus ring": "Viền tiêu điểm",
@@ -450,6 +464,7 @@ window.__seI18n?.add(
  "Font name": "Tên phông chữ",
  "For everyone in the chat": "Cho mọi người trong cuộc trò chuyện",
  "For everyone in the group": "Cho mọi người trong nhóm",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Cho hiện tượng giật, nhấp nháy hoặc treo, vốn không báo lỗi: nhấn Ghi, đến chỗ lỗi trong cửa sổ chính và làm nó xảy ra cho đến khi hết giờ. Bản ghi sẽ có trong báo cáo.",
  "Forest": "Rừng",
  "Formatting": "Định dạng",
  "Forums for every game": "Diễn đàn cho mọi trò chơi",
@@ -650,6 +665,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Chỉ giữ một dải trò chơi",
  "Keep panels open": "Giữ bảng luôn mở",
  "Keep playing": "Chơi tiếp",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Giữ lại các lỗi mà giao diện lẽ ra sẽ âm thầm bỏ qua và ghi chúng vào bảng điều khiển của Steam, để báo lỗi. Tắt thì không giữ gì cả.",
  "Keeps the last {n} minutes, ready to clip": "Giữ {n} phút gần nhất, sẵn sàng cắt clip",
  "Keeps your recent play, ready to clip": "Giữ phần chơi gần đây, sẵn sàng cắt clip",
  "Keyboard": "Bàn phím",
@@ -799,6 +815,9 @@ window.__seI18n?.add(
  "Nebula": "Tinh vân",
  "Needs an update": "Cần cập nhật",
  "Needs attention": "Cần chú ý",
+ "Needs {n} item": {
+  "other": "Cần {n} vật phẩm"
+ },
  "Needs {size} more": "Cần thêm {size}",
  "Negative": "Tiêu cực",
  "Network": "Mạng",
@@ -867,6 +886,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Không trò chơi nào của bạn được cài đặt",
  "None of your newest games is installed": "Không trò chơi mới nhất nào được cài đặt",
  "None of your recent games is installed": "Không trò chơi gần đây nào được cài đặt",
+ "Not copied": "Chưa sao chép",
  "Not in a collection": "Không thuộc bộ sưu tập nào",
  "Not in your library": "Không có trong thư viện",
  "Not installed": "Chưa cài đặt",
@@ -889,6 +909,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Chưa chọn gì",
  "Nothing to show from the friends and kinds turned on": "Không có gì để hiển thị từ bạn bè và loại đang bật",
  "Nothing unlocked yet": "Chưa mở khóa gì",
+ "Notices": "Thông báo",
  "Notification": "Thông báo",
  "Notification settings": "Cài đặt thông báo",
  "Notifications": "Thông báo",
@@ -1095,10 +1116,14 @@ window.__seI18n?.add(
  "Recently played": "Chơi gần đây",
  "Recommendations": "Đề xuất",
  "Reconnecting…": "Đang kết nối lại…",
+ "Record": "Ghi",
  "Record gameplay in the background or on demand": "Ghi hình khi chơi trong nền hoặc theo yêu cầu",
+ "Record {n} s": "Ghi {n} giây",
+ "Recorded": "Đã ghi",
  "Recording and clips": "Ghi hình và clip",
  "Recording in the background": "Đang ghi hình trong nền",
  "Recording when you ask": "Ghi hình khi bạn yêu cầu",
+ "Recording… {n} s": "Đang ghi… {n} giây",
  "Redeem": "Đổi",
  "Redeem Wallet Code": "Đổi mã Ví",
  "Reduced": "Giảm",
@@ -1361,6 +1386,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam sẽ đóng và mở lại: cuộc gọi kết thúc và tải xuống tạm dừng cho đến khi Steam trở lại.",
  "Steam couldn't join this group chat (error {code}).": "Steam không thể tham gia trò chuyện nhóm này (lỗi {code}).",
  "Steam creates the backup files in this folder": "Steam tạo tệp sao lưu trong thư mục này",
+ "Steam developer mode": "Chế độ nhà phát triển của Steam",
  "Steam forums": "Diễn đàn Steam",
  "Steam group": "Nhóm Steam",
  "Steam official": "Chính thức của Steam",
@@ -1371,9 +1397,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam sẽ không ghi hình trò chơi của bạn",
  "Steam's": "Của Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Không thể hiển thị Bạn bè & Trò chuyện của Steam ở đây ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "Chế độ nhà phát triển của Steam và những gì cần gửi kèm báo lỗi.",
  "Steam's friend activity didn't load": "Không tải được hoạt động của bạn bè trên Steam",
  "Steam's notification toasts in the theme's design.": "Thông báo bật lên của Steam theo thiết kế của giao diện.",
  "Steam's notification toasts.": "Thông báo bật lên của Steam.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Các tính năng nhà phát triển của chính Steam: bảng điều khiển và các mục dành cho nhà phát triển trong menu. Thay đổi cài đặt của Steam, không phải giao diện.",
  "Steam's own wall of games, then the window at once.": "Bức tường trò chơi của chính Steam, rồi cửa sổ hiện ngay.",
  "Steam's suggestions": "Gợi ý của Steam",
  "Still": "Tĩnh",
@@ -1393,6 +1421,9 @@ window.__seI18n?.add(
  "Strong": "Đậm",
  "Strong border": "Viền đậm",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "other": "Đăng ký kèm {n} vật phẩm bắt buộc"
+ },
  "Suggest every dismissed game again": "Gợi ý lại mọi trò chơi đã bỏ qua",
  "Suggest it again": "Gợi ý lại",
  "Summary": "Tóm tắt",
@@ -1685,6 +1716,7 @@ window.__seI18n?.add(
  "Your games and what's new": "Trò chơi của bạn và có gì mới",
  "Your games' news, as Steam's Home shows it": "Tin tức trò chơi của bạn, như Trang chủ của Steam hiển thị",
  "Your gift inventory": "Kho quà của bạn",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "Các game bạn chơi gần đây trong khoảng trống của thanh bên, giữa các nút phía trên và phía dưới, vừa bao nhiêu hiện bấy nhiêu. Nhấp để chơi game, nhấp chuột phải để mở menu của nó.",
  "Your library shuffled, new each time you come back to Home": "Thư viện được xáo trộn, mới mỗi lần bạn quay lại Trang chủ",
  "Your name and picture": "Tên và ảnh của bạn",
  "Your own cover for the game": "Ảnh bìa riêng của bạn cho trò chơi",
@@ -1857,6 +1889,9 @@ window.__seI18n?.add(
  "{n} byte": {
   "other": "{n} byte"
  },
+ "{n} change note": {
+  "other": "{n} ghi chú thay đổi"
+ },
  "{n} change waiting": {
   "other": "{n} thay đổi đang chờ"
  },
@@ -1918,12 +1953,24 @@ window.__seI18n?.add(
  "{n} h": "{n} giờ",
  "{n} h ago": "{n} giờ trước",
  "{n} h left": "còn {n} giờ",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "other": "{n} thành tựu ẩn không được tìm, để không tiết lộ điều gì"
+ },
+ "{n} image": {
+  "other": "{n} hình ảnh"
+ },
  "{n} in the queue": {
   "other": "{n} trong hàng đợi"
  },
  "{n} installed": "{n} đã cài đặt",
+ "{n} installed · {size}": {
+  "other": "Đã cài: {n} · {size}"
+ },
  "{n} item": {
   "other": "{n} vật phẩm"
+ },
+ "{n} item needs you": {
+  "other": "{n} vật phẩm cần bạn xử lý"
  },
  "{n} left": "còn {n}",
  "{n} letter or digit": {
@@ -1981,6 +2028,12 @@ window.__seI18n?.add(
  "{n} post": {
   "other": "{n} bài đăng"
  },
+ "{n} rating": {
+  "other": "{n} lượt đánh giá"
+ },
+ "{n} reply": {
+  "other": "{n} trả lời"
+ },
  "{n} result": {
   "other": "{n} kết quả"
  },
@@ -2010,6 +2063,12 @@ window.__seI18n?.add(
  "{n} soundtrack": {
   "other": "{n} nhạc nền"
  },
+ "{n} stay": {
+  "other": "{n} giữ lại"
+ },
+ "{n} subscriber": {
+  "other": "{n} người đăng ký"
+ },
  "{n} text channel": {
   "other": "{n} kênh văn bản"
  },
@@ -2028,6 +2087,9 @@ window.__seI18n?.add(
  },
  "{n} update available": {
   "other": "Có {n} bản cập nhật"
+ },
+ "{n} video": {
+  "other": "{n} video"
  },
  "{n} viewer": {
   "other": "{n} người xem"
@@ -2083,7 +2145,10 @@ window.__seI18n?.add(
   "other": "{what} · cùng {n} DLC"
  },
  "· by {name}": "· bởi {name}",
- "“{name}” is another collection's name: saving replaces that collection": "“{name}” là tên của bộ sưu tập khác: lưu sẽ thay thế bộ sưu tập đó"
+ "“{name}” is another collection's name: saving replaces that collection": "“{name}” là tên của bộ sưu tập khác: lưu sẽ thay thế bộ sưu tập đó",
+ "−{n} unsubscribed": {
+  "other": "−{n} hủy đăng ký"
+ }
 },
 {
  "accessibility": "Trợ năng",

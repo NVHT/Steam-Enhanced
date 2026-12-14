@@ -7,6 +7,10 @@ window.__seI18n?.add(
   "one": "+{n} meer",
   "other": "+{n} meer"
  },
+ "+{n} to download": {
+  "one": "+{n} te downloaden",
+  "other": "+{n} te downloaden"
+ },
  "1 min": "1 min",
  "10 s": "10 s",
  "20 s": "20 s",
@@ -36,6 +40,10 @@ window.__seI18n?.add(
  "A notification for each new message": "Een melding voor elk nieuw bericht",
  "A picture of your own behind the game": "Een eigen afbeelding achter de game",
  "A plain background, then a fade.": "Een effen achtergrond, daarna een fade.",
+ "A private collection of {n} item": {
+  "one": "Een privécollectie van {n} item",
+  "other": "Een privécollectie van {n} items"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Het menu van een railknop, of de downloadkaart, opent wanneer de aanwijzer erop rust.",
  "A rare achievement, just unlocked": "Een zeldzame prestatie, net ontgrendeld",
  "A toast you point at waits until the pointer leaves.": "Een melding waar je naar wijst, wacht tot de aanwijzer weggaat.",
@@ -182,6 +190,7 @@ window.__seI18n?.add(
  "Browser API {v}": "Browser-API {v}",
  "Browser look": "Browserweergave",
  "Buffer": "Buffer",
+ "Bug report": "Bugrapport",
  "Built {day}": "Gebouwd {day}",
  "Bulleted list": "Lijst met opsommingstekens",
  "Bundle {id}": "Bundel {id}",
@@ -288,6 +297,7 @@ window.__seI18n?.add(
  "Controller connected": "Controller verbonden",
  "Cool": "Koel",
  "Copied": "Gekopieerd",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Kopieert de versies van het thema, Steam en Millennium, je plug-ins, de instellingen die je hebt gewijzigd en de fouten die de debugmodus heeft bewaard, om in een bugrapport te plakken. Niets over je account, vrienden of mappen.",
  "Copy": "Kopiëren",
  "Copy Steam ID": "Steam-ID kopiëren",
  "Copy [game copy]": "Exemplaar",
@@ -298,6 +308,7 @@ window.__seI18n?.add(
  "Copy link": "Link kopiëren",
  "Copy link to this section": "Link naar deze sectie kopiëren",
  "Copy profile link": "Profiellink kopiëren",
+ "Copy report": "Rapport kopiëren",
  "Copy section": "Sectie kopiëren",
  "Copy selector": "Selector kopiëren",
  "Copy specs": "Specificaties kopiëren",
@@ -331,6 +342,8 @@ window.__seI18n?.add(
  "Dark": "Donker",
  "Date Added to Library": "Datum toegevoegd aan bibliotheek",
  "Deals across the store": "Aanbiedingen in de hele winkel",
+ "Debug mode": "Debugmodus",
+ "Debug report": "Debugrapport",
  "Deepest ink": "Diepste inkt",
  "Default": "Standaard",
  "Delete": "Verwijderen",
@@ -442,6 +455,10 @@ window.__seI18n?.add(
  "Find an emoticon": "Emoticon zoeken",
  "Find it in your library": "Zoek het in je bibliotheek",
  "Find something new": "Ontdek iets nieuws",
+ "First keep your current {n} item as a collection": {
+  "one": "Eerst je huidige item als collectie bewaren",
+  "other": "Eerst je huidige {n} items als collectie bewaren"
+ },
  "First plays": "Eerste keer gespeeld",
  "Fixed": "Vast",
  "Focus ring": "Focusrand",
@@ -456,6 +473,7 @@ window.__seI18n?.add(
  "Font name": "Lettertypenaam",
  "For everyone in the chat": "Voor iedereen in de chat",
  "For everyone in the group": "Voor iedereen in de groep",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Voor haperen, flikkeren of vastlopen, die geen fout geven: druk op Opnemen, ga in het hoofdvenster naar het probleem en laat het gebeuren tot de tijd om is. De opname komt in het rapport.",
  "Forest": "Bos",
  "Formatting": "Opmaak",
  "Forums for every game": "Forums voor elke game",
@@ -657,6 +675,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Alleen een rail met games behouden",
  "Keep panels open": "Panelen open houden",
  "Keep playing": "Verder spelen",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Bewaart de fouten die het thema anders stil overslaat en schrijft ze naar de console van Steam, voor een bugrapport. Uit: er wordt niets bewaard.",
  "Keeps the last {n} minutes, ready to clip": "Bewaart de laatste {n} minuten, klaar om te knippen",
  "Keeps your recent play, ready to clip": "Bewaart je recente spel, klaar om te knippen",
  "Keyboard": "Toetsenbord",
@@ -807,6 +826,10 @@ window.__seI18n?.add(
  "Nebula": "Nevel",
  "Needs an update": "Update nodig",
  "Needs attention": "Aandacht nodig",
+ "Needs {n} item": {
+  "one": "Vereist {n} item",
+  "other": "Vereist {n} items"
+ },
  "Needs {size} more": "Nog {size} nodig",
  "Negative": "Negatief",
  "Network": "Netwerk",
@@ -875,6 +898,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Geen van je games is geïnstalleerd",
  "None of your newest games is installed": "Geen van je nieuwste games is geïnstalleerd",
  "None of your recent games is installed": "Geen van je recente games is geïnstalleerd",
+ "Not copied": "Niet gekopieerd",
  "Not in a collection": "Niet in een collectie",
  "Not in your library": "Niet in je bibliotheek",
  "Not installed": "Niet geïnstalleerd",
@@ -897,6 +921,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Nog niets geselecteerd",
  "Nothing to show from the friends and kinds turned on": "Niets te tonen van de ingeschakelde vrienden en soorten",
  "Nothing unlocked yet": "Nog niets ontgrendeld",
+ "Notices": "Mededelingen",
  "Notification": "Melding",
  "Notification settings": "Meldingsinstellingen",
  "Notifications": "Meldingen",
@@ -1104,10 +1129,14 @@ window.__seI18n?.add(
  "Recently played": "Recent gespeeld",
  "Recommendations": "Aanbevelingen",
  "Reconnecting…": "Opnieuw verbinden…",
+ "Record": "Opnemen",
  "Record gameplay in the background or on demand": "Gameplay op de achtergrond of op verzoek opnemen",
+ "Record {n} s": "{n} s opnemen",
+ "Recorded": "Opgenomen",
  "Recording and clips": "Opnamen en clips",
  "Recording in the background": "Neemt op de achtergrond op",
  "Recording when you ask": "Neemt op wanneer je het vraagt",
+ "Recording… {n} s": "Opnemen… {n} s",
  "Redeem": "Inwisselen",
  "Redeem Wallet Code": "Portemonneecode inwisselen",
  "Reduced": "Beperkt",
@@ -1377,6 +1406,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam sluit en opent opnieuw: een gesprek eindigt en downloads pauzeren tot Steam terug is.",
  "Steam couldn't join this group chat (error {code}).": "Steam kon niet deelnemen aan deze groepschat (fout {code}).",
  "Steam creates the backup files in this folder": "Steam maakt de back-upbestanden in deze map",
+ "Steam developer mode": "Ontwikkelaarsmodus van Steam",
  "Steam forums": "Steam-forums",
  "Steam group": "Steam-groep",
  "Steam official": "Officieel van Steam",
@@ -1387,9 +1417,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam neemt je games niet op",
  "Steam's": "Van Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Vrienden en chat van Steam konden hier niet worden getoond ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "De ontwikkelaarsmodus van Steam, en wat je met een bugrapport meestuurt.",
  "Steam's friend activity didn't load": "De vriendenactiviteit van Steam is niet geladen",
  "Steam's notification toasts in the theme's design.": "De meldingen van Steam in het ontwerp van het thema.",
  "Steam's notification toasts.": "De meldingen van Steam.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "De eigen ontwikkelaarsfuncties van Steam: de console en de ontwikkelaarsopties in de menu’s. Wijzigt een instelling van Steam, niet het thema.",
  "Steam's own wall of games, then the window at once.": "Steams eigen muur van spellen, daarna meteen het venster.",
  "Steam's suggestions": "Suggesties van Steam",
  "Still": "Stil",
@@ -1409,6 +1441,10 @@ window.__seI18n?.add(
  "Strong": "Sterk",
  "Strong border": "Sterke rand",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "one": "Abonneren met {n} vereist item",
+  "other": "Abonneren met {n} vereiste items"
+ },
  "Suggest every dismissed game again": "Alle genegeerde games weer voorstellen",
  "Suggest it again": "Weer voorstellen",
  "Summary": "Samenvatting",
@@ -1702,6 +1738,7 @@ window.__seI18n?.add(
  "Your games and what's new": "Je games en wat er nieuw is",
  "Your games' news, as Steam's Home shows it": "Het nieuws van je games, zoals Steams Home het toont",
  "Your gift inventory": "Je cadeau-inventaris",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "Je laatst gespeelde games in de vrije ruimte van de zijbalk, tussen de knoppen boven en onder, zoveel als er passen. Een klik start de game, een rechtsklik opent het menu.",
  "Your library shuffled, new each time you come back to Home": "Je bibliotheek geschud, nieuw telkens als je terugkomt op Home",
  "Your name and picture": "Je naam en afbeelding",
  "Your own cover for the game": "Je eigen hoes voor de game",
@@ -1892,6 +1929,10 @@ window.__seI18n?.add(
   "one": "{n} byte",
   "other": "{n} bytes"
  },
+ "{n} change note": {
+  "one": "{n} wijzigingsnotitie",
+  "other": "{n} wijzigingsnotities"
+ },
  "{n} change waiting": {
   "one": "{n} wijziging wacht",
   "other": "{n} wijzigingen wachten"
@@ -1972,14 +2013,30 @@ window.__seI18n?.add(
  "{n} h": "{n} u",
  "{n} h ago": "{n} u geleden",
  "{n} h left": "nog {n} u",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "one": "{n} verborgen prestatie wordt niet doorzocht, zodat er niets wordt verklapt",
+  "other": "{n} verborgen prestaties worden niet doorzocht, zodat er niets wordt verklapt"
+ },
+ "{n} image": {
+  "one": "{n} afbeelding",
+  "other": "{n} afbeeldingen"
+ },
  "{n} in the queue": {
   "one": "{n} in de wachtrij",
   "other": "{n} in de wachtrij"
  },
  "{n} installed": "{n} geïnstalleerd",
+ "{n} installed · {size}": {
+  "one": "Geïnstalleerd: {n} · {size}",
+  "other": "Geïnstalleerd: {n} · {size}"
+ },
  "{n} item": {
   "one": "{n} item",
   "other": "{n} items"
+ },
+ "{n} item needs you": {
+  "one": "{n} item heeft je nodig",
+  "other": "{n} items hebben je nodig"
  },
  "{n} left": "nog {n}",
  "{n} letter or digit": {
@@ -2052,6 +2109,14 @@ window.__seI18n?.add(
   "one": "{n} bericht",
   "other": "{n} berichten"
  },
+ "{n} rating": {
+  "one": "{n} beoordeling",
+  "other": "{n} beoordelingen"
+ },
+ "{n} reply": {
+  "one": "{n} reactie",
+  "other": "{n} reacties"
+ },
  "{n} result": {
   "one": "{n} resultaat",
   "other": "{n} resultaten"
@@ -2090,6 +2155,14 @@ window.__seI18n?.add(
   "one": "{n} soundtrack",
   "other": "{n} soundtracks"
  },
+ "{n} stay": {
+  "one": "{n} blijven",
+  "other": "{n} blijven"
+ },
+ "{n} subscriber": {
+  "one": "{n} abonnee",
+  "other": "{n} abonnees"
+ },
  "{n} text channel": {
   "one": "{n} tekstkanaal",
   "other": "{n} tekstkanalen"
@@ -2114,6 +2187,10 @@ window.__seI18n?.add(
  "{n} update available": {
   "one": "{n} update beschikbaar",
   "other": "{n} updates beschikbaar"
+ },
+ "{n} video": {
+  "one": "{n} video",
+  "other": "{n} video's"
  },
  "{n} viewer": {
   "one": "{n} kijker",
@@ -2176,7 +2253,11 @@ window.__seI18n?.add(
   "other": "{what} · met hun {n} DLC"
  },
  "· by {name}": "· door {name}",
- "“{name}” is another collection's name: saving replaces that collection": "“{name}” is de naam van een andere collectie: opslaan vervangt die collectie"
+ "“{name}” is another collection's name: saving replaces that collection": "“{name}” is de naam van een andere collectie: opslaan vervangt die collectie",
+ "−{n} unsubscribed": {
+  "one": "−{n} opgezegd",
+  "other": "−{n} opgezegd"
+ }
 },
 {
  "accessibility": "Toegankelijkheid",

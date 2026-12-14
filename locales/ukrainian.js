@@ -9,6 +9,12 @@ window.__seI18n?.add(
   "one": "+{n} ще",
   "other": "+{n} ще"
  },
+ "+{n} to download": {
+  "few": "До завантаження: +{n}",
+  "many": "До завантаження: +{n}",
+  "one": "До завантаження: +{n}",
+  "other": "До завантаження: +{n}"
+ },
  "1 min": "1 хв",
  "10 s": "10 с",
  "20 s": "20 с",
@@ -38,6 +44,12 @@ window.__seI18n?.add(
  "A notification for each new message": "Сповіщення про кожне нове повідомлення",
  "A picture of your own behind the game": "Власне зображення за грою",
  "A plain background, then a fade.": "Простий фон, потім плавна поява.",
+ "A private collection of {n} item": {
+  "few": "Приватна колекція, предметів: {n}",
+  "many": "Приватна колекція, предметів: {n}",
+  "one": "Приватна колекція, предметів: {n}",
+  "other": "Приватна колекція, предметів: {n}"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Меню кнопки панелі чи картка завантажень відкривається, коли на ній затримується вказівник.",
  "A rare achievement, just unlocked": "Рідкісне досягнення, щойно отримане",
  "A toast you point at waits until the pointer leaves.": "Сповіщення під вказівником чекає, доки вказівник не відійде.",
@@ -190,6 +202,7 @@ window.__seI18n?.add(
  "Browser API {v}": "API браузера {v}",
  "Browser look": "Як у браузері",
  "Buffer": "Буфер",
+ "Bug report": "Звіт про помилку",
  "Built {day}": "Зібрано {day}",
  "Bulleted list": "Маркований список",
  "Bundle {id}": "Набір {id}",
@@ -300,6 +313,7 @@ window.__seI18n?.add(
  "Controller connected": "Контролер під'єднано",
  "Cool": "Холодний",
  "Copied": "Скопійовано",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Копіює версії теми, Steam і Millennium, ваші плагіни, змінені налаштування та помилки, збережені режимом налагодження, щоб вставити їх у звіт про помилку. Нічого про ваш обліковий запис, друзів чи теки.",
  "Copy": "Копіювати",
  "Copy Steam ID": "Копіювати Steam ID",
  "Copy [game copy]": "Копія",
@@ -310,6 +324,7 @@ window.__seI18n?.add(
  "Copy link": "Копіювати посилання",
  "Copy link to this section": "Копіювати посилання на цей розділ",
  "Copy profile link": "Копіювати посилання на профіль",
+ "Copy report": "Копіювати звіт",
  "Copy section": "Копіювати розділ",
  "Copy selector": "Копіювати селектор",
  "Copy specs": "Копіювати характеристики",
@@ -343,6 +358,8 @@ window.__seI18n?.add(
  "Dark": "Темний",
  "Date Added to Library": "Дата додавання до бібліотеки",
  "Deals across the store": "Знижки по всій крамниці",
+ "Debug mode": "Режим налагодження",
+ "Debug report": "Звіт налагодження",
  "Deepest ink": "Найглибше чорнило",
  "Default": "Типово",
  "Delete": "Видалити",
@@ -454,6 +471,12 @@ window.__seI18n?.add(
  "Find an emoticon": "Знайти смайлик",
  "Find it in your library": "Знайти у вашій бібліотеці",
  "Find something new": "Знайдіть щось нове",
+ "First keep your current {n} item as a collection": {
+  "few": "Спершу зберегти поточні предмети ({n}) як колекцію",
+  "many": "Спершу зберегти поточні предмети ({n}) як колекцію",
+  "one": "Спершу зберегти поточні предмети ({n}) як колекцію",
+  "other": "Спершу зберегти поточні предмети ({n}) як колекцію"
+ },
  "First plays": "Перші запуски",
  "Fixed": "Фіксована",
  "Focus ring": "Рамка фокуса",
@@ -468,6 +491,7 @@ window.__seI18n?.add(
  "Font name": "Назва шрифту",
  "For everyone in the chat": "Для всіх у чаті",
  "For everyone in the group": "Для всіх у групі",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Для ривків, мерехтіння чи зависань, які не дають помилок: натисніть «Запис», перейдіть до проблеми в головному вікні й викликайте її, доки не мине час. Запис потрапить у звіт.",
  "Forest": "Ліс",
  "Formatting": "Форматування",
  "Forums for every game": "Форуми для кожної гри",
@@ -671,6 +695,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Залишити лише смугу ігор",
  "Keep panels open": "Тримати панелі відкритими",
  "Keep playing": "Грати далі",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Зберігає помилки, які тема інакше мовчки пропустила б, і виводить їх у консоль Steam для звіту про помилку. Вимкнено — нічого не зберігається.",
  "Keeps the last {n} minutes, ready to clip": "Зберігає останні {n} хв, готові для кліпу",
  "Keeps your recent play, ready to clip": "Зберігає вашу недавню гру, готову для кліпу",
  "Keyboard": "Клавіатура",
@@ -823,6 +848,12 @@ window.__seI18n?.add(
  "Nebula": "Туманність",
  "Needs an update": "Потребує оновлення",
  "Needs attention": "Потребує уваги",
+ "Needs {n} item": {
+  "few": "Потрібно предметів: {n}",
+  "many": "Потрібно предметів: {n}",
+  "one": "Потрібно предметів: {n}",
+  "other": "Потрібно предметів: {n}"
+ },
  "Needs {size} more": "Потрібно ще {size}",
  "Negative": "Негативні",
  "Network": "Мережа",
@@ -891,6 +922,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Жодна з ваших ігор не встановлена",
  "None of your newest games is installed": "Жодна з ваших найновіших ігор не встановлена",
  "None of your recent games is installed": "Жодна з ваших недавніх ігор не встановлена",
+ "Not copied": "Не скопійовано",
  "Not in a collection": "Не в колекції",
  "Not in your library": "Немає у вашій бібліотеці",
  "Not installed": "Не встановлено",
@@ -913,6 +945,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Ще нічого не вибрано",
  "Nothing to show from the friends and kinds turned on": "Нічого показати від увімкнених друзів і типів",
  "Nothing unlocked yet": "Ще нічого не отримано",
+ "Notices": "Повідомлення",
  "Notification": "Сповіщення",
  "Notification settings": "Налаштування сповіщень",
  "Notifications": "Сповіщення",
@@ -1122,10 +1155,14 @@ window.__seI18n?.add(
  "Recently played": "Недавно запущені",
  "Recommendations": "Рекомендації",
  "Reconnecting…": "Повторне підключення…",
+ "Record": "Запис",
  "Record gameplay in the background or on demand": "Записувати гру у фоні або на вимогу",
+ "Record {n} s": "Запис {n} с",
+ "Recorded": "Записано",
  "Recording and clips": "Запис і кліпи",
  "Recording in the background": "Запис у фоні",
  "Recording when you ask": "Запис на вимогу",
+ "Recording… {n} s": "Запис… {n} с",
  "Redeem": "Активувати",
  "Redeem Wallet Code": "Активувати код гаманця",
  "Reduced": "Зменшений",
@@ -1409,6 +1446,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam закриється й відкриється знову: дзвінок завершиться, а завантаження призупиняться, доки він не повернеться.",
  "Steam couldn't join this group chat (error {code}).": "Steam не зміг приєднатися до цього групового чату (помилка {code}).",
  "Steam creates the backup files in this folder": "Steam створює файли резервної копії в цій теці",
+ "Steam developer mode": "Режим розробника Steam",
  "Steam forums": "Форуми Steam",
  "Steam group": "Група Steam",
  "Steam official": "Офіційне від Steam",
@@ -1419,9 +1457,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam не записуватиме ваші ігри",
  "Steam's": "Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Не вдалося показати тут «Друзі та чат» Steam ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "Режим розробника Steam і що додати до звіту про помилку.",
  "Steam's friend activity didn't load": "Не вдалося завантажити активність друзів Steam",
  "Steam's notification toasts in the theme's design.": "Спливні сповіщення Steam в оформленні теми.",
  "Steam's notification toasts.": "Спливні сповіщення Steam.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Власні функції розробника Steam: консоль і пункти для розробників у меню. Змінює налаштування Steam, а не тему.",
  "Steam's own wall of games, then the window at once.": "Стіна ігор самого Steam, потім одразу вікно.",
  "Steam's suggestions": "Пропозиції Steam",
  "Still": "Нерухомо",
@@ -1441,6 +1481,12 @@ window.__seI18n?.add(
  "Strong": "Яскравий",
  "Strong border": "Чітка рамка",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "few": "Підписатися разом із потрібними предметами ({n})",
+  "many": "Підписатися разом із потрібними предметами ({n})",
+  "one": "Підписатися разом із потрібними предметами ({n})",
+  "other": "Підписатися разом із потрібними предметами ({n})"
+ },
  "Suggest every dismissed game again": "Знову пропонувати всі відхилені ігри",
  "Suggest it again": "Знову пропонувати",
  "Summary": "Підсумок",
@@ -1736,6 +1782,7 @@ window.__seI18n?.add(
  "Your games and what's new": "Ваші ігри та що нового",
  "Your games' news, as Steam's Home shows it": "Новини ваших ігор, як їх показує Головна Steam",
  "Your gift inventory": "Ваш інвентар подарунків",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "Ігри, у які ви грали останніми, у вільному місці бічної панелі між верхніми й нижніми кнопками, скільки поміститься. Клацання запускає гру, правий клік відкриває її меню.",
  "Your library shuffled, new each time you come back to Home": "Ваша бібліотека вперемішку, нова щоразу, як ви повертаєтеся на Головну",
  "Your name and picture": "Ваше ім'я та зображення",
  "Your own cover for the game": "Ваша власна обкладинка для гри",
@@ -1962,6 +2009,12 @@ window.__seI18n?.add(
   "one": "{n} байт",
   "other": "{n} байта"
  },
+ "{n} change note": {
+  "few": "Нотаток про зміни: {n}",
+  "many": "Нотаток про зміни: {n}",
+  "one": "Нотаток про зміни: {n}",
+  "other": "Нотаток про зміни: {n}"
+ },
  "{n} change waiting": {
   "few": "{n} зміни очікують",
   "many": "{n} змін очікують",
@@ -2080,6 +2133,18 @@ window.__seI18n?.add(
  "{n} h": "{n} год",
  "{n} h ago": "{n} год тому",
  "{n} h left": "Залишилося {n} год",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "few": "{n} приховані досягнення не беруть участі в пошуку, щоб нічого не видати",
+  "many": "{n} прихованих досягнень не беруть участі в пошуку, щоб нічого не видати",
+  "one": "{n} приховане досягнення не бере участі в пошуку, щоб нічого не видати",
+  "other": "{n} приховані досягнення не беруть участі в пошуку, щоб нічого не видати"
+ },
+ "{n} image": {
+  "few": "Зображень: {n}",
+  "many": "Зображень: {n}",
+  "one": "Зображень: {n}",
+  "other": "Зображень: {n}"
+ },
  "{n} in the queue": {
   "few": "{n} у черзі",
   "many": "{n} у черзі",
@@ -2087,11 +2152,23 @@ window.__seI18n?.add(
   "other": "{n} у черзі"
  },
  "{n} installed": "Встановлено: {n}",
+ "{n} installed · {size}": {
+  "few": "Встановлено: {n} · {size}",
+  "many": "Встановлено: {n} · {size}",
+  "one": "Встановлено: {n} · {size}",
+  "other": "Встановлено: {n} · {size}"
+ },
  "{n} item": {
   "few": "{n} предмети",
   "many": "{n} предметів",
   "one": "{n} предмет",
   "other": "{n} предмета"
+ },
+ "{n} item needs you": {
+  "few": "Потребують уваги: {n}",
+  "many": "Потребують уваги: {n}",
+  "one": "Потребують уваги: {n}",
+  "other": "Потребують уваги: {n}"
  },
  "{n} left": "Залишилося {n}",
  "{n} letter or digit": {
@@ -2194,6 +2271,18 @@ window.__seI18n?.add(
   "one": "{n} допис",
   "other": "{n} допису"
  },
+ "{n} rating": {
+  "few": "Оцінок: {n}",
+  "many": "Оцінок: {n}",
+  "one": "Оцінок: {n}",
+  "other": "Оцінок: {n}"
+ },
+ "{n} reply": {
+  "few": "{n} відповіді",
+  "many": "{n} відповідей",
+  "one": "{n} відповідь",
+  "other": "{n} відповіді"
+ },
  "{n} result": {
   "few": "{n} результати",
   "many": "{n} результатів",
@@ -2250,6 +2339,18 @@ window.__seI18n?.add(
   "one": "{n} саундтрек",
   "other": "{n} саундтрека"
  },
+ "{n} stay": {
+  "few": "Залишиться: {n}",
+  "many": "Залишиться: {n}",
+  "one": "Залишиться: {n}",
+  "other": "Залишиться: {n}"
+ },
+ "{n} subscriber": {
+  "few": "Підписників: {n}",
+  "many": "Підписників: {n}",
+  "one": "Підписників: {n}",
+  "other": "Підписників: {n}"
+ },
  "{n} text channel": {
   "few": "{n} текстові канали",
   "many": "{n} текстових каналів",
@@ -2286,6 +2387,12 @@ window.__seI18n?.add(
   "many": "Доступно {n} оновлень",
   "one": "Доступне {n} оновлення",
   "other": "Доступно {n} оновлення"
+ },
+ "{n} video": {
+  "few": "Відео: {n}",
+  "many": "Відео: {n}",
+  "one": "Відео: {n}",
+  "other": "Відео: {n}"
  },
  "{n} viewer": {
   "few": "{n} глядачі",
@@ -2362,7 +2469,13 @@ window.__seI18n?.add(
   "other": "{what} · з їхніми {n} DLC"
  },
  "· by {name}": "· від {name}",
- "“{name}” is another collection's name: saving replaces that collection": "«{name}» — назва іншої колекції: збереження замінить ту колекцію"
+ "“{name}” is another collection's name: saving replaces that collection": "«{name}» — назва іншої колекції: збереження замінить ту колекцію",
+ "−{n} unsubscribed": {
+  "few": "Відписка: −{n}",
+  "many": "Відписка: −{n}",
+  "one": "Відписка: −{n}",
+  "other": "Відписка: −{n}"
+ }
 },
 {
  "accessibility": "Спеціальні можливості",

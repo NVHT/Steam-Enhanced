@@ -11,6 +11,14 @@ window.__seI18n?.add(
   "two": "+{n} أخرى",
   "zero": "+{n} أخرى"
  },
+ "+{n} to download": {
+  "few": "+{n} للتنزيل",
+  "many": "+{n} للتنزيل",
+  "one": "+{n} للتنزيل",
+  "other": "+{n} للتنزيل",
+  "two": "+{n} للتنزيل",
+  "zero": "+{n} للتنزيل"
+ },
  "1 min": "دقيقة واحدة",
  "10 s": "10 ث",
  "20 s": "20 ث",
@@ -40,6 +48,14 @@ window.__seI18n?.add(
  "A notification for each new message": "إشعار لكل رسالة جديدة",
  "A picture of your own behind the game": "صورة من اختيارك خلف اللعبة",
  "A plain background, then a fade.": "خلفية بسيطة، ثم ظهور تدريجي.",
+ "A private collection of {n} item": {
+  "few": "مجموعة خاصة من العناصر: {n}",
+  "many": "مجموعة خاصة من العناصر: {n}",
+  "one": "مجموعة خاصة من العناصر: {n}",
+  "other": "مجموعة خاصة من العناصر: {n}",
+  "two": "مجموعة خاصة من العناصر: {n}",
+  "zero": "مجموعة خاصة من العناصر: {n}"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "تُفتح قائمة زر الشريط، أو بطاقة التنزيلات، عند إبقاء المؤشر عليه.",
  "A rare achievement, just unlocked": "إنجاز نادر، فُتح للتو",
  "A toast you point at waits until the pointer leaves.": "ينتظر الإشعار الذي تشير إليه حتى يغادره المؤشر.",
@@ -198,6 +214,7 @@ window.__seI18n?.add(
  "Browser API {v}": "واجهة API للمتصفح {v}",
  "Browser look": "مظهر المتصفح",
  "Buffer": "المخزن المؤقت",
+ "Bug report": "تقرير خطأ",
  "Built {day}": "بُني {day}",
  "Bulleted list": "قائمة نقطية",
  "Bundle {id}": "حزمة {id}",
@@ -312,6 +329,7 @@ window.__seI18n?.add(
  "Controller connected": "تم توصيل يد التحكم",
  "Cool": "بارد",
  "Copied": "تم النسخ",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "ينسخ إصدارات السمة وSteam وMillennium، وإضافاتك، والإعدادات التي غيّرتها، والأخطاء التي احتفظ بها وضع التصحيح، للصقها في تقرير خطأ. لا شيء عن حسابك أو أصدقائك أو مجلداتك.",
  "Copy": "نسخ",
  "Copy Steam ID": "نسخ معرّف Steam",
  "Copy [game copy]": "النسخة",
@@ -322,6 +340,7 @@ window.__seI18n?.add(
  "Copy link": "نسخ الرابط",
  "Copy link to this section": "نسخ رابط هذا القسم",
  "Copy profile link": "نسخ رابط الملف الشخصي",
+ "Copy report": "نسخ التقرير",
  "Copy section": "نسخ القسم",
  "Copy selector": "نسخ المحدِّد",
  "Copy specs": "نسخ المواصفات",
@@ -355,6 +374,8 @@ window.__seI18n?.add(
  "Dark": "داكن",
  "Date Added to Library": "تاريخ الإضافة إلى المكتبة",
  "Deals across the store": "عروض في أنحاء المتجر",
+ "Debug mode": "وضع التصحيح",
+ "Debug report": "تقرير التصحيح",
  "Deepest ink": "أعمق حبر",
  "Default": "افتراضي",
  "Delete": "حذف",
@@ -466,6 +487,14 @@ window.__seI18n?.add(
  "Find an emoticon": "ابحث عن وجه تعبيري",
  "Find it in your library": "ابحث عنها في مكتبتك",
  "Find something new": "اكتشف شيئًا جديدًا",
+ "First keep your current {n} item as a collection": {
+  "few": "احفظ أولًا عناصرك الحالية ({n}) كمجموعة",
+  "many": "احفظ أولًا عناصرك الحالية ({n}) كمجموعة",
+  "one": "احفظ أولًا عناصرك الحالية ({n}) كمجموعة",
+  "other": "احفظ أولًا عناصرك الحالية ({n}) كمجموعة",
+  "two": "احفظ أولًا عناصرك الحالية ({n}) كمجموعة",
+  "zero": "احفظ أولًا عناصرك الحالية ({n}) كمجموعة"
+ },
  "First plays": "أول مرات اللعب",
  "Fixed": "ثابت",
  "Focus ring": "حلقة التركيز",
@@ -480,6 +509,7 @@ window.__seI18n?.add(
  "Font name": "اسم الخط",
  "For everyone in the chat": "لكل من في الدردشة",
  "For everyone in the group": "لكل من في المجموعة",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "للتقطّع أو الوميض أو التجمّد، التي لا تُظهر أي خطأ: اضغط تسجيل، واذهب إلى المشكلة في النافذة الرئيسية وكرّرها حتى ينتهي الوقت. يُضاف التسجيل إلى التقرير.",
  "Forest": "غابة",
  "Formatting": "التنسيق",
  "Forums for every game": "منتديات لكل لعبة",
@@ -685,6 +715,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "إبقاء شريط ألعاب فقط",
  "Keep panels open": "إبقاء اللوحات مفتوحة",
  "Keep playing": "مواصلة اللعب",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "يحتفظ بالأخطاء التي كانت السمة ستتجاوزها بصمت، ويسجّلها في وحدة تحكم Steam، لتقرير خطأ. عند إيقافه لا يُحتفظ بشيء.",
  "Keeps the last {n} minutes, ready to clip": "يحتفظ بآخر {n} دقيقة، جاهزة للقص",
  "Keeps your recent play, ready to clip": "يحتفظ بلعبك الأخير، جاهزًا للقص",
  "Keyboard": "لوحة المفاتيح",
@@ -839,6 +870,14 @@ window.__seI18n?.add(
  "Nebula": "سديم",
  "Needs an update": "تحتاج إلى تحديث",
  "Needs attention": "تحتاج إلى انتباه",
+ "Needs {n} item": {
+  "few": "العناصر المطلوبة: {n}",
+  "many": "العناصر المطلوبة: {n}",
+  "one": "العناصر المطلوبة: {n}",
+  "other": "العناصر المطلوبة: {n}",
+  "two": "العناصر المطلوبة: {n}",
+  "zero": "العناصر المطلوبة: {n}"
+ },
  "Needs {size} more": "تحتاج إلى {size} إضافية",
  "Negative": "سلبية",
  "Network": "الشبكة",
@@ -907,6 +946,7 @@ window.__seI18n?.add(
  "None of your games is installed": "لا توجد أي من ألعابك مثبتة",
  "None of your newest games is installed": "لا توجد أي من أحدث ألعابك مثبتة",
  "None of your recent games is installed": "لا توجد أي من ألعابك الأخيرة مثبتة",
+ "Not copied": "لم يُنسخ",
  "Not in a collection": "ليست في مجموعة",
  "Not in your library": "ليست في مكتبتك",
  "Not installed": "غير مثبتة",
@@ -929,6 +969,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "لم يُحدد شيء بعد",
  "Nothing to show from the friends and kinds turned on": "لا شيء لعرضه من الأصدقاء والأنواع المفعّلة",
  "Nothing unlocked yet": "لم يُفتح شيء بعد",
+ "Notices": "الإشعارات",
  "Notification": "إشعار",
  "Notification settings": "إعدادات الإشعارات",
  "Notifications": "الإشعارات",
@@ -1140,10 +1181,14 @@ window.__seI18n?.add(
  "Recently played": "الملعوبة مؤخرًا",
  "Recommendations": "التوصيات",
  "Reconnecting…": "جارٍ إعادة الاتصال…",
+ "Record": "تسجيل",
  "Record gameplay in the background or on demand": "سجّل اللعب في الخلفية أو عند الطلب",
+ "Record {n} s": "تسجيل {n} ث",
+ "Recorded": "تم التسجيل",
  "Recording and clips": "التسجيل والمقاطع",
  "Recording in the background": "التسجيل في الخلفية",
  "Recording when you ask": "التسجيل عند طلبك",
+ "Recording… {n} s": "جارٍ التسجيل… {n} ث",
  "Redeem": "استرداد",
  "Redeem Wallet Code": "استرداد رمز المحفظة",
  "Reduced": "مخفّض",
@@ -1441,6 +1486,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "يُغلق Steam ويُفتح مجددًا: تنتهي المكالمة وتتوقف التنزيلات مؤقتًا حتى يعود.",
  "Steam couldn't join this group chat (error {code}).": "تعذر على Steam الانضمام إلى هذه الدردشة الجماعية (الخطأ {code}).",
  "Steam creates the backup files in this folder": "ينشئ Steam ملفات النسخ الاحتياطي في هذا المجلد",
+ "Steam developer mode": "وضع المطوّر في Steam",
  "Steam forums": "منتديات Steam",
  "Steam group": "مجموعة Steam",
  "Steam official": "رسمي من Steam",
@@ -1451,9 +1497,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "لن يسجّل Steam ألعابك",
  "Steam's": "الخاص بـ Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "تعذر عرض «الأصدقاء والدردشة» في Steam هنا ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "وضع المطوّر في Steam، وما يُرسل مع تقرير خطأ.",
  "Steam's friend activity didn't load": "تعذّر تحميل نشاط الأصدقاء من Steam",
  "Steam's notification toasts in the theme's design.": "إشعارات Steam بتصميم السمة.",
  "Steam's notification toasts.": "إشعارات Steam.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "ميزات المطوّر الخاصة بـ Steam: وحدة التحكم وعناصر المطوّر في قوائمه. يغيّر إعداد Steam، لا السمة.",
  "Steam's own wall of games, then the window at once.": "جدار ألعاب Steam الأصلي، ثم تظهر النافذة فورًا.",
  "Steam's suggestions": "اقتراحات Steam",
  "Still": "ثابت",
@@ -1473,6 +1521,14 @@ window.__seI18n?.add(
  "Strong": "قوي",
  "Strong border": "حد قوي",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "few": "اشترك مع العناصر المطلوبة ({n})",
+  "many": "اشترك مع العناصر المطلوبة ({n})",
+  "one": "اشترك مع العناصر المطلوبة ({n})",
+  "other": "اشترك مع العناصر المطلوبة ({n})",
+  "two": "اشترك مع العناصر المطلوبة ({n})",
+  "zero": "اشترك مع العناصر المطلوبة ({n})"
+ },
  "Suggest every dismissed game again": "اقتراح كل لعبة تم تجاهلها مجددًا",
  "Suggest it again": "اقترحها مجددًا",
  "Summary": "الملخص",
@@ -1770,6 +1826,7 @@ window.__seI18n?.add(
  "Your games and what's new": "ألعابك وما الجديد",
  "Your games' news, as Steam's Home shows it": "أخبار ألعابك، كما تعرضها الصفحة الرئيسية في Steam",
  "Your gift inventory": "مخزون هداياك",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "آخر الألعاب التي لعبتها في المساحة الفارغة من الشريط الجانبي بين أزراره العلوية والسفلية، بقدر ما تتسع. النقر يشغّل اللعبة، والنقر بالزر الأيمن يفتح قائمتها.",
  "Your library shuffled, new each time you come back to Home": "مكتبتك بترتيب عشوائي، جديد في كل مرة تعود فيها إلى الصفحة الرئيسية",
  "Your name and picture": "اسمك وصورتك",
  "Your own cover for the game": "غلافك الخاص للعبة",
@@ -2032,6 +2089,14 @@ window.__seI18n?.add(
   "two": "بايتان",
   "zero": "{n} بايت"
  },
+ "{n} change note": {
+  "few": "ملاحظات التغيير: {n}",
+  "many": "ملاحظات التغيير: {n}",
+  "one": "ملاحظات التغيير: {n}",
+  "other": "ملاحظات التغيير: {n}",
+  "two": "ملاحظات التغيير: {n}",
+  "zero": "ملاحظات التغيير: {n}"
+ },
  "{n} change waiting": {
   "few": "{n} تغييرات بالانتظار",
   "many": "{n} تغييرًا بالانتظار",
@@ -2188,6 +2253,22 @@ window.__seI18n?.add(
  "{n} h": "{n} س",
  "{n} h ago": "قبل {n} س",
  "{n} h left": "متبقٍّ {n} س",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "few": "لا يشمل البحث {n} إنجازات مخفية، حتى لا يُكشف شيء",
+  "many": "لا يشمل البحث {n} إنجازًا مخفيًا، حتى لا يُكشف شيء",
+  "one": "لا يشمل البحث إنجازًا مخفيًا واحدًا ({n})، حتى لا يُكشف شيء",
+  "other": "لا يشمل البحث {n} إنجاز مخفي، حتى لا يُكشف شيء",
+  "two": "لا يشمل البحث إنجازين مخفيين ({n})، حتى لا يُكشف شيء",
+  "zero": "لا يشمل البحث {n} إنجاز مخفي، حتى لا يُكشف شيء"
+ },
+ "{n} image": {
+  "few": "الصور: {n}",
+  "many": "الصور: {n}",
+  "one": "الصور: {n}",
+  "other": "الصور: {n}",
+  "two": "الصور: {n}",
+  "zero": "الصور: {n}"
+ },
  "{n} in the queue": {
   "few": "{n} في قائمة الانتظار",
   "many": "{n} في قائمة الانتظار",
@@ -2197,6 +2278,14 @@ window.__seI18n?.add(
   "zero": "{n} في قائمة الانتظار"
  },
  "{n} installed": "{n} مثبتة",
+ "{n} installed · {size}": {
+  "few": "مثبّت: {n} · {size}",
+  "many": "مثبّت: {n} · {size}",
+  "one": "مثبّت: {n} · {size}",
+  "other": "مثبّت: {n} · {size}",
+  "two": "مثبّت: {n} · {size}",
+  "zero": "مثبّت: {n} · {size}"
+ },
  "{n} item": {
   "few": "{n} عناصر",
   "many": "{n} عنصرًا",
@@ -2204,6 +2293,14 @@ window.__seI18n?.add(
   "other": "{n} عنصر",
   "two": "عنصران",
   "zero": "{n} عنصر"
+ },
+ "{n} item needs you": {
+  "few": "عناصر تحتاج إليك: {n}",
+  "many": "عناصر تحتاج إليك: {n}",
+  "one": "عناصر تحتاج إليك: {n}",
+  "other": "عناصر تحتاج إليك: {n}",
+  "two": "عناصر تحتاج إليك: {n}",
+  "zero": "عناصر تحتاج إليك: {n}"
  },
  "{n} left": "متبقٍّ {n}",
  "{n} letter or digit": {
@@ -2336,6 +2433,22 @@ window.__seI18n?.add(
   "two": "منشوران",
   "zero": "{n} منشور"
  },
+ "{n} rating": {
+  "few": "التقييمات: {n}",
+  "many": "التقييمات: {n}",
+  "one": "التقييمات: {n}",
+  "other": "التقييمات: {n}",
+  "two": "التقييمات: {n}",
+  "zero": "التقييمات: {n}"
+ },
+ "{n} reply": {
+  "few": "{n} ردود",
+  "many": "{n} ردًا",
+  "one": "رد واحد",
+  "other": "{n} رد",
+  "two": "ردان",
+  "zero": "{n} رد"
+ },
  "{n} result": {
   "few": "{n} نتائج",
   "many": "{n} نتيجة",
@@ -2410,6 +2523,22 @@ window.__seI18n?.add(
   "two": "موسيقتان تصويريتان",
   "zero": "{n} موسيقى تصويرية"
  },
+ "{n} stay": {
+  "few": "تبقى: {n}",
+  "many": "تبقى: {n}",
+  "one": "تبقى: {n}",
+  "other": "تبقى: {n}",
+  "two": "تبقى: {n}",
+  "zero": "تبقى: {n}"
+ },
+ "{n} subscriber": {
+  "few": "المشتركون: {n}",
+  "many": "المشتركون: {n}",
+  "one": "المشتركون: {n}",
+  "other": "المشتركون: {n}",
+  "two": "المشتركون: {n}",
+  "zero": "المشتركون: {n}"
+ },
  "{n} text channel": {
   "few": "{n} قنوات نصية",
   "many": "{n} قناة نصية",
@@ -2458,6 +2587,14 @@ window.__seI18n?.add(
   "other": "{n} تحديث متاح",
   "two": "تحديثان متاحان",
   "zero": "{n} تحديث متاح"
+ },
+ "{n} video": {
+  "few": "مقاطع الفيديو: {n}",
+  "many": "مقاطع الفيديو: {n}",
+  "one": "مقاطع الفيديو: {n}",
+  "other": "مقاطع الفيديو: {n}",
+  "two": "مقاطع الفيديو: {n}",
+  "zero": "مقاطع الفيديو: {n}"
  },
  "{n} viewer": {
   "few": "{n} مشاهدين",
@@ -2548,7 +2685,15 @@ window.__seI18n?.add(
   "zero": "{what} · مع محتواها القابل للتنزيل ({n})"
  },
  "· by {name}": "· بواسطة {name}",
- "“{name}” is another collection's name: saving replaces that collection": "«{name}» اسم مجموعة أخرى: الحفظ يستبدل تلك المجموعة"
+ "“{name}” is another collection's name: saving replaces that collection": "«{name}» اسم مجموعة أخرى: الحفظ يستبدل تلك المجموعة",
+ "−{n} unsubscribed": {
+  "few": "−{n} أُلغي الاشتراك",
+  "many": "−{n} أُلغي الاشتراك",
+  "one": "−{n} أُلغي الاشتراك",
+  "other": "−{n} أُلغي الاشتراك",
+  "two": "−{n} أُلغي الاشتراك",
+  "zero": "−{n} أُلغي الاشتراك"
+ }
 },
 {
  "accessibility": "إمكانية الوصول",

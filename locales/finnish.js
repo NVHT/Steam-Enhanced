@@ -7,6 +7,10 @@ window.__seI18n?.add(
   "one": "+{n} muu",
   "other": "+{n} muuta"
  },
+ "+{n} to download": {
+  "one": "+{n} ladattavana",
+  "other": "+{n} ladattavana"
+ },
  "1 min": "1 min",
  "10 s": "10 s",
  "20 s": "20 s",
@@ -36,6 +40,10 @@ window.__seI18n?.add(
  "A notification for each new message": "Ilmoitus jokaisesta uudesta viestistä",
  "A picture of your own behind the game": "Oma kuva pelin taustalla",
  "A plain background, then a fade.": "Pelkistetty tausta, sitten häivytys.",
+ "A private collection of {n} item": {
+  "one": "Yksityinen kokoelma, {n} kohde",
+  "other": "Yksityinen kokoelma, {n} kohdetta"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Sivupalkin painikkeen valikko tai latauskortti avautuu, kun osoitin on sen päällä.",
  "A rare achievement, just unlocked": "Harvinainen saavutus, juuri avattu",
  "A toast you point at waits until the pointer leaves.": "Ilmoitus, jota osoitat, odottaa kunnes osoitin poistuu.",
@@ -182,6 +190,7 @@ window.__seI18n?.add(
  "Browser API {v}": "Selain-API {v}",
  "Browser look": "Selaimen ulkoasu",
  "Buffer": "Puskuri",
+ "Bug report": "Virheraportti",
  "Built {day}": "Koottu {day}",
  "Bulleted list": "Luettelomerkitty lista",
  "Bundle {id}": "Kokoelma {id}",
@@ -288,6 +297,7 @@ window.__seI18n?.add(
  "Controller connected": "Ohjain yhdistetty",
  "Cool": "Viileä",
  "Copied": "Kopioitu",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Kopioi teeman, Steamin ja Millenniumin versiot, liitännäisesi, muuttamasi asetukset ja virheenkorjaustilan tallentamat virheet virheraporttiin liitettäväksi. Ei mitään tilistäsi, kavereistasi tai kansioistasi.",
  "Copy": "Kopioi",
  "Copy Steam ID": "Kopioi Steam-tunnus",
  "Copy [game copy]": "Kopio",
@@ -298,6 +308,7 @@ window.__seI18n?.add(
  "Copy link": "Kopioi linkki",
  "Copy link to this section": "Kopioi linkki tähän osioon",
  "Copy profile link": "Kopioi profiilin linkki",
+ "Copy report": "Kopioi raportti",
  "Copy section": "Kopioi osio",
  "Copy selector": "Kopioi valitsin",
  "Copy specs": "Kopioi tiedot",
@@ -331,6 +342,8 @@ window.__seI18n?.add(
  "Dark": "Tumma",
  "Date Added to Library": "Lisätty kirjastoon",
  "Deals across the store": "Tarjouksia koko kaupasta",
+ "Debug mode": "Virheenkorjaustila",
+ "Debug report": "Virheenkorjausraportti",
  "Deepest ink": "Syvin muste",
  "Default": "Oletus",
  "Delete": "Poista",
@@ -442,6 +455,10 @@ window.__seI18n?.add(
  "Find an emoticon": "Etsi hymiö",
  "Find it in your library": "Etsi se kirjastostasi",
  "Find something new": "Löydä jotain uutta",
+ "First keep your current {n} item as a collection": {
+  "one": "Tallenna ensin nykyinen kohteesi kokoelmaksi",
+  "other": "Tallenna ensin nykyiset {n} kohdettasi kokoelmaksi"
+ },
  "First plays": "Ensimmäiset pelikerrat",
  "Fixed": "Kiinteä",
  "Focus ring": "Kohdistuskehys",
@@ -456,6 +473,7 @@ window.__seI18n?.add(
  "Font name": "Fontin nimi",
  "For everyone in the chat": "Kaikille keskustelussa",
  "For everyone in the group": "Kaikille ryhmässä",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Nykimiseen, välkkymiseen tai jumiutumiseen, jotka eivät anna virhettä: paina Tallenna, mene ongelman kohtaan pääikkunassa ja toista se, kunnes aika loppuu. Tallenne liitetään raporttiin.",
  "Forest": "Metsä",
  "Formatting": "Muotoilu",
  "Forums for every game": "Foorumit jokaiselle pelille",
@@ -657,6 +675,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Säilytä vain pelien palkki",
  "Keep panels open": "Pidä paneelit auki",
  "Keep playing": "Jatka pelaamista",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Tallentaa virheet, jotka teema muuten ohittaisi hiljaa, ja kirjaa ne Steamin konsoliin virheraporttia varten. Pois päältä: mitään ei tallenneta.",
  "Keeps the last {n} minutes, ready to clip": "Säilyttää viimeiset {n} minuuttia leikattavaksi valmiina",
  "Keeps your recent play, ready to clip": "Säilyttää viimeaikaisen pelaamisesi leikattavaksi valmiina",
  "Keyboard": "Näppäimistö",
@@ -807,6 +826,10 @@ window.__seI18n?.add(
  "Nebula": "Tähtisumu",
  "Needs an update": "Tarvitsee päivityksen",
  "Needs attention": "Vaatii huomiota",
+ "Needs {n} item": {
+  "one": "Vaatii {n} kohteen",
+  "other": "Vaatii {n} kohdetta"
+ },
  "Needs {size} more": "Tarvitsee {size} lisää",
  "Negative": "Kielteiset",
  "Network": "Verkko",
@@ -875,6 +898,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Mitään peleistäsi ei ole asennettu",
  "None of your newest games is installed": "Mitään uusimmista peleistäsi ei ole asennettu",
  "None of your recent games is installed": "Mitään viimeaikaisista peleistäsi ei ole asennettu",
+ "Not copied": "Ei kopioitu",
  "Not in a collection": "Ei kokoelmassa",
  "Not in your library": "Ei kirjastossasi",
  "Not installed": "Ei asennettu",
@@ -897,6 +921,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Mitään ei ole vielä valittu",
  "Nothing to show from the friends and kinds turned on": "Ei näytettävää käytössä olevilta kavereilta ja tyypeiltä",
  "Nothing unlocked yet": "Mitään ei ole vielä avattu",
+ "Notices": "Ilmoitukset",
  "Notification": "Ilmoitus",
  "Notification settings": "Ilmoitusasetukset",
  "Notifications": "Ilmoitukset",
@@ -1104,10 +1129,14 @@ window.__seI18n?.add(
  "Recently played": "Äskettäin pelatut",
  "Recommendations": "Suositukset",
  "Reconnecting…": "Yhdistetään uudelleen…",
+ "Record": "Tallenna",
  "Record gameplay in the background or on demand": "Tallenna pelikuvaa taustalla tai pyynnöstä",
+ "Record {n} s": "Tallenna {n} s",
+ "Recorded": "Tallennettu",
  "Recording and clips": "Tallennus ja leikkeet",
  "Recording in the background": "Tallennetaan taustalla",
  "Recording when you ask": "Tallennetaan pyydettäessä",
+ "Recording… {n} s": "Tallennetaan… {n} s",
  "Redeem": "Lunasta",
  "Redeem Wallet Code": "Lunasta lompakkokoodi",
  "Reduced": "Vähennetty",
@@ -1377,6 +1406,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam sulkeutuu ja avautuu uudelleen: puhelu päättyy ja lataukset keskeytyvät, kunnes se palaa.",
  "Steam couldn't join this group chat (error {code}).": "Steam ei voinut liittyä tähän ryhmäkeskusteluun (virhe {code}).",
  "Steam creates the backup files in this folder": "Steam luo varmuuskopiotiedostot tähän kansioon",
+ "Steam developer mode": "Steamin kehittäjätila",
  "Steam forums": "Steam-foorumit",
  "Steam group": "Steam-ryhmä",
  "Steam official": "Steamin virallinen",
@@ -1387,9 +1417,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam ei tallenna pelejäsi",
  "Steam's": "Steamin",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Steamin Kaverit ja keskustelu -näkymää ei voitu näyttää tässä ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "Steamin kehittäjätila ja mitä lähettää virheraportin mukana.",
  "Steam's friend activity didn't load": "Steamin kaverien toimintaa ei voitu ladata",
  "Steam's notification toasts in the theme's design.": "Steamin ilmoitukset teeman tyylillä.",
  "Steam's notification toasts.": "Steamin ilmoitukset.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Steamin omat kehittäjäominaisuudet: konsoli ja valikoiden kehittäjäkohdat. Muuttaa Steamin asetusta, ei teemaa.",
  "Steam's own wall of games, then the window at once.": "Steamin oma peliseinä, sitten ikkuna heti.",
  "Steam's suggestions": "Steamin ehdotukset",
  "Still": "Liikkumaton",
@@ -1409,6 +1441,10 @@ window.__seI18n?.add(
  "Strong": "Vahva",
  "Strong border": "Vahva reunus",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "one": "Tilaa ja {n} vaadittu kohde",
+  "other": "Tilaa ja {n} vaadittua kohdetta"
+ },
  "Suggest every dismissed game again": "Ehdota kaikkia hylättyjä pelejä uudelleen",
  "Suggest it again": "Ehdota sitä uudelleen",
  "Summary": "Yhteenveto",
@@ -1702,6 +1738,7 @@ window.__seI18n?.add(
  "Your games and what's new": "Pelisi ja uutuudet",
  "Your games' news, as Steam's Home shows it": "Pelisi uutiset, kuten Steamin Koti ne näyttää",
  "Your gift inventory": "Lahjatavaraluettelosi",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "Viimeksi pelaamasi pelit sivupalkin vapaassa tilassa ylä- ja alapainikkeiden välissä, niin monta kuin mahtuu. Napsautus käynnistää pelin, oikea napsautus avaa sen valikon.",
  "Your library shuffled, new each time you come back to Home": "Kirjastosi sekoitettuna, uusi joka kerta kun palaat Kotisivulle",
  "Your name and picture": "Nimesi ja kuvasi",
  "Your own cover for the game": "Oma kansikuvasi pelille",
@@ -1892,6 +1929,10 @@ window.__seI18n?.add(
   "one": "{n} tavu",
   "other": "{n} tavua"
  },
+ "{n} change note": {
+  "one": "{n} muutosmerkintä",
+  "other": "{n} muutosmerkintää"
+ },
  "{n} change waiting": {
   "one": "{n} muutos odottaa",
   "other": "{n} muutosta odottaa"
@@ -1972,14 +2013,30 @@ window.__seI18n?.add(
  "{n} h": "{n} t",
  "{n} h ago": "{n} t sitten",
  "{n} h left": "{n} t jäljellä",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "one": "{n} piilotettu saavutus ei ole mukana haussa, jotta mitään ei paljastu",
+  "other": "{n} piilotettua saavutusta ei ole mukana haussa, jotta mitään ei paljastu"
+ },
+ "{n} image": {
+  "one": "{n} kuva",
+  "other": "{n} kuvaa"
+ },
  "{n} in the queue": {
   "one": "{n} jonossa",
   "other": "{n} jonossa"
  },
  "{n} installed": "{n} asennettu",
+ "{n} installed · {size}": {
+  "one": "Asennettu: {n} · {size}",
+  "other": "Asennettu: {n} · {size}"
+ },
  "{n} item": {
   "one": "{n} kohde",
   "other": "{n} kohdetta"
+ },
+ "{n} item needs you": {
+  "one": "{n} kohde tarvitsee sinua",
+  "other": "{n} kohdetta tarvitsee sinua"
  },
  "{n} left": "{n} jäljellä",
  "{n} letter or digit": {
@@ -2052,6 +2109,14 @@ window.__seI18n?.add(
   "one": "{n} viesti",
   "other": "{n} viestiä"
  },
+ "{n} rating": {
+  "one": "{n} arvio",
+  "other": "{n} arviota"
+ },
+ "{n} reply": {
+  "one": "{n} vastaus",
+  "other": "{n} vastausta"
+ },
  "{n} result": {
   "one": "{n} tulos",
   "other": "{n} tulosta"
@@ -2090,6 +2155,14 @@ window.__seI18n?.add(
   "one": "{n} ääniraita",
   "other": "{n} ääniraitaa"
  },
+ "{n} stay": {
+  "one": "{n} jää",
+  "other": "{n} jää"
+ },
+ "{n} subscriber": {
+  "one": "{n} tilaaja",
+  "other": "{n} tilaajaa"
+ },
  "{n} text channel": {
   "one": "{n} tekstikanava",
   "other": "{n} tekstikanavaa"
@@ -2114,6 +2187,10 @@ window.__seI18n?.add(
  "{n} update available": {
   "one": "{n} päivitys saatavilla",
   "other": "{n} päivitystä saatavilla"
+ },
+ "{n} video": {
+  "one": "{n} video",
+  "other": "{n} videota"
  },
  "{n} viewer": {
   "one": "{n} katsoja",
@@ -2176,7 +2253,11 @@ window.__seI18n?.add(
   "other": "{what} · ja niiden {n} DLC:tä"
  },
  "· by {name}": "· tekijä: {name}",
- "“{name}” is another collection's name: saving replaces that collection": "”{name}” on toisen kokoelman nimi: tallentaminen korvaa sen kokoelman"
+ "“{name}” is another collection's name: saving replaces that collection": "”{name}” on toisen kokoelman nimi: tallentaminen korvaa sen kokoelman",
+ "−{n} unsubscribed": {
+  "one": "−{n} peruttu",
+  "other": "−{n} peruttu"
+ }
 },
 {
  "accessibility": "Saavutettavuus",

@@ -6,6 +6,9 @@ window.__seI18n?.add(
  "+{n} more": {
   "other": "+{n}개 더"
  },
+ "+{n} to download": {
+  "other": "+{n}개 다운로드 예정"
+ },
  "1 min": "1분",
  "10 s": "10초",
  "20 s": "20초",
@@ -35,6 +38,9 @@ window.__seI18n?.add(
  "A notification for each new message": "새 메시지마다 알림",
  "A picture of your own behind the game": "게임 뒤에 표시할 나만의 사진",
  "A plain background, then a fade.": "단순한 배경 후 페이드로 나타납니다.",
+ "A private collection of {n} item": {
+  "other": "항목 {n}개의 비공개 컬렉션"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "포인터를 올려 두면 레일 버튼의 메뉴나 다운로드 카드가 열립니다.",
  "A rare achievement, just unlocked": "방금 달성한 희귀 도전 과제",
  "A toast you point at waits until the pointer leaves.": "가리킨 알림은 포인터가 떠날 때까지 기다립니다.",
@@ -178,6 +184,7 @@ window.__seI18n?.add(
  "Browser API {v}": "브라우저 API {v}",
  "Browser look": "브라우저 모양",
  "Buffer": "버퍼",
+ "Bug report": "버그 신고",
  "Built {day}": "{day} 빌드",
  "Bulleted list": "글머리 기호 목록",
  "Bundle {id}": "번들 {id}",
@@ -282,6 +289,7 @@ window.__seI18n?.add(
  "Controller connected": "컨트롤러 연결됨",
  "Cool": "차갑게",
  "Copied": "복사됨",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "테마, Steam, Millennium 버전, 플러그인, 변경한 설정, 디버그 모드가 보관한 오류를 복사하여 버그 신고에 붙여 넣을 수 있게 합니다. 계정, 친구, 폴더에 관한 정보는 포함하지 않습니다.",
  "Copy": "복사",
  "Copy Steam ID": "Steam ID 복사",
  "Copy [game copy]": "사본",
@@ -292,6 +300,7 @@ window.__seI18n?.add(
  "Copy link": "링크 복사",
  "Copy link to this section": "이 섹션 링크 복사",
  "Copy profile link": "프로필 링크 복사",
+ "Copy report": "보고서 복사",
  "Copy section": "섹션 복사",
  "Copy selector": "선택자 복사",
  "Copy specs": "사양 복사",
@@ -325,6 +334,8 @@ window.__seI18n?.add(
  "Dark": "어둡게",
  "Date Added to Library": "라이브러리에 추가된 날짜",
  "Deals across the store": "상점 전체의 할인",
+ "Debug mode": "디버그 모드",
+ "Debug report": "디버그 보고서",
  "Deepest ink": "가장 짙은 먹색",
  "Default": "기본값",
  "Delete": "삭제",
@@ -436,6 +447,9 @@ window.__seI18n?.add(
  "Find an emoticon": "이모티콘 찾기",
  "Find it in your library": "라이브러리에서 찾기",
  "Find something new": "새로운 게임 찾기",
+ "First keep your current {n} item as a collection": {
+  "other": "먼저 현재 항목 {n}개를 컬렉션으로 저장"
+ },
  "First plays": "첫 플레이",
  "Fixed": "고정",
  "Focus ring": "포커스 테두리",
@@ -450,6 +464,7 @@ window.__seI18n?.add(
  "Font name": "글꼴 이름",
  "For everyone in the chat": "채팅의 모든 사람에게",
  "For everyone in the group": "그룹의 모든 사람에게",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "오류가 나지 않는 끊김, 깜박임, 멈춤용: 녹화를 누르고 메인 창에서 문제가 있는 곳으로 가서 시간이 끝날 때까지 재현하세요. 녹화 내용은 보고서에 들어갑니다.",
  "Forest": "숲",
  "Formatting": "서식",
  "Forums for every game": "모든 게임의 포럼",
@@ -650,6 +665,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "게임 레일만 남기기",
  "Keep panels open": "패널 열어 두기",
  "Keep playing": "계속 플레이",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "테마가 평소 조용히 건너뛸 오류를 보관하고 버그 신고를 위해 Steam 콘솔에 기록합니다. 끄면 아무것도 보관하지 않습니다.",
  "Keeps the last {n} minutes, ready to clip": "최근 {n}분을 보관해 바로 클립으로 만들 수 있습니다",
  "Keeps your recent play, ready to clip": "최근 플레이를 보관해 바로 클립으로 만들 수 있습니다",
  "Keyboard": "키보드",
@@ -799,6 +815,9 @@ window.__seI18n?.add(
  "Nebula": "성운",
  "Needs an update": "업데이트 필요",
  "Needs attention": "확인 필요",
+ "Needs {n} item": {
+  "other": "항목 {n}개 필요"
+ },
  "Needs {size} more": "{size} 더 필요",
  "Negative": "부정적",
  "Network": "네트워크",
@@ -867,6 +886,7 @@ window.__seI18n?.add(
  "None of your games is installed": "설치된 게임이 없습니다",
  "None of your newest games is installed": "최근 추가한 게임 중 설치된 게임이 없습니다",
  "None of your recent games is installed": "최근 게임 중 설치된 게임이 없습니다",
+ "Not copied": "복사되지 않음",
  "Not in a collection": "모음집에 없음",
  "Not in your library": "라이브러리에 없음",
  "Not installed": "설치 안 됨",
@@ -889,6 +909,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "아직 선택한 항목 없음",
  "Nothing to show from the friends and kinds turned on": "켜 둔 친구와 종류에서 표시할 항목이 없습니다",
  "Nothing unlocked yet": "아직 달성한 항목 없음",
+ "Notices": "안내",
  "Notification": "알림",
  "Notification settings": "알림 설정",
  "Notifications": "알림",
@@ -1095,10 +1116,14 @@ window.__seI18n?.add(
  "Recently played": "최근 플레이",
  "Recommendations": "추천",
  "Reconnecting…": "다시 연결하는 중…",
+ "Record": "녹화",
  "Record gameplay in the background or on demand": "백그라운드 또는 요청 시 게임 플레이 녹화",
+ "Record {n} s": "{n}초 녹화",
+ "Recorded": "녹화됨",
  "Recording and clips": "녹화 및 클립",
  "Recording in the background": "백그라운드 녹화 중",
  "Recording when you ask": "요청 시 녹화",
+ "Recording… {n} s": "녹화 중… {n}초",
  "Redeem": "사용",
  "Redeem Wallet Code": "지갑 코드 사용",
  "Reduced": "줄임",
@@ -1361,6 +1386,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam이 닫혔다가 다시 열립니다. 통화가 종료되고 다시 열릴 때까지 다운로드가 일시 중지됩니다.",
  "Steam couldn't join this group chat (error {code}).": "Steam이 이 그룹 채팅에 참여하지 못했습니다(오류 {code}).",
  "Steam creates the backup files in this folder": "Steam이 이 폴더에 백업 파일을 만듭니다",
+ "Steam developer mode": "Steam 개발자 모드",
  "Steam forums": "Steam 포럼",
  "Steam group": "Steam 그룹",
  "Steam official": "Steam 공식",
@@ -1371,9 +1397,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam이 게임을 녹화하지 않습니다",
  "Steam's": "Steam 기본",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Steam 친구 및 채팅을 여기에 표시할 수 없습니다({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "Steam의 개발자 모드와 버그 신고에 함께 보낼 내용.",
  "Steam's friend activity didn't load": "Steam 친구 활동을 불러오지 못했습니다",
  "Steam's notification toasts in the theme's design.": "테마 디자인으로 표시되는 Steam 알림.",
  "Steam's notification toasts.": "Steam 알림.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Steam 자체 개발자 기능: 콘솔과 메뉴의 개발자 항목. 테마가 아니라 Steam 설정을 변경합니다.",
  "Steam's own wall of games, then the window at once.": "Steam 기본 게임 벽 후 창이 바로 나타납니다.",
  "Steam's suggestions": "Steam 제안",
  "Still": "정지",
@@ -1393,6 +1421,9 @@ window.__seI18n?.add(
  "Strong": "강하게",
  "Strong border": "진한 테두리",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "other": "필수 항목 {n}개와 함께 구독"
+ },
  "Suggest every dismissed game again": "숨긴 모든 게임 다시 제안",
  "Suggest it again": "다시 제안",
  "Summary": "요약",
@@ -1685,6 +1716,7 @@ window.__seI18n?.add(
  "Your games and what's new": "내 게임과 새 소식",
  "Your games' news, as Steam's Home shows it": "Steam 홈처럼 표시되는 내 게임 뉴스",
  "Your gift inventory": "선물 인벤토리",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "최근 플레이한 게임을 레일 위아래 버튼 사이의 빈 공간에 들어가는 만큼 표시합니다. 클릭하면 게임이 실행되고, 오른쪽 클릭하면 메뉴가 열립니다.",
  "Your library shuffled, new each time you come back to Home": "홈에 돌아올 때마다 새로 섞이는 라이브러리",
  "Your name and picture": "이름과 사진",
  "Your own cover for the game": "게임의 나만의 표지",
@@ -1857,6 +1889,9 @@ window.__seI18n?.add(
  "{n} byte": {
   "other": "{n}바이트"
  },
+ "{n} change note": {
+  "other": "변경 사항 {n}개"
+ },
  "{n} change waiting": {
   "other": "대기 중인 변경 사항 {n}개"
  },
@@ -1918,12 +1953,24 @@ window.__seI18n?.add(
  "{n} h": "{n}시간",
  "{n} h ago": "{n}시간 전",
  "{n} h left": "{n}시간 남음",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "other": "스포일러를 막기 위해 숨겨진 도전 과제 {n}개는 검색하지 않습니다"
+ },
+ "{n} image": {
+  "other": "이미지 {n}개"
+ },
  "{n} in the queue": {
   "other": "대기열에 {n}개"
  },
  "{n} installed": "{n}개 설치됨",
+ "{n} installed · {size}": {
+  "other": "설치됨 {n}개 · {size}"
+ },
  "{n} item": {
   "other": "아이템 {n}개"
+ },
+ "{n} item needs you": {
+  "other": "항목 {n}개 확인 필요"
  },
  "{n} left": "{n} 남음",
  "{n} letter or digit": {
@@ -1981,6 +2028,12 @@ window.__seI18n?.add(
  "{n} post": {
   "other": "게시물 {n}개"
  },
+ "{n} rating": {
+  "other": "평가 {n}개"
+ },
+ "{n} reply": {
+  "other": "답글 {n}개"
+ },
  "{n} result": {
   "other": "결과 {n}개"
  },
@@ -2010,6 +2063,12 @@ window.__seI18n?.add(
  "{n} soundtrack": {
   "other": "사운드트랙 {n}개"
  },
+ "{n} stay": {
+  "other": "{n}개 유지"
+ },
+ "{n} subscriber": {
+  "other": "구독자 {n}명"
+ },
  "{n} text channel": {
   "other": "텍스트 채널 {n}개"
  },
@@ -2028,6 +2087,9 @@ window.__seI18n?.add(
  },
  "{n} update available": {
   "other": "업데이트 {n}개 있음"
+ },
+ "{n} video": {
+  "other": "동영상 {n}개"
  },
  "{n} viewer": {
   "other": "시청자 {n}명"
@@ -2083,7 +2145,10 @@ window.__seI18n?.add(
   "other": "{what} · DLC {n}개 포함"
  },
  "· by {name}": "· 제작: {name}",
- "“{name}” is another collection's name: saving replaces that collection": "“{name}”은(는) 다른 모음집의 이름입니다. 저장하면 그 모음집을 대체합니다"
+ "“{name}” is another collection's name: saving replaces that collection": "“{name}”은(는) 다른 모음집의 이름입니다. 저장하면 그 모음집을 대체합니다",
+ "−{n} unsubscribed": {
+  "other": "−{n}개 구독 취소"
+ }
 },
 {
  "accessibility": "접근성",

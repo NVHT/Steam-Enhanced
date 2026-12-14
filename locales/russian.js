@@ -9,6 +9,12 @@ window.__seI18n?.add(
   "one": "+{n}",
   "other": "+{n}"
  },
+ "+{n} to download": {
+  "few": "К загрузке: +{n}",
+  "many": "К загрузке: +{n}",
+  "one": "К загрузке: +{n}",
+  "other": "К загрузке: +{n}"
+ },
  "1 min": "1 мин",
  "10 s": "10 с",
  "20 s": "20 с",
@@ -38,6 +44,12 @@ window.__seI18n?.add(
  "A notification for each new message": "Уведомление о каждом новом сообщении",
  "A picture of your own behind the game": "Ваша собственная картинка за игрой",
  "A plain background, then a fade.": "Простой фон, затем плавное появление.",
+ "A private collection of {n} item": {
+  "few": "Закрытая коллекция, предметов: {n}",
+  "many": "Закрытая коллекция, предметов: {n}",
+  "one": "Закрытая коллекция, предметов: {n}",
+  "other": "Закрытая коллекция, предметов: {n}"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Меню кнопки панели или карточка загрузок открывается при наведении указателя.",
  "A rare achievement, just unlocked": "Редкое достижение, только что получено",
  "A toast you point at waits until the pointer leaves.": "Уведомление под указателем ждёт, пока указатель не уйдёт.",
@@ -190,6 +202,7 @@ window.__seI18n?.add(
  "Browser API {v}": "API браузера {v}",
  "Browser look": "Как в браузере",
  "Buffer": "Буфер",
+ "Bug report": "Отчёт об ошибке",
  "Built {day}": "Собрано {day}",
  "Bulleted list": "Маркированный список",
  "Bundle {id}": "Набор {id}",
@@ -300,6 +313,7 @@ window.__seI18n?.add(
  "Controller connected": "Контроллер подключён",
  "Cool": "Холодный",
  "Copied": "Скопировано",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Копирует версии темы, Steam и Millennium, ваши плагины, изменённые настройки и ошибки, сохранённые режимом отладки, чтобы вставить их в отчёт об ошибке. Ничего о вашем аккаунте, друзьях или папках.",
  "Copy": "Копировать",
  "Copy Steam ID": "Копировать Steam ID",
  "Copy [game copy]": "Копия",
@@ -310,6 +324,7 @@ window.__seI18n?.add(
  "Copy link": "Копировать ссылку",
  "Copy link to this section": "Копировать ссылку на этот раздел",
  "Copy profile link": "Копировать ссылку на профиль",
+ "Copy report": "Копировать отчёт",
  "Copy section": "Копировать раздел",
  "Copy selector": "Копировать селектор",
  "Copy specs": "Копировать характеристики",
@@ -343,6 +358,8 @@ window.__seI18n?.add(
  "Dark": "Тёмный",
  "Date Added to Library": "Дата добавления в библиотеку",
  "Deals across the store": "Скидки по всему магазину",
+ "Debug mode": "Режим отладки",
+ "Debug report": "Отчёт отладки",
  "Deepest ink": "Глубочайшие чернила",
  "Default": "По умолчанию",
  "Delete": "Удалить",
@@ -454,6 +471,12 @@ window.__seI18n?.add(
  "Find an emoticon": "Найти смайлик",
  "Find it in your library": "Найти в библиотеке",
  "Find something new": "Найдите что-то новое",
+ "First keep your current {n} item as a collection": {
+  "few": "Сначала сохранить текущие предметы ({n}) как коллекцию",
+  "many": "Сначала сохранить текущие предметы ({n}) как коллекцию",
+  "one": "Сначала сохранить текущие предметы ({n}) как коллекцию",
+  "other": "Сначала сохранить текущие предметы ({n}) как коллекцию"
+ },
  "First plays": "Первые запуски",
  "Fixed": "Фиксированная",
  "Focus ring": "Рамка фокуса",
@@ -468,6 +491,7 @@ window.__seI18n?.add(
  "Font name": "Название шрифта",
  "For everyone in the chat": "Для всех в чате",
  "For everyone in the group": "Для всех в группе",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Для рывков, мерцания или зависаний, которые не дают ошибок: нажмите «Запись», перейдите к проблеме в главном окне и вызывайте её, пока не выйдет время. Запись попадёт в отчёт.",
  "Forest": "Лес",
  "Formatting": "Форматирование",
  "Forums for every game": "Форумы по каждой игре",
@@ -671,6 +695,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Оставить только ленту игр",
  "Keep panels open": "Держать панели открытыми",
  "Keep playing": "Продолжить играть",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Сохраняет ошибки, которые тема иначе молча пропустила бы, и выводит их в консоль Steam для отчёта об ошибке. Выключен — ничего не сохраняется.",
  "Keeps the last {n} minutes, ready to clip": "Хранит последние {n} мин, готовые для клипа",
  "Keeps your recent play, ready to clip": "Хранит недавнюю игру, готовую для клипа",
  "Keyboard": "Клавиатура",
@@ -823,6 +848,12 @@ window.__seI18n?.add(
  "Nebula": "Туманность",
  "Needs an update": "Требуется обновление",
  "Needs attention": "Требует внимания",
+ "Needs {n} item": {
+  "few": "Нужно предметов: {n}",
+  "many": "Нужно предметов: {n}",
+  "one": "Нужно предметов: {n}",
+  "other": "Нужно предметов: {n}"
+ },
  "Needs {size} more": "Нужно ещё {size}",
  "Negative": "Отрицательные",
  "Network": "Сеть",
@@ -891,6 +922,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Ни одна из ваших игр не установлена",
  "None of your newest games is installed": "Ни одна из ваших новейших игр не установлена",
  "None of your recent games is installed": "Ни одна из ваших недавних игр не установлена",
+ "Not copied": "Не скопировано",
  "Not in a collection": "Не в коллекции",
  "Not in your library": "Нет в вашей библиотеке",
  "Not installed": "Не установлено",
@@ -913,6 +945,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Пока ничего не выбрано",
  "Nothing to show from the friends and kinds turned on": "Нечего показать от включённых друзей и видов",
  "Nothing unlocked yet": "Пока ничего не получено",
+ "Notices": "Уведомления",
  "Notification": "Уведомление",
  "Notification settings": "Настройки уведомлений",
  "Notifications": "Уведомления",
@@ -1122,10 +1155,14 @@ window.__seI18n?.add(
  "Recently played": "Недавно запущенные",
  "Recommendations": "Рекомендации",
  "Reconnecting…": "Переподключение…",
+ "Record": "Запись",
  "Record gameplay in the background or on demand": "Запись игрового процесса в фоне или по запросу",
+ "Record {n} s": "Запись {n} с",
+ "Recorded": "Записано",
  "Recording and clips": "Запись и клипы",
  "Recording in the background": "Запись в фоне",
  "Recording when you ask": "Запись по запросу",
+ "Recording… {n} s": "Запись… {n} с",
  "Redeem": "Активировать",
  "Redeem Wallet Code": "Активировать код кошелька",
  "Reduced": "Уменьшенная",
@@ -1409,6 +1446,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Steam закроется и откроется снова: звонок завершится, а загрузки приостановятся до его возвращения.",
  "Steam couldn't join this group chat (error {code}).": "Steam не удалось подключиться к этому групповому чату (ошибка {code}).",
  "Steam creates the backup files in this folder": "Steam создаст файлы резервной копии в этой папке",
+ "Steam developer mode": "Режим разработчика Steam",
  "Steam forums": "Форумы Steam",
  "Steam group": "Группа Steam",
  "Steam official": "Официально от Steam",
@@ -1419,9 +1457,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Steam не будет записывать ваши игры",
  "Steam's": "Как в Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Не удалось показать здесь «Друзья и чат» Steam ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "Режим разработчика Steam и что приложить к отчёту об ошибке.",
  "Steam's friend activity didn't load": "Не удалось загрузить активность друзей Steam",
  "Steam's notification toasts in the theme's design.": "Уведомления Steam в оформлении темы.",
  "Steam's notification toasts.": "Уведомления Steam.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Собственные функции разработчика Steam: консоль и пункты для разработчиков в меню. Меняет настройку Steam, а не тему.",
  "Steam's own wall of games, then the window at once.": "Стена игр самого Steam, затем сразу окно.",
  "Steam's suggestions": "Предложения Steam",
  "Still": "Статично",
@@ -1441,6 +1481,12 @@ window.__seI18n?.add(
  "Strong": "Яркий",
  "Strong border": "Чёткая граница",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "few": "Подписаться вместе с нужными предметами ({n})",
+  "many": "Подписаться вместе с нужными предметами ({n})",
+  "one": "Подписаться вместе с нужными предметами ({n})",
+  "other": "Подписаться вместе с нужными предметами ({n})"
+ },
  "Suggest every dismissed game again": "Снова предлагать все отклонённые игры",
  "Suggest it again": "Снова предлагать",
  "Summary": "Сводка",
@@ -1736,6 +1782,7 @@ window.__seI18n?.add(
  "Your games and what's new": "Ваши игры и что нового",
  "Your games' news, as Steam's Home shows it": "Новости ваших игр, как на главной Steam",
  "Your gift inventory": "Ваш инвентарь подарков",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "Последние игры, в которые вы играли, в свободном месте боковой панели между верхними и нижними кнопками, сколько поместится. Щелчок запускает игру, правый щелчок открывает её меню.",
  "Your library shuffled, new each time you come back to Home": "Ваша библиотека вперемешку, новая при каждом возвращении на главную",
  "Your name and picture": "Ваше имя и аватар",
  "Your own cover for the game": "Своя обложка для игры",
@@ -1962,6 +2009,12 @@ window.__seI18n?.add(
   "one": "{n} байт",
   "other": "{n} байта"
  },
+ "{n} change note": {
+  "few": "Заметок об изменениях: {n}",
+  "many": "Заметок об изменениях: {n}",
+  "one": "Заметок об изменениях: {n}",
+  "other": "Заметок об изменениях: {n}"
+ },
  "{n} change waiting": {
   "few": "{n} изменения ожидают",
   "many": "{n} изменений ожидают",
@@ -2080,6 +2133,18 @@ window.__seI18n?.add(
  "{n} h": "{n} ч",
  "{n} h ago": "{n} ч назад",
  "{n} h left": "Осталось {n} ч",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "few": "{n} скрытых достижения не участвуют в поиске, чтобы ничего не выдать",
+  "many": "{n} скрытых достижений не участвуют в поиске, чтобы ничего не выдать",
+  "one": "{n} скрытое достижение не участвует в поиске, чтобы ничего не выдать",
+  "other": "{n} скрытых достижения не участвуют в поиске, чтобы ничего не выдать"
+ },
+ "{n} image": {
+  "few": "Изображений: {n}",
+  "many": "Изображений: {n}",
+  "one": "Изображений: {n}",
+  "other": "Изображений: {n}"
+ },
  "{n} in the queue": {
   "few": "{n} в очереди",
   "many": "{n} в очереди",
@@ -2087,11 +2152,23 @@ window.__seI18n?.add(
   "other": "{n} в очереди"
  },
  "{n} installed": "Установлено: {n}",
+ "{n} installed · {size}": {
+  "few": "Установлено: {n} · {size}",
+  "many": "Установлено: {n} · {size}",
+  "one": "Установлено: {n} · {size}",
+  "other": "Установлено: {n} · {size}"
+ },
  "{n} item": {
   "few": "{n} предмета",
   "many": "{n} предметов",
   "one": "{n} предмет",
   "other": "{n} предмета"
+ },
+ "{n} item needs you": {
+  "few": "Требуют внимания: {n}",
+  "many": "Требуют внимания: {n}",
+  "one": "Требуют внимания: {n}",
+  "other": "Требуют внимания: {n}"
  },
  "{n} left": "Осталось {n}",
  "{n} letter or digit": {
@@ -2194,6 +2271,18 @@ window.__seI18n?.add(
   "one": "{n} запись",
   "other": "{n} записи"
  },
+ "{n} rating": {
+  "few": "Оценок: {n}",
+  "many": "Оценок: {n}",
+  "one": "Оценок: {n}",
+  "other": "Оценок: {n}"
+ },
+ "{n} reply": {
+  "few": "{n} ответа",
+  "many": "{n} ответов",
+  "one": "{n} ответ",
+  "other": "{n} ответа"
+ },
  "{n} result": {
   "few": "{n} результата",
   "many": "{n} результатов",
@@ -2250,6 +2339,18 @@ window.__seI18n?.add(
   "one": "{n} саундтрек",
   "other": "{n} саундтрека"
  },
+ "{n} stay": {
+  "few": "Останется: {n}",
+  "many": "Останется: {n}",
+  "one": "Останется: {n}",
+  "other": "Останется: {n}"
+ },
+ "{n} subscriber": {
+  "few": "Подписчиков: {n}",
+  "many": "Подписчиков: {n}",
+  "one": "Подписчиков: {n}",
+  "other": "Подписчиков: {n}"
+ },
  "{n} text channel": {
   "few": "{n} текстовых канала",
   "many": "{n} текстовых каналов",
@@ -2286,6 +2387,12 @@ window.__seI18n?.add(
   "many": "Доступно {n} обновлений",
   "one": "Доступно {n} обновление",
   "other": "Доступно {n} обновления"
+ },
+ "{n} video": {
+  "few": "Видео: {n}",
+  "many": "Видео: {n}",
+  "one": "Видео: {n}",
+  "other": "Видео: {n}"
  },
  "{n} viewer": {
   "few": "{n} зрителя",
@@ -2362,7 +2469,13 @@ window.__seI18n?.add(
   "other": "{what} · с их {n} DLC"
  },
  "· by {name}": "· от {name}",
- "“{name}” is another collection's name: saving replaces that collection": "«{name}» — название другой коллекции: сохранение заменит ту коллекцию"
+ "“{name}” is another collection's name: saving replaces that collection": "«{name}» — название другой коллекции: сохранение заменит ту коллекцию",
+ "−{n} unsubscribed": {
+  "few": "Отписка: −{n}",
+  "many": "Отписка: −{n}",
+  "one": "Отписка: −{n}",
+  "other": "Отписка: −{n}"
+ }
 },
 {
  "accessibility": "Специальные возможности",

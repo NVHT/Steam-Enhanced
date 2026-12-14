@@ -7,6 +7,10 @@ window.__seI18n?.add(
   "one": "+{n} ακόμα",
   "other": "+{n} ακόμα"
  },
+ "+{n} to download": {
+  "one": "+{n} για λήψη",
+  "other": "+{n} για λήψη"
+ },
  "1 min": "1 λεπ.",
  "10 s": "10 δευτ.",
  "20 s": "20 δευτ.",
@@ -36,6 +40,10 @@ window.__seI18n?.add(
  "A notification for each new message": "Μια ειδοποίηση για κάθε νέο μήνυμα",
  "A picture of your own behind the game": "Μια δική σας εικόνα πίσω από το παιχνίδι",
  "A plain background, then a fade.": "Απλό φόντο και μετά σταδιακή εμφάνιση.",
+ "A private collection of {n} item": {
+  "one": "Ιδιωτική συλλογή με {n} αντικείμενο",
+  "other": "Ιδιωτική συλλογή με {n} αντικείμενα"
+ },
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Το μενού ενός κουμπιού της μπάρας ή η κάρτα λήψεων ανοίγει όταν ο δείκτης σταθεί πάνω του.",
  "A rare achievement, just unlocked": "Ένα σπάνιο επίτευγμα, μόλις ξεκλειδώθηκε",
  "A toast you point at waits until the pointer leaves.": "Μια ειδοποίηση που δείχνετε περιμένει μέχρι να φύγει ο δείκτης.",
@@ -182,6 +190,7 @@ window.__seI18n?.add(
  "Browser API {v}": "API προγράμματος περιήγησης {v}",
  "Browser look": "Εμφάνιση προγράμματος περιήγησης",
  "Buffer": "Προσωρινή μνήμη",
+ "Bug report": "Αναφορά σφάλματος",
  "Built {day}": "Δημιουργήθηκε {day}",
  "Bulleted list": "Λίστα με κουκκίδες",
  "Bundle {id}": "Πακέτο {id}",
@@ -288,6 +297,7 @@ window.__seI18n?.add(
  "Controller connected": "Συνδέθηκε χειριστήριο",
  "Cool": "Ψυχρό",
  "Copied": "Αντιγράφηκε",
+ "Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.": "Αντιγράφει τις εκδόσεις του θέματος, του Steam και του Millennium, τα πρόσθετά σας, τις ρυθμίσεις που αλλάξατε και τα σφάλματα που κράτησε η λειτουργία εντοπισμού σφαλμάτων, για επικόλληση σε αναφορά σφάλματος. Τίποτα για τον λογαριασμό, τους φίλους ή τους φακέλους σας.",
  "Copy": "Αντιγραφή",
  "Copy Steam ID": "Αντιγραφή Steam ID",
  "Copy [game copy]": "Αντίγραφο",
@@ -298,6 +308,7 @@ window.__seI18n?.add(
  "Copy link": "Αντιγραφή συνδέσμου",
  "Copy link to this section": "Αντιγραφή συνδέσμου προς αυτή την ενότητα",
  "Copy profile link": "Αντιγραφή συνδέσμου προφίλ",
+ "Copy report": "Αντιγραφή αναφοράς",
  "Copy section": "Αντιγραφή ενότητας",
  "Copy selector": "Αντιγραφή επιλογέα",
  "Copy specs": "Αντιγραφή προδιαγραφών",
@@ -331,6 +342,8 @@ window.__seI18n?.add(
  "Dark": "Σκοτεινό",
  "Date Added to Library": "Ημερομηνία προσθήκης στη βιβλιοθήκη",
  "Deals across the store": "Προσφορές σε όλο το κατάστημα",
+ "Debug mode": "Λειτουργία εντοπισμού σφαλμάτων",
+ "Debug report": "Αναφορά εντοπισμού σφαλμάτων",
  "Deepest ink": "Βαθύτατο μελάνι",
  "Default": "Προεπιλογή",
  "Delete": "Διαγραφή",
@@ -442,6 +455,10 @@ window.__seI18n?.add(
  "Find an emoticon": "Εύρεση εικονιδίου",
  "Find it in your library": "Βρείτε το στη βιβλιοθήκη σας",
  "Find something new": "Βρείτε κάτι νέο",
+ "First keep your current {n} item as a collection": {
+  "one": "Πρώτα αποθήκευση του τρέχοντος αντικειμένου ως συλλογή",
+  "other": "Πρώτα αποθήκευση των {n} τρεχόντων αντικειμένων ως συλλογή"
+ },
  "First plays": "Πρώτα παιχνίδια",
  "Fixed": "Σταθερό",
  "Focus ring": "Πλαίσιο εστίασης",
@@ -456,6 +473,7 @@ window.__seI18n?.add(
  "Font name": "Όνομα γραμματοσειράς",
  "For everyone in the chat": "Για όλους στη συνομιλία",
  "For everyone in the group": "Για όλους στην ομάδα",
+ "For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. The recording goes into the report.": "Για τρεμοπαίξιμο, αναβοσβήσματα ή παγώματα, που δεν βγάζουν σφάλμα: πατήστε Εγγραφή, πηγαίνετε στο πρόβλημα στο κύριο παράθυρο και προκαλέστε το μέχρι να λήξει ο χρόνος. Η εγγραφή μπαίνει στην αναφορά.",
  "Forest": "Δάσος",
  "Formatting": "Μορφοποίηση",
  "Forums for every game": "Φόρουμ για κάθε παιχνίδι",
@@ -657,6 +675,7 @@ window.__seI18n?.add(
  "Keep just a rail of games": "Μόνο μια μπάρα παιχνιδιών",
  "Keep panels open": "Τα πλαίσια μένουν ανοιχτά",
  "Keep playing": "Συνεχίστε να παίζετε",
+ "Keeps the errors the theme would otherwise skip quietly, and logs them to Steam's console, for a bug report. Off, nothing is kept.": "Κρατά τα σφάλματα που το θέμα διαφορετικά θα παρέλειπε σιωπηλά και τα καταγράφει στην κονσόλα του Steam, για αναφορά σφάλματος. Ανενεργή: δεν κρατιέται τίποτα.",
  "Keeps the last {n} minutes, ready to clip": "Κρατά τα τελευταία {n} λεπτά, έτοιμα για απόσπασμα",
  "Keeps your recent play, ready to clip": "Κρατά το πρόσφατο παιχνίδι σας, έτοιμο για απόσπασμα",
  "Keyboard": "Πληκτρολόγιο",
@@ -807,6 +826,10 @@ window.__seI18n?.add(
  "Nebula": "Νεφέλωμα",
  "Needs an update": "Χρειάζεται ενημέρωση",
  "Needs attention": "Χρειάζεται προσοχή",
+ "Needs {n} item": {
+  "one": "Χρειάζεται {n} αντικείμενο",
+  "other": "Χρειάζεται {n} αντικείμενα"
+ },
  "Needs {size} more": "Χρειάζεται {size} ακόμα",
  "Negative": "Αρνητικές",
  "Network": "Δίκτυο",
@@ -875,6 +898,7 @@ window.__seI18n?.add(
  "None of your games is installed": "Κανένα από τα παιχνίδια σας δεν είναι εγκατεστημένο",
  "None of your newest games is installed": "Κανένα από τα νεότερα παιχνίδια σας δεν είναι εγκατεστημένο",
  "None of your recent games is installed": "Κανένα από τα πρόσφατα παιχνίδια σας δεν είναι εγκατεστημένο",
+ "Not copied": "Δεν αντιγράφηκε",
  "Not in a collection": "Εκτός συλλογής",
  "Not in your library": "Δεν υπάρχει στη βιβλιοθήκη σας",
  "Not installed": "Μη εγκατεστημένο",
@@ -897,6 +921,7 @@ window.__seI18n?.add(
  "Nothing selected yet": "Δεν έχει επιλεγεί τίποτα ακόμα",
  "Nothing to show from the friends and kinds turned on": "Τίποτα για εμφάνιση από τους ενεργούς φίλους και τα είδη",
  "Nothing unlocked yet": "Τίποτα ξεκλειδωμένο ακόμα",
+ "Notices": "Ειδοποιήσεις",
  "Notification": "Ειδοποίηση",
  "Notification settings": "Ρυθμίσεις ειδοποιήσεων",
  "Notifications": "Ειδοποιήσεις",
@@ -1104,10 +1129,14 @@ window.__seI18n?.add(
  "Recently played": "Πρόσφατα παιγμένα",
  "Recommendations": "Προτάσεις",
  "Reconnecting…": "Επανασύνδεση…",
+ "Record": "Εγγραφή",
  "Record gameplay in the background or on demand": "Καταγραφή παιχνιδιού στο παρασκήνιο ή κατ' απαίτηση",
+ "Record {n} s": "Εγγραφή {n} δ",
+ "Recorded": "Καταγράφηκε",
  "Recording and clips": "Καταγραφή και αποσπάσματα",
  "Recording in the background": "Καταγραφή στο παρασκήνιο",
  "Recording when you ask": "Καταγραφή όταν το ζητάτε",
+ "Recording… {n} s": "Εγγραφή… {n} δ",
  "Redeem": "Εξαργύρωση",
  "Redeem Wallet Code": "Εξαργύρωση κωδικού πορτοφολιού",
  "Reduced": "Μειωμένο",
@@ -1377,6 +1406,7 @@ window.__seI18n?.add(
  "Steam closes and opens again: a call ends and downloads pause until it is back.": "Το Steam κλείνει και ανοίγει ξανά: μια κλήση τερματίζεται και οι λήψεις μπαίνουν σε παύση μέχρι να επιστρέψει.",
  "Steam couldn't join this group chat (error {code}).": "Το Steam δεν μπόρεσε να μπει σε αυτή την ομαδική συνομιλία (σφάλμα {code}).",
  "Steam creates the backup files in this folder": "Το Steam δημιουργεί τα αρχεία αντιγράφων ασφαλείας σε αυτόν τον φάκελο",
+ "Steam developer mode": "Λειτουργία προγραμματιστή Steam",
  "Steam forums": "Φόρουμ Steam",
  "Steam group": "Ομάδα Steam",
  "Steam official": "Επίσημο Steam",
@@ -1387,9 +1417,11 @@ window.__seI18n?.add(
  "Steam won't record your games": "Το Steam δεν θα καταγράφει τα παιχνίδια σας",
  "Steam's": "Του Steam",
  "Steam's Friends & Chat couldn't be shown here ({reason}).": "Δεν ήταν δυνατή η εμφάνιση των Φίλων & Συνομιλίας του Steam εδώ ({reason}).",
+ "Steam's developer mode, and what to send with a bug report.": "Η λειτουργία προγραμματιστή του Steam και τι να στείλετε με μια αναφορά σφάλματος.",
  "Steam's friend activity didn't load": "Η δραστηριότητα φίλων του Steam δεν φορτώθηκε",
  "Steam's notification toasts in the theme's design.": "Οι ειδοποιήσεις του Steam στη σχεδίαση του θέματος.",
  "Steam's notification toasts.": "Οι ειδοποιήσεις του Steam.",
+ "Steam's own developer features: its console and the developer entries in its menus. This changes Steam's setting, not the theme.": "Οι λειτουργίες προγραμματιστή του ίδιου του Steam: η κονσόλα του και οι επιλογές προγραμματιστή στα μενού του. Αλλάζει ρύθμιση του Steam, όχι το θέμα.",
  "Steam's own wall of games, then the window at once.": "Ο τοίχος παιχνιδιών του Steam και μετά αμέσως το παράθυρο.",
  "Steam's suggestions": "Προτάσεις του Steam",
  "Still": "Ακίνητο",
@@ -1409,6 +1441,10 @@ window.__seI18n?.add(
  "Strong": "Έντονο",
  "Strong border": "Έντονο περίγραμμα",
  "Sub {id}": "Sub {id}",
+ "Subscribe with {n} required item": {
+  "one": "Συνδρομή μαζί με {n} απαιτούμενο",
+  "other": "Συνδρομή μαζί με {n} απαιτούμενα"
+ },
  "Suggest every dismissed game again": "Πρόταση ξανά κάθε απορριφθέντος παιχνιδιού",
  "Suggest it again": "Να προτείνεται ξανά",
  "Summary": "Περίληψη",
@@ -1702,6 +1738,7 @@ window.__seI18n?.add(
  "Your games and what's new": "Τα παιχνίδια σας και τα νέα τους",
  "Your games' news, as Steam's Home shows it": "Τα νέα των παιχνιδιών σας, όπως τα δείχνει η Αρχική του Steam",
  "Your gift inventory": "Τα δώρα σας",
+ "Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu.": "Τα παιχνίδια που παίξατε τελευταία, στον ελεύθερο χώρο της πλαϊνής μπάρας ανάμεσα στα πάνω και κάτω κουμπιά της, όσα χωράνε. Ένα κλικ ξεκινά το παιχνίδι, ένα δεξί κλικ ανοίγει το μενού του.",
  "Your library shuffled, new each time you come back to Home": "Η βιβλιοθήκη σας ανακατεμένη, νέα κάθε φορά που επιστρέφετε στην Αρχική",
  "Your name and picture": "Το όνομα και η εικόνα σας",
  "Your own cover for the game": "Το δικό σας εξώφυλλο για το παιχνίδι",
@@ -1892,6 +1929,10 @@ window.__seI18n?.add(
   "one": "{n} byte",
   "other": "{n} bytes"
  },
+ "{n} change note": {
+  "one": "{n} σημείωση αλλαγών",
+  "other": "{n} σημειώσεις αλλαγών"
+ },
  "{n} change waiting": {
   "one": "{n} αλλαγή σε αναμονή",
   "other": "{n} αλλαγές σε αναμονή"
@@ -1972,14 +2013,30 @@ window.__seI18n?.add(
  "{n} h": "{n} ώρ.",
  "{n} h ago": "πριν από {n} ώρ.",
  "{n} h left": "απομένουν {n} ώρ.",
+ "{n} hidden achievement isn’t searched, so nothing is given away": {
+  "one": "{n} κρυφό επίτευγμα δεν περιλαμβάνεται στην αναζήτηση, για να μην αποκαλυφθεί τίποτα",
+  "other": "{n} κρυφά επιτεύγματα δεν περιλαμβάνονται στην αναζήτηση, για να μην αποκαλυφθεί τίποτα"
+ },
+ "{n} image": {
+  "one": "{n} εικόνα",
+  "other": "{n} εικόνες"
+ },
  "{n} in the queue": {
   "one": "{n} στην ουρά",
   "other": "{n} στην ουρά"
  },
  "{n} installed": "{n} εγκατεστημένα",
+ "{n} installed · {size}": {
+  "one": "Εγκατεστημένα: {n} · {size}",
+  "other": "Εγκατεστημένα: {n} · {size}"
+ },
  "{n} item": {
   "one": "{n} αντικείμενο",
   "other": "{n} αντικείμενα"
+ },
+ "{n} item needs you": {
+  "one": "{n} αντικείμενο σας χρειάζεται",
+  "other": "{n} αντικείμενα σας χρειάζονται"
  },
  "{n} left": "απομένουν {n}",
  "{n} letter or digit": {
@@ -2052,6 +2109,14 @@ window.__seI18n?.add(
   "one": "{n} ανάρτηση",
   "other": "{n} αναρτήσεις"
  },
+ "{n} rating": {
+  "one": "{n} αξιολόγηση",
+  "other": "{n} αξιολογήσεις"
+ },
+ "{n} reply": {
+  "one": "{n} απάντηση",
+  "other": "{n} απαντήσεις"
+ },
  "{n} result": {
   "one": "{n} αποτέλεσμα",
   "other": "{n} αποτελέσματα"
@@ -2090,6 +2155,14 @@ window.__seI18n?.add(
   "one": "{n} soundtrack",
   "other": "{n} soundtrack"
  },
+ "{n} stay": {
+  "one": "{n} μένει",
+  "other": "{n} μένουν"
+ },
+ "{n} subscriber": {
+  "one": "{n} συνδρομητής",
+  "other": "{n} συνδρομητές"
+ },
  "{n} text channel": {
   "one": "{n} κανάλι κειμένου",
   "other": "{n} κανάλια κειμένου"
@@ -2114,6 +2187,10 @@ window.__seI18n?.add(
  "{n} update available": {
   "one": "{n} διαθέσιμη ενημέρωση",
   "other": "{n} διαθέσιμες ενημερώσεις"
+ },
+ "{n} video": {
+  "one": "{n} βίντεο",
+  "other": "{n} βίντεο"
  },
  "{n} viewer": {
   "one": "{n} θεατής",
@@ -2176,7 +2253,11 @@ window.__seI18n?.add(
   "other": "{what} · με τα {n} DLC τους"
  },
  "· by {name}": "· από {name}",
- "“{name}” is another collection's name: saving replaces that collection": "Το «{name}» είναι όνομα άλλης συλλογής: η αποθήκευση αντικαθιστά εκείνη τη συλλογή"
+ "“{name}” is another collection's name: saving replaces that collection": "Το «{name}» είναι όνομα άλλης συλλογής: η αποθήκευση αντικαθιστά εκείνη τη συλλογή",
+ "−{n} unsubscribed": {
+  "one": "−{n} καταργήθηκαν",
+  "other": "−{n} καταργήθηκαν"
+ }
 },
 {
  "accessibility": "Προσβασιμότητα",
