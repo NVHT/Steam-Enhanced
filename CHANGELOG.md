@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.8.1**](#v1-8-1) | Dec 13, 2026 | Hide any game page section, recent games in the tray, a Splash start, fixes from your reports |
 | [**1.8.0**](#v1-8-0) | Dec 12, 2026 | A new mark and startup, search as a command center, Checkout themed, Steam's own overlay back |
 | [**1.7.23**](#v1-7-23) | Dec 11, 2026 | Home's auto-switch keeps running with Reduced animations |
 | [**1.7.22**](#v1-7-22) | Dec 11, 2026 | Store & Community polish, uncropped art and hover cards, Focus ring and Achievement Guide colours |
@@ -66,11 +67,42 @@
 
 <br>
 
+<a name="v1-8-1"></a>
+
+## 1.8.1 · Dec 13, 2026
+
+> Every part of a game page can now be hidden, the tray lists your recent games, and a new Splash start shows your last games as you sign in. Package pages read like game pages, and a round of fixes from your reports.
+
+**Library**
+- **Game page sections**: hide the cover, the info card, How Long To Beat, News, the Post-Game Summary, Controller and Additional content, as well as the rest; the page closes up around what's left. Hiding Achievements or Friends who play now works.
+- **News**: six cards across on a wide page.
+- **Steam Families**: whose copy you play moves from the play bar to the info card, in full, with its Change; a game borrowed from your family no longer shows an "In library since" date.
+
+**Client**
+- **Tray games**: your recent games in the tray menu, as names or as icons only (#76).
+- **Startup style › Splash**: your last five games' art as strips while you sign in, widening into Home's stage. The Logo entrance now deals its cards onto the Library before it lifts.
+- **Dialogs**: a window that grows to fit stays centred.
+
+**Store**
+- **Packages and bundles**: laid out like game pages, with the same purchase boxes, features, notices and game rows.
+- **Wishlist**: sorting the grid by release date matches the list, undated games last.
+
+**Community**
+- **Profiles**: level numbers centred in their badges, your own without the edge showing past the ring; the Steam ID and profile link keep their room in Steam's narrower browser view.
+
+**Fixes**
+- **Linux**: toasts and Settings open on the main window's screen with more than one monitor (#75).
+- **New collection**: Cancel closes the dialog again (#78, thanks to p4tit0).
+- **Exit game**: Home's Stop opens it in its own window; it no longer crashes or leaves black corners.
+- **Blurred windows**: a chat window loses its blur when it closes, whichever tab it was on.
+
+<br>
+
 <a name="v1-8-0"></a>
 
-## 1.8.0 · Dec 12, 2026
-
-> A new mark, and a start that builds it piece by piece and greets you. The title bar's search becomes a command center for everything in Steam. Checkout, the cart, Community friends and the Store's game pages are redrawn, and the theme leaves the in-game overlay to Steam.
+<details>
+<summary><b>1.8.0</b> · Dec 12, 2026 · A new mark, and a start that builds it piece by piece and greets you. The title bar's search becomes a command center for everything in Steam. Checkout, the cart, Community friends and the Store's game pages are redrawn, and the theme leaves the in-game overlay to Steam.</summary>
+<br>
 
 **Startup**
 - **Logo entrance**: the main window builds the theme's new mark, greets you by name, then the mark settles into the title bar and your avatar into the profile. The status line marks a Steam anniversary, a wishlist sale or a theme update.
@@ -109,6 +141,8 @@
 - **Startup on fast PCs**: a very short start no longer stops the theme from loading.
 - **Personal Calendar**: the right day, month and weekday in every language.
 - **Other languages**: buttons, dates and colour names have room for longer words.
+
+</details>
 
 <br>
 
