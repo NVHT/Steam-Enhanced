@@ -217,9 +217,7 @@
   function localizeToken(token) {
     const sources = [
       () => window.__seSteamMenuParts?.live?.api?.localize?.(token),
-      () =>
-        SE.global('LocalizationManager', (m) => typeof m.LocalizeString === 'function')
-          ?.LocalizeString(token, true),
+      () => SE.steamWord(token),
       () => SE.global('LocalizeString', (fn) => typeof fn === 'function')?.(token),
     ];
     for (const source of sources) {

@@ -94,8 +94,6 @@
     [9, '#Library_SortByMetacriticScore', t('Metacritic Score')],
     [11, '#Library_SortBySteamReview', t('Steam Review')],
   ];
-  const wordsOf = (token) =>
-    SE.run(() => SE.global('LocalizationManager', (m) => typeof m.LocalizeString === 'function')?.LocalizeString(token, true));
 
   // Steam's own comparison for an order (the module's one function: sort → compare). Scans Steam's
   // modules once (a long task), so only when an order but Alphabetical is asked for
@@ -113,7 +111,7 @@
    */
   SE.sortOrder = Object.freeze({
     ids: ORDERS.map(([sort]) => String(sort)),
-    rows: () => ORDERS.map(([sort, token, name]) => ({ id: String(sort), name: wordsOf(token) || name, icon: ICONS[sort] })),
+    rows: () => ORDERS.map(([sort, token, name]) => ({ id: String(sort), name: SE.steamWord(token) || name, icon: ICONS[sort] })),
     compare: (sort) => SE.run(() => comparisons()(Number(sort))) || null,
     set(root, sort) {
       const host = root?.querySelector(SORT_HOST_SELECTOR);

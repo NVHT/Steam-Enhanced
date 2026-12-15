@@ -165,10 +165,7 @@
   let loadingSince = 0;
 
   function loadingText() {
-    loadingWord ??= bare(
-      SE.run(() => SE.global('LocalizationManager', (m) => typeof m.LocalizeString === 'function')?.LocalizeString('#Loading', true)) ||
-        'Loading'
-    );
+    loadingWord ??= bare(SE.steamWord('#Loading') || 'Loading');
     return loadingWord;
   }
 

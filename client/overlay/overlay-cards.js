@@ -122,8 +122,7 @@
 
   /* ---------- Shared ---------- */
 
-  const word = (token, plain) =>
-    run(() => SE.global('LocalizationManager', (m) => typeof m.LocalizeString === 'function')?.LocalizeString(token, true)) || plain;
+  const word = (token, plain) => SE.steamWord(token) || plain;
 
   const slider = (className, label, min, max, onInput) => {
     const node = el('input', `se-ov-range ${className}`);

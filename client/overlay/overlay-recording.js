@@ -66,8 +66,7 @@
   };
   // Steam's own word for a token, else the token's tail made readable; `%1$s` filled, its markup (<1></1>) dropped
   const steamWord = (token, fill) => {
-    const text = run(() => SE.global('LocalizationManager', (m) => typeof m.LocalizeString === 'function')?.LocalizeString(token, true));
-    const word = typeof text === 'string' && text && !text.startsWith('#') ? text : token.replace(/^#.*_/, '');
+    const word = SE.steamWord(token) ?? token.replace(/^#.*_/, '');
     return word.replace('%1$s', fill ?? '').replace(/<\/?\d+>/g, '');
   };
 

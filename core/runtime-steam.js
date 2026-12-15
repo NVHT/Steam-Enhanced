@@ -191,7 +191,13 @@
     return null;
   };
 
-  const railMode = () => !!document.body?.classList.contains('se-header-actions-ready');
+  // Steam's own word for a localization token (`#Name`) in Steam's language; null when it has none.
+  const steamWord = (token) => {
+    const text = run(() => global('LocalizationManager', (m) => typeof m.LocalizeString === 'function')?.LocalizeString(token, true));
+    return typeof text === 'string' && text && !text.startsWith('#') ? text : null;
+  };
+
+  const railMode =() => !!document.body?.classList.contains('se-header-actions-ready');
 
   // The main window's view: its Library, or a Store/Community page in the native browser view.
   const libraryShown = () => {
@@ -218,6 +224,6 @@
 
   Object.assign(SE, {
     owners, steamCall, isRunning, windowPlace, mainWindow, navigate, requires, findModule, importOf, global,
-    railMode, libraryShown, browserShown, leadApp, lastMenuApp, noteMenuApp,
+    steamWord, railMode, libraryShown, browserShown, leadApp, lastMenuApp, noteMenuApp,
   });
 })();
