@@ -221,10 +221,9 @@
     color: var(--se-danger-btn-fg-hover);
   }
 
-  /* ---------- Debug mode's error count, the dev tools (overlay-bar.js) ---------- */
+  /* ---------- Debug mode's error count (overlay-bar.js) ---------- */
 
-  .se-ov-errors[hidden],
-  .se-ov-dev[hidden] {
+  .se-ov-errors[hidden] {
     display: none;
   }
 
@@ -239,45 +238,6 @@
     font-variant-numeric: tabular-nums;
     text-align: center;
   }
-
-  .se-ov-dev {
-    display: flex;
-    gap: var(--se-space-half);
-  }
-
-  /* As the toolbar's buttons */
-  .se-ov-dev-btn {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: var(--se-radius-ml);
-    background: none;
-    color: var(--se-text-dim);
-    cursor: pointer;
-  }
-
-  .se-ov-dev-btn:hover {
-    --se-text-faint: var(--se-text-muted);
-    --se-label-color: var(--se-text-muted);
-    --se-offline: var(--se-text-muted);
-    background: var(--se-hover);
-    color: var(--se-text-strong);
-  }
-
-  .se-ov-dev-btn::before {
-    content: "";
-    width: var(--se-icon-lg);
-    height: var(--se-icon-lg);
-    background: currentColor;
-    -webkit-mask: var(--se-ov-tool) center / contain no-repeat;
-    mask: var(--se-ov-tool) center / contain no-repeat;
-  }
-
-  [data-se-ov-dev="KeyP"] { --se-ov-tool: var(--se-icon-activity); }
-  [data-se-ov-dev="KeyE"] { --se-ov-tool: var(--se-icon-click); }
 
   .se-ov-icon {
     flex: none;

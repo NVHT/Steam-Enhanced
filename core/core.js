@@ -541,8 +541,8 @@
     if (hotkey.open?.()) hotkey.run(event);
     else whenDev(() => hotkey.run(event));
   };
-  // The overlay's page never gets key presses: its bar (client/overlay/overlay-bar.js) shows buttons
-  // for the profiler and the element picker while dev/live-reload.json is on (whenDev) and presses them
+  // The overlay's page never gets key presses: its bar (client/overlay/overlay-bar.js devKeys) holds
+  // them in a window of its own while dev/live-reload.json is on (whenDev) and runs them here
   window.__seDevHotkeys = {
     whenDev,
     run: (code) => HOTKEYS.has(code) && press(HOTKEYS.get(code)),
@@ -576,6 +576,13 @@
     (event) => {
       const hotkey = HOTKEYS.get(event.code);
       if (!hotkey || !event.ctrlKey || !event.shiftKey || event.metaKey || (event.altKey && !hotkey.alt)) return;
+      // The overlay's key window (client/overlay/overlay-bar.js devKeys): the press is its page's
+      if (window.__seDevKeysTo) {
+        event.preventDefault();
+        event.stopPropagation();
+        window.__seDevKeysTo(event.code);
+        return;
+      }
       if (hotkey.ready && !hotkey.ready()) return;
       if (hotkey.open?.() || stored(DEV_KEY)) {
         event.preventDefault();

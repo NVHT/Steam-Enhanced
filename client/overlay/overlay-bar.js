@@ -89,27 +89,57 @@
   };
 
   /*
-   * The profiler and the element picker (dev/), shown only while dev/live-reload.json is on, the dev
-   * hotkeys' gate: Ctrl+Shift+P and E never reach the overlay's page (core/core.js runs them for it).
-   * Plain English, as the dev tools are.
+   * The dev hotkeys (core/core.js) in the game's overlay, while dev/live-reload.json is on: its page
+   * never gets a key, so while the overlay shows, a one-pixel see-through window of our own holds
+   * them (overlay-keys.js's way) and runs each Ctrl+Shift press for the page: its own core.js hands
+   * them over through `__seDevKeysTo`. A click into one of Steam's widgets or a card's field takes the
+   * keys, as any window does; the overlay shown again gives them back.
    */
-  const devTools = () => {
-    const box = el('div', 'se-ov-dev');
-    box.hidden = true;
-    for (const [code, label] of [['KeyP', 'Profiler'], ['KeyE', 'Element picker']]) {
-      const node = el('button', 'se-ov-dev-btn');
-      node.type = 'button';
-      node.dataset.seOvDev = code;
-      node.title = label;
-      node.setAttribute('aria-label', label);
-      node.addEventListener('click', () => window.__seDevHotkeys?.run(code));
-      box.append(node);
-    }
-    let gone = false;
+  const devKeys = () => {
+    let on = false;
+    let win = null;
+    let wait = 0;
+    const close = () => {
+      clearTimeout(wait);
+      const was = win;
+      win = null;
+      SE.run(() => was?.close());
+    };
+    const open = () => {
+      const parts = window.__seOverlayCardsParts;
+      if (!on || document.visibilityState !== 'visible' || (win && !win.closed) || !parts?.overlayWindow) return;
+      const scale = devicePixelRatio || 1;
+      const made = parts.overlayWindow('SteamEnhancedDevKeys', { width: 1, height: 1, left: Math.round(screenX * scale), top: Math.round(screenY * scale) }, { opacity: '0' });
+      if (!made) return;
+      win = made;
+      const run = (code) => window.__seDevHotkeys?.run(code);
+      made.__seDevKeysTo = run;
+      // Where its core.js isn't there to hand them over
+      made.addEventListener('keydown', (event) => {
+        if (!event.ctrlKey || !event.shiftKey || event.metaKey) return;
+        event.preventDefault();
+        run(event.code);
+      });
+      const box = el('input');
+      made.document.body.append(box);
+      wait = parts.whenUp(() => {
+        parts.giveKeys(made);
+        box.focus();
+      });
+    };
+    const shown = () => (document.visibilityState === 'visible' ? open() : close());
+    document.addEventListener('visibilitychange', shown);
     window.__seDevHotkeys?.whenDev(() => {
-      if (!gone) box.hidden = false;
+      on = true;
+      open();
     });
-    return { node: box, destroy: () => (gone = true) };
+    return {
+      destroy() {
+        on = false;
+        document.removeEventListener('visibilitychange', shown);
+        close();
+      },
+    };
   };
 
   // Debug mode's count of errors kept for its report (core/runtime.js SE.debug): a notice, nothing to press
@@ -152,9 +182,9 @@
     stats.append(time.node, session.node, total.node, recent.node);
     start.append(logo, stats);
     const end = el('div', 'se-ov-side se-ov-end');
-    const dev = devTools();
+    const dev = devKeys();
     const errors = errorBadge();
-    end.append(errors.node, dev.node, back.node, exit.node);
+    end.append(errors.node, back.node, exit.node);
 
     let logoOf = 0;
     const drawLogo = (appid) => {
