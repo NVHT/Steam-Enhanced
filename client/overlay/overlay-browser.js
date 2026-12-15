@@ -15,7 +15,7 @@
   const WINDOWS = [ // Steam's window name's start → the sheets it gets, and what more runs there (→ its undo)
     ['OverlayBrowser_', new RegExp(`^(?:${BASE}|compat\\/extendium\\/extendium\\.css)$`)], // Extendium's bar sits in its address bar
     ['GameOverview', new RegExp(`^(?:${BASE}|client\\/overlay\\/overlay-game-overview\\.css)$`)],
-    ['Achievements', new RegExp(`^(?:${BASE}|client\\/shared\\/achievement-tiers\\.css|client\\/overlay\\/overlay-achievements-window\\.css)$`), (ns, doc) => ns.cards.achievements.steamWindow(doc)],
+    ['Achievements', new RegExp(`^(?:${BASE}|client\\/shared\\/achievement-tiers\\.css|client\\/shared\\/achievement-tip\\.css|client\\/overlay\\/overlay-achievements-window\\.css)$`), (ns, doc) => ns.cards.achievements.steamWindow(doc)],
   ];
 
   parts.browser = (ns) => {

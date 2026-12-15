@@ -384,6 +384,11 @@
   color: var(--se-text-strong);
 }
 
+/* A rarity tier's group (Group achievements, Rarity): its name in the tier's colour */
+.se-ov-achs-set[data-se-tier] b {
+  color: var(--se-tier);
+}
+
 .se-ov-achs-set > span {
   flex: none;
 }

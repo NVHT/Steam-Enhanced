@@ -27,6 +27,11 @@
 
   const progressOf = (a) => (a.flMaxProgress > 1 ? Math.min(1, Math.max(0, a.flCurrentProgress / a.flMaxProgress)) : 0);
   const pctOf = (a) => (Number.isFinite(a.flAchieved) ? a.flAchieved : null);
+  // Group achievements (the setting): Rarity only while there are tiers
+  const groupMode = () => {
+    const mode = SE.settings?.get('ach-groups') || 'off';
+    return mode === 'tier' && !SE.rarity.tierOf(50) ? 'off' : mode;
+  };
   const pctText = (pct) => `${SE.rarity.fmtPct(pct)}%`;
   const stepsOf = (now, max) => `${Math.floor(now).toLocaleString()} / ${Math.floor(max).toLocaleString()}`;
   const newestFirst = (a, b) => b.rtUnlocked - a.rtUnlocked;
@@ -193,7 +198,7 @@
       return Array.isArray(list) ? list.filter((id) => typeof id === 'string') : [];
     };
 
-    const game = { appid: 0, list: null, pins: [], version: 0, sig: '', at: -Infinity, asking: false, again: false };
+    const game = { appid: 0, list: null, pins: [], version: 0, sig: '', at: -Infinity, asking: false, again: false, hunters: undefined };
     // sort `first`: what's closest to done, and the newest unlocks
     const ui = { tab: 'todo', sort: 'first', query: '', most: PAGE, shown: new Set(), folded: new Set(), friend: null, side: 'all' };
     const refresh = () => {
@@ -238,7 +243,7 @@
     const tick = (appid) => {
       if (!appid) return;
       if (game.appid !== appid) {
-        Object.assign(game, { appid, list: null, pins: [], sig: '', version: game.version + 1, at: -Infinity, again: game.asking });
+        Object.assign(game, { appid, list: null, pins: [], sig: '', version: game.version + 1, at: -Infinity, again: game.asking, hunters: undefined });
         Object.assign(ui, { tab: 'todo', query: '', most: PAGE, friend: null });
         ui.shown.clear();
         ui.folded.clear();
@@ -259,7 +264,7 @@
     };
 
     // One you track, you've seen
-    const secret = (a) => !a.bAchieved && a.bHidden && !ui.shown.has(a.strID) && !tracked(a);
+    const secret = (a) => !a.bAchieved && a.bHidden && !SE.rarity.reveal() && !ui.shown.has(a.strID) && !tracked(a);
     const closestFirst = (a, b) =>
       tracked(b) - tracked(a) || (secret(b) ? 0 : progressOf(b)) - (secret(a) ? 0 : progressOf(a)) || commonFirst(a, b);
     const ORDERS = {
@@ -487,6 +492,29 @@
         );
         return node;
       };
+      /*
+       * Group achievements (the setting, as the Library's Achievements page): Off keeps Steam's own
+       * sets, in All only; Game and DLC, Steam Hunters' (through the companion plugin; Steam's
+       * while it answers or without it); Rarity, the tiers, rarest first
+       */
+      const BASE = { id: 'base', order: -1, name: t('Base game') };
+      const NO_TIER = { id: 'none', order: Infinity, name: t('No rarity yet') };
+      const tierSets = new Map(SE.rarity.TIERS.map((tier, i) => [tier.id, { id: tier.id, order: -i, name: tier.name, tier: tier.id }]));
+      const groupOf = (mode) => {
+        if (mode === 'tier') return (a) => (secret(a) ? NO_TIER : tierSets.get(SE.rarity.tierOf(pctOf(a))?.id) || NO_TIER);
+        if (mode !== 'dlc') return (a) => a.set;
+        const { appid } = game;
+        if (game.hunters === undefined) {
+          game.hunters = null;
+          SE.rarity.hunters(appid).then((map) => {
+            if (game.appid !== appid || !map) return;
+            game.hunters = map;
+            game.version++;
+            ns.sync();
+          });
+        }
+        return game.hunters ? (a) => game.hunters.get(a.strID) || BASE : (a) => a.set;
+      };
       const setHead = (set, found, all) => {
         const fold = button('se-ov-achs-set', '', () => {
           if (!ui.folded.delete(set.id)) ui.folded.add(set.id);
@@ -494,6 +522,7 @@
         });
         fold.dataset.id = `set ${set.id}`;
         fold.setAttribute('aria-expanded', String(!ui.folded.has(set.id)));
+        if (set.tier) fold.dataset.seTier = set.tier;
         fold.append(icon('chevron'), el('b', null, set.name), el('span', null, ui.query.trim()
           ? t('{n} found', { n: found.length })
           : `${all.filter((a) => a.bAchieved).length} / ${all.length}`));
@@ -520,12 +549,14 @@
           nodes.push(...items.slice(0, Math.max(0, room)).map(friend ? compareRow : listRow));
           room -= items.length;
         };
-        const sets = [...new Set(all.map((a) => a.set))];
-        if (!friend && tab === 'all' && sets.length > 1 && !sets.includes(null)) {
+        const mode = groupMode();
+        const setOf = groupOf(mode);
+        const sets = [...new Set(all.map(setOf))];
+        if (!friend && (tab === 'all' || mode !== 'off') && sets.length > (mode === 'tier' ? 0 : 1) && !sets.includes(null)) {
           for (const set of sets.sort((a, b) => a.order - b.order)) {
-            const found = picked.filter((a) => a.set === set);
+            const found = picked.filter((a) => setOf(a) === set);
             if (!found.length || room <= 0) continue;
-            nodes.push(setHead(set, found, all.filter((a) => a.set === set)));
+            nodes.push(setHead(set, found, all.filter((a) => setOf(a) === set)));
             if (!ui.folded.has(set.id)) add(found);
           }
         } else add(picked);
@@ -683,9 +714,8 @@
      */
     const steamWindow = (doc) => {
       const ROW = '.ZjLfk-YYYg2BeAX0wJt3k';
-      const ICON = '._1DmdUWkRKPlUYGtbBrrRtx';
+      const ICON = `.${SE.C.HiddenLabel_AchievementIconWrapper}`;
       const TIP = '.qKGAkzRGZQ9oo5pqwWwPX';
-      const INFO = '._2qChhX-1VNjV6TirqRTAT6'; // the hover card's UnlockInfo
       let byName = new Map();
       let frame = 0;
       const unmark = (row) => {
@@ -709,30 +739,10 @@
           if (locked) row.dataset.seTierLocked = '';
           row.querySelector(ICON)?.append(SE.rarity.fx(tier, locked));
         }
-        // The hover card names it in a leaf of its own; its rate (UnlockInfo's last line, when it has
-        // two) reads as the game page's tip: the tier and the rate, written over Steam's words
+        // The hover card names it in a leaf of its own: marked as the game page's tip (SE.rarity.tip)
         for (const tip of doc.querySelectorAll(TIP)) {
           const leaf = [...tip.querySelectorAll('*')].find((node) => !node.childElementCount && byName.has(node.textContent));
-          const a = leaf && byName.get(leaf.textContent);
-          const tier = a && SE.rarity.tierOf(pctOf(a));
-          const locked = !!a && !a.bAchieved;
-          // Its icon as the row's: the tier's sparkles and initial (the aura is the sheet's). The card
-          // draws the icon twice, first in its hidden BlurContainer: the shown one is the last
-          const host = [...tip.querySelectorAll(ICON)].pop() || [...tip.querySelectorAll('img')].pop()?.parentElement;
-          const fx = host?.querySelector(':scope > .se-ach-fx');
-          if (fx && (!tier || tip.dataset.seTier !== tier.id || ('seTierLocked' in tip.dataset) !== locked)) fx.remove();
-          if (tier && host && !host.querySelector(':scope > .se-ach-fx')) {
-            host.setAttribute('data-se-fx-host', ''); // placed over (overlay-achievements-window.css)
-            host.append(SE.rarity.fx(tier, locked));
-          }
-          SE.attr(tip, 'data-se-tier', tier?.id || null);
-          SE.attr(tip, 'data-se-tier-locked', locked ? '' : null);
-          const info = tip.querySelector(INFO);
-          const rate = info?.childElementCount > 1 ? info.lastElementChild : null;
-          if (!rate) continue;
-          const pct = a ? pctOf(a) : null;
-          const words = pct === null ? null : t('{pct}% of players', { pct: SE.rarity.fmtPct(pct) });
-          SE.attr(rate, 'data-se-rate', words && (tier ? `${tier.name} · ${words}` : words));
+          SE.rarity.tip(tip, (leaf && byName.get(leaf.textContent)) || null);
         }
       };
       const soon = () => {
@@ -750,15 +760,19 @@
         seen.disconnect();
         if (frame) doc.defaultView.cancelAnimationFrame(frame);
         doc.querySelectorAll(ROW).forEach(unmark);
-        for (const tip of doc.querySelectorAll(TIP)) {
-          tip.querySelectorAll('.se-ach-fx').forEach((fx) => fx.remove());
-          tip.querySelector('[data-se-fx-host]')?.removeAttribute('data-se-fx-host');
-          tip.removeAttribute('data-se-tier');
-          tip.removeAttribute('data-se-tier-locked');
-          tip.querySelector(`${INFO} > [data-se-rate]`)?.removeAttribute('data-se-rate');
-        }
+        for (const tip of doc.querySelectorAll(TIP)) SE.rarity.tip(tip, null);
       };
     };
+
+    // Reveal hidden achievements or Group achievements switched: drawn again
+    const shownAs = () => `${SE.rarity.reveal()} ${groupMode()}`;
+    let shown = shownAs();
+    const offSettings = SE.settings?.on(() => {
+      if (shown === shownAs()) return;
+      shown = shownAs();
+      game.version++;
+      ns.sync();
+    });
 
     // When Steam tells of an unlock or progress, the card open or not
     const unlocks = run(() => client().Apps.RegisterForAchievementChanges(refresh));
@@ -782,11 +796,12 @@
       destroy() {
         card.closed();
         own.close();
+        offSettings?.();
         run(() => unlocks.unregister());
       },
       // For Game Overview's own section
       load, row, newestFirst,
-      closest: (list) => list.filter((a) => !a.bAchieved && !a.bHidden).sort((a, b) => progressOf(b) - progressOf(a) || commonFirst(a, b))[0],
+      closest: (list) => list.filter((a) => !a.bAchieved && (!a.bHidden || SE.rarity.reveal())).sort((a, b) => progressOf(b) - progressOf(a) || commonFirst(a, b))[0],
       stale: () => { game.at = -Infinity; },
     };
     return card;
