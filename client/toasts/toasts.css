@@ -37,15 +37,14 @@ html[data-se-tst-solid] body {
 }
 
 html[data-se-tst-solid] .se-tst-tray {
-  padding: 0;
   border-radius: 0;
   background: var(--se-bg-ink);
-  box-shadow: none;
 }
 
-/* The card fills the window to its edges: square, no frame around it */
+/* The card fills the window to its edges: square, no shadow for the window's edge to cut */
 html[data-se-tst-solid] .se-tst-stage {
   border-radius: 0;
+  box-shadow: none;
 }
 
 /*
@@ -58,15 +57,18 @@ html[data-se-blur="toasts"] {
 }
 
 html[data-se-blur="toasts"] .se-tst-tray {
-  padding: 0;
+  border-radius: 0;
+}
+
+/* Windows draws the window's edge and shadow */
+html[data-se-blur="toasts"] .se-tst-stage {
   border-radius: 0;
   background: none;
   box-shadow: none;
 }
 
-html[data-se-blur="toasts"] .se-tst-stage {
-  border-radius: 0;
-  background: none;
+html[data-se-blur="toasts"] .se-tst-stage::after {
+  display: none;
 }
 
 html[data-se-blur="toasts"] .se-tst-art {
@@ -182,6 +184,8 @@ html[data-se-blur="toasts"] .se-tst-grade {
   margin-left: auto;
   font: 700 var(--se-fs-sm)/1 var(--se-font);
   color: var(--se-text-muted);
+  /* Straight over the desktop now the tray has no ground */
+  text-shadow: var(--se-text-halo);
 }
 
 @media (prefers-reduced-motion: reduce) {

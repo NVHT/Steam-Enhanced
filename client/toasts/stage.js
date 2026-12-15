@@ -100,12 +100,16 @@
     return v;
   }
 
-  // Finished: out of the strip now, off the stage after its crossfade.
-  function leave(id, v) {
+  /*
+   * Finished: out of the strip now, off the stage after its crossfade. The last one, as the tray
+   * closes, stays on: its parts sink with the tray (card.css Parts); faded alone, it left the
+   * card's empty ground standing until the tray went.
+   */
+  function leave(id, v, closing) {
     if (v.leaving) return;
     v.leaving = true;
     v.thumb.remove();
-    unmark(v.layer, 'data-on');
+    if (!closing) unmark(v.layer, 'data-on');
     later(() => {
       v.layer.remove();
       SE.toastCard.stopVideos(v.layer);
@@ -156,10 +160,10 @@
         strip.insertBefore(v.thumb, after?.thumb || pos);
       }
       if (!v || v.leaving) continue;
-      if (e.done) leave(e.id, v);
+      if (e.done) leave(e.id, v, h.closing);
       else if (v.rev !== e.rev) paint(e, v);
     }
-    for (const [id, v] of views) if (!list.some(e => e.id === id)) leave(id, v);
+    for (const [id, v] of views) if (!list.some(e => e.id === id)) leave(id, v, h.closing);
 
     const cur = ns.activeEntry();
     for (const [id, v] of views) {

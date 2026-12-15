@@ -24,7 +24,7 @@
    * window is sized to the tray at its tallest (with the strip) plus room for the shadow, and
    * sits at the bottom centre, `lift` above the work area.
    */
-  const TRAY_H = Math.ceil(170 * ZOOM); // stage 124 + strip 34 + padding 12, zoomed
+  const TRAY_H = Math.ceil(158 * ZOOM); // stage 124 + strip 34, zoomed
   const BOX = Object.freeze({ trayW: TRAY_W, trayH: TRAY_H, padX: 24, padTop: 24, padBottom: 8, lift: 24 });
 
   // Data class name (CClientNotification*) → kind. Checked in order.

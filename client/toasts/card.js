@@ -189,13 +189,64 @@
       '</svg><i class="se-tst-wf-light"></i>'
     );
   })();
+  /*
+   * A toast about a thing rather than the Library draws that thing instead, in the wireframe's
+   * lines (card.css Drawings): a battery with its last cell blinking, a controller calling out with
+   * its buttons lighting in turn, Steam's messages rolling up with a reply being typed.
+   */
+  const DRAWINGS = (() => {
+    const svg = (inner) =>
+      `<svg class="se-tst-wf" viewBox="0 0 420 124" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${inner}</svg>`;
+    const ripples = (cx, cy, r, n) =>
+      Array.from({ length: n }, (_, i) => `<circle class="se-tst-gd-ripple" style="--i:${i}" cx="${cx}" cy="${cy}" r="${r}"/>`).join('');
+    const battery =
+      ripples(316, 62, 34, 2) +
+      '<rect class="se-tst-gd-ln" x="262" y="38" width="108" height="48" rx="9"/>' +
+      '<rect class="se-tst-gd-ln" x="370" y="53" width="7" height="18" rx="2.5"/>' +
+      '<rect class="se-tst-gd-low" x="268" y="44" width="20" height="36" rx="3"/>' +
+      [1, 2, 3].map(i => `<rect class="se-tst-gd-cell" x="${268 + i * 25}" y="44" width="20" height="36" rx="3"/>`).join('');
+    const controller =
+      ripples(300, 62, 40, 3) +
+      '<path class="se-tst-gd-ln" d="M252 42c5-8 19-10 33-6h30c14-4 28-2 33 6l15 40c4 12-8 20-18 12l-15-13h-60l-15 13c-10 8-22 0-18-12z"/>' +
+      '<path class="se-tst-gd-ln" d="M266 56h12M272 50v12"/>' +
+      '<circle class="se-tst-gd-ln" cx="286" cy="72" r="6"/><circle class="se-tst-gd-ln" cx="314" cy="72" r="6"/>' +
+      [[330, 50], [338, 57], [330, 64], [322, 57]]
+        .map(([x, y], i) => `<circle class="se-tst-gd-btn" style="--i:${i}" cx="${x}" cy="${y}" r="3"/>`).join('');
+    // Bubbles down the right, theirs and yours by turns; the stack rolls up a bubble at a time
+    const bubble = (i, w, mine) => {
+      const y = 4 + i * 30;
+      const x = mine ? 404 - w : 262;
+      return `<rect class="se-tst-gd-bub"${mine ? ' data-mine=""' : ''} x="${x}" y="${y}" width="${w}" height="22" rx="8"/>` +
+        `<rect class="se-tst-gd-txt" x="${x + 9}" y="${y + 7}" width="${w * .62}" height="2.5" rx="1.2"/>` +
+        `<rect class="se-tst-gd-txt" x="${x + 9}" y="${y + 13}" width="${w * .38}" height="2.5" rx="1.2"/>`;
+    };
+    const system =
+      `<g class="se-tst-gd-stack">${[66, 84, 60, 92, 70].map((w, i) => bubble(i, w, i % 2 === 1)).join('')}</g>` +
+      '<rect class="se-tst-gd-bub" x="262" y="96" width="44" height="20" rx="8"/>' +
+      [0, 1, 2].map(i => `<circle class="se-tst-gd-dot" style="--i:${i}" cx="${274 + i * 10}" cy="106" r="2.6"/>`).join('');
+    // Achievement: a trophy on its stand in the tier's colour, sparkles twinkling round it
+    const spark = (x, y, s, i) => {
+      const h = s / 2, k = s * .11;
+      return `<path class="se-tst-gd-spark" style="--i:${i}" d="M${x} ${y - h}L${x + k} ${y - k}L${x + h} ${y}L${x + k} ${y + k}` +
+        `L${x} ${y + h}L${x - k} ${y + k}L${x - h} ${y}L${x - k} ${y - k}Z"/>`;
+    };
+    const ach =
+      ripples(320, 56, 36, 2) +
+      '<path class="se-tst-gd-ln" d="M296 30h48v16c0 15-11 25-24 25s-24-10-24-25z"/>' +
+      '<path class="se-tst-gd-ln" d="M296 37h-9c0 10 4 16 11 18M344 37h9c0 10-4 16-11 18M320 71v11"/>' +
+      '<rect class="se-tst-gd-ln" x="304" y="82" width="32" height="9" rx="2.5"/>' +
+      '<path class="se-tst-gd-ln" d="M298 99h44"/>' +
+      [[282, 26, 11], [360, 22, 9], [370, 66, 12], [272, 72, 8], [322, 12, 7]].map(([x, y, s], i) => spark(x, y, s, i)).join('');
+    return { battery: svg(battery), controller: svg(controller), system: svg(system), ach: svg(ach) };
+  })();
   // Each ground gets its own gradient id: url(#…) resolves to the document's first match,
   // which would paint every layer in the first layer's colour.
   let ambientSeq = 0;
-  const ambientHTML = () => AMBIENT_SVG.replaceAll('se-tst-glow-ID', `se-tst-glow-${++ambientSeq}`);
+  const ambientHTML = (kind) =>
+    DRAWINGS[kind] || AMBIENT_SVG.replaceAll('se-tst-glow-ID', `se-tst-glow-${++ambientSeq}`);
 
   const artURLs = (m) => {
-    // "Achievement art: Icon only": no game art, so the achievement's icon glows instead (fallback)
+    // "Achievement art: Drawing": no game art, so its trophy is drawn instead (fallback)
     if (m.kind === 'ach' && SE.settings?.get('toast-ach-art') === 'icon') return [];
     const hero = m.appid && m.artKind !== 'ambient' ? SE.heroURLs(m.appid, SE.appStore()) : [];
     if (m.artKind === 'image' && m.shot) return [m.shot, ...hero];
@@ -258,11 +309,11 @@
     const ambient = () => {
       art.replaceChildren();
       art.dataset.ambient = '';
-      art.insertAdjacentHTML('beforeend', ambientHTML());
+      art.insertAdjacentHTML('beforeend', ambientHTML(e.kind));
     };
-    // No game art: the avatar as a glow (friends, achievements), else the ambient ground.
+    // No game art: an achievement's trophy drawn, a friend's avatar as a glow, else the ambient ground.
     const fallback = () => {
-      if (e.icon && e.artKind !== 'ambient') art.replaceChildren(SE.art.img([e.icon], 'se-tst-glow'));
+      if (e.icon && e.artKind !== 'ambient' && e.kind !== 'ach') art.replaceChildren(SE.art.img([e.icon], 'se-tst-glow'));
       else ambient();
     };
     if (urls.length) art.appendChild(SE.art.img(urls, 'se-tst-hero', fallback));
