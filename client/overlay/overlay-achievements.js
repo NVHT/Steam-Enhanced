@@ -711,8 +711,9 @@
           const a = leaf && byName.get(leaf.textContent);
           const tier = a && SE.rarity.tierOf(pctOf(a));
           const locked = !!a && !a.bAchieved;
-          // Its icon as the row's: the tier's sparkles and initial (the aura is the sheet's)
-          const host = tip.querySelector(ICON) || tip.querySelector('img')?.parentElement;
+          // Its icon as the row's: the tier's sparkles and initial (the aura is the sheet's). The card
+          // draws the icon twice, first in its hidden BlurContainer: the shown one is the last
+          const host = [...tip.querySelectorAll(ICON)].pop() || [...tip.querySelectorAll('img')].pop()?.parentElement;
           const fx = host?.querySelector(':scope > .se-ach-fx');
           if (fx && (!tier || tip.dataset.seTier !== tier.id || ('seTierLocked' in tip.dataset) !== locked)) fx.remove();
           if (tier && host && !host.querySelector(':scope > .se-ach-fx')) {

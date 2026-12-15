@@ -450,6 +450,16 @@
   transition: opacity var(--se-dur) var(--se-ease), transform var(--se-dur) var(--se-ease);
 }
 
+/* Unlocked and tiered: a wash from the icon's corner and the icon's edge in the tier's colour, as
+   the tiles it opens from (the overlay's copy: overlay-achievements-window.css) */
+.se-ach-tip[data-se-tier]:not([data-locked]) {
+  background: radial-gradient(ellipse farthest-corner at 0 0, color-mix(in srgb, var(--se-tier) 14%, transparent), transparent 60%), var(--se-hover);
+}
+
+.se-ach-tip[data-se-tier]:not([data-locked]) .se-ach-tip-ico::after {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-tier) 60%, transparent);
+}
+
 .se-ach-tip[data-on] {
   opacity: 1;
   transform: none;
@@ -468,8 +478,7 @@
   width: 64px;
   height: 64px;
   border-radius: var(--se-radius-md);
-  overflow: hidden;
-  background: var(--se-surface);
+  background: var(--se-surface); /* not clipped: the tier's sparkles stand past its corners */
 }
 
 .se-ach-tip-ico::after {
@@ -484,6 +493,7 @@
   display: block;
   width: 100%;
   height: 100%;
+  border-radius: inherit;
   object-fit: cover;
 }
 

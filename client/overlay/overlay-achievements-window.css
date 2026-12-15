@@ -147,16 +147,22 @@ html[data-se-web] .qKGAkzRGZQ9oo5pqwWwPX[data-se-tier] img {
   box-shadow: 0 0 0 1px var(--se-white-10), var(--se-tier-aura) color-mix(in srgb, var(--se-tier) 60%, transparent);
 }
 
+/* Unlocked: a wash from the icon's corner and the icon's edge in the tier's colour, as the game
+   page's tip */
+html[data-se-web] .qKGAkzRGZQ9oo5pqwWwPX[data-se-tier]:not([data-se-tier-locked]) ._3KRFp3gRBC8QdMGGNoQKHx {
+  background: radial-gradient(ellipse farthest-corner at 0 0, color-mix(in srgb, var(--se-tier) 14%, transparent), transparent 60%), var(--se-hover);
+}
+
+html[data-se-web] .qKGAkzRGZQ9oo5pqwWwPX[data-se-tier]:not([data-se-tier-locked]) img {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--se-tier) 60%, transparent), var(--se-tier-aura) color-mix(in srgb, var(--se-tier) 60%, transparent);
+}
+
 html[data-se-web] .qKGAkzRGZQ9oo5pqwWwPX[data-se-tier] ._1R1QQtfmrxNkfIGlKSdDqG {
   display: none;
 }
 
 html[data-se-web] .qKGAkzRGZQ9oo5pqwWwPX .se-ach-fx {
   border-radius: var(--se-radius-md);
-}
-
-html[data-se-web] .qKGAkzRGZQ9oo5pqwWwPX .se-ach-spark {
-  animation: none;
 }
 
 html[data-se-web] .qKGAkzRGZQ9oo5pqwWwPX [data-se-fx-host] {
