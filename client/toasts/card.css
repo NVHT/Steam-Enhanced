@@ -540,7 +540,7 @@
   height: 24px;
 }
 
-/* Presence: an outline round the avatar, a gap of the tray's glass between. */
+/* Presence: an outline round the avatar, a dark gap between. */
 .se-tst-tile[data-presence] {
   --se-tst-status: var(--se-online);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--se-bg-ink) 90%, transparent), 0 0 0 4px var(--se-tst-status), 0 10px 22px -8px var(--se-black-90);

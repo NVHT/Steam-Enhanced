@@ -41,8 +41,9 @@ html[data-se-tst-solid] .se-tst-tray {
   background: var(--se-bg-ink);
 }
 
-/* The card fills the window to its edges: square, no shadow for the window's edge to cut */
-html[data-se-tst-solid] .se-tst-stage {
+/* The card fills the window to its edges: square, no shadow for the window's edge to cut (.se-tst-tray:
+   over a tier's glow, card.css) */
+html[data-se-tst-solid] .se-tst-tray .se-tst-stage {
   border-radius: 0;
   box-shadow: none;
 }
@@ -60,8 +61,8 @@ html[data-se-blur="toasts"] .se-tst-tray {
   border-radius: 0;
 }
 
-/* Windows draws the window's edge and shadow */
-html[data-se-blur="toasts"] .se-tst-stage {
+/* Windows draws the window's edge and shadow (.se-tst-tray: over a tier's glow, card.css) */
+html[data-se-blur="toasts"] .se-tst-tray .se-tst-stage {
   border-radius: 0;
   background: none;
   box-shadow: none;
