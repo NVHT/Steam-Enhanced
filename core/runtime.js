@@ -214,13 +214,15 @@
   /*
    * Where a tip (a w × h box) goes beside its anchor's rect: on `side` ('top', 'bottom', 'left',
    * 'right'), centred on the anchor, kept TIP_EDGE inside the window (`win`, this one by default).
-   * opts.flip: a top or bottom tip without room on its side takes the other. Returns
-   * { left, top, side }; the caller writes it (its own box, a popup-layer spot, Steam's tip).
+   * opts.flip: a top or bottom tip without room on its side takes the other. opts.view: the
+   * window's box when the caller has it already (an IntersectionObserver entry's rootBounds):
+   * reading clientWidth forces any layout Steam has pending. Returns { left, top, side }; the
+   * caller writes it (its own box, a popup-layer spot, Steam's tip).
    */
   const TIP_EDGE = 8;
-  const tipSpot = (rect, w, h, side = 'bottom', { gap = px('--se-space-2'), flip = false, win = window } = {}) => {
-    const vw = win.document.documentElement.clientWidth || win.innerWidth;
-    const vh = win.innerHeight;
+  const tipSpot = (rect, w, h, side = 'bottom', { gap = px('--se-space-2'), flip = false, win = window, view = null } = {}) => {
+    const vw = view?.width || win.document.documentElement.clientWidth || win.innerWidth;
+    const vh = view?.height || win.innerHeight;
     if (flip && side === 'top' && rect.top - gap - h < TIP_EDGE) side = 'bottom';
     else if (flip && side === 'bottom' && rect.bottom + gap + h > vh - TIP_EDGE) side = 'top';
     const midX = rect.left + rect.width / 2 - w / 2;

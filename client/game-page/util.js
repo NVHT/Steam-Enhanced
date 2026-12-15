@@ -82,15 +82,19 @@
     }
     pop.__seIO?.disconnect();
     const boxes = new Map();
+    let view = null;
     const io = new win.IntersectionObserver((entries) => {
-      for (const entry of entries) boxes.set(entry.target, entry.boundingClientRect);
+      for (const entry of entries) {
+        boxes.set(entry.target, entry.boundingClientRect);
+        view = entry.rootBounds || view;
+      }
       if (!boxes.has(pop) || !boxes.has(anchor)) return;
       io.disconnect();
       if (pop.__seIO !== io) return;
       pop.__seIO = null;
       const t = boxes.get(pop);
       // Above its anchor, below when there's no room (core/runtime.js SE.tipSpot)
-      const { left, top } = SE.tipSpot(boxes.get(anchor), t.width, t.height, 'top', { flip: true, win });
+      const { left, top } = SE.tipSpot(boxes.get(anchor), t.width, t.height, 'top', { flip: true, win, view });
       pop.style.left = `${left}px`;
       pop.style.top = `${top}px`;
     });
