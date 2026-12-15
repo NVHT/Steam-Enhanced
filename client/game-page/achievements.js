@@ -61,7 +61,7 @@
   }
 
   function toAch(a, locked, prog) {
-    const hide = locked && a.hidden;
+    const hide = locked && a.hidden && !SE.rarity.reveal();
     const pct = [a.global_achieved_percent, a.flAchieved, a.percent, a.unlock_percent].find(
       (v) => typeof v === 'number'
     );
@@ -275,11 +275,12 @@
     const list = SE.run(() => SE.global('appDetailsStore').GetAchievements(appid));
     if (!Array.isArray(list?.vecAchieved)) return null;
     const had = ownLists.get(list);
-    if (had?.key === key) return had.data;
+    const shown = SE.rarity.reveal();
+    if (had?.key === key && had.shown === shown) return had.data;
     const all = new Map();
     for (const a of [...list.vecAchieved, ...(list.vecUnachieved || []), ...(list.vecHidden || [])]) {
       if (all.has(a.strID)) continue;
-      const secret = a.bHidden && !a.bAchieved;
+      const secret = a.bHidden && !a.bAchieved && !SE.rarity.reveal();
       all.set(a.strID, {
         ...a,
         ...(secret ? { strName: SE.t('Hidden achievement'), strDescription: '', strImage: '' } : null),
@@ -287,7 +288,7 @@
       });
     }
     const data = all.size ? digest([...all.values()]) : null;
-    ownLists.set(list, { key, data });
+    ownLists.set(list, { key, shown, data });
     return data;
   }
 

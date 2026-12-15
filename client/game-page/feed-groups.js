@@ -246,7 +246,7 @@
     const desc = tile.querySelector(ACH_DESC);
     if (desc) {
       // Steam's own stand-in (the "?" tile, "Keep playing…") hides nothing: no blur on it
-      if (you?.hidden && !you.got && !tile.querySelector(HIDDEN_ICON)) mark(desc, 'data-se-secret');
+      if (you?.hidden && !you.got && !SE.rarity.reveal() && !tile.querySelector(HIDDEN_ICON)) mark(desc, 'data-se-secret');
       else unmark(desc, 'data-se-secret');
     }
     if (tile.__seAch) tile.__seAch.mine = you ? (you.got ? { rt: you.rt } : false) : undefined;

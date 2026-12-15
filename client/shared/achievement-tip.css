@@ -1,0 +1,103 @@
+/*
+ * Steam's achievement hover card (AchievementTooltip _3gaFkyJ…, its Body qKGAkzR…, IconBackground
+ * _3KRFp3g…, BlurContainer kfmKQkt…, UnlockInfo _2qChhX-…) in the overlay's Achievements window, as
+ * the game page's tip (client/game-page/achievements.css .se-ach-tip; the Library's Achievements
+ * page shows that tip itself): a panel on the hover ground, the icon with a gold edge, then a quiet
+ * line with when it was unlocked and a pill with the tier and the rate in the tier's colour
+ * (SE.rarity.tip, core/runtime-art.js, marks it and writes `data-se-rate` over Steam's words)
+ */
+._3gaFkyJJveAf0h3zzI-l0C {
+  filter: none;
+}
+
+.qKGAkzRGZQ9oo5pqwWwPX {
+  --se-text-faint: var(--se-text-muted); /* the text over its ground (below) */
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  --color-text-body-subtitle: var(--se-text-muted);
+  --color-text-body-description: var(--se-text-muted);
+  border-radius: var(--se-radius-lg);
+  box-shadow: var(--se-shadow-pop);
+}
+
+/* The card's ground, the hover's: faint text steps up to muted (AA on it), as above */
+.qKGAkzRGZQ9oo5pqwWwPX ._3KRFp3gRBC8QdMGGNoQKHx {
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  background: var(--se-hover);
+}
+
+.qKGAkzRGZQ9oo5pqwWwPX .kfmKQktUu9e4S7kOjdnxu {
+  display: none;
+}
+
+.qKGAkzRGZQ9oo5pqwWwPX img {
+  border-radius: var(--se-radius-md);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--se-gold) 45%, transparent);
+}
+
+/* Tiered: the icon as the row's, the tier's aura (and the sparkles' layer over it) in place of the
+   gold edge and Steam's rare glow (RareAchievementIconGlowContainerRoot _1R1QQtf…) */
+.qKGAkzRGZQ9oo5pqwWwPX[data-se-tier] img {
+  box-shadow: 0 0 0 1px var(--se-white-10), var(--se-tier-aura) color-mix(in srgb, var(--se-tier) 60%, transparent);
+}
+
+/* Unlocked: a wash from the icon's corner and the icon's edge in the tier's colour, as the game
+   page's tip */
+.qKGAkzRGZQ9oo5pqwWwPX[data-se-tier]:not([data-se-tier-locked]) ._3KRFp3gRBC8QdMGGNoQKHx {
+  background: radial-gradient(ellipse farthest-corner at 0 0, color-mix(in srgb, var(--se-tier) 14%, transparent), transparent 60%), var(--se-hover);
+}
+
+.qKGAkzRGZQ9oo5pqwWwPX[data-se-tier]:not([data-se-tier-locked]) img {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--se-tier) 60%, transparent), var(--se-tier-aura) color-mix(in srgb, var(--se-tier) 60%, transparent);
+}
+
+.qKGAkzRGZQ9oo5pqwWwPX[data-se-tier] ._1R1QQtfmrxNkfIGlKSdDqG {
+  display: none;
+}
+
+.qKGAkzRGZQ9oo5pqwWwPX .se-ach-fx {
+  border-radius: var(--se-radius-md);
+}
+
+.qKGAkzRGZQ9oo5pqwWwPX [data-se-fx-host] {
+  position: relative;
+}
+
+.qKGAkzRGZQ9oo5pqwWwPX[data-se-tier-locked] img {
+  box-shadow: var(--se-edge);
+  filter: grayscale(1) brightness(.75);
+}
+
+.qKGAkzRGZQ9oo5pqwWwPX ._2qChhX-1VNjV6TirqRTAT6 {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--se-space-2);
+  padding: var(--se-space-2) var(--se-space-3);
+  border-top: 1px solid var(--se-hairline);
+  background: var(--se-black-15);
+  color: var(--se-text-faint);
+  font-weight: 500;
+  font-size: var(--se-fs-base);
+}
+
+.qKGAkzRGZQ9oo5pqwWwPX ._2qChhX-1VNjV6TirqRTAT6 > [data-se-rate] {
+  flex: none;
+  padding: var(--se-space-half) var(--se-space-2);
+  border-radius: var(--se-radius-pill);
+  background: var(--se-hairline);
+  color: var(--se-text-dim);
+  font-size: 0; /* Steam's words: the pill writes its own */
+}
+
+.qKGAkzRGZQ9oo5pqwWwPX ._2qChhX-1VNjV6TirqRTAT6 > [data-se-rate]::before {
+  content: attr(data-se-rate);
+  font: 600 var(--se-fs-base)/1.3 var(--se-font);
+}
+
+.qKGAkzRGZQ9oo5pqwWwPX[data-se-tier] ._2qChhX-1VNjV6TirqRTAT6 > [data-se-rate] {
+  background: color-mix(in srgb, var(--se-tier) 16%, transparent);
+  color: var(--se-tier);
+}

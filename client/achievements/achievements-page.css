@@ -1,54 +1,782 @@
 /*
- * Library › game › Achievements: rarity tiers on the icons (client/achievements/achievements-page.js
- * tags them; tier colors, initial and sparkles: client/shared/achievement-tiers.css). Tier by global unlock
- * rate: Legendary ≤ 5%, Epic ≤ 15%, Rare ≤ 35%, Uncommon ≤ 60%, Common above. Steam's gold glow
- * for rare unlocks gives way to the tier aura.
+ * Library › game › Achievements (AchievementsPageContainer gioyPMO…), Steam's layout in the theme's
+ * look: its grounds as cards, playtime as chips, the theme's switches and search field, quiet
+ * section labels, rows on the hover ground, and rarity tiers (client/achievements/achievements-page.js
+ * tags them; tier colors, initial and sparkles: client/shared/achievement-tiers.css). Tier by
+ * global unlock rate: Legendary ≤ 5%, Epic ≤ 15%, Rare ≤ 35%, Uncommon ≤ 60%, Common above.
+ * Steam's own rules are sp.css's; the overlay's Achievements window draws the same parts
+ * (client/overlay/overlay-browser.css, overlay-achievements-window.css).
  */
-._1BnbXfdEvRubouJucJRU7z ._1R1QQtfmrxNkfIGlKSdDqG:not(#se-none),
-._1BnbXfdEvRubouJucJRU7z .kt0NXHlg2kFjVkiN_2eEL:not(#se-none),
-._1BnbXfdEvRubouJucJRU7z ._3vFmYitX2pXuOenxR0blk8:not(#se-none) {
-  /* RareAchievementIconGlow and its containers */
-  display: none !important;
+
+/*
+ * Steam's design system reads colour scales and body text colours Steam sets on the window: set
+ * again on the page, they lead to the theme's palette (as overlay-browser.css does for the overlay):
+ * dull 1–5 grounds, 6–8 edges, 9–10 solid fills, 11–12 text; accent 1–8 its tints, 9–12 the accent.
+ * greyneutral-4 is the page's ground and its art's fade.
+ */
+.gioyPMOZttYFcnmgLnsWf {
+  --radius-sm: var(--se-radius-xs);
+  --radius-md: var(--se-radius-sm);
+  --radius-lg: var(--se-radius-md);
+  --color-greyneutral-4: var(--se-bg);
+  --color-dull-1: var(--se-bg);
+  --color-dull-2: var(--se-surface);
+  --color-dull-3: var(--se-surface-2);
+  --color-dull-4: var(--se-hover);
+  --color-dull-5: var(--se-selected);
+  --color-dull-6: var(--se-white-07);
+  --color-dull-7: var(--se-white-10);
+  --color-dull-8: var(--se-white-14);
+  --color-dull-9: var(--se-selected);
+  --color-dull-10: color-mix(in srgb, var(--se-selected), #fff 8%);
+  --color-dull-11: var(--se-text-muted);
+  --color-dull-12: var(--se-text-strong);
+  --color-accent-9: var(--se-accent);
+  --color-accent-10: var(--se-accent-hover);
+  --color-accent-11: var(--se-accent);
+  --color-accent-12: var(--se-accent-hover);
+  --color-text-body-title: var(--se-text-strong);
+  --color-text-body-subtitle: var(--se-text);
+  --color-text-body-body: var(--se-text);
+  --color-text-body-description: var(--se-text-muted);
+  --color-text-body-note: var(--se-text-faint);
+  --color-rare: var(--se-gold);
 }
 
-._1BnbXfdEvRubouJucJRU7z ._2BCoqu4wd4ehkJkelVhjb3:not(#se-none) {
-  /* IconGlow */
-  box-shadow: none !important;
+/* The page's panel (AchievementsPage _3wZikWk…), with div to outrank Steam's 4px corner
+   (sp.css `.HruWVPw… .gioyPMO…>div`) */
+.gioyPMOZttYFcnmgLnsWf > div._3wZikWklEMl4xapKRF27D_ {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--se-radius-card);
+  box-shadow: var(--se-shadow-pop);
 }
 
-._1BnbXfdEvRubouJucJRU7z ._1DmdUWkRKPlUYGtbBrrRtx[data-se-tier]:not(#se-none) {
-  /* AchievementIconWrapper */
+/* Its close (CloseButton iYW5hWQ…): inside the corner, the theme dialogs' close (whats-new-settings.css)
+   in place of Steam's grey disc hanging over it */
+.HruWVPwIDh2FFOOH7OiSs .gioyPMOZttYFcnmgLnsWf .iYW5hWQwg14WYT4PV3xe_ {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  top: var(--se-space-3);
+  right: var(--se-space-3);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--se-radius-sm);
+  background: none;
+  box-shadow: none;
+  color: var(--se-text-muted);
+  transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
+}
+
+.HruWVPwIDh2FFOOH7OiSs .gioyPMOZttYFcnmgLnsWf .iYW5hWQwg14WYT4PV3xe_:hover {
+  --se-text-faint: var(--se-text-muted); /* faint text fails AA on the hover ground */
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  border: 0;
+  background: var(--se-hover);
+  color: var(--se-text-strong);
+}
+
+.HruWVPwIDh2FFOOH7OiSs .gioyPMOZttYFcnmgLnsWf .iYW5hWQwg14WYT4PV3xe_ svg {
+  display: none;
+}
+
+.HruWVPwIDh2FFOOH7OiSs .gioyPMOZttYFcnmgLnsWf .iYW5hWQwg14WYT4PV3xe_::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: var(--se-icon-close-sm) center / contain no-repeat;
+  mask: var(--se-icon-close-sm) center / contain no-repeat;
+}
+
+/* Playtime and the count as chips (PlaytimeItems _3qW-w_8…, its separators _2v8lnOh…) */
+.gioyPMOZttYFcnmgLnsWf ._3qW-w_839W6G9A6h4vA3p1 {
+  gap: var(--se-space-2);
+  margin-left: 0;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._3qW-w_839W6G9A6h4vA3p1 ._2v8lnOhHPKk5DrlAD0yAwc {
+  display: none;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._3qW-w_839W6G9A6h4vA3p1 > div {
+  align-items: center;
+  height: var(--se-chip-h);
+  padding: var(--se-chip-pad);
+  border-radius: var(--se-radius-pill);
+  background: var(--se-chip-bg);
+}
+
+/* "N friends play this game" among them (achievements-page.js), Steam's line hidden */
+.se-achp-friends {
+  display: flex;
+  cursor: pointer;
+  transition: background-color var(--se-dur) var(--se-ease);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._3qW-w_839W6G9A6h4vA3p1 > .se-achp-friends:hover {
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  background: var(--se-hover);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._3yQg8ImDrqj78xIoWem3m5 [data-se-moved],
+.gioyPMOZttYFcnmgLnsWf ._2lSMTrlRCO3dEI-pM3uZt6 [data-se-moved] {
+  display: none;
+}
+
+/* The summary and the friends' box on the page's ground, lined up with the title (SummaryHeading
+   _2Cap9kD…, FriendCompareBox _3yQg8Im…) */
+.gioyPMOZttYFcnmgLnsWf ._2Cap9kDsIiQhd0jROKcZh1,
+.gioyPMOZttYFcnmgLnsWf ._3yQg8ImDrqj78xIoWem3m5 {
+  padding: var(--se-space-2) 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* The pinned ones on the page's ground too (PinnedSection _19Vm5Rp…), their rows as the list's: no
+   ground of their own, a hairline between (PinnedSlot _1MhihHi…, PinnedRow PvkY7hi…, RowContent
+   _3eaokkq…) */
+/* Inset as the list under it (its row boxes' px-2 and the row's own padding), with no outline
+   (8624.css draws it in greyneutral-6) */
+.gioyPMOZttYFcnmgLnsWf ._19Vm5Rp9my8iJURrNMCKUo {
+  padding: var(--se-space-2) var(--se-space-3);
+  border: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* Steam's own lines (the section's edge, a short one under each row's content) give way to one
+   full-width hairline per row */
+.gioyPMOZttYFcnmgLnsWf ._1MhihHiVesUDdXIXdMLM1H,
+.gioyPMOZttYFcnmgLnsWf .PvkY7hiM54lbxeMpdHkhr,
+.gioyPMOZttYFcnmgLnsWf ._3eaokkqWXK9f7ixEuHEYeI,
+.gioyPMOZttYFcnmgLnsWf ._3eaokkqWXK9f7ixEuHEYeI > .ZjLfk-YYYg2BeAX0wJt3k {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.gioyPMOZttYFcnmgLnsWf .Panel:last-child > ._1MhihHiVesUDdXIXdMLM1H > .PvkY7hiM54lbxeMpdHkhr {
+  border-bottom: 0;
+}
+
+.gioyPMOZttYFcnmgLnsWf .PvkY7hiM54lbxeMpdHkhr {
+  border-bottom: 1px solid var(--se-hairline);
+}
+
+/* Tiered (achievements-page.js): a pill per tier in place of Steam's rare count (the span after
+   UnlockedCount _2d9vai7…) */
+.gioyPMOZttYFcnmgLnsWf ._2Cap9kDsIiQhd0jROKcZh1[data-se-tiers] ._2d9vai7rjfYszJbUlShoM6 ~ span:not(.se-achp-tiers) {
+  display: none;
+}
+
+.se-achp-tiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--se-space-2);
+}
+
+.se-achp-tier {
+  display: inline-flex;
+  align-items: center;
+  height: var(--se-chip-h);
+  padding: var(--se-chip-pad);
+  border-radius: var(--se-radius-pill);
+  background: color-mix(in srgb, var(--se-tier) 16%, transparent);
+  color: var(--se-tier);
+  font: var(--se-chip-font);
+  white-space: nowrap;
+}
+
+/* The bar: its track (Background _1i6AhxS…, Steam's --background, clear on the theme's ground) and
+   its fill (Unlocked _3WOeX9P…), the accent while in progress, gold once mastered; both rounded. So
+   are each player's bars while comparing (FriendCompareBoxOpen _2lSMTrl…). Background is Steam's
+   generic box class: the compare friend list (ListBox _1PUg8Gj…, a popover inside the box) has it too */
+.gioyPMOZttYFcnmgLnsWf ._2Cap9kDsIiQhd0jROKcZh1 ._1i6AhxSEgz1FAUyiEt1Xsk,
+.gioyPMOZttYFcnmgLnsWf ._2lSMTrlRCO3dEI-pM3uZt6 ._1i6AhxSEgz1FAUyiEt1Xsk:not(._1PUg8GjnBeN7rBK-dcyQFl) {
+  overflow: hidden;
+  border-radius: var(--se-radius-pill);
+  background: var(--se-track);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2Cap9kDsIiQhd0jROKcZh1 ._3WOeX9PHv29FSw4EKlG77h,
+.gioyPMOZttYFcnmgLnsWf ._2lSMTrlRCO3dEI-pM3uZt6 ._3WOeX9PHv29FSw4EKlG77h {
+  border-radius: var(--se-radius-pill);
+  background: var(--se-accent);
+}
+
+/* Comparing (FriendCompareBoxOpen _2lSMTrl…, Steam's gradient card): on the page's ground and inset
+   as the summary, Steam's mastery badge gone as there (CompletionAwardStack _2EZqJBC…) */
+.gioyPMOZttYFcnmgLnsWf ._2lSMTrlRCO3dEI-pM3uZt6 {
+  padding: var(--se-space-2) 0;
+  background: none;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2lSMTrlRCO3dEI-pM3uZt6 ._2EZqJBCxzsAuIxcN4FeHLr {
+  display: none;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2Cap9kDsIiQhd0jROKcZh1[data-se-done] ._3WOeX9PHv29FSw4EKlG77h,
+.gioyPMOZttYFcnmgLnsWf ._2lSMTrlRCO3dEI-pM3uZt6 [data-se-done] > ._3WOeX9PHv29FSw4EKlG77h {
+  background: var(--se-gold);
+}
+
+/*
+ * Mastered (data-se-done): the game page's gold trophy tile (client/game-page/achievements.css
+ * .se-ach-banner-emblem, its sparkles still here) and its word, in place of Steam's badge (its svg)
+ * and its completion ground (AllGroupsCompleted _1GSxIoY…, CompletionBackgroundLayer nnas6EH…: a
+ * gradient and a drifting wall of icons)
+ */
+.gioyPMOZttYFcnmgLnsWf ._1GSxIoYhz0hxXOYI0_NNnl {
+  background: none;
+}
+
+.gioyPMOZttYFcnmgLnsWf .nnas6EHBDxM1pKWh2CAoy {
+  display: none;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2Cap9kDsIiQhd0jROKcZh1[data-se-done] {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-4);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2Cap9kDsIiQhd0jROKcZh1[data-se-done] > div {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Steam's badge with its box (achievements-page.js marks it): hiding the svg alone left its room
+   between the tile and the text */
+.gioyPMOZttYFcnmgLnsWf ._2Cap9kDsIiQhd0jROKcZh1[data-se-done] [data-se-badge] {
+  display: none;
+}
+
+.se-achp-emblem {
+  --se-banner: var(--se-gold);
+  box-shadow: 0 0 18px 2px color-mix(in srgb, var(--se-banner) 35%, transparent);
+}
+
+.se-achp-emblem svg {
+  fill: color-mix(in srgb, var(--se-banner) 25%, transparent);
+  opacity: 1;
+}
+
+.se-achp-mastered {
+  font: var(--se-eyebrow-font);
+  letter-spacing: var(--se-eyebrow-spacing);
+  text-transform: uppercase;
+  color: var(--se-gold);
+}
+
+/* The wide cover in place of the portrait one (the capsule's cell _3zSVo1C…, ArtworkLink _2fgRWeq…,
+   Steam's Artwork _11XgymE… under it); Steam sets the cell's ratio and heights inline as variables */
+.gioyPMOZttYFcnmgLnsWf ._3zSVo1Cbe-CqaT7Tk5n00K {
+  align-self: center;
+  width: 320px;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 460 / 215;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2fgRWeqCxu3KBguIv00_qq {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--se-radius-md);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2fgRWeqCxu3KBguIv00_qq:has(> .se-achp-cover) > ._11XgymEtLXHdBCWo8JM48X {
+  visibility: hidden;
+}
+
+.se-achp-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* No hero art behind the page (Background ODpLjkb…: the art and its blur) */
+.gioyPMOZttYFcnmgLnsWf .ODpLjkbgMnhnQTcm8ZCMO {
+  display: none;
+}
+
+/*
+ * Compare to friends (ControlBox _2gL71Yq…, Variant-basic xqG5GdD…) in the filter's look (its
+ * Variant-bare, below): a quiet control, the hover ground on its own. Beside the filters
+ * (achievements-page.js): its row out of the flow, over its scrolling panel, moved onto room kept
+ * at the dropdowns' end
+ */
+.gioyPMOZttYFcnmgLnsWf ._2gL71Yq-HzVI9oOGyWu3jH.xqG5GdDEeYauX2ots2DLl {
+  --bg-color: transparent;
+  --bg-color-hover: var(--se-hover);
+  --bg-color-focus: var(--se-hover);
+  --bg-color-active: var(--se-hover);
+  border-radius: var(--se-radius-control);
+  box-shadow: none;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2gL71Yq-HzVI9oOGyWu3jH.xqG5GdDEeYauX2ots2DLl:hover {
+  --se-text-faint: var(--se-text-muted); /* faint text fails AA on the hover ground */
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+}
+
+.gioyPMOZttYFcnmgLnsWf [data-se-cmp="panel"] {
+  position: relative;
+}
+
+.gioyPMOZttYFcnmgLnsWf [data-se-cmp="row"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  transform: translate(var(--se-cmp-x, 0), var(--se-cmp-y, 0));
+  transition-property: none; /* moved by a variable, then measured (reduced motion's .01ms `all`) */
+}
+
+.gioyPMOZttYFcnmgLnsWf [data-se-cmp="group"] {
+  padding-inline-end: var(--se-cmp-room, 0);
+}
+
+/* Comparing: the count's row, left with the picker alone, out of the flow (no gap of its own, the
+   picker still placed from it); the line under it gone (achievements-page.js) */
+.gioyPMOZttYFcnmgLnsWf [data-se-cmp-gone="top"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.gioyPMOZttYFcnmgLnsWf [data-se-cmp-gone="rule"] {
+  display: none;
+}
+
+/* Steam's bare variant (sp.css, in :where()) paints its hover a grey from the dull scale */
+.gioyPMOZttYFcnmgLnsWf ._2gL71Yq-HzVI9oOGyWu3jH:not(.xqG5GdDEeYauX2ots2DLl, ._2Z-Zr4UW8-jHrU5olM_rpn) {
+  border-radius: var(--se-radius-control);
+  background: none;
+  transition: background-color var(--se-dur) var(--se-ease);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2gL71Yq-HzVI9oOGyWu3jH:not(.xqG5GdDEeYauX2ots2DLl, ._2Z-Zr4UW8-jHrU5olM_rpn):hover {
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  background: var(--se-hover);
+}
+
+/*
+ * Its switches (Toggle Root _3i_h6xY…, Track wCPKWvw…, Handle _14qr0P2…; aria-checked on it or
+ * around it, as sp.css reads it): the theme's switch, as the overlay's window draws Steam's
+ * (overlay-browser.css)
+ */
+.gioyPMOZttYFcnmgLnsWf ._3i_h6xYLxqWT-wquwrB4P8 {
+  --track-width: var(--se-switch-w);
+  --track-height: var(--se-switch-h);
+  --toggle-transition: transform var(--se-dur) var(--se-ease), background-color var(--se-dur) var(--se-ease);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._3i_h6xYLxqWT-wquwrB4P8:is(:hover, :focus) {
+  outline: none;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._3i_h6xYLxqWT-wquwrB4P8:focus-visible {
+  outline: var(--se-focus-outline);
+  outline-offset: var(--se-focus-offset);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._3i_h6xYLxqWT-wquwrB4P8 .wCPKWvwCOuo-4mHzhEcBW {
+  background: var(--se-field);
+  box-shadow: var(--se-edge);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._3i_h6xYLxqWT-wquwrB4P8 .wCPKWvwCOuo-4mHzhEcBW::before {
+  background: var(--se-accent);
+  transition: transform var(--se-dur) var(--se-ease);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._3i_h6xYLxqWT-wquwrB4P8 ._14qr0P2xMoRiEbcekixcZh {
+  position: relative;
+  width: var(--se-switch-knob);
+  height: var(--se-switch-knob);
+  margin: calc((var(--se-switch-h) - var(--se-switch-knob)) / 2);
+  background: var(--se-text-muted);
+}
+
+.gioyPMOZttYFcnmgLnsWf [aria-checked="true"] ._3i_h6xYLxqWT-wquwrB4P8 ._14qr0P2xMoRiEbcekixcZh,
+.gioyPMOZttYFcnmgLnsWf ._3i_h6xYLxqWT-wquwrB4P8[aria-checked="true"] ._14qr0P2xMoRiEbcekixcZh {
+  background: var(--se-bg-ink);
+  transform: translateX(calc(var(--se-switch-w) - var(--se-switch-h)));
+}
+
+/* Search: the theme's search field (--se-search-*), its magnifier at the start. Variant-inset
+   _2Z-Zr4U…, its icon slot _1SbormT…, TextEntry _1vE-LsK… */
+.gioyPMOZttYFcnmgLnsWf ._2gL71Yq-HzVI9oOGyWu3jH._2Z-Zr4UW8-jHrU5olM_rpn {
+  gap: var(--se-search-gap);
+  box-sizing: border-box;
+  height: var(--se-search-h);
+  padding: 0 var(--se-search-pad);
+  border: 0;
+  border-radius: var(--se-search-radius);
+  background: var(--se-search-bg);
+  box-shadow: var(--se-search-edge);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2gL71Yq-HzVI9oOGyWu3jH._2Z-Zr4UW8-jHrU5olM_rpn:hover {
+  box-shadow: var(--se-search-edge-hover);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2gL71Yq-HzVI9oOGyWu3jH._2Z-Zr4UW8-jHrU5olM_rpn:focus-within {
+  box-shadow: var(--se-search-edge-focus);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2Z-Zr4UW8-jHrU5olM_rpn ._1SbormTNbavQKl4LhoMRr7 {
+  order: -1;
+  padding: 0;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2Z-Zr4UW8-jHrU5olM_rpn ._1SbormTNbavQKl4LhoMRr7 > svg {
+  display: none;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2Z-Zr4UW8-jHrU5olM_rpn ._1SbormTNbavQKl4LhoMRr7::before {
+  content: "";
+  width: var(--se-search-icon-size);
+  height: var(--se-search-icon-size);
+  background: var(--se-search-icon-color);
+  -webkit-mask: var(--se-icon-search) center / contain no-repeat;
+  mask: var(--se-icon-search) center / contain no-repeat;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2Z-Zr4UW8-jHrU5olM_rpn input._1vE-LsK6l_D_5yjbywZV1p {
+  --color-placeholder-text: var(--se-search-placeholder);
+  color: var(--se-search-text);
+  font: var(--se-search-font);
+}
+
+/* Section labels: Pinned (PinnedSection's own) and Unlocked, Locked (the table's, in a row box
+   _3SAnkvn…) */
+.gioyPMOZttYFcnmgLnsWf ._19Vm5Rp9my8iJURrNMCKUo > span,
+.gioyPMOZttYFcnmgLnsWf ._3SAnkvn0B-LMdMFaduuu-r > span {
+  font: var(--se-label-font);
+  letter-spacing: var(--se-label-spacing);
+  color: var(--se-label-color);
+}
+
+/* A pinned row's drag handle (DragHandle _1XjJ-Bl…): gone with its room, so the row and its hover
+   ground run the full width as the list's do */
+.gioyPMOZttYFcnmgLnsWf ._1XjJ-Blbt_FHc8LaQAkVNm {
+  display: none;
+}
+
+/* Rows (AchievementRow ZjLfk-Y…): the hover ground, square (a radius bends Steam's divider under
+   each row up at its ends) */
+.gioyPMOZttYFcnmgLnsWf .ZjLfk-YYYg2BeAX0wJt3k:hover {
+  --se-text-faint: var(--se-text-muted); /* faint text fails AA on the hover ground */
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  --color-text-body-note: var(--se-text-muted);
+  background: var(--se-hover);
+}
+
+/* Its rate (GlobalProgressSection duFFD6J…): the tier and the share of players as a pill in the
+   tier's colour, over Steam's globe and % (achievements-page.js writes data-se-rate), while Show
+   Global Stats is on (_1I_-ZgqF… around it) */
+.gioyPMOZttYFcnmgLnsWf ._1I_-ZgqFm6RyTfFlfUTyhU .duFFD6JnLWyjjpuQrgjmq[data-se-rate] {
+  flex: none;
+  align-items: center;
+  height: var(--se-chip-h);
+  padding: var(--se-chip-pad);
+  border-radius: var(--se-radius-pill);
+  background: color-mix(in srgb, var(--se-tier) 16%, transparent);
+  color: var(--se-tier);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._1I_-ZgqFm6RyTfFlfUTyhU .duFFD6JnLWyjjpuQrgjmq[data-se-rate] > * {
+  display: none;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._1I_-ZgqFm6RyTfFlfUTyhU .duFFD6JnLWyjjpuQrgjmq[data-se-rate]::before {
+  content: attr(data-se-rate);
+  font: var(--se-chip-font);
+  white-space: nowrap;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._1I_-ZgqFm6RyTfFlfUTyhU [data-se-tier-locked] .duFFD6JnLWyjjpuQrgjmq[data-se-rate] {
+  background: var(--se-hairline);
+  color: color-mix(in srgb, var(--se-tier) 60%, var(--se-text-muted));
+}
+
+/*
+ * Icons: Steam's gold glow for rare unlocks gives way to the tier aura
+ * (RareAchievementIconGlow and its containers, IconGlow _2BCoqu4…, AchievementIconWrapper _1DmdUWk…)
+ */
+.gioyPMOZttYFcnmgLnsWf ._1R1QQtfmrxNkfIGlKSdDqG:not(#se-none),
+.gioyPMOZttYFcnmgLnsWf .kt0NXHlg2kFjVkiN_2eEL:not(#se-none),
+.gioyPMOZttYFcnmgLnsWf ._3vFmYitX2pXuOenxR0blk8:not(#se-none) {
+  display: none !important; /* beats sp.css's display on the glow's layers */
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2BCoqu4wd4ehkJkelVhjb3:not(#se-none) {
+  box-shadow: none !important; /* beats sp.css's IconGlow shadow */
+}
+
+.gioyPMOZttYFcnmgLnsWf ._1DmdUWkRKPlUYGtbBrrRtx[data-se-tier] {
+  position: relative;
   border-radius: var(--se-radius-md);
   box-shadow: var(--se-tier-aura) color-mix(in srgb, var(--se-tier) 60%, transparent);
 }
 
-._1BnbXfdEvRubouJucJRU7z ._1DmdUWkRKPlUYGtbBrrRtx[data-se-tier-locked]:not(#se-none) {
+.gioyPMOZttYFcnmgLnsWf ._1DmdUWkRKPlUYGtbBrrRtx[data-se-tier-locked] {
   box-shadow: none;
 }
 
-._1BnbXfdEvRubouJucJRU7z ._1DmdUWkRKPlUYGtbBrrRtx[data-se-tier] img:not(#se-none) {
+.gioyPMOZttYFcnmgLnsWf ._1DmdUWkRKPlUYGtbBrrRtx[data-se-tier] img {
   border-radius: inherit;
 }
 
 /* The page's icons are larger than the game page's: a larger initial, clear of the edge. */
-._1BnbXfdEvRubouJucJRU7z .se-ach-fx b {
+.gioyPMOZttYFcnmgLnsWf .se-ach-fx b {
   right: 6px;
   bottom: 5px;
   font-size: var(--se-fs-lg);
 }
 
 /*
- * Sparkles still at rest, twinkling on the row under the pointer: every icon's twinkling at once
- * (up to five each, ~300 on a 78-achievement list) kept the page drawing every frame.
+ * Sparkles still: the page is a list to read, and every icon's twinkle (up to five each, ~300 on
+ * a 78-achievement list) kept it drawing every frame.
  */
-._1BnbXfdEvRubouJucJRU7z .se-ach-spark {
-  animation-name: none;
+.gioyPMOZttYFcnmgLnsWf .se-ach-spark {
+  animation: none;
   opacity: .8;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  ._1BnbXfdEvRubouJucJRU7z .ZjLfk-YYYg2BeAX0wJt3k:hover .se-ach-spark {
-    /* AchievementRow */
-    animation-name: se-twinkle;
-  }
+/*
+ * The filter's open list (Steam's design-system Select: ListBox _1PUg8Gj…, ListBoxOption _20oF9tL…,
+ * drawn outside the page, so unscoped; the page is where the client shows one): the theme's menu
+ * panel and rows
+ */
+._1PUg8GjnBeN7rBK-dcyQFl {
+  padding: var(--se-space-1);
+  border-radius: var(--se-menu-radius);
+  background: var(--se-surface);
+  box-shadow: var(--se-panel-shadow);
+  filter: none;
+}
+
+/* No line under "All Achievements" (Select's clearable choice): three choices make one group */
+._1PUg8GjnBeN7rBK-dcyQFl [role="separator"],
+._1PUg8GjnBeN7rBK-dcyQFl hr {
+  display: none;
+}
+
+._20oF9tLSfptitLraDOp6X6 {
+  display: flex;
+  align-items: center;
+  min-height: var(--se-menu-row-h);
+  padding: 0 var(--se-space-3);
+  border: 0;
+  border-radius: var(--se-menu-item-radius);
+  outline: 0;
+  box-shadow: none;
+  color: var(--se-text);
+  font: var(--se-fs-sm)/1.3 var(--se-font);
+}
+
+._20oF9tLSfptitLraDOp6X6[data-selected=true] {
+  --se-text-faint: var(--se-text-muted); /* faint text fails AA on the selected ground */
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  background: var(--se-selected);
+  color: var(--se-text-strong);
+}
+
+._20oF9tLSfptitLraDOp6X6[data-focused=true],
+._20oF9tLSfptitLraDOp6X6:hover {
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  background: var(--se-hover);
+  color: var(--se-text-strong);
+}
+
+/* The list's filter field: its line (FilterBorder _3xFYpKN…, Steam's --border in dull-9) a hairline */
+._1PUg8GjnBeN7rBK-dcyQFl ._3xFYpKNlOZ6xjQ529ZgRbr {
+  --border: 1px solid var(--se-hairline);
+}
+
+/* Compare's friends, in the list and on the open compare box: the theme's avatar corner, Steam's
+   status bar gone (AvatarHolder _1_sHcxv…, its img _3qaudpk…, AvatarStatus _3pbKzT0…), and the
+   friend picker's checkbox (client/dialogs/friends/friend-picker.css .se-fpick-check; Steam's
+   Variant-dark _3b6kFRu…, its tick an svg while checked) */
+._1PUg8GjnBeN7rBK-dcyQFl ._1_sHcxv9rQdANehiviVZR4,
+._1PUg8GjnBeN7rBK-dcyQFl ._3qaudpkfSKoxlwfA-deQLX,
+.gioyPMOZttYFcnmgLnsWf ._2lSMTrlRCO3dEI-pM3uZt6 ._1_sHcxv9rQdANehiviVZR4,
+.gioyPMOZttYFcnmgLnsWf ._2lSMTrlRCO3dEI-pM3uZt6 ._3qaudpkfSKoxlwfA-deQLX {
+  border-radius: var(--se-avatar-shape, var(--se-avatar-radius));
+}
+
+._1PUg8GjnBeN7rBK-dcyQFl ._3pbKzT087jaL2EeQO1qsaR,
+.gioyPMOZttYFcnmgLnsWf ._2lSMTrlRCO3dEI-pM3uZt6 ._3pbKzT087jaL2EeQO1qsaR {
+  display: none;
+}
+
+/* In its place the theme's status ring, 2 px out (client/game-page/friends.css), its colour from
+   the holder's state: Offline _2G4b7Nc…, Online _2-Qtgoe…, InGame _2K3Q_r6…, AwayOrSnooze _3VrE4NM… */
+:is(._1PUg8GjnBeN7rBK-dcyQFl, .gioyPMOZttYFcnmgLnsWf ._2lSMTrlRCO3dEI-pM3uZt6) ._1_sHcxv9rQdANehiviVZR4 {
+  --se-fr-ring: var(--se-offline);
+  margin: var(--se-space-1); /* the ring's room: 2 px gap, 2 px line */
+}
+
+:is(._1PUg8GjnBeN7rBK-dcyQFl, .gioyPMOZttYFcnmgLnsWf ._2lSMTrlRCO3dEI-pM3uZt6) ._1_sHcxv9rQdANehiviVZR4._2-QtgoeBaZrzBPhoKaud5x {
+  --se-fr-ring: var(--se-online);
+}
+
+:is(._1PUg8GjnBeN7rBK-dcyQFl, .gioyPMOZttYFcnmgLnsWf ._2lSMTrlRCO3dEI-pM3uZt6) ._1_sHcxv9rQdANehiviVZR4._2K3Q_r66P06VLgIPo-DYsv {
+  --se-fr-ring: var(--se-running);
+}
+
+:is(._1PUg8GjnBeN7rBK-dcyQFl, .gioyPMOZttYFcnmgLnsWf ._2lSMTrlRCO3dEI-pM3uZt6) ._1_sHcxv9rQdANehiviVZR4._3VrE4NMh7NJt0aKikAbOA3 {
+  --se-fr-ring: var(--se-away);
+}
+
+:is(._1PUg8GjnBeN7rBK-dcyQFl, .gioyPMOZttYFcnmgLnsWf ._2lSMTrlRCO3dEI-pM3uZt6) ._1_sHcxv9rQdANehiviVZR4._2K3Q_r66P06VLgIPo-DYsv._3VrE4NMh7NJt0aKikAbOA3 {
+  --se-fr-ring: var(--se-away-ingame);
+}
+
+:is(._1PUg8GjnBeN7rBK-dcyQFl, .gioyPMOZttYFcnmgLnsWf ._2lSMTrlRCO3dEI-pM3uZt6) ._1_sHcxv9rQdANehiviVZR4 ._3qaudpkfSKoxlwfA-deQLX {
+  outline: 2px var(--se-fr-ring-style) var(--se-fr-ring);
+  outline-offset: 2px;
+}
+
+/* Comparing, each achievement's players (FriendCompareBoxSm _1PgWHHd…, AvatarAchievement _2mXLh_F…):
+   a chip of faces in the theme's corner, Steam's blue frame gone; a locked one stays faded
+   (AvatarUnachieved _2DNz31P…, sp.css: opacity .25, grayscale) */
+.gioyPMOZttYFcnmgLnsWf ._1PgWHHd8qzG0mLR5UA9XrO {
+  gap: var(--se-space-1);
+  padding: var(--se-space-1);
+  border-radius: var(--se-radius-md);
+  background: var(--se-chip-bg);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2mXLh_Fs2eA_rDsKYtuvdg {
+  border: 0;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._2mXLh_Fs2eA_rDsKYtuvdg ._1_sHcxv9rQdANehiviVZR4,
+.gioyPMOZttYFcnmgLnsWf ._2mXLh_Fs2eA_rDsKYtuvdg ._3qaudpkfSKoxlwfA-deQLX {
+  border-radius: var(--se-avatar-shape, var(--se-avatar-radius));
+}
+
+._1PUg8GjnBeN7rBK-dcyQFl ._3b6kFRuG8ILziz88w8GESp ._3babFLLB0YYBf8znrlE7Dt {
+  position: relative;
+  width: var(--se-check-size);
+  height: var(--se-check-size);
+  border: 0;
+  border-radius: var(--se-radius-xs);
+  background: var(--se-check);
+  box-shadow: var(--se-edge-mid);
+  transition: background-color var(--se-dur) var(--se-ease);
+}
+
+._1PUg8GjnBeN7rBK-dcyQFl ._3b6kFRuG8ILziz88w8GESp ._3babFLLB0YYBf8znrlE7Dt:has(svg) {
+  background: var(--se-accent);
+  box-shadow: none;
+}
+
+._1PUg8GjnBeN7rBK-dcyQFl ._3b6kFRuG8ILziz88w8GESp ._3babFLLB0YYBf8znrlE7Dt svg {
+  display: none;
+}
+
+._1PUg8GjnBeN7rBK-dcyQFl ._3b6kFRuG8ILziz88w8GESp ._3babFLLB0YYBf8znrlE7Dt:has(svg)::after {
+  content: '';
+  position: absolute;
+  inset: var(--se-space-half);
+  background: var(--se-bg-ink);
+  -webkit-mask: var(--se-icon-check) center / contain no-repeat;
+  mask: var(--se-icon-check) center / contain no-repeat;
+}
+
+/*
+ * The pin (a Steam checkbox, Root _1kIuUss… Variant-outline wlcXkTK…, its box Checkbox _3babFLL…,
+ * the pin svg in it while pinned): the theme's quiet icon button, the theme's pin in the accent
+ * while pinned, faint while not
+ */
+.gioyPMOZttYFcnmgLnsWf ._1kIuUssJvopWbHik1IKMG6.wlcXkTKJWe-SE0fCwIRwQ ._3babFLLB0YYBf8znrlE7Dt {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--se-radius-control);
+  background: none;
+  color: var(--se-text-faint);
+  transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._1kIuUssJvopWbHik1IKMG6.wlcXkTKJWe-SE0fCwIRwQ ._3babFLLB0YYBf8znrlE7Dt:hover {
+  --se-text-faint: var(--se-text-muted); /* faint text fails AA on the hover ground */
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  background: var(--se-hover);
+  color: var(--se-text);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._1kIuUssJvopWbHik1IKMG6.wlcXkTKJWe-SE0fCwIRwQ ._3babFLLB0YYBf8znrlE7Dt:has(svg) {
+  color: var(--se-accent);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._1kIuUssJvopWbHik1IKMG6.wlcXkTKJWe-SE0fCwIRwQ ._3babFLLB0YYBf8znrlE7Dt svg {
+  display: none;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._1kIuUssJvopWbHik1IKMG6.wlcXkTKJWe-SE0fCwIRwQ ._3babFLLB0YYBf8znrlE7Dt::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: var(--se-icon-pin) center / contain no-repeat;
+  mask: var(--se-icon-pin) center / contain no-repeat;
+}
+
+.gioyPMOZttYFcnmgLnsWf ._1kIuUssJvopWbHik1IKMG6.wlcXkTKJWe-SE0fCwIRwQ:focus-visible ._3babFLLB0YYBf8znrlE7Dt {
+  outline: 2px solid var(--se-accent); /* Steam's white ring, the theme's colour: a Steam control */
+  outline-offset: 2px;
+}
+
+/* Steam's hover card over a row (AchievementTooltip _3gaFkyJ…): the game page's tip stands in
+   (achievements-page.js) */
+._3gaFkyJJveAf0h3zzI-l0C {
+  display: none;
+}
+
+/*
+ * The hidden achievements' summary and the "hidden by the filter" line (HiddenContent _1k0JDUg…,
+ * FilteredAchievementsRow sjvm9Uz…; Steam's dull-6 ground): rows as the list's, on the page's
+ * ground with a hairline under them and the hover ground
+ */
+.gioyPMOZttYFcnmgLnsWf ._1k0JDUgLJn2C81slOn9tE,
+.gioyPMOZttYFcnmgLnsWf .sjvm9UzFSVii7DPKndeor {
+  border-bottom: 1px solid var(--se-hairline);
+  background: none;
+  transition: background-color var(--se-dur) var(--se-ease);
+}
+
+.gioyPMOZttYFcnmgLnsWf ._1k0JDUgLJn2C81slOn9tE:hover,
+.gioyPMOZttYFcnmgLnsWf .sjvm9UzFSVii7DPKndeor:hover {
+  --se-text-faint: var(--se-text-muted); /* faint text fails AA on the hover ground */
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  --color-text-body-note: var(--se-text-muted);
+  background: var(--se-hover);
 }

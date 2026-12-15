@@ -396,6 +396,17 @@
       def: '3',
     },
     {
+      key: 'ach-groups', section: 'Game page', tab: 'Library', label: t('Group achievements'),
+      hint: t("On a game's Achievements page: by the base game and each DLC, or by rarity tier, each group with its count and progress. Off keeps Steam's list; so does comparing with a friend."),
+      values: [opt('off', t('Off')), opt('dlc', t('Game and DLC')), opt('tier', t('Rarity'))],
+    },
+    {
+      key: 'ach-hidden', section: 'Game page', tab: 'Library', label: t('Reveal hidden achievements'),
+      hint: t("Hidden achievements show their names and descriptions before you unlock them: on a game's page, its activity and its Achievements page."),
+      values: [opt('on', t('On')), opt('off', t('Off'))],
+      def: 'off',
+    },
+    {
       key: 'logo-place', section: 'Game page', tab: 'Library', label: t('Logo place'),
       hint: t("Centred near the art's foot; where Steam puts it (Move and size the logo, in the art's right-click menu); or Free, anywhere over the art (Move the logo, in the same menu)."),
       values: [

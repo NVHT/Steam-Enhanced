@@ -551,7 +551,83 @@
     });
     return entry?.total > 0 ? { got: entry.unlocked, total: entry.total } : null;
   };
-  const rarity = Object.freeze({ TIERS, tierOf, fmtPct, fx: tierFx, setTiers, progressTone, counts });
+  // The player's achievements of a game, as SteamClient lists them (strID, bAchieved, flAchieved: the
+  // global rate…, DLC's included): a promise of the list, null when Steam refuses or has none
+  const mine = async (appid) => {
+    try {
+      const sc = global('SteamClient', (c) => typeof c?.Apps?.GetMyAchievementsForApp === 'function');
+      let r = await sc.Apps.GetMyAchievementsForApp(String(appid));
+      if (typeof r === 'string') r = JSON.parse(r);
+      const list = r?.result === 1 ? r.data?.rgAchievements : null;
+      return Array.isArray(list) && list.length ? list : null;
+    } catch {
+      return null; // no SteamClient, refused, or an answer that isn't JSON
+    }
+  };
+  /*
+   * Steam's achievement hover card (AchievementTooltipBody, client/shared/achievement-tip.css) as the
+   * game page's tip: `a` the achievement it shows ({ bAchieved, flAchieved }, null: unknown) marks
+   * its tier, puts the tier's layer on its icon and writes its rate (UnlockInfo's last line, when it
+   * has two) as "Epic · 7.4% of players" in `data-se-rate`. The card draws its icon twice, first in
+   * a hidden BlurContainer: the shown one is the last. tip(card, null) undoes it.
+   */
+  const tipInfo = '._2qChhX-1VNjV6TirqRTAT6'; // UnlockInfo
+  const markTip = (card, a) => {
+    const pct = a && Number.isFinite(a.flAchieved) ? a.flAchieved : null;
+    const tier = pct === null ? null : tierOf(pct);
+    const locked = !!a && !a.bAchieved;
+    const icon = `.${SE.C.HiddenLabel_AchievementIconWrapper}`;
+    const host = [...card.querySelectorAll(icon)].pop() || [...card.querySelectorAll('img')].pop()?.parentElement;
+    const fx = host?.querySelector(':scope > .se-ach-fx');
+    if (fx && (!tier || card.dataset.seTier !== tier.id || ('seTierLocked' in card.dataset) !== locked)) fx.remove();
+    if (tier && host && !host.querySelector(':scope > .se-ach-fx')) {
+      host.setAttribute('data-se-fx-host', '');
+      host.append(tierFx(tier, locked));
+    }
+    if (!tier) host?.removeAttribute('data-se-fx-host');
+    SE.attr(card, 'data-se-tier', tier?.id || null);
+    SE.attr(card, 'data-se-tier-locked', locked ? '' : null);
+    const info = card.querySelector(tipInfo);
+    const rate = info?.childElementCount > 1 ? info.lastElementChild : null;
+    if (!rate) return;
+    const words = pct === null ? null : SE.t('{pct}% of players', { pct: fmtPct(pct) });
+    SE.attr(rate, 'data-se-rate', words && (tier ? `${tier.name} · ${words}` : words));
+  };
+  // Reveal hidden achievements (the setting): a locked hidden one shows its name, words and rate
+  const reveal = () => SE.settings?.get('ach-hidden') === 'on';
+
+  /*
+   * Steam Hunters' achievement groups through the companion plugin (its API sends no CORS header to
+   * Steam's windows): each DLC, and a DLC's or an update's own sets, by name; the rest is the base
+   * game. A promise of a Map (achievement name → { id, order, name, dlc }), null without the plugin
+   * or an answer; asked once a game per window. shortcut: kept for the session only, cache it in
+   * localStorage for a day if reopening a game's achievements shows the wait
+   */
+  const huntersAsked = new Map();
+  const hunters = (appid) => {
+    if (!huntersAsked.has(appid)) huntersAsked.set(appid, huntersOf(appid).catch(() => null));
+    return huntersAsked.get(appid);
+  };
+  const huntersOf = async (appid) => {
+    const rpc = window.__sePluginRpc;
+    if (!rpc) return null;
+    let answer = await rpc.call('steam-enhanced-companion', 'GetAchievementGroups', [String(appid)]).catch(() => null);
+    for (let i = 0; typeof answer === 'string' && i < 2; i++) answer = JSON.parse(answer);
+    if (!answer?.ok || typeof answer.json !== 'string') return null;
+    const groups = JSON.parse(answer.json)?.groups;
+    if (!Array.isArray(groups) || !groups.length) return null;
+    const game = SE.gameName(appid);
+    const map = new Map();
+    groups.forEach((one, i) => {
+      const dlc = one.dlcAppName ? SE.dlcName(one.dlcAppName, game) : '';
+      const name = [dlc, one.name].filter(Boolean).join(' · ');
+      if (!name || !Array.isArray(one.achievementApiNames)) return;
+      const set = { id: `sh${i}`, order: i, name, dlc: !!one.dlcAppId };
+      for (const api of one.achievementApiNames) map.set(api, set);
+    });
+    return map.size ? map : null;
+  };
+  const rarity = Object.freeze({ TIERS, tierOf, fmtPct, fx: tierFx, setTiers, progressTone, counts, mine, tip: markTip, reveal, hunters });
 
   // A game's name by appid ('' when Steam doesn't know it); store: an app store already found
   const gameName = (appid, store) =>

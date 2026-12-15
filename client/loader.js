@@ -214,6 +214,7 @@
     ['main', 'compat/playercount-badge/', ['playercount-badge.css']],
     ['main', 'compat/protondb-library-badges/', ['protondb-library-badges.css']],
     ['tiers', 'client/shared/', ['achievement-tiers.css']],
+    ['overlay', 'client/shared/', ['achievement-tip.css']], // for Steam's Achievements window (overlay-browser.js)
     ['desktop', 'compat/achievement-manager/', ['achievement-manager.css', 'achievement-manager.js']],
     ['desktop', 'compat/steamgriddb/', ['steamgriddb.css', 'steamgriddb-browser.css', 'steamgriddb.js']],
     // Easy SteamGrid: its SGDB buttons (Home's after library-home.css), their menus as the theme's,
@@ -228,7 +229,7 @@
       'util.js', 'achievements.js', 'achievements-feed.js',
       'layout.js', 'facts.js', 'friends.js', 'activity.js', 'feed-groups.js', 'news.js', 'feed-tools.js', 'shot-viewer.js', 'cards.js', 'page.js', 'summary.js', 'play-bar.js', 'play-bar-links.js', 'play-bar-copy.js', 'play-button.js', 'page-reveal.js', 'logo-free.js', 'game-name.js', 'game-hero.js', 'game-colour.js', 'backdrop.js', 'main.js',
     ]],
-    ['main', 'client/achievements/', ['achievements-page.css', 'achievements-page.js']],
+    ['main', 'client/achievements/', ['achievements-page.css', 'achievements-page.js', 'achievements-groups.css', 'achievements-groups.js']],
     // Friends list and chat windows
     ['desktop', 'client/friends/', ['chat/chat-tooltips.js']],
     ['desktop', 'client/friends/list/', [
