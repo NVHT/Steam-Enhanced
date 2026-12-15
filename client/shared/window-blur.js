@@ -66,8 +66,13 @@
     return 'dialogs';
   }
 
-  const chosen = () =>
-    !destroyed && ready && SE.settings?.get('backdrop') === 'clear' && SE.settings.get('glass') !== 'off' ? SE.settings.get('blur-windows') : [];
+  // With Game art the main window keeps its art: only the other windows let the desktop through
+  const chosen = () => {
+    const backdrop = SE.settings?.get('backdrop');
+    if (destroyed || !ready || SE.settings.get('glass') === 'off' || (backdrop !== 'clear' && backdrop !== 'art')) return [];
+    const kinds = SE.settings.get('blur-windows');
+    return backdrop === 'art' ? kinds.filter((kind) => kind !== 'main') : kinds;
+  };
   // A window of a game's overlay is no window of Windows'
   const inGame = (params) => Number(params?.target_browser?.m_unPID) > 0;
   const wanted = (name, params) => {

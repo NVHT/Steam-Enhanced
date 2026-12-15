@@ -41,7 +41,7 @@
   const LINES = { hairline: 'rgba(255, 255, 255, .06)', divider: 'rgba(255, 255, 255, .08)' };
   /*
    * The presets: Enhanced is tokens.css's own values; each other preset sets every token. A
-   * preset's `group` is the mood the settings window files it under (Neutral, Cool, Warm).
+   * preset's `group` is the mood the settings window files it under (Neutral, Cool, Warm, Vivid).
    */
   const PRESETS = [
     {
@@ -133,6 +133,48 @@
         bg: '#000000', sidebar: '#000000', surface: '#0a0a0a', surface2: '#141414', field: '#000000', ink: '#000000',
         hover: '#1c1c1c', selected: '#262626', track: '#303030', border: '#3d3d3d', ...LINES,
         strong: '#ffffff', text: '#e6e6e6', dim: '#bababa', muted: '#929292', faint: '#7f7f7f', accent: '#ffffff', onAccent: '#000000',
+      },
+    },
+    {
+      v: 'crimson', label: t('Crimson'), group: t('Vivid'), colors: {
+        bg: '#1a1214', sidebar: '#1f1518', surface: '#261a1d', surface2: '#301f24', field: '#120c0e', ink: '#0a0708',
+        hover: '#38262b', selected: '#432d33', track: '#50373e', border: '#654a51', ...LINES,
+        strong: '#ffffff', text: '#f3e3e6', dim: '#cbb8bc', muted: '#b8a3a8', faint: '#a28d92', accent: '#ff5c6c', onAccent: '#1a0a0d',
+      },
+    },
+    {
+      v: 'citrus', label: t('Citrus'), group: t('Vivid'), colors: {
+        bg: '#151710', sidebar: '#1a1c14', surface: '#1f2218', surface2: '#282c1f', field: '#0f110b', ink: '#080906',
+        hover: '#303526', selected: '#3a402e', track: '#464d38', border: '#5b634b', ...LINES,
+        strong: '#ffffff', text: '#eaf0d8', dim: '#c3c9b0', muted: '#adb39b', faint: '#979d86', accent: '#c6f05a', onAccent: '#12160a',
+      },
+    },
+    {
+      v: 'magenta', label: t('Magenta'), group: t('Vivid'), colors: {
+        bg: '#180f1a', sidebar: '#1d1320', surface: '#231726', surface2: '#2e1f32', field: '#110a13', ink: '#09050a',
+        hover: '#37263c', selected: '#432e48', track: '#503857', border: '#674b6e', ...LINES,
+        strong: '#ffffff', text: '#f3e1f5', dim: '#cbb6ce', muted: '#b8a2bb', faint: '#a28ca6', accent: '#f472d0', onAccent: '#1d0a1a',
+      },
+    },
+    {
+      v: 'coral', label: t('Coral'), group: t('Vivid'), colors: {
+        bg: '#0f1420', sidebar: '#131927', surface: '#171e2e', surface2: '#20283a', field: '#0a0e17', ink: '#05070c',
+        hover: '#283146', selected: '#313b53', track: '#3c4762', border: '#515d79', ...LINES,
+        strong: '#ffffff', text: '#e3e8f4', dim: '#bcc3d2', muted: '#a6aec0', faint: '#9099ad', accent: '#ff8a65', onAccent: '#1a0c06',
+      },
+    },
+    {
+      v: 'amber', label: t('Amber'), group: t('Vivid'), colors: {
+        bg: '#19160f', sidebar: '#1e1a12', surface: '#242016', surface2: '#2e291d', field: '#120f0a', ink: '#0a0805',
+        hover: '#373124', selected: '#423b2c', track: '#4f4636', border: '#655b49', ...LINES,
+        strong: '#ffffff', text: '#f4ecd8', dim: '#cdc5b1', muted: '#b8b09b', faint: '#a29a86', accent: '#ffc93c', onAccent: '#1a1404',
+      },
+    },
+    {
+      v: 'jade', label: t('Jade'), group: t('Vivid'), colors: {
+        bg: '#141616', sidebar: '#181b1b', surface: '#1d2020', surface2: '#262a2a', field: '#0e1010', ink: '#070808',
+        hover: '#2e3333', selected: '#373d3d', track: '#434a4a', border: '#58605f', ...LINES,
+        strong: '#ffffff', text: '#e4eeec', dim: '#bec8c6', muted: '#a8b2b0', faint: '#929c9a', accent: '#2dd4bf', onAccent: '#04201c',
       },
     },
   ];

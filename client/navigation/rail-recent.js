@@ -2,8 +2,8 @@
  * Recent games in the rail (Navigation › Rail › Recent games, main window, rail layout only):
  * your last played games as icon tiles in the free space between the rail's page buttons (Steam's
  * SuperNavBar, from the top) and its foot buttons (placed from the bottom by --se-foot-n,
- * client/header/header-actions.js), as many as fit there, centred. A click launches the game,
- * a right click opens its menu (SE.openGameMenu); the game you're playing is marked. Styled by
+ * client/header/header-actions.js), as many as fit there, centred. A click launches the game or
+ * opens its page (Recent games click), a right click opens its menu (SE.openGameMenu); the game you're playing is marked. Styled by
  * rail-recent.css.
  *
  * The free space is read when it can change: a window resize, a settings change (Rail buttons,
@@ -61,7 +61,9 @@
   };
   const onClick = (event) => {
     const app = appOf(event);
-    if (app) SE.runGame(app);
+    if (!app) return;
+    if (SE.settings?.get('rail-recent-click') === 'page') SE.navigate(`/library/app/${app.appid}`);
+    else SE.runGame(app);
   };
   const onMenu = (event) => {
     const app = appOf(event);

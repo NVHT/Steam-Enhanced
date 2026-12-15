@@ -124,7 +124,7 @@
   const applies = (item) =>
     (item.requires || []).every(([key, value]) => {
       const now = get(key);
-      return Array.isArray(now) ? now.includes(value) : now === value;
+      return [].concat(value).some((one) => (Array.isArray(now) ? now.includes(one) : now === one));
     });
 
   // The palette's colours: the preset's, or Custom's (kept, else the last preset's copy)

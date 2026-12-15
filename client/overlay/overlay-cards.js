@@ -14,7 +14,8 @@
  * beside the card (overlay-window.js `ownPanel`).
  *
  * The clock's text size and each kept window's opacity are written to Steam, which keeps them, and so
- * are the achievements you track and what you do in Notes; nothing else is. The
+ * are the achievements you track and what you do in Notes; the cards left open, in any game and in
+ * each (for Cards at start), are kept in the overlay's storage; nothing else is. The
  * cards leave while Steam's Game Recording video is open, and exist only with the bar (overlay-bar.js): without it every button is
  * Steam's again.
  */
@@ -253,8 +254,14 @@
   const askCompanion = (left = ASK_MS) => {
     askWait = setTimeout(async () => {
       const on = await Promise.resolve(window.__sePluginRpc?.call(PLUGIN, 'Version', [])).then(Boolean, () => false);
-      if (on || left.length === 1) companion = on;
-      else askCompanion(left.slice(1));
+      if (on || left.length === 1) {
+        companion = on;
+        // A card kept from the last game that reads through the plugin: Steam's window is its button's now
+        if (!on && [...READ_BY_PLUGIN].some((def) => open.has(def))) {
+          for (const def of READ_BY_PLUGIN) drop(def);
+          sync();
+        }
+      } else askCompanion(left.slice(1));
     }, left[0]);
   };
   askCompanion();
@@ -379,6 +386,7 @@
   };
 
   function sync() {
+    if (!restored) startCards();
     const on = host && document.documentElement.hasAttribute('data-se-ov');
     if (on && wide.matches) {
       // Steam's own Game Overview, Clock or Notes window, opened by Steam (or left pinned over the game): the card in its place
@@ -406,6 +414,7 @@
     if (!on) return;
     const ov = overlay();
     const appid = Number(ov?.appid) || 0;
+    keep(appid);
     const video = !!ov?.timeline_expanded;
     if (document.visibilityState === 'visible') overview.visit(appid);
     host.hidden = video || !open.size;
@@ -465,6 +474,52 @@
       turnTo(def); // on another page, or minimized: back to it
       sync();
     }
+  };
+
+  /*
+   * The cards a game's overlay (a game starts a new one) opens with, as Cards at start says: none,
+   * as you left them in any game (KEPT_KEY) or in this one (GAMES_KEY, the last GAMES games), or
+   * the ones you chose. The open cards, their page and Minimize all are kept whatever it says, so
+   * switching it finds them; written only as they change, and only once the start's cards are in.
+   */
+  const KEPT_KEY = 'se-ov-cards-open';
+  const GAMES_KEY = 'se-ov-cards-games'; // [[appid, state], …], the last played first
+  const GAMES = 50;
+  const read = (key) => run(() => JSON.parse(localStorage.getItem(key)));
+  const gamesKept = () => {
+    const games = read(GAMES_KEY);
+    return Array.isArray(games) ? games.filter((entry) => Array.isArray(entry)) : [];
+  };
+  let restored = false;
+  let keptAs = '';
+  const keep = (appid) => {
+    if (!restored) return;
+    const state = { open: [...open.keys()].map((def) => def.window), at, minimized };
+    const now = JSON.stringify([appid, state]);
+    if (now === keptAs) return;
+    keptAs = now;
+    run(() => localStorage.setItem(KEPT_KEY, JSON.stringify(state)));
+    if (!appid) return;
+    const games = [[appid, state], ...gamesKept().filter(([id]) => id !== appid)].slice(0, GAMES);
+    run(() => localStorage.setItem(GAMES_KEY, JSON.stringify(games)));
+  };
+  // As you left this game waits for the game's appid; the rest come in at once
+  const startCards = () => {
+    const start = SE.settings?.get('overlay-cards-start');
+    const appid = Number(run(() => overlay().appid)) || 0;
+    if (start === 'game' && !appid) return;
+    restored = true;
+    const kept = start === 'last' ? read(KEPT_KEY) : start === 'game' ? gamesKept().find(([id]) => id === appid)?.[1] : null;
+    const picked = start === 'choice' ? SE.settings.get('overlay-cards-start-list') : [];
+    const names = start === 'choice'
+      ? CARDS.filter((def) => picked.includes(CARD_KEYS.get(def))).map((def) => def.window)
+      : Array.isArray(kept?.open) ? kept.open : [];
+    for (const name of names) {
+      const def = CARDS.find((one) => one.window === name);
+      if (def && chosen(def) && !open.has(def)) open.set(def, build(def));
+    }
+    at = Number(kept?.at) || 0;
+    minimized = !!kept?.minimized;
   };
 
   const mounted = SE.mount(

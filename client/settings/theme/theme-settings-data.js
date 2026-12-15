@@ -43,11 +43,11 @@
   const ICONS = {
     'theme-settings-open': 'sliders',
     'steam-dev-mode': 'console', 'debug-mode': 'code',
-    font: 'typeface', 'font-custom': 'typeface', 'game-colour': 'palette', contrast: 'contrast', 'focus-ring': 'eye', corners: 'corner', avatars: 'user', glass: 'glass', backdrop: 'photo', 'backdrop-web': 'globe', 'blur-windows': 'glass', 'blur-material': 'glass','see-through-tint': 'contrast', popups: 'menu-shadow', 'menu-hints': 'list', 'tray-games': 'games', 'rail-labels': 'rail-labels', 'rail-recent': 'clock',
+    font: 'typeface', 'font-custom': 'typeface', 'game-colour': 'palette', contrast: 'contrast', 'focus-ring': 'eye', corners: 'corner', avatars: 'user', glass: 'glass', backdrop: 'photo', 'backdrop-web': 'globe', 'blur-windows': 'glass', 'blur-material': 'glass','see-through-tint': 'contrast', popups: 'menu-shadow', 'menu-hints': 'list', 'tray-games': 'games', 'rail-labels': 'rail-labels', 'rail-recent': 'clock', 'rail-recent-click': 'clock',
     'game-art': 'photo', motion: 'motion', startup: 'startup-screen',
     spinner: 'refresh', 'game-list-width': 'view-expanded', 'dock-width': 'view-expanded', toasts: 'bell',
     'toasts-in-game': 'console', overlay: 'tv',
-    'overlay-darkness': 'moon', 'overlay-cards': 'cards-row', 'overlay-bar-parts': 'list', 'click-opens': 'click', 'menu-hover': 'hover', shortcuts: 'key', search: 'search',
+    'overlay-darkness': 'moon', 'overlay-cards': 'cards-row', 'overlay-cards-start': 'cards-row', 'overlay-cards-start-list': 'cards-row', 'overlay-bar-parts': 'list', 'click-opens': 'click', 'menu-hover': 'hover', shortcuts: 'key', search: 'search',
     'millennium-open': 'millennium', 'library-manager-open': 'library-manager',
     home: 'home', 'steam-home-parts': 'grid', 'whats-new-art': 'photo', 'whats-new-summary': 'news',
     'whats-new-cards': 'cards-row', 'stage-source': 'home-stage', 'stage-collection': 'folder', 'stage-count': 'list-ordered', 'stage-details': 'info',

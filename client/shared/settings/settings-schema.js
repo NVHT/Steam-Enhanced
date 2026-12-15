@@ -19,7 +19,7 @@
   /*
    * Each setting: key, tab, label, hint, and its choices. def: its default, else the first
    * choice (type 'multi': any of them on, all by default; type 'text': a string).
-   * section: the heading its tab groups it under; requires: [[key, value], ...] the settings it
+   * section: the heading its tab groups it under; requires: [[key, value or [values]], ...] the settings it
    * applies with (the window hides it otherwise, and a section left empty; a 'multi' setting holds
    * a value while that choice is on);
    * visual: its choices drawn as pictures
@@ -33,6 +33,12 @@
    */
   // What's New's settings apply while Steam's Home shows it
   const WHATS_NEW_SHOWN = [['home', 'steam'], ['steam-home-parts', 'whatsnew']];
+  // The overlay's cards, by their key in client/overlay/overlay-cards.js CARD_KEYS: Cards and Your choice
+  const OVERLAY_CARDS = () => [
+    opt('overview', t('Game Overview')), opt('achievements', t('Achievements')), opt('notes', t('Notes')), opt('clock', t('Clock')),
+    opt('guides', t('Guides')), opt('discussions', t('Discussions')), opt('workshop', t('Workshop')), opt('dlc', t('DLC')),
+    opt('media', t('Media')), opt('friends', t('Friends')), opt('controller', t('Controller')), opt('recording', t('Game Recording')),
+  ];
 
   const SCHEMA = [
     {
@@ -103,14 +109,15 @@
     {
       key: 'backdrop', section: 'Glass & art', requires: [['glass', 'on']], tab: 'Appearance', label: t('Window backdrop'),
       hint: t("Game art: on a game's page, Home and Store or Community pages, the game's art, blurred, fills the window, with the page, game list and Friends dock straight on it."),
-      // Desktop: Acrylic or Mica behind Steam's windows (Material), with the companion plugin (Blurred windows)
+      // Desktop: Acrylic or Mica behind Steam's windows (Material), with the companion plugin (Blurred windows);
+      // Game art: the same for every window but the main one (client/shared/window-blur.js chosen)
       values: [
         opt('off', t('Off')), opt('art', t('Game art'), 'options/appearance/backdrop-art.css'),
         opt('clear', t('Desktop'), 'options/appearance/backdrop-art.css'),
       ], // client/game-page/backdrop.js
     },
     {
-      key: 'blur-windows', section: 'Glass & art', requires: [['glass', 'on'], ['backdrop', 'clear']], tab: 'Appearance', label: t('Blurred windows'),
+      key: 'blur-windows', section: 'Glass & art', requires: [['glass', 'on'], ['backdrop', ['art', 'clear']]], tab: 'Appearance', label: t('Blurred windows'),
       type: 'multi', // client/shared/window-blur.js
       hint: t('The windows the desktop shows through, blurred. Needs the Steam Enhanced Companion plugin, on Windows. A window open now may need to be opened again.'),
       values: [
@@ -119,7 +126,7 @@
       ],
     },
     {
-      key: 'blur-material', section: 'Glass & art', requires: [['glass', 'on'], ['backdrop', 'clear']], tab: 'Appearance', label: t('Material'),
+      key: 'blur-material', section: 'Glass & art', requires: [['glass', 'on'], ['backdrop', ['art', 'clear']]], tab: 'Appearance', label: t('Material'),
       hint: t('Acrylic blurs whatever is behind the window; Mica shows your wallpaper, tinted. Mica needs Windows 11, else Acrylic is used.'),
       // Mica brings Windows' own tint: its file lays a lighter one and stands in for Acrylic tint
       values: [
@@ -127,7 +134,7 @@
       ], // client/shared/window-blur.js
     },
     {
-      key: 'see-through-tint', section: 'Glass & art', requires: [['glass', 'on'], ['backdrop', 'clear'], ['blur-material', 'acrylic']], tab: 'Appearance', label: t('Acrylic tint'),
+      key: 'see-through-tint', section: 'Glass & art', requires: [['glass', 'on'], ['backdrop', ['art', 'clear']], ['blur-material', 'acrylic']], tab: 'Appearance', label: t('Acrylic tint'),
       hint: t('How dark the glass is. Light shows the most of the desktop, best over a dark one; Strong keeps text easiest to read.'),
       values: [
         opt('medium', t('Medium')), opt('light', t('Light'), 'options/appearance/see-through-light.css'),
@@ -200,8 +207,13 @@
     {
       // client/navigation/rail-recent.js
       key: 'rail-recent', section: 'Rail', tab: 'Navigation', label: t('Recent games'),
-      hint: t("Your last played games in the rail's free space between its page and foot buttons, as many as fit. A click plays the game, a right click opens its menu."),
+      hint: t("Your last played games in the rail's free space between its page and foot buttons, as many as fit. A right click opens a game's menu."),
       values: [off(), ON],
+    },
+    {
+      key: 'rail-recent-click', section: 'Rail', requires: [['rail-recent', 'on']], tab: 'Navigation', label: t('Recent games click'),
+      hint: t("What a click on one of the rail's recent games does: play it, or open its page in your Library."),
+      values: [opt('play', t('Play')), opt('page', t('Game page'))], // client/navigation/rail-recent.js
     },
     {
       key: 'avatar-name', section: 'Rail', tab: 'Navigation', label: t('Under avatar'),
@@ -607,11 +619,20 @@
       // client/overlay/overlay-cards.js reads it at each press (CARD_KEYS)
       key: 'overlay-cards', section: 'Bar', requires: [['overlay', 'on']], tab: 'Overlay', label: t('Cards'), type: 'multi',
       hint: t("The bar's buttons that open the theme's card; the rest open Steam's own window."),
+      values: OVERLAY_CARDS(),
+    },
+    {
+      key: 'overlay-cards-start', section: 'Bar', requires: [['overlay', 'on']], tab: 'Overlay', label: t('Cards at start'),
+      hint: t('The cards the overlay opens with in a game.'),
       values: [
-        opt('overview', t('Game Overview')), opt('achievements', t('Achievements')), opt('notes', t('Notes')), opt('clock', t('Clock')),
-        opt('guides', t('Guides')), opt('discussions', t('Discussions')), opt('workshop', t('Workshop')), opt('dlc', t('DLC')),
-        opt('media', t('Media')), opt('friends', t('Friends')), opt('controller', t('Controller')), opt('recording', t('Game Recording')),
-      ],
+        opt('none', t('None')), opt('last', t('As you left them')), opt('game', t('As you left this game')), opt('choice', t('Your choice')),
+      ], // client/overlay/overlay-cards.js
+    },
+    {
+      key: 'overlay-cards-start-list', section: 'Bar', requires: [['overlay', 'on'], ['overlay-cards-start', 'choice']], tab: 'Overlay',
+      label: t('Your cards at start'), type: 'multi', def: [],
+      hint: t("The cards every game's overlay opens with. A card turned off in Cards stays closed."),
+      values: OVERLAY_CARDS(),
     },
     {
       // client/overlay/overlay-bar.js tags each part
