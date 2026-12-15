@@ -357,7 +357,7 @@
   background-size: 10px 10px, 96px 18px;
 }
 
-/* Achievement art: the game's art behind the card, or the achievement's icon glowing */
+/* Achievement art: the game's art behind the card, or a trophy drawn at its right (::after) */
 .se-ts-pick-art[data-setting="toast-ach-art"] {
   background-image:
     radial-gradient(circle, var(--se-gold) 2.5px, transparent 3px),
@@ -370,8 +370,19 @@
 .se-ts-pick-art[data-setting="toast-ach-art"][data-value="icon"] {
   background-image:
     radial-gradient(circle, var(--se-gold) 2.5px, transparent 3px),
-    radial-gradient(circle at 25% 50%, color-mix(in srgb, var(--se-gold) 45%, transparent), transparent 60%),
-    var(--se-ts-card);
+    linear-gradient(var(--se-bg-ink), var(--se-bg-ink));
+}
+
+.se-ts-pick-art[data-setting="toast-ach-art"][data-value="icon"]::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  bottom: 8px;
+  width: 14px;
+  height: 14px;
+  background: var(--se-gold);
+  -webkit-mask: var(--se-icon-trophy) center / contain no-repeat;
+  mask: var(--se-icon-trophy) center / contain no-repeat;
 }
 
 /*

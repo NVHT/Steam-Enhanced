@@ -571,8 +571,9 @@
     },
     {
       key: 'toast-ach-art', section: 'Look', visual: true, requires: [['toasts', 'on']],
-      tab: 'Toasts', label: t('Achievement art'), hint: t("Behind an achievement toast: the game's art, or the achievement's icon."),
-      values: [opt('game', t('Game art')), opt('icon', t('Icon only'))],
+      // 'icon': the value from when it showed the achievement's icon, kept so the choice carries over
+      tab: 'Toasts', label: t('Achievement art'), hint: t("Behind an achievement toast: the game's art, or a drawing of its trophy."),
+      values: [opt('game', t('Game art')), opt('icon', t('Drawing'))],
     },
     {
       key: 'toast-hover', section: 'Timing', requires: [['toasts', 'on']], tab: 'Toasts', label: t('Pause on hover'),
