@@ -11,6 +11,7 @@
   if (!ns?.search || !ns.titleBar || !ns.tips) return;
 
   let observer;
+  let offDebug = []; // the debug count's listeners (countDebug)
   let timer;
   let frame = 0;
   let lastPollSignature = '';
@@ -438,9 +439,29 @@
     }
   }
 
+  /*
+   * Debug mode's kept errors as a count on the rail's Settings button (nav-rail.css), while Debug
+   * mode is on: counted as the list or the setting changes, put on the button each pass (Steam can
+   * redraw the rail's foot). The button still opens its menu.
+   */
+  let debugCount = 0;
+  const countDebug = () => {
+    const next = SE.settings?.get('debug-mode') === 'on' ? SE.debug.count() : 0;
+    if (next === debugCount) return;
+    debugCount = next;
+    schedule();
+  };
+  const markDebug = () => {
+    const button = document.querySelector('.se-header-action[data-se-action="settings"]');
+    if (!button) return;
+    SE.attr(button, 'data-se-debug-count', debugCount ? (debugCount > 99 ? '99+' : debugCount) : null);
+    SE.attr(button, 'aria-description', debugCount ? t.n(debugCount, '{n} error kept for the debug report', '{n} errors kept for the debug report') : null);
+  };
+
   function update() {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
+    markDebug();
     if (!railMode()) {
       cleanup(false);
       return;
@@ -511,6 +532,8 @@
     // signature and only re-renders when it changes. Rail mode only, paused when hidden.
     timer = SE.poll(pollState, 400, { active: railMode });
     ns.tips.start();
+    offDebug = [SE.debug.subscribe(countDebug), SE.settings?.on(countDebug)];
+    countDebug();
     schedule();
   }
 
@@ -550,6 +573,9 @@
       observer?.disconnect();
       timer?.disconnect();
       if (frame) cancelAnimationFrame(frame);
+      offDebug.forEach((off) => off?.());
+      debugCount = 0;
+      markDebug();
       ns.search.destroy();
       ns.titleBar.destroy();
       ns.tips.destroy();

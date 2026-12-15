@@ -75,9 +75,10 @@
     ['all', 'client/shared/', ['popups/popup-layer.css', 'search-field.css', 'segmented.css', 'window-blur.css']],
     // The theme's settings, kept in step in every window (their stylesheets: applyOptions below)
     ['all', 'client/shared/', ['settings/settings-palette.js', 'settings/settings-schema.js', 'settings/settings.js']],
-    // Theme settings › Developer: Debug mode in every window, Steam developer mode and the report (main)
-    ['main', 'core/', ['debug-record.js']],
-    ['main', 'client/shared/', ['debug-record.js']],
+    // Theme settings › Developer: Record in every window but menus and toasts, Debug mode in every
+    // window, Steam developer mode and the report (main)
+    ['content', 'core/', ['debug-record.js']],
+    ['content', 'client/shared/', ['debug-record.js']],
     ['all', 'client/shared/', ['debug-report.js']],
     // The spinner (it also holds the mark), the Library wireframe (Settings' previews)
     // and the columns' sizes (SE.columns), ahead of what uses them
@@ -281,7 +282,7 @@
     // The theme's own settings window: drawn from the main window into a Steam popup (its
     // popup runtime: millennium-window.js), styled in that popup
     ['desktop', 'client/settings/theme/', ['theme-settings.css', 'colour-picker.css', 'theme-settings-pictures.css', 'spinner-previews.css']],
-    ['main', 'client/settings/theme/', ['theme-settings-data.js', 'theme-settings.js', 'colour-picker.js']],
+    ['main', 'client/settings/theme/', ['theme-settings-data.js', 'theme-settings.js', 'theme-settings-developer.js', 'colour-picker.js']],
     ['main', 'client/settings/library-manager/', ['library-manager.css', 'library-manager-data.js', 'library-manager.js', 'library-manager-window.js']],
     // The same, in the Library Manager's own window (Library Manager opens in › Window)
     ['libraryManager', 'client/settings/library-manager/', ['library-manager.css', 'library-manager-data.js', 'library-manager.js']],
@@ -1637,8 +1638,11 @@
     if (window.__seClient) window.__seClient.step = `${name} at ${Math.round(performance.now() - started)} ms`;
     toastLog?.(name);
   };
-  // Files that failed to load, for the debug report (client/shared/debug-report.js)
+  // For the debug report (client/shared/debug-report.js): files that failed to load, and when each
+  // script had run and the stylesheets were in (ms since the window began; a load event and a Map
+  // write each, so always kept)
   const failed = new Set();
+  const ran = new Map();
   const track = (el, name) => {
     el.addEventListener('error', () => failed.add(name), { once: true });
     if (revealed) return;
@@ -1697,6 +1701,7 @@
     style.setAttribute('blocking', 'render'); // no flash of Steam's own look on a window's first paint
     style.textContent = sheetImports();
     if (MENU) style.addEventListener('load', remeasureMenu, { once: true });
+    style.addEventListener('load', () => ran.set('stylesheets', performance.now()), { once: true });
     track(style, 'stylesheets');
     if (toastLog) {
       style.addEventListener('load', () => toastLog('stylesheets in'), { once: true });
@@ -1759,6 +1764,7 @@
     script.src = asset(file);
     script.async = false; // run in list order: a split feature's parts rely on it
     script.dataset.seFile = file;
+    script.addEventListener('load', () => ran.set(file, performance.now()), { once: true });
     track(script, file);
     head.append(script);
   };
@@ -1850,7 +1856,7 @@
   });
 
   window.__seClient = {
-    groups, files: added, failed, sheets, waiting, applyOptions,
+    groups, files: added, failed, ran, started, sheets, waiting, applyOptions,
     // The toast recorder, null unless armed in a toast window (client/toasts/)
     toastLog,
     // Steam's moves held for the stage in an in-game toast window (null elsewhere): its `native`

@@ -1,7 +1,8 @@
 /*
  * The overlay's bar (overlay-bar.css): the game's logo, the time, this session and the play time on
  * the left, Back to game and Exit game on the right, Steam's own toolbar between them in the
- * theme's icons.
+ * theme's icons. Before Back to game: Debug mode's error count and, while dev reload is on, the
+ * profiler and element picker buttons.
  *
  * Nothing of Steam's moves in the page. Its toolbar is placed by CSS; its clock, session line, Exit
  * and Back to game only turn invisible, as the space between them sets the Game Recording timeline's
@@ -87,6 +88,53 @@
     return { node, value };
   };
 
+  /*
+   * The profiler and the element picker (dev/), shown only while dev/live-reload.json is on, the dev
+   * hotkeys' gate: Ctrl+Shift+P and E never reach the overlay's page (core/core.js runs them for it).
+   * Plain English, as the dev tools are.
+   */
+  const devTools = () => {
+    const box = el('div', 'se-ov-dev');
+    box.hidden = true;
+    for (const [code, label] of [['KeyP', 'Profiler'], ['KeyE', 'Element picker']]) {
+      const node = el('button', 'se-ov-dev-btn');
+      node.type = 'button';
+      node.dataset.seOvDev = code;
+      node.title = label;
+      node.setAttribute('aria-label', label);
+      node.addEventListener('click', () => window.__seDevHotkeys?.run(code));
+      box.append(node);
+    }
+    let gone = false;
+    window.__seDevHotkeys?.whenDev(() => {
+      if (!gone) box.hidden = false;
+    });
+    return { node: box, destroy: () => (gone = true) };
+  };
+
+  // Debug mode's count of errors kept for its report (core/runtime.js SE.debug): a notice, nothing to press
+  const errorBadge = () => {
+    const node = el('span', 'se-ov-errors');
+    node.setAttribute('role', 'status');
+    const draw = () => {
+      const count = (SE.debug?.on && Number(SE.run(() => SE.debug.count?.())) || 0);
+      node.hidden = !count;
+      if (!count) return;
+      SE.setText(node, String(count));
+      SE.attr(node, 'title', t.n(count, '{n} error kept for the debug report', '{n} errors kept for the debug report'));
+    };
+    const off = SE.run(() => SE.debug?.subscribe?.(draw));
+    const offSettings = SE.settings?.on(draw); // Debug mode turned on or off
+    draw();
+    return {
+      node,
+      destroy() {
+        if (typeof off === 'function') SE.run(off);
+        offSettings?.();
+      },
+    };
+  };
+
   let playtimeHidden = () => false; // no room for it beside the rest
   const createView = (toolbar) => {
     const sizes = SE.scopedVars('se-ov-sizes', [TOOLBAR, '.se-ov-start']);
@@ -104,7 +152,9 @@
     stats.append(time.node, session.node, total.node, recent.node);
     start.append(logo, stats);
     const end = el('div', 'se-ov-side se-ov-end');
-    end.append(back.node, exit.node);
+    const dev = devTools();
+    const errors = errorBadge();
+    end.append(errors.node, dev.node, back.node, exit.node);
 
     let logoOf = 0;
     const drawLogo = (appid) => {
@@ -144,14 +194,16 @@
     };
 
     // The toolbar's middle keeps clear of both sides, whatever their words' length; the left one drops
-    // its last figures where the rest leaves it no room
+    // its last figures where the rest leaves it no room. Whether Play time is one of them is read here,
+    // as a figure or their row changes size, never on a pass (Game Overview asks on each)
+    let wrapped = false;
     const resized = new ResizeObserver(() => {
       sizes.set('--se-ov-start', `${start.offsetWidth}px`);
       sizes.set('--se-ov-end', `${end.offsetWidth}px`);
+      wrapped = !total.node.hidden && total.node.offsetTop > time.node.offsetTop;
     });
-    resized.observe(start);
-    resized.observe(end);
-    playtimeHidden = () => !total.node.hidden && total.node.offsetTop > time.node.offsetTop;
+    for (const node of [start, end, stats, time.node, session.node, total.node]) resized.observe(node);
+    playtimeHidden = () => wrapped;
 
     document.body.append(start, end);
     sync();
@@ -169,6 +221,8 @@
         toolbar.removeEventListener('click', onPress);
         SE.run(() => unwatch?.());
         offSettings?.();
+        dev.destroy();
+        errors.destroy();
         resized.disconnect();
         sizes.clear();
         SE.attr(root, ATTR, null);

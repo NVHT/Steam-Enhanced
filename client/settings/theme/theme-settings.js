@@ -14,6 +14,7 @@
  * dialog over the client (that file's themeDialog); Page, a panel over Steam's page area, beside
  * the rail, as the Library Manager's Page. The look is theme-settings.css (desktop windows).
  * Its icons, names and pictures per setting: theme-settings-data.js, listed before this file.
+ * Continued in theme-settings-developer.js (the Developer tab's page), listed right after it.
  */
 ((SE) => {
   window.__seThemeSettings?.destroy();
@@ -569,78 +570,20 @@
       return parts;
     };
 
-    /*
-     * Developer: its settings, then the debug report (client/shared/debug-report.js) as a row of
-     * its own, a button that copies it (the report isn't a setting, so search doesn't list it)
-     */
-    // Record (client/shared/debug-record.js): a timed trace of the main window for the report
-    const RECORD_S = 15;
-    const recordRow = () => {
-      const node = make('div', 'se-ts-row');
-      const tile = make('span', 'se-ts-row-icon');
-      tile.setAttribute('aria-hidden', 'true');
-      tile.style.setProperty('--se-ts-icon', 'var(--se-icon-record)');
-      const text = make('div', 'se-ts-text');
-      text.append(
-        make('div', 'se-ts-label', t('Record')),
-        make('div', 'se-ts-hint', t('For jitter, flashing or freezes, which throw no error: press Record, go to the problem in the main window and make it happen until the time is up. A Store or Community page showing as you press it is recorded too. The recording goes into the report.')),
-      );
-      const start = button('se-ts-action', t('Record {n} s', { n: RECORD_S }));
-      start.setAttribute('data-se-record', '');
-      start.setAttribute('aria-live', 'polite');
-      start.disabled = !SE.debugRecord;
-      start.addEventListener('click', async () => {
-        if (SE.debugRecord.running()) return;
-        start.disabled = true;
-        await SE.debugRecord.start(RECORD_S, (left) => {
-          if (start.isConnected) start.textContent = t('Recording… {n} s', { n: left });
-        });
-        if (!start.isConnected) return;
-        start.disabled = false;
-        start.textContent = t('Recorded');
-        clearTimeout(recordTimer);
-        recordTimer = setTimeout(() => {
-          start.textContent = t('Record {n} s', { n: RECORD_S });
-        }, COPIED_MS);
-      });
-      node.append(tile, text, start);
-      return node;
-    };
-    const COPIED_MS = 2000;
-    let recordTimer = 0;
-    let copyTimer = 0;
-    const developer = (items) => {
-      const node = make('div', 'se-ts-row');
-      const tile = make('span', 'se-ts-row-icon');
-      tile.setAttribute('aria-hidden', 'true');
-      tile.style.setProperty('--se-ts-icon', 'var(--se-icon-report)');
-      const text = make('div', 'se-ts-text');
-      text.append(
-        make('div', 'se-ts-label', t('Debug report')),
-        make('div', 'se-ts-hint', t('Copies the theme, Steam and Millennium versions, your plugins, the settings you changed and the errors Debug mode kept, to paste into a bug report. Nothing about your account, friends or folders.')),
-      );
-      const copy = button('se-ts-action', t('Copy report'));
-      copy.setAttribute('aria-live', 'polite');
-      copy.disabled = !SE.debugReport;
-      copy.addEventListener('click', async () => {
-        const report = await Promise.resolve(run(() => SE.debugReport())).catch(() => null);
-        const done = report && (await SE.copy(report, doc.defaultView));
-        clearTimeout(copyTimer);
-        copy.textContent = done ? t('Copied') : t('Not copied');
-        copyTimer = setTimeout(() => {
-          copy.textContent = t('Copy report');
-        }, COPIED_MS);
-      });
-      node.append(tile, text, copy);
-      const rows = make('div', 'se-ts-rows');
-      rows.append(node, recordRow());
-      return [...sections(items), heading(t('Bug report')), rows];
-    };
+    // Developer: its page is theme-settings-developer.js's, drawn with the view's parts; what it
+    // holds (a listener, timers) goes with the page
+    const cleanups = [];
+    const developer = (items) =>
+      window.__seThemeSettingsParts?.developer?.(
+        { doc, make, button, heading, sections, update: (fn) => updates.push(fn), cleanup: (fn) => cleanups.push(fn) },
+        items
+      ) || sections(items);
 
     // The page: the tab's, or every match of the search
     const render = () => {
       armed?.off();
       colourPicker()?.close(); // its swatch goes
+      cleanups.splice(0).forEach(run);
       updates = [resetAll.update];
       const words = query.toLowerCase().split(/\s+/).filter(Boolean);
       const matches = (item) => {
@@ -719,8 +662,7 @@
     const destroy = () => {
       cancelAnimationFrame(frame);
       clearTimeout(searchTimer);
-      clearTimeout(recordTimer);
-      clearTimeout(copyTimer);
+      cleanups.splice(0).forEach(run);
       armed?.off();
       colourPicker()?.close();
       off();

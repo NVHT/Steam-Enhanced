@@ -6,6 +6,11 @@
  *     follows Steam's state when the main window loads.
  *   - SE.debugReport() (main window): the plain-text report Copy debug report puts on the
  *     clipboard (client/settings/theme/theme-settings.js). No account, friends or own paths.
+ *     Every client window shares localStorage (a game's overlay too), so the kept errors are one
+ *     list; each theme window's own state (SE.debugWindow, below) is read from the main window
+ *     through Steam's popup manager (SE.debugWindows), as windows of one origin reach each other.
+ *   - While Debug mode is on, each window keeps its slow frames that ran theme scripts (Chromium's
+ *     long-animation-frame entries) for its part of the report.
  */
 ((SE) => {
   window.__seDebugReport?.destroy();
@@ -24,6 +29,41 @@
     if (OURS.test(String(event.reason?.stack || ''))) SE.debug.note(event.reason, 'unhandled promise');
   };
 
+  /*
+   * Slow frames (over 50 ms, Chromium's long-animation-frame) and the theme scripts in them, by
+   * their file: the theme's share of each, the worst kept. Observed only while Debug mode is on.
+   */
+  const WORST_KEPT = 5;
+  let frames = null; // { since, all, ours, over, worst: [{ at, ms, file }] }
+  let frameObserver = null;
+  const fileOf = (url) => String(url || '').split(/[?#]/)[0].replace(/^.*[\\/]Steam-Enhanced[\\/]/i, '');
+  const onFrames = (list) => {
+    for (const entry of list.getEntries()) {
+      frames.all++;
+      const ours = (entry.scripts || []).filter((script) => OURS.test(script.sourceURL || ''));
+      if (!ours.length) continue;
+      frames.ours++;
+      const ms = ours.reduce((sum, script) => sum + script.duration, 0);
+      if (ms > 50) frames.over++;
+      const top = ours.reduce((a, b) => (b.duration > a.duration ? b : a));
+      frames.worst.push({ at: Date.now(), ms, file: `${fileOf(top.sourceURL)} ${top.invokerType || ''}`.trim() });
+      frames.worst = frames.worst.sort((a, b) => b.ms - a.ms).slice(0, WORST_KEPT);
+    }
+  };
+  const watchFrames = (on) => {
+    frameObserver?.disconnect();
+    frameObserver = null;
+    frames = null;
+    if (!on) return;
+    frames = { since: Date.now(), all: 0, ours: 0, over: 0, worst: [] };
+    try {
+      frameObserver = new PerformanceObserver(onFrames);
+      frameObserver.observe({ type: 'long-animation-frame' });
+    } catch {
+      frameObserver = null; // this Chromium lacks the entry type: the report says so
+    }
+  };
+
   let listening = false;
   const listen = (on) => {
     if (on === listening) return;
@@ -31,6 +71,7 @@
     const method = on ? addEventListener : removeEventListener;
     method('error', onError);
     method('unhandledrejection', onRejection);
+    watchFrames(on);
   };
 
   /*
@@ -109,27 +150,137 @@
       })
     : null;
 
+  /* ---------- This window's part of the report (every window) ---------- */
+
+  const day = (ms) => new Date(ms).toISOString().replace('T', ' ').replace(/\.\d+Z$/, ' UTC');
+  const PLUGIN = 'steam-enhanced-companion';
+  const ASK_MS = 2000; // how long the companion plugin, or another window, is waited for
+  const SLOWEST = 8;
+  const ms = (n) => `${Math.round(n)} ms`;
+  const mb = (bytes) => `${Math.round(bytes / 1048576)} MB`;
+  const later = (value, wait = ASK_MS) => new Promise((resolve) => setTimeout(resolve, wait, value));
+
+  // Each theme script's own time: from when it could start (the script before it run, its file
+  // in) to its load event, as the loader noted them (client/loader.js `ran`, in run order)
+  const scriptTimes = (client) => {
+    const urls = new Map([...document.querySelectorAll('script[data-se-file]')].map((s) => [s.dataset.seFile, s.src]));
+    let prev = client.started || 0;
+    const times = [];
+    for (const [file, at] of client.ran) {
+      if (!urls.has(file)) continue; // the stylesheets
+      const fetched = performance.getEntriesByName(urls.get(file))[0]?.responseEnd || 0; // gone once Chromium's list is full
+      times.push([file, Math.max(0, at - Math.max(prev, fetched))]);
+      prev = at;
+    }
+    return times;
+  };
+
+  // The theme's stylesheets: the files se-sheets imports, their rules (nested ones too) and size
+  // where Chromium's resource list still has them
+  const sheetStats = () => {
+    const stats = { files: 0, rules: 0, bytes: 0, sized: 0 };
+    const count = (rules) => {
+      for (const rule of rules || []) {
+        stats.rules++;
+        if (rule.cssRules) count(rule.cssRules);
+      }
+    };
+    for (const rule of document.getElementById('se-sheets')?.sheet?.cssRules || []) {
+      if (!rule.styleSheet) continue;
+      stats.files++;
+      run(() => count(rule.styleSheet.cssRules));
+      const size = performance.getEntriesByName(rule.href)[0]?.decodedBodySize;
+      if (size) {
+        stats.bytes += size;
+        stats.sized++;
+      }
+    }
+    return stats;
+  };
+
+  // A game's overlay: its cards open and whether the companion plugin answers there
+  const overlayLines = async () => {
+    const cards = [...document.querySelectorAll('.se-ov-card[data-card]')].map((node) => node.dataset.card);
+    const rpc = window.__sePluginRpc;
+    const plugin = rpc
+      ? await Promise.race([Promise.resolve(rpc.call(PLUGIN, 'Version', [])).then((v) => `answered${v ? ` (${String(v).slice(0, 24)})` : ''}`, () => 'not there'), later('no answer')])
+      : 'no bridge in this window';
+    return [`  Cards open: ${cards.join(', ') || 'none'}`, `  Companion plugin: ${plugin}`];
+  };
+
+  const windowLines = async () => {
+    const client = window.__seClient;
+    const kind = SE.debug.kind();
+    const memory = performance.memory; // Chromium's own, absent elsewhere
+    const lines = [`${kind}: ${innerWidth}×${innerHeight} at ${devicePixelRatio}× scaling, screen ${screen.width}×${screen.height}, ${document.visibilityState}`];
+    if (memory) lines.push(`  JS heap: ${mb(memory.usedJSHeapSize)} used of ${mb(memory.totalJSHeapSize)} (limit ${mb(memory.jsHeapSizeLimit)})`);
+    if (client?.ran) {
+      const times = scriptTimes(client);
+      const css = client.ran.get('stylesheets');
+      lines.push(
+        `  Theme load: ${times.length} scripts run by ${ms(Math.max(0, ...client.ran.values()))} after the window began${css ? `, stylesheets in at ${ms(css)}` : ''}; the scripts' own time ${ms(times.reduce((sum, [, n]) => sum + n, 0))}`,
+        `  Slowest scripts: ${times.sort((a, b) => b[1] - a[1]).slice(0, SLOWEST).map(([file, n]) => `${file} ${ms(n)}`).join(', ') || 'none'}`
+      );
+    }
+    const sheets = run(sheetStats);
+    if (sheets) lines.push(`  Stylesheets: ${sheets.files} files, ${sheets.rules} rules${sheets.sized ? `, ${Math.round(sheets.bytes / 1024)} KB in the ${sheets.sized} Chromium still lists` : ''}`);
+    lines.push(
+      !frames
+        ? '  Slow frames: not watched (Debug mode is off)'
+        : !frameObserver
+          ? '  Slow frames: not reported by this Chromium'
+          : `  Slow frames since ${day(frames.since)}: ${frames.all}, ${frames.ours} running theme scripts, ${frames.over} with over 50 ms of them${frames.worst.length ? `; worst: ${frames.worst.map((f) => `${ms(f.ms)} ${f.file}`).join(', ')}` : ''}`
+    );
+    if (kind === 'overlay') lines.push(...(await overlayLines()));
+    return lines;
+  };
+  SE.debugWindow = windowLines;
+
   /* ---------- The report (main window) ---------- */
 
   const params = new URLSearchParams(location.search);
-  const day = (ms) => new Date(ms).toISOString().replace('T', ' ').replace(/\.\d+Z$/, ' UTC');
 
-  // Steam's other windows, by kind only (a chat window's title is a friend's name)
-  const windowKinds = () => {
-    const kinds = new Map();
+  // Steam's other windows, from its popup managers
+  const popupWindows = () => {
+    const wins = [];
     const seen = new Set();
     for (const owner of SE.owners?.() || [window]) {
       const popups = run(() => owner.g_PopupManager?.m_mapPopups); // a window of Steam's without its popup manager
       if (!popups?.values || seen.has(popups)) continue;
       seen.add(popups);
       for (const popup of popups.values()) {
-        const title = run(() => popup.window.document.title);
-        if (title == null) continue;
-        const kind = /^SP Overlay:/.test(title) ? 'overlay' : /^notificationtoasts_/.test(title) ? 'toast' : /(?:Menu|Supernav)$/.test(title) ? 'menu' : 'window';
-        kinds.set(kind, (kinds.get(kind) || 0) + 1);
+        const win = run(() => popup.window);
+        if (win) wins.push(win);
       }
     }
+    return wins;
+  };
+
+  // Steam's other windows, by kind only (a chat window's title is a friend's name)
+  const windowKinds = () => {
+    const kinds = new Map();
+    for (const win of popupWindows()) {
+      const title = run(() => win.document.title);
+      if (title == null) continue;
+      const kind = /^SP Overlay:/.test(title) ? 'overlay' : /^notificationtoasts_/.test(title) ? 'toast' : /(?:Menu|Supernav)$/.test(title) ? 'menu' : 'window';
+      kinds.set(kind, (kinds.get(kind) || 0) + 1);
+    }
     return [...kinds].map(([kind, n]) => `${n} ${kind}`).join(', ') || 'none';
+  };
+
+  // The windows that run the theme but menus and toasts, this one first: [{ win }]
+  const debugWindows = () =>
+    [window, ...popupWindows()]
+      .filter((win, i, all) => all.indexOf(win) === i && run(() => win.__seClient.groups.has('content') && typeof win.__se.debugWindow === 'function'))
+      .map((win) => ({ win }));
+
+  // Each one's part, as it answers (a window closed meanwhile never does)
+  const windowsPart = async () => {
+    const wins = debugWindows();
+    const parts = await Promise.all(wins.map(({ win }) => Promise.race([Promise.resolve(run(() => win.__se.debugWindow())).catch(() => null), later(null, ASK_MS * 2)])));
+    const lines = parts.filter(Array.isArray).flat();
+    if (!wins.some(({ win }) => run(() => win.__seClient.groups.has('overlay')))) lines.push('overlay: not open');
+    return lines;
   };
 
   // Millennium's loaded plugins: PLUGIN_LIST holds each frontend by name, `core` being Millennium's own
@@ -146,6 +297,7 @@
     const errors = SE.debug.errors();
     const changed = changedSettings();
     const failed = [...(client?.failed || [])];
+    const windows = await windowsPart();
     const lines = [
       'Steam Enhanced debug report',
       `Made: ${day(Date.now())}`,
@@ -156,6 +308,9 @@
       `Main window: ${innerWidth}×${innerHeight} at ${devicePixelRatio}× scaling`,
       `Other windows: ${windowKinds()}`,
       `Theme files in the main window: ${client?.files?.size ?? 'unknown'}${failed.length ? `, failed: ${failed.join(', ')}` : ', none failed'}`,
+      '',
+      'Windows running the theme (menus and toasts left out):',
+      ...windows.map((line) => `  ${line}`),
       '',
       changed.length ? 'Settings changed from their defaults:' : 'Settings: all at their defaults',
       ...changed,
@@ -171,7 +326,10 @@
     ];
     return lines.join('\n');
   };
-  if (MAIN) SE.debugReport = report;
+  if (MAIN) {
+    SE.debugReport = report;
+    SE.debugWindows = debugWindows;
+  }
 
   window.__seDebugReport = {
     destroy() {
@@ -181,6 +339,8 @@
       listen(false);
       SE.debug.set(false); // the next run sets it again from the setting
       if (SE.debugReport === report) delete SE.debugReport;
+      if (SE.debugWindows === debugWindows) delete SE.debugWindows;
+      if (SE.debugWindow === windowLines) delete SE.debugWindow;
       delete window.__seDebugReport;
     },
   };

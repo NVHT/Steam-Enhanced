@@ -75,12 +75,18 @@
   html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button._3ZLaTxSHxeGcoKlIy_-Z0L:not(#se-none):hover:enabled {
     background: var(--se-hover) !important;
     color: var(--se-text-strong) !important;
+    --se-text-faint: var(--se-text-muted);
+    --se-label-color: var(--se-text-muted);
+    --se-offline: var(--se-text-muted);
   }
 
   html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button._3ZLaTxSHxeGcoKlIy_-Z0L:is(._1BXjK5v8XI_SEhGola5ftn, [aria-expanded="true"]):not(#se-none) {
     /* Toggled: its window is open; aria-expanded: its card is (overlay-cards.js) */
     background: var(--se-selected) !important;
     color: var(--se-accent) !important;
+    --se-text-faint: var(--se-text-muted);
+    --se-label-color: var(--se-text-muted);
+    --se-offline: var(--se-text-muted);
   }
 
   html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button._3ZLaTxSHxeGcoKlIy_-Z0L:not(#se-none):disabled {
@@ -214,6 +220,64 @@
     background: var(--se-danger-btn-bg-hover);
     color: var(--se-danger-btn-fg-hover);
   }
+
+  /* ---------- Debug mode's error count, the dev tools (overlay-bar.js) ---------- */
+
+  .se-ov-errors[hidden],
+  .se-ov-dev[hidden] {
+    display: none;
+  }
+
+  .se-ov-errors {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 var(--se-space-1);
+    border-radius: var(--se-radius-pill);
+    background: var(--se-danger);
+    color: var(--se-on-danger);
+    font: 800 var(--se-fs-2xs)/20px var(--se-font);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .se-ov-dev {
+    display: flex;
+    gap: var(--se-space-half);
+  }
+
+  /* As the toolbar's buttons */
+  .se-ov-dev-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--se-radius-ml);
+    background: none;
+    color: var(--se-text-dim);
+    cursor: pointer;
+  }
+
+  .se-ov-dev-btn:hover {
+    --se-text-faint: var(--se-text-muted);
+    --se-label-color: var(--se-text-muted);
+    --se-offline: var(--se-text-muted);
+    background: var(--se-hover);
+    color: var(--se-text-strong);
+  }
+
+  .se-ov-dev-btn::before {
+    content: "";
+    width: var(--se-icon-lg);
+    height: var(--se-icon-lg);
+    background: currentColor;
+    -webkit-mask: var(--se-ov-tool) center / contain no-repeat;
+    mask: var(--se-ov-tool) center / contain no-repeat;
+  }
+
+  [data-se-ov-dev="KeyP"] { --se-ov-tool: var(--se-icon-activity); }
+  [data-se-ov-dev="KeyE"] { --se-ov-tool: var(--se-icon-click); }
 
   .se-ov-icon {
     flex: none;

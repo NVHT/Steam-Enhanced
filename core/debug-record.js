@@ -1,8 +1,8 @@
 /*
  * Debug mode's Record (Theme settings › Developer), for a client window and a web page alike: a
  * timed trace for what throws no error, jitter, flashing and stalls, returned as text for the
- * debug report. The client's main window runs it through client/shared/debug-record.js (which adds
- * Steam's virtual grids); a themed page in its browser view loads it when the client asks
+ * debug report. Client windows run it through client/shared/debug-record.js (which adds Steam's
+ * virtual grids, and in the main window records the others with it); a themed page in its browser view loads it when the client asks
  * (core/core.js). Nothing runs until a recording starts, and all of it stops when the time is up.
  * While it runs:
  *   - the scroll box that scrolls: a step back while scrolling down (or the reverse)

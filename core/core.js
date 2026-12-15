@@ -432,7 +432,6 @@
   // (its SITES): any other page in the in-app browser could arm the storage keys below
   const onWeb = /^https?:$/.test(location.protocol) && location.hostname !== 'steamloopback.host';
   if (onWeb && !/^(?:(?:store|help)\.steampowered\.com|steamcommunity\.com)$/.test(location.hostname)) return;
-  window.__seDevHotkeys = true;
   const coreSrc = document.currentScript?.src ||
     [...document.scripts].find((script) => /\/core\/core\.js(?:[?#]|$)/.test(script.src))?.src;
   // A dev/ script, fresh from disk unless `cached` (perf.js: the loader loads it plain too)
@@ -536,6 +535,19 @@
     ],
   ]);
 
+  // A hotkey's run as its press would: the gate, then run (event: the press, if there was one)
+  const press = (hotkey, event = {}) => {
+    if (hotkey.ready && !hotkey.ready()) return;
+    if (hotkey.open?.()) hotkey.run(event);
+    else whenDev(() => hotkey.run(event));
+  };
+  // The overlay's page never gets key presses: its bar (client/overlay/overlay-bar.js) shows buttons
+  // for the profiler and the element picker while dev/live-reload.json is on (whenDev) and presses them
+  window.__seDevHotkeys = {
+    whenDev,
+    run: (code) => HOTKEYS.has(code) && press(HOTKEYS.get(code)),
+  };
+
   // The profiler's Store visits (dev/perf.js) scroll the page in the main window's browser view,
   // which runs apart from the client: down a page at a time and back. Only while
   // dev/live-reload.json is on
@@ -565,13 +577,11 @@
       const hotkey = HOTKEYS.get(event.code);
       if (!hotkey || !event.ctrlKey || !event.shiftKey || event.metaKey || (event.altKey && !hotkey.alt)) return;
       if (hotkey.ready && !hotkey.ready()) return;
-      const gated = !hotkey.open?.();
-      if (!gated || stored(DEV_KEY)) {
+      if (hotkey.open?.() || stored(DEV_KEY)) {
         event.preventDefault();
         event.stopPropagation();
       }
-      if (gated) whenDev(() => hotkey.run(event));
-      else hotkey.run(event);
+      press(hotkey, event);
     },
     true
   );

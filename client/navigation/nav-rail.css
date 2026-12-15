@@ -387,6 +387,26 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._5wILZhsLODVwGfcJ0hK
   pointer-events: none;
 }
 
+/* Settings: how many errors Debug mode kept, at its corner as the Friends list's unread count
+   (client/navigation/nav-rail.js; only while Debug mode is on) */
+body.se-header-actions-ready .se-header-action[data-se-debug-count]::after {
+  content: attr(data-se-debug-count);
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  box-sizing: border-box;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 var(--se-space-1);
+  border-radius: var(--se-radius-pill);
+  background: var(--se-danger);
+  box-shadow: 0 0 0 2px var(--se-rail-bg);
+  color: var(--se-on-danger);
+  font: 800 var(--se-fs-2xs)/16px var(--se-font);
+  text-align: center;
+  pointer-events: none;
+}
+
 /*
  * Downloads: a ring around the icon instead of a bar. An SVG line round a rounded square's edge
  * (client/header/header-actions.js) from top centre, with rounded ends over a faint track, eased

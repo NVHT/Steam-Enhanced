@@ -1,22 +1,26 @@
 /*
- * Theme settings › Developer › Record (main window): core/debug-record.js's trace of this window,
- * kept as text for the debug report (client/shared/debug-report.js), plus:
- *   - Steam's virtual grids (CSSGrid: Home's shelves, collection pages) each frame: where their
- *     first drawn row is against where Steam's top spacer says it should be, the rows drawn,
- *     covers per row and row height. A grid drawn a row off for a few frames shows here.
- *   - the Store or Community page the main window shows, recorded at the same time in its
- *     browser view (core/core.js runs the same trace there) and added after this window's.
+ * Theme settings › Developer › Record: core/debug-record.js's trace of a window, in every window
+ * but menus and toasts, plus Steam's virtual grids (CSSGrid: Home's shelves, collection pages)
+ * each frame: where their first drawn row is against where Steam's top spacer says it should be,
+ * the rows drawn, covers per row and row height. A grid drawn a row off for a few frames shows here.
+ *   SE.debugRecord.record(seconds, onTick) → a promise of this window's text; .running(), .stop()
+ * The main window's .start(seconds, onTick) records itself, every other window that runs this
+ * (a game's overlay among them; SE.debugWindows, client/shared/debug-report.js) and the Store or
+ * Community page it shows (in its browser view, core/core.js runs the same trace) at once, and
+ * keeps the whole as text for the debug report: .last().
  * The per-frame reads (rects) are layout reads on every frame: a debug trace's cost, only while
  * it records.
  */
 ((SE) => {
   window.__seDebugRecord?.destroy();
   const recorder = window.__seRecorder;
-  if (!SE?.debug || !recorder || !window.__seClient?.groups?.has('main')) return;
+  if (!SE?.debug || !recorder) return;
   const { run } = SE;
+  const MAIN = Boolean(window.__seClient?.groups?.has('main'));
   const KEY = 'se-debug-record';
   const OFF_PX = 3; // a drawn row this far from its place counts as off
   const PAGE_EXTRA_MS = 3000; // how long past the time the page's recording is waited for
+  const OTHER_WAIT_MS = 1000; // how long another window's text is waited for once it's stopped
 
   // Where an element is laid out, transforms left out (Steam's covers sit in a 3D perspective,
   // which moved their rects as the page scrolled): its offsets summed up the chain
@@ -72,7 +76,8 @@
       }
     };
     return recorder.record(seconds, {
-      where: location.pathname.split('/').slice(-2).join('/') || 'main window',
+      // The window's kind, never its title (a chat window's title is a friend's name)
+      where: MAIN ? location.pathname.split('/').slice(-2).join('/') || 'main window' : SE.debug.kind(),
       onTick,
       sample,
       lines: () => [`grid rows drawn off: ${off}`],
@@ -99,9 +104,25 @@
     });
   };
 
+  // The other windows' recordings, started with this one's. A hidden window's timers run late, so
+  // each is stopped as this one ends (its text comes at once); one closed meanwhile never answers
+  const recordOthers = (seconds) =>
+    (SE.debugWindows?.() || [])
+      .filter(({ win }) => win !== window)
+      .map(({ win }) => ({ win, done: Promise.resolve(run(() => win.__se.debugRecord.record(seconds))) }));
+  const endOthers = (others) =>
+    Promise.all(
+      others.map(({ win, done }) => {
+        run(() => win.__se.debugRecord.stop());
+        return Promise.race([done, new Promise((resolve) => setTimeout(resolve, OTHER_WAIT_MS, null))]);
+      })
+    );
+
   const start = async (seconds, onTick) => {
+    const others = recordOthers(seconds);
     const [own, page] = await Promise.all([recordWindow(seconds, onTick), recordPage(seconds)]);
-    const text = [own, page].filter(Boolean).join('\n\n');
+    const theirs = await endOthers(others);
+    const text = [own, ...theirs, page].filter((part) => typeof part === 'string').join('\n\n');
     try {
       localStorage.setItem(KEY, text);
     } catch { /* storage refused (full): the report says there's no recording */ }
@@ -109,16 +130,22 @@
   };
 
   SE.debugRecord = {
-    start,
+    record: recordWindow,
     running: recorder.running,
-    last: () => {
-      try {
-        return localStorage.getItem(KEY);
-      } catch {
-        return null; // storage refused: as if none was made
-      }
-    },
+    stop: recorder.stop,
   };
+  if (MAIN) {
+    Object.assign(SE.debugRecord, {
+      start,
+      last: () => {
+        try {
+          return localStorage.getItem(KEY);
+        } catch {
+          return null; // storage refused: as if none was made
+        }
+      },
+    });
+  }
 
   window.__seDebugRecord = {
     destroy() {

@@ -36,6 +36,21 @@
   };
   // No user's own paths: a Windows profile folder or a home folder becomes <path>
   const scrub = (text) => String(text || '').replace(/[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s:\x27\x22]+/gi, '<path>').replace(/\/(?:home|Users)\/[^/\s:\x27\x22]+/g, '<path>');
+  // Who hears the kept list change (debug.subscribe): this window's writes call them directly,
+  // another window's come through the storage event, listened to only while someone hears
+  const debugFns = new Set();
+  const debugChanged = () => {
+    for (const fn of debugFns) {
+      try {
+        fn();
+      } catch (err) {
+        console.warn('[Steam Enhanced] debug list listener', err);
+      }
+    }
+  };
+  const onDebugStorage = (event) => {
+    if (event.key === DEBUG_KEY || event.key === null) debugChanged(); // null: storage cleared
+  };
   const flushDebug = () => {
     debugTimer = 0;
     const fresh = debugQueue;
@@ -44,6 +59,7 @@
       const kept = JSON.parse(localStorage.getItem(DEBUG_KEY) || '[]');
       localStorage.setItem(DEBUG_KEY, JSON.stringify([...kept, ...fresh].slice(-DEBUG_MAX)));
     } catch { /* storage refused or the list unreadable: this batch is dropped */ }
+    debugChanged();
   };
   const noteError = (err, where = '', win = windowKind()) => {
     if (!debugOn) return;
@@ -72,11 +88,23 @@
         return []; // unreadable: as if empty
       }
     },
+    count: () => debug.errors().length,
     clear: () => {
       try {
         localStorage.removeItem(DEBUG_KEY);
       } catch { /* storage refused: nothing kept to clear */ }
+      debugChanged();
     },
+    // fn() whenever the kept list changes, from any window; returns its off
+    subscribe: (fn) => {
+      debugFns.add(fn);
+      if (debugFns.size === 1) addEventListener('storage', onDebugStorage);
+      return () => {
+        if (!debugFns.delete(fn) || debugFns.size) return;
+        removeEventListener('storage', onDebugStorage);
+      };
+    },
+    kind: windowKind,
     scrub,
   };
 
