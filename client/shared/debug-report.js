@@ -160,20 +160,35 @@
   const mb = (bytes) => `${Math.round(bytes / 1048576)} MB`;
   const later = (value, wait = ASK_MS) => new Promise((resolve) => setTimeout(resolve, wait, value));
 
-  // Each theme script's own time: from when it could start (the script before it run, its file
-  // in) to its load event, as the loader noted them (client/loader.js `ran`, in run order)
-  const scriptTimes = (client) => {
-    const urls = new Map([...document.querySelectorAll('script[data-se-file]')].map((s) => [s.dataset.seFile, s.src]));
-    let prev = client.started || 0;
-    const times = [];
-    for (const [file, at] of client.ran) {
-      if (!urls.has(file)) continue; // the stylesheets
-      const fetched = performance.getEntriesByName(urls.get(file))[0]?.responseEnd || 0; // gone once Chromium's list is full
-      times.push([file, Math.max(0, at - Math.max(prev, fetched))]);
-      prev = at;
+  /*
+   * Each theme script's own run while the window loaded, by its file. Chromium keeps a window's
+   * first slow frames (long-animation-frame, read here buffered) with every script of 5 ms or more
+   * that ran in them, so a script's figure is its run alone, never the wait before it (the window's
+   * own start, Steam's work between two files). Faster ones aren't listed. Null where this Chromium
+   * has no such entries.
+   */
+  const BUFFER_MS = 300; // how long the kept frames are waited for: with none kept, the callback never runs
+  const loadRuns = (end) => new Promise((resolve) => {
+    if (!PerformanceObserver.supportedEntryTypes?.includes('long-animation-frame')) {
+      resolve(null);
+      return;
     }
-    return times;
-  };
+    const runs = new Map();
+    const observer = new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        for (const script of entry.scripts || []) {
+          if (script.invokerType !== 'classic-script' || script.startTime > end || !OURS.test(script.sourceURL || '')) continue;
+          const file = fileOf(script.sourceURL);
+          runs.set(file, (runs.get(file) || 0) + script.duration);
+        }
+      }
+    });
+    observer.observe({ type: 'long-animation-frame', buffered: true });
+    setTimeout(() => {
+      observer.disconnect();
+      resolve(runs);
+    }, BUFFER_MS);
+  });
 
   // The theme's stylesheets: the files se-sheets imports, their rules (nested ones too) and size
   // where Chromium's resource list still has them
@@ -215,11 +230,13 @@
     const lines = [`${kind}: ${innerWidth}×${innerHeight} at ${devicePixelRatio}× scaling, screen ${screen.width}×${screen.height}, ${document.visibilityState}`];
     if (memory) lines.push(`  JS heap: ${mb(memory.usedJSHeapSize)} used of ${mb(memory.totalJSHeapSize)} (limit ${mb(memory.jsHeapSizeLimit)})`);
     if (client?.ran) {
-      const times = scriptTimes(client);
       const css = client.ran.get('stylesheets');
+      const end = Math.max(0, ...client.ran.values());
+      const runs = await loadRuns(end);
+      const times = [...(runs || [])].sort((a, b) => b[1] - a[1]);
       lines.push(
-        `  Theme load: ${times.length} scripts run by ${ms(Math.max(0, ...client.ran.values()))} after the window began${css ? `, stylesheets in at ${ms(css)}` : ''}; the scripts' own time ${ms(times.reduce((sum, [, n]) => sum + n, 0))}`,
-        `  Slowest scripts: ${times.sort((a, b) => b[1] - a[1]).slice(0, SLOWEST).map(([file, n]) => `${file} ${ms(n)}`).join(', ') || 'none'}`
+        `  Theme load: ${client.ran.size - (css ? 1 : 0)} scripts run by ${ms(end)} after the window began${css ? `, stylesheets in at ${ms(css)}` : ''}${runs ? `; ${ms(times.reduce((sum, [, n]) => sum + n, 0))} in the scripts' own runs of 5 ms or more` : ''}`,
+        `  Slowest scripts: ${!runs ? 'not reported by this Chromium' : times.slice(0, SLOWEST).map(([file, n]) => `${file} ${ms(n)}`).join(', ') || 'none over 5 ms'}`
       );
     }
     const sheets = run(sheetStats);
