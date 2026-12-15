@@ -2,7 +2,8 @@
  * The overlay's cards (overlay-cards.css): eleven of the bar's buttons open a card over the bar
  * instead of Steam's window: Achievements, Notes, Clock, Guides, Discussions, Workshop, DLC, Media
  * (overlay-media.js), Friends (overlay-friends.js), Controller (overlay-controller.js) and Game
- * Recording (overlay-recording.js, in place of its video). Settings keeps Steam's window; Web
+ * Recording (overlay-recording.js, in place of its video), each while the Cards setting has it
+ * (overlay-cards; off, its button opens Steam's window). Settings keeps Steam's window; Web
  * Browser too, given the theme's look (overlay-browser.js). Two can be open together, side by side
  * in the toolbar's order. Game Overview and Media each open as one
  * card as wide as the bar, in their place. Guides and Discussions read the Community
@@ -260,6 +261,15 @@
   const browser = window.__seOverlayCardsParts.browser(ns); // Steam's window, styled: no card
   const controller = window.__seOverlayCardsParts.controller(ns);
   const CARDS = [overview, achievements, notes, clock, guides, discussions, workshop, dlc, media, friends, controller, recording]; // the toolbar's order
+  // Each card's choice in the Cards setting (settings-schema.js overlay-cards): one turned off is Steam's window again
+  const CARD_KEYS = new Map([
+    [overview, 'overview'], [achievements, 'achievements'], [notes, 'notes'], [clock, 'clock'], [guides, 'guides'], [discussions, 'discussions'],
+    [workshop, 'workshop'], [dlc, 'dlc'], [media, 'media'], [friends, 'friends'], [controller, 'controller'], [recording, 'recording'],
+  ]);
+  const chosen = (def) => {
+    const on = SE.settings?.get('overlay-cards');
+    return !Array.isArray(on) || on.includes(CARD_KEYS.get(def));
+  };
   const TALL = [notes, clock, achievements, guides, discussions, workshop, dlc, media, friends, controller, recording]; // as tall as the room over the bar
   const open = new Map(); // card → { node, body, count, data, at }
   let host = null; // the cards' row, there while the toolbar is
@@ -305,7 +315,7 @@
     if (on && wide.matches) {
       // Steam's own Game Overview, Clock or Notes window, opened by Steam (or left pinned over the game): the card in its place
       for (const def of [overview, clock, notes]) {
-        if (!run(() => overlay().BWindowVisible(def.window))) continue;
+        if (!chosen(def) || !run(() => overlay().BWindowVisible(def.window))) continue;
         run(() => overlay().SetWindowPinned(def.window, false));
         run(() => overlay().SetWindowVisibility(def.window, CLOSED));
         if (!open.has(def)) place(def);
@@ -368,7 +378,7 @@
   const onClick = (event) => {
     const pressed = host && event.target.closest?.(`${TOOLBAR} .${C.ToolbarButton}`);
     const def = pressed && CARDS.find((one) => isFor(pressed, one));
-    if (!def || pressed.disabled || (!def.whole && pressed.classList.contains(C.Toggled))) return;
+    if (!def || !chosen(def) || pressed.disabled || (!def.whole && pressed.classList.contains(C.Toggled))) return;
     if (!wide.matches || !document.documentElement.hasAttribute('data-se-ov') || overlay()?.timeline_expanded) return;
     if (companion === false && READ_BY_PLUGIN.has(def)) return; // Steam's handler opens its own window
     event.preventDefault();
@@ -413,12 +423,17 @@
     sync();
     intoView();
   };
+  // A card turned off in the Cards setting leaves at once
+  const offSettings = SE.settings?.on(() => {
+    for (const def of [...open.keys()]) if (!chosen(def)) hide(def);
+  });
   window.addEventListener('click', onClick, true);
   document.addEventListener('visibilitychange', onShown);
 
   window.__seOverlayCards = {
     destroy() {
       window.removeEventListener('click', onClick, true);
+      offSettings?.();
       document.removeEventListener('visibilitychange', onShown);
       clearTimeout(askWait);
       mounted.destroy();

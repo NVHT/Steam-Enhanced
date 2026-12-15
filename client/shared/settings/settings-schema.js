@@ -592,6 +592,26 @@
       values: [opt('default', t('Default'), null, 'Default'), opt('light', t('Light'), 'options/overlay/darkness-light.css', 'Light'), opt('dark', t('Dark'), 'options/overlay/darkness-dark.css', 'Dark')],
     },
     {
+      // client/overlay/overlay-cards.js reads it at each press (CARD_KEYS)
+      key: 'overlay-cards', section: 'Bar', requires: [['overlay', 'on']], tab: 'Overlay', label: t('Cards'), type: 'multi',
+      hint: t("The bar's buttons that open the theme's card; the rest open Steam's own window."),
+      values: [
+        opt('overview', t('Game Overview')), opt('achievements', t('Achievements')), opt('notes', t('Notes')), opt('clock', t('Clock')),
+        opt('guides', t('Guides')), opt('discussions', t('Discussions')), opt('workshop', t('Workshop')), opt('dlc', t('DLC')),
+        opt('media', t('Media')), opt('friends', t('Friends')), opt('controller', t('Controller')), opt('recording', t('Game Recording')),
+      ],
+    },
+    {
+      // client/overlay/overlay-bar.js tags each part
+      key: 'overlay-bar-parts', section: 'Bar', requires: [['overlay', 'on']], tab: 'Overlay', label: t('In the bar'), type: 'multi',
+      hint: t("What the bar shows beside its buttons; the rest go."),
+      hide: '[data-se-ov-part="%"]',
+      values: [
+        opt('logo', t('Logo')), opt('time', t('Time')), opt('session', t('This session')), opt('playtime', t('Play time')),
+        opt('recent', t('Last two weeks')),
+      ],
+    },
+    {
       // The page groups: each site loader's `groups` (web/store/loader.js, web/community/loader.js),
       // read by core/core.js as a page loads
       key: 'web-store', section: 'Sites', tab: 'Web pages', label: t('Store'), type: 'multi',

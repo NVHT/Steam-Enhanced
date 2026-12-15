@@ -81,8 +81,10 @@
     return { node, label };
   };
 
-  const stat = (label) => {
+  // part: its choice in the In the bar setting (settings-schema.js overlay-bar-parts), which hides it
+  const stat = (label, part) => {
     const node = el('div', 'se-ov-stat');
+    node.dataset.seOvPart = part;
     const value = el('b');
     node.append(el('span', null, label), value);
     return { node, value };
@@ -171,13 +173,14 @@
     const back = button('se-ov-back', 'se-ov-icon-play', SEL.back);
     const key = el('kbd');
     back.label.append(t('Back to game'), key);
-    const time = stat(t('Time'));
-    const session = stat(t('This session'));
-    const total = stat(t('Play time'));
-    const recent = stat(t('Last two weeks'));
+    const time = stat(t('Time'), 'time');
+    const session = stat(t('This session'), 'session');
+    const total = stat(t('Play time'), 'playtime');
+    const recent = stat(t('Last two weeks'), 'recent');
     const exit = button('se-ov-exit', 'se-ov-icon-power', SEL.exit);
     const start = el('div', 'se-ov-side se-ov-start');
     const logo = el('div', 'se-ov-logo');
+    logo.dataset.seOvPart = 'logo';
     const stats = el('div', 'se-ov-stats');
     stats.append(time.node, session.node, total.node, recent.node);
     start.append(logo, stats);
@@ -230,7 +233,9 @@
     const resized = new ResizeObserver(() => {
       sizes.set('--se-ov-start', `${start.offsetWidth}px`);
       sizes.set('--se-ov-end', `${end.offsetWidth}px`);
-      wrapped = !total.node.hidden && total.node.offsetTop > time.node.offsetTop;
+      // Turned off in In the bar (no offsetParent) counts too: Game Overview shows it then
+      const first = [...stats.children].find((node) => node.offsetParent);
+      wrapped = !total.node.hidden && (!total.node.offsetParent || total.node.offsetTop > first.offsetTop);
     });
     for (const node of [start, end, stats, time.node, session.node, total.node]) resized.observe(node);
     playtimeHidden = () => wrapped;

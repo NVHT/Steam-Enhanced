@@ -33,7 +33,7 @@
     'Clicks and menus': t('Clicks and menus'), Covers: t('Covers'), Dock: t('Dock'), Downloads: t('Downloads'),
     Entrance: t('Entrance'), Extensions: t('Extensions'), 'Featured games': t('Featured games'), 'Friend cards': t('Friend cards'),
     'Friend menu': t('Friend menu'), 'Game list': t('Game list'), 'Game page': t('Game page'), 'Glass & art': t('Glass & art'), Header: t('Header'),
-    Keyboard: t('Keyboard'), Layout: t('Layout'), Loading: t('Loading'), Look: t('Look'), Menus: t('Menus'), Opening: t('Opening'),
+    Bar: t('Bar'), Keyboard: t('Keyboard'), Layout: t('Layout'), Loading: t('Loading'), Look: t('Look'), Menus: t('Menus'), Opening: t('Opening'),
     Overview: t('Overview'), Panels: t('Panels'), Rail: t('Rail'), Sites: t('Sites'),
     'Switching games': t('Switching games'), Timing: t('Timing'), 'Title bar': t('Title bar'),
   };
@@ -47,7 +47,7 @@
     'game-art': 'photo', motion: 'motion', startup: 'startup-screen',
     spinner: 'refresh', 'game-list-width': 'view-expanded', 'dock-width': 'view-expanded', toasts: 'bell',
     'toasts-in-game': 'console', overlay: 'tv',
-    'overlay-darkness': 'moon', 'click-opens': 'click', 'menu-hover': 'hover', shortcuts: 'key', search: 'search',
+    'overlay-darkness': 'moon', 'overlay-cards': 'cards-row', 'overlay-bar-parts': 'list', 'click-opens': 'click', 'menu-hover': 'hover', shortcuts: 'key', search: 'search',
     'millennium-open': 'millennium', 'library-manager-open': 'library-manager',
     home: 'home', 'steam-home-parts': 'grid', 'whats-new-art': 'photo', 'whats-new-summary': 'news',
     'whats-new-cards': 'cards-row', 'stage-source': 'home-stage', 'stage-collection': 'folder', 'stage-count': 'list-ordered', 'stage-details': 'info',
@@ -95,6 +95,12 @@
       cover: 'art-zoom', info: 'info', hltb: 'hourglass', achievements: 'badge', friends: 'friends', news: 'news', reviewask: 'record', activity: 'activity', screenshots: 'photo', cards: 'inventory',
       dlc: 'gift', additionalcontent: 'archive', controller: 'gamepad', workshop: 'workshop', review: 'thumb', notes: 'edit',
     },
+    // As the overlay bar's own buttons (client/overlay/overlay-bar.css)
+    'overlay-cards': {
+      overview: 'info', achievements: 'trophy', notes: 'edit', clock: 'clock', guides: 'book', discussions: 'bubble',
+      workshop: 'workshop', dlc: 'puzzle', media: 'photo', friends: 'friends', controller: 'gamepad', recording: 'record',
+    },
+    'overlay-bar-parts': { logo: 'logo', time: 'clock', session: 'play', playtime: 'hourglass', recent: 'calendar' },
     'web-store': {
       front: 'home', games: 'games', browse: 'compass', wishlist: 'heart', account: 'wallet', events: 'tag', other: 'more',
     },
