@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.8.5**](#v1-8-5) | Dec 15, 2026 | Toasts that build in like the mark, the Achievements page in the theme's look, overlay cards on pages |
 | [**1.8.4**](#v1-8-4) | Dec 14, 2026 | The in-game overlay redesigned, a Developer tab that shows its errors |
 | [**1.8.3**](#v1-8-3) | Dec 14, 2026 | Mica backdrops and blurred menus, a movable chat over web pages, smoother Wishlist and Home |
 | [**1.8.2**](#v1-8-2) | Dec 14, 2026 | Recent games on the rail, a Developer tab with a debug report, non-Steam game page fixes |
@@ -70,11 +71,32 @@
 
 <br>
 
+<a name="v1-8-5"></a>
+
+## 1.8.5 · Dec 15, 2026
+
+> Toasts drop their dark frame and build in part by part, with drawings for battery, controller, Steam and achievement toasts. The Library's Achievements page takes the theme's look with groups and friends to compare, and the overlay's cards go two to a page.
+
+**Library**
+- **Achievements page**: rarity tiers, the summary and the compare view read as the game page does. Group achievements sorts by game and DLC (Steam Hunters' groups with the companion plugin) or by rarity tier, Reveal hidden achievements shows their names before unlocking, and Compare to friends sits by the filters.
+
+**Client**
+- **Toasts**: the card is the whole toast, with a thin outline in its colour. It rises in, then its parts one by one, and the countdown carries the mark's gold spark. Battery low, controller, Steam and achievement toasts without game art draw their subject; Achievement art's Icon only becomes Drawing, a trophy in the tier's colour.
+- **In-game overlay**: cards go two to a page, with Minimize all; Cards picks which buttons open the theme's card, and In the bar hides any of its figures. Steam's Game Overview and Achievements windows take the theme's look, and Game Recording's card sets shortcuts and picks the processes to record.
+- **Achievement hover card**: in its tier's colour with its sparkles, on the game page and in the overlay.
+
+**Fixes and polish**
+- **Translations**: lines built from fragments, and features that matched Steam's English words, now work in every language.
+- **Game pages**: hovering a popup no longer stalls the page.
+- **Debug mode**: no stray errors from the overlay and toasts probing Steam's windows; the report times each script on its own.
+
+<br>
+
 <a name="v1-8-4"></a>
 
-## 1.8.4 · Dec 14, 2026
-
-> The in-game overlay is redesigned: a bar with your session and play time, and Steam's tools as cards over the game. Debug mode now shows the errors it keeps, in Theme settings and as a count on the rail.
+<details>
+<summary><b>1.8.4</b> · Dec 14, 2026 · The in-game overlay is redesigned: a bar with your session and play time, and Steam's tools as cards over the game. Debug mode now shows the errors it keeps, in Theme settings and as a count on the rail.</summary>
+<br>
 
 **Client**
 - **In-game overlay**: a bar at the foot of the game with its logo, the time, this session and your play time, and Steam's tools in the theme's icons. Achievements, Notes, Clock, Guides, Discussions, Workshop, DLC, Media, Friends, Controller and Game Recording open as cards over the game, two side by side; pin one to keep it on screen while you play. Overlay › Restyle the overlay brings Steam's back.
@@ -86,6 +108,8 @@
 
 **Fixes and polish**
 - **Friends dock**: chats no longer stay out of the dock after switching back from a game.
+
+</details>
 
 <br>
 
