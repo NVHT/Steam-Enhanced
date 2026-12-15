@@ -216,7 +216,9 @@
   }
 
   function gameInForeground() {
-    if (!state.foregroundApp) return false;
+    // Steam's window focused is Steam in front, whatever the last focus event said (one can be missed
+    // switching back from a game, which kept every chat out of the dock)
+    if (!state.foregroundApp || document.hasFocus()) return false;
     const { appid, pid } = state.foregroundApp;
     if (overlayChatContexts(app()).some((browser) =>
       (pid > 0 && Number(browser.m_unPID) === pid) ||
