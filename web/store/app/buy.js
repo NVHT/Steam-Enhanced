@@ -163,9 +163,17 @@
       }
       // After the last box, up to the DLC section: Steam's own lines ("See all 7 bundles."), the
       // card's foot band after its last row
+      // A band of the card: anything of Steam's that isn't a row's part, but SteamDB's price block
+      // while the summary's Buy chip carries it (hidden: summary-actions.css)
+      const summary = document.documentElement.classList.contains('se-app-summary-on');
+      const band = (child) => !child.matches(ROW_PARTS) && !(summary && child.matches('a.steamdb_prices'));
       const after = children.slice(children.indexOf(rows.at(-1)) + 1);
       const end = after.findIndex((child) => child.matches('.game_area_dlc_section'));
-      const tail = (end < 0 ? after : after.slice(0, end)).filter((child) => !child.matches(ROW_PARTS) && !child.matches('[style*="none"]'));
+      const rest = end < 0 ? after : after.slice(0, end);
+      const tail = rest.filter((child) => band(child) && !child.matches('[style*="none"]'));
+      // A heading of Steam's over the tail (a demo's "Check out the full game", its full game's
+      // widget under it): a label in the card too
+      const tailLabels = rest.filter((child) => child.matches(LABELS) && tail.includes(child.nextElementSibling));
       const labels = between.filter((child) => child.matches(LABELS));
       // First under the heading or a section heading: no hairline above it
       const heads = new Set([rows[0], ...labels.map((label) => between.slice(between.indexOf(label)).find((child) => rows.includes(child)))]);
@@ -175,11 +183,11 @@
         if (row.hasAttribute(FIRST) !== heads.has(row)) row.toggleAttribute(FIRST, heads.has(row));
         marked.add(row);
       });
-      for (const label of labels) {
+      for (const label of [...labels, ...tailLabels]) {
         if (!label.hasAttribute(LABEL)) label.setAttribute(LABEL, '');
         marked.add(label);
       }
-      for (const extra of [...between.filter((child) => !child.matches(ROW_PARTS)), ...tail]) {
+      for (const extra of [...between.filter(band), ...tail]) {
         const foot = extra === tail.at(-1);
         if (extra.getAttribute(EXTRA) !== (foot ? 'foot' : '')) extra.setAttribute(EXTRA, foot ? 'foot' : '');
         marked.add(extra);

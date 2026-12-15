@@ -1,5 +1,6 @@
 /*
- * Continues web/store/app/side.css: "Is this game relevant to you?".
+ * Continues web/store/app/side.css: "Is this game relevant to you?", and the friends who want or
+ * own it (#friend_block), whose avatars share its rings.
  * Each reason a line under the theme's tone icon (check, cross, info) where Steam draws its own;
  * Steam's rules between them go (the lines are spaced); friends' and curators' pictures and the
  * similar games' capsules indented under their line.
@@ -90,9 +91,11 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .recommendation_rea
   overflow: visible;
 }
 
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block .friend_block_avatar,
 html.se-store-app .page_content > .rightcol.game_meta_data > .recommendation_reasons .friend_block_avatar,
 html.se-store-app .page_content > .rightcol.game_meta_data > .recommendation_reasons .friend_block_holder.curator > img {
   position: static;
+  flex: none;
   box-sizing: border-box;
   width: 32px;
   height: 32px;
@@ -103,6 +106,7 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .recommendation_rea
   background: var(--se-surface-2);
 }
 
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block .friend_block_avatar img,
 html.se-store-app .page_content > .rightcol.game_meta_data > .recommendation_reasons .friend_block_avatar img {
   display: block;
   width: 100%;
@@ -113,15 +117,18 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .recommendation_rea
   object-fit: cover;
 }
 
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block .friend_block_avatar,
 html.se-store-app .page_content > .rightcol.game_meta_data > .recommendation_reasons .friend_block_avatar {
   outline: 2px solid var(--se-offline);
   outline-offset: 2px;
 }
 
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block .friend_status_online .friend_block_avatar,
 html.se-store-app .page_content > .rightcol.game_meta_data > .recommendation_reasons .friend_status_online .friend_block_avatar {
   outline-color: var(--se-online);
 }
 
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block .friend_status_in-game .friend_block_avatar,
 html.se-store-app .page_content > .rightcol.game_meta_data > .recommendation_reasons .friend_status_in-game .friend_block_avatar {
   outline-color: var(--se-running);
 }
@@ -138,4 +145,97 @@ html.se-store-app .page_content > .rightcol.game_meta_data > .block.recommendati
   color: var(--se-text-muted);
   font-size: var(--se-fs-base);
   line-height: 1.5;
+}
+
+/* ---------- Friends who want or own it (#friend_block) ----------
+ * Each count a line over its friends: wishers a row of avatars (as the reasons' pictures), owners
+ * two columns of avatar and name; Steam's float clears go. */
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-5);
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block > .block_content_inner {
+  padding: 0;
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block p {
+  margin: 0 0 var(--se-space-3);
+  color: var(--se-text-muted);
+  font-size: var(--se-fs-base);
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block p > a {
+  color: var(--se-text-strong);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block p > a:is(:hover, :focus-visible) {
+  text-decoration: underline; /* the client's text-link hover (client/game-page/achievements.css .se-ach-view) */
+  text-underline-offset: 3px;
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block .friend_blocks_grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--se-space-2);
+  height: auto;
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block .friend_blocks_twoxtwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--se-space-2) var(--se-space-4);
+  height: auto;
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block :is(.friend_blocks_grid, .friend_blocks_twoxtwo) > div:not([class]) {
+  display: none;
+}
+
+/* !important: Steam's friend tile sets a bitmap frame (iconholder_*.jpg, styles_storev5.css) as
+   background and floats it */
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block .friend_block_holder {
+  display: flex;
+  float: none;
+  align-items: center;
+  gap: var(--se-space-3);
+  width: auto;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  padding: 0 0 0 var(--se-space-1); /* the ring, 4px out of the avatar */
+  background: none !important;
+  text-decoration: none;
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block .friend_blocks_grid > .friend_block_holder {
+  justify-content: center;
+  width: 40px;
+  padding: 0;
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block .friend_name {
+  position: static;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--se-text);
+  font-size: var(--se-fs-base);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block .friend_status_online .friend_name {
+  color: var(--se-online);
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block .friend_status_in-game .friend_name {
+  color: var(--se-running);
+}
+
+html.se-store-app .page_content > .rightcol.game_meta_data > #friend_block .friend_info:empty {
+  display: none;
 }

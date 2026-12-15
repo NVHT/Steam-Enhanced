@@ -5,9 +5,9 @@
 
 /* ---------- Steam's buttons as the hero's action bar ----------
  * One glass bar the page column wide along the hero's foot (app/summary.css places it):
- * Wishlist, Follow and Ignore at its start in one look, each menu arrow joined to its button;
- * at its end View Your Queue as a quiet link, then Buy, the one primary action, like a
- * checkout. Steam's own order is kept in the markup (its menus place themselves from it);
+ * Wishlist, Follow and Ignore at its start in one look, each menu arrow joined to its button,
+ * then View Your Queue in gold (as Next in Queue), then Buy, the one primary action, like a
+ * checkout; all one group, centred. Steam's own order is kept in the markup (its menus place themselves from it);
  * `order` sets the bar's.
  */
 
@@ -18,12 +18,13 @@ html.se-app-summary-on #queueActionsCtn {
   display: flex !important;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: var(--se-space-2);
   box-sizing: border-box;
-  width: 100% !important;
+  width: fit-content !important; /* the glass hugs its buttons, centred in the column */
+  max-width: 100%;
   height: auto !important;
-  margin: 0 !important;
+  margin: 0 auto !important;
   position: relative;
   isolation: isolate; /* its glass (::before) stays under its buttons */
   padding: var(--se-space-3) !important;
@@ -45,17 +46,11 @@ html.se-app-summary-on #queueActionsCtn::before {
   pointer-events: none;
 }
 
-/* The bar's end, after a spacer that takes the free room: View Your Queue or, in a discovery
-   queue, Next in Queue (both in the bar), then Buy. */
-html.se-app-summary-on #queueActionsCtn::after {
-  content: "";
-  order: 1;
-  flex: 1 1 0;
-}
-
+/* One group in the bar's middle: View Your Queue or, in a discovery queue, Next in Queue (both in
+   the bar) right after Ignore, then Buy. */
 html.se-app-summary-on #queueActionsCtn > .right,
 html.se-app-summary-on #queueActionsCtn > .next_in_queue_area {
-  order: 2;
+  order: 1;
 }
 
 html.se-app-summary-on #queueActionsCtn > .se-app-buy {
@@ -219,17 +214,18 @@ html.se-app-summary-on #queueActionsCtn #ignoreBtn .queue_btn_active:hover {
   background: color-mix(in srgb, var(--se-danger) 24%, var(--se-bg)) !important;
 }
 
-/* View Your Queue: a quiet link at the bar's far end, an arrow after it. */
+/* View Your Queue: Next in Queue's gold button (below), an arrow after it. */
 /* !important: another rule in this file sets background, color with !important */
 html.se-app-summary-on #queueActionsCtn a.btnv6_blue_hoverfade.right {
-  background: none !important;
-  color: var(--se-text-muted) !important;
+  background: color-mix(in srgb, var(--se-gold) 18%, var(--se-glass-btn)) !important;
+  backdrop-filter: var(--se-blur-chip);
+  color: var(--se-gold) !important;
 }
 
 /* !important: another rule in this file sets background, color with !important */
 html.se-app-summary-on #queueActionsCtn a.btnv6_blue_hoverfade.right:hover {
-  background: none !important;
-  color: var(--se-text) !important;
+  background: color-mix(in srgb, var(--se-gold) 28%, var(--se-glass-btn)) !important;
+  color: var(--se-gold) !important;
 }
 
 html.se-app-summary-on #queueActionsCtn a.btnv6_blue_hoverfade.right > span::after {
@@ -254,8 +250,8 @@ html.se-app-summary-on #queueActionsCtn a.btnv6_blue_hoverfade.right .ico16 {
 /* ---------- In a discovery queue (.queue_ctn.in_queue) ----------
  * Steam adds a reason line ("…is in your discovery queue because it is popular" and
  * "Customize your queue"), a gold arrow "Next in Queue (11 remaining)" and a gold hint bar.
- * Here: the reason as one quiet centred line above the bar, Next in Queue as the bar's last
- * button (gold tint, chevron, the count as a small badge), the hint as a faint line below.
+ * Here: the reason as one quiet centred line above the bar, Next in Queue the button after
+ * Ignore (gold tint, chevron, the count after it), the hint as a faint line below.
  */
 html.se-app-summary-on .queue_ctn.in_queue {
   display: flex !important;
@@ -323,7 +319,7 @@ html.se-app-summary-on .queue_ctn .queue_settings_link_ctn.queue_reason_descript
   mask: var(--se-icon-sliders) center / contain no-repeat;
 }
 
-/* Next in Queue: a button at the bar's end (before Buy), on one line. */
+/* Next in Queue: a button after Ignore, on one line. */
 /* !important: height, margin, padding, width can come inline from Steam's markup or scripts */
 html.se-app-summary-on .next_in_queue_area {
   float: none !important;
@@ -530,7 +526,8 @@ html.se-app-summary-on .queue_controls_description {
 }
 
 /* SteamDB's own block above the purchase boxes (a.steamdb_prices): Buy's chip carries its low and
-   its tooltip the whole line, so it's hidden; the chip still reads it and clicks it. */
+   its tooltip the whole line, so it's hidden; the chip still reads it and clicks it (app/buy.js
+   leaves it out of the Buy card's bands). */
 html.se-app-summary-on #game_area_purchase a.steamdb_prices {
   display: none;
 }

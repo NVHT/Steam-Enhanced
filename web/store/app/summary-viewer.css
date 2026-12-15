@@ -414,8 +414,7 @@ button.se-viewer__tool[aria-pressed="true"] {
 
 .se-player__btn--big::before {
   width: 26px !important;
-  height: var(--se-ctl-sm) !important;
-  margin-left: var(--se-space-1);
+  height: var(--se-ctl-sm) !important; /* no nudge: --se-icon-play already sits right of its box's centre, its weight centred */
 }
 
 .se-player__btn--big:hover {

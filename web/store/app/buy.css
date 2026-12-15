@@ -332,6 +332,19 @@ html.se-store-app:not(#se-none) #game_area_purchase[data-se-buy-card] .demo_abov
   color: var(--se-btn-color-hover);
 }
 
+/* A demo's own page: nothing to buy after its box, so its Install Demo (#freeGameBtn) is the
+   card's one primary button again (Add to Library stays secondary) */
+html.se-store-app:not(#se-none) #game_area_purchase[data-se-buy-card] .demo_above_purchase:not(:has(~ [data-se-buy-row], ~ .editions_purchase_options_container)) #freeGameBtn > a.btn_green_steamui {
+  background: var(--se-btn-primary-bg);
+  box-shadow: none;
+  color: var(--se-btn-primary-color);
+}
+
+html.se-store-app:not(#se-none) #game_area_purchase[data-se-buy-card] .demo_above_purchase:not(:has(~ [data-se-buy-row], ~ .editions_purchase_options_container)) #freeGameBtn > a.btn_green_steamui:is(:hover, :focus-visible) {
+  background: var(--se-btn-primary-bg-hover);
+  color: var(--se-btn-primary-color);
+}
+
 /* Steam's flag on a bundle you partly own ("Complete your collection!", .ds_flag.ds_completetheset,
    dynamicstore.js, put last in its wrapper, over the corner): the row's eyebrow, over its title.
    !important: Steam's .ds_flag places it absolutely (store.css). */
@@ -497,6 +510,102 @@ html.se-store-app #game_area_purchase[data-se-buy-card] [data-se-buy-extra] a {
   color: var(--se-accent) !important;
 }
 
+/* A demo's full game (Steam's React widget, under its "Check out the full game" label): its own
+   art, so the band starts at the card's edge, not past a row's art.
+   !important: the band's padding above */
+html.se-store-app #game_area_purchase[data-se-buy-card] [data-featuretarget="parentappwidget"][data-se-buy-extra] {
+  padding-left: var(--se-card-pad) !important;
+}
+
+/* Under its label: one band with it, no hairline between */
+html.se-store-app #game_area_purchase[data-se-buy-card] [data-se-buy-label] + [data-featuretarget="parentappwidget"][data-se-buy-extra] {
+  box-shadow: var(--se-buy-side);
+}
+
+html.se-store-app #game_area_purchase[data-se-buy-card] [data-se-buy-label] + [data-featuretarget="parentappwidget"][data-se-buy-extra="foot"] {
+  box-shadow: var(--se-buy-side), inset 0 -1px 0 var(--se-card-line);
+}
+
+/* Its row as one of the card's: the art at the start (a row's size), the title, then the date
+   chip and Steam's wishlist button at the end, in place of Steam's blue panel */
+html.se-store-app #game_area_purchase[data-se-buy-card] [data-featuretarget="parentappwidget"] ._68PDiTbmwNU- {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-5);
+  padding: 0;
+  background: none;
+}
+
+html.se-store-app #game_area_purchase[data-se-buy-card] [data-featuretarget="parentappwidget"] .YbN2zI-t-cU- {
+  flex: none;
+  width: var(--se-buy-art-w);
+}
+
+html.se-store-app #game_area_purchase[data-se-buy-card] [data-featuretarget="parentappwidget"] .YbN2zI-t-cU- img {
+  display: block;
+  width: 100%;
+  height: auto; /* Steam's small capsule (231:87), whole */
+  border-radius: var(--se-radius-sm);
+}
+
+html.se-store-app #game_area_purchase[data-se-buy-card] [data-featuretarget="parentappwidget"] .iFwF6Q3uLSs- {
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--se-space-4);
+  min-width: 0;
+}
+
+/* !important: Steam's link colours on the page */
+html.se-store-app #game_area_purchase[data-se-buy-card] [data-featuretarget="parentappwidget"] .nL42CwuwEAI- {
+  overflow: hidden;
+  color: var(--se-text-strong) !important;
+  font: 700 var(--se-fs-xl) / 1.25 var(--se-font);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html.se-store-app #game_area_purchase[data-se-buy-card] [data-featuretarget="parentappwidget"] .nL42CwuwEAI-:is(:hover, :focus-visible) {
+  color: var(--se-white) !important;
+  text-decoration: underline; /* the client's text-link hover (client/game-page/achievements.css .se-ach-view) */
+  text-underline-offset: 3px;
+}
+
+html.se-store-app #game_area_purchase[data-se-buy-card] [data-featuretarget="parentappwidget"] .oWqwv9OuU6E- {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--se-space-2);
+  margin: 0;
+}
+
+/* Steam's green wishlist button as the theme's button, the chip's height */
+html.se-store-app #game_area_purchase[data-se-buy-card] [data-featuretarget="parentappwidget"] .rfhpla0PGMA- {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: var(--se-price-h);
+  padding: var(--se-btn-pad);
+  border: 0;
+  border-radius: var(--se-radius-control);
+  background: var(--se-btn-bg);
+  box-shadow: var(--se-btn-edge);
+  color: var(--se-btn-color);
+  font: var(--se-btn-font);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--se-dur), color var(--se-dur);
+}
+
+html.se-store-app #game_area_purchase[data-se-buy-card] [data-featuretarget="parentappwidget"] .rfhpla0PGMA-:hover,
+html.se-store-app #game_area_purchase[data-se-buy-card] [data-featuretarget="parentappwidget"] .tool-tip-source:focus-visible .rfhpla0PGMA- {
+  background: var(--se-btn-bg-hover);
+  color: var(--se-btn-color-hover);
+}
+
 /* One after the last offer: the card's foot. */
 html.se-store-app #game_area_purchase[data-se-buy-card] [data-se-buy-extra="foot"] {
   margin-bottom: var(--se-space-4) !important;
@@ -525,6 +634,23 @@ html.se-store-app #game_area_purchase .game_area_comingsoon {
   box-shadow: var(--se-card-edge);
   color: var(--se-text-muted);
   overflow: hidden; /* the foot band's ground keeps the card's corners */
+}
+
+/* With an offer beside it (a demo's box): a band of the Buy card, not a card of its own; its
+   content pads itself, from the card's edge.
+   !important: the band's margin and padding (the [data-se-buy-extra] rules above) */
+html.se-store-app #game_area_purchase[data-se-buy-card] .game_area_comingsoon[data-se-buy-extra] {
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0;
+  background: var(--se-card-bg) !important;
+  box-shadow: var(--se-buy-side), inset 0 1px 0 var(--se-hairline);
+}
+
+html.se-store-app #game_area_purchase[data-se-buy-card] .game_area_comingsoon[data-se-buy-extra="foot"] {
+  margin-bottom: var(--se-space-4) !important;
+  border-radius: 0 0 var(--se-card-radius) var(--se-card-radius);
+  box-shadow: var(--se-buy-side), inset 0 1px 0 var(--se-hairline), inset 0 -1px 0 var(--se-card-line);
 }
 
 html.se-store-app #game_area_purchase .game_area_comingsoon > .content {
