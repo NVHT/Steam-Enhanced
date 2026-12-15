@@ -462,6 +462,9 @@
 .se-tst-tx {
   flex: 1;
   min-width: 0;
+  /* Title and line clear of the countdown ring's column when there are no buttons or stat (the
+     eyebrow's 280, .se-tst-ey) */
+  max-width: 280px;
   display: flex;
   flex-direction: column;
   gap: var(--se-space-half);
@@ -473,6 +476,16 @@
   text-transform: uppercase;
   color: var(--c);
   text-shadow: 0 1px 4px var(--se-black-80);
+  /*
+   * One line, running on over the buttons' or stat's column (they sit at the stage's foot) out to
+   * the countdown ring. 280 px: the stage's 408 less the tile's column (80) and the ring with its
+   * margin and a gap (48).
+   */
+  width: max-content;
+  max-width: 280px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .se-tst-tt {
@@ -618,11 +631,12 @@
   font-style: normal;
 }
 
-/* A soft dark pool right behind the stat, so it holds on any art. */
+/* A soft dark pool right behind the stat, so it holds on any art. Its top and left stay inside the
+   gap to the text column: wider, it ran under the eyebrow's end. */
 .se-tst-stat::before {
   content: "";
   position: absolute;
-  inset: -18px -22px -14px -30px;
+  inset: calc(-1 * var(--se-space-2)) -22px -14px calc(-1 * var(--se-space-3));
   z-index: var(--se-z-under);
   background: radial-gradient(closest-side, color-mix(in srgb, var(--se-bg-ink) 82%, transparent), color-mix(in srgb, var(--se-bg-ink) 50%, transparent) 60%, transparent);
   pointer-events: none;
