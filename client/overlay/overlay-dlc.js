@@ -31,7 +31,6 @@
   parts.dlc = (ns) => {
     const { button, icon, draw, kept, client, overlay } = ns;
     const openPage = (url) => run(() => overlay().AddWebPageRequest(url)); // in the overlay's browser
-    const country = () => run(() => SE.global('App').m_CurrentUser.strCountryCode) || 'US';
     const selfId = () => {
       const account = Number(run(() => ns.self().accountid)) || 0;
       return account ? String(BigInt(account) + STEAMID64_BASE) : '';
@@ -51,16 +50,17 @@
     // A page at a time (the Store answers QUERY_MAX at most) until one comes short
     const askStore = async (appid) => {
       const language = await Promise.resolve(run(() => client().Settings.GetCurrentLanguage())).catch(() => '');
+      const country = await SE.userCountry();
       const items = [];
       // At most 30 pages (3000 DLC): a Store that ignored start would otherwise be asked forever
       for (let n = 0; n < 30; n++) {
-        const page = await askPage(appid, language, items.length);
+        const page = await askPage(appid, language, country, items.length);
         items.push(...page.items);
         if (page.items.length < QUERY_MAX || items.length >= page.total) break;
       }
       return items;
     };
-    const askPage = async (appid, language, start) => {
+    const askPage = async (appid, language, country, start) => {
       const input = {
         query: {
           start,
@@ -69,7 +69,7 @@
           filters: { parent_appids: [appid], type_filters: { include_dlc: true, include_music: true, include_software: true, include_videos: true } },
         },
         // It answers nothing without a country and the Steam realm
-        context: { language: /^[a-z]+$/.test(language) ? language : 'english', country_code: country(), steam_realm: 1 },
+        context: { language: /^[a-z]+$/.test(language) ? language : 'english', country_code: country, steam_realm: 1 },
         data_request: { include_basic_info: true, include_assets: true, include_release: true },
       };
       const answer = await fetch(`${API}IStoreQueryService/Query/v1/?input_json=${encodeURIComponent(JSON.stringify(input))}`, { credentials: 'omit' });

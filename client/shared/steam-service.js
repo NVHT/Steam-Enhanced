@@ -49,4 +49,14 @@
     if (answer.GetEResult() !== EOK) throw new Error(`Steam’s ${method}: result ${answer.GetEResult()}`);
     return answer.Body().toObject();
   };
+
+  // Your Store country ('GB'), for the Store's prices in your currency: asked once, 'US' while Steam
+  // can't answer (App.m_CurrentUser has no country). A failed ask is asked again next time.
+  let country = null;
+  SE.userCountry = () => (country ||= SE.steamService('GetUserCountry', 'CUserAccount_GetUserCountry_Request', () => {})
+    .then((got) => (/^[A-Z]{2}$/i.test(got.country || '') ? got.country.toUpperCase() : Promise.reject(new Error('no country'))))
+    .catch(() => {
+      country = null;
+      return 'US';
+    }));
 })(window.__se);

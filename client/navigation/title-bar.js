@@ -289,7 +289,6 @@
     }) ||
     SE.run(() => SE.global('App').m_CurrentUser.strSteamID) ||
     null;
-  const countryCode = () => SE.run(() => SE.global('App').m_CurrentUser.strCountryCode) || 'US';
   const readDays = () => {
     try {
       const days = JSON.parse(localStorage.getItem(DAYS_KEY));
@@ -312,11 +311,12 @@
     if (!response.ok) return null;
     const items = (await response.json())?.response?.items || [];
     const ids = items.map((item) => item?.appid).filter(Number.isFinite).slice(0, WISHLIST_MAX);
+    const country = await SE.userCountry();
     let count = 0;
     for (let i = 0; i < ids.length; i += WISHLIST_BATCH) {
       const input = {
         ids: ids.slice(i, i + WISHLIST_BATCH).map((appid) => ({ appid })),
-        context: { language: 'english', country_code: countryCode() },
+        context: { language: 'english', country_code: country },
         data_request: {},
       };
       const prices = await fetch(
