@@ -1034,6 +1034,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "لا أخبار من الأنواع المفعّلة هذا الأسبوع",
  "No notifications; the chat stays quiet": "لا إشعارات؛ تبقى الدردشة هادئة",
  "No one matches": "لا أحد مطابق",
+ "No other app is playing sound": "لا يوجد تطبيق آخر يشغّل صوتًا",
  "No other friends online": "لا أصدقاء آخرين متصلين",
  "No plugins installed.": "لا توجد إضافات مثبتة.",
  "No programs found": "لم يُعثر على برامج",

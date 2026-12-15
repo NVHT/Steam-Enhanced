@@ -974,6 +974,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "이번 주 켜 둔 종류의 뉴스가 없습니다",
  "No notifications; the chat stays quiet": "알림 없음, 채팅이 조용히 유지됩니다",
  "No one matches": "일치하는 사람이 없습니다",
+ "No other app is playing sound": "소리를 재생하는 다른 앱이 없습니다",
  "No other friends online": "온라인인 다른 친구가 없습니다",
  "No plugins installed.": "설치된 플러그인이 없습니다.",
  "No programs found": "프로그램을 찾지 못했습니다",

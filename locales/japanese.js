@@ -974,6 +974,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "今週、オンにした種類のニュースはありません",
  "No notifications; the chat stays quiet": "通知なし。チャットは静かなままです",
  "No one matches": "一致する人はいません",
+ "No other app is playing sound": "音声を再生しているほかのアプリはありません",
  "No other friends online": "ほかにオンラインのフレンドはいません",
  "No plugins installed.": "プラグインがインストールされていません。",
  "No programs found": "プログラムが見つかりません",

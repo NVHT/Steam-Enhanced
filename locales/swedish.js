@@ -986,6 +986,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "Inga nyheter av de påslagna typerna den här veckan",
  "No notifications; the chat stays quiet": "Inga aviseringar; chatten förblir tyst",
  "No one matches": "Ingen matchar",
+ "No other app is playing sound": "Inga andra appar spelar upp ljud",
  "No other friends online": "Inga andra vänner online",
  "No plugins installed.": "Inga plugins installerade.",
  "No programs found": "Inga program hittades",

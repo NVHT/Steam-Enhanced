@@ -974,6 +974,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "Tuần này không có tin thuộc các loại đang bật",
  "No notifications; the chat stays quiet": "Không thông báo; cuộc trò chuyện giữ im lặng",
  "No one matches": "Không ai phù hợp",
+ "No other app is playing sound": "Không có ứng dụng nào khác đang phát âm thanh",
  "No other friends online": "Không có bạn bè nào khác trực tuyến",
  "No plugins installed.": "Chưa cài plugin nào.",
  "No programs found": "Không tìm thấy chương trình",

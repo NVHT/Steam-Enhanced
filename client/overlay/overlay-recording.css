@@ -215,6 +215,70 @@
   color: var(--se-btn-color-hover);
 }
 
+/* Select processes: the apps playing sound, each with its level and a switch */
+.se-ov-rec-sub {
+  margin: var(--se-space-2) 0 var(--se-space-1);
+  padding: 0 var(--se-space-3);
+  color: var(--se-label-color);
+  font: var(--se-label-font);
+  letter-spacing: var(--se-label-spacing);
+  text-transform: uppercase;
+}
+
+.se-ov-rec-procs {
+  display: flex;
+  flex-direction: column;
+}
+
+.se-ov-rec-proc {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-3);
+  min-height: 40px;
+  padding: 0 var(--se-space-3);
+}
+
+.se-ov-rec-proc-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--se-text);
+  font-size: var(--se-fs-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Its level, filled by scaleX as Steam tells it (overlay-recording.js paint) */
+.se-ov-rec-level {
+  flex: none;
+  width: 64px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--se-radius-xs);
+  background: var(--se-white-07);
+}
+
+.se-ov-rec-level > i {
+  display: block;
+  height: 100%;
+  background: var(--se-success);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.se-ov-rec-level:dir(rtl) > i {
+  transform-origin: right;
+}
+
+.se-ov-rec-proc[data-muted] .se-ov-rec-level > i {
+  background: var(--se-text-faint);
+}
+
+.se-ov-rec-procs > .se-ov-empty {
+  margin: 0;
+  padding: var(--se-space-2) var(--se-space-3);
+}
+
 .se-ov-rec-keys {
   display: flex;
   flex: none;

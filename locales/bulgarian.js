@@ -986,6 +986,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "Тази седмица няма новини от включените видове",
  "No notifications; the chat stays quiet": "Без известия; чатът остава тих",
  "No one matches": "Никой не съвпада",
+ "No other app is playing sound": "Няма друго приложение, което възпроизвежда звук",
  "No other friends online": "Няма други приятели на линия",
  "No plugins installed.": "Няма инсталирани плъгини.",
  "No programs found": "Не са намерени програми",

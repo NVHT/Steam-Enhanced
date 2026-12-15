@@ -8,6 +8,7 @@
  * Steam's Game Recording page leads with, in its words, written as that page writes them. A shortcut
  * is set as Steam's Set Hotkey dialog sets it: pressed into it (Escape leaves it as it was), named by
  * Steam (Settings.RenderHotkey), or unbound: Add marker, and Instant clip or Start and stop by the mode.
+ * With Select processes, the apps playing sound, each recorded or not, as Steam's page lists them.
  */
 ((SE) => {
   const parts = (window.__seOverlayCardsParts ||= {});
@@ -76,6 +77,58 @@
           : field(number, 2, bytes(kind === 'hotkey' ? hotkey(value) : utf8(value)));
     return btoa(String.fromCharCode(...body));
   };
+  // A protobuf message's fields as [number, value]: varints as numbers, fixed32 as floats, bytes as bytes
+  const fieldsOf = (bytes) => {
+    const out = [];
+    let at = 0;
+    const next = () => {
+      let n = 0;
+      let shift = 0;
+      let b;
+      do {
+        b = bytes[at++];
+        n += (b & 127) * 2 ** shift;
+        shift += 7;
+      } while (b & 128 && at < bytes.length);
+      return n;
+    };
+    while (at < bytes.length) {
+      const tag = next();
+      const wire = tag & 7;
+      const number = Math.floor(tag / 8);
+      if (wire === 0) out.push([number, next()]);
+      else if (wire === 2) {
+        const length = next();
+        out.push([number, bytes.subarray(at, at + length)]);
+        at += length;
+      } else if (wire === 5) {
+        out.push([number, new DataView(bytes.buffer, bytes.byteOffset + at, 4).getFloat32(0, true)]);
+        at += 4;
+      } else if (wire === 1) at += 8;
+      else break; // a group: none in these messages
+    }
+    return out;
+  };
+  // An audio session's fields (sp.js: sessions 1, each { id 1, name 2, is_system 3, is_muted 4, is_captured 6, recent_peak 7, is_game 8, is_steam 9, is_saved 10 })
+  const SESSION = { 1: 'id', 2: 'name', 3: 'is_system', 4: 'is_muted', 6: 'is_captured', 7: 'recent_peak', 8: 'is_game', 9: 'is_steam', 10: 'is_saved' };
+  const sessionsOf = (raw) => {
+    const bytes = ArrayBuffer.isView(raw) ? new Uint8Array(raw.buffer, raw.byteOffset, raw.byteLength)
+      : typeof raw === 'string' ? Uint8Array.from(atob(raw), (c) => c.charCodeAt(0)) : new Uint8Array(raw);
+    const text = new TextDecoder();
+    return fieldsOf(bytes).filter(([n]) => n === 1).map(([, body]) => {
+      const one = {};
+      for (const [n, value] of fieldsOf(body)) {
+        const key = SESSION[n];
+        if (key) one[key] = value instanceof Uint8Array ? text.decode(value) : key === 'recent_peak' ? value : !!value;
+      }
+      return one;
+    });
+  };
+  // Steam's page leaves out the system, the game, Steam, and a music player you haven't kept (sp.js)
+  const PLAYERS = /spotify.exe|SpotifyWidgetProvider.exe|vlc.exe|wmplayer.exe|winamp.exe|foobar2000.exe|itunes.exe/i;
+  const listed = (one) => !one.is_system && !one.is_game && !one.is_steam && (one.is_saved || !(PLAYERS.test(one.id) || PLAYERS.test(one.name)));
+  const PEAK_FULL = 0.75; // a peak this loud fills the meter, as Steam's
+
   // Steam's own word for a token, else the token's tail made readable; `%1$s` filled, its markup (<1></1>) dropped
   const steamWord = (token, fill) => {
     const word = SE.steamWord(token) ?? token.replace(/^#.*_/, '');
@@ -155,6 +208,66 @@
       return node;
     };
     const number = (n) => n.toLocaleString(window.__seI18n?.locale);
+
+    /*
+     * Select processes: the apps playing sound, each with its level and whether it's recorded, as
+     * Steam's page lists them (GameRecording.RegisterForAudioSessionsChanged, told again as the
+     * levels move: the rows are kept and only their marks and meters change)
+     */
+    const procs = el('div', 'se-ov-rec-procs');
+    const procRows = new Map(); // session id → { node, name, fill, flip, session }
+    let audioSub = null;
+    let sessions = [];
+    let painting = 0;
+    const paint = () => {
+      painting = 0;
+      const shown = sessions.filter(listed);
+      const seen = new Set();
+      for (const one of shown) {
+        seen.add(one.id);
+        let r = procRows.get(one.id);
+        if (!r) {
+          r = { node: el('div', 'se-ov-rec-proc'), name: el('span', 'se-ov-rec-proc-name'), fill: el('i') };
+          const meter = el('span', 'se-ov-rec-level');
+          meter.setAttribute('aria-hidden', 'true');
+          meter.append(r.fill);
+          r.flip = button('se-ov-switch', '', () => run(() => client().GameRecording.SetAudioSessionCaptureState(r.session.id, r.session.name, !r.session.is_captured)));
+          r.flip.setAttribute('role', 'switch');
+          r.node.append(r.name, meter, r.flip);
+          procRows.set(one.id, r);
+        }
+        r.session = one;
+        const name = one.name || steamWord('#Settings_GameRecording_AudioRecording_UnknownProcess');
+        SE.setText(r.name, name);
+        r.flip.setAttribute('aria-label', name);
+        r.flip.setAttribute('aria-checked', String(!!one.is_captured));
+        SE.attr(r.node, 'data-muted', one.is_muted ? '' : null);
+        r.fill.style.transform = `scaleX(${Math.min(1, (one.recent_peak || 0) / PEAK_FULL)})`;
+      }
+      for (const [id, r] of procRows) {
+        if (seen.has(id)) continue;
+        r.node.remove();
+        procRows.delete(id);
+      }
+      const rows = shown.map((one) => procRows.get(one.id).node);
+      if (rows.length !== procs.childElementCount || rows.some((node, i) => procs.children[i] !== node)) {
+        procs.replaceChildren(...(rows.length ? rows : [el('p', 'se-ov-empty', t('No other app is playing sound'))]));
+      }
+    };
+    const listen = (on) => {
+      if (!on) {
+        run(() => audioSub?.unregister());
+        audioSub = null;
+        cancelAnimationFrame(painting);
+        painting = 0;
+        return;
+      }
+      if (audioSub) return;
+      audioSub = run(() => client().GameRecording.RegisterForAudioSessionsChanged((raw) => {
+        sessions = run(() => sessionsOf(raw)) || [];
+        painting ||= requestAnimationFrame(paint);
+      })) || null;
+    };
 
     // What Steam's page leads with: [label, line, control(), group]; with recording off, nothing
     const rowsOf = (all) => {
@@ -256,6 +369,7 @@
       },
       closed() {
         drop();
+        listen(false);
       },
       destroy() {
         card.closed();
@@ -263,6 +377,7 @@
       draw(c, appid, gameid) {
         const all = settings();
         const mode = all.gamerecording_background_mode ?? 0;
+        listen(mode !== 0 && all.gamerecording_background_audio === 2); // the processes only while they're shown
         if (!c.modes) {
           // Built once: the tiles, what it's doing now, the settings
           c.modes = el('div', 'se-ov-rec-modes');
@@ -316,6 +431,9 @@
             if (!mine.length) return null;
             const group = el('section', 'se-ov-rec-group');
             group.append(el('h3', 'se-ov-rec-eyebrow', word()), ...mine.map(([label, line, control]) => row(label, line, control())));
+            if (id === 'audio' && all.gamerecording_background_audio === 2) {
+              group.append(el('h4', 'se-ov-rec-sub', steamWord('#Settings_GameRecording_AudioRecording_AdditionalProcesses')), procs);
+            }
             return group;
           }).filter(Boolean);
           const keys = el('section', 'se-ov-rec-group');

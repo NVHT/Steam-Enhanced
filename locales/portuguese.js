@@ -988,6 +988,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "Sem notícias dos tipos ativados esta semana",
  "No notifications; the chat stays quiet": "Sem notificações; a conversa fica em silêncio",
  "No one matches": "Ninguém corresponde",
+ "No other app is playing sound": "Nenhuma outra aplicação está a reproduzir som",
  "No other friends online": "Nenhum outro amigo online",
  "No plugins installed.": "Nenhum plugin instalado.",
  "No programs found": "Nenhum programa encontrado",

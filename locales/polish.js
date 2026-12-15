@@ -1010,6 +1010,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "Brak wiadomości włączonych rodzajów w tym tygodniu",
  "No notifications; the chat stays quiet": "Brak powiadomień; czat pozostaje cichy",
  "No one matches": "Nikt nie pasuje",
+ "No other app is playing sound": "Żadna inna aplikacja nie odtwarza dźwięku",
  "No other friends online": "Brak innych znajomych online",
  "No plugins installed.": "Brak zainstalowanych wtyczek.",
  "No programs found": "Nie znaleziono programów",

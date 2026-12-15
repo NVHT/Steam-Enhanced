@@ -1010,6 +1010,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "Tento týden žádné novinky zapnutých druhů",
  "No notifications; the chat stays quiet": "Žádná oznámení; chat zůstane tichý",
  "No one matches": "Nikdo neodpovídá",
+ "No other app is playing sound": "Žádná jiná aplikace nepřehrává zvuk",
  "No other friends online": "Žádní další přátelé nejsou online",
  "No plugins installed.": "Nejsou nainstalovány žádné pluginy.",
  "No programs found": "Nebyly nalezeny žádné programy",

@@ -998,6 +998,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "Nicio știre din tipurile activate săptămâna aceasta",
  "No notifications; the chat stays quiet": "Fără notificări; chatul rămâne liniștit",
  "No one matches": "Nimeni nu corespunde",
+ "No other app is playing sound": "Nicio altă aplicație nu redă sunet",
  "No other friends online": "Niciun alt prieten online",
  "No plugins installed.": "Niciun plugin instalat.",
  "No programs found": "Niciun program găsit",

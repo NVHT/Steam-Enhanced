@@ -986,6 +986,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "Ezen a héten nincsenek hírek a bekapcsolt típusokból",
  "No notifications; the chat stays quiet": "Nincsenek értesítések; a csevegés csendben marad",
  "No one matches": "Senki sem egyezik",
+ "No other app is playing sound": "Más alkalmazás nem játszik le hangot",
  "No other friends online": "Nincs más online barát",
  "No plugins installed.": "Nincsenek telepített bővítmények.",
  "No programs found": "Nem található program",

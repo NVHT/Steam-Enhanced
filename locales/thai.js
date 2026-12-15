@@ -974,6 +974,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "ไม่มีข่าวประเภทที่เปิดไว้ในสัปดาห์นี้",
  "No notifications; the chat stays quiet": "ไม่มีการแจ้งเตือน แชทจะเงียบ",
  "No one matches": "ไม่มีใครตรงกัน",
+ "No other app is playing sound": "ไม่มีแอปอื่นที่กำลังเล่นเสียง",
  "No other friends online": "ไม่มีเพื่อนคนอื่นออนไลน์",
  "No plugins installed.": "ไม่ได้ติดตั้งปลั๊กอิน",
  "No programs found": "ไม่พบโปรแกรม",

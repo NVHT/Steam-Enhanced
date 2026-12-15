@@ -1010,6 +1010,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "Цього тижня немає новин увімкнених типів",
  "No notifications; the chat stays quiet": "Без сповіщень; чат мовчить",
  "No one matches": "Ніхто не відповідає",
+ "No other app is playing sound": "Жоден інший застосунок не відтворює звук",
  "No other friends online": "Інших друзів у мережі немає",
  "No plugins installed.": "Не встановлено жодного плагіна.",
  "No programs found": "Програм не знайдено",

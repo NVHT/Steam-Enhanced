@@ -974,6 +974,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "Tidak ada berita dari jenis yang diaktifkan minggu ini",
  "No notifications; the chat stays quiet": "Tanpa notifikasi; obrolan tetap senyap",
  "No one matches": "Tidak ada yang cocok",
+ "No other app is playing sound": "Tidak ada aplikasi lain yang memutar suara",
  "No other friends online": "Tidak ada teman lain yang online",
  "No plugins installed.": "Tidak ada plugin terpasang.",
  "No programs found": "Tidak ada program ditemukan",

@@ -974,6 +974,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "本周没有已开启类型的新闻",
  "No notifications; the chat stays quiet": "无通知；聊天保持安静",
  "No one matches": "无人匹配",
+ "No other app is playing sound": "没有其他应用在播放声音",
  "No other friends online": "没有其他在线好友",
  "No plugins installed.": "未安装插件。",
  "No programs found": "未找到程序",

@@ -986,6 +986,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "Κανένα νέο από τα ενεργά είδη αυτή την εβδομάδα",
  "No notifications; the chat stays quiet": "Χωρίς ειδοποιήσεις· η συνομιλία μένει ήσυχη",
  "No one matches": "Κανείς δεν ταιριάζει",
+ "No other app is playing sound": "Καμία άλλη εφαρμογή δεν αναπαράγει ήχο",
  "No other friends online": "Κανένας άλλος φίλος συνδεδεμένος",
  "No plugins installed.": "Δεν έχουν εγκατασταθεί πρόσθετα.",
  "No programs found": "Δεν βρέθηκαν προγράμματα",

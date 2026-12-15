@@ -986,6 +986,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "Bu hafta açık türlerde haber yok",
  "No notifications; the chat stays quiet": "Bildirim yok; sohbet sessiz kalır",
  "No one matches": "Eşleşen kimse yok",
+ "No other app is playing sound": "Ses çalan başka uygulama yok",
  "No other friends online": "Çevrimiçi başka arkadaş yok",
  "No plugins installed.": "Yüklü eklenti yok.",
  "No programs found": "Program bulunamadı",

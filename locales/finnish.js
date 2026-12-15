@@ -986,6 +986,7 @@ window.__seI18n?.add(
  "No news of the kinds turned on this week": "Ei käytössä olevien tyyppien uutisia tällä viikolla",
  "No notifications; the chat stays quiet": "Ei ilmoituksia; keskustelu pysyy hiljaisena",
  "No one matches": "Kukaan ei vastaa hakua",
+ "No other app is playing sound": "Mikään muu sovellus ei toista ääntä",
  "No other friends online": "Ei muita ystäviä paikalla",
  "No plugins installed.": "Liitännäisiä ei ole asennettu.",
  "No programs found": "Ohjelmia ei löytynyt",
