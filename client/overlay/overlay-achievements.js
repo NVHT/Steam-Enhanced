@@ -673,11 +673,14 @@
     /*
      * Steam's own Achievements window (its card turned off; styled by overlay-browser.js): each row
      * marked with its rarity as the card's, matched by name to Steam's list (the row has no id or
-     * locked state). Steam's AchievementRow ZjLfk-Y…, AchievementIconWrapper _1DmdUWk….
+     * locked state), and so is the hover card over one. Steam's AchievementRow ZjLfk-Y…,
+     * AchievementIconWrapper _1DmdUWk…, AchievementTooltipBody qKGAkzR….
      */
     const steamWindow = (doc) => {
       const ROW = '.ZjLfk-YYYg2BeAX0wJt3k';
       const ICON = '._1DmdUWkRKPlUYGtbBrrRtx';
+      const TIP = '.qKGAkzRGZQ9oo5pqwWwPX';
+      const INFO = '._2qChhX-1VNjV6TirqRTAT6'; // the hover card's UnlockInfo
       let byName = new Map();
       let frame = 0;
       const unmark = (row) => {
@@ -701,6 +704,30 @@
           if (locked) row.dataset.seTierLocked = '';
           row.querySelector(ICON)?.append(SE.rarity.fx(tier, locked));
         }
+        // The hover card names it in a leaf of its own; its rate (UnlockInfo's last line, when it has
+        // two) reads as the game page's tip: the tier and the rate, written over Steam's words
+        for (const tip of doc.querySelectorAll(TIP)) {
+          const leaf = [...tip.querySelectorAll('*')].find((node) => !node.childElementCount && byName.has(node.textContent));
+          const a = leaf && byName.get(leaf.textContent);
+          const tier = a && SE.rarity.tierOf(pctOf(a));
+          const locked = !!a && !a.bAchieved;
+          // Its icon as the row's: the tier's sparkles and initial (the aura is the sheet's)
+          const host = tip.querySelector(ICON) || tip.querySelector('img')?.parentElement;
+          const fx = host?.querySelector(':scope > .se-ach-fx');
+          if (fx && (!tier || tip.dataset.seTier !== tier.id || ('seTierLocked' in tip.dataset) !== locked)) fx.remove();
+          if (tier && host && !host.querySelector(':scope > .se-ach-fx')) {
+            host.setAttribute('data-se-fx-host', ''); // placed over (overlay-achievements-window.css)
+            host.append(SE.rarity.fx(tier, locked));
+          }
+          SE.attr(tip, 'data-se-tier', tier?.id || null);
+          SE.attr(tip, 'data-se-tier-locked', locked ? '' : null);
+          const info = tip.querySelector(INFO);
+          const rate = info?.childElementCount > 1 ? info.lastElementChild : null;
+          if (!rate) continue;
+          const pct = a ? pctOf(a) : null;
+          const words = pct === null ? null : t('{pct}% of players', { pct: SE.rarity.fmtPct(pct) });
+          SE.attr(rate, 'data-se-rate', words && (tier ? `${tier.name} · ${words}` : words));
+        }
       };
       const soon = () => {
         frame ||= doc.defaultView.requestAnimationFrame(mark);
@@ -717,6 +744,13 @@
         seen.disconnect();
         if (frame) doc.defaultView.cancelAnimationFrame(frame);
         doc.querySelectorAll(ROW).forEach(unmark);
+        for (const tip of doc.querySelectorAll(TIP)) {
+          tip.querySelectorAll('.se-ach-fx').forEach((fx) => fx.remove());
+          tip.querySelector('[data-se-fx-host]')?.removeAttribute('data-se-fx-host');
+          tip.removeAttribute('data-se-tier');
+          tip.removeAttribute('data-se-tier-locked');
+          tip.querySelector(`${INFO} > [data-se-rate]`)?.removeAttribute('data-se-rate');
+        }
       };
     };
 
