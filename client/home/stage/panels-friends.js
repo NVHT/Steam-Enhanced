@@ -14,6 +14,9 @@
  * Its ⋯ menu turns kinds of post on and off; a right click on a row hides that friend (localStorage
  * se-home-factivity-hidden), the ⋯ menu shows them again. Not on the board until turned on in the
  * Panels menu.
+ *
+ * Last session's newest rows are kept (se-home-factivity-kept, as news-feed.js keeps What's New's) and
+ * shown at a start while the feed loads, and when it can't be read, until it has come in.
  */
 ((SE) => {
   const ns = window.__seHomeStageParts;
@@ -78,16 +81,17 @@
   const friendStore = () => SE.global('g_FriendsUIApp', (a) => a.FriendStore)?.FriendStore;
   const AWAY_STATES = new Set([3, 4]); // EPersonaState: Away, Snooze
 
-  function friendOf(steamID) {
-    const id = run(() => steamID.GetAccountID());
+  // A row's friend; a kept row's name and picture stand in until the friends list has them
+  function friendOf(row) {
+    const id = row.actor;
     const player = id ? run(() => friendStore().GetPlayer(id)) : null;
     const status = (player && run(() => SE.friendStatus(player))) || { name: '', state: 'offline', avatar: '' };
     const away = AWAY_STATES.has(run(() => player.persona.m_ePersonaState));
     return {
       id: id || 0,
-      sid: run(() => steamID.ConvertTo64BitString()) || '',
-      name: status.name || t('A friend'),
-      avatar: status.avatar,
+      sid: row.sid,
+      name: status.name || row.who?.name || t('A friend'),
+      avatar: status.avatar || row.who?.avatar || '',
       // online, away, offline; in game: ingame, or ingame-away
       state: status.state === 'ingame' && away ? 'ingame-away' : status.state,
     };
@@ -173,7 +177,7 @@
         MERGES.has(type) && last?.merges && last.actor === actor && last.apps[0] === apps[0] && last.oldest - t <= MERGE_S;
       const row = joins
         ? last
-        : { key: String(ev.unUniqueID), actor, steamID: ev.steamIDActor, apps, t, types: new Set(), ach: [], shots: [], merges: MERGES.has(type) };
+        : { key: String(ev.unUniqueID), actor, sid: run(() => ev.steamIDActor.ConvertTo64BitString()) || '', apps, t, types: new Set(), ach: [], shots: [], merges: MERGES.has(type) };
       row.types.add(type);
       row.oldest = t;
       if (type === ACHIEVEMENT) row.ach.push(...(run(() => ev.achievements) || []));
@@ -181,6 +185,48 @@
       if (!joins) rows.push(row);
     }
     return rows.slice(0, MOST);
+  }
+
+  /*
+   * The newest rows, kept in localStorage for the next start: only this account's, in this language
+   * (achievements are named in it), and the week's. Written once the feed is in, and only when they
+   * change
+   */
+  const KEPT_KEY = 'se-home-factivity-kept';
+  const KEPT_MOST = 24;
+  let keptText = run(() => localStorage.getItem(KEPT_KEY)) || '';
+  const keptRead = run(() => JSON.parse(keptText));
+  let kept = keptRead && Array.isArray(keptRead.rows) ? keptRead : { who: '', rows: [] };
+  // Whose and which language's; '' before Steam has signed in
+  const whose = () => {
+    const id = run(() => SE.global('App').m_CurrentUser.strSteamID);
+    return id ? `${id}-${run(() => SE.news.language()) ?? 0}` : '';
+  };
+
+  function keep(who, items) {
+    const rows = items.slice(0, KEPT_MOST).map(({ row, friend }) => ({
+      key: row.key, actor: row.actor, sid: row.sid, apps: row.apps, t: row.t, types: [...row.types],
+      // A name the friends list didn't have yet stays out, not saved as the stand-in
+      who: { name: friend.name === t('A friend') ? '' : friend.name, avatar: friend.avatar },
+      names: row.apps.map((id) => gameOf(id).name),
+      ach: row.ach.map(({ strName, strDescription, strImage, flAchieved }) => ({ strName, strDescription, strImage, flAchieved })),
+      shots: row.shots.map(({ preview_url, file_url, file_description, publishedfileid }) => ({ preview_url, file_url, file_description, publishedfileid })),
+    }));
+    const text = JSON.stringify({ who, rows });
+    if (text === keptText) return;
+    keptText = text;
+    kept = { who, rows };
+    try {
+      localStorage.setItem(KEPT_KEY, text);
+    } catch { /* storage refused: the next start waits for the feed */ }
+  }
+
+  // Last session's rows for a start, without the friends hidden since or the kinds turned off
+  function keptRows(who, offKinds, hidden, since) {
+    if (!who || kept.who !== who) return [];
+    return kept.rows
+      .filter((row) => row.t >= since && !hidden.has(row.actor) && row.types.some((type) => !offKinds.includes(KIND[type])))
+      .map((row) => ({ ...row, types: new Set(row.types) }));
   }
 
   // The longest the panel waits on Steam's feed (no store, or a fetch that never answers): then it says so
@@ -210,11 +256,16 @@
       }
     }
     events.sort((a, b) => b.t - a.t);
-    const rows = mergeRows(events);
+    const who = whose();
+    const settled = Boolean(model && fetched);
+    let rows = mergeRows(events);
+    const waiting = !rows.length && !settled;
+    if (waiting) rows = keptRows(who, offKinds, hidden, since);
     requestGames(rows.flatMap((row) => row.apps).filter((id) => !appOf(id)));
-    const waiting = !rows.length && !(model && fetched);
+    const items = rows.map(rowItem);
+    if (settled && who) keep(who, items);
     const loading = waiting && performance.now() - firstRead < WAIT_MS;
-    return Object.assign(cache, { at: performance.now(), off, rows, items: rows.map(rowItem), loading, failed: waiting && !loading });
+    return Object.assign(cache, { at: performance.now(), off, rows, items, loading, failed: waiting && !loading });
   }
 
   function refresh() {
@@ -263,8 +314,9 @@
   const ageOf = (time) => SE.ago(time, { bare: true });
 
   function rowItem(row) {
-    const friend = friendOf(row.steamID);
+    const friend = friendOf(row);
     const game = gameOf(row.apps[0]);
+    game.name ||= row.names?.[0] || '';
     const shot = row.shots[0]?.preview_url;
     const urls = shot ? [shot, ...game.art] : game.art;
     const card = row.ach.length ? 'ach' : shot ? 'shot' : 'game';
@@ -339,8 +391,9 @@
   // A friend's other games: their wishlist or new games past the first
   function moreCard(row) {
     const others = row.apps.slice(1);
-    const list = others.slice(0, CARD_MOST).map((id) => {
+    const list = others.slice(0, CARD_MOST).map((id, n) => {
       const game = gameOf(id);
+      game.name ||= row.names?.[n + 1] || '';
       return (
         `<div class="se-hs-fcard-row"><span class="se-hs-fpic">${game.art.length ? imgTag(game.art, 'se-hs-fart') : ''}</span>` +
         `<span class="se-hs-fcard-text"><b>${esc(game.name || t('A game'))}</b></span></div>`
