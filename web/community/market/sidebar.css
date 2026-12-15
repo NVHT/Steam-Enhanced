@@ -355,6 +355,26 @@ html.se-community-market:not(#se-none) #moreInfo a:hover {
   }
 }
 
+/* Steam's page width (options/web/width-steam.css) is never wider than that: the same, on any screen */
+@container style(--se-page-max: 1200px) {
+  html.se-community-market:not(#se-none) #BG_top {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "stats"
+      "wallet";
+  }
+
+  html.se-community-market:not(#se-none) #BG_top .user_info {
+    justify-self: start;
+  }
+
+  html.se-community-market {
+    --se-mkt-qty-w: 96px;
+    --se-mkt-price-w: 108px;
+  }
+}
+
 @media (max-width: 910px) {
   html.se-community-market .se-mkt-art {
     display: none;

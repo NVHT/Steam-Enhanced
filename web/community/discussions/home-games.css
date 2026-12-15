@@ -509,6 +509,13 @@ html.se-community-discussions-home .discussions_recentlyplayed.unread a::before 
   }
 }
 
+/* Steam's page width (options/web/width-steam.css) is never wider than that: the same, on any screen */
+@container style(--se-page-max: 1200px) {
+  html.se-community-discussions-home .discussion_tab_content_area {
+    grid-template-columns: repeat(min(2, var(--se-dsc-recent, 2)), minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1100px) {
   html.se-community-discussions-home #game_results_area {
     grid-template-columns: minmax(0, 1fr);

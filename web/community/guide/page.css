@@ -108,6 +108,16 @@ html.se-community-sharedfile .sharedfiles_item_page_header + .breadcrumbs .bread
         "main index";
     }
   }
+
+  /* Steam's page width (options/web/width-steam.css) is never wider than that: the same, on any screen */
+  @container style(--se-page-max: 1200px) {
+    html.se-community-sharedfile #ig_bottom:has(> .guideTop) {
+      grid-template-columns: minmax(0, 1fr) var(--se-side-col);
+      grid-template-areas:
+        "top  side"
+        "main index";
+    }
+  }
 }
 
 /* ---------- Title card ---------- */

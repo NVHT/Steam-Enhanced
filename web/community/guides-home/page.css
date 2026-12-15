@@ -41,19 +41,22 @@ html.se-community-guides-home body {
   background-image: none !important;
 }
 
-/* Wide windows: the three sections side by side, the hero and the footer across all three */
+/* Wide windows: the three sections side by side, the hero and the footer across all three (not
+   at Steam's page width, options/web/width-steam.css, which has no room for them on any screen) */
 @media (min-width: 1280px) {
-  html.se-community-guides-home .main_content {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  @container not style(--se-page-max: 1200px) {
+    html.se-community-guides-home .main_content {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 
-  html.se-community-guides-home .main_content > .page_top,
-  html.se-community-guides-home .main_content > .page_footer {
-    grid-column: 1 / -1;
-  }
+    html.se-community-guides-home .main_content > .page_top,
+    html.se-community-guides-home .main_content > .page_footer {
+      grid-column: 1 / -1;
+    }
 
-  html.se-community-guides-home .se-guides-section {
-    align-self: stretch;
+    html.se-community-guides-home .se-guides-section {
+      align-self: stretch;
+    }
   }
 }
 

@@ -33,7 +33,13 @@
     const PANEL_ATTR = 'data-se-p';
     const INNER_ATTR = 'data-se-p-in';
     const PAGE_GUTTER = 28; // shared/layout.css --se-page-gutter
-    const PAGE_MAX = 1760; // shared/layout.css --se-page-max
+    // shared/layout.css --se-page-max, as Page width sets it (options/web/width-*.css: px or vw)
+    const pageMax = () => {
+      const value = getComputedStyle(document.documentElement).getPropertyValue('--se-page-max').trim();
+      const n = parseFloat(value);
+      if (!n) return 1760;
+      return value.endsWith('vw') ? window.innerWidth * n / 100 : n;
+    };
 
     const tag = (node, role) => mark(node, ATTR, role);
 
@@ -384,7 +390,7 @@
      */
     const widenColumns = () => {
       if (!document.body) return;
-      const target = Math.min(window.innerWidth - 2 * PAGE_GUTTER, PAGE_MAX);
+      const target = Math.min(window.innerWidth - 2 * PAGE_GUTTER, pageMax());
       const found = [];
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT, {
         acceptNode(node) {

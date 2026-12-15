@@ -118,7 +118,7 @@ html.se-store-account:not(#se-none) .page_content:not(.se-none) > .two_column.ri
 html.se-store-account:not(#se-none) [data-se-account-modern="header"],
 html.se-store-account:not(#se-none) [data-se-account-modern="frame"] {
   box-sizing: border-box;
-  width: min(1760px, calc(100% - 64px)) !important;
+  width: min(var(--se-page-max), calc(100% - 64px)) !important;
   max-width: none !important;
   margin-left: auto !important;
   margin-right: auto !important;

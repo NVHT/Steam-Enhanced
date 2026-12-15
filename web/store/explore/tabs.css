@@ -323,6 +323,13 @@ html.se-store-explore:not(#se-none) :is(.home_block_footer, .bucket > h2 .right,
   }
 }
 
+/* Steam's page width (options/web/width-steam.css) is never wider than that: the same, on any screen */
+@container style(--se-page-max: 1200px) {
+  html.se-store-explore:not(#se-none) .bucket .store_horizontal_autoslider_ctn {
+    --se-explore-row-cols: 4;
+  }
+}
+
 @media (max-width: 910px) {
   html.se-store-explore:not(#se-none) [data-se-explore-feature] {
     grid-template-columns: 1fr;
