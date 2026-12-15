@@ -317,10 +317,13 @@
   const CMP_OPEN = '_2lSMTrlRCO3dEI-pM3uZt6';
   const CMP_TRIGGER = '._2gL71Yq-HzVI9oOGyWu3jH.xqG5GdDEeYauX2ots2DLl';
   const FILTER = `${PAGE} ._2gL71Yq-HzVI9oOGyWu3jH[role="combobox"]:not(.xqG5GdDEeYauX2ots2DLl)`;
-  const cmp = { row: null, group: null, trigger: null, filter: null, kids: 0, x: 0, y: 0, frame: 0, gone: [] };
-  const cmpSize = new ResizeObserver(() => {
-    cmp.frame ||= requestAnimationFrame(placeCompare);
-  });
+  const cmp = { row: null, group: null, trigger: null, filter: null, kids: 0, x: 0, y: 0, room: 0, frame: 0, gone: [] };
+  // Placed from the observer itself: it runs after the frame's layout, so its reads cost nothing
+  // (from a frame callback they paid Steam's pending layout, ~20–45 ms each on this page)
+  const cmpSize = new ResizeObserver(() => placeCompare(true));
+  const placeSoon = () => {
+    cmp.frame ||= requestAnimationFrame(() => placeCompare(false));
+  };
   function untuckCompare() {
     cmpSize.disconnect();
     if (cmp.frame) cancelAnimationFrame(cmp.frame);
@@ -331,7 +334,7 @@
       node?.style.removeProperty('--se-cmp-room');
     }
     for (const node of cmp.gone) unmark(node, 'data-se-cmp-gone');
-    Object.assign(cmp, { row: null, group: null, trigger: null, filter: null, kids: 0, x: 0, y: 0, frame: 0, gone: [] });
+    Object.assign(cmp, { row: null, group: null, trigger: null, filter: null, kids: 0, x: 0, y: 0, room: 0, frame: 0, gone: [] });
   }
   // Which boxes: from the DOM alone (no geometry), run with each pass
   function tuckCompare() {
@@ -367,20 +370,25 @@
     // the panel's own boxes is watched too, as a size change there is the only sign of the move
     // (comparing, the players' grid below the picker's row grows the box)
     for (const node of [group, trigger, filter, box, ...row.parentElement.children]) if (node !== row) cmpSize.observe(node);
-    cmp.frame ||= requestAnimationFrame(placeCompare);
+    placeSoon();
   }
   // Reads, then writes: the room its width and the group's gap, then the shift onto that room
-  function placeCompare() {
-    cmp.frame = 0;
+  function placeCompare(observed) {
+    if (!observed) cmp.frame = 0;
     const { row, group, trigger, filter } = cmp;
     if (!row?.isConnected || !trigger.isConnected) return;
     const at = trigger.getBoundingClientRect();
     const end = group.getBoundingClientRect().right;
     const spot = filter.getBoundingClientRect();
     const gap = parseFloat(getComputedStyle(group).columnGap) || 0;
+    const room = Math.ceil(at.width + gap);
+    // A new room resizes the observed group: written from the observer, that change would loop it
+    // (Chromium reports the loop as an error), so the next frame writes it
+    if (observed && room !== cmp.room) return placeSoon();
+    cmp.room = room;
     cmp.x += end - at.width - at.left;
     cmp.y += spot.top + (spot.height - at.height) / 2 - at.top;
-    SE.cssVar(group, '--se-cmp-room', `${Math.ceil(at.width + gap)}px`);
+    SE.cssVar(group, '--se-cmp-room', `${room}px`);
     SE.cssVar(row, '--se-cmp-x', `${Math.round(cmp.x)}px`);
     SE.cssVar(row, '--se-cmp-y', `${Math.round(cmp.y)}px`);
   }
