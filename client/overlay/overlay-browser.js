@@ -1,31 +1,41 @@
 /*
- * Part of the overlay's cards (overlay-cards.js): the Web Browser button keeps Steam's own window
- * (its tabs, address bar, find, zoom and pinning), given the theme's look here: its popup gets the
- * tokens, fonts, icons, focus ring and title bar (client/header/window-controls.css) and
- * overlay-browser.css, its <html> marked `data-se-web`. Steam names it `OverlayBrowser_<n>_…` (sp.js).
+ * Part of the overlay's cards (overlay-cards.js): Steam's own windows the overlay keeps, given the
+ * theme's look here: the Web Browser (its tabs, address bar, find, zoom and pinning), the Game
+ * Overview and Achievements (the bar's buttons while the theme's card is off). Each popup gets the tokens, fonts,
+ * icons, focus ring and title bar (client/header/window-controls.css), overlay-browser.css (the
+ * window's frame) and its own sheet, its <html> marked `data-se-web`. Steam names them
+ * `OverlayBrowser_<n>_…`, `GameOverview…` and `Achievements…` (sp.js).
  */
 ((SE) => {
   const parts = (window.__seOverlayCardsParts ||= {});
   const { run } = SE;
 
-  const WINDOW = 'OverlayBrowser_';
   const MARK = 'data-se-web'; // on its <html>: the theme's look applies
-  const SHEETS = /^(?:core\/(?:tokens|font|motion|icons-nav|icons-ui)\.css|client\/header\/window-controls\.css|client\/overlay\/overlay-browser\.css)$/;
+  const BASE = 'core\\/(?:tokens|font|motion|icons-nav|icons-ui)\\.css|client\\/header\\/window-controls\\.css|client\\/overlay\\/overlay-browser\\.css';
+  const WINDOWS = [ // Steam's window name's start → the sheets it gets, and what more runs there (→ its undo)
+    ['OverlayBrowser_', new RegExp(`^(?:${BASE}|compat\\/extendium\\/extendium\\.css)$`)], // Extendium's bar sits in its address bar
+    ['GameOverview', new RegExp(`^(?:${BASE}|client\\/overlay\\/overlay-game-overview\\.css)$`)],
+    ['Achievements', new RegExp(`^(?:${BASE}|client\\/shared\\/achievement-tiers\\.css|client\\/overlay\\/overlay-achievements-window\\.css)$`), (ns, doc) => ns.cards.achievements.steamWindow(doc)],
+  ];
 
-  parts.browser = () => {
+  parts.browser = (ns) => {
     const styled = new Map(); // the browser's window → undoes the look there
 
     const style = (entry) => run(() => {
       const win = entry.window;
-      if (!win || styled.has(win) || !String(entry.GetName?.() || '').startsWith(WINDOW)) return;
+      const name = String(entry.GetName?.() || '');
+      const [, sheets, more] = WINDOWS.find(([start]) => name.startsWith(start)) || [];
+      if (!win || !sheets || styled.has(win)) return;
       const doc = win.document;
-      const look = parts.styles({ sheets: SHEETS });
+      const look = parts.styles({ sheets });
       doc.head.append(...look);
       doc.documentElement.setAttribute(MARK, '');
+      const undoMore = (more && run(() => more(ns, doc))) || (() => {});
       const gone = () => styled.delete(win);
       win.addEventListener('pagehide', gone);
       styled.set(win, () => run(() => {
         win.removeEventListener('pagehide', gone);
+        undoMore();
         look.forEach((node) => node.remove());
         doc.documentElement.removeAttribute(MARK);
       }));

@@ -47,6 +47,39 @@ html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._3EcEdRFCaMHk3xQ16qirtm._1dJ6yrpvLYTTB
   color: var(--se-accent);
 }
 
+/* The pin: the theme's duotone pin over Steam's solid one (its SVG hidden, a mask drawn) */
+/* Sized as the window buttons beside it (client/header/window-controls.css) */
+html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._3EcEdRFCaMHk3xQ16qirtm {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--se-wc-size, 30px);
+  height: var(--se-wc-size, 30px);
+  padding: 0;
+}
+
+html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._3EcEdRFCaMHk3xQ16qirtm svg {
+  display: none;
+}
+
+/* The glyph and Steam's tooltip holder (title-area-icon-inner) share the one cell: two grid items
+   would stack, lifting the glyph off centre */
+html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._3EcEdRFCaMHk3xQ16qirtm > .title-area-icon-inner {
+  grid-area: 1 / 1;
+  align-self: stretch;
+  justify-self: stretch;
+}
+
+html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._3EcEdRFCaMHk3xQ16qirtm::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 16px; /* the window buttons' glyphs' */
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: var(--se-icon-pin) center / contain no-repeat;
+  mask: var(--se-icon-pin) center / contain no-repeat;
+}
+
 /* ---------- Tabs ---------- */
 
 html[data-se-web] .aqvbkhC1ejt4s8QvWA-c5 {
@@ -259,15 +292,17 @@ html[data-se-web] ._26Gmfe09NRsnF7eprTZYdY ._1W55urU2WazGofFzN0_jHB._38aijOBfijx
   color: var(--se-danger);
 }
 
-/* Typing an address: Steam's field drawn as the box's text */
-html[data-se-web] ._26Gmfe09NRsnF7eprTZYdY ._1W55urU2WazGofFzN0_jHB .DialogInput_Wrapper > input.DialogInput {
+/* Typing an address: Steam's field drawn as the box's text, not a field in the field. !important:
+   client/dialogs/dialogs.css's DialogTextInputBase skin (its fill, edge and focus ring) */
+html[data-se-web] ._26Gmfe09NRsnF7eprTZYdY ._1W55urU2WazGofFzN0_jHB .DialogInput_Wrapper > input.DialogInput:not(#se-none) {
+  min-height: 0;
   height: auto;
-  padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-  color: var(--se-search-text);
-  font: var(--se-search-font);
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--se-search-text) !important;
+  font: var(--se-search-font) !important;
   outline: none; /* the box has the ring */
 }
 
@@ -293,4 +328,94 @@ html[data-se-web] ._22LPPg9PMLlPRAP1u7N5mb {
   margin: 0 var(--se-space-3) var(--se-space-3);
   border-radius: var(--se-radius-md);
   background: var(--se-surface);
+}
+
+/* ---------- Steam's design system ---------- */
+
+/*
+ * Newer windows (Achievements) are built from Steam's design system: its Box, Flex, Text and
+ * Heading read colour scales Steam sets inline on the window's root (data-dull-color,
+ * data-accent-color), and the body text colours resolved there. Set again on the window, the
+ * scales lead to the theme's palette: dull 1–5 grounds, 6–8 edges, 9–10 solid fills, 11–12 text; accent 1–8 its
+ * tints, 9–12 the accent itself.
+ */
+html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R {
+  --font-family: var(--se-font);
+  --radius-sm: var(--se-radius-xs);
+  --radius-md: var(--se-radius-sm);
+  --radius-lg: var(--se-radius-md);
+  --color-dull-1: var(--se-bg);
+  --color-dull-2: var(--se-surface);
+  --color-dull-3: var(--se-surface-2);
+  --color-dull-4: var(--se-hover);
+  --color-dull-5: var(--se-selected);
+  --color-dull-6: var(--se-white-07);
+  --color-dull-7: var(--se-white-10);
+  --color-dull-8: var(--se-white-14);
+  --color-dull-9: var(--se-selected); /* solid fills: a menu's chosen row, a pressed control */
+  --color-dull-10: color-mix(in srgb, var(--se-selected), #fff 8%);
+  --color-dull-11: var(--se-text-muted);
+  --color-dull-12: var(--se-text-strong);
+  --color-accent-1: color-mix(in srgb, var(--se-accent) 8%, var(--se-bg));
+  --color-accent-2: color-mix(in srgb, var(--se-accent) 12%, var(--se-bg));
+  --color-accent-3: var(--se-accent-surface);
+  --color-accent-4: color-mix(in srgb, var(--se-accent) 24%, var(--se-bg));
+  --color-accent-5: color-mix(in srgb, var(--se-accent) 30%, var(--se-bg));
+  --color-accent-6: color-mix(in srgb, var(--se-accent) 40%, var(--se-bg));
+  --color-accent-7: color-mix(in srgb, var(--se-accent) 55%, var(--se-bg));
+  --color-accent-8: color-mix(in srgb, var(--se-accent) 70%, var(--se-bg));
+  --color-accent-9: var(--se-accent);
+  --color-accent-10: var(--se-accent-hover);
+  --color-accent-11: var(--se-accent);
+  --color-accent-12: var(--se-accent-hover);
+  --color-text-body-title: var(--se-text-strong);
+  --color-text-body-subtitle: var(--se-text);
+  --color-text-body-body: var(--se-text);
+  --color-text-body-description: var(--se-text-muted);
+  --color-text-body-note: var(--se-text-faint);
+  --color-rare: var(--se-gold);
+}
+
+/*
+ * Its toggle (Toggle Root _3i_h6xY…, Track wCPKWvw…, Handle _14qr0P2…; aria-checked on it or around it, as sp.css reads it):
+ * the overlay's switch (overlay-cards.css .se-ov-switch), its track on the field, the accent sliding
+ * in under a smaller knob, in place of Steam's white knob, bouncing ease and white hover ring
+ */
+html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._3i_h6xYLxqWT-wquwrB4P8 {
+  --track-width: var(--se-switch-w);
+  --track-height: var(--se-switch-h);
+  --toggle-transition: transform var(--se-dur) var(--se-ease), background-color var(--se-dur) var(--se-ease);
+}
+
+html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._3i_h6xYLxqWT-wquwrB4P8:is(:hover, :focus) {
+  outline: none;
+}
+
+html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._3i_h6xYLxqWT-wquwrB4P8:focus-visible {
+  outline: var(--se-focus-outline);
+  outline-offset: var(--se-focus-offset);
+}
+
+html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._3i_h6xYLxqWT-wquwrB4P8 .wCPKWvwCOuo-4mHzhEcBW {
+  background: var(--se-field);
+  box-shadow: var(--se-edge);
+}
+
+html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._3i_h6xYLxqWT-wquwrB4P8 .wCPKWvwCOuo-4mHzhEcBW::before {
+  background: var(--se-accent);
+  transition: transform var(--se-dur) var(--se-ease);
+}
+
+html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._3i_h6xYLxqWT-wquwrB4P8 ._14qr0P2xMoRiEbcekixcZh {
+  position: relative;
+  width: var(--se-switch-knob);
+  height: var(--se-switch-knob);
+  margin: calc((var(--se-switch-h) - var(--se-switch-knob)) / 2);
+  background: var(--se-text-muted);
+}
+
+html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R [aria-checked="true"] ._3i_h6xYLxqWT-wquwrB4P8 ._14qr0P2xMoRiEbcekixcZh,
+html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._3i_h6xYLxqWT-wquwrB4P8[aria-checked="true"] ._14qr0P2xMoRiEbcekixcZh {
+  background: var(--se-bg-ink);
+  transform: translateX(calc(var(--se-switch-w) - var(--se-switch-h)));
 }

@@ -670,6 +670,56 @@
       draw(node, [game.version, tiers, Math.floor(Date.now() / 60000)], () => panelRows(game.list || []));
     };
 
+    /*
+     * Steam's own Achievements window (its card turned off; styled by overlay-browser.js): each row
+     * marked with its rarity as the card's, matched by name to Steam's list (the row has no id or
+     * locked state). Steam's AchievementRow ZjLfk-Y…, AchievementIconWrapper _1DmdUWk….
+     */
+    const steamWindow = (doc) => {
+      const ROW = '.ZjLfk-YYYg2BeAX0wJt3k';
+      const ICON = '._1DmdUWkRKPlUYGtbBrrRtx';
+      let byName = new Map();
+      let frame = 0;
+      const unmark = (row) => {
+        delete row.dataset.seTier;
+        delete row.dataset.seTierLocked;
+        row.querySelector(`${ICON} > .se-ach-fx`)?.remove();
+      };
+      const mark = () => {
+        frame = 0;
+        for (const row of doc.querySelectorAll(ROW)) {
+          const a = byName.get(row.querySelector('h1')?.textContent || '');
+          const tier = a && SE.rarity.tierOf(pctOf(a));
+          if (!tier) {
+            if (row.dataset.seTier) unmark(row);
+            continue;
+          }
+          const locked = !a.bAchieved;
+          if (row.dataset.seTier === tier.id && ('seTierLocked' in row.dataset) === locked) continue;
+          unmark(row);
+          row.dataset.seTier = tier.id;
+          if (locked) row.dataset.seTierLocked = '';
+          row.querySelector(ICON)?.append(SE.rarity.fx(tier, locked));
+        }
+      };
+      const soon = () => {
+        frame ||= doc.defaultView.requestAnimationFrame(mark);
+      };
+      const appid = Number(run(() => overlay().appid)) || 0;
+      Promise.resolve(game.appid === appid && game.list ? game.list : load(appid)).then((list) => {
+        byName = new Map(list.map((a) => [a.strName, a]));
+        soon();
+      }, (err) => SE.debug.note(err, 'achievements'));
+      // Its own window, which runs no theme script (no SE.watch): its list draws rows as it scrolls
+      const seen = new doc.defaultView.MutationObserver(soon);
+      seen.observe(doc.body, { childList: true, subtree: true });
+      return () => {
+        seen.disconnect();
+        if (frame) doc.defaultView.cancelAnimationFrame(frame);
+        doc.querySelectorAll(ROW).forEach(unmark);
+      };
+    };
+
     // When Steam tells of an unlock or progress, the card open or not
     const unlocks = run(() => client().Apps.RegisterForAchievementChanges(refresh));
 
@@ -688,6 +738,7 @@
         letGo = () => {};
       },
       keep: keepPanel,
+      steamWindow,
       destroy() {
         card.closed();
         own.close();
