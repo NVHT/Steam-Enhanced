@@ -58,6 +58,7 @@
   animation: none;
 }
 
+.se-tst-layer[data-instant],
 .se-tst-layer[data-instant] .se-tst-tile,
 .se-tst-layer[data-instant] .se-tst-tx > *,
 .se-tst-layer[data-instant] .se-tst-rt,

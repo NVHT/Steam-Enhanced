@@ -366,12 +366,11 @@
   --se-dur-mid: .2s;
   --se-dur-slow: .25s;
   --se-dur-relaxed: .3s; /* a row or card settling (lists, toasts) */
-  --se-dur-settle: .35s; /* a view fading in or folding away (a toast's stage closing) */
+  --se-dur-settle: .35s; /* a view fading in or folding away */
   --se-dur-long: .4s;
   --se-dur-rise: .45s; /* lines rising into place (a toast's content) */
   --se-dur-slower: .5s;
   --se-dur-enter: .55s; /* a panel rising onto the screen (a toast's tray) */
-  --se-dur-reveal: .6s; /* art unveiled (a toast's stage opening like a letterbox) */
   --se-dur-crossfade: .8s; /* one picture fading into the next (a spotlight's art) */
   --se-press-scale: .97; /* a pressed control (:active), the same everywhere */
   --se-dur-ambient: 1.2s; /* slow art drift (the age check's backdrop settling in) */
