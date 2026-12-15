@@ -4,9 +4,9 @@
  * (overlay-media.js), Friends (overlay-friends.js), Controller (overlay-controller.js) and Game
  * Recording (overlay-recording.js, in place of its video), each while the Cards setting has it
  * (overlay-cards; off, its button opens Steam's window). Settings keeps Steam's window; Web
- * Browser too, given the theme's look (overlay-browser.js). Two can be open together, side by side
- * in the toolbar's order. Game Overview and Media each open as one
- * card as wide as the bar, in their place. Guides and Discussions read the Community
+ * Browser too, given the theme's look (overlay-browser.js). Two show side by side, in the toolbar's
+ * order; more go on pages turned over the cards, and Minimize all folds them into chips over the bar.
+ * Game Overview and Media each take a page alone, as wide as the bar. Guides and Discussions read the Community
  * through the companion plugin: without it their buttons open Steam's own windows, as without the
  * theme. Every card is drawn here, a field of theirs given the keys by a window of our own
  * (overlay-keys.js); a note is written in a window of our own over its card (overlay-window.js,
@@ -26,7 +26,7 @@
   const OURS = '.se-ov-cards';
   const TICK_MS = 1000;
   const RELOAD_MS = 30000; // an open card asks Steam again this often
-  const OPEN_MAX = 2; // cards side by side over the bar: a third would squeeze them all
+  const PER_PAGE = 2; // cards side by side over the bar: a third goes to a page of its own
   const CLOSED = 0; // Steam's EWindowVisibility
   const SHOWN = 1;
   const FRIENDS = 'FriendsList';
@@ -271,8 +271,74 @@
     return !Array.isArray(on) || on.includes(CARD_KEYS.get(def));
   };
   const TALL = [notes, clock, achievements, guides, discussions, workshop, dlc, media, friends, controller, recording]; // as tall as the room over the bar
-  const open = new Map(); // card → { node, body, count, data, at }
+  const open = new Map(); // card → { node, body, count, data, at }, in the order they were opened
   let host = null; // the cards' row, there while the toolbar is
+
+  /*
+   * Pages: two cards to a page, Game Overview and Media each alone on one. A card goes to the first
+   * page with room, else starts a new one, so a closed card's place is the next one's. Cards off the
+   * page showing, or all of them minimized, are kept as they are, out of the page (an editor or key
+   * window following one sees it gone), and drawn again when they come back.
+   */
+  let at = 0; // the page showing
+  let minimized = false; // Minimize all: each card a chip over the bar
+  const pagesOf = () => {
+    const pages = [];
+    for (const def of open.keys()) {
+      const room = !def.alone && pages.find((page) => !page[0].alone && page.length < PER_PAGE);
+      if (room) room.push(def);
+      else pages.push([def]);
+    }
+    return pages.map((page) => CARDS.filter((def) => page.includes(def))); // the toolbar's order on a page
+  };
+  const turnTo = (def) => {
+    at = Math.max(0, pagesOf().findIndex((page) => page.includes(def)));
+    minimized = false;
+  };
+
+  // Over the cards: the pages and Minimize all; minimized, the chips and Restore all
+  const nav = el('div', 'se-ov-cards-nav');
+  const pager = el('div', 'se-ov-cards-pager');
+  const prev = button('se-ov-tool se-ov-cards-prev', t('Previous page'), () => {
+    at -= 1;
+    sync();
+  });
+  const next = button('se-ov-tool se-ov-cards-next', t('Next page'), () => {
+    at += 1;
+    sync();
+  });
+  prev.append(icon('chevron'));
+  next.append(icon('chevron'));
+  const pageNo = el('span', 'se-ov-cards-page');
+  pager.append(prev, pageNo, next);
+  const minimize = button('se-ov-cards-btn', '', () => {
+    minimized = true;
+    sync();
+  });
+  minimize.append(icon('minus'), el('span', null, t('Minimize all')));
+  nav.append(pager, minimize);
+  const tray = el('div', 'se-ov-cards-tray');
+  const restore = button('se-ov-cards-btn se-ov-cards-restore', '', () => {
+    minimized = false;
+    sync();
+  });
+  restore.append(icon('restore'), el('span', null, t('Restore all')));
+  let chipsOf = '';
+  const drawTray = () => {
+    const defs = CARDS.filter((def) => open.has(def));
+    const key = defs.map((def) => def.window).join();
+    if (key === chipsOf) return;
+    chipsOf = key;
+    tray.replaceChildren(...defs.map((def) => {
+      const chip = button('se-ov-cards-btn se-ov-cards-chip', '', () => {
+        turnTo(def);
+        sync();
+      });
+      chip.dataset.seOvTool = def.window; // its bar button's icon (overlay-bar.css)
+      chip.append(el('span', null, def.title));
+      return chip;
+    }), restore);
+  };
 
   // Its window's name as a class, else as overlay-bar.js marks it (Guides has no class)
   const isFor = (node, def) => node.classList.contains(def.window) || node.getAttribute('data-se-ov-tool') === def.window;
@@ -321,7 +387,16 @@
         if (!open.has(def)) place(def);
       }
     }
-    for (const def of CARDS) SE.attr(steamButton(def), 'aria-expanded', on ? String(open.has(def)) : null);
+    if (!open.size) minimized = false;
+    const pages = pagesOf();
+    at = Math.min(Math.max(at, 0), Math.max(0, pages.length - 1));
+    const shown = minimized ? [] : pages[at] || [];
+    // Lit: its card showing; marked: open on another page or minimized (overlay-bar.css)
+    for (const def of CARDS) {
+      const node = steamButton(def);
+      SE.attr(node, 'aria-expanded', on ? String(shown.includes(def)) : null);
+      SE.attr(node, 'data-se-ov-away', on && open.has(def) && !shown.includes(def) ? '' : null);
+    }
     guides.keep(on && wide.matches);
     achievements.keep(on && wide.matches);
     notes.keep(on && wide.matches);
@@ -332,9 +407,18 @@
     const video = !!ov?.timeline_expanded;
     if (document.visibilityState === 'visible') overview.visit(appid);
     host.hidden = video || !open.size;
-    SE.attr(document.documentElement, 'data-se-ov-cards', host.hidden ? null : open.has(overview) ? 'alone' : open.has(media) ? 'media' : TALL.some((def) => open.has(def)) ? 'tall' : '');
+    SE.attr(host, 'data-minimized', minimized ? '' : null);
+    if (minimized) drawTray();
+    pager.hidden = pages.length < 2;
+    prev.disabled = at === 0;
+    next.disabled = at >= pages.length - 1;
+    SE.setText(pageNo, t('{page} / {pages}', { page: (at + 1).toLocaleString(window.__seI18n?.locale), pages: pages.length.toLocaleString(window.__seI18n?.locale) }));
+    const want = minimized ? [tray] : [nav, ...shown.map((def) => open.get(def).node)];
+    if (want.length !== host.childElementCount || want.some((node, i) => host.children[i] !== node)) host.replaceChildren(...want);
+    SE.attr(document.documentElement, 'data-se-ov-cards', host.hidden || minimized ? null : shown.includes(overview) ? 'alone' : shown.includes(media) ? 'media' : TALL.some((def) => shown.includes(def)) ? 'tall' : '');
     if (host.hidden || !appid) return;
-    for (const [def, card] of open) {
+    for (const def of shown) {
+      const card = open.get(def);
       load(def, card, appid, String(ov.gameid));
       if (card.data) run(() => def.draw(card, appid, String(ov.gameid)));
     }
@@ -344,20 +428,10 @@
     open.get(def)?.node.remove();
     open.delete(def);
   };
+  // A card opened: on its page, turned to (sync puts it in the row)
   const place = (def) => {
-    for (const other of [...open.keys()]) {
-      if (!def.alone && !other.alone) continue;
-      drop(other);
-      other.closed?.();
-    }
-    // The one opened longest ago makes way (open keeps the order they were opened in)
-    while (open.size >= OPEN_MAX) {
-      const [oldest] = open.keys();
-      drop(oldest);
-      oldest.closed?.();
-    }
     open.set(def, build(def));
-    host.replaceChildren(...CARDS.filter((one) => open.has(one)).map((one) => open.get(one).node));
+    turnTo(def);
   };
   const show = (def) => {
     place(def);
@@ -383,8 +457,12 @@
     if (companion === false && READ_BY_PLUGIN.has(def)) return; // Steam's handler opens its own window
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (open.has(def)) hide(def);
-    else show(def);
+    if (!open.has(def)) show(def);
+    else if (pressed.getAttribute('aria-expanded') === 'true') hide(def);
+    else {
+      turnTo(def); // on another page, or minimized: back to it
+      sync();
+    }
   };
 
   const mounted = SE.mount(
@@ -393,8 +471,7 @@
     () => {
       host = el('div', 'se-ov-cards');
       host.hidden = true;
-      host.append(...CARDS.filter((def) => open.has(def)).map((def) => open.get(def).node));
-      document.body.append(host);
+      document.body.append(host); // sync fills it
       sync();
       // Opening the recording's video lights the toolbar's button: the cards leave before that paints
       const lit = SE.watch(sync, { scope: TOOLBAR, attributes: ['class'], sync: true });

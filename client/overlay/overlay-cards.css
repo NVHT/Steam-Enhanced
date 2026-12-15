@@ -43,6 +43,126 @@
   }
 }
 
+/* ---------- Pages and Minimize all (overlay-cards.js) ---------- */
+
+@media (min-width: 1240px) {
+  /* Over the cards, at their end */
+  .se-ov-cards-nav {
+    position: absolute;
+    inset-inline-end: 0;
+    bottom: calc(100% + var(--se-space-2));
+    display: flex;
+    gap: var(--se-space-2);
+    pointer-events: auto;
+  }
+
+  .se-ov-cards-pager {
+    display: flex;
+    align-items: center;
+    border-radius: var(--se-radius-control);
+    background: var(--se-bg);
+    box-shadow: var(--se-edge), var(--se-shadow-md);
+  }
+
+  .se-ov-cards-pager[hidden] {
+    display: none;
+  }
+
+  .se-ov-cards-page {
+    min-width: 40px;
+    color: var(--se-text-muted);
+    font-size: var(--se-fs-sm);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .se-ov-cards-prev .se-ov-icon {
+    rotate: 90deg;
+  }
+
+  .se-ov-cards-next .se-ov-icon,
+  .se-ov-cards-prev:dir(rtl) .se-ov-icon {
+    rotate: -90deg;
+  }
+
+  .se-ov-cards-next:dir(rtl) .se-ov-icon {
+    rotate: 90deg;
+  }
+
+  /* Minimize all, the chips and Restore all: one look */
+  .se-ov-cards-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--se-space-2);
+    height: var(--se-hit);
+    padding: 0 var(--se-space-3);
+    border: 0;
+    border-radius: var(--se-radius-control);
+    background: var(--se-bg);
+    box-shadow: var(--se-edge), var(--se-shadow-md);
+    color: var(--se-text);
+    font: 600 var(--se-fs-sm)/16px var(--se-font);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .se-ov-cards-btn:hover {
+    --se-text-faint: var(--se-text-muted);
+    --se-label-color: var(--se-text-muted);
+    --se-offline: var(--se-text-muted);
+    background: var(--se-hover);
+    color: var(--se-text-strong);
+  }
+
+  .se-ov-cards-btn .se-ov-icon {
+    width: var(--se-icon-md);
+    height: var(--se-icon-md);
+  }
+
+  .se-ov-cards-btn .se-ov-icon-minus {
+    -webkit-mask-image: var(--se-icon-minus);
+    mask-image: var(--se-icon-minus);
+  }
+
+  .se-ov-cards-btn .se-ov-icon-restore {
+    -webkit-mask-image: var(--se-icon-restore);
+    mask-image: var(--se-icon-restore);
+  }
+
+  .se-ov-cards-nav .se-ov-icon-chevron {
+    -webkit-mask-image: var(--se-icon-chevron);
+    mask-image: var(--se-icon-chevron);
+  }
+
+  /* A chip: its bar button's icon (--se-ov-tool, overlay-bar.css) */
+  .se-ov-cards-chip::before {
+    content: "";
+    flex: none;
+    width: var(--se-icon-md);
+    height: var(--se-icon-md);
+    background: currentColor;
+    -webkit-mask: var(--se-ov-tool) center / contain no-repeat;
+    mask: var(--se-ov-tool) center / contain no-repeat;
+  }
+
+  /* Minimized: the chips' row alone, at the cards' foot */
+  html[data-se-ov] .se-ov-cards[data-minimized]:not([hidden]) {
+    height: auto;
+  }
+
+  .se-ov-cards-tray {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--se-space-2);
+    width: 100%;
+    pointer-events: auto;
+  }
+
+  .se-ov-cards-restore {
+    margin-inline-start: auto;
+  }
+}
+
 /* ---------- A card ---------- */
 
 .se-ov-card {

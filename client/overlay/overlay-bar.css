@@ -89,6 +89,12 @@
     --se-offline: var(--se-text-muted);
   }
 
+  /* Its card open on another page, or minimized (overlay-cards.js): the accent without the fill.
+     !important: as the lit rule above, over Steam's button colours */
+  html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button._3ZLaTxSHxeGcoKlIy_-Z0L[data-se-ov-away]:not(#se-none) {
+    color: var(--se-accent) !important;
+  }
+
   html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button._3ZLaTxSHxeGcoKlIy_-Z0L:not(#se-none):disabled {
     color: var(--se-white-25) !important;
   }
