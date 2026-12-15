@@ -224,7 +224,7 @@ html.se-store:not(#se-none) .IX0d42JL3W4- .JEr1QdMWTjI- {
   position: static !important;
   width: 100% !important;
   height: auto !important;
-  aspect-ratio: 460 / 215;
+  aspect-ratio: 616 / 353; /* Steam's main capsule, shown whole: a header's 460:215 cut its top and bottom off */
   margin: 0 !important;
   border-radius: var(--se-radius-lg);
   object-fit: cover;
@@ -429,6 +429,12 @@ html.se-store:not(#se-none) .IX0d42JL3W4- .AuwabCf8Jt8- > [data-se-sale-act="mai
 
 html.se-store:not(#se-none) .IX0d42JL3W4- .AuwabCf8Jt8- > [data-se-sale-act="main"]:active {
   transform: scale(var(--se-press-scale));
+}
+
+/* Steam's empty slot in the row (a demo has no price to put there): no button for nothing; one
+   filled later shows. !important: the base rule above sets display with !important */
+html.se-store:not(#se-none) .IX0d42JL3W4- .AuwabCf8Jt8- > [data-se-sale-act="main"]:empty {
+  display: none !important;
 }
 
 /* !important: the theme's shared rules (web/store/shared/ui.css) set background, border-radius,

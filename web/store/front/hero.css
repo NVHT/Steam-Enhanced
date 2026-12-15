@@ -549,15 +549,17 @@ html.se-cinema-on.se-takeover .has_takeover .home_page_gutter {
   --se-price-size: var(--se-fs-lg);
   --se-price-was-size: var(--se-fs-xs);
   grid-column: buy;
-  /* Price and button as two equal boxes (each as wide as the wider one), then the heart. */
+  /* Price and button as two equal boxes (each as wide as the wider one), then the heart. Never
+     under their content: the chip's shared min-width: 0 let a tight bar squeeze it, its badge and
+     currency then spilling out of both sides. */
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: minmax(max-content, 1fr) minmax(max-content, 1fr) auto;
   align-items: center;
   gap: var(--se-space-3);
 }
 
 .se-cinema__buy:has(> .se-cinema__price[hidden]) {
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(max-content, 1fr) auto;
 }
 
 .se-cinema__price {

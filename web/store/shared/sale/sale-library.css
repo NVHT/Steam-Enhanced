@@ -217,14 +217,14 @@ html.se-store:not(#se-none) .UYfcYZDtfbs- .raYV6Y-MQ7I- {
  *   Title                                   (the wishlist star in the corner)
  *   [tags ...]
  *   Description, the row's width
- *   DEC 6, 2026                                  [price]
+ *   DEC 6, 2026  [Mixed · 75 reviews]            [price]
  *
  * !important: padding can come inline from Steam's markup or scripts
  */
 html.se-store:not(#se-none) .UYfcYZDtfbs- .-Rv33oXsbT0- {
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-rows: auto;
-  grid-template-areas: "title title" "tags tags" "desc desc" "date price";
+  grid-template-areas: "title title title" "tags tags tags" "desc desc desc" "date review price";
   align-content: start;
   gap: var(--se-space-2) var(--se-space-4);
   padding: var(--se-space-4) var(--se-space-5) !important;
@@ -249,6 +249,14 @@ html.se-store:not(#se-none) .UYfcYZDtfbs- .-Rv33oXsbT0- > .sgCiKk3DUeg- {
 
 html.se-store:not(#se-none) .UYfcYZDtfbs- .-Rv33oXsbT0- > .OClIuwfiMKQ- {
   grid-area: price;
+}
+
+/* The review score beside the date (Steam's area left it alone on a row of its own) */
+html.se-store:not(#se-none) .UYfcYZDtfbs- .-Rv33oXsbT0- > .BZ9dZKOmXqE- {
+  grid-area: review;
+  align-self: center;
+  justify-self: start;
+  margin: 0;
 }
 
 /* Steam's empty review slot (.BZ9dZKOmXqE-) where a game has none */
@@ -303,6 +311,58 @@ html.se-store:not(#se-none) .UYfcYZDtfbs- .OClIuwfiMKQ- {
   display: flex;
   justify-content: flex-end;
   align-items: flex-end;
+}
+
+/* A demo's row: Install Demo (._8xhMURZRDBY-, Steam's grey block) as the theme's primary button,
+   as tall as the price chip beside it, the chip first */
+html.se-store:not(#se-none) .UYfcYZDtfbs- .XPrPiD27WdE- {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: var(--se-space-2);
+}
+
+/* The chip and button keep their width: the chip's shared min-width: 0 let the row squeeze it,
+   its words running into its right edge */
+html.se-store:not(#se-none) .UYfcYZDtfbs- .XPrPiD27WdE- > * {
+  flex: none;
+}
+
+/* A demo's chip has no discount badge: its NEW caption needs no pad off one, the chip's own
+   padding is the edge.
+   !important: web/store/shared/ui-price.css sets padding with !important */
+html.se-store:not(#se-none) .UYfcYZDtfbs- .XPrPiD27WdE- > [data-se-price] > :first-child:not([data-se-price-pct]) {
+  padding-left: 0 !important;
+}
+
+/* !important: Steam's rule (chunk css .R0sGSaFdUWo-) and the theme's shared button rules
+   (web/store/shared/ui.css) set background, border, border-radius, color, font, height, padding */
+html.se-store:not(#se-none) .UYfcYZDtfbs- .XPrPiD27WdE- > ._8xhMURZRDBY- {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--se-price-h) !important;
+  margin: 0;
+  padding: 0 var(--se-space-5) !important;
+  border: 0 !important;
+  border-radius: var(--se-radius-control) !important;
+  background: var(--se-btn-primary-bg) !important;
+  box-shadow: none !important;
+  color: var(--se-btn-primary-color) !important;
+  font: var(--se-btn-font) !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--se-dur), transform var(--se-dur) var(--se-ease);
+}
+
+/* !important: the rule above sets background with !important */
+html.se-store:not(#se-none) .UYfcYZDtfbs- .XPrPiD27WdE- > ._8xhMURZRDBY-:is(:hover, :focus-visible) {
+  background: var(--se-btn-primary-bg-hover) !important;
+}
+
+html.se-store:not(#se-none) .UYfcYZDtfbs- .XPrPiD27WdE- > ._8xhMURZRDBY-:active {
+  transform: scale(var(--se-press-scale));
 }
 
 /*
