@@ -222,6 +222,41 @@
   gap: var(--se-space-1);
 }
 
+/* A shortcut's keys, pressed to set new ones: while its key window waits, it asks for them */
+.se-ov-rec-set {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-1);
+  min-height: 32px;
+  padding: 0 var(--se-space-2);
+  border: 0;
+  border-radius: var(--se-radius-control);
+  background: none;
+  cursor: pointer;
+}
+
+.se-ov-rec-set:hover {
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  background: var(--se-hover);
+}
+
+/* The page never has focus over a game: the mark stands in for :focus (overlay-keys.js) */
+.se-ov-rec-set[data-se-typing] {
+  outline: var(--se-focus-outline);
+}
+
+.se-ov-rec-set[data-se-typing] kbd {
+  display: none;
+}
+
+.se-ov-rec-set[data-se-typing]::before {
+  content: attr(data-se-wait);
+  color: var(--se-text-muted);
+  font: var(--se-fs-sm)/16px var(--se-font);
+}
+
 .se-ov-rec-keys kbd {
   min-width: 14px;
   padding: var(--se-space-half) var(--se-space-2);

@@ -5,8 +5,9 @@
  *
  * How Steam records, as three tiles (gamerecording_background_mode); what it's recording now and the
  * room its recordings take on the disk; then Video, Audio, Storage and Shortcuts two to a line: what
- * Steam's Game Recording page leads with, in its words, written as that page writes them. The
- * shortcuts are shown, set in Steam's Settings.
+ * Steam's Game Recording page leads with, in its words, written as that page writes them. A shortcut
+ * is set as Steam's Set Hotkey dialog sets it: pressed into it (Escape leaves it as it was), named by
+ * Steam (Settings.RenderHotkey), or unbound: Add marker, and Instant clip or Start and stop by the mode.
  */
 ((SE) => {
   const parts = (window.__seOverlayCardsParts ||= {});
@@ -25,6 +26,7 @@
   const FPS = [60, 30];
   const CLIP_SECONDS = [10, 20, 30, 45, 60, 120, 300];
   const AUDIO = ['GameOnly', 'AllSystem', 'SelectProcesses']; // gamerecording_background_audio 0–2
+  const MODIFIERS = new Set(['Shift', 'Control', 'Alt', 'Meta']); // held for the key a shortcut takes
 
   /* ---------- Writing Steam's settings ---------- */
 
@@ -41,6 +43,9 @@
     gamerecording_background_audio: [18213, 'int'],
     gamerecording_automatic_gain_control: [18227, 'bool'],
     gamerecording_force_mic_mono: [18226, 'bool'],
+    gamerecording_background_mk: [18207, 'hotkey'],
+    gamerecording_background_tg: [18208, 'hotkey'],
+    gamerecording_hotkey_ic: [18215, 'hotkey'],
   };
   // Steam's SetSetting takes one CMsgClientSettings field, protobuf-encoded, in base64
   const varint = (n) => {
@@ -55,13 +60,20 @@
   };
   const field = (number, wire, payload) => [...varint(number * 8 + wire), ...payload];
   const float32 = (value) => [...new Uint8Array(new Float32Array([value]).buffer)]; // little-endian, as protobuf's fixed32
+  const utf8 = (text) => [...new TextEncoder().encode(text || '')];
+  const bytes = (payload) => [...varint(payload.length), ...payload];
+  // CMsgHotkey: key_code 1, alt 2, shift 3, ctrl 4, meta 5, display_name 6 (sp.js)
+  const hotkey = (key) => [
+    ...field(1, 0, varint(key.key_code)),
+    ...['alt_key', 'shift_key', 'ctrl_key', 'meta_key'].flatMap((name, i) => field(i + 2, 0, [key[name] ? 1 : 0])),
+    ...field(6, 2, bytes(utf8(key.display_name))),
+  ];
   const encode = (name, value) => {
     const [number, kind] = FIELDS[name];
-    const text = kind === 'string' && [...new TextEncoder().encode(value)];
     const body = kind === 'bool' ? field(number, 0, [value ? 1 : 0])
       : kind === 'int' ? field(number, 0, varint(value))
         : kind === 'float' ? field(number, 5, float32(value))
-          : field(number, 2, [...varint(text.length), ...text]);
+          : field(number, 2, bytes(kind === 'hotkey' ? hotkey(value) : utf8(value)));
     return btoa(String.fromCharCode(...body));
   };
   // Steam's own word for a token, else the token's tail made readable; `%1$s` filled, its markup (<1></1>) dropped
@@ -87,6 +99,7 @@
       return node;
     };
     const pickers = []; // made for this draw, let go at the next
+    const recorders = []; // the shortcuts' key windows (overlay-keys.js), let go at the next draw too
     const picker = (items, current, name) => {
       const one = parts.choice(ns, '', (value) => write(name, value));
       one.set(items, current);
@@ -95,6 +108,7 @@
     };
     const drop = () => {
       for (const one of pickers.splice(0)) one.drop();
+      for (const done of recorders.splice(0)) done();
     };
     const folder = (path) => {
       const change = button('se-ov-rec-btn', '', async () => {
@@ -106,10 +120,38 @@
       change.textContent = steamWord('#Settings_InGame_ChangeFolder');
       return change;
     };
-    const keysOf = (key) => {
+    /*
+     * A shortcut (`name`, a CMsgHotkey setting) as its keys: pressed, it waits for new ones in a key
+     * window of our own (this page never gets the keys), as Steam's Set Hotkey dialog does: the
+     * modifiers wait for their key, Escape leaves it as it was. Unbind beside it while it's bound
+     */
+    const keysOf = (key, name, label) => {
       const node = el('span', 'se-ov-rec-keys');
-      const name = key?.key_code ? key.display_name || '' : steamWord('#Settings_Hotkey_Modal_NotBound');
-      node.append(...name.split(/\s*\+\s*/).map((part) => el('kbd', null, part)));
+      const set = button('se-ov-rec-set', t('Set the shortcut for {name}', { name: label }), null);
+      set.dataset.seWait = t('Press the keys');
+      const shown = key?.key_code ? key.display_name || '' : steamWord('#Settings_Hotkey_Modal_NotBound');
+      set.append(...shown.split(/\s*\+\s*/).map((part) => el('kbd', null, part)));
+      set.addEventListener('se-keys', (event) => {
+        const { key: pressed, keyCode, shift, ctrl, alt, meta } = event.detail;
+        if (MODIFIERS.has(pressed)) return;
+        event.preventDefault();
+        if (pressed === 'Escape') return;
+        const next = { key_code: keyCode, alt_key: alt, shift_key: shift, ctrl_key: ctrl, meta_key: meta, display_name: '' };
+        // Steam names it in its own words; else the keys as pressed
+        const plain = [ctrl && 'Ctrl', alt && 'Alt', shift && 'Shift', meta && 'Meta', pressed.length === 1 ? pressed.toUpperCase() : pressed].filter(Boolean).join(' + ');
+        Promise.resolve(run(() => client().Settings.RenderHotkey(next)))
+          .catch(() => '')
+          .then((said) => write(name, { ...next, display_name: said || plain }));
+      });
+      recorders.push(parts.catchKeys(set, { all: true }));
+      node.append(set);
+      if (key?.key_code) {
+        const unbind = button('se-ov-tool', steamWord('#Hotkey_Modal_Unbind'), () => write(name, {
+          key_code: 0, alt_key: false, shift_key: false, ctrl_key: false, meta_key: false, display_name: steamWord('#Settings_Hotkey_Modal_NotBound'),
+        }));
+        unbind.append(icon('close-sm'));
+        node.append(unbind);
+      }
       return node;
     };
     const number = (n) => n.toLocaleString(window.__seI18n?.locale);
@@ -277,9 +319,15 @@
             return group;
           }).filter(Boolean);
           const keys = el('section', 'se-ov-rec-group');
+          const shortcut = (token, name, fill) => {
+            const label = steamWord(token, fill);
+            return row(label, '', keysOf(all[name], name, label));
+          };
           keys.append(el('h3', 'se-ov-rec-eyebrow', t('Shortcuts')),
-            row(steamWord('#Settings_GameRecording_Hotkey_AddMarker'), '', keysOf(all.gamerecording_background_mk)));
-          if (mode === 2) keys.append(row(steamWord('#Settings_GameRecording_Hotkey_ToggleRecording'), '', keysOf(all.gamerecording_background_tg)));
+            shortcut('#Settings_GameRecording_Hotkey_AddMarker', 'gamerecording_background_mk'));
+          // As Steam's page: Instant clip while it records in the background, Start and stop while you do
+          if (mode === 1) keys.append(shortcut('#Settings_Hotkey_TakeInstantClip', 'gamerecording_hotkey_ic', number(Number(all.gamerecording_ic_seconds) || 0)));
+          if (mode === 2) keys.append(shortcut('#Settings_GameRecording_Hotkey_ToggleRecording', 'gamerecording_background_tg'));
           nodes.push(keys);
           return nodes;
         });

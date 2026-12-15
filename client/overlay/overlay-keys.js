@@ -17,7 +17,8 @@
 
   /*
    * Returns the field's let-go. With `all` (a shortcut recorder) nothing is typed: every key pressed
-   * reaches the field as an `se-keys` event, its detail { key, keyCode, shift, ctrl, alt, meta }.
+   * reaches the field as an `se-keys` event, its detail { key, keyCode, shift, ctrl, alt, meta };
+   * a listener that calls preventDefault() has what it waited for, and the key window closes.
    */
   parts.catchKeys = (field, { all = false } = {}) => {
     let popup = null;
@@ -79,7 +80,9 @@
         if (all) {
           event.preventDefault();
           const { key, keyCode, shiftKey: shift, ctrlKey: ctrl, altKey: alt, metaKey: meta } = event;
-          field.dispatchEvent(new CustomEvent('se-keys', { detail: { key, keyCode, shift, ctrl, alt, meta } }));
+          const told = new CustomEvent('se-keys', { cancelable: true, detail: { key, keyCode, shift, ctrl, alt, meta } });
+          field.dispatchEvent(told);
+          if (told.defaultPrevented) close();
           return;
         }
         // The field changed from the page (its clear button): the catcher starts from there
