@@ -184,7 +184,12 @@
     // Steam's own list of pinned achievements, kept with your account
     const pinsKey = (appid) => `SortedAchievements_${appid}`;
     const pinsOf = async (appid) => {
-      const list = JSON.parse((await client().Storage.GetString(pinsKey(appid))) || '[]');
+      // A game nothing was ever pinned in has no key: Steam rejects with "Not found", an empty list
+      const saved = await client().Storage.GetString(pinsKey(appid)).catch((err) => {
+        if (String(err?.message ?? err) === 'Not found') return '';
+        throw err;
+      });
+      const list = JSON.parse(saved || '[]');
       return Array.isArray(list) ? list.filter((id) => typeof id === 'string') : [];
     };
 

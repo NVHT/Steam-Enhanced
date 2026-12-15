@@ -37,7 +37,7 @@
   const wide = matchMedia('(min-width: 1240px)'); // overlay-bar.css's
 
   const instance = () => window.__seOverlayBar?.instance();
-  const overlay = () => run(() => instance().DesktopOverlay) || null;
+  const overlay = () => run(() => instance()?.DesktopOverlay) || null;
   /*
    * The friends window opens where it last was on the desktop, which can be past the game's screen.
    * Steam brings its other overlay windows back from there (moved to the middle), never this one.

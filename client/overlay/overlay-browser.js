@@ -42,9 +42,9 @@
     });
     const forget = parts.onWindowMade(style);
     // Its window may be open already (kept from the last game, or the theme reloaded)
-    const pid = run(() => window.__seOverlayBar.instance().params.browserInfo.m_unPID);
-    for (const owner of SE.owners()) {
-      for (const entry of run(() => [...owner.g_PopupManager.GetPopups()]) || []) {
+    const pid = run(() => window.__seOverlayBar.instance()?.params.browserInfo.m_unPID);
+    for (const owner of pid ? SE.owners() : []) {
+      for (const entry of run(() => [...(owner.g_PopupManager?.GetPopups() || [])]) || []) {
         if (run(() => entry.browser_info.m_unPID) === pid) style(entry);
       }
     }

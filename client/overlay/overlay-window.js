@@ -34,7 +34,7 @@
     const dimensions = { width: Math.max(1, css(box.width)), height: Math.max(1, css(box.height)), left: css(box.left), top: css(box.top) };
     const owner = ownerOf();
     const Popups = run(() => owner.g_PopupManager.constructor);
-    const info = run(() => window.__seOverlayBar.instance().params.browserInfo);
+    const info = run(() => window.__seOverlayBar.instance()?.params.browserInfo);
     if (!Popups?.CreatePopup || !info) return null;
     const made = run(() => Popups.CreatePopup(name, {
       title: '',
@@ -74,7 +74,7 @@
     const manager = run(() => ownerOf().g_PopupManager);
     const created = run(() => manager.AddPopupCreatedCallback((entry) => run(() => {
       const pid = entry.browser_info?.m_unPID;
-      if (pid && pid === window.__seOverlayBar.instance().params.browserInfo.m_unPID) fn(entry); // else another game's
+      if (pid && pid === window.__seOverlayBar.instance()?.params.browserInfo.m_unPID) fn(entry); // else another game's
     })));
     // The manager lives in Steam's shared page, which outlives the game's overlay
     const forget = () => {
@@ -413,7 +413,7 @@
      */
     let seen = null; // { part, at, drop }
     const forget = () => {
-      run(seen?.drop);
+      if (seen) run(seen.drop);
       seen = null;
     };
     const placeOf = (part) => {

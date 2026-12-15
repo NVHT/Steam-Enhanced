@@ -21,7 +21,7 @@
   parts.friends = (ns) => {
     const { button, icon, draw, friendStore, friendOf, withFace } = ns;
     const app = () => run(() => SE.global('g_FriendsUIApp', (a) => a.FriendStore));
-    const browser = () => run(() => window.__seOverlayBar.instance().params.browserInfo);
+    const browser = () => run(() => window.__seOverlayBar.instance()?.params.browserInfo);
     const openPage = (url) => run(() => ns.overlay().AddWebPageRequest(url)); // in the overlay's browser
     const view = { offline: false, groups: true };
     const search = { text: '', shown: '', wait: 0 };

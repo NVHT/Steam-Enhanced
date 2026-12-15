@@ -89,7 +89,7 @@
    * blurs the whole window, so the Stage's is the tray's size exactly, as on Linux (SNUG).
    */
   const glass = IN_GAME || LINUX ? null : [...SE.owners()].map((owner) => SE.run(() => owner.__seToastGlass)).find(Boolean);
-  const GLASS = Boolean(SE.run(() => glass.wanted()));
+  const GLASS = Boolean(SE.run(() => glass?.wanted()));
   const SNUG = LINUX || GLASS;
 
   // A line in the toast recorder (client/loader.js; armed from dev/toast-preview.js)

@@ -38,13 +38,13 @@
   // Steam's overlay for this window: its store lives in the window that owns SteamUIStore
   const instanceOf = () => {
     for (const win of SE.owners()) {
-      const list = SE.run(() => win.SteamUIStore.WindowStore.OverlayWindows);
+      const list = SE.run(() => win.SteamUIStore?.WindowStore?.OverlayWindows);
       const own = Array.isArray(list) && list.find((inst) => SE.run(() => inst.BrowserWindow) === window);
       if (own) return own;
     }
     return null;
   };
-  const overlayOf = () => SE.run(() => instanceOf().DesktopOverlay) || null;
+  const overlayOf = () => SE.run(() => instanceOf()?.DesktopOverlay) || null;
 
   const sessionText = (overlay) => {
     const start = Number(SE.run(() => overlay.time_session_start)) || 0;
