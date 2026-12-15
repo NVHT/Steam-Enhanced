@@ -172,11 +172,13 @@
   display: none !important;
 }
 
+/* One line that ends in an ellipsis. Block, not millennium.css's flex (hence !important): the name is
+   a bare text node, which as a flex item can't shrink, so a long name was cut mid-letter */
 .MillenniumSettings [data-se-mill-page="plugins"] .MillenniumPlugins_PluginLabel:not(#se-none):not(#se-p2):not(#se-p3) {
-  flex-wrap: nowrap !important;
-  gap: var(--se-space-2) !important;
+  display: block !important;
   overflow: hidden;
   white-space: nowrap;
+  text-overflow: ellipsis;
   font: 700 var(--se-fs-lg) / 20px var(--se-font) !important;
   color: var(--se-text-strong);
 }
@@ -186,8 +188,9 @@
   display: none !important;
 }
 
+/* The footer shows the version (.se-pcard-ver): none over millennium.css's flex (!important there) */
 .MillenniumSettings [data-se-mill-page="plugins"] .MillenniumPlugins_PluginLabel .MillenniumItem_Version:not(#se-none):not(#se-p2) {
-  flex: none;
+  display: none !important;
 }
 
 .MillenniumSettings [data-se-mill-page="plugins"] .MillenniumPlugins_PluginField ._1W1to_azoBRG95oNAFpf9Q:not(#se-none):not(#se-p2):not(#se-p3) {
@@ -244,6 +247,11 @@
 .MillenniumSettings .se-pcard-stat .se-micon {
   width: var(--se-icon-sm);
   height: var(--se-icon-sm);
+  color: var(--se-text-muted);
+}
+
+.se-pcard-ver {
+  margin-left: auto;
   color: var(--se-text-muted);
 }
 

@@ -57,6 +57,7 @@
       errors: Boolean(p.hasErrors),
       warnings: Boolean(p.hasWarnings),
       change,
+      version: String(plugin?.data?.version || ''),
     };
   }
 
@@ -80,7 +81,9 @@
           : i.warnings
             ? `<span class="se-mchip" data-tone="warning" title="${esc(t('It logged warnings: see Logs'))}">${icon('alert')}${esc(t('Warnings'))}</span>`
             : '';
-    return `${usage}${status}`;
+    // The version here, not beside the name: a long name would hide it (millennium-plugins.css)
+    const version = i.version ? `<span class="se-pcard-stat se-pcard-ver">v${esc(i.version)}</span>` : '';
+    return `${usage}${status}${version}`;
   }
 
   function decorate(field, i) {
