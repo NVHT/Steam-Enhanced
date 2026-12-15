@@ -80,19 +80,33 @@
     --se-offline: var(--se-text-muted);
   }
 
-  html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button._3ZLaTxSHxeGcoKlIy_-Z0L:is(._1BXjK5v8XI_SEhGola5ftn, [aria-expanded="true"]):not(#se-none) {
-    /* Toggled: its window is open; aria-expanded: its card is (overlay-cards.js) */
-    background: var(--se-selected) !important;
-    color: var(--se-accent) !important;
-    --se-text-faint: var(--se-text-muted);
-    --se-label-color: var(--se-text-muted);
-    --se-offline: var(--se-text-muted);
+  /* Lit (Toggled: its window is open; aria-expanded: its card shows, overlay-cards.js): no fill, a
+     short accent line under it; its card open elsewhere (data-se-ov-away): the line muted. The line
+     stays on hover, the hover's fill under it. !important: as ToolbarButton's above, over dialogs.css */
+  html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button._3ZLaTxSHxeGcoKlIy_-Z0L:is(._1BXjK5v8XI_SEhGola5ftn, [aria-expanded="true"], [data-se-ov-away]):not(#se-none) {
+    --se-ov-mark: linear-gradient(var(--se-ov-mark-color), var(--se-ov-mark-color)) center bottom var(--se-space-1) / 12px 2px no-repeat;
+    --se-ov-mark-color: var(--se-accent);
+    --se-ov-lit-color: var(--se-accent);
+    background: var(--se-ov-mark) !important;
+    color: var(--se-ov-lit-color) !important;
   }
 
-  /* Its card open on another page, or minimized (overlay-cards.js): the accent without the fill.
-     !important: as the lit rule above, over Steam's button colours */
+  html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button._3ZLaTxSHxeGcoKlIy_-Z0L:is(._1BXjK5v8XI_SEhGola5ftn, [aria-expanded="true"], [data-se-ov-away]):not(#se-none):hover:enabled {
+    background: var(--se-ov-mark), var(--se-hover) !important;
+    color: var(--se-ov-lit-color) !important;
+  }
+
   html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button._3ZLaTxSHxeGcoKlIy_-Z0L[data-se-ov-away]:not(#se-none) {
-    color: var(--se-accent) !important;
+    --se-ov-mark-color: var(--se-text-muted);
+    --se-ov-lit-color: var(--se-text-strong);
+  }
+
+  /* The name Steam shows under a pointed button (ToolbarToolTip, sp.css: 6px above and below), from
+     the button's foot: the room under it to the bar's edge is ~22px, its padding ran it into the edge.
+     A line of 16px with 2px over it sits between the button's fill and the edge */
+  html[data-se-ov] .ZTbww2QfIllvCwVHmpixE {
+    padding-block: var(--se-space-half) 0;
+    line-height: 16px;
   }
 
   html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button._3ZLaTxSHxeGcoKlIy_-Z0L:not(#se-none):disabled {
