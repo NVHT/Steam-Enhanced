@@ -87,7 +87,7 @@
     if (!tip) tip = own('div', 'se-ach-tip');
     const img = a.icon ? `<img src="${esc(a.icon)}" alt="">` : '<span class="se-ach-q">?</span>';
     const whenStr = esc(a.locked ? SE.t('Locked') : a.rt ? SE.t('Unlocked {when}', { when: when(a.rt) }) : SE.t('Unlocked'));
-    tip.innerHTML =
+    const html =
       `<div class="se-ach-tip-main"><div class="se-ach-tip-ico${a.locked ? ' se-locked' : ''}"${a.locked ? ' data-se-tier-locked' : ''}>${img}</div>` +
       `<div class="se-ach-tip-text"><div class="se-ach-tip-name">${esc(a.name)}</div>${a.description ? `<div class="se-ach-tip-desc">${esc(a.description)}</div>` : ''}</div></div>` +
       // A friend's unlock in the feed says how it stands with you (feed-groups.js sets mine)
@@ -101,9 +101,15 @@
           ? `<div class="se-ach-tip-pct">${esc(SE.t('{pct}% of players', { pct: fmtPct(pct) }))}</div>` // Rarity tiers off
           : '') +
       '</div>';
+    // Built again only when it changes: Steam redraws a hovered icon, and each mouseover would
+    // otherwise restart the sparkles' twinkle at its dim first frame
+    if (html !== tip.__seHtml) {
+      tip.__seHtml = html;
+      tip.innerHTML = html;
+      if (tier) tip.querySelector('.se-ach-tip-ico').append(tierFx(tier, Boolean(a.locked)));
+    }
     tip.toggleAttribute('data-locked', Boolean(a.locked));
     SE.attr(tip, 'data-se-tier', tier?.id || null); // the card's ground and icon edge in the tier's colour
-    if (tier) tip.querySelector('.se-ach-tip-ico').append(tierFx(tier, Boolean(a.locked)));
     placePopup(tip, anchor);
   }
 
