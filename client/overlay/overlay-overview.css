@@ -1,0 +1,539 @@
+/*
+ * The overlay's Game Overview card (overlay-overview.js, after overlay-window.css; an achievement's
+ * and a friend's row are overlay-cards.css's): the game's art where the card is tall enough for it
+ * (overlay-cards.css sets its height), a head with the tabs, then a tab's columns, as wide to each
+ * other as their --se-ov-grow, parted by hairlines.
+ */
+.se-ov-card[data-card="GameOverview"] {
+  overflow: hidden;
+  container: se-ov-game / size;
+}
+
+.se-ov-game [hidden] {
+  display: none;
+}
+
+.se-ov-game {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Its icons: the bar's are larger (overlay-bar.css) */
+.se-ov-game .se-ov-icon {
+  width: var(--se-icon-md);
+  height: var(--se-icon-md);
+}
+
+.se-ov-game .se-ov-icon-search { -webkit-mask-image: var(--se-icon-search); mask-image: var(--se-icon-search); }
+.se-ov-game .se-ov-icon-chevron { -webkit-mask-image: var(--se-icon-chevron); mask-image: var(--se-icon-chevron); }
+.se-ov-game .se-ov-icon-check { -webkit-mask-image: var(--se-icon-check); mask-image: var(--se-icon-check); }
+
+.se-ov-game > .se-ov-window-head {
+  padding: var(--se-space-3) var(--se-space-3) var(--se-space-2) var(--se-space-5);
+}
+
+.se-ov-game h2 {
+  flex: 0 1 auto;
+  margin-inline-end: var(--se-space-2);
+}
+
+.se-ov-game .se-seg {
+  flex: none;
+}
+
+/* Friends in the game now; posts not seen yet, a dot */
+.se-ov-game .se-seg b {
+  color: var(--se-running);
+  font-weight: 700;
+}
+
+.se-ov-game .se-seg b:empty {
+  display: none;
+}
+
+.se-ov-game .se-seg b[data-dot] {
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin-inline-start: var(--se-space-half);
+  border-radius: 50%;
+  background: var(--se-accent);
+}
+
+.se-ov-played {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  padding-inline: var(--se-space-2);
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-base)/1.3 var(--se-font);
+  text-align: end;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.se-ov-game .se-ov-search {
+  flex: 0 1 300px;
+}
+
+/* ---------- The game's art ---------- */
+
+.se-ov-game-top {
+  position: relative;
+  display: none;
+  flex: none;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--se-space-6);
+  box-sizing: border-box;
+  height: 168px;
+  padding: 0 var(--se-space-5) var(--se-space-2);
+}
+
+.se-ov-game-art,
+.se-ov-game-art::after {
+  position: absolute;
+  inset: 0;
+}
+
+/* Dark under the words at both ends, and gone into the card at its foot */
+.se-ov-game-art::after {
+  background:
+    linear-gradient(transparent 45%, var(--se-bg) 99%),
+    linear-gradient(90deg, color-mix(in srgb, var(--se-bg) 88%, transparent) 16%, color-mix(in srgb, var(--se-bg) 10%, transparent) 40%, color-mix(in srgb, var(--se-bg) 84%, transparent) 64%);
+  content: "";
+}
+
+.se-ov-game-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.se-ov-game-time,
+.se-ov-game-people {
+  position: relative;
+}
+
+.se-ov-game-time b {
+  display: block;
+  color: var(--se-text-strong);
+  font: 800 40px/46px var(--se-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.se-ov-game-time small {
+  display: block;
+  min-height: 20px;
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-base)/20px var(--se-font);
+}
+
+.se-ov-game-label {
+  display: block;
+  color: var(--se-text-muted);
+  font: var(--se-label-font);
+  letter-spacing: var(--se-label-spacing);
+  text-transform: uppercase;
+}
+
+.se-ov-game-label[data-live] {
+  color: var(--se-running);
+}
+
+.se-ov-game-people {
+  display: flex;
+  gap: var(--se-space-5);
+}
+
+.se-ov-game-people .se-ov-avatar {
+  width: 40px;
+  height: 40px;
+}
+
+/* Its title and close button go onto the art */
+@container se-ov-game (min-height: 400px) {
+  .se-ov-game-top {
+    display: flex;
+  }
+
+  .se-ov-game > .se-ov-window-head {
+    padding-inline-end: var(--se-space-5);
+  }
+
+  .se-ov-game h2,
+  .se-ov-game .se-ov-window-head > .se-ov-tool {
+    position: absolute;
+    top: var(--se-space-3);
+    margin: 0;
+  }
+
+  .se-ov-game h2 {
+    inset-inline-start: var(--se-space-5);
+    line-height: var(--se-hit);
+  }
+
+  .se-ov-game .se-ov-window-head > .se-ov-tool {
+    inset-inline-end: var(--se-space-3);
+  }
+
+  /* The art has it; its room still parts the tabs and the search */
+  .se-ov-played {
+    visibility: hidden;
+  }
+}
+
+/* ---------- Columns ---------- */
+
+.se-ov-game-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.se-ov-game-column {
+  flex: var(--se-ov-grow) 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-1);
+  box-sizing: border-box;
+  overflow: hidden auto;
+  min-width: 0;
+  padding: 0 var(--se-space-5) var(--se-space-3);
+}
+
+.se-ov-game-column + .se-ov-game-column {
+  border-inline-start: 1px solid var(--se-white-07);
+}
+
+@container se-ov-game (max-width: 1320px) {
+  .se-ov-game-column[data-spare]:not(:only-child) {
+    display: none;
+  }
+}
+
+/* Shares under 1 leave room over when a column is alone */
+.se-ov-game-column:only-child {
+  flex-grow: 1;
+}
+
+.se-ov-section {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+
+.se-ov-section-head {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-2);
+  height: var(--se-hit);
+  margin-bottom: var(--se-space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--se-text-dim);
+  text-align: start;
+  cursor: pointer;
+}
+
+.se-ov-section-head:hover {
+  color: var(--se-text-strong);
+}
+
+.se-ov-section-head b,
+.se-ov-section-head > span:not(.se-ov-icon) {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.se-ov-section-head b {
+  font: 700 var(--se-fs-base)/18px var(--se-font);
+}
+
+.se-ov-section-head > span:not(.se-ov-icon) {
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-sm)/18px var(--se-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.se-ov-section-head .se-ov-icon {
+  color: var(--se-text-muted);
+}
+
+.se-ov-section-head:hover .se-ov-icon {
+  color: inherit;
+}
+
+.se-ov-section-head .se-ov-icon-chevron {
+  margin-inline-start: auto;
+  rotate: -90deg;
+}
+
+.se-ov-section-head:dir(rtl) .se-ov-icon-chevron {
+  rotate: 90deg;
+}
+
+.se-ov-rule {
+  flex: none;
+  height: 1px;
+  margin: var(--se-space-1) 0;
+  border: 0;
+  background: var(--se-white-07);
+}
+
+.se-ov-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--se-space-5);
+}
+
+.se-ov-pairs[data-wide] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.se-ov-new {
+  flex: none;
+  padding: var(--se-space-half) var(--se-space-1);
+  border-radius: var(--se-radius-xs);
+  background: var(--se-accent-surface);
+  color: var(--se-accent);
+  font: var(--se-type-badge);
+}
+
+.se-ov-pic {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--se-radius-sm);
+  background: var(--se-surface-2);
+}
+
+.se-ov-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- News, screenshots ---------- */
+
+.se-ov-news {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--se-space-2) var(--se-space-5);
+}
+
+.se-ov-post,
+.se-ov-guide {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-3);
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--se-radius-sm);
+  background: none;
+  color: var(--se-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.se-ov-post:hover b,
+.se-ov-guide:hover b,
+.se-ov-line:hover b {
+  color: var(--se-text-strong);
+}
+
+.se-ov-post:hover img,
+.se-ov-guide:hover img {
+  filter: brightness(1.12);
+}
+
+.se-ov-news .se-ov-post {
+  height: auto;
+}
+
+/* 16:9, a post's picture as Steam asks for it */
+.se-ov-post .se-ov-pic {
+  width: 156px;
+  height: 88px;
+  border-radius: var(--se-radius-md);
+}
+
+.se-ov-post-words {
+  flex: 1;
+  min-width: 0;
+}
+
+.se-ov-post-words b {
+  display: -webkit-box;
+  overflow: hidden;
+  font: 700 var(--se-fs-md)/18px var(--se-font);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.se-ov-post-words > span {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-2);
+  margin-top: var(--se-space-half);
+  color: var(--se-text-muted);
+  font: 500 var(--se-fs-sm)/17px var(--se-font);
+}
+
+/* All in the newest one's shape, no wider than two rows of 88px allow */
+.se-ov-latest-shots {
+  --se-ov-shot-ratio: var(--se-ov-ratio, 1.7778);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--se-space-2);
+  max-width: calc(88px * 2 * var(--se-ov-shot-ratio) + var(--se-space-2));
+}
+
+.se-ov-latest-shots .se-ov-shot {
+  aspect-ratio: var(--se-ov-shot-ratio);
+}
+
+.se-ov-latest-shots .se-ov-shot:only-child {
+  grid-column: span 2;
+}
+
+/* ---------- Friends, players ---------- */
+
+.se-ov-game .se-ov-friend:not(.se-ov-face) {
+  box-sizing: border-box;
+  height: 54px;
+}
+
+/* Green is for a line about now, not for a friend in any game */
+.se-ov-game .se-ov-friend[data-state] .se-ov-row-text span {
+  color: var(--se-text-muted);
+}
+
+.se-ov-game .se-ov-friend[data-state] .se-ov-row-text[data-live] span {
+  color: var(--se-running);
+}
+
+.se-ov-faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--se-space-4);
+  padding: var(--se-space-2) var(--se-space-1);
+}
+
+.se-ov-face {
+  padding: 0;
+  border: 0;
+  border-radius: 23%;
+  background: none;
+  cursor: pointer;
+}
+
+.se-ov-face .se-ov-avatar {
+  display: block;
+}
+
+.se-ov-face:hover .se-ov-avatar {
+  filter: brightness(1.12);
+}
+
+.se-ov-more {
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-sm)/24px var(--se-font);
+}
+
+/* ---------- Guides ---------- */
+
+/* Square, as a guide's picture is on its own page */
+.se-ov-guide .se-ov-pic {
+  width: 48px;
+  height: 48px;
+}
+
+.se-ov-reading {
+  height: 60px;
+}
+
+.se-ov-reading .se-ov-pic {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--se-radius-md);
+}
+
+.se-ov-guide-side {
+  display: grid;
+  flex: none;
+  gap: var(--se-space-half);
+  justify-items: end;
+}
+
+.se-ov-guide-side > span:last-child {
+  color: var(--se-text-muted);
+  font: 500 var(--se-fs-sm)/16px var(--se-font);
+}
+
+.se-ov-guide mark {
+  border-radius: var(--se-radius-xs);
+  background: var(--se-accent-line);
+  color: var(--se-text-strong);
+}
+
+.se-ov-line {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-3);
+  width: 100%;
+  height: var(--se-hit);
+  padding: 0;
+  border: 0;
+  border-radius: var(--se-radius-sm);
+  background: none;
+  color: var(--se-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.se-ov-line b {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  font: 700 var(--se-fs-md)/20px var(--se-font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A guide's rating: five stars, the first --se-ov-stars of them gold (overlay-overview.js starsOf) */
+.se-ov-stars {
+  display: inline-block;
+  flex: none;
+  width: 70px;
+  height: 14px;
+  background: linear-gradient(90deg, var(--se-gold) calc(var(--se-ov-stars, 0) * 20%), var(--se-white-25) 0);
+  vertical-align: -2px;
+  -webkit-mask: var(--se-icon-star-fill) 0 0 / 14px 14px repeat-x;
+  mask: var(--se-icon-star-fill) 0 0 / 14px 14px repeat-x;
+}
+
+.se-ov-failed {
+  display: grid;
+  gap: var(--se-space-3);
+  justify-items: center;
+  margin: auto;
+}
+
+/* ---------- Icons ---------- */
+
+.se-ov-game .se-ov-icon-heart { -webkit-mask-image: var(--se-icon-heart); mask-image: var(--se-icon-heart); }
+.se-ov-game .se-ov-icon-plus { -webkit-mask-image: var(--se-icon-plus); mask-image: var(--se-icon-plus); }

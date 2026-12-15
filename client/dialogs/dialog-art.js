@@ -117,9 +117,25 @@
       await Promise.all([grown, place.read()]); // sized, and answered once it has moved
     } catch { /* the window closed meanwhile, or Steam dropped the call: it stays where it grew */ }
   };
+  // A dialog of a game's overlay is unseen until it's fitted (client/overlay/overlay-dialogs.js)
+  const VEIL = 'data-se-veil';
+  const holdVeil = (value) => {
+    const html = document.documentElement;
+    if (html.hasAttribute(VEIL)) html.setAttribute(VEIL, value);
+  };
   const fitWindow = (root, { shrink = false } = {}) => {
-    const frame = requestAnimationFrame(() => fit(root, shrink));
-    return () => cancelAnimationFrame(frame);
+    holdVeil('fitting');
+    const frame = requestAnimationFrame(async () => {
+      try {
+        await fit(root, shrink);
+      } finally {
+        holdVeil('');
+      }
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      holdVeil('');
+    };
   };
   const fit = (root, shrink) => {
     const win = window.SteamClient?.Window;

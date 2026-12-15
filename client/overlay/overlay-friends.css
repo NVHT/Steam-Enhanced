@@ -1,0 +1,291 @@
+/*
+ * The overlay's Friends card (overlay-friends.js), as big as Achievements (overlay-cards.css): beside the
+ * list, as Achievements' (overlay-achievements.css .se-ov-achs-beside), you, your status and your friends
+ * in this game; the list two to a line. A chat opens in Steam's own window.
+ */
+.se-ov-card[data-card="FriendsList"] .se-ov-icon-search { -webkit-mask-image: var(--se-icon-search); mask-image: var(--se-icon-search); }
+.se-ov-card[data-card="FriendsList"] .se-ov-icon-chevron { -webkit-mask-image: var(--se-icon-chevron); mask-image: var(--se-icon-chevron); }
+.se-ov-card[data-card="FriendsList"] .se-ov-icon-plus { -webkit-mask-image: var(--se-icon-plus); mask-image: var(--se-icon-plus); }
+
+/* ---------- Head: the name and who's online, the search, Add a friend ---------- */
+
+.se-ov-card[data-card="FriendsList"] .se-ov-card-head {
+  padding-top: var(--se-space-2);
+}
+
+.se-ov-card[data-card="FriendsList"] .se-ov-card-head h2 {
+  flex: 0 1 auto;
+}
+
+.se-ov-card[data-card="FriendsList"] .se-ov-card-head .se-ov-card-count {
+  flex: none;
+  margin-inline-end: auto;
+}
+
+.se-ov-card[data-card="FriendsList"] .se-ov-search .se-ov-icon {
+  width: var(--se-icon-md);
+  height: var(--se-icon-md);
+}
+
+/* ---------- Body: the lead beside the list ---------- */
+
+.se-ov-card[data-card="FriendsList"] .se-ov-card-body {
+  flex-direction: row;
+  gap: var(--se-space-4);
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+/* Out to the card's edge, as Achievements' */
+.se-ov-fr-lead {
+  display: flex;
+  flex: 0 0 260px;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: var(--se-space-3);
+  overflow-y: auto;
+  min-height: 0;
+  margin-inline-start: calc(-1 * var(--se-space-3));
+  padding: var(--se-space-2) var(--se-space-3) var(--se-space-4);
+  border-inline-end: 1px solid var(--se-hairline);
+}
+
+.se-ov-fr-you {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-3);
+  min-width: 0;
+}
+
+.se-ov-fr-you .se-ov-avatar {
+  width: 48px;
+  height: 48px;
+}
+
+.se-ov-fr-you .se-ov-row-text b {
+  color: var(--se-text-strong);
+  font-size: var(--se-fs-md);
+}
+
+/* Your status: every one, a radio row each, a dot in its colour */
+.se-ov-fr-states {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.se-ov-fr-state {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-3);
+  min-height: 32px;
+  padding: 0 var(--se-space-3);
+  border: 0;
+  border-radius: var(--se-radius-sm);
+  background: none;
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-sm)/16px var(--se-font);
+  text-align: start;
+  cursor: pointer;
+}
+
+.se-ov-fr-state:hover {
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  background: var(--se-hover);
+  color: var(--se-text-strong);
+}
+
+.se-ov-fr-state[aria-checked="true"] {
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  background: var(--se-selected);
+  color: var(--se-text-strong);
+}
+
+.se-ov-fr-state > i {
+  flex: none;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--se-online);
+}
+
+.se-ov-fr-state[data-id="3"] > i {
+  background: var(--se-away);
+}
+
+/* Invisible: online to you, a ring to the rest */
+.se-ov-fr-state[data-id="7"] > i {
+  border: 1.5px solid var(--se-offline);
+  background: none;
+}
+
+.se-ov-fr-state[data-id="0"] > i {
+  background: var(--se-offline);
+}
+
+.se-ov-fr-here {
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-1);
+}
+
+.se-ov-fr-eyebrow {
+  margin: 0 0 var(--se-space-half);
+  color: var(--se-eyebrow-color);
+  font: var(--se-eyebrow-font);
+  letter-spacing: var(--se-eyebrow-spacing);
+  text-transform: uppercase;
+}
+
+.se-ov-fr-note {
+  margin: 0;
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-sm)/1.4 var(--se-font);
+}
+
+/* A friend here and Invite beside them */
+.se-ov-fr-here-row {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-1);
+}
+
+.se-ov-fr-here-row > .se-ov-fr-row {
+  flex: 1;
+  min-width: 0;
+}
+
+.se-ov-fr-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  overflow-y: auto;
+  min-width: 0;
+  min-height: 0;
+  padding-bottom: var(--se-space-5);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--se-space-5)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--se-space-5)), transparent);
+}
+
+.se-ov-fr-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--se-space-2);
+  padding: var(--se-space-2) var(--se-space-2) var(--se-space-half);
+  border: 0;
+  background: none;
+  color: var(--se-text-muted);
+  text-align: start;
+}
+
+.se-ov-fr-group:first-child {
+  padding-top: var(--se-space-half);
+}
+
+button.se-ov-fr-group {
+  --se-ring-offset: -2px;
+  min-height: var(--se-hit);
+  border-radius: var(--se-radius-control);
+  cursor: pointer;
+}
+
+button.se-ov-fr-group:hover {
+  color: var(--se-text-strong);
+}
+
+.se-ov-fr-group b {
+  color: var(--se-eyebrow-color);
+  font: var(--se-eyebrow-font);
+  letter-spacing: var(--se-eyebrow-spacing);
+  text-transform: uppercase;
+}
+
+.se-ov-fr-group span {
+  flex: 1;
+  font: 700 var(--se-fs-xs)/16px var(--se-font);
+}
+
+.se-ov-fr-group[aria-expanded="true"] .se-ov-icon {
+  transform: rotate(180deg);
+}
+
+.se-ov-fr-row {
+  --se-ring-offset: -2px;
+  min-height: 44px;
+  padding: var(--se-space-half) var(--se-space-2);
+  border: 0;
+  border-radius: var(--se-radius-control);
+  background: none;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.se-ov-fr-row .se-ov-avatar {
+  width: 32px;
+  height: 32px;
+}
+
+.se-ov-fr-row:hover {
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  background: var(--se-hover);
+}
+
+.se-ov-fr-row .se-ov-row-text b {
+  color: var(--se-text-strong);
+}
+
+/* Two to a line */
+.se-ov-fr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px var(--se-space-3);
+}
+
+.se-ov-fr-row[data-state="offline"] .se-ov-avatar {
+  opacity: .5;
+}
+
+.se-ov-fr-unread {
+  flex: none;
+  min-width: 18px;
+  padding: 0 var(--se-space-1);
+  border-radius: var(--se-radius-pill);
+  background: var(--se-btn-primary-bg);
+  color: var(--se-btn-primary-color);
+  font: 800 var(--se-fs-xs)/18px var(--se-font);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A group chat: its picture, else its initials on the theme's tile, square-cornered as a friend's face */
+.se-ov-fr-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: 32px;
+  height: 32px;
+  margin-inline-start: var(--se-space-1);
+  border-radius: 23%;
+  background: var(--se-initials-bg);
+  box-shadow: var(--se-initials-edge);
+  color: var(--se-initials-ink);
+  font: var(--se-initials-weight) var(--se-fs-sm)/1 var(--se-font);
+  letter-spacing: var(--se-initials-spacing);
+}
+
+.se-ov-fr-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

@@ -89,7 +89,8 @@
    */
   const pickerOf = (img) => {
     // A chat message's, or the theme's own (a web page's theme markup carries [data-se-own]:
-    // the live viewer's chat and its picker, web/store/app/broadcast-chat.js)
+    // the live viewer's chat and its picker, web/store/app/broadcast-chat.js; the overlay's Discussions
+    // card, client/overlay/overlay-discussions.js)
     if (img.closest(MESSAGES) || img.closest('[data-se-own]')) {
       elsewhere.add(img);
       return null;

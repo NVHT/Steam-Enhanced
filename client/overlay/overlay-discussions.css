@@ -1,0 +1,542 @@
+/*
+ * The overlay's Discussions card (overlay-discussions.js), as tall as Guides (overlay-cards.css). The
+ * game's forums down the side; beside them a forum's topics, or an open topic: its replies scroll,
+ * the pages and the reply field stay at its foot. A post's words are a guide's (overlay-guides.css
+ * .se-ov-guides-text), and so is Back (.se-ov-guides-back).
+ */
+.se-ov-card[data-card="Discussions"] [hidden] {
+  display: none;
+}
+
+.se-ov-card[data-card="Discussions"] .se-ov-icon-search { -webkit-mask-image: var(--se-icon-search); mask-image: var(--se-icon-search); }
+.se-ov-card[data-card="Discussions"] .se-ov-icon-chevron { -webkit-mask-image: var(--se-icon-chevron); mask-image: var(--se-icon-chevron); }
+.se-ov-card[data-card="Discussions"] .se-ov-icon-folder { -webkit-mask-image: var(--se-icon-folder); mask-image: var(--se-icon-folder); }
+.se-ov-card[data-card="Discussions"] .se-ov-icon-send { -webkit-mask-image: var(--se-icon-send); mask-image: var(--se-icon-send); }
+
+/* Its head as tall as the windows' (overlay-window.css .se-ov-window-head), as Guides' */
+.se-ov-card[data-card="Discussions"] .se-ov-card-head {
+  padding-top: var(--se-space-2);
+}
+
+.se-ov-card[data-card="Discussions"] .se-ov-search .se-ov-icon,
+.se-ov-card[data-card="Discussions"] .se-ov-failed .se-ov-icon {
+  width: var(--se-icon-md);
+  height: var(--se-icon-md);
+}
+
+/* ---------- Body: the forums, and the list or topic beside them ---------- */
+
+.se-ov-card[data-card="Discussions"] .se-ov-card-body {
+  flex-direction: row;
+  gap: var(--se-space-5);
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.se-ov-disc-rail {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--se-space-half);
+  overflow-y: auto;
+  width: 212px;
+  padding-bottom: var(--se-space-4);
+}
+
+.se-ov-disc-eyebrow {
+  margin: 0;
+  padding: var(--se-space-1) var(--se-space-2) var(--se-space-2);
+  color: var(--se-eyebrow-color);
+  font: var(--se-eyebrow-font);
+  letter-spacing: var(--se-eyebrow-spacing);
+  text-transform: uppercase;
+}
+
+.se-ov-disc-forum {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--se-space-2);
+  min-height: var(--se-hit);
+  padding: 0 var(--se-space-2);
+  border: 0;
+  border-radius: var(--se-radius-sm);
+  background: none;
+  color: var(--se-text-dim);
+  text-align: start;
+  cursor: pointer;
+}
+
+.se-ov-disc-forum:hover {
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  color: var(--se-text-strong);
+}
+
+.se-ov-disc-forum[aria-current="true"] {
+  background: var(--se-selected);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  color: var(--se-text-strong);
+}
+
+.se-ov-disc-forum .se-ov-icon {
+  width: var(--se-icon-sm);
+  height: var(--se-icon-sm);
+  color: var(--se-text-muted);
+}
+
+.se-ov-disc-forum[aria-current="true"] .se-ov-icon {
+  color: var(--se-accent);
+}
+
+.se-ov-disc-forum b {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  font: 600 var(--se-fs-base)/18px var(--se-font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.se-ov-disc-forum[aria-current="true"] b {
+  font-weight: 700;
+}
+
+.se-ov-disc-forum span {
+  flex: none;
+  color: var(--se-text-muted);
+  font: 700 var(--se-fs-sm)/16px var(--se-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.se-ov-disc-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--se-space-2);
+  min-width: 0;
+}
+
+/* The forum's name and count, or the topic's, with the pages at the end */
+.se-ov-disc-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--se-space-2);
+  min-height: var(--se-hit);
+}
+
+.se-ov-disc-head {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--se-space-2);
+  min-width: 0;
+  margin: 0;
+  color: var(--se-text-dim);
+}
+
+.se-ov-disc-head b {
+  overflow: hidden;
+  font: 700 var(--se-fs-base)/18px var(--se-font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.se-ov-disc-head span {
+  flex: none;
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-sm)/18px var(--se-font);
+}
+
+.se-ov-disc-pager {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--se-space-half);
+}
+
+.se-ov-disc-pager span {
+  padding: 0 var(--se-space-1);
+  color: var(--se-text-dim);
+  font: var(--se-type-control);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.se-ov-disc-pager .se-ov-icon {
+  width: var(--se-icon-sm);
+  height: var(--se-icon-sm);
+}
+
+.se-ov-disc-back .se-ov-icon,
+.se-ov-disc-next:dir(rtl) .se-ov-icon {
+  rotate: 90deg;
+}
+
+.se-ov-disc-next .se-ov-icon,
+.se-ov-disc-back:dir(rtl) .se-ov-icon {
+  rotate: -90deg;
+}
+
+/* ---------- The topics ---------- */
+
+/* It fades out at its foot, where it runs on */
+.se-ov-disc-rows,
+.se-ov-disc-posts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow-y: auto;
+  min-height: 0;
+  padding-bottom: var(--se-space-6);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--se-space-6)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--se-space-6)), transparent);
+}
+
+.se-ov-disc-rows {
+  gap: var(--se-space-half);
+}
+
+.se-ov-disc-topic {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--se-space-3);
+  min-height: 52px;
+  padding: var(--se-space-1) var(--se-space-2);
+  border: 0;
+  border-radius: var(--se-radius-lg);
+  background: none;
+  color: var(--se-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.se-ov-disc-topic:hover {
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+}
+
+.se-ov-disc-topic .se-ov-row-text b {
+  font-size: var(--se-fs-base);
+}
+
+.se-ov-disc-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--se-radius-md);
+  background: var(--se-white-04);
+  color: var(--se-text-muted);
+}
+
+.se-ov-disc-mark[data-kind="pinned"] {
+  background: color-mix(in srgb, var(--se-gold) 12%, transparent);
+  color: var(--se-gold);
+}
+
+.se-ov-disc-mark .se-ov-icon {
+  width: var(--se-icon-md);
+  height: var(--se-icon-md);
+}
+
+.se-ov-disc-count {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--se-space-half);
+  min-width: 96px;
+}
+
+.se-ov-disc-count b {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-1);
+  color: var(--se-text-dim);
+  font: 700 var(--se-fs-sm)/16px var(--se-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.se-ov-disc-count .se-ov-icon {
+  width: var(--se-icon-sm);
+  height: var(--se-icon-sm);
+}
+
+.se-ov-disc-count span {
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-xs)/14px var(--se-font);
+  white-space: nowrap;
+}
+
+.se-ov-disc-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  margin-inline-end: var(--se-space-2);
+  padding: 0 var(--se-space-1);
+  border-radius: var(--se-radius-xs);
+  background: var(--se-chip-bg);
+  color: var(--se-text-dim);
+  font: 700 var(--se-fs-xs)/1 var(--se-font);
+  vertical-align: 1px;
+}
+
+/* ---------- A topic ---------- */
+
+.se-ov-disc-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.se-ov-disc-title b,
+.se-ov-disc-title span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.se-ov-disc-title b {
+  color: var(--se-text-strong);
+  font: 800 var(--se-fs-lg)/22px var(--se-font);
+}
+
+.se-ov-disc-title span {
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-sm)/16px var(--se-font);
+}
+
+.se-ov-disc-posts {
+  gap: var(--se-space-4);
+}
+
+.se-ov-disc-post {
+  display: flex;
+  flex: none;
+  gap: var(--se-space-3);
+}
+
+.se-ov-disc-post > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.se-ov-disc-face {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 23%;
+  background: var(--se-surface-2);
+}
+
+.se-ov-disc-initials {
+  display: grid;
+  place-items: center;
+  background: var(--se-initials-bg);
+  box-shadow: var(--se-initials-edge);
+  color: var(--se-initials-ink);
+  font: var(--se-initials-weight) var(--se-fs-sm)/1 var(--se-font);
+  letter-spacing: var(--se-initials-spacing);
+}
+
+.se-ov-disc-op .se-ov-disc-face {
+  width: 36px;
+  height: 36px;
+}
+
+.se-ov-disc-by {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-2);
+  margin: 0 0 var(--se-space-1);
+}
+
+.se-ov-disc-by b {
+  overflow: hidden;
+  color: var(--se-text);
+  font: 800 var(--se-fs-base)/18px var(--se-font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.se-ov-disc-by .se-ov-disc-chip {
+  margin: 0;
+}
+
+.se-ov-disc-by span {
+  flex: none;
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-sm)/16px var(--se-font);
+}
+
+/* A reply's words smaller than the topic's own */
+.se-ov-disc-text {
+  font-size: var(--se-fs-base);
+  line-height: 1.55;
+}
+
+.se-ov-disc-op .se-ov-disc-text {
+  font-size: var(--se-fs-md);
+}
+
+.se-ov-disc-rule {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--se-space-3);
+  margin: 0;
+  color: var(--se-text-muted);
+  font: 700 var(--se-fs-sm)/16px var(--se-font);
+}
+
+.se-ov-disc-rule::before,
+.se-ov-disc-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--se-hairline);
+}
+
+/* The pages, then the reply field and Post */
+.se-ov-disc-foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--se-space-2) var(--se-space-3);
+  padding: var(--se-space-2) 0 var(--se-space-4);
+}
+
+.se-ov-disc-compose {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--se-space-2);
+  min-width: 0;
+}
+
+.se-ov-disc-field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--se-field-h);
+  padding: 0 var(--se-space-3);
+  border-radius: var(--se-radius-control);
+  background: var(--se-field-bg);
+  box-shadow: var(--se-field-edge);
+  cursor: text;
+}
+
+.se-ov-disc-field:hover {
+  box-shadow: var(--se-field-edge-hover);
+}
+
+.se-ov-disc-field:focus-within,
+.se-ov-disc-field:has([data-se-typing]) {
+  box-shadow: var(--se-field-edge-focus);
+}
+
+.se-ov-disc-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--se-text);
+  font: 600 var(--se-fs-base)/1 var(--se-font);
+  outline: none; /* the field has the ring */
+}
+
+.se-ov-disc-field input::placeholder {
+  color: var(--se-text-muted);
+}
+
+.se-ov-disc-send {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--se-btn-gap);
+  height: var(--se-btn-h);
+  padding: var(--se-btn-pad);
+  border: 0;
+  border-radius: var(--se-radius-control);
+  background: var(--se-btn-primary-bg);
+  color: var(--se-btn-primary-color);
+  font: var(--se-btn-font);
+  cursor: pointer;
+}
+
+.se-ov-disc-send:hover:enabled {
+  background: var(--se-btn-primary-bg-hover);
+}
+
+.se-ov-disc-send:disabled {
+  opacity: var(--se-btn-disabled-opacity);
+  cursor: default;
+}
+
+.se-ov-disc-send .se-ov-icon {
+  width: var(--se-icon-sm);
+  height: var(--se-icon-sm);
+}
+
+.se-ov-disc-note {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-sm)/16px var(--se-font);
+}
+
+.se-ov-disc-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--se-accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.se-ov-disc-link:hover {
+  color: var(--se-accent-hover);
+}
+
+/* ---------- Can't be read here ---------- */
+
+.se-ov-card[data-card="Discussions"] .se-ov-failed {
+  max-width: 380px;
+  text-align: center;
+}
+
+.se-ov-card[data-card="Discussions"] .se-ov-failed b {
+  color: var(--se-text-strong);
+  font: 700 var(--se-fs-lg)/22px var(--se-font);
+}
+
+.se-ov-card[data-card="Discussions"] .se-ov-failed p {
+  margin: 0;
+  color: var(--se-text-muted);
+  font: 500 var(--se-fs-base)/20px var(--se-font);
+}
+
+.se-ov-card[data-card="Discussions"] .se-ov-failed .se-ov-pick {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-2);
+  padding: 0 var(--se-space-3);
+}

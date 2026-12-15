@@ -1,0 +1,632 @@
+/*
+ * The overlay's Media card (overlay-media.js), as tall as DLC (overlay-cards.css). The day by day
+ * grid on the left, its game, order and the disk use over it; the one picked beside it: its picture,
+ * what it is, its tools, and the upload or the trim and video file.
+ */
+.se-ov-card[data-card="Screenshots"] .se-ov-icon-search { -webkit-mask-image: var(--se-icon-search); mask-image: var(--se-icon-search); }
+.se-ov-card[data-card="Screenshots"] .se-ov-icon-chevron { -webkit-mask-image: var(--se-icon-chevron); mask-image: var(--se-icon-chevron); }
+.se-ov-card[data-card="Screenshots"] .se-ov-icon-video { -webkit-mask-image: var(--se-icon-video); mask-image: var(--se-icon-video); }
+.se-ov-card[data-card="Screenshots"] .se-ov-icon-globe { -webkit-mask-image: var(--se-icon-globe); mask-image: var(--se-icon-globe); }
+.se-ov-card[data-card="Screenshots"] .se-ov-icon-copy { -webkit-mask-image: var(--se-icon-copy); mask-image: var(--se-icon-copy); }
+.se-ov-card[data-card="Screenshots"] .se-ov-icon-folder { -webkit-mask-image: var(--se-icon-folder); mask-image: var(--se-icon-folder); }
+.se-ov-card[data-card="Screenshots"] .se-ov-icon-trash { -webkit-mask-image: var(--se-icon-trash); mask-image: var(--se-icon-trash); }
+.se-ov-card[data-card="Screenshots"] .se-ov-icon-undo { -webkit-mask-image: var(--se-icon-undo); mask-image: var(--se-icon-undo); }
+.se-ov-card[data-card="Screenshots"] .se-ov-icon-drive-download { -webkit-mask-image: var(--se-icon-drive-download); mask-image: var(--se-icon-drive-download); }
+
+/* Its head as tall as the windows' (overlay-window.css .se-ov-window-head), as DLC's */
+/* Alone over the bar (overlay-cards.js `alone`), as Game Overview: as wide as the bar, as tall as the room
+   over it up to 720px */
+@media (min-width: 1240px) {
+  html[data-se-ov-cards~="media"] {
+    --se-ov-cards-h: min(720px, 100vh - 164px - var(--se-ov-foot) - var(--se-ov-h) - var(--se-ov-cards-gap));
+  }
+
+  html[data-se-ov-cards~="media"] .se-ov-card[data-card="Screenshots"] {
+    flex-basis: 100%;
+  }
+
+  /* The width given to bigger tiles and a wider side, not more columns */
+  html[data-se-ov-cards~="media"] .se-ov-media-grid {
+    grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+    gap: var(--se-space-3);
+  }
+
+  html[data-se-ov-cards~="media"] .se-ov-media-beside {
+    flex-basis: 440px;
+  }
+}
+
+.se-ov-card[data-card="Screenshots"] .se-ov-card-head {
+  padding-top: var(--se-space-2);
+}
+
+.se-ov-card[data-card="Screenshots"] .se-ov-card-head .se-ov-search {
+  margin-inline-start: auto;
+}
+
+.se-ov-card[data-card="Screenshots"] .se-ov-search .se-ov-icon {
+  width: var(--se-icon-md);
+  height: var(--se-icon-md);
+}
+
+/* ---------- Body: the days, and the one picked beside them ---------- */
+
+.se-ov-card[data-card="Screenshots"] .se-ov-card-body {
+  flex-direction: row;
+  gap: var(--se-space-4);
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.se-ov-media-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--se-space-2);
+  min-width: 0;
+}
+
+.se-ov-media-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--se-space-2);
+}
+
+.se-ov-media-disk {
+  overflow: hidden;
+  margin-inline-start: auto;
+  color: var(--se-text-muted);
+  font: 700 var(--se-fs-sm)/16px var(--se-font);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The days scroll, and fade out at their foot as the other cards' lists */
+.se-ov-media-days {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--se-space-2);
+  overflow-y: auto;
+  min-height: 0;
+  padding-bottom: var(--se-space-5);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--se-space-5)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--se-space-5)), transparent);
+}
+
+.se-ov-media-day {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: var(--se-space-2);
+  padding-top: var(--se-space-1);
+}
+
+.se-ov-media-day b {
+  color: var(--se-eyebrow-color);
+  font: var(--se-eyebrow-font);
+  letter-spacing: var(--se-eyebrow-spacing);
+  text-transform: uppercase;
+}
+
+.se-ov-media-day span {
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-xs)/16px var(--se-font);
+}
+
+.se-ov-media-grid {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--se-space-2);
+}
+
+.se-ov-media-tile {
+  --se-ring-offset: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-1);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--se-text-muted);
+  text-align: start;
+  cursor: pointer;
+}
+
+.se-ov-media-tile:hover {
+  color: var(--se-text-strong);
+}
+
+/* The picked tile's ring drawn over its picture, inside its corners: an outer ring leaves the clipped
+   picture's antialiased edge showing between them */
+.se-ov-media-tile[aria-current="true"] .se-ov-media-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px var(--se-accent);
+  pointer-events: none;
+}
+
+.se-ov-media-when {
+  overflow: hidden;
+  font: 700 var(--se-fs-xs)/16px var(--se-font);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A picture: Steam's file, the photo or film icon on the ground while it loads or when none does */
+.se-ov-media-thumb {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--se-radius-sm);
+  background: var(--se-surface-2);
+  box-shadow: var(--se-edge);
+  color: var(--se-text-faint);
+}
+
+.se-ov-media-thumb > .se-ov-icon {
+  width: var(--se-icon-lg);
+  height: var(--se-icon-lg);
+}
+
+.se-ov-media-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.se-ov-media-tile:hover img {
+  filter: brightness(1.12);
+}
+
+.se-ov-media-length,
+.se-ov-media-up {
+  position: absolute;
+  bottom: var(--se-space-1);
+  border-radius: var(--se-radius-xs);
+  background: var(--se-black-60);
+  color: var(--se-text-strong);
+}
+
+.se-ov-media-length {
+  inset-inline-end: var(--se-space-1);
+  padding: 0 var(--se-space-1);
+  font: 700 var(--se-fs-xs)/16px var(--se-font);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The session being recorded now (a red dot and Live), else Session or Clip, over the art's corner */
+.se-ov-media-live,
+.se-ov-media-kind {
+  position: absolute;
+  top: var(--se-space-1);
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-1);
+  inset-inline-start: var(--se-space-1);
+  padding: 0 var(--se-space-1);
+  border-radius: var(--se-radius-xs);
+  background: var(--se-black-60);
+  color: var(--se-text-strong);
+  font: 700 var(--se-fs-xs)/16px var(--se-font);
+}
+
+.se-ov-media-live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--se-live);
+}
+
+.se-ov-media-up {
+  display: grid;
+  place-items: center;
+  inset-inline-start: var(--se-space-1);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: var(--se-success);
+}
+
+.se-ov-media-up .se-ov-icon {
+  width: var(--se-icon-xs);
+  height: var(--se-icon-xs);
+}
+
+/* ---------- The one picked ---------- */
+
+.se-ov-media-beside {
+  display: flex;
+  flex: 0 1 330px;
+  flex-direction: column;
+  overflow-y: auto;
+  min-width: 240px;
+  padding-bottom: var(--se-space-4);
+}
+
+.se-ov-media-beside[hidden] {
+  display: none;
+}
+
+.se-ov-media-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-3);
+}
+
+.se-ov-media-big {
+  --se-ring-offset: 2px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--se-radius-md);
+  background: none;
+  cursor: pointer;
+}
+
+.se-ov-media-thumb-big {
+  border-radius: var(--se-radius-md);
+}
+
+.se-ov-media-play {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--se-black-60);
+  color: var(--se-text-strong);
+}
+
+.se-ov-media-big:hover .se-ov-media-play {
+  background: var(--se-btn-primary-bg);
+  color: var(--se-btn-primary-color);
+}
+
+.se-ov-media-top {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-2);
+}
+
+.se-ov-media-about {
+  display: grid;
+  flex: 1;
+  gap: var(--se-space-half);
+  min-width: 0;
+}
+
+.se-ov-media-about b {
+  overflow: hidden;
+  color: var(--se-text-strong);
+  font: 700 var(--se-fs-base)/18px var(--se-font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.se-ov-media-about span {
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-xs)/16px var(--se-font);
+}
+
+.se-ov-media-tools {
+  display: flex;
+  flex: none;
+}
+
+/* Deleting, asked in the tools' place */
+.se-ov-media-ask {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--se-space-1);
+}
+
+.se-ov-media-ask b {
+  flex-basis: 100%;
+  color: var(--se-text-strong);
+  font: 700 var(--se-fs-sm)/16px var(--se-font);
+  text-align: end;
+}
+
+.se-ov-media-delete {
+  background: var(--se-danger-btn-bg);
+  color: var(--se-danger-btn-fg);
+}
+
+.se-ov-media-delete:hover {
+  background: var(--se-danger-btn-bg-hover);
+  color: var(--se-danger-btn-fg-hover);
+}
+
+/* An upload or a video file: its fields on a ground of their own */
+.se-ov-media-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-3);
+  padding: var(--se-space-3);
+  border-radius: var(--se-radius-md);
+  background: var(--se-surface-2);
+}
+
+.se-ov-media-panel-head {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-2);
+  color: var(--se-text-strong);
+}
+
+.se-ov-media-panel-head b {
+  flex: 1;
+  font: 700 var(--se-fs-base)/18px var(--se-font);
+}
+
+.se-ov-media-panel-head span {
+  color: var(--se-text-muted);
+  font: 700 var(--se-fs-xs)/16px var(--se-font);
+}
+
+.se-ov-media-field {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--se-field-h);
+  padding: 0 var(--se-space-3);
+  border-radius: var(--se-radius-control);
+  background: var(--se-field-bg);
+  box-shadow: var(--se-field-edge);
+  cursor: text;
+}
+
+.se-ov-media-field:hover {
+  box-shadow: var(--se-field-edge-hover);
+}
+
+.se-ov-media-field:focus-within,
+.se-ov-media-field:has([data-se-typing]) {
+  box-shadow: var(--se-field-edge-focus);
+}
+
+.se-ov-media-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--se-text);
+  font: 600 var(--se-fs-base)/1 var(--se-font);
+  outline: none; /* the field has the ring */
+}
+
+.se-ov-media-field input::placeholder {
+  color: var(--se-text-muted);
+}
+
+.se-ov-media-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-3);
+}
+
+.se-ov-media-switch .se-ov-row-text {
+  flex: 1;
+}
+
+.se-ov-media-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--se-space-2);
+  color: var(--se-text-dim);
+  font: 700 var(--se-fs-sm)/16px var(--se-font);
+}
+
+.se-ov-media-line > :last-child:not(.se-ov-choice) {
+  margin-inline-start: auto;
+}
+
+.se-ov-media-line > span:first-child {
+  flex: 1;
+}
+
+.se-ov-media-keep {
+  color: var(--se-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.se-ov-media-size {
+  color: var(--se-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.se-ov-media-acts {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-2);
+}
+
+.se-ov-media-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--se-btn-gap);
+  height: var(--se-btn-h);
+  padding: var(--se-btn-pad);
+  border: 0;
+  border-radius: var(--se-radius-control);
+  background: var(--se-btn-primary-bg);
+  color: var(--se-btn-primary-color);
+  font: var(--se-btn-font);
+  cursor: pointer;
+}
+
+.se-ov-media-primary:hover:enabled {
+  background: var(--se-btn-primary-bg-hover);
+}
+
+.se-ov-media-primary:disabled {
+  opacity: var(--se-btn-disabled-opacity);
+  cursor: default;
+}
+
+.se-ov-media-primary .se-ov-icon {
+  width: var(--se-icon-sm);
+  height: var(--se-icon-sm);
+}
+
+.se-ov-media-status {
+  margin: 0;
+  color: var(--se-text-muted);
+  font: 600 var(--se-fs-sm)/16px var(--se-font);
+}
+
+.se-ov-media-status:empty {
+  display: none;
+}
+
+/* The part of a clip kept: the rest dimmed, the kept part framed in gold, a handle at each end.
+   --se-ov-from and --se-ov-to are 0 to 1 (overlay-media.js) */
+.se-ov-media-trim {
+  position: relative;
+  flex: none;
+  height: 36px;
+  border-radius: var(--se-radius-sm);
+  background: repeating-linear-gradient(90deg, var(--se-white-12) 0 38px, var(--se-white-07) 38px 40px);
+}
+
+.se-ov-media-trim::before,
+.se-ov-media-trim::after {
+  content: "";
+  position: absolute;
+  z-index: 1; /* over the clip's pictures */
+  inset-block: 0;
+  background: var(--se-black-60);
+}
+
+.se-ov-media-trim::before {
+  left: 0;
+  width: calc(var(--se-ov-from) * 100%);
+  border-radius: var(--se-radius-sm) 0 0 var(--se-radius-sm);
+}
+
+.se-ov-media-trim::after {
+  right: 0;
+  width: calc((1 - var(--se-ov-to)) * 100%);
+  border-radius: 0 var(--se-radius-sm) var(--se-radius-sm) 0;
+}
+
+.se-ov-media-trim-kept {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--se-ov-from) * 100%);
+  right: calc((1 - var(--se-ov-to)) * 100%);
+  border-radius: var(--se-radius-sm);
+  box-shadow: inset 0 0 0 2px var(--se-gold);
+  pointer-events: none;
+}
+
+/* The clip's pictures along it, under the dimmed ends */
+.se-ov-media-trim-frames {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.se-ov-media-trim-frames img {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The playhead: where the pointer or the moved handle is, its time over it */
+.se-ov-media-trim-head {
+  position: absolute;
+  z-index: 2;
+  inset-block: calc(-1 * var(--se-space-1));
+  left: calc(var(--se-ov-at) * 100% - 1px);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--se-text-strong);
+  pointer-events: none;
+}
+
+.se-ov-media-trim-head[hidden] {
+  display: none;
+}
+
+.se-ov-media-trim-head::after {
+  content: attr(data-at);
+  position: absolute;
+  bottom: calc(100% + var(--se-space-1));
+  left: 50%;
+  padding: var(--se-space-half) var(--se-space-1);
+  border-radius: var(--se-radius-xs);
+  background: var(--se-black-60);
+  color: var(--se-text-strong);
+  font: 700 var(--se-fs-xs)/14px var(--se-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* The clip's picture at the playhead, over the big one */
+.se-ov-media-thumb .se-ov-media-peek {
+  z-index: 1;
+}
+
+.se-ov-media-peek[hidden] {
+  display: none;
+}
+
+/* A handle, 8px of gold on the strip in a 32px hit area */
+.se-ov-media-trim-end {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  width: 32px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.se-ov-media-trim-end[data-end="from"] {
+  left: calc(var(--se-ov-from) * 100% - 12px);
+}
+
+.se-ov-media-trim-end[data-end="to"] {
+  left: calc(var(--se-ov-to) * 100% - 20px);
+}
+
+.se-ov-media-trim-end::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 12px;
+  width: 8px;
+  border-radius: var(--se-radius-xs);
+  background: var(--se-gold);
+}
+
+.se-ov-media-trim-end:hover::after,
+.se-ov-media-trim-end:focus-visible::after {
+  filter: brightness(1.15);
+}

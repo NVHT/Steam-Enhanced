@@ -3,7 +3,9 @@
  *   SE.steamService(method, request, fill)  a promise of the answer as a plain object.
  *     method: the service's function ('GetFriendsGameplayInfo'); request: its message's class
  *     name in Steam ('CPlayer_GetFriendsGameplayInfo_Request'); fill(body) sets its fields.
- *     Rejects when Steam doesn't have them or doesn't answer.
+ *     Rejects when Steam doesn't have them or doesn't answer. fill only sets fields (`set_<field>`).
+ *     { local: true }: a service the client itself answers (GameNotes), whose calls take the message
+ *     first and find Steam's default transport themselves.
  */
 ((SE) => {
   const { run } = SE;
@@ -17,7 +19,7 @@
       const ex = exportsOf(id, req);
       const service = ex.find((v) => typeof v?.[method] === 'function');
       const Request = ex.find((v) => typeof v === 'function' && run(() => v.prototype.getClassName?.()) === request);
-      return service && Request ? { service, Request } : null;
+      return service ? { service, Request } : null; // Request: not every one's exported
     });
   // (known by its shape, never by calling Init: Steam's live WebUI connection has an Init too,
   // and calling that one resets it, after which Steam's own calls fail until the UI reloads)
@@ -28,15 +30,22 @@
           typeof v?.Init === 'function' && typeof v.InitFromPacket === 'function' && typeof v.prototype?.Body === 'function') || null
         : null);
 
-  SE.steamService = async (method, request, fill) => {
+  SE.steamService = async (method, request, fill, { local = false } = {}) => {
     const parts = partsOf(method, request);
-    const Message = parts && messageClass();
+    const Message = parts?.Request && messageClass();
     const app = SE.global('g_FriendsUIApp', (a) => a.FriendStore);
     const cm = run(() => app.CMInterface) || run(() => app.m_CMInterface);
-    if (!Message || !cm) throw new Error(`Steam’s ${method} not found`);
-    const message = Message.Init(parts.Request);
-    fill(message.Body());
-    const answer = await parts.service[method](cm.GetServiceTransport(), message);
+    if (!parts || (!cm && !local)) throw new Error(`Steam’s ${method} not found`);
+    let message;
+    if (Message) {
+      message = Message.Init(parts.Request);
+      fill(message.Body());
+    } else {
+      // Its class kept inside Steam: the service builds the message from its fields, as Steam's own calls do
+      message = {};
+      fill(new Proxy({}, { get: (_, key) => (value) => { message[String(key).replace(/^set_/, '')] = value; } }));
+    }
+    const answer = await (local ? parts.service[method](message) : parts.service[method](cm.GetServiceTransport(), message));
     if (answer.GetEResult() !== EOK) throw new Error(`Steam’s ${method}: result ${answer.GetEResult()}`);
     return answer.Body().toObject();
   };

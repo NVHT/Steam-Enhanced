@@ -71,7 +71,7 @@
     // First: it has to patch Steam's startup restore before that runs (needs only the runtime)
     ['main', 'client/friends/', ['friends-background.js']],
     // Shared runtime pieces
-    ['all', 'core/', ['font.css', 'tokens.css', 'icons-nav.css', 'icons-ui.css', 'icons-ui-settings.css', 'motion.css', 'images.css', 'images.js', 'levels.css']],
+    ['all', 'core/', ['font.css', 'tokens.css', 'icons-nav.css', 'icons-ui.css', 'icons-ui-settings.css', 'icons-ui-text.css', 'motion.css', 'images.css', 'images.js', 'levels.css']],
     ['all', 'client/shared/', ['popups/popup-layer.css', 'search-field.css', 'segmented.css', 'window-blur.css']],
     // The theme's settings, kept in step in every window (their stylesheets: applyOptions below)
     ['all', 'client/shared/', ['settings/settings-palette.js', 'settings/settings-schema.js', 'settings/settings.js']],
@@ -97,8 +97,9 @@
     // Downloads (the settings window)
     ['desktop', 'client/shared/', ['download-feed.js']],
     ['notify', 'client/friends/', ['friend-notification-clicks.js']],
-    // In-game overlay (backdrop darkness only for now)
-    ['overlay', 'client/overlay/', ['overlay.css']],
+    // In-game overlay: the backdrop's darkness, the bar, the cards its buttons open
+    ['overlay', 'client/shared/', ['plugin-rpc.js', 'steam-service.js', 'friend-plays.js']],
+    ['overlay', 'client/overlay/', ['overlay.css', 'overlay-bar.css', 'overlay-bar.js', 'overlay-cards.css', 'overlay-clock.css', 'overlay-window.css', 'overlay-window.js', 'overlay-keys.js', 'overlay-clock.js', 'overlay-dialogs.js', 'overlay-notes.css', 'overlay-notes.js', 'overlay-notes-bbcode.js', 'overlay-achievements.css', 'overlay-achievements.js', 'overlay-overview.css', 'overlay-overview.js', 'overlay-guides.css', 'overlay-guides.js', 'overlay-discussions.css', 'overlay-discussions.js', 'overlay-workshop.css', 'overlay-workshop.js', 'overlay-workshop-browse.js', 'overlay-dlc.css', 'overlay-dlc.js', 'overlay-media.css', 'overlay-media.js', 'overlay-friends.css', 'overlay-friends.js', 'overlay-browser.css', 'overlay-browser.js', 'overlay-controller.css', 'overlay-controller.js', 'overlay-recording.css', 'overlay-recording.js', 'overlay-cards.js']],
     // Notification toasts
     ['toasts', 'client/toasts/', [
       'card.css', 'toasts.css', 'card.js', 'context.js', 'config.js', 'steam.js', 'stage.js', 'hub.js', 'placement.js',
@@ -1455,7 +1456,8 @@
     }
     const lift = () => {
       const waited = performance.now() - started;
-      const lifts = waited < COVER_FALLBACK_MS && entrance !== 'none' && !TRANSPARENT.test(document.title);
+      const lifts = waited < COVER_FALLBACK_MS && entrance !== 'none' && !TRANSPARENT.test(document.title) &&
+        !root.hasAttribute('data-se-veil'); // an overlay's dialog, unseen yet (client/overlay/overlay-dialogs.js)
       // Measured before the lift's marks change anything
       const plan = lifts && coverParts && !matchMedia('(prefers-reduced-motion: reduce)').matches ? dealPlan() : null;
       // The build's glide outlasts the plain lift; the deal, its cover's later lift

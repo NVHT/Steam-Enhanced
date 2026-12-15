@@ -1,0 +1,276 @@
+/*
+ * The overlay's bar (overlay-bar.js, which marks html[data-se-ov] while it's whole).
+ *
+ * Steam's toolbar is the bar: its holder, moved to the screen's foot, with the theme's two sides laid
+ * over its ends. From 1240px only: under 1216px Steam's recording video runs down to the foot of the
+ * screen (GamePlayerContents, sp.css), so a narrower screen keeps Steam's own layout.
+ */
+.se-ov-side {
+  display: none;
+}
+
+@media (min-width: 1240px) {
+  html[data-se-ov] {
+    --se-ov-edge: max(40px, (100vw - 1840px) / 2);
+    --se-ov-foot: var(--se-space-6);
+    --se-ov-h: 84px; /* with the foot, clear of the 160px Steam keeps under its video */
+  }
+
+  /* ---------- Steam's parts the bar shows itself ---------- */
+
+  /* Invisible, never removed: the room between them sets the recording timeline's width. The clock,
+     the date, this session's line, Exit game; Back to game; the logo at the top (shown with
+     recording off). The battery, a trial's time left and the network lines stay. */
+  html[data-se-ov] .vCykYvbW9JAoUuOZK3L8M ._2gQ69IwRa_DeSORPxG5wu0,
+  html[data-se-ov] .vCykYvbW9JAoUuOZK3L8M ._2tSzhkf_Zg2yKYhOs79Cid,
+  html[data-se-ov] .vCykYvbW9JAoUuOZK3L8M ._2tSzhkf_Zg2yKYhOs79Cid + ._3YTmrWKcB8D-K9XYuAiR09,
+  html[data-se-ov] .vCykYvbW9JAoUuOZK3L8M .BoygotvcKo4DC4dSix8G3,
+  html[data-se-ov] ._2LJMRr1_5XUK4wlt7YMyPi,
+  html[data-se-ov] .iu7jaxFxWk1sYge_kwKmz._3KwfoP3QLtY80hx0gtZBZ4 {
+    visibility: hidden;
+  }
+
+  /* ---------- The bar ---------- */
+
+  /* ToolbarContainer, at the bottom. The toolbar sits in the bar's middle, and moves off it only
+     where a side needs the room (--se-ov-start, --se-ov-end: overlay-bar.js) */
+  html[data-se-ov] ._3OzkVrQFFPv0aV41N4MrHV._1kICdMcVupzY5a9PzI2JIU {
+    position: fixed;
+    inset: auto var(--se-ov-edge) var(--se-ov-foot);
+    display: grid;
+    grid-template-columns:
+      minmax(var(--se-ov-start, 400px), 1fr)
+      minmax(0, max-content)
+      minmax(var(--se-ov-end, 160px), 1fr);
+    align-items: center;
+    box-sizing: border-box;
+    height: var(--se-ov-h);
+    border-radius: var(--se-radius-xl);
+    background: var(--se-glass);
+    box-shadow: var(--se-edge), var(--se-shadow-md);
+  }
+
+  html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU .fbu3l7kPiBeb3EKCjIb8n {
+    /* Toolbar */
+    grid-column: 2;
+    justify-content: center;
+    min-width: 0;
+    height: auto;
+    gap: var(--se-space-half);
+  }
+
+  /* ToolbarButton; !important: dialogs.css's DialogButton skin */
+  html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button._3ZLaTxSHxeGcoKlIy_-Z0L:not(#se-none) {
+    flex: 0 1 44px;
+    width: 44px;
+    min-width: var(--se-hit);
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border-radius: var(--se-radius-ml) !important;
+    background: none !important;
+    color: var(--se-text-dim) !important;
+  }
+
+  html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button._3ZLaTxSHxeGcoKlIy_-Z0L:not(#se-none):hover:enabled {
+    background: var(--se-hover) !important;
+    color: var(--se-text-strong) !important;
+  }
+
+  html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button._3ZLaTxSHxeGcoKlIy_-Z0L:is(._1BXjK5v8XI_SEhGola5ftn, [aria-expanded="true"]):not(#se-none) {
+    /* Toggled: its window is open; aria-expanded: its card is (overlay-cards.js) */
+    background: var(--se-selected) !important;
+    color: var(--se-accent) !important;
+  }
+
+  html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button._3ZLaTxSHxeGcoKlIy_-Z0L:not(#se-none):disabled {
+    color: var(--se-white-25) !important;
+  }
+
+  /* Steam fills its icons white (.SVGIcon_Button, sp.css): they take the button's colour instead */
+  html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU ._3ZLaTxSHxeGcoKlIy_-Z0L .SVGIcon_Button {
+    fill: currentColor;
+  }
+
+  /* The theme's icon in its place (overlay-bar.js names the button's window) */
+  html[data-se-ov] [data-se-ov-tool] svg {
+    display: none;
+  }
+
+  html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button[data-se-ov-tool]::before {
+    /* !important: dialogs.css hides the sheen Steam draws with it */
+    content: "";
+    display: block !important;
+    position: static;
+    opacity: 1;
+    width: var(--se-icon-lg);
+    height: var(--se-icon-lg);
+    margin: auto;
+    background: currentColor;
+    -webkit-mask: var(--se-ov-tool) center / contain no-repeat;
+    mask: var(--se-ov-tool) center / contain no-repeat;
+  }
+
+  html[data-se-ov] ._1kICdMcVupzY5a9PzI2JIU button[data-se-ov-tool="Restore"]::before {
+    transform: scaleY(-1);
+  }
+
+  [data-se-ov-tool="GameOverview"] { --se-ov-tool: var(--se-icon-info); }
+  [data-se-ov-tool="Achievements"] { --se-ov-tool: var(--se-icon-trophy); }
+  [data-se-ov-tool="Notes"] { --se-ov-tool: var(--se-icon-edit); }
+  [data-se-ov-tool="Timer"] { --se-ov-tool: var(--se-icon-clock); }
+  [data-se-ov-tool="Guides"] { --se-ov-tool: var(--se-icon-book); }
+  [data-se-ov-tool="Discussions"] { --se-ov-tool: var(--se-icon-bubble); }
+  [data-se-ov-tool="Workshop"] { --se-ov-tool: var(--se-icon-workshop); }
+  [data-se-ov-tool="DLC"] { --se-ov-tool: var(--se-icon-puzzle); }
+  [data-se-ov-tool="Screenshots"] { --se-ov-tool: var(--se-icon-photo); }
+  [data-se-ov-tool="FriendsList"] { --se-ov-tool: var(--se-icon-friends); }
+  [data-se-ov-tool="Browser"] { --se-ov-tool: var(--se-icon-globe); }
+  [data-se-ov-tool="Controller"] { --se-ov-tool: var(--se-icon-gamepad); }
+  [data-se-ov-tool="SoundtrackPlayer"] { --se-ov-tool: var(--se-icon-music); }
+  [data-se-ov-tool="AIContentReport"] { --se-ov-tool: var(--se-icon-report); }
+  [data-se-ov-tool="Timeline"] { --se-ov-tool: var(--se-icon-record); }
+  [data-se-ov-tool="Settings"] { --se-ov-tool: var(--se-icon-settings); }
+  [data-se-ov-tool="Restore"] { --se-ov-tool: var(--se-icon-minimize); }
+  [data-se-ov-tool="Minimize"] { --se-ov-tool: var(--se-icon-minimize); }
+
+  /* ---------- Its two sides ---------- */
+
+  html[data-se-ov] .se-ov-side {
+    position: fixed;
+    bottom: var(--se-ov-foot);
+    display: flex;
+    align-items: center;
+    gap: var(--se-space-5);
+    box-sizing: border-box;
+    height: var(--se-ov-h);
+    padding-inline: var(--se-space-3) var(--se-space-5);
+    font-family: var(--se-font);
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  html[data-se-ov] .se-ov-start {
+    inset-inline-start: var(--se-ov-edge);
+    max-width: calc(100vw - 2 * var(--se-ov-edge) - var(--se-ov-end, 370px) - var(--se-ov-tools, 476px));
+    padding-inline-start: var(--se-space-5);
+  }
+
+  /* One line: the figures that don't fit wrap below it, out of sight */
+  .se-ov-stats {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    gap: var(--se-space-5);
+    overflow: hidden;
+    min-width: 0;
+    height: 40px;
+  }
+
+  html[data-se-ov] .se-ov-end {
+    gap: var(--se-space-3);
+    inset-inline-end: var(--se-ov-edge);
+    padding-inline: var(--se-space-5) var(--se-space-4);
+  }
+
+  .se-ov-back,
+  .se-ov-exit {
+    display: flex;
+    align-items: center;
+    gap: var(--se-space-3);
+    height: 52px;
+    padding: 0 var(--se-space-5);
+    border: 0;
+    border-radius: var(--se-radius-lg);
+    background: var(--se-play-fill);
+    color: var(--se-text-strong);
+    font: 800 var(--se-fs-lg)/20px var(--se-font);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .se-ov-back:hover {
+    background: var(--se-play-fill-hover);
+  }
+
+  .se-ov-back kbd {
+    display: block;
+    font: 600 var(--se-fs-sm)/16px var(--se-font);
+  }
+
+  .se-ov-back kbd:empty {
+    display: none;
+  }
+
+  .se-ov-exit {
+    gap: var(--se-space-2);
+    padding: 0 var(--se-space-4);
+    background: var(--se-surface-2);
+    color: var(--se-text);
+    font: 700 var(--se-fs-md)/20px var(--se-font);
+  }
+
+  .se-ov-exit:hover {
+    background: var(--se-danger-btn-bg-hover);
+    color: var(--se-danger-btn-fg-hover);
+  }
+
+  .se-ov-icon {
+    flex: none;
+    width: var(--se-icon-lg);
+    height: var(--se-icon-lg);
+    background: currentColor;
+    -webkit-mask: var(--se-icon-play) center / contain no-repeat;
+    mask: var(--se-icon-play) center / contain no-repeat;
+  }
+
+  .se-ov-icon-power {
+    width: var(--se-icon-md);
+    height: var(--se-icon-md);
+    -webkit-mask-image: var(--se-icon-power);
+    mask-image: var(--se-icon-power);
+  }
+
+  .se-ov-stat span {
+    display: block;
+    margin-bottom: var(--se-space-1);
+    color: var(--se-text-muted);
+    font: var(--se-label-font);
+    letter-spacing: var(--se-label-spacing);
+    text-transform: uppercase;
+  }
+
+  .se-ov-stat b {
+    display: block;
+    color: var(--se-text);
+    font: 700 var(--se-fs-lg)/20px var(--se-font);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- The logo ---------- */
+
+  .se-ov-logo {
+    flex: none;
+    max-width: clamp(120px, 11vw, 200px);
+    color: var(--se-text-strong);
+    font: 800 var(--se-fs-lg)/20px var(--se-font);
+  }
+
+  .se-ov-logo span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .se-ov-logo-img {
+    display: block;
+    max-width: 100%;
+    max-height: 56px;
+    object-fit: contain;
+  }
+
+  /* Steam clears the overlay to show a pinned window's opacity (PreviewPinnedView) */
+  html:has(._3dzz4sqvcDWyrwFhHBVubL) .se-ov-side {
+    opacity: 0;
+  }
+}

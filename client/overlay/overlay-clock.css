@@ -1,0 +1,125 @@
+/*
+ * The Clock card (overlay-clock.js), in the overlay's page; the card's look and its parts from
+ * overlay-cards.css. Kept on screen, the time and the timer are in a window of our own
+ * (`.se-ov-readout`, overlay-window.js `ownPanel`), as big as the text size you pick.
+ */
+
+/* The timer's buttons: icons alone, their words in a tall card */
+.se-ov-clock-foot .se-ov-square > span {
+  display: none;
+}
+
+/* A tall card (overlay-cards.css gives it its height, and its size to be asked): the same layout, grown */
+
+@container se-ov-clock (min-height: 360px) {
+  .se-ov-card[data-card="Timer"] .se-ov-card-body {
+    gap: var(--se-space-4);
+  }
+
+  .se-ov-clock-top {
+    min-height: 96px;
+  }
+
+  .se-ov-clock-time,
+  .se-ov-clock-left {
+    font-size: 88px;
+    line-height: 96px;
+  }
+
+  .se-ov-clock-fields label {
+    min-width: 68px;
+  }
+
+  .se-ov-clock-fields input {
+    width: 64px;
+    height: 52px;
+    font-size: var(--se-fs-3xl);
+  }
+
+  .se-ov-square {
+    width: 60px;
+    height: 60px;
+  }
+
+  .se-ov-square .se-ov-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .se-ov-clock-foot .se-ov-square {
+    grid-auto-flow: column;
+    gap: var(--se-space-2);
+    width: auto;
+    min-width: 60px;
+    padding: 0 var(--se-space-5) 0 var(--se-space-4);
+    font: var(--se-type-control);
+  }
+
+  /* The text button (+15 min) has no icon to balance */
+  .se-ov-clock-foot .se-ov-square:not(:has(> .se-ov-icon)) {
+    padding: 0 var(--se-space-4);
+  }
+
+  .se-ov-clock-foot .se-ov-square > span {
+    display: inline;
+  }
+
+  .se-ov-clock-foot .se-ov-square[data-main] {
+    min-width: 136px;
+  }
+}
+
+/* Kept on screen: sized by the text size you pick; dragged by any part of it */
+.se-ov-readout {
+  display: grid;
+  gap: .12em;
+  box-sizing: border-box;
+  width: max-content;
+  padding: .3em .45em;
+  border-radius: var(--se-radius-lg);
+  background: var(--se-glass);
+  color: var(--se-text-muted);
+  font: 800 var(--se-ov-size, 48px)/1.1 var(--se-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.se-ov-readout b {
+  color: var(--se-text-strong);
+  font-weight: inherit;
+}
+
+.se-ov-readout small {
+  color: var(--se-text-muted);
+  font-size: .5em;
+  font-weight: 700;
+}
+
+.se-ov-readout-timer {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  font-size: max(.4em, 11px);
+}
+
+.se-ov-readout-timer[hidden] {
+  display: none;
+}
+
+.se-ov-readout-timer b {
+  color: var(--se-accent);
+}
+
+.se-ov-readout-timer span:last-child {
+  font-weight: 600;
+}
+
+.se-ov-readout-timer .se-ov-icon {
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  -webkit-mask: var(--se-icon-clock) center / contain no-repeat;
+  mask: var(--se-icon-clock) center / contain no-repeat;
+}

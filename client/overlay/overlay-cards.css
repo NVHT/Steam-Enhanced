@@ -1,0 +1,797 @@
+/*
+ * The overlay's cards over the bar (overlay-cards.js), each a list that scrolls in itself. From
+ * 1240px only, as the bar (overlay-bar.css), whose places (--se-ov-edge, -foot, -h) they share.
+ */
+.se-ov-cards {
+  display: none;
+}
+
+@media (min-width: 1240px) {
+  html[data-se-ov] {
+    --se-ov-cards-h: min(278px, 38vh);
+    --se-ov-cards-gap: var(--se-space-4);
+  }
+
+  html[data-se-ov] .se-ov-cards:not([hidden]) {
+    position: fixed;
+    inset: auto var(--se-ov-edge) calc(var(--se-ov-foot) + var(--se-ov-h) + var(--se-ov-cards-gap));
+    display: flex;
+    justify-content: center;
+    gap: var(--se-ov-cards-gap);
+    height: var(--se-ov-cards-h);
+    pointer-events: none; /* the gaps beside them are the overlay's */
+    font-family: var(--se-font);
+  }
+
+  /* Steam clears the overlay to show a pinned window's opacity (PreviewPinnedView) */
+  html:has(._3dzz4sqvcDWyrwFhHBVubL) .se-ov-cards {
+    opacity: 0;
+  }
+}
+
+/* Game Overview: one card as wide as the bar, in the cards' place (overlay-overview.css) */
+@media (min-width: 1240px) {
+  html[data-se-ov-cards~="alone"] {
+    --se-ov-cards-h: min(290px, 100vh - 164px - var(--se-ov-foot) - var(--se-ov-h) - var(--se-ov-cards-gap));
+  }
+}
+
+/* Room for the game's art too (its card's own height shows it: overlay-overview.css) */
+@media (min-width: 1240px) and (min-height: 760px) {
+  html[data-se-ov-cards~="alone"] {
+    --se-ov-cards-h: 458px;
+  }
+}
+
+/* ---------- A card ---------- */
+
+.se-ov-card {
+  flex: 0 1 440px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  border-radius: var(--se-radius-card);
+  background: var(--se-bg);
+  box-shadow: var(--se-edge), var(--se-shadow-md);
+  color: var(--se-text);
+  pointer-events: auto;
+}
+
+.se-ov-card[data-card="Timer"] {
+  flex-basis: 580px;
+  container: se-ov-clock / size; /* its height is always set: a tall card's (overlay-clock.css) */
+}
+
+.se-ov-card[data-card="GameOverview"] {
+  flex-basis: 100%;
+}
+
+.se-ov-card-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--se-space-2);
+  padding: var(--se-space-3) var(--se-space-3) var(--se-space-2) var(--se-space-4);
+}
+
+.se-ov-card-head h2 {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  margin: 0;
+  font: var(--se-type-title);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Open on the web (Guides, Discussions): right after the heading, the card's other tools at its end */
+.se-ov-card[data-card="Guides"] .se-ov-card-head h2,
+.se-ov-card[data-card="Discussions"] .se-ov-card-head h2 {
+  flex: 0 1 auto;
+}
+
+.se-ov-web {
+  margin-inline-end: auto;
+}
+
+/* A card's heading and the button beside it that opens what the card stands in for (overlay-cards.js
+   headingOf), in the overlay's page and in Steam's Notes window */
+.se-ov-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-1);
+}
+
+.se-ov-heading > span {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.se-ov-card-head .se-ov-pick {
+  flex: none;
+  height: var(--se-hit);
+  padding: 0 var(--se-space-3);
+}
+
+.se-ov-card-count {
+  color: var(--se-text-muted);
+  font: var(--se-type-control);
+  font-variant-numeric: tabular-nums;
+}
+
+.se-ov-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--se-space-2);
+  overflow-y: auto;
+  min-height: 0;
+  padding: 0 var(--se-space-4) var(--se-space-4);
+}
+
+.se-ov-empty {
+  margin: auto;
+  color: var(--se-text-muted);
+  font: var(--se-type-body-lg);
+}
+
+.se-ov-tool {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--se-hit);
+  height: var(--se-hit);
+  padding: 0;
+  border: 0;
+  border-radius: var(--se-radius-control);
+  background: none;
+  color: var(--se-text-muted);
+  cursor: pointer;
+}
+
+.se-ov-tool:hover:enabled {
+  background: var(--se-hover);
+  color: var(--se-text-strong);
+}
+
+.se-ov-tool:disabled {
+  color: var(--se-white-25);
+  cursor: default;
+}
+
+.se-ov-tool .se-ov-icon {
+  width: var(--se-icon-md);
+  height: var(--se-icon-md);
+}
+
+.se-ov-icon-bubble {
+  -webkit-mask-image: var(--se-icon-bubble);
+  mask-image: var(--se-icon-bubble);
+}
+
+.se-ov-icon-invite {
+  -webkit-mask-image: var(--se-icon-invite);
+  mask-image: var(--se-icon-invite);
+}
+
+.se-ov-icon-close-sm {
+  -webkit-mask-image: var(--se-icon-close-sm);
+  mask-image: var(--se-icon-close-sm);
+}
+
+.se-ov-icon-clock {
+  -webkit-mask-image: var(--se-icon-clock);
+  mask-image: var(--se-icon-clock);
+}
+
+.se-ov-icon-pin {
+  -webkit-mask-image: var(--se-icon-pin);
+  mask-image: var(--se-icon-pin);
+}
+
+.se-ov-icon-play {
+  -webkit-mask-image: var(--se-icon-play);
+  mask-image: var(--se-icon-play);
+}
+
+.se-ov-icon-pause {
+  -webkit-mask-image: var(--se-icon-pause);
+  mask-image: var(--se-icon-pause);
+}
+
+.se-ov-icon-repeat {
+  -webkit-mask-image: var(--se-icon-repeat);
+  mask-image: var(--se-icon-repeat);
+}
+
+.se-ov-icon-refresh {
+  -webkit-mask-image: var(--se-icon-refresh);
+  mask-image: var(--se-icon-refresh);
+}
+
+.se-ov-icon-trophy {
+  -webkit-mask-image: var(--se-icon-trophy);
+  mask-image: var(--se-icon-trophy);
+}
+
+.se-ov-icon-photo {
+  -webkit-mask-image: var(--se-icon-photo);
+  mask-image: var(--se-icon-photo);
+}
+
+.se-ov-icon-book {
+  -webkit-mask-image: var(--se-icon-book);
+  mask-image: var(--se-icon-book);
+}
+
+.se-ov-icon-news {
+  -webkit-mask-image: var(--se-icon-news);
+  mask-image: var(--se-icon-news);
+}
+
+.se-ov-icon-friends {
+  -webkit-mask-image: var(--se-icon-friends);
+  mask-image: var(--se-icon-friends);
+}
+
+.se-ov-icon-external {
+  -webkit-mask-image: var(--se-icon-external);
+  mask-image: var(--se-icon-external);
+}
+
+/* ---------- Rows: achievements, friends ---------- */
+
+.se-ov-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--se-space-3);
+  min-width: 0;
+}
+
+.se-ov-row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.se-ov-row-text b,
+.se-ov-row-text span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.se-ov-row-text b {
+  font: 700 var(--se-fs-md)/18px var(--se-font);
+}
+
+.se-ov-row-text span {
+  color: var(--se-text-muted);
+  font: 500 var(--se-fs-sm)/16px var(--se-font);
+}
+
+.se-ov-ach {
+  padding: var(--se-space-1) 0;
+}
+
+.se-ov-ach-icon {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--se-radius-md);
+  background: var(--se-surface-2);
+  box-shadow: 0 0 0 1px var(--se-white-10);
+}
+
+.se-ov-ach-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+/* The game page's rarity glow and sparkles (client/shared/achievement-tiers.css), held still */
+[data-se-tier]:not([data-se-tier-locked]) > .se-ov-ach-icon,
+[data-se-tier] > .se-ov-lead-head .se-ov-ach-icon {
+  box-shadow: 0 0 0 1px var(--se-white-10), var(--se-tier-aura) color-mix(in srgb, var(--se-tier) 60%, transparent);
+}
+
+.se-ov-ach-icon .se-ach-spark {
+  animation: none;
+}
+
+.se-ov-meter {
+  display: block;
+  height: 4px;
+  margin-top: var(--se-space-1);
+  border-radius: var(--se-radius-pill);
+  background: linear-gradient(var(--se-tier, var(--se-accent)) 0 0) 0 / var(--se-ov-done) 100% no-repeat var(--se-white-07);
+}
+
+.se-ov-ach-side {
+  flex: none;
+  text-align: end;
+  font: 600 var(--se-fs-sm)/16px var(--se-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.se-ov-ach-side b,
+.se-ov-ach-side span {
+  display: block;
+}
+
+.se-ov-ach-side b {
+  color: var(--se-tier, var(--se-text-dim));
+  font-weight: inherit;
+}
+
+.se-ov-ach-side span {
+  color: var(--se-text-muted);
+}
+
+.se-ov-friend {
+  --se-ov-ring: var(--se-offline);
+
+  padding: var(--se-space-1) 0 var(--se-space-1) var(--se-space-1);
+}
+
+.se-ov-friend[data-state="online"] {
+  --se-ov-ring: var(--se-online);
+}
+
+.se-ov-friend[data-state="ingame"] {
+  --se-ov-ring: var(--se-running);
+}
+
+.se-ov-friend[data-state="online"][data-away] {
+  --se-ov-ring: var(--se-away);
+}
+
+.se-ov-friend[data-state="ingame"][data-away] {
+  --se-ov-ring: var(--se-away-ingame);
+}
+
+.se-ov-avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 23%;
+  background: var(--se-surface-2);
+  box-shadow: 0 0 0 2px var(--se-bg), 0 0 0 4px var(--se-ov-ring);
+}
+
+.se-ov-friend[data-state="ingame"] .se-ov-row-text span {
+  color: var(--se-running);
+}
+
+/* ---------- Achievements, Notes, Clock, Guides, Discussions, Workshop, DLC, Media, Friends, Controller, Settings ---------- */
+
+/* Steam's own window is the card (overlay-window.js): here only its place and its shadow. It has the
+   room to read and write in, up to the recording's bar; the others keep their height beside it */
+@media (min-width: 1240px) {
+  html[data-se-ov-cards~="tall"] {
+    --se-ov-cards-h: min(430px, 100vh - 164px - var(--se-ov-foot) - var(--se-ov-h) - var(--se-ov-cards-gap));
+  }
+
+  html[data-se-ov-cards~="tall"] .se-ov-cards {
+    align-items: flex-end;
+  }
+
+  html[data-se-ov-cards~="tall"] .se-ov-card {
+    height: min(278px, 38vh);
+  }
+
+  html[data-se-ov-cards~="tall"] .se-ov-card[data-card="Achievements"],
+  html[data-se-ov-cards~="tall"] .se-ov-card[data-card="Notes"],
+  html[data-se-ov-cards~="tall"] .se-ov-card[data-card="Timer"],
+  html[data-se-ov-cards~="tall"] .se-ov-card[data-card="Guides"],
+  html[data-se-ov-cards~="tall"] .se-ov-card[data-card="Discussions"],
+  html[data-se-ov-cards~="tall"] .se-ov-card[data-card="Workshop"],
+  html[data-se-ov-cards~="tall"] .se-ov-card[data-card="DLC"],
+  html[data-se-ov-cards~="tall"] .se-ov-card[data-card="Screenshots"],
+  html[data-se-ov-cards~="tall"] .se-ov-card[data-card="FriendsList"],
+  html[data-se-ov-cards~="tall"] .se-ov-card[data-card="Controller"],
+  html[data-se-ov-cards~="tall"] .se-ov-card[data-card="Timeline"] {
+    flex-basis: 920px;
+    height: 100%;
+  }
+}
+
+.se-ov-card[data-placed] {
+  background: none;
+  box-shadow: var(--se-shadow-md);
+  pointer-events: none;
+}
+
+.se-ov-card[data-placed] > * {
+  visibility: hidden;
+}
+
+/* ---------- Clock ---------- */
+
+.se-ov-look {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--se-space-2);
+  min-width: 0;
+}
+
+.se-ov-look[hidden] {
+  display: none;
+}
+
+.se-ov-look-name {
+  color: var(--se-text-muted);
+  font: var(--se-type-control);
+  white-space: nowrap;
+}
+
+.se-ov-look .se-ov-card-count {
+  min-width: 5ch;
+  text-align: end;
+}
+
+/* Its name has the room first: the sliders' names go, then the pin's, all three in their tooltips */
+@container se-ov-clock (max-width: 560px) {
+  .se-ov-look-name {
+    display: none;
+  }
+}
+
+@container se-ov-clock (max-width: 440px) {
+  .se-ov-look:not([hidden]) + .se-ov-pin span:last-child {
+    display: none;
+  }
+}
+
+.se-ov-pin {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-2);
+}
+
+.se-ov-pick[aria-pressed="true"],
+.se-ov-square[aria-pressed="true"] {
+  background: var(--se-accent-surface);
+  color: var(--se-accent);
+}
+
+.se-ov-clock-top,
+.se-ov-clock-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+/* The time has the room the timer leaves, the timer kept together under it */
+.se-ov-clock-top {
+  flex: 1 0 auto;
+  justify-content: space-between;
+  min-height: 56px;
+}
+
+.se-ov-clock-time,
+.se-ov-clock-left {
+  color: var(--se-text-strong);
+  font: 800 44px/48px var(--se-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.se-ov-clock-time small {
+  color: var(--se-text-muted);
+  font-size: .5em;
+  font-weight: 700;
+}
+
+.se-ov-clock-left {
+  color: var(--se-accent);
+}
+
+.se-ov-clock-fields {
+  display: flex;
+  gap: var(--se-space-2);
+}
+
+.se-ov-clock-fields label {
+  display: grid;
+  gap: var(--se-space-half);
+  justify-items: center;
+  min-width: 52px;
+  color: var(--se-text-muted);
+  font: var(--se-type-caption);
+}
+
+.se-ov-clock-fields input {
+  box-sizing: border-box;
+  width: 48px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--se-radius-control);
+  background: var(--se-surface-2);
+  color: var(--se-text-strong);
+  font: var(--se-type-heading);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.se-ov-clock-fields input:hover {
+  background: var(--se-hover);
+}
+
+.se-ov-clock-fields input:focus,
+.se-ov-clock-fields input[data-se-typing] {
+  outline: var(--se-focus-outline);
+}
+
+/* A slider, filled up to its handle: --se-ov-at, 0 to 1 (overlay-cards.js) */
+.se-ov-range {
+  --se-ov-thumb: 16px;
+  --se-ov-track: 4px;
+  flex: 0 1 64px;
+  box-sizing: border-box;
+  width: 64px;
+  min-width: 40px;
+  height: var(--se-hit);
+  margin: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.se-ov-range::-webkit-slider-runnable-track {
+  height: var(--se-ov-track);
+  border-radius: var(--se-radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--se-accent) calc(var(--se-ov-thumb) / 2 + var(--se-ov-at, 0) * (100% - var(--se-ov-thumb))),
+    var(--se-white-12) 0
+  );
+}
+
+.se-ov-range::-webkit-slider-thumb {
+  width: var(--se-ov-thumb);
+  height: var(--se-ov-thumb);
+  margin-top: calc((var(--se-ov-track) - var(--se-ov-thumb)) / 2);
+  border: 0;
+  border-radius: 50%;
+  background: var(--se-text-strong);
+  box-shadow: var(--se-shadow-sm);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.se-ov-range:focus-visible {
+  border-radius: var(--se-radius-control);
+  outline: var(--se-focus-outline);
+}
+
+.se-ov-clock-slide {
+  --se-ov-thumb: 24px;
+  --se-ov-track: 8px;
+  display: block;
+  width: 100%;
+}
+
+.se-ov-clock-marks {
+  position: relative;
+  height: 26px;
+  margin: 0 12px; /* half the handle */
+  color: var(--se-text-muted);
+  font: var(--se-type-label);
+}
+
+.se-ov-clock-marks span {
+  position: absolute;
+  top: 0;
+  left: calc(var(--se-ov-at) * 100%);
+  padding-top: 12px;
+  background: linear-gradient(var(--se-white-25) 0 0) top / 1px 8px no-repeat;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.se-ov-clock-foot {
+  gap: var(--se-space-2);
+}
+
+.se-ov-square {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 0 var(--se-space-2); /* a number and its unit take a line each */
+  border: 0;
+  border-radius: var(--se-radius-control);
+  background: var(--se-surface-2);
+  color: var(--se-text);
+  font: var(--se-type-caption);
+  text-align: center;
+  cursor: pointer;
+}
+
+.se-ov-square:hover:enabled {
+  background: var(--se-hover);
+  color: var(--se-text-strong);
+}
+
+.se-ov-square .se-ov-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.se-ov-square[data-main],
+.se-ov-square[data-main]:hover:enabled {
+  background: var(--se-accent);
+  color: var(--se-on-accent);
+}
+
+.se-ov-square[data-main]:hover:enabled {
+  background: var(--se-accent-hover);
+}
+
+.se-ov-square:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.se-ov-clock-ends {
+  flex: 1;
+  color: var(--se-text-dim);
+  font: var(--se-type-control);
+  text-align: end;
+}
+
+.se-ov-pick {
+  overflow: hidden;
+  height: 36px;
+  padding: 0 var(--se-space-2);
+  border: 0;
+  border-radius: var(--se-radius-control);
+  background: var(--se-surface-2);
+  color: var(--se-text);
+  font: var(--se-type-control);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.se-ov-pick:hover {
+  background: var(--se-hover);
+  color: var(--se-text-strong);
+}
+
+/* A list's order or period, at the end of its tabs: words and a chevron, a pick's ground on hover
+   (Achievements' sort, Guides' period) */
+.se-ov-sort {
+  display: flex;
+  align-items: center;
+  gap: var(--se-space-1);
+  height: var(--se-hit);
+  padding: 0 var(--se-space-3);
+}
+
+.se-ov-sort:not(:hover, [aria-expanded="true"]) {
+  background: none;
+  color: var(--se-text-dim);
+}
+
+.se-ov-sort[aria-expanded="true"] {
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  background: var(--se-hover);
+}
+
+/* A card's way out to a page (the Store, the Workshop): the accent's pick, an icon and its words */
+.se-ov-go {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--se-space-2);
+  height: var(--se-hit);
+  padding: 0 var(--se-space-3);
+  background: var(--se-accent-surface);
+  color: var(--se-accent);
+}
+
+.se-ov-go .se-ov-icon {
+  width: var(--se-icon-sm);
+  height: var(--se-icon-sm);
+}
+
+/* An on/off switch, a card's own (DLC, Workshop): the client's (client/settings/dialog/controls.css), its track on the field */
+.se-ov-switch {
+  position: relative;
+  flex: none;
+  width: var(--se-switch-w);
+  height: var(--se-switch-h);
+  padding: 0;
+  border: 0;
+  border-radius: var(--se-radius-pill);
+  background: var(--se-field);
+  box-shadow: var(--se-edge);
+  cursor: pointer;
+  transition: background-color var(--se-dur) var(--se-ease);
+}
+
+.se-ov-switch::after {
+  content: "";
+  position: absolute;
+  top: calc((var(--se-switch-h) - var(--se-switch-knob)) / 2);
+  left: calc((var(--se-switch-h) - var(--se-switch-knob)) / 2);
+  width: var(--se-switch-knob);
+  height: var(--se-switch-knob);
+  border-radius: 50%;
+  background: var(--se-text-muted);
+  transition: transform var(--se-dur) var(--se-ease), background-color var(--se-dur) var(--se-ease);
+}
+
+.se-ov-switch[aria-checked="true"] {
+  background: var(--se-accent);
+  box-shadow: none;
+}
+
+.se-ov-switch[aria-checked="true"]::after {
+  background: var(--se-bg-ink);
+  transform: translateX(calc(var(--se-switch-w) - var(--se-switch-h)));
+}
+
+.se-ov-switch:dir(rtl)::after {
+  right: calc((var(--se-switch-h) - var(--se-switch-knob)) / 2);
+  left: auto;
+}
+
+.se-ov-switch[aria-checked="true"]:dir(rtl)::after {
+  transform: translateX(calc(var(--se-switch-h) - var(--se-switch-w)));
+}
+
+/* Sent to Steam, pending until Steam reports it (DLC) to flip */
+.se-ov-switch[aria-busy="true"]::after {
+  animation: se-pulse var(--se-dur-shimmer) var(--se-ease-inout) infinite;
+}
+
+/* ---------- A screenshot or clip tile (Game Overview's) ---------- */
+
+.se-ov-shot {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--se-ov-ratio, 16 / 9);
+  padding: 0;
+  border: 0;
+  border-radius: var(--se-radius-md);
+  background: var(--se-surface-2);
+  cursor: pointer;
+}
+
+.se-ov-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.se-ov-shot:hover img {
+  filter: brightness(1.12);
+}
+
+.se-ov-shot span {
+  position: absolute;
+  inset: auto var(--se-space-2) var(--se-space-2) auto;
+  padding: var(--se-space-half) var(--se-space-2);
+  border-radius: var(--se-radius-sm);
+  background: var(--se-glass);
+  color: var(--se-text-strong);
+  font: var(--se-type-caption);
+  font-variant-numeric: tabular-nums;
+}
