@@ -117,7 +117,7 @@
         try {
           got[name] = await from();
         } catch (err) {
-          console.warn(`[Steam Enhanced overlay] Game Overview ${name}`, err);
+          SE.debug.note(err, `Game Overview ${name}`);
           got[name] ??= none;
         }
         ns.sync();
@@ -460,32 +460,35 @@
 
     const search = { query: '', state: '', list: [], total: 0, wait: 0 };
     const searchPage = () => openPage(`https://steamcommunity.com/app/${game.appid}/guides/?searchText=${encodeURIComponent(search.query)}`);
-    const typed = (text) => {
-      clearTimeout(search.wait);
+    // A field's guide search, asked of Steam once the words rest: into `into` ({ query, state, list, total,
+    // wait }), `count` results for the game `appidOf()` names (the Guides card's too)
+    const guideSearch = (into, count, appidOf) => (text) => {
+      clearTimeout(into.wait);
       const words = text.trim();
       const query = words.length < TYPED_MIN ? '' : words;
-      if (query !== search.query) Object.assign(search, { query, state: query ? 'asking' : '' });
+      if (query !== into.query) Object.assign(into, { query, state: query ? 'asking' : '' });
       ns.sync();
-      if (search.state !== 'asking') return;
-      const { appid } = game;
-      search.wait = setTimeout(async () => {
+      if (into.state !== 'asking') return;
+      const appid = appidOf();
+      into.wait = setTimeout(async () => {
         let change;
         try {
-          const answer = await queryGuides(appid, RESULTS, (ask) => {
+          const answer = await queryGuides(appid, count, (ask) => {
             ask.set_query_type(BY_TEXT);
             ask.set_search_text(query);
           });
           const list = guidesOf(answer);
           change = { state: 'found', list, total: Math.max(list.length, answer.total || 0) };
         } catch (err) {
-          console.warn('[Steam Enhanced overlay] guide search', err);
+          SE.debug.note(err, 'guide search');
           change = { state: 'failed' };
         }
-        if (search.query !== query || game.appid !== appid) return; // typed on since
-        Object.assign(search, change);
+        if (into.query !== query || appidOf() !== appid) return; // typed on since
+        Object.assign(into, change);
         ns.sync();
       }, TYPED_MS);
     };
+    const typed = guideSearch(search, RESULTS, () => game.appid);
     const note = (text) => el('p', 'se-ov-empty', text);
     const resultColumns = () => {
       const { query, state, list, total } = search;
@@ -690,7 +693,7 @@
         return [];
       },
       visit,
-      guideKit: { favoriteGuides, queryGuides, guidesOf, guideRow, favoriteRow, starsOf, picture, recall, remember, openPage, filtered, hiddenContent, steamLanguage },
+      guideKit: { favoriteGuides, queryGuides, guidesOf, guideRow, favoriteRow, starsOf, picture, recall, remember, openPage, filtered, hiddenContent, steamLanguage, marked, guideSearch },
     };
     return card;
   };

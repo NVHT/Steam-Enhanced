@@ -48,12 +48,14 @@
       if (!popup) return;
       const place = SE.windowPlace(popup, true);
       const { x, y, width, height } = await place.read();
-      const [w, h] = [innerWidth * devicePixelRatio, innerHeight * devicePixelRatio];
-      if (x < w - EDGE_PX && x + width > EDGE_PX && y < h - EDGE_PX && y >= 0) return;
+      // The game's screen, in the screen's pixels as the place is (overlay-window.js `ownPanel` too)
+      const scale = devicePixelRatio || 1;
+      const [left, top, w, h] = [screenX * scale, screenY * scale, innerWidth * scale, innerHeight * scale];
+      if (x < left + w - EDGE_PX && x + width > left + EDGE_PX && y < top + h - EDGE_PX && y >= top) return;
       if (height > h) place.size(width, h);
-      place.move(Math.max(0, (w - width) / 2), Math.max(0, (h - height) / 2));
+      place.move(left + Math.max(0, (w - width) / 2), top + Math.max(0, (h - height) / 2));
     } catch (err) {
-      console.warn('[Steam Enhanced overlay] friends window place', err);
+      SE.debug.note(err, 'friends window place');
     }
   };
   const openWindow = (name) => {
@@ -71,7 +73,7 @@
       ov.SetWindowVisibility(name, CLOSED);
       ov.SetWindowVisibility(name, SHOWN);
     } catch (err) {
-      console.warn(`[Steam Enhanced overlay] ${name} window`, err);
+      SE.debug.note(err, `${name} window`);
     }
   };
 
@@ -216,7 +218,7 @@
     const hit = answers.get(name);
     if (hit && now - hit.at < seconds) return hit.promise;
     const promise = ask().catch((err) => {
-      console.warn(`[Steam Enhanced overlay] ${name}`, err);
+      SE.debug.note(err, `${name}`);
       answers.delete(name);
       return [];
     });
@@ -230,7 +232,7 @@
     overlay, client, openWindow, button, icon, headingOf, leftToSteam: (name) => companion === false && [...READ_BY_PLUGIN].some((def) => def.window === name), slider, setSlider, word, textOf, draw, kept, forget: (name) => answers.delete(name), self: () => run(() => friendStore().self), sync: () => sync(),
     // Game Overview's, which has a part of every other card
     show: (def) => show(def), hide: (def) => hide(def), isOpen: (def) => open.has(def), openInstead, timeOf: window.__seOverlayBar.timeOf,
-    friendStore, friendsIn, friendOf, withFace, chatButton, inviteButton, canInvite, askConnect, invite: inviteFriend, wasInvited: (friend) => invited.has(friend.id),
+    friendStore, friendsIn, friendOf, withFace, chatButton, inviteButton, canInvite, askConnect, wasInvited: (friend) => invited.has(friend.id),
     cards: {},
   };
   const friends = ns.cards.friends = window.__seOverlayCardsParts.friends(ns);
@@ -239,7 +241,7 @@
   const notes = window.__seOverlayCardsParts.notes(ns);
   const overview = window.__seOverlayCardsParts.overview(ns);
   const guides = ns.cards.guides = window.__seOverlayCardsParts.guides(ns, overview.guideKit);
-  const discussions = window.__seOverlayCardsParts.discussions(ns);
+  const discussions = window.__seOverlayCardsParts.discussions(ns, overview.guideKit);
   const workshop = window.__seOverlayCardsParts.workshop(ns, overview.guideKit);
   const dlc = window.__seOverlayCardsParts.dlc(ns);
   const READ_BY_PLUGIN = new Set([guides, discussions]);
@@ -274,7 +276,7 @@
       .then(() => def.load(appid, gameid))
       .then((data) => { card.data = data; })
       .catch((err) => {
-        console.warn(`[Steam Enhanced overlay] ${def.window} card`, err);
+        SE.debug.note(err, `${def.window} card`);
         card.data ??= [];
       })
       .finally(() => {
@@ -350,7 +352,6 @@
   };
   const show = (def) => {
     place(def);
-    def.opened?.();
     sync();
   };
   const hide = (def) => {

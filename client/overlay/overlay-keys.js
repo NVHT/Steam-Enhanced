@@ -12,35 +12,8 @@
   const { el, run } = SE;
 
   const NAME = 'SteamEnhancedKeys';
-  // Steam's EPopupCreationFlags: see-through, no taskbar button, no shadow
-  const FLAGS = 256 | 8 | 16384;
-  const FOCUS_MS = 200; // a new window takes the keys only once it's up
   const PASSED = new Set(['Enter', 'Escape', 'ArrowUp', 'ArrowDown']);
   const TYPING = 'data-se-typing';
-
-  const ownerOf = () => [...SE.owners()].find((owner) => run(() => owner.g_PopupManager)) || null;
-
-  /*
-   * A window of our own in the game's overlay, as Steam's popup manager makes its own there: `box` its
-   * { width, height, left, top } in the screen's pixels. Its window, or null.
-   */
-  parts.overlayWindow = (name, box, flags) => {
-    // Steam takes an overlay window's place in CSS pixels and scales them itself (STEAM-NOTES.md)
-    const css = (n) => Math.round(n / (devicePixelRatio || 1));
-    const dimensions = { width: Math.max(1, css(box.width)), height: Math.max(1, css(box.height)), left: css(box.left), top: css(box.top) };
-    const owner = ownerOf();
-    const Popups = run(() => owner.g_PopupManager.constructor);
-    const info = run(() => window.__seOverlayBar.instance().params.browserInfo);
-    if (!Popups?.CreatePopup || !info) return null;
-    const made = run(() => Popups.CreatePopup(name, {
-      title: '',
-      dimensions,
-      eCreationFlags: flags,
-      target_browser: info,
-      owner_window: owner,
-    }));
-    return made?.popup || null;
-  };
 
   /*
    * Returns the field's let-go. With `all` (a shortcut recorder) nothing is typed: every key pressed
@@ -86,20 +59,16 @@
 
     const open = () => {
       if (popup && !popup.closed) return;
+      if (popup) close(); // Steam closed the catcher: its mark and listeners go with it
       const rect = field.getBoundingClientRect();
       const scale = devicePixelRatio || 1;
-      const win = parts.overlayWindow(NAME, { width: 1, height: 1, left: Math.round((screenX + rect.left) * scale), top: Math.round((screenY + rect.bottom) * scale) }, FLAGS);
+      const win = parts.overlayWindow(NAME, { width: 1, height: 1, left: Math.round((screenX + rect.left) * scale), top: Math.round((screenY + rect.bottom) * scale) }, { opacity: '0' });
       if (!win) {
-        console.warn('[Steam Enhanced overlay] key window not made');
+        SE.debug.note('key window not made', 'overlay');
         return;
       }
       popup = win;
       const doc = win.document;
-      for (const node of [doc.documentElement, doc.body]) {
-        node.style.setProperty('background', 'transparent', 'important');
-        node.style.setProperty('opacity', '0', 'important');
-        node.style.setProperty('overflow', 'hidden', 'important');
-      }
       catcher = el('input');
       catcher.type = 'text';
       catcher.spellcheck = false;
@@ -128,16 +97,12 @@
       });
       box.addEventListener('input', () => copy(box));
       doc.addEventListener('selectionchange', () => follow(field, box));
-      // Steam gives a new overlay window the keys once it's up, and asked all three ways
-      wait = setTimeout(() => run(() => {
-        const steam = win.SteamClient.Window;
-        steam.ShowWindow();
-        steam.BringToFront();
-        steam.SetKeyFocus(true);
+      wait = parts.whenUp(() => {
+        parts.giveKeys(win);
         box.focus();
         field.setAttribute(TYPING, '');
         box.setSelectionRange(field.selectionStart ?? box.value.length, field.selectionEnd ?? box.value.length);
-      }), FOCUS_MS);
+      });
       document.addEventListener('pointerdown', outside, true);
       document.addEventListener('selectionchange', picked);
     };
@@ -150,4 +115,25 @@
       close();
     };
   };
+
+  /*
+   * Text to the clipboard from the overlay's page, a promise of whether it went. The clipboard takes
+   * a write only from a focused page, which this one never is: written from a one-pixel window of our
+   * own once it has the keys, then closed. The dev tools' Copy (dev/perf-panel.js, dev/inspector.js).
+   */
+  parts.copyText = (text) => new Promise((done) => {
+    const scale = devicePixelRatio || 1;
+    const win = parts.overlayWindow(`${NAME}Copy`, { width: 1, height: 1, left: Math.round(screenX * scale), top: Math.round(screenY * scale) }, { opacity: '0' });
+    if (!win) {
+      done(false);
+      return;
+    }
+    parts.whenUp(() => {
+      run(() => parts.giveKeys(win));
+      SE.copy(text, win).catch(() => false).then((copied) => {
+        run(() => win.close());
+        done(copied);
+      });
+    });
+  });
 })(window.__se);

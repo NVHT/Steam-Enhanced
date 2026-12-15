@@ -130,21 +130,28 @@
       return JSON.parse(read.notes).notes || [];
     };
 
-    const { render, written } = parts.notesBB; // overlay-notes-bbcode.js
+    const { render, written, nodeOf } = parts.notesBB; // overlay-notes-bbcode.js
 
     /* ---------- Saving ---------- */
 
     let card = null; // the open card's record: { node, data (the notes, as read), ... }
     let fresh = null; // a new note not saved yet: Steam's shape, its `not_persisted` kept off
-    const listNow = () => [...(card?.data || []), ...(fresh && !card?.data?.some((note) => note.id === fresh.id) ? [fresh] : [])];
+    // note id → { game, id, note, failed }: what's written here until its save lands (or fails: tried again at the next flush)
+    const pending = new Map();
+    // The notes as read, what's written here over them
+    const listNow = () => {
+      const game = appid();
+      const mine = [...pending.values()].filter((entry) => entry.game === game).map((entry) => entry.note);
+      const list = (card?.data || []).map((note) => mine.find((one) => one.id === note.id) || note);
+      return [...list, ...[...mine, fresh].filter((note) => note && !list.some((one) => one.id === note.id))];
+    };
     let queue = Promise.resolve();
     let saving = 0; // saves under way
     let failed = false;
     const bases = new Map(); // note id → its time_modified as last read or saved here: newer in the file, Steam's window wrote it
-    // change(notes) → the notes to write: queued, each on the file as it is now (Steam's window or the cloud may have changed it)
-    const save = (change) => {
+    // change(notes) → the notes to write: queued, each on the file as it is now (Steam's window or the cloud may have changed it); → whether it landed
+    const save = (id, change) => {
       saving++;
-      const id = appid();
       queue = queue.then(async () => {
         const notes = change(await readNotes(id));
         const body = { notes };
@@ -155,18 +162,54 @@
         run(() => ns.client().GameNotes.SyncToServer()); // its cloud copy, as Steam's own save asks for
         if (card && id === appid()) card.data = notes;
         failed = false;
+        return true;
       }).catch((err) => {
-        console.warn('[Steam Enhanced overlay] Notes', err);
+        SE.debug.note(err, 'Notes');
         failed = true;
+        return false;
       }).finally(() => {
         saving--;
         ns.sync();
+      });
+      return queue;
+    };
+    // The card's read, queued after the saves: never one from before a save, drawn after it landed
+    const readQueued = (id) => {
+      const read = queue.then(() => readNotes(id));
+      queue = read.catch(() => { /* the card's load tells it; the saves after go on */ });
+      return read;
+    };
+    // A note as written here, saved
+    const put = (entry) => {
+      const { game, id, note } = entry;
+      entry.failed = false;
+      save(game, (notes) => {
+        const at = notes.findIndex((one) => one.id === id);
+        if (at >= 0 && notes[at].time_modified > (bases.get(id) ?? Infinity)) {
+          // Changed in Steam's own Notes meanwhile: theirs stays, what's written here goes beside it
+          entry.copy ??= `${Date.now().toString(36)}c`; // one copy, however often it's tried
+          const copy = { ...notes[at], id: entry.copy, title: note.title, content: note.content, time_created: note.time_modified, time_modified: note.time_modified };
+          notes.push(copy);
+          bases.set(copy.id, note.time_modified);
+          if (writing?.id === id) writing.id = copy.id;
+          if (picked.get(game) === id) picked.set(game, copy.id);
+          editor?.tell(t('Steam’s Notes changed this note meanwhile: yours is saved as a new note'));
+          return notes;
+        }
+        if (at >= 0) notes[at] = { ...notes[at], title: note.title, content: note.content, time_modified: note.time_modified };
+        else notes.push(note);
+        bases.set(id, note.time_modified);
+        return notes;
+      }).then((ok) => {
+        if (pending.get(id) !== entry) return; // written again meanwhile: that save's
+        if (ok) pending.delete(id);
+        else entry.failed = true;
       });
     };
 
     /* ---------- The editor, a window of our own over the card's note ---------- */
 
-    let writing = null; // { id, at: [x, y] where the note was pressed, in its own pixels, or null }
+    let writing = null; // { id, game (its appid, kept: the overlay's can go with the game before the last save), at: [x, y] where the note was pressed, in its own pixels, or null }
     let editor = null; // its parts, while its window is there: { doc, page, load(note), update() }
     let dirty = false;
     let saveWait = 0;
@@ -175,32 +218,20 @@
     // What's written, saved now (as the note, the card or the overlay goes)
     const flush = () => {
       clearTimeout(saveWait);
+      for (const entry of pending.values()) if (entry.failed) put(entry); // not saved before: tried again
       if (!dirty || !editor || !writing) return;
       dirty = false;
       const { content, title } = written(editor.page);
-      const id = writing.id;
+      const { id, game } = writing;
       const made = fresh?.id === id ? fresh : null;
       if (made && !content) return; // a new note left empty isn't kept
       const time = Math.floor(Date.now() / 1000);
-      const game = appid();
-      save((notes) => {
-        const at = notes.findIndex((note) => note.id === id);
-        if (at >= 0 && notes[at].time_modified > (bases.get(id) ?? Infinity)) {
-          // Changed in Steam's own Notes meanwhile: theirs stays, what's written here goes beside it
-          const copy = { ...notes[at], id: `${Date.now().toString(36)}c`, title, content, time_created: time, time_modified: time };
-          notes.push(copy);
-          bases.set(copy.id, time);
-          if (writing?.id === id) writing.id = copy.id;
-          if (picked.get(game) === id) picked.set(game, copy.id);
-          editor?.tell(t('Steam’s Notes changed this note meanwhile: yours is saved as a new note'));
-          return notes;
-        }
-        if (at >= 0) notes[at] = { ...notes[at], title, content, time_modified: time };
-        else notes.push({ ...(made || { id, appid: game, ordinal: 0, time_created: time }), title, content, time_modified: time });
-        bases.set(id, time);
-        return notes;
-      });
-      if (made) fresh = null; // in the file from now on
+      const base = made || pending.get(id)?.note || card?.data?.find((note) => note.id === id) || { id, appid: game, ordinal: 0, time_created: time };
+      // In listNow() until the save lands: the editor and the card show it, even after the card reads the file again
+      const entry = { game, id, note: { ...base, title, content, time_modified: time } };
+      pending.set(id, entry);
+      put(entry);
+      if (made) fresh = null; // pending, then in the file
       keepNote(render(content).innerHTML);
     };
     const changed = () => {
@@ -395,7 +426,7 @@
           tell(t('That picture is too big'));
           return;
         }
-        const game = appid();
+        const game = writing?.game ?? appid();
         let name = '';
         try {
           const data = new Uint8Array(await file.arrayBuffer());
@@ -406,7 +437,7 @@
           }, { local: true });
           name = answer.filename || '';
         } catch (err) {
-          console.warn('[Steam Enhanced overlay] Notes picture', err);
+          SE.debug.note(err, 'Notes picture');
         }
         if (!name || !page.isConnected) {
           if (page.isConnected) tell(t('Steam couldn’t add the picture'));
@@ -622,7 +653,7 @@
       flush();
       picked.set(appid(), id);
       const switching = writing && writing.id !== id;
-      writing = { id, at, top };
+      writing = { id, game: appid(), at, top };
       if (switching && editor) editor.load(listNow().find((note) => note.id === id));
       ns.sync();
     };
@@ -644,8 +675,9 @@
         dirty = false;
         clearTimeout(saveWait);
       }
+      pending.delete(note.id);
       if (fresh?.id === note.id) fresh = null;
-      else save((notes) => notes.filter((one) => one.id !== note.id));
+      else save(appid(), (notes) => notes.filter((one) => one.id !== note.id));
       if (card) card.data = (card.data || []).filter((one) => one.id !== note.id);
       const next = listNow()[0];
       if (writing) {
@@ -788,7 +820,7 @@
       title: t('Notes'),
       whole: true, // nothing of Steam's window is left to open but itself, beside the heading
       tools: () => [],
-      load: readNotes,
+      load: readQueued,
       draw(c) {
         card = c;
         c.update ??= reader(c.node);

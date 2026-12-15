@@ -198,7 +198,7 @@
       }
       const { appid, pins: before } = game;
       const without = (what, none) => (err) => {
-        console.warn(`[Steam Enhanced overlay] ${what}`, err);
+        SE.debug.note(err, what);
         return none;
       };
       game.asking = true;
@@ -218,7 +218,7 @@
         const sig = JSON.stringify([list, game.pins]);
         if (sig !== game.sig) Object.assign(game, { list, sig, version: game.version + 1 });
       }).catch((err) => {
-        console.warn('[Steam Enhanced overlay] achievements', err);
+        SE.debug.note(err, 'achievements');
         game.list ??= [];
       }).finally(() => {
         game.asking = false;
@@ -241,10 +241,16 @@
       if (!game.asking && performance.now() - game.at > RELOAD_MS) refresh();
     };
     const tracked = (a) => game.pins.includes(a.strID);
-    const track = (a) => {
-      const pins = tracked(a) ? game.pins.filter((id) => id !== a.strID) : [...game.pins, a.strID];
+    // Steam's list read again first: one that can't be read is never written over (it holds Steam's own pins)
+    const track = async (a) => {
+      const { appid } = game;
+      const on = !tracked(a);
+      const now = await pinsOf(appid).catch((err) => SE.debug.note(err, 'pinned achievements'));
+      if (!now || game.appid !== appid) return;
+      const pins = [...now.filter((id) => id !== a.strID), ...(on ? [a.strID] : [])];
       Object.assign(game, { pins, version: game.version + 1 });
-      run(() => client().Storage.SetString(pinsKey(game.appid), JSON.stringify(pins)));
+      run(() => client().Storage.SetString(pinsKey(appid), JSON.stringify(pins)));
+      ns.sync();
     };
 
     // One you track, you've seen
@@ -342,7 +348,7 @@
             ? players.map((player) => menuItem(() => compare(player), faceOf(player), el('span', null, nameOf(player))))
             : [note(t('No friends have this game'))]));
         } catch (err) {
-          console.warn('[Steam Enhanced overlay] friends with the game', err);
+          SE.debug.note(err, 'friends with the game');
           fill(note(t('Steam didn’t answer')));
         }
       };
@@ -361,7 +367,7 @@
           friend.state = seen && game.list.some((a) => a.key !== undefined) ? 'ready' : 'none';
         } catch (err) {
           // A private profile's: Steam refuses (its own compare treats that as nothing to show)
-          console.warn(`[Steam Enhanced overlay] ${friend.name}'s achievements`, err);
+          SE.debug.note(err, 'a friend\'s achievements');
           friend.state = 'none';
         }
         if (ui.friend === friend && root.isConnected) changed();
@@ -445,10 +451,7 @@
         if (ui.friend) return node;
         if (!a.bAchieved && !secret(a)) {
           const on = tracked(a);
-          const pin = button('se-ov-tool', on ? t('Stop tracking') : t('Track [achievement]'), () => {
-            track(a);
-            update();
-          });
+          const pin = button('se-ov-tool', on ? t('Stop tracking') : t('Track [achievement]'), () => track(a));
           pin.setAttribute('aria-pressed', String(on));
           pin.append(icon('pin'));
           node.append(pin);

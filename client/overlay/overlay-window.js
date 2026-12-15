@@ -18,14 +18,60 @@
   const NUDGES = 5;
   // A window of our own: Steam's EPopupCreationFlags see-through, no taskbar button, no shadow
   const OWN_FLAGS = 256 | 8 | 16384;
-  const OWN_UP_MS = 200; // a new overlay window is shown only once it's up
+  const OWN_UP_MS = 200; // a new overlay window is shown, and takes the keys, only once it's up
+
+  // The window whose popup manager makes the overlay's windows (Steam's shared page)
+  const ownerOf = () => [...SE.owners()].find((owner) => run(() => owner.g_PopupManager)) || null;
+
+  /*
+   * A window of our own in the game's overlay, as Steam's popup manager makes its own there: `box` its
+   * { width, height, left, top } in the screen's pixels; its <html> and <body> see-through and unscrolled,
+   * with `look`'s styles too. Its window, or null.
+   */
+  parts.overlayWindow = (name, box, look = {}) => {
+    // Steam takes an overlay window's place in CSS pixels and scales them itself (STEAM-NOTES.md)
+    const css = (n) => Math.round(n / (devicePixelRatio || 1));
+    const dimensions = { width: Math.max(1, css(box.width)), height: Math.max(1, css(box.height)), left: css(box.left), top: css(box.top) };
+    const owner = ownerOf();
+    const Popups = run(() => owner.g_PopupManager.constructor);
+    const info = run(() => window.__seOverlayBar.instance().params.browserInfo);
+    if (!Popups?.CreatePopup || !info) return null;
+    const made = run(() => Popups.CreatePopup(name, {
+      title: '',
+      dimensions,
+      eCreationFlags: OWN_FLAGS,
+      target_browser: info,
+      owner_window: owner,
+    }));
+    const win = made?.popup;
+    if (!win) return null;
+    const styles = { background: 'transparent', overflow: 'hidden', ...look };
+    for (const node of [win.document.documentElement, win.document.body]) {
+      for (const [prop, value] of Object.entries(styles)) node.style.setProperty(prop, value, 'important');
+    }
+    return win;
+  };
+  // Runs `fn` once a new overlay window is up; returns its timer
+  parts.whenUp = (fn) => setTimeout(() => run(fn), OWN_UP_MS);
+  // Shown and given the keys, as Steam lets a new overlay window have them: asked all three ways (STEAM-NOTES.md)
+  parts.giveKeys = (win) => {
+    const steam = win.SteamClient.Window;
+    steam.ShowWindow();
+    steam.BringToFront();
+    steam.SetKeyFocus(true);
+  };
+  // Steam gives a window of our own no title, so the loader took it for a desktop window: Settings' look and all
+  const desktopLook = (doc, on) => {
+    const sheets = doc.getElementById('se-sheets');
+    if (sheets) sheets.disabled = !on;
+  };
 
   /*
    * Runs `fn` with each window Steam makes for this game's overlay (its popup record), before
    * anything is drawn in it. Returns the cancel.
    */
   parts.onWindowMade = (fn) => {
-    const manager = [...SE.owners()].map((owner) => run(() => owner.g_PopupManager)).find(Boolean);
+    const manager = run(() => ownerOf().g_PopupManager);
     const created = run(() => manager.AddPopupCreatedCallback((entry) => run(() => {
       const pid = entry.browser_info?.m_unPID;
       if (pid && pid === window.__seOverlayBar.instance().params.browserInfo.m_unPID) fn(entry); // else another game's
@@ -172,7 +218,7 @@
   /*
    * A card's Keep on screen and how see-through Steam's window `name` is there, shown while it's kept:
    * `press(on)` keeps it or lets it go; `isPinned()` when it isn't Steam's to tell. Returns
-   * `{ nodes, update(), opacity() }`.
+   * `{ nodes, update() }`.
    */
   parts.keepControls = (ns, name, press, isPinned) => {
     const { overlay, button, icon, slider, setSlider } = ns;
@@ -189,7 +235,6 @@
     pin.append(icon('pin'), el('span', null, t('Keep on screen')));
     return {
       nodes: [look, pin],
-      opacity,
       update() {
         const on = pinned();
         pin.setAttribute('aria-pressed', String(on));
@@ -232,28 +277,23 @@
       const edge = (at, from, room, size) => Math.round(Math.max(from, Math.min(at, from + room - size)));
       const left = edge(x, screenX * scale, innerWidth * scale, width);
       const top = edge(y, screenY * scale, innerHeight * scale, height);
-      own = parts.overlayWindow(spec.name, { width, height, left, top }, OWN_FLAGS);
+      own = parts.overlayWindow(spec.name, { width, height, left, top }, { margin: '0' });
       if (!own) {
-        console.warn(`[Steam Enhanced overlay] ${spec.name} window not made`);
+        SE.debug.note(`${spec.name} window not made`, 'overlay');
         return;
       }
       const win = own;
-      for (const node of [win.document.documentElement, win.document.body]) {
-        node.style.setProperty('margin', '0', 'important');
-        node.style.setProperty('background', 'transparent', 'important');
-        node.style.setProperty('overflow', 'hidden', 'important');
-      }
       win.document.body.append(el('div', spec.own));
       place = saved;
       wanted = saved ? [left, top, width, height] : [];
       upAt = Infinity;
       // Up, then pinned by its own SteamClient, as Steam's pinned windows are
-      upWait = setTimeout(() => run(() => {
+      upWait = parts.whenUp(() => {
         win.SteamClient.Window.ShowWindow();
         win.SteamClient.Overlay.SetWindowPinned(true);
         upAt = performance.now();
         moveTo(win);
-      }), OWN_UP_MS);
+      });
     };
     // CreatePopup's place doesn't hold for an overlay window: moved there as it's read, in the same units
     const moveTo = async (win) => {
@@ -290,8 +330,7 @@
         const html = win.document.documentElement;
         html.removeAttribute(ATTR);
         html.style.opacity = '';
-        const sheets = win.document.getElementById('se-sheets');
-        if (sheets) sheets.disabled = false;
+        desktopLook(win.document, true);
       });
     };
     const close = () => {
@@ -306,9 +345,7 @@
       const node = el('div', spec.box);
       const look = styles(spec);
       doc.head.append(...look);
-      // Steam gives it no title, so the loader took it for a desktop window: Settings' look and all
-      const sheets = doc.getElementById('se-sheets');
-      if (sheets) sheets.disabled = true;
+      desktopLook(doc, false);
       doc.documentElement.setAttribute(ATTR, 'panel');
       frame.append(node);
       let sizes = null;
@@ -369,44 +406,60 @@
       run(bars);
       run(() => win.close());
     };
-    // Where the page's part is, in the screen's pixels: [left, top, width, height]
+    /*
+     * Where the page's part is, in the screen's pixels: [left, top, width, height]. Read again only once
+     * it's resized, the window is or the cards' nodes changed (a card added or dropped beside it moves
+     * it): follow runs on every pass, which reads no geometry.
+     */
+    let seen = null; // { part, at, drop }
+    const forget = () => {
+      run(seen?.drop);
+      seen = null;
+    };
     const placeOf = (part) => {
-      const rect = part.getBoundingClientRect();
-      const scale = devicePixelRatio || 1;
-      return [screenX + rect.left, screenY + rect.top, rect.width, rect.height].map((n) => Math.round(n * scale));
+      if (seen?.part !== part) {
+        forget();
+        const mine = { part, at: null };
+        const stale = () => { mine.at = null; };
+        const sizes = new ResizeObserver(stale);
+        sizes.observe(part);
+        const moves = SE.watch(stale, { scope: '.se-ov-cards', ignore: (node) => part.contains(node), sync: true });
+        addEventListener('resize', stale);
+        mine.drop = () => {
+          sizes.disconnect();
+          moves.disconnect();
+          removeEventListener('resize', stale);
+        };
+        seen = mine;
+      }
+      if (!seen.at) {
+        const rect = part.getBoundingClientRect();
+        const scale = devicePixelRatio || 1;
+        seen.at = [screenX + rect.left, screenY + rect.top, rect.width, rect.height].map((n) => Math.round(n * scale));
+      }
+      return seen.at;
     };
     const open = ([left, top, width, height]) => {
-      const win = parts.overlayWindow(spec.name, { left, top, width, height }, OWN_FLAGS);
+      const win = parts.overlayWindow(spec.name, { left, top, width, height }, { margin: '0' });
       if (!win) {
-        console.warn(`[Steam Enhanced overlay] ${spec.name} window not made`);
+        SE.debug.note(`${spec.name} window not made`, 'overlay');
         return;
       }
       const doc = win.document;
-      for (const node of [doc.documentElement, doc.body]) {
-        node.style.setProperty('margin', '0', 'important');
-        node.style.setProperty('background', 'transparent', 'important');
-        node.style.setProperty('overflow', 'hidden', 'important');
-      }
       doc.documentElement.style.opacity = 0; // seen once it's in place
       doc.documentElement.setAttribute(ATTR, 'editor');
-      // Steam gives it no title, so the loader took it for a desktop window: Settings' look and all
-      const sheets = doc.getElementById('se-sheets');
-      if (sheets) sheets.disabled = true;
+      desktopLook(doc, false);
       doc.head.append(...styles(spec));
       const box = el('div', spec.own);
       doc.body.append(box);
       const mine = { win, box, upAt: 0, shown: false, key: '', tries: 0, settled: false, bars: window.__seScrollbars?.attach(doc) };
       mine.undo = run(() => spec.made(win, box));
-      // Up, then given the keys, as Steam lets a new overlay window have them (overlay-keys.js)
-      mine.wait = setTimeout(() => run(() => {
-        const steam = win.SteamClient.Window;
-        steam.ShowWindow();
-        steam.BringToFront();
-        steam.SetKeyFocus(true);
+      mine.wait = parts.whenUp(() => {
+        parts.giveKeys(win);
         mine.upAt = performance.now();
         spec.up?.(win);
         ns.sync();
-      }), OWN_UP_MS);
+      });
       own = mine;
     };
     // CreatePopup's place doesn't hold for an overlay window: moved there as it's read, in the same units
@@ -430,6 +483,7 @@
 
     const follow = (part) => {
       if (own?.win.closed) close(); // gone with the overlay
+      if (!part) forget();
       const at = part && placeOf(part);
       if (!at?.[2] || !at[3]) { // none, or put away (the recording's video is open)
         close();
@@ -440,9 +494,16 @@
       if (!mine?.upAt) return null;
       const key = at.join();
       if (mine.key !== key) Object.assign(mine, { key, tries: 0, settled: false });
-      if (!mine.settled) settle(mine, at);
+      // Settled without being shown (Steam never placed it): looked at again till SHOW_MS shows it, never moved
+      if (!mine.settled || !mine.shown) settle(mine, at);
       return mine.shown ? mine.box : null;
     };
-    return { follow, close };
+    return {
+      follow,
+      close() {
+        close();
+        forget();
+      },
+    };
   };
 })(window.__se);

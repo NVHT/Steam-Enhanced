@@ -48,11 +48,22 @@
       storeFailed.add(appid);
       throw err;
     }));
+    // A page at a time (the Store answers QUERY_MAX at most) until one comes short
     const askStore = async (appid) => {
       const language = await Promise.resolve(run(() => client().Settings.GetCurrentLanguage())).catch(() => '');
+      const items = [];
+      // At most 30 pages (3000 DLC): a Store that ignored start would otherwise be asked forever
+      for (let n = 0; n < 30; n++) {
+        const page = await askPage(appid, language, items.length);
+        items.push(...page.items);
+        if (page.items.length < QUERY_MAX || items.length >= page.total) break;
+      }
+      return items;
+    };
+    const askPage = async (appid, language, start) => {
       const input = {
         query: {
-          start: 0,
+          start,
           count: QUERY_MAX,
           // Soundtracks, software and videos sold for the game aren't DLC to the Store
           filters: { parent_appids: [appid], type_filters: { include_dlc: true, include_music: true, include_software: true, include_videos: true } },
@@ -63,7 +74,9 @@
       };
       const answer = await fetch(`${API}IStoreQueryService/Query/v1/?input_json=${encodeURIComponent(JSON.stringify(input))}`, { credentials: 'omit' });
       if (!answer.ok) throw new Error(`Store query: ${answer.status}`);
-      return (await answer.json())?.response?.store_items || [];
+      const response = (await answer.json())?.response;
+      const items = response?.store_items || [];
+      return { items, total: Number(response?.metadata?.total_matching_records) || Infinity };
     };
 
     // Asked signed in, so a private wishlist answers too
@@ -170,18 +183,22 @@
       }, TYPED_MS);
     };
 
-    // A heart pressed: shown at once, put back when Steam refuses it
+    // A heart pressed: shown at once, put back when Steam refuses it; pressed again only once Steam answered
     const wishing = new Map(); // appid → on
+    const wishSent = new Set(); // appids whose change Steam hasn't answered yet
     const toggleWish = async (id, on) => {
+      if (wishSent.has(id)) return;
+      wishSent.add(id);
       wishing.set(id, on);
       ns.sync();
       try {
         await SE.steamService(on ? 'AddToWishlist' : 'RemoveFromWishlist', on ? 'CWishlist_AddToWishlist_Request' : 'CWishlist_RemoveFromWishlist_Request', (ask) => ask.set_appid(id));
         ns.forget('dlc wishlist');
       } catch (err) {
-        console.warn('[Steam Enhanced overlay] DLC wishlist', err);
-        wishing.delete(id);
+        SE.debug.note(err, 'DLC wishlist');
+        wishing.set(id, !on); // what the heart showed before the press
       }
+      wishSent.delete(id);
       ns.sync();
     };
     // A switch pressed shows its new side at once, pending until Steam's details flip (or it gives up)
@@ -233,6 +250,7 @@
         view.pick = one.id;
         ns.sync();
       });
+      node.dataset.id = one.id;
       node.setAttribute('aria-current', String(one.id === view.pick));
       const line = one.owned ? el('span', 'se-ov-dlc-mine') : priceOf(one);
       if (one.owned) line.append(icon('check'), one.music ? t('Owned') : stateWord(one));
@@ -240,8 +258,9 @@
       return node;
     };
 
+    // The side's parts, drawn into its box apart from the grid (a pick draws only them)
     const side = (appid, one, wished) => {
-      const node = el('div', 'se-ov-dlc-side');
+      const node = el('div');
       const meta = [one.music ? t('Soundtrack') : t('DLC')];
       if (one.owned && one.bought) meta.push(t('Added {day}', { day: SE.day(one.bought) }));
       else if (one.out && !one.soon) meta.push(SE.day(one.out));
@@ -263,6 +282,7 @@
       } else if (!one.owned && one.onStore) {
         const heart = button('se-ov-tool se-ov-dlc-heart', wished ? t('On your wishlist') : t('Add to wishlist'), () => toggleWish(one.id, !wished));
         heart.setAttribute('aria-pressed', String(wished));
+        if (wishSent.has(one.id)) heart.setAttribute('aria-busy', 'true');
         heart.append(icon('heart'));
         const store = button('se-ov-pick se-ov-go', '', () => openPage(`https://store.steampowered.com/app/${one.id}/`));
         store.append(icon('store'), el('span', null, t('Store page')));
@@ -270,7 +290,7 @@
       }
       if (one.off && one.ends && !one.owned) node.append(el('p', 'se-ov-dlc-ends', t('Offer ends {day}', { day: ENDS.format(new Date(one.ends * 1000)) })));
       if (acts.childNodes.length) node.append(acts);
-      return node;
+      return [...node.childNodes];
     };
 
     /* ---------- The card ---------- */
@@ -322,10 +342,11 @@
         const picked = shown.find((one) => one.id === v.pick) || shown[0] || null;
         v.pick = picked?.id || 0;
         const installed = list.filter((one) => one.owned && !one.music && one.state !== 'notinstalled');
-        const key = [v.tab, search.shown, v.pick, details ? 1 : 0, noStore, [...wishes].sort(), [...pending].map(([id, one]) => [id, one.on]),
+        const key = [v.tab, search.shown, !!picked, details ? 1 : 0, noStore,
           list.map((one) => [one.id, one.owned, one.state, one.enabled, one.size, one.price, one.off])];
-        // A pick or a change Steam reports draws the grid again where it was; a new tab or search from
-        // its top. Read only when it's drawn again, never on the passes that change nothing
+        // A change Steam reports draws the grid again where it was; a new tab or search from its top.
+        // Read only when it's drawn again, never on the passes that change nothing. A pick only marks
+        // its tile and draws the side
         const sig = JSON.stringify(key);
         const same = c.list === `${v.tab}\n${search.shown}`;
         const at = sig !== c.sig && same ? c.body.querySelector('.se-ov-dlc-grid')?.scrollTop || 0 : 0;
@@ -361,8 +382,14 @@
           grid.append(...(shown.length ? shown.map((one) => tile(one, game)) : [el('p', 'se-ov-empty', t('Nothing found'))]));
           const main = el('div', 'se-ov-dlc-main');
           main.append(...[bar, missing, grid].filter(Boolean));
-          return picked ? [main, side(appid, picked, wishes.has(picked.id))] : [main];
+          return picked ? [main, el('div', 'se-ov-dlc-side')] : [main];
         });
+        if (picked) {
+          for (const tile of c.body.querySelectorAll('.se-ov-dlc-grid > [data-id]')) SE.attr(tile, 'aria-current', String(Number(tile.dataset.id) === v.pick));
+          const box = c.body.querySelector(':scope > .se-ov-dlc-side');
+          const wished = wishes.has(picked.id);
+          if (box) draw(box, [picked, wished, wishSent.has(picked.id), pending.get(picked.id)?.on], () => side(appid, picked, wished), true);
+        }
         const grid = c.body.querySelector('.se-ov-dlc-grid');
         if (grid && at && grid.scrollTop !== at) grid.scrollTop = at;
       },

@@ -40,7 +40,8 @@
     { id: 3, name: () => t('Unlisted') },
     { id: 2, name: () => t('Private') },
   ];
-  const UPLOADED = 1; // EResult OK
+  const OK = 1; // EResult OK: g_GRS.UploadClip's and DeleteClip's answer
+  const PAGE = 120; // tiles drawn at a time, the rest behind Show more
   // Steam's own export presets (its Share sheet): kb/s by width and frame rate
   const SIZES = [[3840, 2160], [1920, 1080], [1280, 720]];
   const RATES = [60, 30];
@@ -66,6 +67,11 @@
   };
   const clock = new Intl.DateTimeFormat(window.__seI18n?.locale, { hour: 'numeric', minute: '2-digit' });
   const timeOf = (sec) => clock.format(sec * 1000);
+  // A game ID's app: a non-Steam game's sits in the top 32 bits, its low 24 left 0 (Steam's CGameID); past 2^53, so BigInt
+  const appOfGame = (id) => {
+    const big = BigInt(id);
+    return Number(big & 0xffffffn) || Number(big >> 32n);
+  };
 
   parts.media = (ns) => {
     const { button, icon, draw, client, overlay } = ns;
@@ -88,9 +94,11 @@
       if (shown) shown.at = -Infinity;
     };
 
+    // `id` stays the same through an upload, so the pick holds; `media`: the id Steam's Media viewer knows it by
     const shotItem = (shot) => ({
       type: 'screenshot',
-      id: shot.bUploaded && shot.ugcHandle ? shot.ugcHandle : `${shot.strGameID}_${shot.hHandle}`,
+      id: `${shot.strGameID}_${shot.hHandle}`,
+      media: shot.bUploaded && shot.ugcHandle ? shot.ugcHandle : `${shot.strGameID}_${shot.hHandle}`,
       at: shot.nCreated,
       url: shot.strUrl.startsWith('https://') ? shot.strUrl : `https://steamloopback.host/${shot.strUrl}`,
       ratio: shot.nWidth / shot.nHeight || 0,
@@ -174,8 +182,8 @@
     };
 
     // Game Overview's tile too: Steam's Media viewer on it
-    const shotButton = ({ type, id, at, url, length, ratio }) => {
-      const shot = button('se-ov-shot', SE.day(at), () => run(() => overlay().ShowMedia({ initialItem: { type, id } })));
+    const shotButton = ({ type, id, media = id, at, url, length, ratio }) => {
+      const shot = button('se-ov-shot', SE.day(at), () => run(() => overlay().ShowMedia({ initialItem: { type, id: media } })));
       if (ratio) shot.style.setProperty('--se-ov-ratio', ratio);
       if (url) shot.append(picture(url));
       if (length) shot.append(el('span', null, length));
@@ -250,37 +258,47 @@
 
     const upload = async (item) => {
       const { strGameID: game, hHandle: handle } = item.shot;
-      form.busy = 'upload';
-      form.said = '';
+      const f = form; // another pick meanwhile starts a form of its own
+      f.busy = 'upload';
+      f.said = '';
       ns.sync();
       let ok = false;
       try {
         const api = client();
-        await api.Apps.SetLocalScreenshotCaption(game, handle, form.caption.trim());
-        await api.Apps.SetLocalScreenshotSpoiler(game, handle, form.spoiler);
-        ok = !!await api.Screenshots.UploadLocalScreenshot(game, handle, form.privacy);
+        await api.Apps.SetLocalScreenshotCaption(game, handle, f.caption.trim());
+        await api.Apps.SetLocalScreenshotSpoiler(game, handle, f.spoiler);
+        ok = !!await api.Screenshots.UploadLocalScreenshot(game, handle, f.privacy);
       } catch (err) {
-        console.warn('[Steam Enhanced overlay] screenshot upload', err);
+        SE.debug.note(err, 'screenshot upload');
       }
       if (ok) forgetShots();
-      say(ok ? t('Uploaded to your profile') : t('The screenshot couldn’t be uploaded'));
+      if (f === form) say(ok ? t('Uploaded to your profile') : t('The screenshot couldn’t be uploaded'));
     };
 
+    // Not while it's being saved or uploaded: Steam's converter would lose its source
     const remove = async (item) => {
-      form.asking = false;
-      form.busy = 'delete';
+      const f = form;
+      if (f.busy) return;
+      f.asking = false;
+      f.busy = 'delete';
       ns.sync();
+      // Neither throws on a refusal: DeleteClip answers an EResult, DeleteLocalScreenshots { bSuccess }
+      let ok = false;
       try {
-        if (item.type === 'clip') await grs().DeleteClip(item.id);
-        else await client().Screenshots.DeleteLocalScreenshots([{ gameID: item.shot.strGameID, rgHandles: [item.shot.hHandle] }]);
-        forgetShots();
-        view.pick = '';
-        form = { id: '' };
-        ns.sync();
+        if (item.type === 'clip') ok = await grs().DeleteClip(item.id) === OK;
+        else ok = !!(await client().Screenshots.DeleteLocalScreenshots([{ gameID: item.shot.strGameID, rgHandles: [item.shot.hHandle] }]))?.bSuccess;
       } catch (err) {
-        console.warn('[Steam Enhanced overlay] media delete', err);
-        say(t('It couldn’t be deleted'));
+        SE.debug.note(err, 'media delete');
       }
+      if (ok) forgetShots();
+      if (f !== form) return;
+      if (!ok) {
+        say(t('It couldn’t be deleted'));
+        return;
+      }
+      view.pick = '';
+      form = { id: '' };
+      ns.sync();
     };
 
     const copy = async (item) => {
@@ -289,7 +307,7 @@
         await client().System.CopyFilesToClipboard([path]);
         say(t('Copied'));
       } catch (err) {
-        console.warn('[Steam Enhanced overlay] screenshot copy', err);
+        SE.debug.note(err, 'screenshot copy');
         say(t('It couldn’t be copied'));
       }
     };
@@ -337,7 +355,7 @@
         }
         ok = await grs().ExportClip(id, path, settingsOf(f), false) === EXPORTED;
       } catch (err) {
-        console.warn('[Steam Enhanced overlay] clip export', err);
+        SE.debug.note(err, 'clip export');
       }
       if (temp) run(() => grs().DeleteClip(temp));
       if (f === form) say(ok ? t('Saved') : t('The video couldn’t be saved'));
@@ -345,7 +363,8 @@
 
     /*
      * As Steam's chat sends a clip (g_GRS.UploadClip): it answers the page's address once it's up. A
-     * trimmed clip uploads the part kept, saved first as a clip of its own.
+     * trimmed clip uploads the part kept, saved first as a lasting clip of its own (nothing of Steam's
+     * uploads a temporary one), let go again when the upload fails.
      */
     const uploadClip = async (item) => {
       const { clip } = item;
@@ -354,20 +373,22 @@
       f.said = '';
       ns.sync();
       let url = '';
+      let trimmed = '';
       try {
         let id = clip.clip_id;
         if (f.from > 0 || f.to < item.ms) {
           const start = Number(clip.start_offset_ms) || 0;
           const at = (ms) => ({ timeline_id: clip.start_timeline_id, offset_ms: String(Math.round(start + ms)) });
           const made = await grs().SaveClip(clip.game_id, clip.clip_id, f.caption.trim() || clip.name || '', at(f.from), at(f.to), false, false);
-          id = made?.clipSummary?.clip_id || '';
+          id = trimmed = made?.clipSummary?.clip_id || '';
           if (!id) throw new Error(`clip not made: ${made?.result}`);
         }
         const done = await grs().UploadClip(id, f.caption.trim() || clip.name || '', '', f.seen);
-        if (done?.eResult === UPLOADED) url = done.strURL || '';
+        if (done?.eResult === OK) url = done.strURL || '';
       } catch (err) {
-        console.warn('[Steam Enhanced overlay] clip upload', err);
+        SE.debug.note(err, 'clip upload');
       }
+      if (trimmed && !url) run(() => grs().DeleteClip(trimmed));
       if (f !== form) return;
       if (url) f.link = url;
       say(url ? t('Uploaded to your profile') : t('The clip couldn’t be uploaded'));
@@ -412,6 +433,8 @@
       return box;
     };
 
+    let tiles = new Map(); // id → the grid's tile, as last drawn
+    let tilesPick = null; // the tile shown as picked
     const tile = (item) => {
       // Under each its time (the grid is by day), a clip its name; what it is on the art's corner
       const label = item.live ? t('Recording now') : item.clip?.name || timeOf(item.at);
@@ -419,7 +442,8 @@
         view.pick = item.id;
         ns.sync();
       });
-      node.setAttribute('aria-current', String(item.id === view.pick));
+      node.setAttribute('aria-current', 'false'); // the pick's is flipped on in place (draw)
+      tiles.set(item.id, node);
       const art = thumb(item, '');
       if (item.ms) art.append(el('span', 'se-ov-media-length', lengthOf(item.ms)));
       if (item.live) art.append(el('span', 'se-ov-media-live', t('Live')));
@@ -682,7 +706,7 @@
       const node = el('div', 'se-ov-media-side');
       const big = button('se-ov-media-big', item.type === 'recording' ? t('Open recording') : t('Open in Steam’s media viewer'), () => {
         if (item.type === 'recording') run(() => overlay().ChangeTimelineExpansion(true));
-        else run(() => overlay().ShowMedia({ initialItem: { type: item.type, id: item.id } }));
+        else run(() => overlay().ShowMedia({ initialItem: { type: item.type, id: item.media || item.id } }));
       });
       const art = thumb(item, 'se-ov-media-thumb-big');
       if (item.type !== 'screenshot') {
@@ -714,10 +738,12 @@
           toolButton('folder', t('Show in folder'), () => run(() => client().Screenshots.ShowScreenshotsOnDisk(item.shot.strGameID))));
       }
       if (item.type !== 'recording') {
-        tools.append(toolButton('trash', t('Delete'), () => {
+        const trash = toolButton('trash', t('Delete'), () => {
           form.asking = true;
           ns.sync();
-        }));
+        });
+        trash.disabled = !!f.busy; // a save or upload under way still reads it
+        tools.append(trash);
       }
       const top = el('div', 'se-ov-media-top');
       top.append(about, f.asking ? asked(item) : tools);
@@ -735,6 +761,42 @@
         node.append(top, acts);
       } else node.append(top, status(f));
       return node;
+    };
+
+    /*
+     * The grid's items, searched, on the tab and in order. The card is drawn each second: the screenshots
+     * and clips are made again only when Steam's lists, the search, tab or order change; the few
+     * recordings are merged in each time, a live one's length still growing
+     */
+    const ORDER = { new: (a, b) => b.at - a.at, old: (a, b) => a.at - b.at };
+    const matches = (item) => !search.shown || item.text.toLocaleLowerCase().includes(search.shown);
+    const onTab = (item) => view.tab === 'all' || item.type === view.tab;
+    let listed = { key: null };
+    let gameIds = { shots: null, of: '', ids: [] }; // the Game picker's, made again with the screenshots
+    const listOf = (gameid) => {
+      const clips = (run(() => grs().GetClipSummariesForGame(view.game)) || []).filter((clip) => !clip.temporary);
+      // Steam answers a new copy of its clip list each time: its clips stay the same objects until one changes
+      const key = [shots.list, view.game, search.shown, view.tab, view.sort, ...clips];
+      if (key.length !== listed.key?.length || key.some((one, i) => one !== listed.key[i])) {
+        const found = [
+          ...shots.list.filter((shot) => String(shot.strGameID) === view.game).map(shotItem),
+          ...clips.map(clipItem),
+        ].filter(matches);
+        const counts = { all: found.length, screenshot: 0, clip: 0, recording: 0 };
+        for (const item of found) counts[item.type]++;
+        listed = { key, counts, list: found.filter(onTab).sort(ORDER[view.sort]) };
+      }
+      const recordings = view.game === gameid ? recordingItems(gameid) : [];
+      const counts = { ...listed.counts };
+      const mine = recordings.filter(matches);
+      counts.all += mine.length;
+      counts.recording += mine.length;
+      const tabbed = mine.filter(onTab);
+      return {
+        list: tabbed.length ? [...listed.list, ...tabbed].sort(ORDER[view.sort]) : listed.list,
+        counts,
+        recording: recordings.some((item) => item.live),
+      };
     };
 
     /* ---------- The card ---------- */
@@ -783,6 +845,11 @@
         games = sorts = diskText = shown = null;
         clearTimeout(search.wait);
         search.shown = '';
+        // An open Delete prompt doesn't come back; a save or upload under way keeps its form, which it ends
+        form.asking = false;
+        if (!form.busy) form = { id: '' };
+        tiles = new Map();
+        listed = { key: null };
         letGoStrips();
         growing?.disconnect();
         growing = null;
@@ -815,57 +882,74 @@
         if (performance.now() - disk.at > DISK_MS) readDisk().catch(() => { /* Steam's stores not up: the size stays out */ });
         SE.setText(diskText, disk.bytes ? t('{size} on disk', { size: SE.bytes(disk.bytes) }) : '');
 
-        const gameIds = [...new Set([gameid, ...shots.list.map((shot) => String(shot.strGameID))])];
-        games.set(gameIds.map((id) => ({ id, name: SE.gameName(Number(id) % 2 ** 24) || id })), view.game);
+        if (gameIds.shots !== shots.list || gameIds.of !== gameid) {
+          gameIds = { shots: shots.list, of: gameid, ids: [...new Set([gameid, ...shots.list.map((shot) => String(shot.strGameID))])] };
+        }
+        games.set(gameIds.ids.map((id) => ({ id, name: SE.gameName(run(() => appOfGame(id))) || id })), view.game);
         sorts.set([{ id: 'new', name: t('Newest') }, { id: 'old', name: t('Oldest') }], view.sort);
 
-        const all = [
-          ...shots.list.filter((shot) => String(shot.strGameID) === view.game).map(shotItem),
-          ...(run(() => grs().GetClipSummariesForGame(view.game)) || []).filter((clip) => !clip.temporary).map(clipItem),
-          ...(view.game === gameid ? recordingItems(gameid) : []),
-        ];
+        const { list, counts, recording } = listOf(gameid);
         // A session being recorded grows with no event of Steam's: drawn again while one is listed
-        const recording = all.some((item) => item.live);
         if (recording && !growing) growing = SE.poll(() => ns.sync(), LIVE_POSTER_MS);
         else if (!recording && growing) {
           growing.disconnect();
           growing = null;
         }
-        const found = search.shown ? all.filter((item) => item.text.toLocaleLowerCase().includes(search.shown)) : all;
         for (const { tab, node } of tabButtons) {
           node.setAttribute('aria-pressed', String(tab.id === view.tab));
-          SE.setText(node.lastChild, (tab.id === 'all' ? found : found.filter((item) => item.type === tab.id)).length.toLocaleString());
+          SE.setText(node.lastChild, counts[tab.id].toLocaleString());
         }
-        const list = (view.tab === 'all' ? found : found.filter((item) => item.type === view.tab))
-          .sort((a, b) => (view.sort === 'new' ? b.at - a.at : a.at - b.at));
         const picked = list.find((item) => item.id === view.pick) || list[0] || null;
         view.pick = picked?.id || '';
 
-        // A pick draws the grid again where it was; a new tab, game or search from its top
+        // More drawn keeps the grid where it was; a new tab, game or search starts from its top, a page long
         const where = `${view.game}\n${view.tab}\n${view.sort}\n${search.shown}`;
         const at = c.where === where ? c.grid.scrollTop : 0;
+        if (c.where !== where) c.more = PAGE;
         c.where = where;
-        draw(c.grid, [where, view.pick, list.map((item) => [item.id, item.url, item.ms, !!item.live, !!item.shot?.bUploaded])], () => {
+        draw(c.grid, [where, list.length, list.slice(0, c.more).map((item) => [item.id, item.url, item.ms, !!item.live, !!item.shot?.bUploaded])], () => {
+          tiles = new Map();
+          tilesPick = null;
           if (!list.length) return [el('p', 'se-ov-empty', search.shown ? t('Nothing found') : t('Nothing here yet'))];
-          const days = [];
+          const days = []; // the whole list's, so a day cut by the page still counts all of its items
           for (const item of list) {
             const day = SE.day(item.at);
             if (days.at(-1)?.day !== day) days.push({ day, items: [] });
             days.at(-1).items.push(item);
           }
-          return days.flatMap(({ day, items }) => {
+          let left = c.more;
+          const rows = days.flatMap(({ day, items }) => {
+            if (left <= 0) return [];
             const head = el('div', 'se-ov-media-day');
             head.append(el('b', null, day), el('span', null, t.n(items.length, '{n} item', '{n} items', { n: items.length.toLocaleString() })));
             const grid = el('div', 'se-ov-media-grid');
-            grid.append(...items.map(tile));
+            grid.append(...items.slice(0, left).map(tile));
+            left -= items.length;
             return [head, grid];
           });
+          if (list.length > c.more) {
+            const more = button('se-ov-pick se-ov-media-more', '', () => {
+              const next = list[c.more]?.id; // the button goes with the grid drawn again: focus moves on to what it showed
+              c.more += PAGE;
+              ns.sync();
+              tiles.get(next)?.focus();
+            });
+            more.textContent = t('Show more');
+            rows.push(more);
+          }
+          return rows;
         });
         if (at && c.grid.scrollTop !== at) c.grid.scrollTop = at;
+        // A pick only moves the mark, the grid stays
+        if (tilesPick !== view.pick) {
+          tiles.get(tilesPick)?.setAttribute('aria-current', 'false');
+          tiles.get(view.pick)?.setAttribute('aria-current', 'true');
+          tilesPick = view.pick;
+        }
 
         const f = picked ? formFor(picked) : null;
         c.side.hidden = !picked;
-        draw(c.side, picked ? [picked.id, picked.url, picked.ms, !!picked.live, picked.text, !!picked.shot?.bUploaded, f.spoiler, f.privacy, f.size, f.rate, f.quality, f.busy, f.said, f.asking] : [],
+        draw(c.side, picked ? [picked.id, picked.url, picked.ms, !!picked.live, picked.text, !!picked.shot?.bUploaded, f.spoiler, f.privacy, f.seen, f.size, f.rate, f.quality, f.busy, f.said, f.asking] : [],
           () => (picked ? [side(picked)] : []));
       },
     };

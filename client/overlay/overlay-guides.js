@@ -21,6 +21,7 @@
   const FAVORITES_SHOWN = 30;
   const SIDE_FAVORITES = 4;
   const KEEP = 4; // guides read this session, kept parsed
+  const AGAIN_MS = 10000; // a refused plugin call is asked again after this
   // EPublishedFileQueryType: ranked by votes, by publication date, by trend over `days`
   const BY_VOTE = 0;
   const BY_DATE = 1;
@@ -52,7 +53,7 @@
     PRE: 'pre', BLOCKQUOTE: 'blockquote', P: 'p', DIV: 'div', UL: 'ul', OL: 'ol', LI: 'li',
     TABLE: 'table', THEAD: 'thead', TBODY: 'tbody', TR: 'tr', TD: 'td', TH: 'th', BR: 'br', HR: 'hr',
   };
-  const DROP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'INPUT', 'FORM', 'BUTTON', 'SELECT', 'TEXTAREA', 'IFRAME', 'OBJECT', 'EMBED', 'SOURCE', 'SVG']);
+  const DROP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'INPUT', 'FORM', 'BUTTON', 'SELECT', 'TEXTAREA', 'IFRAME', 'OBJECT', 'EMBED', 'SOURCE', 'svg']); // an svg's tagName keeps its case
   const web = (url, secure) => ((secure ? /^https:\/\//i : /^https?:\/\//i).test(url || '') ? url : '');
 
   // Rebuilt in the card's page from the guide's inert one: no attribute but a picture's or link's address
@@ -100,6 +101,30 @@
   };
   parts.rebuild = rebuild; // a discussion's posts too (overlay-discussions.js)
 
+  // Rebuilt text's clicks, the card's and its panel's (a discussion's too): a link opens in the overlay's
+  // browser, a middle click (auxclick) on one opens nothing, a spoiler shows once pressed
+  parts.textClicks = (openPage) => (event) => {
+    const link = event.target.closest?.('.se-ov-guides-text a[href]');
+    if (link) {
+      event.preventDefault();
+      if (event.type === 'click') openPage(link.href);
+    }
+    if (event.type === 'click') event.target.closest?.('.se-ov-spoiler')?.setAttribute('data-shown', '');
+  };
+
+  // The companion plugin's page (GetGuide, GetDiscussions; `{ ok, html }`, JSON once or twice over): its
+  // HTML, false when it had none to give, null when the call was refused (the plugin off, its bridge not up
+  // yet, or no answer in plugin-rpc's time). A bad answer rejects.
+  parts.askPlugin = (method, args) => {
+    const rpc = window.__sePluginRpc;
+    if (!rpc) return Promise.resolve(null);
+    return rpc.call(PLUGIN, method, [...args, window.__seI18n?.lang || 'english']).then((answer) => {
+      let result = answer;
+      for (let i = 0; typeof result === 'string' && i < 2; i++) result = JSON.parse(result);
+      return result?.ok && typeof result.html === 'string' ? result.html : false;
+    }, () => null);
+  };
+
   const parse = (html) => {
     const page = new DOMParser().parseFromString(html, 'text/html');
     const text = (node) => node?.textContent.replace(/\s+/g, ' ').trim() || '';
@@ -119,15 +144,17 @@
 
   parts.guides = (ns, kit) => {
     const { button, icon, kept, draw, overlay } = ns;
-    const { favoriteGuides, queryGuides, guidesOf, guideRow, favoriteRow, starsOf, picture, recall, remember, openPage } = kit;
+    const { favoriteGuides, queryGuides, guidesOf, guideRow, favoriteRow, starsOf, picture, recall, remember, openPage, marked, guideSearch } = kit;
 
     const appidNow = () => Number(run(() => overlay().appid)) || 0;
     const nowS = () => Math.floor(Date.now() / 1000);
 
     /* ---------- Guides read here ---------- */
 
-    const read = new Map(); // id → the parsed guide, or { failed }: 'plugin' (no companion), 'page'
+    // id → the parsed guide, or { failed }: 'plugin' (no companion), 'page' (`again`: refused, asked again)
+    const read = new Map();
     const asking = new Set();
+    let again = 0;
     const fetchGuide = (id) => {
       if (read.has(id) || asking.has(id)) return;
       asking.add(id);
@@ -137,21 +164,22 @@
         read.set(id, doc);
         ns.sync();
       };
-      const rpc = window.__sePluginRpc;
-      if (!rpc) {
-        finish({ failed: 'plugin' });
-        return;
-      }
-      rpc.call(PLUGIN, 'GetGuide', [String(id), window.__seI18n?.lang || 'english']).then(
-        (answer) => {
-          let result = answer;
-          for (let i = 0; typeof result === 'string' && i < 2; i++) result = JSON.parse(result);
-          finish((result?.ok && typeof result.html === 'string' && parse(result.html)) || { failed: 'page' });
-        },
-        // Millennium refuses a call to a plugin that isn't on
-        () => finish({ failed: 'plugin' }),
-      ).catch((err) => {
-        console.warn('[Steam Enhanced overlay] guide', err);
+      // Refused with the plugin there or not known yet (its bridge not up at the game's start, or no answer
+      // in time): not for the session, asked again shortly
+      const refused = () => {
+        if (ns.leftToSteam(card.window)) return finish({ failed: 'plugin' });
+        finish({ failed: 'page', again: true });
+        clearTimeout(again);
+        again = setTimeout(() => {
+          for (const [key, doc] of read) if (doc.again) read.delete(key);
+          ns.sync();
+        }, AGAIN_MS);
+      };
+      parts.askPlugin('GetGuide', [String(id)]).then((html) => {
+        if (html === null) refused();
+        else finish((html !== false && parse(html)) || { failed: 'page' });
+      }).catch((err) => {
+        SE.debug.note(err, 'guide');
         finish({ failed: 'page' });
       });
     };
@@ -161,32 +189,7 @@
     const view = { tab: 'top', reading: false };
     const search = { query: '', state: '', list: [], total: 0, wait: 0 };
     const searchPage = () => openPage(`https://steamcommunity.com/app/${appidNow()}/guides/?searchText=${encodeURIComponent(search.query)}`);
-    const typed = (text) => {
-      clearTimeout(search.wait);
-      const words = text.trim();
-      const query = words.length < TYPED_MIN ? '' : words;
-      if (query !== search.query) Object.assign(search, { query, state: query ? 'asking' : '' });
-      ns.sync();
-      if (search.state !== 'asking') return;
-      const appid = appidNow();
-      search.wait = setTimeout(async () => {
-        let change;
-        try {
-          const answer = await queryGuides(appid, LIST, (ask) => {
-            ask.set_query_type(BY_TEXT);
-            ask.set_search_text(query);
-          });
-          const list = guidesOf(answer);
-          change = { state: 'found', list, total: Math.max(list.length, answer.total || 0) };
-        } catch (err) {
-          console.warn('[Steam Enhanced overlay] guide search', err);
-          change = { state: 'failed' };
-        }
-        if (search.query !== query || appidNow() !== appid) return; // typed on since
-        Object.assign(search, change);
-        ns.sync();
-      }, TYPED_MS);
-    };
+    const typed = guideSearch(search, LIST, appidNow);
     // Top's period, as Steam's guides page has it; 0: all time
     const PERIODS = [
       [1, t('Today')], [7, t('This week')], [30, t('This month')], [90, t('Last 3 months')],
@@ -258,7 +261,7 @@
         });
         for (const name of [`guides favorites ${appid}`, `favorites ${appid}`, `guide favorite ${id}`]) ns.forget(name);
       } catch (err) {
-        console.warn('[Steam Enhanced overlay] favorite guide', err);
+        SE.debug.note(err, 'favorite guide');
         faved.set(id, !on);
       }
       ns.sync();
@@ -486,12 +489,6 @@
       }
       return hits;
     };
-    const marked = (tag, text, query) => {
-      const node = el(tag);
-      const found = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-      node.append(...text.split(found).map((part, i) => (i % 2 ? el('mark', null, part) : part)));
-      return node;
-    };
     const fillBody = () => {
       const { body, doc, at, query } = panel;
       if (query.trim().length < 2) {
@@ -546,7 +543,7 @@
           });
           change = { state: 'found', list: guidesOf(answer) };
         } catch (err) {
-          console.warn('[Steam Enhanced overlay] guide search', err);
+          SE.debug.note(err, 'guide search');
           change = { state: 'failed' };
         }
         if (panel?.others !== others || others.query !== query || appidNow() !== appid) return; // typed on since
@@ -606,7 +603,7 @@
         return;
       }
       if (panel?.node !== node) {
-        node.addEventListener('click', onClick);
+        for (const type of ['click', 'auxclick']) node.addEventListener(type, onClick);
         const see = ns.slider('', t('Opacity'), 10, 100, (value) => {
           run(() => overlay().SetPinnedWindowOpacity(card.window, value / 100));
           ns.sync();
@@ -635,15 +632,7 @@
 
     /* ---------- The card ---------- */
 
-    // Its links open in the overlay's browser; a spoiler shows once pressed
-    const onClick = (event) => {
-      const link = event.target.closest?.('.se-ov-guides-text a[href]');
-      if (link) {
-        event.preventDefault();
-        openPage(link.href);
-      }
-      event.target.closest?.('.se-ov-spoiler')?.setAttribute('data-shown', '');
-    };
+    const onClick = parts.textClicks(openPage);
 
     let closeMenu = () => {}; // the period menu's listener, while the card is up
     let letGo = () => {}; // the search field's key window
@@ -715,7 +704,7 @@
         });
         onWeb.append(icon('external'));
         Object.assign(c, { back, meta, find, heart, pin, period, periodName, periodItems });
-        c.node.addEventListener('click', onClick);
+        for (const type of ['click', 'auxclick']) c.node.addEventListener(type, onClick);
         return [meta, onWeb, find, heart, pin, close];
       },
       closed() {
@@ -731,6 +720,7 @@
         card.closed();
         own.close();
         letGoOthers();
+        clearTimeout(again);
         panel = null;
       },
       async load(appid) {

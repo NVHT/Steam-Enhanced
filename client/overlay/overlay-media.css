@@ -123,6 +123,13 @@
   gap: var(--se-space-2);
 }
 
+/* Show more, under the page drawn */
+.se-ov-media-more {
+  flex: none;
+  align-self: center;
+  padding: 0 var(--se-space-4);
+}
+
 .se-ov-media-tile {
   --se-ring-offset: 2px;
   display: flex;

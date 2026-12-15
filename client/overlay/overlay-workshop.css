@@ -192,7 +192,9 @@
   --se-offline: var(--se-text-muted);
 }
 
-.se-ov-ws-row[data-dragged] {
+/* Dragged, or unsubscribed and waiting for Steam's list to drop it */
+.se-ov-ws-row[data-dragged],
+.se-ov-ws-row[aria-busy="true"] {
   opacity: .5;
 }
 
@@ -509,9 +511,15 @@
   color: var(--se-danger-btn-fg);
 }
 
-.se-ov-ws-unsub:hover {
+.se-ov-ws-unsub:hover:enabled {
   background: var(--se-danger-btn-bg-hover);
   color: var(--se-danger-btn-fg-hover);
+}
+
+/* Sent: its colour kept under the pointer (.se-ov-pick:hover, overlay-cards.css) */
+.se-ov-ws-unsub:disabled {
+  background: var(--se-danger-btn-bg);
+  color: var(--se-danger-btn-fg);
 }
 
 /* The view's one primary action: Subscribe, Save, Use only these */
@@ -525,6 +533,7 @@
   background: var(--se-accent-hover);
 }
 
+.se-ov-ws-unsub:disabled,
 .se-ov-ws-primary:disabled {
   opacity: .6;
   cursor: default;

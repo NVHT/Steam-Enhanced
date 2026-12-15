@@ -16,7 +16,6 @@
   const parts = (window.__seOverlayCardsParts ||= {});
   const { el, run, t } = SE;
 
-  const PLUGIN = 'steam-enhanced-companion';
   const FORUM_TOPIC = 7; // ECommentThreadType
   const FRESH_S = 60; // a page read longer ago than this is read again while it's shown
   const KEEP = 24; // pages kept read
@@ -104,10 +103,9 @@
     };
   };
 
-  parts.discussions = (ns) => {
-    const { button, icon, draw, overlay } = ns;
+  parts.discussions = (ns, { openPage }) => {
+    const { button, icon, draw } = ns;
     const rebuild = parts.rebuild; // a guide's words, as overlay-guides.js reads them
-    const openPage = (url) => run(() => overlay().AddWebPageRequest(url)); // in the overlay's browser
 
     // [appid, forum, topic, page, query] → { at, doc }: doc the page read, or { failed: 'plugin' | 'page' }
     const read = new Map();
@@ -121,29 +119,23 @@
       asking.add(key);
       const finish = (doc) => {
         asking.delete(key);
+        const was = read.get(key)?.doc;
         read.delete(key);
         if (read.size >= KEEP) read.delete(read.keys().next().value);
-        read.set(key, { at: nowS(), doc });
+        // A refresh that failed keeps the page it had, asked again once that's stale
+        read.set(key, { at: nowS(), doc: doc.failed && was && !was.failed ? was : doc });
         ns.sync();
       };
-      const rpc = window.__sePluginRpc;
       const [appid, forum, topic, page, query] = where;
-      if (!rpc) finish({ failed: 'plugin' });
-      else {
-        rpc.call(PLUGIN, 'GetDiscussions', [String(appid), forum, topic, String(page), query, window.__seI18n?.lang || 'english']).then(
-          (answer) => {
-            let result = answer;
-            for (let i = 0; typeof result === 'string' && i < 2; i++) result = JSON.parse(result);
-            const html = result?.ok && typeof result.html === 'string' && new DOMParser().parseFromString(result.html, 'text/html');
-            finish((html && (topic ? parseTopic(html) : parseList(html, appid))) || { failed: 'page' });
-          },
-          // Millennium refuses a call to a plugin that isn't on, or has no such call
-          () => finish({ failed: 'plugin' }),
-        ).catch((err) => {
-          console.warn('[Steam Enhanced overlay] discussions', err);
-          finish({ failed: 'page' });
-        });
-      }
+      parts.askPlugin('GetDiscussions', [String(appid), forum, topic, String(page), query]).then((html) => {
+        // Refused: the plugin's needed only once it's known not to be there (else not up yet, or no answer in time)
+        if (html === null) return finish({ failed: ns.leftToSteam(card.window) ? 'plugin' : 'page' });
+        const doc = html !== false && new DOMParser().parseFromString(html, 'text/html');
+        finish((doc && (topic ? parseTopic(doc) : parseList(doc, appid))) || { failed: 'page' });
+      }).catch((err) => {
+        SE.debug.note(err, 'discussions');
+        finish({ failed: 'page' });
+      });
       return hit?.doc || null; // the last one, while it's read again
     };
     const forget = (appid, topic) => {
@@ -180,7 +172,8 @@
     };
     const openTopic = (topic) => {
       Object.assign(view, { topic, at: 1 });
-      Object.assign(reply, { state: '', text: '' });
+      // A reply being posted keeps Post off until it's done
+      Object.assign(reply, { state: reply.state === 'posting' ? 'posting' : '', text: '' });
       if (card.c) card.c.replyField.value = '';
       ns.sync();
     };
@@ -203,17 +196,18 @@
           ask.set_gidfeature2(doc.topic);
           ask.set_text(words);
         });
-        Object.assign(reply, { state: '', text: '' });
-        if (card.c) card.c.replyField.value = '';
-        // Your reply, on its last page
+        reply.state = '';
         forget(view.appid, doc.topic);
+        // Your reply, on its last page, if its topic is still the one open (another's draft is left alone)
         if (view.topic?.id === doc.topic) {
+          reply.text = '';
+          if (card.c) card.c.replyField.value = '';
           view.topic = { ...view.topic, replies: doc.total + 1 };
           view.at = Math.ceil((doc.total + 1) / doc.size);
         }
       } catch (err) {
-        console.warn('[Steam Enhanced overlay] discussion reply', err);
-        reply.state = 'failed';
+        SE.debug.note(err, 'discussion reply');
+        reply.state = view.topic?.id === doc.topic ? 'failed' : '';
       }
       ns.sync();
     };
@@ -363,15 +357,7 @@
       return main;
     };
 
-    // Its links open in the overlay's browser; a spoiler shows once pressed
-    const onClick = (event) => {
-      const link = event.target.closest?.('.se-ov-disc-text a[href]');
-      if (link) {
-        event.preventDefault();
-        openPage(link.href);
-      }
-      event.target.closest?.('.se-ov-spoiler')?.setAttribute('data-shown', '');
-    };
+    const onClick = parts.textClicks(openPage); // a post's text is a guide's (.se-ov-guides-text)
 
     /* ---------- The card ---------- */
 
@@ -389,6 +375,7 @@
         const box = el('label', 'se-ov-disc-field');
         const replyField = el('input');
         replyField.type = 'text';
+        replyField.value = reply.text; // a draft kept while closed: Post sends what's shown
         replyField.placeholder = t('Write a reply');
         replyField.setAttribute('aria-label', t('Write a reply'));
         replyField.addEventListener('input', () => {
@@ -425,7 +412,7 @@
         onWeb.append(icon('external'));
         Object.assign(c, { find, compose, replyField, send, failed });
         card.c = c;
-        c.node.addEventListener('click', onClick);
+        for (const type of ['click', 'auxclick']) c.node.addEventListener(type, onClick);
         c.node.dataset.seOwn = ''; // the theme's: core/emoticon-picker.js would take a post's emoticons by the reply field for Steam's picker
         return [onWeb, find.node, close];
       },
@@ -451,15 +438,15 @@
         c.send.disabled ||= !reply.text.trim();
         c.failed.hidden = reply.state !== 'failed';
         const key = [v.forum, v.page, search.shown, v.topic?.id, v.at, sig(forums?.forums ? forums : null), sig(list), sig(doc)];
-        const was = JSON.stringify(c.drawn);
+        // Redrawn on the same page (a refresh that changed it), the list or replies keep their place; a new page starts at its top
+        const scroller = () => c.body.querySelector('.se-ov-disc-posts, .se-ov-disc-rows');
+        const redrawn = JSON.stringify(c.drawn) !== JSON.stringify(key);
+        const top = redrawn && JSON.stringify(c.drawn?.slice(0, 5)) === JSON.stringify(key.slice(0, 5)) ? scroller()?.scrollTop : 0;
         draw(c.body, key, () => [
           forumRail(forums?.forums || []),
           v.topic ? topicView(appid, doc) : listView(appid, list, where),
         ]);
-        // A new page starts at its top
-        if (was !== JSON.stringify(key) && (!c.drawn || c.drawn[3] !== key[3] || c.drawn[4] !== key[4] || c.drawn[1] !== key[1])) {
-          c.body.querySelector('.se-ov-disc-posts, .se-ov-disc-rows')?.scrollTo(0, 0);
-        }
+        if (top) scroller()?.scrollTo(0, top);
         c.drawn = key;
       },
     };

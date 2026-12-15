@@ -75,7 +75,6 @@
       [13, 7, '#GamepadKey_DPad_Left', 'Left'], [13, 3, '#GamepadKey_DPad_Right', 'Right'],
       [5, 51, '#GamepadKey_Select', 'View'], [5, 52, '#GamepadKey_Start', 'Menu']]],
   ];
-  const nameOf = (name, short) => (typeof name === 'function' ? name() : name.startsWith('#') ? steamWord(name, short) : name);
   /*
    * A gamepad, drawn (a generic one, as every controller Steam maps to a gamepad's buttons): each part
    * names the buttons of GROUPS it stands for in `data-part`. Fixed markup of the theme's, never Steam's.
@@ -111,14 +110,13 @@
   const INPUT_CHOICES = [[0, '#AppProperties_SteamInputOff'], [1, '#AppProperties_SteamInputDefaultSettings'], [2, '#AppProperties_SteamInputOn']];
   const KINDS = ['recommended', 'community', 'yours'];
 
-  // Steam's own word for a token, else the token's tail made readable
-  const steamWord = (token, fallback) => {
-    const text = run(() => SE.global('LocalizationManager', (m) => typeof m.LocalizeString === 'function')?.LocalizeString(token, true));
-    return typeof text === 'string' && text && !text.startsWith('#') ? text : fallback ?? token.replace(/^#.*?_/, '').replace(/_/g, ' ');
-  };
+  const TYPED_MS = 250; // the layout search waits as the other cards' fields do
 
   parts.controller = (ns) => {
     const { button, icon, draw, client, textOf } = ns;
+    // Steam's own word for a token, else the token's tail made readable
+    const steamWord = (token, fallback) => ns.word(token, fallback ?? token.replace(/^#.*?_/, '').replace(/_/g, ' '));
+    const nameOf = (name, short) => (typeof name === 'function' ? name() : name.startsWith('#') ? steamWord(name, short) : name);
     const configs = () => SE.global('controllerConfiguratorStore');
     const pads = () => run(() => SE.global('ControllerStore').m_controllerList) || run(() => configs().m_controllerList) || [];
     const details = (appid) => run(() => SE.global('appDetailsStore').GetAppDetails(appid));
@@ -198,6 +196,13 @@
     let who = null; // the controller's name and charge, in the card's head
     let sets = null; // the action set picker
     let input = null; // Steam Input's picker, made once while the card is open
+    let keys = null; // the layout search's key window, while browsing
+    let typing = 0;
+    const dropKeys = () => {
+      keys?.();
+      keys = null;
+      clearTimeout(typing);
+    };
     const card = {
       window: NAME,
       title: t('Controller'),
@@ -218,6 +223,7 @@
         sets?.drop();
         input?.drop();
         who = sets = input = null;
+        dropKeys();
         view.browse = false;
         view.query = '';
       },
@@ -252,6 +258,7 @@
           drawBrowse(c, appid, pad, config);
           return;
         }
+        dropKeys(); // Browse left (Back, a layout used): its field went with it
         const set = config?.sets?.[view.set];
         const layout = run(() => store.GetConfigsForApp(appid).find((one) => one.URL === config.url));
         const steamInput = run(() => details(appid).eEnableThirdPartyControllerConfiguration);
@@ -351,9 +358,14 @@
         });
         back.append(icon('arrow-right'));
         const find = parts.searchField(ns, t('Search layouts'), (typed) => {
-          view.query = typed;
-          ns.sync();
+          clearTimeout(typing);
+          typing = setTimeout(() => {
+            view.query = typed;
+            ns.sync();
+          }, TYPED_MS);
         }, { bare: true });
+        dropKeys();
+        keys = parts.catchKeys(find.input); // this page never gets the keys (overlay-keys.js)
         c.kinds = el('div', 'se-seg');
         c.kinds.setAttribute('role', 'group');
         c.kinds.setAttribute('aria-label', t('Layouts'));

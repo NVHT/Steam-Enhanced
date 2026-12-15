@@ -14,6 +14,7 @@
   const { el, run, t } = SE;
 
   const EOK = 1;
+  const STEAMID64_BASE = 76561197960265728n;
   const PAGE = 30;
   const BROWSE_S = 600;
   const POPULAR_MAX = 10;
@@ -43,12 +44,14 @@
   const VISIBILITIES = [[PRIVATE, 'Privacy_Private', 'Private'], [3, 'Privacy_Unlisted', 'Unlisted'], [1, 'Privacy_FriendsOnly', 'Friends Only'], [0, 'Privacy_Public', 'Public']];
 
   parts.workshopBrowse = (w) => {
-    const { ns, kit, view, search, isMine, mineIds, subscribe, want, artBox, switchOf, heading, menuOf, pickButton, goButton, pageButton, needsOf, TEXT_MAX } = w;
+    const { ns, kit, view, search, isMine, mineIds, subscribe, steamWord, want, artBox, switchOf, heading, menuOf, pickButton, goButton, pageButton, needsOf, TEXT_MAX } = w;
     const { button, icon, kept } = ns;
-    const steamWord = (name, plain) => ns.word(`#${name}`, plain);
     const locale = window.__seI18n?.locale;
     const compact = (n) => Number(n || 0).toLocaleString(locale, { notation: 'compact', maximumFractionDigits: 1 });
-    const selfId = () => run(() => SE.global('g_FriendsUIApp').CMInterface.steamid.ConvertTo64BitString()) || '';
+    const selfId = () => {
+      const account = Number(run(() => ns.self().accountid)) || 0;
+      return account ? String(BigInt(account) + STEAMID64_BASE) : '';
+    };
     const starsOf = (file) => {
       const votes = (file.vote_data?.votes_up || 0) + (file.vote_data?.votes_down || 0);
       return votes >= VOTES_MIN ? Math.ceil(file.vote_data.score * 5) : 0;
@@ -56,13 +59,14 @@
     const titleIn = (file) => kit.filtered(file, file.title || '') || String(file.publishedfileid);
     const childrenOf = (file) => (file.children || []).map((child) => String(child.publishedfileid));
 
-    // What Steam answered, by query, for the draw passes to read (null while asked); kept while the card's open
+    // What Steam answered, by query, for the draw passes to read (null while asked, false when it
+    // failed: kept() answers [] then); kept while the card's open
     const answers = new Map();
     const answerOf = (key, ask) => {
       if (!answers.has(key)) {
         answers.set(key, null);
         kept(key, BROWSE_S, ask).then((answer) => {
-          answers.set(key, answer);
+          answers.set(key, Array.isArray(answer) ? false : answer);
           ns.sync();
         });
       }
@@ -110,7 +114,7 @@
             names.set(id, answer.accounts?.[0]?.public_data?.persona_name || '');
             ns.sync();
           })
-          .catch((err) => console.warn('[Steam Enhanced overlay] Workshop author', err));
+          .catch((err) => SE.debug.note(err, 'Workshop author'));
       }
       return names.get(id);
     };
@@ -123,9 +127,9 @@
         SE.steamService('GetUserVoteSummary', 'CPublishedFile_GetUserVoteSummary_Request', (ask) => ask.set_publishedfileids([id]))
           .then((answer) => {
             const mine = answer.summaries?.[0];
-            votes.set(id, mine?.vote_for ? 'up' : mine?.vote_against ? 'down' : '');
+            if (votes.get(id) === null) votes.set(id, mine?.vote_for ? 'up' : mine?.vote_against ? 'down' : '');
           })
-          .catch(() => votes.set(id, '')) // drawn as no vote: a press asks Steam again
+          .catch(() => votes.get(id) === null && votes.set(id, '')) // drawn as no vote: a press asks Steam again
           .finally(() => ns.sync());
       }
       return votes.get(id);
@@ -140,7 +144,7 @@
           ask.set_vote_up(up);
         });
       } catch (err) {
-        console.warn('[Steam Enhanced overlay] Workshop vote', err);
+        SE.debug.note(err, 'Workshop vote');
         votes.set(id, was);
         ns.sync();
       }
@@ -155,8 +159,8 @@
           ask.set_listtype(FAVORITES);
           ask.set_workshopfiletype(ITEM_FILE);
         })
-          .then((answer) => faves.set(id, !!answer.files?.[0]?.inlist))
-          .catch(() => faves.set(id, false)) // drawn as not a favourite: a press asks Steam again
+          .then((answer) => faves.get(id) === null && faves.set(id, !!answer.files?.[0]?.inlist))
+          .catch(() => faves.get(id) === null && faves.set(id, false)) // drawn as not a favourite: a press asks Steam again
           .finally(() => ns.sync());
       }
       return faves.get(id);
@@ -171,7 +175,7 @@
           ask.set_appid(appid);
         });
       } catch (err) {
-        console.warn('[Steam Enhanced overlay] Workshop favorite', err);
+        SE.debug.note(err, 'Workshop favorite');
         faves.set(id, !on);
         ns.sync();
       }
@@ -194,12 +198,16 @@
     ];
     const bview = { order: 'popular', days: 7, tags: [], pick: '', pages: 1 };
 
-    const browseQuery = (appid, page) => {
+    const browseAsk = (appid, page) => {
       const order = ORDERS.find((one) => one.id === bview.order);
       const text = search.words.length >= TEXT_MIN ? search.words : '';
       const days = order.days && !text ? bview.days : 0;
       const ask = { type: text ? BY_TEXT : order.type(days), days, tags: bview.tags, text, page };
-      return answerOf(`workshop browse ${appid} ${JSON.stringify(ask)}`, () => query(appid, ask));
+      return { key: `workshop browse ${appid} ${JSON.stringify(ask)}`, ask };
+    };
+    const browseQuery = (appid, page) => {
+      const { key, ask } = browseAsk(appid, page);
+      return answerOf(key, () => query(appid, ask));
     };
 
     const orderMenu = (text) => {
@@ -267,6 +275,7 @@
         bview.pick = id;
         ns.sync();
       });
+      node.dataset.id = id;
       node.setAttribute('aria-current', String(id === bview.pick));
       node.setAttribute('aria-label', mine ? `${title} · ${steamWord('AppDetails_Subscribed', 'Subscribed')}` : title);
       const art = artBox(file.preview_url, 'se-ov-ws-square');
@@ -284,11 +293,12 @@
       return node;
     };
 
+    // The side's parts, drawn into its box apart from the grid (a pick draws only them)
     const browseSide = (appid, file, have) => {
       const id = String(file.publishedfileid);
       const children = childrenOf(file);
       want(children);
-      const node = el('div', 'se-ov-ws-side');
+      const node = el('div');
       const art = artBox(file.preview_url, 'se-ov-ws-big');
       const previews = file.previews || [];
       const videos = previews.filter((one) => one.youtubevideoid).length;
@@ -314,6 +324,7 @@
       const score = el('span', 'se-ov-ws-score');
       if (stars) score.append(kit.starsOf(stars));
       score.append(el('span', null, count ? t.n(count, '{n} rating', '{n} ratings', { n: compact(count) }) : t('Not rated yet')));
+      // Neither pressed before Steam says where they stand: a press would undo what it doesn't know
       const mine = voteOf(id);
       const up = button('se-ov-tool se-ov-ws-vote', t('Rate up'), () => vote(id, true));
       up.setAttribute('aria-pressed', String(mine === 'up'));
@@ -322,8 +333,11 @@
       down.dataset.down = '';
       down.setAttribute('aria-pressed', String(mine === 'down'));
       down.append(icon('thumb'));
-      const faved = !!faveOf(appid, id);
+      up.disabled = down.disabled = mine === null;
+      const fave = faveOf(appid, id);
+      const faved = !!fave;
       const heart = button('se-ov-tool se-ov-ws-heart', t('Favorite'), () => setFave(appid, id, !faved));
+      heart.disabled = fave === null;
       heart.setAttribute('aria-pressed', String(faved));
       heart.append(icon('heart'));
       rate.append(score, up, down, heart);
@@ -360,7 +374,7 @@
       }
       acts.append(pageButton(id));
       node.append(acts);
-      return node;
+      return [...node.childNodes];
     };
 
     const browsePane = (appid) => {
@@ -369,19 +383,26 @@
       const pages = Array.from({ length: bview.pages }, (_, at) => browseQuery(appid, at + 1));
       const seen = new Set();
       const files = pages.flatMap(filesIn).filter((file) => !seen.has(String(file.publishedfileid)) && seen.add(String(file.publishedfileid)));
-      const total = Number(pages[0]?.total) || 0;
       const asking = pages.some((page) => page === null);
+      const failed = pages.some((page) => page === false);
+      // Steam's last page came short: no more (what's shown is fewer, flagged files and repeats left out)
+      const last = pages[pages.length - 1];
+      const more = !!last && (last.publishedfiledetails?.length || 0) >= PAGE;
       const picked = files.find((file) => String(file.publishedfileid) === bview.pick) || files[0] || null;
       bview.pick = picked ? String(picked.publishedfileid) : '';
       const pickedId = bview.pick;
-      const key = [bview.order, bview.days, bview.tags, text, bview.pages, asking, pickedId,
-        files.map((file) => [file.publishedfileid, isMine(String(file.publishedfileid), have)]),
-        picked ? [authorOf(picked.creator), voteOf(pickedId), faveOf(appid, pickedId),
-          childrenOf(picked).map((id) => [w.titleOf(id), isMine(id, have), w.fileOf(id)?.preview_url])] : 0];
+      const key = [bview.order, bview.days, bview.tags, text, bview.pages, asking, failed, more, !!picked,
+        files.map((file) => [file.publishedfileid, isMine(String(file.publishedfileid), have)])];
       return {
         key,
         list: '.se-ov-ws-grid',
         same: `${bview.order}\n${bview.days}\n${bview.tags}\n${text}`,
+        pick: pickedId,
+        side: picked && {
+          key: [pickedId, authorOf(picked.creator), voteOf(pickedId), faveOf(appid, pickedId), isMine(pickedId, have),
+            childrenOf(picked).map((id) => [w.titleOf(id), isMine(id, have), w.fileOf(id)?.preview_url])],
+          rows: () => browseSide(appid, picked, have),
+        },
         rows: () => {
           const bar = el('div', 'se-ov-ws-bar');
           bar.append(orderMenu(text), tagsMenu(files));
@@ -401,19 +422,31 @@
           }
           const main = el('div', 'se-ov-ws-main');
           const grid = el('div', 'se-ov-ws-grid');
-          if (!files.length) grid.append(el('p', 'se-ov-empty', asking ? t('Loading…') : t('Nothing found')));
+          if (!files.length && !failed) grid.append(el('p', 'se-ov-empty', asking ? t('Loading…') : t('Nothing found')));
           else grid.append(...files.map((file) => tileOf(file, have)));
-          if (files.length && (asking || files.length < total)) {
-            const more = button('se-ov-pick se-ov-ws-more', '', () => {
+          if (failed && !asking) {
+            // A page Steam didn't answer is asked again, never taken as the end
+            if (!files.length) grid.append(el('p', 'se-ov-empty', t('Steam didn’t answer')));
+            const again = button('se-ov-pick se-ov-ws-more', '', () => {
+              for (let page = 1; page <= bview.pages; page++) {
+                const { key } = browseAsk(appid, page);
+                if (answers.get(key) === false) answers.delete(key);
+              }
+              ns.sync();
+            });
+            again.textContent = t('Try again');
+            grid.append(again);
+          } else if (files.length && (asking || more)) {
+            const next = button('se-ov-pick se-ov-ws-more', '', () => {
               bview.pages++;
               ns.sync();
             });
-            more.disabled = asking;
-            more.textContent = asking ? t('Loading…') : t('Show more');
-            grid.append(more);
+            next.disabled = asking;
+            next.textContent = asking ? t('Loading…') : t('Show more');
+            grid.append(next);
           }
           main.append(bar, grid);
-          return picked ? [main, browseSide(appid, picked, have)] : [main];
+          return picked ? [main, el('div', 'se-ov-ws-side')] : [main];
         },
       };
     };
@@ -457,7 +490,7 @@
       try {
         await work();
       } catch (err) {
-        console.warn('[Steam Enhanced overlay] Workshop collection', err);
+        SE.debug.note(err, 'Workshop collection');
         coll.failed = id;
       }
       coll.busy = '';
@@ -625,7 +658,7 @@
       const yours = filesIn(yoursAnswer).filter(match);
       const popular = filesIn(popularAnswer).filter(match);
       const key = [search.shown, !!coll.saving, coll.saving?.length, coll.visibility, coll.using, coll.keepFirst, coll.busy, coll.failed, [...have],
-        yoursAnswer === null, popularAnswer === null, [...yours, ...popular].map((file) => [file.publishedfileid, file.title, file.children?.length])];
+        yoursAnswer === null, yoursAnswer === false, popularAnswer === null, popularAnswer === false, [...yours, ...popular].map((file) => [file.publishedfileid, file.title, file.children?.length])];
       return {
         key,
         list: '.se-ov-ws-colls',
@@ -638,13 +671,16 @@
             save.disabled = !have.size;
             box.append(save);
           }
-          const section = (words, list, asking, none, mineToo) => {
+          const section = (words, list, answer, none, mineToo) => {
             box.append(heading(words));
             if (list.length) box.append(...list.map((file) => collectionRow(appid, file, have, mineToo)));
-            else box.append(el('p', 'se-ov-ws-quiet', asking ? t('Loading…') : search.shown ? t('Nothing found') : none));
+            else {
+              const why = answer === null ? t('Loading…') : answer === false ? t('Steam didn’t answer') : search.shown ? t('Nothing found') : none;
+              box.append(el('p', 'se-ov-ws-quiet', why));
+            }
           };
-          section(t('Yours'), yours, yoursAnswer === null, t('You have no collections for this game'), true);
-          section(t('Popular'), popular, popularAnswer === null, t('Nothing here yet'), false);
+          section(t('Yours'), yours, yoursAnswer, t('You have no collections for this game'), true);
+          section(t('Popular'), popular, popularAnswer, t('Nothing here yet'), false);
           return [box];
         },
       };

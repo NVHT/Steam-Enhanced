@@ -1,7 +1,7 @@
 /*
  * Continues overlay-notes.js (the Notes card): a note's BBCode drawn as Steam's editor draws it, and
  * the editor's page written back as BBCode as Steam's writer does (sp.js). Published as
- * `window.__seOverlayCardsParts.notesBB` ({ render, written }), read by the card when it's made.
+ * `window.__seOverlayCardsParts.notesBB` ({ render, written, nodeOf }), read by the card when it's made.
  */
 ((SE) => {
   const parts = (window.__seOverlayCardsParts ||= {});
@@ -9,7 +9,8 @@
 
   /* ---------- A note's BBCode drawn, as Steam's editor draws it (sp.js) ---------- */
 
-  const TAG = /(?<!\\)\[(\/?)([a-z0-9*]+)((?:[= ][^\]]*)?)\]/gi;
+  // An escaped [ ] or \ first, so `\\[b]` is a backslash and a tag: left as text, which text() unescapes the same way
+  const TAG = /\\([[\]\\])|\[(\/?)([a-z0-9*]+)((?:[= ][^\]]*)?)\]/gi;
   const KINDS_OF = {
     p: 'p', h1: 'h1', h2: 'h2', h3: 'h3', h4: 'h4', h5: 'h5', b: 'b', i: 'i', u: 'u', strike: 's', c: 'code',
     code: 'pre', list: 'ul', olist: 'ol', '*': 'li', url: 'a', color: 'span', bgcolor: 'span', br: 'br',
@@ -28,13 +29,12 @@
   };
   const nodeOf = (tag, kind, whole, rest) => {
     const args = argsOf(rest.trim());
-    const node = el(kind);
+    const link = tag === 'url' && /^https?:\/\//i.test(args['']);
+    const node = el(tag === 'url' && !link ? 'span' : kind);
     if (rest) node.dataset.bbArgs = rest; // written back as it was (a line's alignment, a colour)
     if (/^(?:p|h\d)$/.test(tag) && /^(?:center|right|justify)$/.test(args.align)) node.style.textAlign = args.align;
-    if (tag === 'url') {
-      if (!/^https?:\/\//i.test(args[''])) return el('span');
-      node.href = args[''];
-    }
+    if (link) node.href = args[''];
+    else if (tag === 'url') node.dataset.bbTag = 'url'; // another kind of address (steam://run/…): kept as written, not followed
     if (tag === 'color' || tag === 'bgcolor') {
       node.dataset.bbTag = tag;
       if (COLOR.test(args[''])) node.style[tag === 'color' ? 'color' : 'backgroundColor'] = args[''];
@@ -63,9 +63,10 @@
     };
     let at = 0;
     for (const match of bb.matchAll(TAG)) {
+      if (match[1]) continue;
       text(bb.slice(at, match.index));
       at = match.index + match[0].length;
-      const [whole, closing, name, rest] = match;
+      const [whole, , closing, name, rest] = match;
       const tag = name.toLowerCase();
       if (!(tag in KINDS_OF)) {
         text(whole);
@@ -162,5 +163,5 @@
     };
   };
 
-  parts.notesBB = { render, written };
+  parts.notesBB = { render, written, nodeOf };
 })(window.__se);

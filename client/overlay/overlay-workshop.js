@@ -31,7 +31,8 @@
 
     /* ---------- What you subscribe to ---------- */
 
-    const mine = { appid: 0, items: null, asking: false, again: false, handle: null };
+    // `all` as Steam lists it, load order and all; `items` without what the game keeps itself, as shown
+    const mine = { appid: 0, all: null, items: null, failed: false, asking: false, again: false, handle: null };
     const detailsOf = new Map(); // `${id} ${time_updated}` → the client's details of an item
     const subscribing = new Map(); // id → on, shown at once until Steam's list agrees
     const fetchMine = async (appid) => {
@@ -50,13 +51,13 @@
         }
         for (const item of items) item.details = detailsOf.get(keyOf(item)) || null;
         if (mine.appid === appid) {
-          mine.items = items.filter((item) => item.details?.file_type !== GAME_MANAGED);
+          Object.assign(mine, { all: items, items: items.filter((item) => item.details?.file_type !== GAME_MANAGED), failed: false });
           const have = new Set(mine.items.map((item) => String(item.publishedfileid)));
           for (const [id, on] of subscribing) if (have.has(id) === on) subscribing.delete(id);
         }
       } catch (err) {
-        console.warn('[Steam Enhanced overlay] Workshop items', err);
-        if (mine.appid === appid) mine.items ??= [];
+        SE.debug.note(err, 'Workshop items');
+        if (mine.appid === appid && !mine.items) mine.failed = true;
       }
       mine.asking = false;
       if (mine.again) {
@@ -69,7 +70,7 @@
     const follow = (appid) => {
       if (mine.appid === appid) return;
       letGoMine();
-      Object.assign(mine, { appid, items: null });
+      Object.assign(mine, { appid, all: null, items: null, failed: false });
       mine.handle = run(() => client().Apps.RegisterForWorkshopChanges((changed) => {
         if (!changed || Number(changed) === mine.appid) fetchMine(mine.appid);
       }));
@@ -77,7 +78,7 @@
     };
     const letGoMine = () => {
       run(() => mine.handle?.unregister());
-      Object.assign(mine, { appid: 0, items: null, handle: null });
+      Object.assign(mine, { appid: 0, all: null, items: null, failed: false, handle: null });
       subscribing.clear();
     };
     const mineIds = () => new Set((mine.items || []).map((item) => String(item.publishedfileid)));
@@ -104,7 +105,7 @@
         .then((answer) => {
           for (const file of answer.publishedfiledetails || []) if (file.result === EOK) files.set(String(file.publishedfileid), file);
         })
-        .catch((err) => console.warn('[Steam Enhanced overlay] Workshop details', err))
+        .catch((err) => SE.debug.note(err, 'Workshop details'))
         .finally(() => {
           for (const id of need) {
             askingFiles.delete(id);
@@ -154,18 +155,21 @@
       }
       ns.sync();
     };
-    const ordered = () => [...(mine.items || [])].sort((a, b) => a.load_order - b.load_order);
+    // From one load order place to another, as Steam's ReorderSubscribedItems: its whole list (what the
+    // game keeps itself holds places too) moved and numbered again from 0, the places sent its indexes
     const move = (appid, from, to) => {
-      const list = ordered();
-      const [one] = list.splice(from, 1);
-      list.splice(to, 0, one);
-      list.forEach((item, at) => { item.load_order = at; });
-      run(() => client().Apps.MoveWorkshopItemLoadOrder(appid, from, to));
+      const list = [...(mine.all || [])].sort((a, b) => a.load_order - b.load_order);
+      const at = list.findIndex((item) => item.load_order === from);
+      const into = list.findIndex((item) => item.load_order === to);
+      if (at < 0 || into < 0) return;
+      list.splice(into, 0, ...list.splice(at, 1));
+      list.forEach((item, n) => { item.load_order = n; });
+      run(() => client().Apps.MoveWorkshopItemLoadOrder(appid, at, into));
       ns.sync();
     };
     // Find Best Load Order, as Steam's: each item after what it needs, otherwise in the order subscribed
     const bestOrder = (appid) => {
-      const list = [...(mine.items || [])].sort((a, b) => a.time_subscribed - b.time_subscribed);
+      const list = [...(mine.all || [])].sort((a, b) => a.time_subscribed - b.time_subscribed);
       const byId = new Map(list.map((item) => [String(item.publishedfileid), item]));
       const seen = new Set();
       const order = [];
@@ -259,7 +263,7 @@
     ];
     const sortName = (sort) => steamWord(`AppProperties_Workshop_Subscription_Sort_${sort.word}`, sort.plain);
 
-    const view = { appid: 0, tab: 'mine', show: 'all', sort: 'order', pick: '', grip: '' };
+    const view = { appid: 0, tab: 'mine', show: 'all', sort: 'order', pick: '', pickAt: 0, grip: '' };
     const search = { words: '', shown: '', wait: 0 };
     const typed = (words) => {
       clearTimeout(search.wait);
@@ -378,6 +382,7 @@
       const node = el('div', 'se-ov-ws-row');
       node.dataset.id = one.id;
       node.setAttribute('aria-current', String(one.id === view.pick));
+      if (subscribing.get(one.id) === false) node.setAttribute('aria-busy', 'true'); // leaving: Steam's list drops it next
       if (drag) {
         const grip = button('se-ov-ws-grip', t('Move {name}', { name: one.title }), () => {});
         grip.append(icon('grip'));
@@ -444,8 +449,9 @@
       return box;
     };
 
+    // The side's parts, drawn into its box apart from the list (a pick draws only them)
     const mineSide = (appid, one, have) => {
-      const node = el('div', 'se-ov-ws-side');
+      const node = el('div');
       const about = el('div', 'se-ov-ws-about');
       about.append(el('b', null, one.title), el('span', null, [one.tags.slice(0, 2).join(', '), SE.bytes(one.size)].filter(Boolean).join(' · ')));
       node.append(artBox(one.art, 'se-ov-ws-big'), about);
@@ -468,10 +474,11 @@
       if (one.snapshots.length) node.append(heading(t('Versions')), versionsOf(one));
       const acts = el('div', 'se-ov-ws-acts');
       const drop = button('se-ov-pick se-ov-ws-unsub', '', () => subscribe(appid, [one.id], false));
+      drop.disabled = subscribing.get(one.id) === false;
       drop.append(icon('trash'), el('span', null, steamWord('AppProperties_Workshop_Unsubscribe', 'Unsubscribe')));
       acts.append(drop, pageButton(one.id));
       node.append(acts);
-      return node;
+      return [...node.childNodes];
     };
 
     const minePane = (appid) => {
@@ -484,21 +491,28 @@
         ? all.filter((one) => one.title.toLocaleLowerCase().includes(search.shown) || one.tags.some((tag) => tag.toLocaleLowerCase().includes(search.shown)))
         : all;
       const list = found.filter(show.keep).sort(sort.by);
-      const picked = list.find((one) => one.id === view.pick) || list[0] || null;
+      // The one picked gone from the list (unsubscribed): the row now in its place
+      const at = list.findIndex((one) => one.id === view.pick);
+      const picked = list[at] || (view.pick && !have.has(view.pick) ? list[Math.min(view.pickAt, list.length - 1)] : list[0]) || null;
       view.pick = picked?.id || '';
+      view.pickAt = Math.max(0, list.indexOf(picked));
       if (picked) want(picked.needs);
       const drag = view.sort === 'order' && view.show === 'all' && !search.shown;
       const missing = all.filter((one) => one.missing.length).length;
-      const key = [view.show, view.sort, search.shown, view.pick, mine.items ? 1 : 0,
+      const key = [view.show, view.sort, search.shown, !!picked, mine.items ? 1 : 0, mine.failed,
         all.map((one) => [one.id, one.order, one.on, one.updated, one.size, one.missing, isMine(one.id, have)]),
-        all.flatMap((one) => one.missing.slice(0, 1)).map(titleOf),
-        picked ? [noteOf(picked), picked.needs.map((id) => [titleOf(id), isMine(id, have), fileOf(id)?.preview_url])] : 0];
+        all.flatMap((one) => one.missing.slice(0, 1)).map(titleOf)];
       return {
         key,
         list: '.se-ov-ws-rows',
         same: `${view.show}\n${view.sort}\n${search.shown}`,
+        pick: view.pick,
+        side: picked && {
+          key: [picked, noteOf(picked), isMine(picked.id, have), picked.needs.map((id) => [titleOf(id), isMine(id, have), fileOf(id)?.preview_url])],
+          rows: () => mineSide(appid, picked, have),
+        },
         rows: () => {
-          if (!mine.items) return [el('p', 'se-ov-empty', t('Loading…'))];
+          if (!mine.items) return [el('p', 'se-ov-empty', mine.failed ? t('Steam didn’t answer') : t('Loading…'))];
           if (!all.length) {
             const none = el('div', 'se-ov-ws-none');
             none.append(el('p', 'se-ov-empty', t('You don’t subscribe to anything for this game yet')));
@@ -546,7 +560,7 @@
           const rows = el('div', 'se-ov-ws-rows');
           rows.append(...(list.length ? list.map((one, at) => rowOf(appid, one, list, at, drag)) : [el('p', 'se-ov-empty', t('Nothing found'))]));
           main.append(rows);
-          return picked ? [main, mineSide(appid, picked, have)] : [main];
+          return picked ? [main, el('div', 'se-ov-ws-side')] : [main];
         },
       };
     };
@@ -554,7 +568,7 @@
     /* ---------- The card ---------- */
 
     const browse = parts.workshopBrowse({
-      ns, kit, view, search, mine, mineIds, isMine, subscribe, want, fileOf, titleOf, artBox, switchOf, heading,
+      ns, kit, view, search, mineIds, isMine, subscribe, steamWord, want, fileOf, titleOf, artBox, switchOf, heading,
       menuOf, pickButton, goButton, pageButton, needsOf, openFile, TEXT_MAX,
     });
     const TABS = [
@@ -605,7 +619,7 @@
       draw(c, appid) {
         follow(appid);
         if (view.appid !== appid) {
-          Object.assign(view, { appid, tab: 'mine', show: 'all', sort: 'order', pick: '' });
+          Object.assign(view, { appid, tab: 'mine', show: 'all', sort: 'order', pick: '', pickAt: 0 });
           browse.reset();
         }
         for (const { tab, node, count } of c.tabs) {
@@ -614,8 +628,9 @@
           count.hidden = !count.textContent;
         }
         const pane = view.tab === 'mine' ? minePane(appid) : view.tab === 'browse' ? browse.browsePane(appid) : browse.collectionsPane(appid);
-        // A pick or a change Steam reports draws the list again where it was; another tab, filter or
-        // search from its top. Read only when it's drawn again, never on the passes that change nothing
+        // A change Steam reports draws the list again where it was; another tab, filter or search from
+        // its top. Read only when it's drawn again, never on the passes that change nothing. A pick
+        // only marks its row and draws the side
         const sig = JSON.stringify([view.tab, pane.key]);
         const list = `${view.tab}\n${pane.same}`;
         const at = sig !== c.sig && c.list === list ? c.body.querySelector(pane.list)?.scrollTop || 0 : 0;
@@ -627,6 +642,11 @@
           return pane.rows();
         });
         c.node.dataset.tab = view.tab;
+        if (pane.side) {
+          for (const row of c.body.querySelectorAll(`${pane.list} > [data-id]`)) SE.attr(row, 'aria-current', String(row.dataset.id === pane.pick));
+          const side = c.body.querySelector(':scope > .se-ov-ws-side');
+          if (side) draw(side, pane.side.key, pane.side.rows, true);
+        }
         const box = c.body.querySelector(pane.list);
         if (box && at && box.scrollTop !== at) box.scrollTop = at;
         if (view.grip) {
