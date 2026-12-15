@@ -32,7 +32,6 @@
     title: t('Downloads'),
     now: t('Now downloading'),
     paused: t('Paused'),
-    of: t('of'),
   };
   const PAGE_SELECTOR = `.${C.DownloadsPage}:not(.${C.BasicUI})`;
   const ROW = `.${C.SectionItem}`;
@@ -62,13 +61,15 @@
     return [String(n >= 10 ? Math.round(n) : Math.round(n * 10) / 10), match[2]];
   }
 
-  // Sizes as nodes, "296 MB of 121 GB": each number its own span (.se-dl-num, brighter than its unit)
-  const sizeNodes = (texts) => texts.map(sizeParts).flatMap(([num, unit], i) => {
+  // Sizes as nodes, "296 MB of 121 GB": each number its own span (.se-dl-num, brighter than its unit),
+  // placed in the language's own phrase (its word order)
+  const sizeNodes = (texts) => texts.map(sizeParts).map(([num, unit]) => {
     const number = document.createElement('span');
     number.className = 'se-dl-num';
     number.textContent = num;
-    return [...(i ? [document.createTextNode(` ${COPY.of} `)] : []), number, document.createTextNode(unit ? ` ${unit}` : '')];
-  });
+    return [number, document.createTextNode(unit ? ` ${unit}` : '')];
+  }).reduce((done, total) => t('{done} of {total}').split(/\{(done|total)\}/)
+    .flatMap((part, i) => (i % 2 ? (part === 'done' ? done : total) : part ? [document.createTextNode(part)] : [])));
 
   Object.assign(ns, { COPY, LINKS_ROW, PAGE_SELECTOR, ROW, parseAmount, setAttr, sizeNodes });
 })(window.__se);

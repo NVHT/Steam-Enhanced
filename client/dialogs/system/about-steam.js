@@ -323,13 +323,6 @@
     return { main: match ? match[1] : value, sub: match ? match[2] : '', time: Number.isNaN(time) ? null : time };
   };
 
-  /* English labels get the short form the layout was drawn for; other languages keep Steam's. */
-  const heroLabel = (label) => (/^steam client version$/i.test(label) ? 'Steam version' : label);
-  const TILE_LABELS = { 'client build date': 'Client build', 'web build date': 'Web build', 'beta branch': 'Branch' };
-  const tileLabel = (label) => {
-    const short = label.replace(/^Steam\s+/i, '');
-    return TILE_LABELS[short.toLowerCase()] ?? short;
-  };
 
   // A build's age as a tile's sub line (time in ms): "Today", "Yesterday", "3 days ago"
   const buildAge = (time) => {
@@ -414,7 +407,7 @@
     );
 
     /* Hero: Steam's version, click to copy */
-    const heroHint = el('span', 'se-about-hero-label', version ? heroLabel(version.label) : t('Steam version'));
+    const heroHint = el('span', 'se-about-hero-label', t('Steam version'));
     const hero = button('se-about-hero', [heroHint, el('span', 'se-about-hero-value', version?.value ?? '')], () => {
       SE.copy(version?.value ?? '');
       flash(hero, heroHint);
@@ -512,11 +505,12 @@
 
     /* Facts as icon tiles */
     const tiles = el('div', 'se-about-tiles');
-    const tile = (fact, iconName, { date = false, action = null } = {}) => {
+    // Each tile labelled by what it shows (classifyFacts), the theme's short words in every language
+    const tile = (fact, iconName, label, { date = false, action = null } = {}) => {
       const parts = fact && date ? splitDate(fact.value) : { main: fact?.value ?? t('None'), sub: '', time: null };
       const sub = el('span', 'se-about-tile-sub', action ? action.label : date ? buildAge(parts.time) : '');
       const text = el('span', 'se-about-tile-text');
-      text.append(el('span', 'se-about-tile-label', fact ? tileLabel(fact.label) : t('Branch')), el('span', 'se-about-tile-value', parts.main));
+      text.append(el('span', 'se-about-tile-label', label), el('span', 'se-about-tile-value', parts.main));
       const chip = el('span', 'se-about-tile-icon');
       chip.append(icon(iconName));
       const node = button('se-about-tile', [chip, text, sub], () => {
@@ -530,10 +524,10 @@
       tip(node, action ? action.title : date && parts.sub ? t('{date} at {time}', { date: parts.main, time: parts.sub }) : t('Click to copy'), 'top');
       tiles.append(node);
     };
-    tile(client, 'calendar', { date: true });
-    tile(web, 'globe', { date: true });
-    tile(api, 'code');
-    tile(branch, 'branch', {
+    tile(client, 'calendar', t('Client build'), { date: true });
+    tile(web, 'globe', t('Web build'), { date: true });
+    tile(api, 'code', t('API version'));
+    tile(branch, 'branch', t('Branch'), {
       action: { label: t('Change ›'), title: t('Change in Settings › Interface'), run: () => openSettings('Interface') },
     });
 

@@ -76,7 +76,7 @@
     if (s < 3600) return t('{n}m', { n: Math.max(1, Math.floor(s / 60)) });
     if (s < 86400) return t('{n}h', { n: Math.floor(s / 3600) });
     if (s < 7 * 86400) return t('{n}d', { n: Math.floor(s / 86400) });
-    return new Date(time * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    return new Date(time * 1000).toLocaleDateString(window.__seI18n.locale, { month: 'short', day: 'numeric' });
   }
 
   function row(it) {

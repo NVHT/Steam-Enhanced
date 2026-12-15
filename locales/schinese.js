@@ -45,6 +45,7 @@ window.__seI18n?.add(
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "指针停在侧栏按钮或下载卡片上时打开其菜单。",
  "A rare achievement, just unlocked": "刚刚解锁了一项稀有成就",
  "A toast you point at waits until the pointer leaves.": "指针指向的通知会等到指针离开后才消失。",
+ "API version": "API 版本",
  "About What's New": "关于“新内容”",
  "About this build": "关于此版本",
  "About your request": "关于你的请求",
@@ -270,6 +271,7 @@ window.__seI18n?.add(
  "Clicks and menus": "点击与菜单",
  "Client": "客户端",
  "Client API {v}": "客户端 API {v}",
+ "Client build": "客户端构建",
  "Clip": "剪辑",
  "Clips": "剪辑",
  "Clock": "时钟",
@@ -294,6 +296,7 @@ window.__seI18n?.add(
  },
  "Collections": "收藏夹",
  "Colours": "颜色",
+ "Coming online": "上线",
  "Coming soon": "即将推出",
  "Coming soon, ready to pre-load, or new to your library, in a cover's top corner. Off hides Steam's banner too.": "即将推出、可预载或新加入库，显示在封面顶角。关闭时也会隐藏 Steam 的横幅。",
  "Coming {date}": "{date}推出",
@@ -504,9 +507,8 @@ window.__seI18n?.add(
  "Fold its games away": "收起其中的游戏",
  "Folded": "已折叠",
  "Folds": "折叠",
+ "Following your defaults": "遵循你的默认设置",
  "Following your defaults: nothing about them notifies you.": "遵循你的默认设置：它们不会向你发送任何通知。",
- "Following your defaults: {notify}, and {sound}.": "遵循你的默认设置：{notify}，并且{sound}。",
- "Following your defaults: {what}.": "遵循你的默认设置：{what}。",
  "Font": "字体",
  "Font name": "字体名称",
  "For everyone in the chat": "对聊天中的所有人",
@@ -600,6 +602,7 @@ window.__seI18n?.add(
  "Group": "群组",
  "Group chat": "群组聊天",
  "Group chats": "群组聊天",
+ "Grouped by collection": "按收藏夹分组",
  "Groups": "群组",
  "Groups you're in": "你所在的群组",
  "Guides": "指南",
@@ -855,6 +858,7 @@ window.__seI18n?.add(
  "Message": "消息",
  "Message #{channel}": "发消息到 #{channel}",
  "Message {name}": "给 {name} 发消息",
+ "Messages": "消息",
  "Met recently": "最近遇到",
  "Metacritic Score": "Metacritic 评分",
  "Mic": "麦克风",
@@ -873,6 +877,7 @@ window.__seI18n?.add(
   "other": "Millennium、你的主题和 {n} 个插件均为最新版本。"
  },
  "Minimize chat": "最小化聊天",
+ "Misc": "杂项",
  "Missing required items": "缺少必需物品",
  "Mixed": "褒贬不一",
  "Mode shift": "模式切换",
@@ -1023,6 +1028,7 @@ window.__seI18n?.add(
  "Notification": "通知",
  "Notification settings": "通知设置",
  "Notifications": "通知",
+ "Notifications: {events}": "通知：{events}",
  "Now": "现在",
  "Now downloading": "正在下载",
  "Now playing": "正在玩",
@@ -1502,6 +1508,7 @@ window.__seI18n?.add(
  "Sorted by {column}, A to Z · click to reverse": "按{column}排序，A 到 Z · 单击反转",
  "Sorted by {column}, Z to A · click to reverse": "按{column}排序，Z 到 A · 单击反转",
  "Sounds and alerts for them": "他们的声音和提醒",
+ "Sounds: {events}": "声音：{events}",
  "Soundtrack": "原声音轨",
  "Soundtrack playback in Steam": "在 Steam 中播放原声带",
  "Soundtracks": "原声带",
@@ -1855,6 +1862,7 @@ window.__seI18n?.add(
  "Watch the file": "监视文件",
  "Watch the file for edits made in another editor": "监视在其他编辑器中对文件的修改",
  "Watch their stream": "观看其直播",
+ "Web build": "网页构建",
  "Web page": "网页",
  "Web pages": "网页",
  "Welcome": "欢迎",
@@ -1977,8 +1985,6 @@ window.__seI18n?.add(
  "a hidden achievement": {
   "other": "{n} 项隐藏成就"
  },
- "a notification for {events}": "{events}时发送通知",
- "a sound for {events}": "{events}时播放声音",
  "all current": "全部为最新",
  "and {hidden} more": "以及另外 {hidden} 个",
  "and {n} more": "还有 {n} 人",
@@ -1986,7 +1992,6 @@ window.__seI18n?.add(
  "carousel": "轮播",
  "checked {when}": "{when}检查",
  "colors": "颜色",
- "coming online": "上线",
  "followers": "关注者",
  "friends online": "位好友在线",
  "from a friend": "来自好友",
@@ -1999,7 +2004,6 @@ window.__seI18n?.add(
  "got {n} trading card [you]": {
   "other": "获得了 {n} 张集换式卡牌"
  },
- "grouped": "已分组",
  "in {n} day": {
   "other": "{n} 天后"
  },
@@ -2010,12 +2014,12 @@ window.__seI18n?.add(
   "other": "{n} 分钟后"
  },
  "just now": "刚刚",
+ "last played today": "今天玩过",
+ "last played yesterday": "昨天玩过",
  "last played {day}": "最后游玩于{day}",
  "not checked yet": "尚未检查",
- "of": "/",
  "on {drive}": "位于 {drive}",
  "played [you]": "玩过",
- "played it for {amount} {unit}": "玩了 {amount} {unit}",
  "played {game}": "玩了 {game}",
  "positive": "好评",
  "recommended {game}": "推荐了 {game}",
@@ -2031,8 +2035,6 @@ window.__seI18n?.add(
  },
  "shared a video of {game}": "分享了 {game} 的视频",
  "started {game}": "开始玩 {game}",
- "their games": "他们玩游戏",
- "their messages": "他们发消息",
  "this game": "此游戏",
  "to activate": "激活",
  "to beat": "通关",
@@ -2404,6 +2406,8 @@ window.__seI18n?.add(
  "{what} · with their {n} DLC": {
   "other": "{what} · 含其 {n} 个 DLC"
  },
+ "{you} played it for {time}": "{you}玩了 {time}",
+ "{you} {did}": "{you}{did}",
  "· by {name}": "· 作者 {name}",
  "“{name}” is another collection's name: saving replaces that collection": "“{name}”是另一个收藏夹的名称：保存将替换该收藏夹",
  "−{n} unsubscribed": {
@@ -2474,7 +2478,6 @@ window.__seI18n?.add(
  "toast-off": "通知已关闭",
  "update": "更新",
  "voice": "语音",
- "you": "你 ",
  "your-badge": "你的徽章",
  "your-own-css-goes-here-on": "/* 在此编写你自己的 CSS，叠加在主题之上 */"
 }

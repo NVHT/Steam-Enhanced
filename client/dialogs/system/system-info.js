@@ -46,20 +46,20 @@
     Misc: 'info',
   };
 
-  /* Short chip names for Steam's English section titles; other languages keep Steam's own. */
-  const SHORT_TITLES = [
-    [/^computer information$/i, 'Computer'],
-    [/^processor information$/i, 'Processor'],
-    [/^operating system\b/i, 'OS'],
-    [/^video card$/i, 'Graphics'],
-    [/^sound card$/i, 'Audio'],
-    [/^network information$/i, 'Network'],
-    [/^vr hardware$/i, 'VR'],
-    [/^installed software$/i, 'Software'],
-    [/^recent failure reports$/i, 'Failures'],
-    [/^game display settings$/i, 'Games'],
-    [/^miscellaneous$/i, 'Misc'],
-  ];
+  /* Short chip names by section key (SECTION_ICONS'); a section not listed keeps Steam's title. */
+  const SHORT_TITLES = {
+    Computer: SE.t('Computer'),
+    Processor: SE.t('Processor'),
+    OSVersion: SE.t('OS'),
+    VideoCard: SE.t('Graphics'),
+    Audio: SE.t('Audio'),
+    IP: SE.t('Network'),
+    VRHardware: SE.t('VR'),
+    Software: SE.t('Software'),
+    FailureReports: SE.t('Failures'),
+    Game_Display_Settings: SE.t('Games'),
+    Misc: SE.t('Misc'),
+  };
 
   /* Rows that identify this machine: blurred until revealed, never in Copy specs. */
   const PRIVATE_KEYS = new Set(['IPAddress', 'MACAddressHash', 'DiskSerialHash']);
@@ -531,7 +531,7 @@
         if (pills.childElementCount) card.append(pills);
         if (rows.childElementCount) card.append(rows);
 
-        const chip = button('se-sysinfo-chip', [icon(kind), el('span', null, shortTitle(section.title))], () => spy.scrollToCard(index));
+        const chip = button('se-sysinfo-chip', [icon(kind), el('span', null, SHORT_TITLES[section.key] ?? section.title)], () => spy.scrollToCard(index));
         return { card, chip, section, rows: rendered, title };
       });
       chips.replaceChildren(...cards.map(entry => entry.chip));
@@ -540,7 +540,6 @@
       applyFilter();
     };
 
-    const shortTitle = (title) => SHORT_TITLES.find(([re]) => re.test(title))?.[1] ?? title;
 
     /* Steam's sections, read again whenever they change; the view only redraws on new content */
     const update = () => {

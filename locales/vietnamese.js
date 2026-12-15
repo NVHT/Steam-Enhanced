@@ -45,6 +45,7 @@ window.__seI18n?.add(
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Menu của nút trên thanh bên, hoặc thẻ tải xuống, mở khi con trỏ dừng trên đó.",
  "A rare achievement, just unlocked": "Một thành tựu hiếm, vừa mở khóa",
  "A toast you point at waits until the pointer leaves.": "Thông báo bạn trỏ vào sẽ chờ đến khi con trỏ rời đi.",
+ "API version": "Phiên bản API",
  "About What's New": "Về Có gì mới",
  "About this build": "Về bản dựng này",
  "About your request": "Về yêu cầu của bạn",
@@ -270,6 +271,7 @@ window.__seI18n?.add(
  "Clicks and menus": "Nhấp chuột và menu",
  "Client": "Ứng dụng",
  "Client API {v}": "API ứng dụng {v}",
+ "Client build": "Bản dựng ứng dụng",
  "Clip": "Clip",
  "Clips": "Clip",
  "Clock": "Đồng hồ",
@@ -294,6 +296,7 @@ window.__seI18n?.add(
  },
  "Collections": "Bộ sưu tập",
  "Colours": "Màu sắc",
+ "Coming online": "Lên mạng",
  "Coming soon": "Sắp ra mắt",
  "Coming soon, ready to pre-load, or new to your library, in a cover's top corner. Off hides Steam's banner too.": "Sắp ra mắt, sẵn sàng tải trước, hoặc mới vào thư viện, ở góc trên ảnh bìa. Tắt cũng ẩn biểu ngữ của Steam.",
  "Coming {date}": "Ra mắt {date}",
@@ -504,9 +507,8 @@ window.__seI18n?.add(
  "Fold its games away": "Thu gọn các trò chơi của nó",
  "Folded": "Đã thu gọn",
  "Folds": "Thu gọn",
+ "Following your defaults": "Theo mặc định của bạn",
  "Following your defaults: nothing about them notifies you.": "Theo mặc định của bạn: không có gì về họ gửi thông báo cho bạn.",
- "Following your defaults: {notify}, and {sound}.": "Theo mặc định của bạn: {notify} và {sound}.",
- "Following your defaults: {what}.": "Theo mặc định của bạn: {what}.",
  "Font": "Phông chữ",
  "Font name": "Tên phông chữ",
  "For everyone in the chat": "Cho mọi người trong cuộc trò chuyện",
@@ -600,6 +602,7 @@ window.__seI18n?.add(
  "Group": "Nhóm",
  "Group chat": "Trò chuyện nhóm",
  "Group chats": "Trò chuyện nhóm",
+ "Grouped by collection": "Nhóm theo bộ sưu tập",
  "Groups": "Nhóm",
  "Groups you're in": "Nhóm bạn tham gia",
  "Guides": "Hướng dẫn",
@@ -855,6 +858,7 @@ window.__seI18n?.add(
  "Message": "Tin nhắn",
  "Message #{channel}": "Nhắn tin #{channel}",
  "Message {name}": "Nhắn tin cho {name}",
+ "Messages": "Tin nhắn",
  "Met recently": "Gặp gần đây",
  "Metacritic Score": "Điểm Metacritic",
  "Mic": "Micrô",
@@ -873,6 +877,7 @@ window.__seI18n?.add(
   "other": "Millennium, giao diện và {n} plugin của bạn đã ở phiên bản mới nhất."
  },
  "Minimize chat": "Thu nhỏ trò chuyện",
+ "Misc": "Khác",
  "Missing required items": "Thiếu vật phẩm bắt buộc",
  "Mixed": "Trái chiều",
  "Mode shift": "Chuyển chế độ",
@@ -1023,6 +1028,7 @@ window.__seI18n?.add(
  "Notification": "Thông báo",
  "Notification settings": "Cài đặt thông báo",
  "Notifications": "Thông báo",
+ "Notifications: {events}": "Thông báo: {events}",
  "Now": "Bây giờ",
  "Now downloading": "Đang tải xuống",
  "Now playing": "Đang chơi",
@@ -1502,6 +1508,7 @@ window.__seI18n?.add(
  "Sorted by {column}, A to Z · click to reverse": "Sắp xếp theo {column}, A đến Z · nhấp để đảo ngược",
  "Sorted by {column}, Z to A · click to reverse": "Sắp xếp theo {column}, Z đến A · nhấp để đảo ngược",
  "Sounds and alerts for them": "Âm thanh và cảnh báo cho họ",
+ "Sounds: {events}": "Âm thanh: {events}",
  "Soundtrack": "Nhạc phim",
  "Soundtrack playback in Steam": "Phát nhạc nền trong Steam",
  "Soundtracks": "Nhạc nền",
@@ -1855,6 +1862,7 @@ window.__seI18n?.add(
  "Watch the file": "Theo dõi tệp",
  "Watch the file for edits made in another editor": "Theo dõi tệp để nhận thay đổi từ trình soạn thảo khác",
  "Watch their stream": "Xem họ phát sóng",
+ "Web build": "Bản dựng web",
  "Web page": "Trang web",
  "Web pages": "Trang web",
  "Welcome": "Chào mừng",
@@ -1977,8 +1985,6 @@ window.__seI18n?.add(
  "a hidden achievement": {
   "other": "{n} thành tựu ẩn"
  },
- "a notification for {events}": "thông báo cho {events}",
- "a sound for {events}": "âm thanh cho {events}",
  "all current": "tất cả đã mới nhất",
  "and {hidden} more": "và {hidden} khác",
  "and {n} more": "và {n} người nữa",
@@ -1986,7 +1992,6 @@ window.__seI18n?.add(
  "carousel": "băng chuyền",
  "checked {when}": "đã kiểm tra {when}",
  "colors": "màu",
- "coming online": "khi trực tuyến",
  "followers": "người theo dõi",
  "friends online": "bạn bè trực tuyến",
  "from a friend": "từ một người bạn",
@@ -1999,7 +2004,6 @@ window.__seI18n?.add(
  "got {n} trading card [you]": {
   "other": "đã nhận {n} thẻ giao dịch"
  },
- "grouped": "theo nhóm",
  "in {n} day": {
   "other": "sau {n} ngày"
  },
@@ -2010,12 +2014,12 @@ window.__seI18n?.add(
   "other": "sau {n} phút"
  },
  "just now": "vừa xong",
+ "last played today": "chơi lần cuối hôm nay",
+ "last played yesterday": "chơi lần cuối hôm qua",
  "last played {day}": "chơi lần cuối {day}",
  "not checked yet": "chưa kiểm tra",
- "of": "/",
  "on {drive}": "trên {drive}",
  "played [you]": "đã chơi",
- "played it for {amount} {unit}": "đã chơi {amount} {unit}",
  "played {game}": "đã chơi {game}",
  "positive": "tích cực",
  "recommended {game}": "đã đề xuất {game}",
@@ -2031,8 +2035,6 @@ window.__seI18n?.add(
  },
  "shared a video of {game}": "đã chia sẻ video về {game}",
  "started {game}": "đã bắt đầu {game}",
- "their games": "trò chơi của họ",
- "their messages": "tin nhắn của họ",
  "this game": "trò chơi này",
  "to activate": "để kích hoạt",
  "to beat": "để hoàn thành",
@@ -2404,6 +2406,8 @@ window.__seI18n?.add(
  "{what} · with their {n} DLC": {
   "other": "{what} · cùng {n} DLC"
  },
+ "{you} played it for {time}": "{you} đã chơi {time}",
+ "{you} {did}": "{you} {did}",
  "· by {name}": "· bởi {name}",
  "“{name}” is another collection's name: saving replaces that collection": "“{name}” là tên của bộ sưu tập khác: lưu sẽ thay thế bộ sưu tập đó",
  "−{n} unsubscribed": {
@@ -2474,7 +2478,6 @@ window.__seI18n?.add(
  "toast-off": "Tắt thông báo",
  "update": "Cập nhật",
  "voice": "Thoại",
- "you": "Bạn ",
  "your-badge": "Huy hiệu của bạn",
  "your-own-css-goes-here-on": "/* CSS riêng của bạn đặt ở đây, trên giao diện */"
 }

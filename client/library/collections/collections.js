@@ -53,7 +53,11 @@
     installedSub: (n) => t('{n} installed', { n: num(n) }),
     all: t('All'),
     nameTaken: (name) => t("“{name}” is another collection's name: saving replaces that collection", { name }),
-    lastPlayedOn: (day) => t('last played {day}', { day: /^(Today|Yesterday)$/.test(day) ? day.toLowerCase() : day }),
+    // Today and Yesterday their own phrases: SE.day's words are capitalised to stand alone
+    lastPlayedOn: (time) => {
+      const day = SE.day(time, { recent: true });
+      return day === t('Today') ? t('last played today') : day === t('Yesterday') ? t('last played yesterday') : t('last played {day}', { day });
+    },
     played: (mins) => (mins < 60 ? t('{m} min played', { m: mins }) : t('{h} h played', { h: num(Math.round(mins / 60)) })),
     friendsPlaying: t('Friends playing'),
     never: t('Not played'),
@@ -433,7 +437,7 @@
     }
     const parts = [COPY.gamesSub(games.length)];
     if (mins) parts.push(COPY.played(mins));
-    if (last) parts.push(COPY.lastPlayedOn(SE.day(last, { recent: true })));
+    if (last) parts.push(COPY.lastPlayedOn(last));
     setText(own(header, 'se-cb-summary', () => el('div', 'se-cb-summary')), parts.join(' · '));
   }
 

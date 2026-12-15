@@ -46,27 +46,27 @@
 
   // The events, in Steam's rows' order: [what, its show setting, its sound setting]
   const EVENTS = [
-    [t('their games'), 'bNotifications_ShowIngame', 'bSounds_PlayIngame'],
-    [t('coming online'), 'bNotifications_ShowOnline', 'bSounds_PlayOnline'],
-    [t('their messages'), 'bNotifications_ShowMessage', 'bSounds_PlayMessage'],
+    [t('In game'), 'bNotifications_ShowIngame', 'bSounds_PlayIngame'],
+    [t('Coming online'), 'bNotifications_ShowOnline', 'bSounds_PlayOnline'],
+    [t('Messages'), 'bNotifications_ShowMessage', 'bSounds_PlayMessage'],
   ];
 
   // "A", "A and B", "A, B and C"
   const join = ([first, second, third]) =>
     third ? t('{first}, {second} and {third}', { first, second, third }) : second ? t('{first} and {second}', { first, second }) : first;
 
-  // What the default notification settings do, in one line
+  // What the default notification settings do, in one line: labelled lists, no sentence built from parts
   function defaultsLine() {
     const settings = run(() => SE.global('g_FriendsUIApp', (a) => a.SettingsStore).SettingsStore.FriendsSettings);
     if (!settings) return '';
     const shows = EVENTS.filter(([, show]) => settings[show]).map(([what]) => what);
     const sounds = EVENTS.filter(([, , sound]) => settings[sound]).map(([what]) => what);
     if (!shows.length && !sounds.length) return t('Following your defaults: nothing about them notifies you.');
-    // The events are joined lists, so the sentence takes them as parts
-    const notify = shows.length && t('a notification for {events}', { events: join(shows) });
-    const sound = sounds.length && t('a sound for {events}', { events: join(sounds) });
-    if (notify && sound) return t('Following your defaults: {notify}, and {sound}.', { notify, sound });
-    return t('Following your defaults: {what}.', { what: notify || sound });
+    return [
+      t('Following your defaults'),
+      shows.length && t('Notifications: {events}', { events: join(shows) }),
+      sounds.length && t('Sounds: {events}', { events: join(sounds) }),
+    ].filter(Boolean).join(' · ');
   }
 
   // The friend under the eyebrow: face, name, status

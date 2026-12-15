@@ -52,7 +52,7 @@
       SE.unmark(row, 'data-se-count');
       return;
     }
-    label = label.charAt(0).toLocaleUpperCase() + label.slice(1);
+    label = label.charAt(0).toLocaleUpperCase(window.__seI18n.locale) + label.slice(1);
     SE.mark(row, 'data-se-count', count > 99 ? '99+' : countStr);
     SE.mark(row, 'data-se-label', label);
     SE.mark(row.querySelector(`.${C.PinnedBody}`), 'data-se-label', label);
@@ -69,16 +69,16 @@
 
     if (diffDays <= 0) return t('Today');
     if (diffDays === 1) return t('Yesterday');
-    if (diffDays < 7) return target.toLocaleDateString(undefined, { weekday: 'long' });
+    if (diffDays < 7) return target.toLocaleDateString(window.__seI18n.locale, { weekday: 'long' });
 
     const opts =
       today.getFullYear() === target.getFullYear()
         ? { month: 'long', day: 'numeric' }
         : { month: 'long', day: 'numeric', year: 'numeric' };
-    return target.toLocaleDateString(undefined, opts);
+    return target.toLocaleDateString(window.__seI18n.locale, opts);
   };
 
-  const formatTime = (date) => date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  const formatTime = (date) => date.toLocaleTimeString(window.__seI18n.locale, { hour: 'numeric', minute: '2-digit' });
 
   // Steam's time in the row's head line: whatever there isn't the kind's icon or label
   const timeOf = (item) =>

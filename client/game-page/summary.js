@@ -33,7 +33,7 @@
   const filed = new WeakMap(); // scroller → the key it was filed for
   const ordered = new Set(); // Steam's items given an order
 
-  // What a day held, as the feed says what a friend did; after "You" (the [you] keys: a verb
+  // What a day held, as the feed says what a friend did; with "You" ({you} {did}; the [you] keys: a verb
   // agreeing with it, where Home's friend activity has the same English for a friend)
   const said = (day) => {
     const n = day.counts;
@@ -81,7 +81,8 @@
     if (me) mark(pic, 'data-se-fr-state', frState(me));
     const line = document.createElement('span');
     line.className = 'se-pgs-line';
-    line.innerHTML = `<b>${SE.esc(t('You'))}</b> ${SE.esc(said(day))}`;
+    // The language's own order for "You" and what you did; {you} drawn bold
+    line.innerHTML = SE.esc(t('{you} {did}', { did: said(day) })).replace('{you}', `<b>${SE.esc(t('You'))}</b>`);
     const when = document.createElement('span');
     when.className = 'se-pgs-when';
     when.textContent = day.name;

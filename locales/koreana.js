@@ -45,6 +45,7 @@ window.__seI18n?.add(
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "포인터를 올려 두면 레일 버튼의 메뉴나 다운로드 카드가 열립니다.",
  "A rare achievement, just unlocked": "방금 달성한 희귀 도전 과제",
  "A toast you point at waits until the pointer leaves.": "가리킨 알림은 포인터가 떠날 때까지 기다립니다.",
+ "API version": "API 버전",
  "About What's New": "새 소식 정보",
  "About this build": "이 빌드 정보",
  "About your request": "요청 정보",
@@ -270,6 +271,7 @@ window.__seI18n?.add(
  "Clicks and menus": "클릭과 메뉴",
  "Client": "클라이언트",
  "Client API {v}": "클라이언트 API {v}",
+ "Client build": "클라이언트 빌드",
  "Clip": "클립",
  "Clips": "클립",
  "Clock": "시계",
@@ -294,6 +296,7 @@ window.__seI18n?.add(
  },
  "Collections": "모음집",
  "Colours": "색상",
+ "Coming online": "온라인 접속",
  "Coming soon": "출시 예정",
  "Coming soon, ready to pre-load, or new to your library, in a cover's top corner. Off hides Steam's banner too.": "출시 예정, 미리 로드 가능, 또는 라이브러리에 새로 추가됨을 표지 위쪽 모서리에 표시합니다. 끄면 Steam의 배너도 숨깁니다.",
  "Coming {date}": "{date} 출시 예정",
@@ -504,9 +507,8 @@ window.__seI18n?.add(
  "Fold its games away": "게임 접기",
  "Folded": "접힘",
  "Folds": "접기",
+ "Following your defaults": "기본 설정을 따름",
  "Following your defaults: nothing about them notifies you.": "기본 설정을 따름: 알림이 오지 않습니다.",
- "Following your defaults: {notify}, and {sound}.": "기본 설정을 따름: {notify}, {sound}.",
- "Following your defaults: {what}.": "기본 설정을 따름: {what}.",
  "Font": "글꼴",
  "Font name": "글꼴 이름",
  "For everyone in the chat": "채팅의 모든 사람에게",
@@ -600,6 +602,7 @@ window.__seI18n?.add(
  "Group": "그룹",
  "Group chat": "그룹 채팅",
  "Group chats": "그룹 채팅",
+ "Grouped by collection": "컬렉션별로 묶음",
  "Groups": "그룹",
  "Groups you're in": "가입한 그룹",
  "Guides": "가이드",
@@ -855,6 +858,7 @@ window.__seI18n?.add(
  "Message": "메시지",
  "Message #{channel}": "#{channel}에 메시지 보내기",
  "Message {name}": "{name}님에게 메시지 보내기",
+ "Messages": "메시지",
  "Met recently": "최근에 만난 사람",
  "Metacritic Score": "메타크리틱 점수",
  "Mic": "마이크",
@@ -873,6 +877,7 @@ window.__seI18n?.add(
   "other": "Millennium, 테마, 플러그인 {n}개가 최신 버전입니다."
  },
  "Minimize chat": "채팅 최소화",
+ "Misc": "기타",
  "Missing required items": "필수 항목 없음",
  "Mixed": "복합적",
  "Mode shift": "모드 전환",
@@ -1023,6 +1028,7 @@ window.__seI18n?.add(
  "Notification": "알림",
  "Notification settings": "알림 설정",
  "Notifications": "알림",
+ "Notifications: {events}": "알림: {events}",
  "Now": "지금",
  "Now downloading": "지금 다운로드 중",
  "Now playing": "지금 플레이 중",
@@ -1502,6 +1508,7 @@ window.__seI18n?.add(
  "Sorted by {column}, A to Z · click to reverse": "{column} 기준 정렬, 오름차순 · 클릭하면 반대로",
  "Sorted by {column}, Z to A · click to reverse": "{column} 기준 정렬, 내림차순 · 클릭하면 반대로",
  "Sounds and alerts for them": "이들에 대한 소리와 알림",
+ "Sounds: {events}": "소리: {events}",
  "Soundtrack": "사운드트랙",
  "Soundtrack playback in Steam": "Steam에서 사운드트랙 재생",
  "Soundtracks": "사운드트랙",
@@ -1855,6 +1862,7 @@ window.__seI18n?.add(
  "Watch the file": "파일 감시",
  "Watch the file for edits made in another editor": "다른 편집기에서 수정한 내용을 감시",
  "Watch their stream": "방송 보기",
+ "Web build": "웹 빌드",
  "Web page": "웹 페이지",
  "Web pages": "웹 페이지",
  "Welcome": "환영합니다",
@@ -1977,8 +1985,6 @@ window.__seI18n?.add(
  "a hidden achievement": {
   "other": "숨겨진 도전 과제 {n}개"
  },
- "a notification for {events}": "{events} 알림",
- "a sound for {events}": "{events} 소리",
  "all current": "모두 최신",
  "and {hidden} more": "외 {hidden}개",
  "and {n} more": "외 {n}명",
@@ -1986,7 +1992,6 @@ window.__seI18n?.add(
  "carousel": "캐러셀",
  "checked {when}": "{when} 확인",
  "colors": "색상",
- "coming online": "온라인 접속",
  "followers": "팔로워",
  "friends online": "명의 친구 온라인",
  "from a friend": "친구로부터",
@@ -1999,7 +2004,6 @@ window.__seI18n?.add(
  "got {n} trading card [you]": {
   "other": "트레이딩 카드 {n}장 획득"
  },
- "grouped": "그룹별",
  "in {n} day": {
   "other": "{n}일 후"
  },
@@ -2010,12 +2014,12 @@ window.__seI18n?.add(
   "other": "{n}분 후"
  },
  "just now": "방금",
+ "last played today": "오늘 마지막 플레이",
+ "last played yesterday": "어제 마지막 플레이",
  "last played {day}": "마지막 플레이 {day}",
  "not checked yet": "아직 확인 안 함",
- "of": "/",
  "on {drive}": "{drive}에",
  "played [you]": "플레이함",
- "played it for {amount} {unit}": "{amount}{unit} 플레이함",
  "played {game}": "{game} 플레이함",
  "positive": "긍정적",
  "recommended {game}": "{game} 추천함",
@@ -2031,8 +2035,6 @@ window.__seI18n?.add(
  },
  "shared a video of {game}": "{game} 동영상 공유함",
  "started {game}": "{game} 시작함",
- "their games": "게임",
- "their messages": "메시지",
  "this game": "이 게임",
  "to activate": "눌러서 활성화",
  "to beat": "클리어",
@@ -2404,6 +2406,8 @@ window.__seI18n?.add(
  "{what} · with their {n} DLC": {
   "other": "{what} · DLC {n}개 포함"
  },
+ "{you} played it for {time}": "{you}는 {time} 플레이함",
+ "{you} {did}": "{you}는 {did}",
  "· by {name}": "· 제작: {name}",
  "“{name}” is another collection's name: saving replaces that collection": "“{name}”은(는) 다른 모음집의 이름입니다. 저장하면 그 모음집을 대체합니다",
  "−{n} unsubscribed": {
@@ -2474,7 +2478,6 @@ window.__seI18n?.add(
  "toast-off": "알림 꺼짐",
  "update": "업데이트",
  "voice": "음성",
- "you": "나 ",
  "your-badge": "내 배지",
  "your-own-css-goes-here-on": "/* 테마 위에 적용할 나만의 CSS를 여기에 작성하세요 */"
 }

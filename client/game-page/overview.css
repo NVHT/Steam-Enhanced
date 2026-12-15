@@ -691,8 +691,8 @@
   font-size: 0 !important;
 }
 
-._3LE-6w1ItIAB4CKJFCa3Od .qX4kNo6O0M-mYntdErKSJ[data-se-rv-text]::before {
-  content: var(--se-t-you, "You ");
+._3LE-6w1ItIAB4CKJFCa3Od .qX4kNo6O0M-mYntdErKSJ[data-se-rv-you]::before {
+  content: attr(data-se-rv-you) " ";
   font-size: var(--se-fs-md);
   font-weight: 600;
   color: var(--se-accent);

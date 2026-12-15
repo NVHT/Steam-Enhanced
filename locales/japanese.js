@@ -45,6 +45,7 @@ window.__seI18n?.add(
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "レールボタンのメニューやダウンロードカードを、ポインターを置いたときに開きます。",
  "A rare achievement, just unlocked": "レアな実績を解除しました",
  "A toast you point at waits until the pointer leaves.": "ポインターを置いたトーストは、ポインターが離れるまで表示されたままになります。",
+ "API version": "APIバージョン",
  "About What's New": "最新情報について",
  "About this build": "このビルドについて",
  "About your request": "リクエストについて",
@@ -270,6 +271,7 @@ window.__seI18n?.add(
  "Clicks and menus": "クリックとメニュー",
  "Client": "クライアント",
  "Client API {v}": "Client API {v}",
+ "Client build": "クライアントのビルド",
  "Clip": "クリップ",
  "Clips": "クリップ",
  "Clock": "時計",
@@ -294,6 +296,7 @@ window.__seI18n?.add(
  },
  "Collections": "コレクション",
  "Colours": "カラー",
+ "Coming online": "オンラインになったとき",
  "Coming soon": "近日登場",
  "Coming soon, ready to pre-load, or new to your library, in a cover's top corner. Off hides Steam's banner too.": "近日登場、プリロード可能、ライブラリに新規追加をカバーの上隅に表示。オフにするとSteamのバナーも非表示になります。",
  "Coming {date}": "{date}に登場",
@@ -504,9 +507,8 @@ window.__seI18n?.add(
  "Fold its games away": "ゲームを折りたたむ",
  "Folded": "折りたたみ",
  "Folds": "折りたたむ",
+ "Following your defaults": "デフォルト設定に従います",
  "Following your defaults: nothing about them notifies you.": "デフォルト設定に従います：通知は届きません。",
- "Following your defaults: {notify}, and {sound}.": "デフォルト設定に従います：{notify}、{sound}。",
- "Following your defaults: {what}.": "デフォルト設定に従います：{what}。",
  "Font": "フォント",
  "Font name": "フォント名",
  "For everyone in the chat": "チャットの全員に",
@@ -600,6 +602,7 @@ window.__seI18n?.add(
  "Group": "グループ",
  "Group chat": "グループチャット",
  "Group chats": "グループチャット",
+ "Grouped by collection": "コレクションごとにグループ化",
  "Groups": "グループ",
  "Groups you're in": "参加しているグループ",
  "Guides": "ガイド",
@@ -855,6 +858,7 @@ window.__seI18n?.add(
  "Message": "メッセージ",
  "Message #{channel}": "#{channel}にメッセージ",
  "Message {name}": "{name}にメッセージ",
+ "Messages": "メッセージ",
  "Met recently": "最近会った人",
  "Metacritic Score": "Metacriticスコア",
  "Mic": "マイク",
@@ -873,6 +877,7 @@ window.__seI18n?.add(
   "other": "Millennium、テーマ、{n}個のプラグインは最新バージョンです。"
  },
  "Minimize chat": "チャットを最小化",
+ "Misc": "その他",
  "Missing required items": "必須アイテムが不足",
  "Mixed": "賛否両論",
  "Mode shift": "モードシフト",
@@ -1023,6 +1028,7 @@ window.__seI18n?.add(
  "Notification": "通知",
  "Notification settings": "通知設定",
  "Notifications": "通知",
+ "Notifications: {events}": "通知：{events}",
  "Now": "今",
  "Now downloading": "ダウンロード中",
  "Now playing": "プレイ中",
@@ -1502,6 +1508,7 @@ window.__seI18n?.add(
  "Sorted by {column}, A to Z · click to reverse": "{column}で並べ替え中（A→Z） · クリックで逆順",
  "Sorted by {column}, Z to A · click to reverse": "{column}で並べ替え中（Z→A） · クリックで逆順",
  "Sounds and alerts for them": "サウンドとアラート",
+ "Sounds: {events}": "サウンド：{events}",
  "Soundtrack": "サウンドトラック",
  "Soundtrack playback in Steam": "Steamでのサウンドトラック再生",
  "Soundtracks": "サウンドトラック",
@@ -1855,6 +1862,7 @@ window.__seI18n?.add(
  "Watch the file": "ファイルを監視",
  "Watch the file for edits made in another editor": "他のエディターでの編集をファイルで監視",
  "Watch their stream": "配信を観る",
+ "Web build": "Webのビルド",
  "Web page": "ウェブページ",
  "Web pages": "ウェブページ",
  "Welcome": "ようこそ",
@@ -1977,8 +1985,6 @@ window.__seI18n?.add(
  "a hidden achievement": {
   "other": "非公開の実績{n}個"
  },
- "a notification for {events}": "{events}の通知",
- "a sound for {events}": "{events}のサウンド",
  "all current": "すべて最新",
  "and {hidden} more": "ほか{hidden}件",
  "and {n} more": "ほか{n}人",
@@ -1986,7 +1992,6 @@ window.__seI18n?.add(
  "carousel": "カルーセル",
  "checked {when}": "{when}に確認",
  "colors": "カラー",
- "coming online": "オンラインになったとき",
  "followers": "フォロワー",
  "friends online": "人のフレンドがオンライン",
  "from a friend": "フレンドから",
@@ -1999,7 +2004,6 @@ window.__seI18n?.add(
  "got {n} trading card [you]": {
   "other": "トレーディングカードを{n}枚入手しました"
  },
- "grouped": "グループ化",
  "in {n} day": {
   "other": "{n}日後"
  },
@@ -2010,12 +2014,12 @@ window.__seI18n?.add(
   "other": "{n}分後"
  },
  "just now": "たった今",
+ "last played today": "最終プレイ：今日",
+ "last played yesterday": "最終プレイ：昨日",
  "last played {day}": "最終プレイ：{day}",
  "not checked yet": "未確認",
- "of": "/",
  "on {drive}": "{drive}上",
  "played [you]": "プレイしました",
- "played it for {amount} {unit}": "{amount}{unit}プレイ",
  "played {game}": "{game}をプレイ",
  "positive": "好評",
  "recommended {game}": "{game}をおすすめしました",
@@ -2031,8 +2035,6 @@ window.__seI18n?.add(
  },
  "shared a video of {game}": "{game}のビデオを共有しました",
  "started {game}": "{game}を開始しました",
- "their games": "相手のゲーム",
- "their messages": "相手のメッセージ",
  "this game": "このゲーム",
  "to activate": "で有効化",
  "to beat": "でクリア",
@@ -2404,6 +2406,8 @@ window.__seI18n?.add(
  "{what} · with their {n} DLC": {
   "other": "{what} · {n}個のDLCを含む"
  },
+ "{you} played it for {time}": "{you}は{time}プレイしました",
+ "{you} {did}": "{you}は{did}",
  "· by {name}": " · 作成者：{name}",
  "“{name}” is another collection's name: saving replaces that collection": "「{name}」は別のコレクションの名前です：保存するとそのコレクションが置き換えられます",
  "−{n} unsubscribed": {
@@ -2474,7 +2478,6 @@ window.__seI18n?.add(
  "toast-off": "トーストオフ",
  "update": "アップデート",
  "voice": "ボイス",
- "you": "あなた ",
  "your-badge": "あなたのバッジ",
  "your-own-css-goes-here-on": "/* テーマに重ねる独自のCSSをここに */"
 }

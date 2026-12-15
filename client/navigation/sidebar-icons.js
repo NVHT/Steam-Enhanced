@@ -94,15 +94,24 @@
   const PART = 'data-se-part';
   const ON = 'data-se-on';
   const COUNT = 'data-se-type-count';
+  // A row's name is Steam's word for its token (the type collections are named by #AppType_<hex>,
+  // sp.js); English words only while Steam's aren't readable
   const TYPE_WORDS = [
-    ['collection', 'group'],
-    ['soundtrack', 'soundtracks'],
-    ['software', 'software'],
-    ['video', 'videos'],
-    ['tool', 'tools'],
-    ['game', 'games'],
+    ['#GameList_View_GroupByCollections', 'group', 'collection'],
+    ['#AppType_2000', 'soundtracks', 'soundtrack'],
+    ['#AppType_2', 'software', 'software'],
+    ['#AppType_800', 'videos', 'video'],
+    ['#AppType_4', 'tools', 'tool'],
+    ['#AppType_1', 'games', 'game'],
   ];
-  const typeOf = (text) => TYPE_WORDS.find(([word]) => text.includes(word))?.[1] || null;
+  let steamNames = null; // token → Steam's word, lower case; kept once Steam has them all
+  const typeOf = (row) => {
+    const name = row.textContent.trim().replace(/\s*\([\d.,\s]*\)$/, '').toLowerCase();
+    const names = steamNames || TYPE_WORDS.map(([token]) => SE.steamWord(token)?.toLowerCase());
+    if (!steamNames && names.every(Boolean)) steamNames = names;
+    const i = names.indexOf(name);
+    return i >= 0 ? TYPE_WORDS[i][1] : TYPE_WORDS.find(([, , word]) => name.includes(word))?.[1] || null;
+  };
 
   /*
    * The menu's summary, first in the panel: how many apps the list shows (the on types'
@@ -131,7 +140,7 @@
     SE.setText(summary.firstElementChild, t('Showing {n}', { n: shown.toLocaleString('en') }));
     SE.setText(
       summary.lastElementChild,
-      [ticked.length ? t('{ticked} of {total} types', { ticked: ticked.length, total: types.length }) : t('Games, by default'), grouped && t('grouped')]
+      [ticked.length ? t('{ticked} of {total} types', { ticked: ticked.length, total: types.length }) : t('Games, by default'), grouped && t('Grouped by collection')]
         .filter(Boolean)
         .join(' · ')
     );
@@ -139,7 +148,7 @@
 
   function markTypeMenus() {
     for (const row of document.querySelectorAll(`.${C.DropDown} .${C.Row}`)) {
-      SE.attr(row, TYPE, typeOf(row.textContent.trim().toLowerCase()));
+      SE.attr(row, TYPE, typeOf(row));
       const box = row.querySelector('.DialogCheckbox');
       const count = row.querySelector(`.${C.AppCount}`);
       const name =

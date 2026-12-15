@@ -45,6 +45,7 @@ window.__seI18n?.add(
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "指標停留時開啟側邊欄按鈕的選單或下載卡片。",
  "A rare achievement, just unlocked": "剛解鎖的稀有成就",
  "A toast you point at waits until the pointer leaves.": "指標指向的通知會等到指標離開才消失。",
+ "API version": "API 版本",
  "About What's New": "關於「新消息」",
  "About this build": "關於此版本",
  "About your request": "關於你的請求",
@@ -270,6 +271,7 @@ window.__seI18n?.add(
  "Clicks and menus": "點擊與選單",
  "Client": "用戶端",
  "Client API {v}": "Client API {v}",
+ "Client build": "用戶端組建",
  "Clip": "剪輯",
  "Clips": "剪輯",
  "Clock": "時鐘",
@@ -294,6 +296,7 @@ window.__seI18n?.add(
  },
  "Collections": "收藏分類",
  "Colours": "顏色",
+ "Coming online": "上線",
  "Coming soon": "即將推出",
  "Coming soon, ready to pre-load, or new to your library, in a cover's top corner. Off hides Steam's banner too.": "即將推出、可預先載入，或新加入收藏庫，顯示於封面上角。關閉時也會隱藏 Steam 的橫幅。",
  "Coming {date}": "{date} 推出",
@@ -504,9 +507,8 @@ window.__seI18n?.add(
  "Fold its games away": "收起其遊戲",
  "Folded": "已收合",
  "Folds": "收合",
+ "Following your defaults": "依照你的預設",
  "Following your defaults: nothing about them notifies you.": "依照你的預設：其中任何活動都不會通知你。",
- "Following your defaults: {notify}, and {sound}.": "依照你的預設：{notify}，且{sound}。",
- "Following your defaults: {what}.": "依照你的預設：{what}。",
  "Font": "字型",
  "Font name": "字型名稱",
  "For everyone in the chat": "給聊天中的所有人",
@@ -600,6 +602,7 @@ window.__seI18n?.add(
  "Group": "群組",
  "Group chat": "群組聊天",
  "Group chats": "群組聊天",
+ "Grouped by collection": "依收藏庫分組",
  "Groups": "群組",
  "Groups you're in": "你加入的群組",
  "Guides": "指南",
@@ -855,6 +858,7 @@ window.__seI18n?.add(
  "Message": "訊息",
  "Message #{channel}": "傳訊息到 #{channel}",
  "Message {name}": "傳訊息給 {name}",
+ "Messages": "訊息",
  "Met recently": "最近遇到",
  "Metacritic Score": "Metacritic 評分",
  "Mic": "麥克風",
@@ -873,6 +877,7 @@ window.__seI18n?.add(
   "other": "Millennium、你的主題與你的 {n} 個外掛程式皆為最新版本。"
  },
  "Minimize chat": "最小化聊天",
+ "Misc": "其他",
  "Missing required items": "缺少必要物品",
  "Mixed": "褒貶不一",
  "Mode shift": "模式切換",
@@ -1023,6 +1028,7 @@ window.__seI18n?.add(
  "Notification": "通知",
  "Notification settings": "通知設定",
  "Notifications": "通知",
+ "Notifications: {events}": "通知：{events}",
  "Now": "現在",
  "Now downloading": "正在下載",
  "Now playing": "正在遊玩",
@@ -1502,6 +1508,7 @@ window.__seI18n?.add(
  "Sorted by {column}, A to Z · click to reverse": "依{column}排序，A 到 Z · 點擊以反轉",
  "Sorted by {column}, Z to A · click to reverse": "依{column}排序，Z 到 A · 點擊以反轉",
  "Sounds and alerts for them": "他們的音效與警示",
+ "Sounds: {events}": "音效：{events}",
  "Soundtrack": "原聲帶",
  "Soundtrack playback in Steam": "在 Steam 中播放原聲帶",
  "Soundtracks": "原聲帶",
@@ -1855,6 +1862,7 @@ window.__seI18n?.add(
  "Watch the file": "監看檔案",
  "Watch the file for edits made in another editor": "監看在其他編輯器中對檔案所做的編輯",
  "Watch their stream": "觀看其直播",
+ "Web build": "網頁組建",
  "Web page": "網頁",
  "Web pages": "網頁",
  "Welcome": "歡迎",
@@ -1977,8 +1985,6 @@ window.__seI18n?.add(
  "a hidden achievement": {
   "other": "{n} 項隱藏成就"
  },
- "a notification for {events}": "{events}的通知",
- "a sound for {events}": "{events}的音效",
  "all current": "全部為最新",
  "and {hidden} more": "及其他 {hidden} 項",
  "and {n} more": "還有 {n} 人",
@@ -1986,7 +1992,6 @@ window.__seI18n?.add(
  "carousel": "輪播",
  "checked {when}": "檢查於 {when}",
  "colors": "顏色",
- "coming online": "上線",
  "followers": "追蹤者",
  "friends online": "位好友上線",
  "from a friend": "來自好友",
@@ -1999,7 +2004,6 @@ window.__seI18n?.add(
  "got {n} trading card [you]": {
   "other": "獲得了 {n} 張交換卡片"
  },
- "grouped": "已分組",
  "in {n} day": {
   "other": "{n} 天後"
  },
@@ -2010,12 +2014,12 @@ window.__seI18n?.add(
   "other": "{n} 分鐘後"
  },
  "just now": "剛剛",
+ "last played today": "今天玩過",
+ "last played yesterday": "昨天玩過",
  "last played {day}": "最後遊玩於 {day}",
  "not checked yet": "尚未檢查",
- "of": "／",
  "on {drive}": "在 {drive}",
  "played [you]": "玩過",
- "played it for {amount} {unit}": "玩了 {amount} {unit}",
  "played {game}": "玩了 {game}",
  "positive": "好評",
  "recommended {game}": "推薦了 {game}",
@@ -2031,8 +2035,6 @@ window.__seI18n?.add(
  },
  "shared a video of {game}": "分享了 {game} 的影片",
  "started {game}": "開始玩 {game}",
- "their games": "他們的遊戲",
- "their messages": "他們的訊息",
  "this game": "此遊戲",
  "to activate": "以啟用",
  "to beat": "破關",
@@ -2404,6 +2406,8 @@ window.__seI18n?.add(
  "{what} · with their {n} DLC": {
   "other": "{what} · 含其 {n} 個 DLC"
  },
+ "{you} played it for {time}": "{you}玩了 {time}",
+ "{you} {did}": "{you}{did}",
  "· by {name}": "· 由 {name}",
  "“{name}” is another collection's name: saving replaces that collection": "「{name}」是另一個收藏分類的名稱：儲存會取代該收藏分類",
  "−{n} unsubscribed": {
@@ -2474,7 +2478,6 @@ window.__seI18n?.add(
  "toast-off": "通知關閉",
  "update": "更新",
  "voice": "語音",
- "you": "你 ",
  "your-badge": "你的徽章",
  "your-own-css-goes-here-on": "/* 在此輸入你自己的 CSS，疊加在主題之上 */"
 }

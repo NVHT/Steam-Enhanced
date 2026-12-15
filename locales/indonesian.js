@@ -45,6 +45,7 @@ window.__seI18n?.add(
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "Menu tombol rel, atau kartu unduhan, terbuka saat penunjuk berhenti di atasnya.",
  "A rare achievement, just unlocked": "Prestasi langka, baru saja terbuka",
  "A toast you point at waits until the pointer leaves.": "Notifikasi yang Anda tunjuk menunggu sampai penunjuk pergi.",
+ "API version": "Versi API",
  "About What's New": "Tentang Yang Baru",
  "About this build": "Tentang build ini",
  "About your request": "Tentang permintaan Anda",
@@ -270,6 +271,7 @@ window.__seI18n?.add(
  "Clicks and menus": "Klik dan menu",
  "Client": "Klien",
  "Client API {v}": "API Klien {v}",
+ "Client build": "Build klien",
  "Clip": "Klip",
  "Clips": "Klip",
  "Clock": "Jam",
@@ -294,6 +296,7 @@ window.__seI18n?.add(
  },
  "Collections": "Koleksi",
  "Colours": "Warna",
+ "Coming online": "Mulai online",
  "Coming soon": "Segera hadir",
  "Coming soon, ready to pre-load, or new to your library, in a cover's top corner. Off hides Steam's banner too.": "Segera hadir, siap pra-unduh, atau baru di pustaka Anda, di sudut atas sampul. Mati juga menyembunyikan spanduk Steam.",
  "Coming {date}": "Hadir {date}",
@@ -504,9 +507,8 @@ window.__seI18n?.add(
  "Fold its games away": "Lipat permainannya",
  "Folded": "Terlipat",
  "Folds": "Lipatan",
+ "Following your defaults": "Mengikuti bawaan Anda",
  "Following your defaults: nothing about them notifies you.": "Mengikuti bawaan Anda: tidak ada tentang mereka yang memberi tahu Anda.",
- "Following your defaults: {notify}, and {sound}.": "Mengikuti bawaan Anda: {notify}, dan {sound}.",
- "Following your defaults: {what}.": "Mengikuti bawaan Anda: {what}.",
  "Font": "Fon",
  "Font name": "Nama font",
  "For everyone in the chat": "Untuk semua orang di obrolan",
@@ -600,6 +602,7 @@ window.__seI18n?.add(
  "Group": "Grup",
  "Group chat": "Obrolan grup",
  "Group chats": "Obrolan grup",
+ "Grouped by collection": "Dikelompokkan per koleksi",
  "Groups": "Grup",
  "Groups you're in": "Grup yang Anda ikuti",
  "Guides": "Panduan",
@@ -855,6 +858,7 @@ window.__seI18n?.add(
  "Message": "Pesan",
  "Message #{channel}": "Kirim pesan ke #{channel}",
  "Message {name}": "Kirim pesan ke {name}",
+ "Messages": "Pesan",
  "Met recently": "Baru ditemui",
  "Metacritic Score": "Skor Metacritic",
  "Mic": "Mik",
@@ -873,6 +877,7 @@ window.__seI18n?.add(
   "other": "Millennium, tema Anda, dan {n} plugin Anda sudah versi terbaru."
  },
  "Minimize chat": "Minimalkan obrolan",
+ "Misc": "Lain-lain",
  "Missing required items": "Item wajib yang hilang",
  "Mixed": "Beragam",
  "Mode shift": "Ganti mode",
@@ -1023,6 +1028,7 @@ window.__seI18n?.add(
  "Notification": "Notifikasi",
  "Notification settings": "Pengaturan notifikasi",
  "Notifications": "Notifikasi",
+ "Notifications: {events}": "Notifikasi: {events}",
  "Now": "Sekarang",
  "Now downloading": "Sedang diunduh",
  "Now playing": "Sedang dimainkan",
@@ -1502,6 +1508,7 @@ window.__seI18n?.add(
  "Sorted by {column}, A to Z · click to reverse": "Diurutkan menurut {column}, A ke Z · klik untuk membalik",
  "Sorted by {column}, Z to A · click to reverse": "Diurutkan menurut {column}, Z ke A · klik untuk membalik",
  "Sounds and alerts for them": "Suara dan peringatan untuk mereka",
+ "Sounds: {events}": "Suara: {events}",
  "Soundtrack": "Soundtrack",
  "Soundtrack playback in Steam": "Pemutaran soundtrack di Steam",
  "Soundtracks": "Soundtrack",
@@ -1855,6 +1862,7 @@ window.__seI18n?.add(
  "Watch the file": "Pantau berkas",
  "Watch the file for edits made in another editor": "Pantau berkas untuk perubahan dari editor lain",
  "Watch their stream": "Tonton siaran mereka",
+ "Web build": "Build web",
  "Web page": "Halaman web",
  "Web pages": "Halaman web",
  "Welcome": "Selamat datang",
@@ -1977,8 +1985,6 @@ window.__seI18n?.add(
  "a hidden achievement": {
   "other": "{n} prestasi tersembunyi"
  },
- "a notification for {events}": "notifikasi untuk {events}",
- "a sound for {events}": "suara untuk {events}",
  "all current": "semua terbaru",
  "and {hidden} more": "dan {hidden} lainnya",
  "and {n} more": "dan {n} lainnya",
@@ -1986,7 +1992,6 @@ window.__seI18n?.add(
  "carousel": "korsel",
  "checked {when}": "diperiksa {when}",
  "colors": "warna",
- "coming online": "saat daring",
  "followers": "pengikut",
  "friends online": "teman daring",
  "from a friend": "dari seorang teman",
@@ -1999,7 +2004,6 @@ window.__seI18n?.add(
  "got {n} trading card [you]": {
   "other": "mendapatkan {n} kartu koleksi"
  },
- "grouped": "dikelompokkan",
  "in {n} day": {
   "other": "dalam {n} hari"
  },
@@ -2010,12 +2014,12 @@ window.__seI18n?.add(
   "other": "dalam {n} mnt"
  },
  "just now": "baru saja",
+ "last played today": "terakhir dimainkan hari ini",
+ "last played yesterday": "terakhir dimainkan kemarin",
  "last played {day}": "terakhir dimainkan {day}",
  "not checked yet": "belum diperiksa",
- "of": "dari",
  "on {drive}": "di {drive}",
  "played [you]": "bermain",
- "played it for {amount} {unit}": "memainkannya selama {amount} {unit}",
  "played {game}": "memainkan {game}",
  "positive": "positif",
  "recommended {game}": "merekomendasikan {game}",
@@ -2031,8 +2035,6 @@ window.__seI18n?.add(
  },
  "shared a video of {game}": "membagikan video {game}",
  "started {game}": "mulai memainkan {game}",
- "their games": "permainan mereka",
- "their messages": "pesan mereka",
  "this game": "permainan ini",
  "to activate": "untuk mengaktifkan",
  "to beat": "untuk tamat",
@@ -2404,6 +2406,8 @@ window.__seI18n?.add(
  "{what} · with their {n} DLC": {
   "other": "{what} · dengan {n} DLC-nya"
  },
+ "{you} played it for {time}": "{you} telah memainkannya selama {time}",
+ "{you} {did}": "{you} {did}",
  "· by {name}": "· oleh {name}",
  "“{name}” is another collection's name: saving replaces that collection": "“{name}” adalah nama koleksi lain: menyimpan akan menggantikan koleksi itu",
  "−{n} unsubscribed": {
@@ -2474,7 +2478,6 @@ window.__seI18n?.add(
  "toast-off": "Notifikasi mati",
  "update": "Perbarui",
  "voice": "Suara",
- "you": "Anda ",
  "your-badge": "Lencana Anda",
  "your-own-css-goes-here-on": "/* CSS Anda sendiri di sini, di atas tema */"
 }

@@ -270,6 +270,7 @@
     'data-se-fr-avwrap',
     'data-se-fr-on',
     'data-se-rv-text',
+    'data-se-rv-you',
     'data-se-rv-ask',
     'data-se-rv-slot',
     'data-se-heading',

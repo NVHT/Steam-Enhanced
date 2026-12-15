@@ -248,7 +248,8 @@
   /*
    * The review prompt as your own entry atop the feed (overview.css): your picture with its status
    * ring, "You played it for 13 hours" as its headline, the question as its line, Yes / No / Maybe
-   * Later in the likes row's look. Steam's words where they aren't English.
+   * Later in the likes row's look. Steam's lines told by its own words in its language; Steam's
+   * text stays where they don't match.
    */
   function placeReviewPrompt() {
     placeWriteReview();
@@ -266,9 +267,16 @@
       if (src && pic.getAttribute('src') !== src) pic.src = src;
       if (me) mark(pic, 'data-se-fr-state', ns.frState(me));
       if (box.firstElementChild !== pic) box.prepend(pic);
+      // Steam's line in its own language ("You've played for %1$s"): the time read from it, the
+      // headline the theme's phrase with "You" in the accent where the language puts it first
       const said = time.textContent.trim();
-      const m = said.match(/^You[\x27’]ve played for ([\d.,]+)\s+(\S+)$/i);
-      SE.attr(time, 'data-se-rv-text', m ? SE.t('played it for {amount} {unit}', { amount: m[1], unit: m[2] }) : null);
+      const [lead, tail = ''] = (SE.steamWord('#AppDetails_Review_PlayedForTime') || "You've played for %1$s").split('%1$s');
+      const played = said.length > lead.length + tail.length && said.startsWith(lead) && said.endsWith(tail)
+        ? said.slice(lead.length, said.length - tail.length).trim() : '';
+      const phrase = played ? SE.t('{you} played it for {time}', { time: played }) : '';
+      const youFirst = phrase.startsWith('{you}');
+      SE.attr(time, 'data-se-rv-you', youFirst ? SE.t('You') : null);
+      SE.attr(time, 'data-se-rv-text', youFirst ? phrase.slice(5).trim() : phrase.replace('{you}', SE.t('You')) || null);
       const btns = [...box.querySelectorAll(RV_BTN)];
       const pics = btns.filter((b) => b.querySelector('svg, img'));
       btns.forEach((b, n) => {
@@ -287,7 +295,7 @@
       });
       const ask = box.querySelector(RV_ASK);
       if (ask) {
-        const recommend = /^Would you recommend this game to other players\?$/i.test(ask.textContent.trim());
+        const recommend = ask.textContent.trim() === (SE.steamWord('#WriteReview_Dialog_RecommendGame') || 'Would you recommend this game to other players?');
         SE.attr(ask, 'data-se-rv-text', recommend ? SE.t('Would you recommend it? Your review helps other players decide.') : null);
       }
     }

@@ -45,6 +45,7 @@ window.__seI18n?.add(
  "A rail button's menu, or the downloads card, opens when the pointer rests on it.": "เมนูของปุ่มแถบข้าง หรือการ์ดดาวน์โหลด จะเปิดเมื่อวางตัวชี้ไว้",
  "A rare achievement, just unlocked": "ความสำเร็จหายาก เพิ่งปลดล็อก",
  "A toast you point at waits until the pointer leaves.": "ป้ายแจ้งเตือนที่คุณชี้อยู่จะรอจนกว่าตัวชี้จะออกไป",
+ "API version": "เวอร์ชัน API",
  "About What's New": "เกี่ยวกับมีอะไรใหม่",
  "About this build": "เกี่ยวกับบิลด์นี้",
  "About your request": "เกี่ยวกับคำขอของคุณ",
@@ -270,6 +271,7 @@ window.__seI18n?.add(
  "Clicks and menus": "การคลิกและเมนู",
  "Client": "ไคลเอนต์",
  "Client API {v}": "Client API {v}",
+ "Client build": "บิลด์ไคลเอนต์",
  "Clip": "คลิป",
  "Clips": "คลิป",
  "Clock": "นาฬิกา",
@@ -294,6 +296,7 @@ window.__seI18n?.add(
  },
  "Collections": "คอลเลกชัน",
  "Colours": "สี",
+ "Coming online": "เข้าสู่ระบบออนไลน์",
  "Coming soon": "เร็วๆ นี้",
  "Coming soon, ready to pre-load, or new to your library, in a cover's top corner. Off hides Steam's banner too.": "เร็วๆ นี้ พร้อมโหลดล่วงหน้า หรือใหม่ในคลังของคุณ ที่มุมบนของปก ปิดจะซ่อนแบนเนอร์ของ Steam ด้วย",
  "Coming {date}": "มาในวันที่ {date}",
@@ -504,9 +507,8 @@ window.__seI18n?.add(
  "Fold its games away": "ย่อเกมของคอลเลกชันนี้",
  "Folded": "ย่ออยู่",
  "Folds": "ย่อลง",
+ "Following your defaults": "ตามค่าเริ่มต้นของคุณ",
  "Following your defaults: nothing about them notifies you.": "ตามค่าเริ่มต้นของคุณ: ไม่มีอะไรเกี่ยวกับพวกเขาที่จะแจ้งเตือนคุณ",
- "Following your defaults: {notify}, and {sound}.": "ตามค่าเริ่มต้นของคุณ: {notify} และ {sound}",
- "Following your defaults: {what}.": "ตามค่าเริ่มต้นของคุณ: {what}",
  "Font": "แบบอักษร",
  "Font name": "ชื่อฟอนต์",
  "For everyone in the chat": "สำหรับทุกคนในแชท",
@@ -600,6 +602,7 @@ window.__seI18n?.add(
  "Group": "กลุ่ม",
  "Group chat": "แชทกลุ่ม",
  "Group chats": "แชทกลุ่ม",
+ "Grouped by collection": "จัดกลุ่มตามคอลเลกชัน",
  "Groups": "กลุ่ม",
  "Groups you're in": "กลุ่มที่คุณอยู่",
  "Guides": "คู่มือ",
@@ -855,6 +858,7 @@ window.__seI18n?.add(
  "Message": "ข้อความ",
  "Message #{channel}": "ส่งข้อความถึง #{channel}",
  "Message {name}": "ส่งข้อความถึง {name}",
+ "Messages": "ข้อความ",
  "Met recently": "เพิ่งพบกัน",
  "Metacritic Score": "คะแนน Metacritic",
  "Mic": "ไมค์",
@@ -873,6 +877,7 @@ window.__seI18n?.add(
   "other": "Millennium ธีมของคุณ และปลั๊กอิน {n} รายการของคุณเป็นเวอร์ชันล่าสุดแล้ว"
  },
  "Minimize chat": "ย่อแชท",
+ "Misc": "อื่นๆ",
  "Missing required items": "ขาดไอเทมที่จำเป็น",
  "Mixed": "หลากหลาย",
  "Mode shift": "สลับโหมด",
@@ -1023,6 +1028,7 @@ window.__seI18n?.add(
  "Notification": "การแจ้งเตือน",
  "Notification settings": "การตั้งค่าการแจ้งเตือน",
  "Notifications": "การแจ้งเตือน",
+ "Notifications: {events}": "การแจ้งเตือน: {events}",
  "Now": "ตอนนี้",
  "Now downloading": "กำลังดาวน์โหลด",
  "Now playing": "กำลังเล่น",
@@ -1502,6 +1508,7 @@ window.__seI18n?.add(
  "Sorted by {column}, A to Z · click to reverse": "เรียงตาม{column} ก ถึง ฮ · คลิกเพื่อกลับลำดับ",
  "Sorted by {column}, Z to A · click to reverse": "เรียงตาม{column} ฮ ถึง ก · คลิกเพื่อกลับลำดับ",
  "Sounds and alerts for them": "เสียงและการแจ้งเตือนสำหรับพวกเขา",
+ "Sounds: {events}": "เสียง: {events}",
  "Soundtrack": "ซาวด์แทร็ก",
  "Soundtrack playback in Steam": "การเล่นเพลงประกอบใน Steam",
  "Soundtracks": "เพลงประกอบ",
@@ -1855,6 +1862,7 @@ window.__seI18n?.add(
  "Watch the file": "เฝ้าดูไฟล์",
  "Watch the file for edits made in another editor": "เฝ้าดูไฟล์สำหรับการแก้ไขจากตัวแก้ไขอื่น",
  "Watch their stream": "รับชมสตรีมของพวกเขา",
+ "Web build": "บิลด์เว็บ",
  "Web page": "หน้าเว็บ",
  "Web pages": "หน้าเว็บ",
  "Welcome": "ยินดีต้อนรับ",
@@ -1977,8 +1985,6 @@ window.__seI18n?.add(
  "a hidden achievement": {
   "other": "ความสำเร็จที่ซ่อนอยู่ {n} รายการ"
  },
- "a notification for {events}": "การแจ้งเตือนสำหรับ {events}",
- "a sound for {events}": "เสียงสำหรับ {events}",
  "all current": "เป็นปัจจุบันทั้งหมด",
  "and {hidden} more": "และอีก {hidden} รายการ",
  "and {n} more": "และอีก {n} คน",
@@ -1986,7 +1992,6 @@ window.__seI18n?.add(
  "carousel": "ภาพหมุนเวียน",
  "checked {when}": "ตรวจสอบเมื่อ {when}",
  "colors": "สี",
- "coming online": "เมื่อออนไลน์",
  "followers": "ผู้ติดตาม",
  "friends online": "เพื่อนออนไลน์",
  "from a friend": "จากเพื่อน",
@@ -1999,7 +2004,6 @@ window.__seI18n?.add(
  "got {n} trading card [you]": {
   "other": "ได้รับการ์ดสะสม {n} ใบ"
  },
- "grouped": "จัดกลุ่ม",
  "in {n} day": {
   "other": "ในอีก {n} วัน"
  },
@@ -2010,12 +2014,12 @@ window.__seI18n?.add(
   "other": "ในอีก {n} นาที"
  },
  "just now": "เมื่อสักครู่",
+ "last played today": "เล่นล่าสุดวันนี้",
+ "last played yesterday": "เล่นล่าสุดเมื่อวาน",
  "last played {day}": "เล่นล่าสุด {day}",
  "not checked yet": "ยังไม่ได้ตรวจสอบ",
- "of": "จาก",
  "on {drive}": "บน {drive}",
  "played [you]": "เล่นแล้ว",
- "played it for {amount} {unit}": "เล่นไป {amount} {unit}",
  "played {game}": "เล่น {game}",
  "positive": "แง่บวก",
  "recommended {game}": "แนะนำ {game}",
@@ -2031,8 +2035,6 @@ window.__seI18n?.add(
  },
  "shared a video of {game}": "แชร์วิดีโอของ {game}",
  "started {game}": "เริ่มเล่น {game}",
- "their games": "เกมของพวกเขา",
- "their messages": "ข้อความของพวกเขา",
  "this game": "เกมนี้",
  "to activate": "เพื่อเปิดใช้งาน",
  "to beat": "ในการเล่นจบ",
@@ -2404,6 +2406,8 @@ window.__seI18n?.add(
  "{what} · with their {n} DLC": {
   "other": "{what} · พร้อม DLC {n} รายการ"
  },
+ "{you} played it for {time}": "{you}เล่นไป {time}",
+ "{you} {did}": "{you}{did}",
  "· by {name}": "· โดย {name}",
  "“{name}” is another collection's name: saving replaces that collection": "“{name}” เป็นชื่อของคอลเลกชันอื่น: การบันทึกจะแทนที่คอลเลกชันนั้น",
  "−{n} unsubscribed": {
@@ -2474,7 +2478,6 @@ window.__seI18n?.add(
  "toast-off": "ปิดป้ายแจ้งเตือน",
  "update": "อัปเดต",
  "voice": "เสียงพูด",
- "you": "คุณ ",
  "your-badge": "เหรียญตราของคุณ",
  "your-own-css-goes-here-on": "/* CSS ของคุณเองใส่ที่นี่ ทับบนธีม */"
 }
