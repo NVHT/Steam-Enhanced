@@ -159,7 +159,7 @@
     };
 
     // Steam's loaders for the game's recording (g_GRS.GetTimelineLoaderForGame); a new play session may
-    // get its own: the Media card's recordings too (overlay-media.js)
+    // get its own: the Media card's recordings too (overlay-media-grid.js)
     ns.timelineLoadersOf = (gameid) =>
       [...(run(() => SE.global('g_GRS').m_mapTimelineLoaders.values()) || [])].map((one) => one.loader)
         .filter((loader) => String(run(() => loader.GetGameID())) === gameid);
