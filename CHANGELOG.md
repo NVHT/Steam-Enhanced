@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.8.4**](#v1-8-4) | Dec 14, 2026 | The in-game overlay redesigned, a Developer tab that shows its errors |
 | [**1.8.3**](#v1-8-3) | Dec 14, 2026 | Mica backdrops and blurred menus, a movable chat over web pages, smoother Wishlist and Home |
 | [**1.8.2**](#v1-8-2) | Dec 14, 2026 | Recent games on the rail, a Developer tab with a debug report, non-Steam game page fixes |
 | [**1.8.1**](#v1-8-1) | Dec 13, 2026 | Hide any game page section, recent games in the tray, a Splash start, fixes from your reports |
@@ -69,11 +70,30 @@
 
 <br>
 
+<a name="v1-8-4"></a>
+
+## 1.8.4 · Dec 14, 2026
+
+> The in-game overlay is redesigned: a bar with your session and play time, and Steam's tools as cards over the game. Debug mode now shows the errors it keeps, in Theme settings and as a count on the rail.
+
+**Client**
+- **In-game overlay**: a bar at the foot of the game with its logo, the time, this session and your play time, and Steam's tools in the theme's icons. Achievements, Notes, Clock, Guides, Discussions, Workshop, DLC, Media, Friends, Controller and Game Recording open as cards over the game, two side by side; pin one to keep it on screen while you play. Overlay › Restyle the overlay brings Steam's back.
+- **Developer tab**: the errors Debug mode keeps are listed live, with Clear, and a count shows on the rail's Settings and the overlay bar. Record works in every window, the overlay too, and the report adds each window's memory, load times and slow frames.
+- **Millennium plugins**: a long plugin name ends in an ellipsis, and its version moves to the card's footer.
+
+**Library**
+- **Home**: Friend activity shows last session's posts at once while the feed loads.
+
+**Fixes and polish**
+- **Friends dock**: chats no longer stay out of the dock after switching back from a game.
+
+<br>
+
 <a name="v1-8-3"></a>
 
-## 1.8.3 · Dec 14, 2026
-
-> Window backdrop gains Mica beside Acrylic and blurs menus too. A chat over a Store or Community page becomes a window you can move and size, and the Wishlist and Home scroll without stutter or jumps.
+<details>
+<summary><b>1.8.3</b> · Dec 14, 2026 · Window backdrop gains Mica beside Acrylic and blurs menus too. A chat over a Store or Community page becomes a window you can move and size, and the Wishlist and Home scroll without stutter or jumps.</summary>
+<br>
 
 **Library**
 - **Non-Steam games**: your custom cover shows on the game page where Steam draws none, and the blurred art at the top follows a cover set while the page is open.
@@ -92,7 +112,7 @@
 - **Theme settings**: Record and Copy report no longer leave each other's label stuck.
 - **Debug mode**: no stray errors from the news feed or an open news post.
 
-<br>
+</details>
 
 <a name="v1-8-2"></a>
 
