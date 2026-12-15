@@ -229,7 +229,9 @@
   /* ---------- Opening and closing ---------- */
 
   const ns = {
-    overlay, client, openWindow, button, icon, headingOf, leftToSteam: (name) => companion === false && [...READ_BY_PLUGIN].some((def) => def.window === name), slider, setSlider, word, textOf, draw, kept, forget: (name) => answers.delete(name), self: () => run(() => friendStore().self), sync: () => sync(),
+    // Steam's window stays when its card is turned off (Cards) or the plugin it needs is missing
+    leftToSteam: (name) => [...CARD_KEYS.keys()].some((def) => def.window === name && !chosen(def)) || (companion === false && [...READ_BY_PLUGIN].some((def) => def.window === name)),
+    overlay, client, openWindow, button, icon, headingOf, slider, setSlider, word, textOf, draw, kept, forget: (name) => answers.delete(name), self: () => run(() => friendStore().self), sync: () => sync(),
     // Game Overview's, which has a part of every other card
     show: (def) => show(def), hide: (def) => hide(def), isOpen: (def) => open.has(def), openInstead, timeOf: window.__seOverlayBar.timeOf,
     friendStore, friendsIn, friendOf, withFace, chatButton, inviteButton, canInvite, askConnect, wasInvited: (friend) => invited.has(friend.id),
