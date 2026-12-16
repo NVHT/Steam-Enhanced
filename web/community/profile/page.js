@@ -1,8 +1,9 @@
 /*
  * Profile (/id/<name>, /profiles/<steamid>): Steam's own layout and look at the Community's page
- * width. The right column moves to a rail on the showcases' left and the comments to a wide rail
- * on their right (page.css, which moves the profile's art with the showcases so their art still
- * lines up). Each goes back where the window is too narrow for the rails, and on destroy.
+ * width. The showcases keep Steam's place, so art lined up with the profile's background still
+ * lines up; the right column moves to a rail in the gutter on their left and the comments to a
+ * wide rail on their right (page.css). Each goes back where the page is too narrow for the rails,
+ * and on destroy.
  */
 (() => {
   'use strict';
@@ -12,14 +13,6 @@
   const SIDE = 316; // the right column's rail, the gutter beside it: Steam's 268px column, its card padding and gap
   const MARK = 'data-se-profile-rails';
 
-  /** A root length in px: --se-page-max is px, or 100vw under Page width's Edge to edge. */
-  const rootPx = (name, fallback) => {
-    const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    const n = parseFloat(value);
-    if (!n) return fallback;
-    return value.endsWith('vw') ? window.innerWidth * n / 100 : n;
-  };
-
   web.define(async (dom) => {
     await dom.ready(); // the script can run before Steam's columns are parsed
     const page = document.querySelector('div.profile_page'); // the body carries profile_page too
@@ -27,7 +20,10 @@
     const inner = box?.querySelector(':scope > .profile_content_inner');
     const comments = inner?.querySelector(':scope > .profile_leftcol > .profile_comment_area');
     const right = inner?.querySelector(':scope > .profile_rightcol');
-    if (!inner || (!comments && !right)) return undefined;
+    // The header's box runs at the Community's width (page.css): it follows the window and Page
+    // width, and moving the columns never resizes it
+    const header = page?.querySelector('.profile_header_bg_texture');
+    if (!inner || !header || (!comments && !right)) return undefined;
 
     const moves = []; // [node, the comment marking its place in Steam's columns]
     const out = () => {
@@ -47,13 +43,12 @@
       dom.unmark(box, MARK);
     };
 
-    const fit = (pageWidth) => {
-      const width = Math.min(pageWidth - 2 * rootPx('--se-page-gutter', 28), rootPx('--se-page-max', 1760));
+    const fit = (width) => {
       if (window.innerWidth >= 911 && (width - STEAM_WIDTH) / 2 >= SIDE) out();
       else back();
     };
     const resize = new ResizeObserver(([entry]) => fit(entry.contentRect.width));
-    resize.observe(page);
+    resize.observe(header);
 
     return () => {
       resize.disconnect();

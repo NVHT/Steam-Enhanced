@@ -1,8 +1,9 @@
 /*
  * Profile (/id/<name>, /profiles/<steamid>): Steam's own look (profilev2.css), at the
- * Community's page width, as cards. page.js moves the right column to a rail on the showcases'
- * left and the comments to a wide one on their right; the profile's art moves with the showcases,
- * so art lined up with it still lines up. Steam's shaded panel is gone: the art shows through.
+ * Community's page width, as cards. The showcases keep Steam's place; page.js moves the right
+ * column to a rail in the gutter on their left and the comments to a wide one on their right. The
+ * background only takes a fixed nudge (below) so showcase art meets it. Steam's shaded panel is
+ * gone: the art shows through.
  * Below Steam's 910px breakpoint, or with no room for the rails, Steam's layout as it is.
  */
 
@@ -120,7 +121,10 @@ html.se-community-profile .profile_customization {
 /* The comment box as glass over the art, darker than its card so what you type reads
    (web/community/shared/ui-comments.css: the field's solid surface) */
 /* !important: ui-comments.css sets the quote box's background with !important */
-html.se-community-profile .profile_comment_area .commentthread_entry_quotebox,
-html.se-community-profile .profile_comment_area .commentthread_entry_submitlink {
+html.se-community-profile .profile_comment_area .commentthread_entry_quotebox {
   background: var(--se-glass) !important;
+}
+
+html.se-community-profile .profile_comment_area .commentthread_entry_submitlink {
+  background: var(--se-glass);
 }
