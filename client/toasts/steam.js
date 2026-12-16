@@ -7,7 +7,7 @@
   const ns = window.__seToastsParts;
   if (!ns) return;
   const { rarity, run } = SE;
-  const { CLASS_RULES, KINDS, TYPE_KINDS, field } = ns;
+  const { CLASS_RULES, KINDS, SYSTEM_DRAWINGS, TYPE_KINDS, field } = ns;
 
   /*
    * How Steam draws a desktop toast (React tree above the toast's text):
@@ -71,6 +71,14 @@
     // A friend's presence toast carries their persona status.
     if (tpl && 'personaStatus' in tpl && tpl.personaStatus) return /\bplaying\b/i.test(text) ? 'playing' : 'online';
     for (const [re, kind] of TEXT_KINDS) if (re.test(text)) return kind;
+    return 'system';
+  }
+
+  // A Steam toast's drawing (config.js SYSTEM_DRAWINGS); a letter from Steam when nothing says
+  function drawingOf(note, text) {
+    const cls = String(run(() => note?.data?.getClassName?.()) || '');
+    for (const [byClass, , drawing] of SYSTEM_DRAWINGS) if (byClass && cls && byClass.test(cls)) return drawing;
+    for (const [, byText, drawing] of SYSTEM_DRAWINGS) if (byText.test(text)) return drawing;
     return 'system';
   }
 
@@ -177,6 +185,7 @@
     const seen = read(src);
     const kind = kindOf(note, tpl, `${seen.title} ${seen.text}`);
     const k = KINDS[kind];
+    const drawing = kind === 'system' ? drawingOf(note, `${seen.title} ${seen.text}`) : '';
     // A friend's presence toast is about their game: their persona status carries it (else its
     // name in the text). The props above the toast carry the game whose overlay draws it (the
     // popup window's appid), so a friend's toast in game took the running game's art.
@@ -199,6 +208,7 @@
       steamMs: steamMs(key),
       pri: !!k.pri,
       artKind: k.art,
+      drawing,
       glyph: k.icon,
       play: !!k.play,
       title: seen.title,

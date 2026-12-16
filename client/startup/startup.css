@@ -72,7 +72,7 @@ html[data-se-startup] .se-startup-bg[data-kind="sparks"] > i > b {
   animation: se-startup-spark var(--d) var(--se-ease-inout) var(--w) infinite alternate;
 }
 
-/* The star in each colour (startup.js sparkPictures) */
+/* The star in each colour: --se-spark-<i>, set on the layer by startup.js from __seClient.sparks.pictures() */
 html[data-se-startup] .se-startup-bg[data-kind="sparks"] > .c0 {
   --se-spark: var(--se-spark-0);
 }

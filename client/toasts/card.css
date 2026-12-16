@@ -343,15 +343,31 @@
   25%, 100% { fill: color-mix(in srgb, var(--c) 18%, transparent); }
 }
 
-/* Steam: the messages roll up a bubble at a time, a reply being typed below */
-.se-tst-gd-stack {
-  animation: se-tst-gd-stack var(--se-dur-cycle) var(--se-ease-inout) infinite;
+/* Message and comment: their bubble pops in, a reply is typed or written */
+.se-tst-gd-pop {
+  transform-box: fill-box;
+  transform-origin: 0 100%;
+  animation: se-tst-gd-pop var(--se-dur-glow) var(--se-ease) infinite;
 }
 
-@keyframes se-tst-gd-stack {
-  0%, 30% { transform: none; }
-  50%, 80% { transform: translateY(-30px); }
-  100% { transform: translateY(-60px); }
+@keyframes se-tst-gd-pop {
+  0% { opacity: 0; transform: scale(.6); }
+  15%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+.se-tst-gd-write {
+  fill: color-mix(in srgb, var(--c) 55%, transparent);
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: se-tst-gd-write var(--se-dur-glow) var(--se-ease-inout) infinite;
+  animation-delay: calc(var(--i) * var(--se-dur-glow) / 4);
+}
+
+@keyframes se-tst-gd-write {
+  0%, 10% { transform: scaleX(0); }
+  40%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
 }
 
 .se-tst-gd-bub {
@@ -386,6 +402,125 @@
   transform-origin: center;
   animation: se-twinkle var(--se-dur-breathe) var(--se-ease-inout) infinite;
   animation-delay: calc(var(--i) * var(--se-dur-breathe) / -5);
+}
+
+/* Steam's own: a letter rising from its envelope, the unread dot lit */
+.se-tst-gd-rise {
+  animation: se-tst-gd-rise var(--se-dur-glow) var(--se-ease) infinite;
+}
+
+@keyframes se-tst-gd-rise {
+  0%, 10%, 100% { transform: translateY(26px); }
+  45%, 85% { transform: none; }
+}
+
+.se-tst-gd-paper {
+  fill: color-mix(in srgb, var(--c) 10%, var(--se-bg-ink));
+  stroke: color-mix(in srgb, var(--c) 55%, transparent);
+  stroke-width: 1.4;
+}
+
+/* Solid: the letter sinks behind it */
+.se-tst-gd-env {
+  fill: var(--se-bg-ink);
+  stroke: color-mix(in srgb, var(--c) 55%, transparent);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.se-tst-gd-unread {
+  fill: var(--c);
+}
+
+/* Replay: the year's games rising one by one */
+.se-tst-gd-bar {
+  fill: color-mix(in srgb, var(--c) 22%, transparent);
+  stroke: color-mix(in srgb, var(--c) 55%, transparent);
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: se-tst-gd-bar var(--se-dur-glow) var(--se-ease) infinite;
+  animation-delay: calc(var(--i) * 2 * var(--se-stagger));
+}
+
+@keyframes se-tst-gd-bar {
+  0%, 100% { transform: scaleY(.08); }
+  35%, 85% { transform: none; }
+}
+
+/* Update: the ring filling, the arrow dropping in */
+.se-tst-gd-track {
+  fill: none;
+  stroke: color-mix(in srgb, var(--c) 18%, transparent);
+  stroke-width: 2;
+}
+
+.se-tst-gd-arc {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 227; /* the ring's length, 2π × 36 */
+  animation: se-tst-gd-arc var(--se-dur-glow) var(--se-ease-inout) infinite;
+}
+
+@keyframes se-tst-gd-arc {
+  from { stroke-dashoffset: 227; }
+  75%, to { stroke-dashoffset: 0; }
+}
+
+.se-tst-gd-drop {
+  animation: se-tst-gd-drop var(--se-dur-pulse) var(--se-ease-standard) infinite;
+}
+
+@keyframes se-tst-gd-drop {
+  0% { opacity: 0; transform: translateY(-12px); }
+  30%, 65% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+
+/* Sign-in: the shield's check drawn */
+.se-tst-gd-check {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40; /* longer than the check */
+  animation: se-tst-gd-check var(--se-dur-glow) var(--se-ease-inout) infinite;
+}
+
+@keyframes se-tst-gd-check {
+  0%, 15% { stroke-dashoffset: 40; }
+  45%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -40; }
+}
+
+/* Remote Play: dots streaming from the screen to the handheld */
+.se-tst-gd-flow {
+  fill: var(--c);
+  animation: se-tst-gd-flow var(--se-dur-shimmer) linear infinite;
+  animation-delay: calc(var(--i) * var(--se-dur-shimmer) / -3);
+}
+
+@keyframes se-tst-gd-flow {
+  0% { opacity: 0; transform: none; }
+  20%, 80% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(20px); }
+}
+
+/* Event: the calendar's days lighting in turn */
+.se-tst-gd-day {
+  fill: color-mix(in srgb, var(--c) 12%, transparent);
+  stroke: color-mix(in srgb, var(--c) 45%, transparent);
+  stroke-width: 1;
+  animation: se-tst-gd-day var(--se-dur-glow) steps(1) infinite;
+  animation-delay: calc(var(--i) * var(--se-dur-glow) / 8);
+}
+
+@keyframes se-tst-gd-day {
+  0% { fill: var(--c); }
+  12.5%, 100% { fill: color-mix(in srgb, var(--c) 12%, transparent); }
 }
 
 /* Only the toast on stage moves. */

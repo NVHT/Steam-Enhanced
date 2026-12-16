@@ -51,6 +51,19 @@
     [/OverlaySplash|Overlay/, 'overlay'],
   ];
 
+  /*
+   * A Steam toast (kind `system`) → its drawing (card.js DRAWINGS): by data class, else by Steam's
+   * English wording, else a letter from Steam. Checked in order.
+   */
+  const SYSTEM_DRAWINGS = [
+    [/RestartNeeded|SystemUpdate|HardwareUpdate/, /\bupdat/i, 'update'],
+    [/LoggedInAsUser|LoginRefresh/, /sign.?in|log.?in|steam guard/i, 'guard'],
+    [/RemoteClient|StreamingClient|PeerContent|Broadcast/, /remote play|\bstream/i, 'remote'],
+    [/ClaimSteamDeckRewards|RedeemFramePromo/, /\bbadge|reward|points\b/i, 'badge'],
+    [/TimerExpired|TimedTrial/, /\bfest\b|\bevent\b|has (started|begun)/i, 'event'],
+    [null, /\breplay\b|year in review/i, 'replay'],
+  ];
+
   // EClientNotificationType → kind, for notifications without a data class (best effort).
   const TYPE_KINDS = Object.freeze({
     1: 'ready', 2: 'request', 3: 'playing', 4: 'online', 5: 'ach', 6: 'battery', 8: 'msg',
@@ -76,5 +89,5 @@
     return undefined;
   };
 
-  Object.assign(ns, { ADOPT_TIMEOUT_MS, BOX, CLASS_RULES, KINDS, ON_ATTR, PRUNE_MS, SRC_ATTR, STALE_MAX_MS, TYPE_KINDS, WAIT_ATTR, ZOOM, enabled, field });
+  Object.assign(ns, { ADOPT_TIMEOUT_MS, BOX, CLASS_RULES, KINDS, ON_ATTR, PRUNE_MS, SRC_ATTR, STALE_MAX_MS, SYSTEM_DRAWINGS, TYPE_KINDS, WAIT_ATTR, ZOOM, enabled, field });
 })(window.__se);

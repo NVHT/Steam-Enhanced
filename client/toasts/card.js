@@ -191,59 +191,102 @@
   })();
   /*
    * A toast about a thing rather than the Library draws that thing instead, in the wireframe's
-   * lines (card.css Drawings): a battery with its last cell blinking, a controller calling out with
-   * its buttons lighting in turn, Steam's messages rolling up with a reply being typed.
+   * lines (card.css Drawings), keyed by kind, or for Steam's own toasts by their drawing
+   * (config.js SYSTEM_DRAWINGS). A friend without a profile background gets their kind's too.
    */
   const DRAWINGS = (() => {
     const svg = (inner) =>
       `<svg class="se-tst-wf" viewBox="0 0 420 124" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${inner}</svg>`;
+    const ln = (d) => `<path class="se-tst-gd-ln" d="${d}"/>`;
     const ripples = (cx, cy, r, n) =>
       Array.from({ length: n }, (_, i) => `<circle class="se-tst-gd-ripple" style="--i:${i}" cx="${cx}" cy="${cy}" r="${r}"/>`).join('');
-    const battery =
-      ripples(316, 62, 34, 2) +
-      '<rect class="se-tst-gd-ln" x="262" y="38" width="108" height="48" rx="9"/>' +
-      '<rect class="se-tst-gd-ln" x="370" y="53" width="7" height="18" rx="2.5"/>' +
-      '<rect class="se-tst-gd-low" x="268" y="44" width="20" height="36" rx="3"/>' +
-      [1, 2, 3].map(i => `<rect class="se-tst-gd-cell" x="${268 + i * 25}" y="44" width="20" height="36" rx="3"/>`).join('');
-    const controller =
-      ripples(300, 62, 40, 3) +
-      '<path class="se-tst-gd-ln" d="M252 42c5-8 19-10 33-6h30c14-4 28-2 33 6l15 40c4 12-8 20-18 12l-15-13h-60l-15 13c-10 8-22 0-18-12z"/>' +
-      '<path class="se-tst-gd-ln" d="M266 56h12M272 50v12"/>' +
-      '<circle class="se-tst-gd-ln" cx="286" cy="72" r="6"/><circle class="se-tst-gd-ln" cx="314" cy="72" r="6"/>' +
-      [[330, 50], [338, 57], [330, 64], [322, 57]]
-        .map(([x, y], i) => `<circle class="se-tst-gd-btn" style="--i:${i}" cx="${x}" cy="${y}" r="3"/>`).join('');
-    // Bubbles down the right, theirs and yours by turns; the stack rolls up a bubble at a time
-    const bubble = (i, w, mine) => {
-      const y = 4 + i * 30;
-      const x = mine ? 404 - w : 262;
-      return `<rect class="se-tst-gd-bub"${mine ? ' data-mine=""' : ''} x="${x}" y="${y}" width="${w}" height="22" rx="8"/>` +
-        `<rect class="se-tst-gd-txt" x="${x + 9}" y="${y + 7}" width="${w * .62}" height="2.5" rx="1.2"/>` +
-        `<rect class="se-tst-gd-txt" x="${x + 9}" y="${y + 13}" width="${w * .38}" height="2.5" rx="1.2"/>`;
-    };
-    const system =
-      `<g class="se-tst-gd-stack">${[66, 84, 60, 92, 70].map((w, i) => bubble(i, w, i % 2 === 1)).join('')}</g>` +
-      '<rect class="se-tst-gd-bub" x="262" y="96" width="44" height="20" rx="8"/>' +
-      [0, 1, 2].map(i => `<circle class="se-tst-gd-dot" style="--i:${i}" cx="${274 + i * 10}" cy="106" r="2.6"/>`).join('');
-    // Achievement: a trophy on its stand in the tier's colour, sparkles twinkling round it
     const spark = (x, y, s, i) => {
       const h = s / 2, k = s * .11;
       return `<path class="se-tst-gd-spark" style="--i:${i}" d="M${x} ${y - h}L${x + k} ${y - k}L${x + h} ${y}L${x + k} ${y + k}` +
         `L${x} ${y + h}L${x - k} ${y + k}L${x - h} ${y}L${x - k} ${y - k}Z"/>`;
     };
-    const ach =
-      ripples(320, 56, 36, 2) +
-      '<path class="se-tst-gd-ln" d="M296 30h48v16c0 15-11 25-24 25s-24-10-24-25z"/>' +
-      '<path class="se-tst-gd-ln" d="M296 37h-9c0 10 4 16 11 18M344 37h9c0 10-4 16-11 18M320 71v11"/>' +
-      '<rect class="se-tst-gd-ln" x="304" y="82" width="32" height="9" rx="2.5"/>' +
-      '<path class="se-tst-gd-ln" d="M298 99h44"/>' +
-      [[282, 26, 11], [360, 22, 9], [370, 66, 12], [272, 72, 8], [322, 12, 7]].map(([x, y, s], i) => spark(x, y, s, i)).join('');
-    return { battery: svg(battery), controller: svg(controller), system: svg(system), ach: svg(ach) };
+    const dots = (x, y, gap, r) =>
+      [0, 1, 2].map(i => `<circle class="se-tst-gd-dot" style="--i:${i}" cx="${x + i * gap}" cy="${y}" r="${r}"/>`).join('');
+    const bust = (cx) => ln(`M${cx - 30} 100c0-19 13-31 30-31s30 12 30 31`) + `<circle class="se-tst-gd-ln" cx="${cx}" cy="46" r="15"/>`;
+    const d = {
+      // Battery: the empty cells dashed, the last charge blinking
+      battery: ripples(316, 62, 34, 2) +
+        '<rect class="se-tst-gd-ln" x="262" y="38" width="108" height="48" rx="9"/>' +
+        '<rect class="se-tst-gd-ln" x="370" y="53" width="7" height="18" rx="2.5"/>' +
+        '<rect class="se-tst-gd-low" x="268" y="44" width="20" height="36" rx="3"/>' +
+        [1, 2, 3].map(i => `<rect class="se-tst-gd-cell" x="${268 + i * 25}" y="44" width="20" height="36" rx="3"/>`).join(''),
+      // Controller: calling out, its face buttons lighting in turn
+      controller: ripples(300, 62, 40, 3) +
+        ln('M252 42c5-8 19-10 33-6h30c14-4 28-2 33 6l15 40c4 12-8 20-18 12l-15-13h-60l-15 13c-10 8-22 0-18-12z') +
+        ln('M266 56h12M272 50v12') +
+        '<circle class="se-tst-gd-ln" cx="286" cy="72" r="6"/><circle class="se-tst-gd-ln" cx="314" cy="72" r="6"/>' +
+        [[330, 50], [338, 57], [330, 64], [322, 57]]
+          .map(([x, y], i) => `<circle class="se-tst-gd-btn" style="--i:${i}" cx="${x}" cy="${y}" r="3"/>`).join(''),
+      // Achievement: a trophy on its stand in the tier's colour, sparkles twinkling round it
+      ach: ripples(320, 56, 36, 2) +
+        ln('M296 30h48v16c0 15-11 25-24 25s-24-10-24-25z') +
+        ln('M296 37h-9c0 10 4 16 11 18M344 37h9c0 10-4 16-11 18M320 71v11') +
+        '<rect class="se-tst-gd-ln" x="304" y="82" width="32" height="9" rx="2.5"/>' + ln('M298 99h44') +
+        [[282, 26, 11], [360, 22, 9], [370, 66, 12], [272, 72, 8], [322, 12, 7]].map(([x, y, s], i) => spark(x, y, s, i)).join(''),
+
+      /* Friends without a profile background */
+      // Message: their line pops in, yours is being typed
+      msg: '<g class="se-tst-gd-pop"><path class="se-tst-gd-bub" d="M270 24h80a9 9 0 0 1 9 9v16a9 9 0 0 1-9 9h-66l-12 9v-9h-2a9 9 0 0 1-9-9V33a9 9 0 0 1 9-9z"/>' +
+        '<rect class="se-tst-gd-txt" x="272" y="36" width="58" height="3" rx="1.5"/><rect class="se-tst-gd-txt" x="272" y="44" width="36" height="3" rx="1.5"/></g>' +
+        '<path class="se-tst-gd-bub" data-mine="" d="M338 72h56a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9h-2v9l-12-9h-42a9 9 0 0 1-9-9V81a9 9 0 0 1 9-9z"/>' +
+        dots(354, 87, 12, 2.8),
+      // Online: the friend calling out
+      online: ripples(320, 62, 38, 2) + bust(320),
+      // Friend request: the friend, a plus beside them
+      request: ripples(310, 62, 38, 2) + bust(310) + ln('M362 40v20M352 50h20'),
+      // Voice call: the friend, rings going out as it rings
+      call: ripples(320, 62, 38, 3) + bust(320),
+      // Trade offer: two items swapping places
+      trade: ripples(320, 62, 40, 2) +
+        '<rect class="se-tst-gd-ln" x="272" y="40" width="30" height="30" rx="6"/><rect class="se-tst-gd-ln" x="338" y="54" width="30" height="30" rx="6"/>' +
+        ln('M306 46c14-6 28-4 36 4m0 0v-9m0 9h-9M334 78c-14 6-28 4-36-4m0 0v9m0-9h9'),
+      // Comment: a post, a reply under it being written
+      comment: '<rect class="se-tst-gd-ln" x="262" y="14" width="110" height="48" rx="6"/><rect class="se-tst-gd-ln" x="270" y="22" width="32" height="32" rx="4"/>' +
+        ln('M310 28h52M310 37h40M310 46h46') +
+        '<path class="se-tst-gd-bub" data-mine="" d="M300 72h12l8-8 8 8h68a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H300a8 8 0 0 1-8-8V80a8 8 0 0 1 8-8z"/>' +
+        [[83, 80], [93, 52]].map(([y, w], i) => `<rect class="se-tst-gd-write" style="--i:${i}" x="302" y="${y}" width="${w}" height="3" rx="1.5"/>`).join(''),
+
+      /* Steam's own toasts */
+      // A letter rising out of its envelope, the unread dot pinging (a support reply, or anything unnamed)
+      system: '<g class="se-tst-gd-rise"><rect class="se-tst-gd-paper" x="294" y="28" width="56" height="50" rx="3"/>' +
+        ln('M302 40h40M302 49h32M302 58h36') + '</g>' +
+        '<path class="se-tst-gd-env" d="M282 58h80v40a4 4 0 0 1-4 4h-72a4 4 0 0 1-4-4z"/>' + ln('M282 60l40 24 40-24M282 102l28-22M362 102l-28-22') +
+        ripples(362, 58, 7, 1) + '<circle class="se-tst-gd-unread" cx="362" cy="58" r="5"/>',
+      // Steam Replay: the year's games as bars rising one by one
+      replay: ln('M266 98h120') + [30, 48, 38, 62, 44].map((h, i) =>
+        `<rect class="se-tst-gd-bar" style="--i:${i}" x="${272 + i * 22}" y="${96 - h}" width="14" height="${h}" rx="3"/>`).join('') +
+        spark(361, 22, 10, 0) + spark(384, 40, 7, 2),
+      // An update: an arrow dropping in while the ring fills
+      update: '<circle class="se-tst-gd-track" cx="320" cy="62" r="36"/><circle class="se-tst-gd-arc" cx="320" cy="62" r="36" transform="rotate(-90 320 62)"/>' +
+        `<g class="se-tst-gd-drop">${ln('M320 46v30M308 64l12 12 12-12')}</g>`,
+      // A sign-in: a shield calling out, its check drawn
+      guard: ripples(320, 60, 34, 2) + ln('M320 26l27 9v20c0 19-11 31-27 37-16-6-27-18-27-37V35z') +
+        '<path class="se-tst-gd-check" d="M307 59l9 9 17-19"/>',
+      // Remote Play and streams: a screen streaming to a handheld
+      remote: '<rect class="se-tst-gd-ln" x="256" y="34" width="66" height="42" rx="4"/>' + ln('M279 88h20M289 76v12') +
+        '<rect class="se-tst-gd-ln" x="352" y="44" width="56" height="30" rx="11"/><rect class="se-tst-gd-ln" x="371" y="50" width="18" height="18" rx="2"/>' +
+        [0, 1, 2].map(i => `<circle class="se-tst-gd-flow" style="--i:${i}" cx="328" cy="57" r="2.4"/>`).join(''),
+      // A badge or reward: the badge with its star, sparkles round it
+      badge: ripples(320, 60, 34, 1) + ln('M320 28l28 16v32l-28 16-28-16V44z') +
+        ln('M320 46l4.5 9.5 10.5 1.5-7.5 7.5 2 10.5-9.5-5-9.5 5 2-10.5-7.5-7.5 10.5-1.5z') +
+        [[282, 30, 10], [362, 24, 8], [370, 84, 11], [276, 88, 7]].map(([x, y, s], i) => spark(x, y, s, i)).join(''),
+      // An event or a timer: a calendar, its days lighting in turn
+      event: '<rect class="se-tst-gd-ln" x="272" y="30" width="96" height="70" rx="8"/>' + ln('M272 46h96M294 24v12M346 24v12') +
+        [0, 1].map(r => [0, 1, 2, 3].map(c =>
+          `<rect class="se-tst-gd-day" style="--i:${r * 4 + c}" x="${283 + c * 20}" y="${55 + r * 20}" width="14" height="12" rx="3"/>`).join('')).join(''),
+    };
+    return Object.fromEntries(Object.entries(d).map(([k, v]) => [k, svg(v)]));
   })();
   // Each ground gets its own gradient id: url(#…) resolves to the document's first match,
   // which would paint every layer in the first layer's colour.
   let ambientSeq = 0;
-  const ambientHTML = (kind) =>
-    DRAWINGS[kind] || AMBIENT_SVG.replaceAll('se-tst-glow-ID', `se-tst-glow-${++ambientSeq}`);
+  const ambientHTML = (key) =>
+    DRAWINGS[key] || AMBIENT_SVG.replaceAll('se-tst-glow-ID', `se-tst-glow-${++ambientSeq}`);
 
   const artURLs = (m) => {
     // "Achievement art: Drawing": no game art, so its trophy is drawn instead (fallback)
@@ -309,11 +352,16 @@
     const ambient = () => {
       art.replaceChildren();
       art.dataset.ambient = '';
-      art.insertAdjacentHTML('beforeend', ambientHTML(e.kind));
+      art.insertAdjacentHTML('beforeend', ambientHTML(drawing));
     };
-    // No game art: an achievement's trophy drawn, a friend's avatar as a glow, else the ambient ground.
+    /*
+     * No game art: its drawing (an achievement's trophy, a friend's kind, Steam's own toasts),
+     * else the icon or avatar as a glow (a friend's game), else the ambient ground. Blown up and
+     * blurred, a small icon only read as a smear.
+     */
+    const drawing = e.drawing || e.kind;
     const fallback = () => {
-      if (e.icon && e.artKind !== 'ambient' && e.kind !== 'ach') art.replaceChildren(SE.art.img([e.icon], 'se-tst-glow'));
+      if (e.icon && e.artKind !== 'ambient' && !DRAWINGS[drawing]) art.replaceChildren(SE.art.img([e.icon], 'se-tst-glow'));
       else ambient();
     };
     if (urls.length) art.appendChild(SE.art.img(urls, 'se-tst-hero', fallback));
