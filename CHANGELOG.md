@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.8.6**](#v1-8-6) | Dec 15, 2026 | Profiles at the page width with their art lined up, Vivid presets, Store demos |
 | [**1.8.5**](#v1-8-5) | Dec 15, 2026 | Toasts that build in like the mark, the Achievements page in the theme's look, overlay cards on pages |
 | [**1.8.4**](#v1-8-4) | Dec 14, 2026 | The in-game overlay redesigned, a Developer tab that shows its errors |
 | [**1.8.3**](#v1-8-3) | Dec 14, 2026 | Mica backdrops and blurred menus, a movable chat over web pages, smoother Wishlist and Home |
@@ -71,11 +72,35 @@
 
 <br>
 
+<a name="v1-8-6"></a>
+
+## 1.8.6 · Dec 15, 2026
+
+> Community profiles keep Steam's layout at the page width: showcases stay where their art meets the background, the side column and comments sit beside them, and every block is a see-through card over the art. Six Vivid colour presets, and Store pages that show demos as they should.
+
+**Community**
+- **Profiles**: Steam's own layout, filled out to the page width. The showcases keep Steam's place, so showcase art cut to meet the background lines up, full-width backgrounds included; the side column and the comments move out beside them, and the header, columns and showcases are see-through cards.
+- **Error page**: Steam's "error communicating with the network" page is one card in the theme's look.
+- **Comments**: Post Comment stays on the formatting row.
+
+**Store**
+- **Game pages**: a demo's Install and its full game join the Buy card, friends who want or own the game sit in a card, and the queue's buttons are one centred group.
+- **Sales**: rows show the review score and a demo's Install Demo; the front page's price and button never squeeze.
+- **Page width**: every Store and Community page holds its layout at Steam's 1200 px width.
+
+**Client**
+- **Settings**: six Vivid colour presets; Recent games click plays or opens the game page; Cards at start picks the overlay cards a game opens with; Blurred windows and Material work with the Game art backdrop.
+
+**Fixes and polish**
+- **Store country**: the wishlist sale count and the overlay's DLC card use your country's prices.
+
+<br>
+
 <a name="v1-8-5"></a>
 
-## 1.8.5 · Dec 15, 2026
-
-> Toasts drop their dark frame and build in part by part, with drawings for battery, controller, Steam and achievement toasts. The Library's Achievements page takes the theme's look with groups and friends to compare, and the overlay's cards go two to a page.
+<details>
+<summary><b>1.8.5</b> · Dec 15, 2026 · Toasts drop their dark frame and build in part by part, with drawings for battery, controller, Steam and achievement toasts. The Library's Achievements page takes the theme's look with groups and friends to compare, and the overlay's cards go two to a page.</summary>
+<br>
 
 **Library**
 - **Achievements page**: rarity tiers, the summary and the compare view read as the game page does. Group achievements sorts by game and DLC (Steam Hunters' groups with the companion plugin) or by rarity tier, Reveal hidden achievements shows their names before unlocking, and Compare to friends sits by the filters.
@@ -89,6 +114,8 @@
 - **Translations**: lines built from fragments, and features that matched Steam's English words, now work in every language.
 - **Game pages**: hovering a popup no longer stalls the page.
 - **Debug mode**: no stray errors from the overlay and toasts probing Steam's windows; the report times each script on its own.
+
+</details>
 
 <br>
 
