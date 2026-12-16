@@ -48,8 +48,7 @@ html.se-community-ui {
   background-color: var(--se-bg);
 }
 
-/* !important: the theme's shared rules (web/community/profile/page.css) set background-color with
-   !important */
+/* !important: Steam's page rules (globalv2.css body, shared_responsive.css) set background-color */
 html.se-community-ui body,
 html.se-community-ui .responsive_page_frame,
 html.se-community-ui .responsive_page_content,
@@ -263,7 +262,7 @@ html.se-community-ui #profile_action_dropdown_link.focus::after {
 /* ---------- Avatars: rounded squares, status as a ring ---------- */
 
 /* !important: the theme's shared rules (web/community/discussions/home.css,
-   web/community/profile/page.css, web/community/shared/small-header.css) set background with !important */
+   web/community/shared/small-header.css) set background with !important */
 html.se-community-ui .playerAvatar {
   --se-status: var(--se-status-offline);
   border-radius: var(--se-avatar-shape, var(--se-radius-sm));
@@ -399,13 +398,6 @@ html.se-community-ui #profile_action_dropdown .popup_menu_item:not([style*="disp
 
 html.se-community-ui #profile_action_dropdown .popup_menu_item img {
   margin: 0 !important; /* Steam's inline margin: 0 1px on Report's */
-  vertical-align: middle;
-}
-
-/* Its duotone icons (profile/page.js), in the rows' icon box */
-html.se-community-ui #profile_action_dropdown .se-duo {
-  width: var(--se-icon-glyph);
-  height: var(--se-icon-glyph);
   vertical-align: middle;
 }
 
