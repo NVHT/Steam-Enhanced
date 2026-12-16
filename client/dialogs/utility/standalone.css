@@ -398,10 +398,82 @@
 }
 
 /*
+ * Its window (Controller Layout, Steam's gamepad page in a desktop window): the black page, title
+ * bar and footer in the theme's grounds, the built-in support row as a card, the support checks in
+ * the theme's green. Root [id^="GamepadUI_ControllerConfigurator_"] (TrueBlackBackground
+ * ._28EI6rN5wUTklQySHvKKZk), Header ._1E_SL1bTibeQ3PQRBZoS_-, SearchAndTitleContainer
+ * ._17M8gvakqjyaw_cLo6ntdl, BasicFooter ._3T1iFy2maYycwqgFuzERyf (the root's sibling), ActionButtonLabel
+ * ._31JnnWnVv7U4VrSuta5yWO, ControllerSupportInfoSection ._2q529ACD1lzjGBuZpbSp7O, Field
+ * .eKmEXJCm_lgme24Fp_HWt, FieldLabel ._3jMlJm4PQCA8SfNlUR99Fo, FieldDescription ._1W1to_azoBRG95oNAFpf9Q,
+ * ControllerSupportImage ._1DHGq556k6U7kJghbkCZ79, Checkmark ._1XK4-j-wCLCWc1009H2cN1.
+ */
+[id^="GamepadUI_ControllerConfigurator_"]:not(#se-none) {
+  background: var(--se-bg);
+}
+
+[id^="GamepadUI_ControllerConfigurator_"] ._1E_SL1bTibeQ3PQRBZoS_-:not(#se-none) {
+  background: var(--se-sidebar);
+}
+
+/* Steam's black blurred layer under the title (a backdrop-filter), gone: the bar is opaque */
+[id^="GamepadUI_ControllerConfigurator_"] ._1E_SL1bTibeQ3PQRBZoS_-::before {
+  content: none;
+}
+
+[id^="GamepadUI_ControllerConfigurator_"] ._17M8gvakqjyaw_cLo6ntdl:not(#se-none) {
+  font: 700 var(--se-fs-lg)/1.3 var(--se-font);
+  color: var(--se-text-strong);
+}
+
+._2Y_MrEdtYx5M51OJoFSLB:has(> [id^="GamepadUI_ControllerConfigurator_"]) > ._3T1iFy2maYycwqgFuzERyf:not(#se-none) {
+  border: 0;
+  border-image: none;
+  background: var(--se-sidebar);
+  box-shadow: var(--se-rule-top);
+}
+
+._2Y_MrEdtYx5M51OJoFSLB:has(> [id^="GamepadUI_ControllerConfigurator_"]) > ._3T1iFy2maYycwqgFuzERyf ._31JnnWnVv7U4VrSuta5yWO:not(#se-none) {
+  font: var(--se-label-font);
+  letter-spacing: var(--se-label-spacing);
+  color: var(--se-text-muted);
+}
+
+._2q529ACD1lzjGBuZpbSp7O .eKmEXJCm_lgme24Fp_HWt:not(#se-none) {
+  border-radius: var(--se-radius-md);
+  background: var(--se-surface);
+  box-shadow: var(--se-edge);
+}
+
+._2q529ACD1lzjGBuZpbSp7O .eKmEXJCm_lgme24Fp_HWt:is(.gpfocus, .gpfocuswithin, :hover):not(#se-none) {
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+}
+
+._2q529ACD1lzjGBuZpbSp7O ._3jMlJm4PQCA8SfNlUR99Fo:not(#se-none) {
+  font: 600 var(--se-fs-md)/1.4 var(--se-font);
+  color: var(--se-text-strong);
+}
+
+._2q529ACD1lzjGBuZpbSp7O ._1W1to_azoBRG95oNAFpf9Q:not(#se-none) {
+  font: 400 var(--se-fs-base)/1.45 var(--se-font);
+  color: var(--se-text-muted);
+}
+
+._1DHGq556k6U7kJghbkCZ79 ._1XK4-j-wCLCWc1009H2cN1:not(#se-none) {
+  color: var(--se-running);
+}
+
+/* The label's pointer in the label's accent (Steam's is its old blue) */
+._1DHGq556k6U7kJghbkCZ79 .TA5dR9XJAWRyQcgS4_una::after {
+  border-bottom-color: var(--se-accent);
+}
+
+/*
  * Write / edit review dialog (module 79918, inside Steam's generic confirm dialog).
- * The yes/no question row is styled with the game page's review prompt (client/game-page/overview.css);
- * here: the game name, the instructions and their links, the text box as the theme's field,
- * and the visibility / options row.
+ * The game name, the yes/no question row, the instructions and their links, the text box as the
+ * theme's field, and the visibility / options row.
  * WriteReviewContainer ._10bN3WMeG0xP9KCqsxx7ea, Header ._27mfPohuGzwxwaotA5Pk9, RatingContainer
  * ._2SAb6geDpe6toA1GaP0GjH, FormContainer .sK8bmf5vWULFzqtbyJO59, DescribeGame ._2ZLbGVyFKH8FPnr3myxQ_0,
  * ReviewTextArea ._392iEmqj65Eac9ealm4Pmi, WebLink .C1Doboj64HjGC_c3pKswu, ReviewSettingsContainer
@@ -440,12 +512,131 @@
   color: var(--se-text-strong);
 }
 
-/* The question: outlined, so the Yes / No pills (surface-2) stand out on it */
+/*
+ * The question: outlined, the playtime and question on the left, Yes / No on the right as the
+ * theme's segmented control (client/shared/segmented.css). The row's !important beats the game
+ * page's column layout (client/game-page/overview.css RatingContainer, unscoped there).
+ * LeftContainer ._2aeAnRfwltWfd9Hb9M_1uE, Playtime .qX4kNo6O0M-mYntdErKSJ, RecommendGame
+ * .My1beniJXh9pXud8rxYLK, RightContainer ._1E6Ivnp3A4apXqQYtlQHEc, ReviewThumbButton
+ * ._1kCN0pAntrcGCSmcc-vYdk, Selected .Z3L6KGVxi4ZjGUzbYUjBC, ThumbIcon ._2Jkk-4RGWzhce22lSnA9Em,
+ * Down ._32G01cdyGED_NiCadEgWAL.
+ */
 ._10bN3WMeG0xP9KCqsxx7ea ._2SAb6geDpe6toA1GaP0GjH:not(#se-none) {
-  padding: var(--se-space-3) var(--se-space-3) var(--se-space-3) var(--se-space-3) !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: var(--se-space-3) var(--se-space-4) !important;
+  padding: var(--se-space-3) var(--se-space-4) !important;
   border-radius: var(--se-radius-md);
   background: none !important;
   box-shadow: var(--se-edge);
+}
+
+._10bN3WMeG0xP9KCqsxx7ea ._2aeAnRfwltWfd9Hb9M_1uE:not(#se-none) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-half);
+  min-width: 0;
+  margin: 0;
+}
+
+._10bN3WMeG0xP9KCqsxx7ea .qX4kNo6O0M-mYntdErKSJ:not(#se-none) {
+  font: 500 var(--se-fs-base)/1.4 var(--se-font);
+  color: var(--se-text-muted);
+}
+
+._10bN3WMeG0xP9KCqsxx7ea .My1beniJXh9pXud8rxYLK:not(#se-none) {
+  font: 600 var(--se-fs-md)/1.4 var(--se-font);
+  color: var(--se-text-strong);
+}
+
+._10bN3WMeG0xP9KCqsxx7ea ._1E6Ivnp3A4apXqQYtlQHEc:not(#se-none) {
+  display: inline-flex;
+  flex: none;
+  gap: var(--se-space-half);
+  padding: var(--se-space-half);
+  border-radius: var(--se-radius-md);
+  background: var(--se-field);
+  box-shadow: var(--se-search-edge);
+}
+
+._10bN3WMeG0xP9KCqsxx7ea ._1kCN0pAntrcGCSmcc-vYdk:not(#se-none) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--se-space-2);
+  height: var(--se-control-h-sm);
+  margin: 0;
+  padding: 0 var(--se-space-4);
+  border: 0;
+  border-radius: var(--se-radius-sm);
+  background: none;
+  font: 600 var(--se-fs-base)/1 var(--se-font);
+  color: var(--se-text-muted);
+  cursor: pointer;
+  transition: background var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
+}
+
+/* The hit area out to --se-hit above and below, as the segmented control's */
+._10bN3WMeG0xP9KCqsxx7ea ._1kCN0pAntrcGCSmcc-vYdk::after {
+  content: '';
+  position: absolute;
+  inset: calc((100% - var(--se-hit)) / 2) 0;
+}
+
+/* !important: Steam's hover sets them (sp.css ._1kCN0pAntrcGCSmcc-vYdk:not(.Z3L6KGVxi4ZjGUzbYUjBC):hover) */
+._10bN3WMeG0xP9KCqsxx7ea ._1kCN0pAntrcGCSmcc-vYdk:hover:not(#se-none) {
+  background: var(--se-hairline) !important;
+  color: var(--se-text-strong) !important;
+}
+
+._10bN3WMeG0xP9KCqsxx7ea ._1kCN0pAntrcGCSmcc-vYdk.Z3L6KGVxi4ZjGUzbYUjBC:not(#se-none) {
+  background: var(--se-selected);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  color: var(--se-text-strong);
+}
+
+._10bN3WMeG0xP9KCqsxx7ea ._1kCN0pAntrcGCSmcc-vYdk:active:not(#se-none) {
+  transform: scale(var(--se-press-scale));
+}
+
+._10bN3WMeG0xP9KCqsxx7ea ._1kCN0pAntrcGCSmcc-vYdk:focus-visible:not(#se-none) {
+  outline: var(--se-focus-outline);
+  outline-offset: var(--se-focus-offset);
+}
+
+._10bN3WMeG0xP9KCqsxx7ea ._1kCN0pAntrcGCSmcc-vYdk span:not(#se-none) {
+  padding: 0;
+}
+
+/* Steam's thumb gives way to the theme's duotone one, in the verdict's colour */
+._10bN3WMeG0xP9KCqsxx7ea ._2Jkk-4RGWzhce22lSnA9Em:not(#se-none) {
+  display: none;
+}
+
+._10bN3WMeG0xP9KCqsxx7ea ._1kCN0pAntrcGCSmcc-vYdk::before {
+  content: '';
+  flex: none;
+  width: var(--se-icon-sm);
+  height: var(--se-icon-sm);
+  background: var(--se-running);
+  -webkit-mask: var(--se-icon-thumb) center / contain no-repeat;
+  mask: var(--se-icon-thumb) center / contain no-repeat;
+}
+
+._10bN3WMeG0xP9KCqsxx7ea ._1kCN0pAntrcGCSmcc-vYdk:has(._32G01cdyGED_NiCadEgWAL)::before {
+  background: var(--se-danger);
+  transform: rotate(180deg) scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ._10bN3WMeG0xP9KCqsxx7ea ._1kCN0pAntrcGCSmcc-vYdk:not(#se-none) {
+    transition: none;
+  }
 }
 
 ._10bN3WMeG0xP9KCqsxx7ea ._2ZLbGVyFKH8FPnr3myxQ_0:not(#se-none) {

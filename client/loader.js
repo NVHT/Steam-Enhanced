@@ -190,6 +190,8 @@
       'base.css', 'servers.css', 'media.css', 'library-tools.css', 'modals.css', 'friends.css',
       'standalone.css',
     ]],
+    // The review dialog's Visibility as the theme's picker (SE.picker: main window only)
+    ['main', 'client/dialogs/', ['library/review-visibility.js']],
     // A rebuilt dialog's tooltips and copied flash (About Steam, System Information, System Report)
     ['content', 'client/shared/', ['dialog-controls.css', 'dialog-controls.js']],
     ['content', 'client/dialogs/', ['system/system-info.css', 'system/system-info.js', 'system/about-steam.css', 'system/about-steam.js', 'system/survey.css', 'system/survey.js', 'system/system-report.css']],

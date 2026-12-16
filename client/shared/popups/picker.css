@@ -238,9 +238,13 @@
 /*
  * A button opening the picker, "<icon> Alphabetical ⌄": 32 px in the panel fill, its icon muted
  * (--se-pick-btn-icon, set by its script; none without), the choice's name in full. A Library sort
- * bar's (client/library/sort-segments.js) and a Theme settings row's (theme-settings.js).
+ * bar's (client/library/sort-segments.js) and a Theme settings row's (theme-settings.js). Steam's
+ * dropdown that opens the picker in its place takes the same look (the review dialog's Visibility,
+ * client/dialogs/library/review-visibility.js; VisibilityMenu ._2r_L15rUTJhrj9LgTXhXFk), over
+ * Steam's .DialogDropDown._DialogInputContainer (library.css).
  */
-.se-pick-btn {
+.se-pick-btn,
+._2r_L15rUTJhrj9LgTXhXFk .DialogDropDown {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -259,20 +263,23 @@
   transition: background-color var(--se-dur) var(--se-ease);
 }
 
-.se-pick-btn:is(:hover, [aria-expanded="true"]) {
+.se-pick-btn:is(:hover, [aria-expanded="true"]),
+._2r_L15rUTJhrj9LgTXhXFk .DialogDropDown:hover {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
 }
 
-.se-pick-btn:focus-visible {
+.se-pick-btn:focus-visible,
+._2r_L15rUTJhrj9LgTXhXFk .DialogDropDown:focus-visible {
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);
 }
 
 /* A long name ends in an ellipsis where its holder caps the button's width */
-.se-pick-btn-value {
+.se-pick-btn-value,
+._2r_L15rUTJhrj9LgTXhXFk .DialogDropDown_CurrentDisplay {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -288,7 +295,8 @@
   mask: var(--se-pick-btn-icon) center / contain no-repeat;
 }
 
-.se-pick-btn::after {
+.se-pick-btn::after,
+._2r_L15rUTJhrj9LgTXhXFk .DialogDropDown::after {
   content: "";
   flex: none;
   width: 14px;
@@ -296,6 +304,21 @@
   background: var(--se-text-muted);
   -webkit-mask: var(--se-icon-chevron) center / contain no-repeat;
   mask: var(--se-icon-chevron) center / contain no-repeat;
+}
+
+/* Steam's dropdown: its own width, hover shadow and arrow give way (the chevron above stands in) */
+._2r_L15rUTJhrj9LgTXhXFk .DialogDropDown {
+  width: auto;
+  max-width: 100%;
+  box-shadow: none;
+}
+
+._2r_L15rUTJhrj9LgTXhXFk .DialogDropDown[aria-expanded="true"] {
+  background: var(--se-hover);
+}
+
+._2r_L15rUTJhrj9LgTXhXFk .DialogDropDown_Arrow {
+  display: none;
 }
 
 /*

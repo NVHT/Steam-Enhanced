@@ -554,7 +554,8 @@
     pickEl.addEventListener('change', onPickChange);
     pickEl.addEventListener('click', onPickClick);
 
-    pickDoc.body.appendChild(pickEl);
+    // Inside Steam's modal <dialog> when opened from one: the dialog sits in the top layer, over the body
+    (anchor.closest('dialog') || pickDoc.body).appendChild(pickEl);
     pickDoc.addEventListener('pointerdown', onPickOutside, true);
     pickDoc.addEventListener('keydown', onPickKey, true);
     // Follows the window's size wherever it opened

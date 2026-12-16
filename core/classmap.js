@@ -585,6 +585,7 @@
     VideoTitleLabel: 'bJ667ZKP4rRDSW6UkqLNx',
     ViewLastNews: '_1EC1xjjUGqI7fqX6PVzJA3',
     ViewName: '_3kSh7qVSTDcPDePx9kya8C',
+    VisibilityMenu: '_2r_L15rUTJhrj9LgTXhXFk',
     Warning: 'bhL5Q352pNmO44_JjKZTX',
     WhatsNewHeaderText: 'fyxt0H7Cwfirf9908slPp',
     WhatsNewSettingsContainer: '_2JKpGzeAiwmBdY73bfRXz-',
