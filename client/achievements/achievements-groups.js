@@ -47,19 +47,11 @@
     marked.hunters = true; // its own set filter: Steam's groupid means nothing here
     return marked;
   };
-  const steamSetsOf = async (appid) => {
-    const all = await SE.steamService('GetGameAchievements', 'CPlayer_GetGameAchievements_Request', (req) => {
+  const steamSetsOf = async (appid) =>
+    SE.rarity.sets(await SE.steamService('GetGameAchievements', 'CPlayer_GetGameAchievements_Request', (req) => {
       req.set_appid(appid);
       req.set_language(window.__seI18n.lang);
-    });
-    if (!all?.achievements?.length) return null;
-    const groups = new Map([[0, { id: 0, order: -1, name: SE.t('Base game') }]]);
-    for (const one of all.groups || []) {
-      const id = one.groupid || 0;
-      if (id) groups.set(id, { id, order: one.order || 0, name: one.localized_name || '' });
-    }
-    return new Map(all.achievements.map((one) => [one.internal_name, groups.get(one.groupid || 0) || groups.get(0)]));
-  };
+    }));
 
   // A Steam switch's state: aria-checked on it or around it, as sp.css reads it
   const checked = (el) =>
@@ -196,7 +188,7 @@
     }
     const list = ask(lists, appid, SE.rarity.mine);
     const setMap = mode === 'dlc' ? ask(sets, appid, setsOf) : null;
-    if (!list || (mode === 'dlc' && !setMap)) {
+    if (!list?.length || (mode === 'dlc' && !setMap)) {
       if (sig || own) clear();
       return;
     }

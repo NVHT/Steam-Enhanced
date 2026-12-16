@@ -81,22 +81,17 @@
     if (steam) return steam;
     const had = achievements.get(id);
     if (had && (had.asking || performance.now() - had.at < ACH_AGAIN_MS)) return had.counts;
-    const sc = client();
-    if (typeof sc?.Apps?.GetMyAchievementsForApp !== 'function') return null;
     if (SE.isShortcut(ns.appById(id))) return null;
     const entry = { counts: had?.counts || null, at: performance.now(), asking: true };
     achievements.set(id, entry);
-    Promise.resolve(sc.Apps.GetMyAchievementsForApp(String(id)))
-      .then((r) => {
-        if (typeof r === 'string') r = JSON.parse(r);
-        const all = r?.data?.rgAchievements;
-        if (r?.result !== 1 || !Array.isArray(all) || !all.length) return;
+    SE.rarity.mine(id)
+      .then((all) => {
+        if (!all?.length) return; // refused: asked again once ACH_AGAIN_MS passes
         const got = all.filter((a) => a.bAchieved).length;
         if (got === entry.counts?.got && all.length === entry.counts.total) return;
         entry.counts = { got, total: all.length };
         if (live.apps[live.selected]?.appid === id) paintGame();
       })
-      .catch(() => { /* refused, or not JSON: asked again once ACH_AGAIN_MS passes */ })
       .finally(() => {
         entry.asking = false;
         entry.at = performance.now();

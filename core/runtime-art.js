@@ -552,17 +552,33 @@
     return entry?.total > 0 ? { got: entry.unlocked, total: entry.total } : null;
   };
   // The player's achievements of a game, as SteamClient lists them (strID, bAchieved, flAchieved: the
-  // global rate…, DLC's included): a promise of the list, null when Steam refuses or has none
+  // global rate…, DLC's included): a promise of the list (empty: the game has none), null when Steam
+  // refuses. Asked of Steam's shared context: an overlay window's own SteamClient doesn't answer
   const mine = async (appid) => {
     try {
-      const sc = global('SteamClient', (c) => typeof c?.Apps?.GetMyAchievementsForApp === 'function');
+      const shared = [...owners()].find((win) => run(() => win.SteamUIStore))?.SteamClient;
+      const sc = shared || global('SteamClient', (c) => typeof c?.Apps?.GetMyAchievementsForApp === 'function');
       let r = await sc.Apps.GetMyAchievementsForApp(String(appid));
       if (typeof r === 'string') r = JSON.parse(r);
       const list = r?.result === 1 ? r.data?.rgAchievements : null;
-      return Array.isArray(list) && list.length ? list : null;
+      return Array.isArray(list) ? list : null;
     } catch {
       return null; // no SteamClient, refused, or an answer that isn't JSON
     }
+  };
+  /*
+   * Each achievement's set by its name: the base game's or a DLC's ({ id, order, name, dlc, archived },
+   * in Steam's order; most games define none), from Steam's GetGameAchievements answer. Null when it
+   * lists no achievements.
+   */
+  const setsOf = (all) => {
+    if (!all?.achievements?.length) return null;
+    const sets = new Map([[0, { id: 0, order: -1, name: SE.t('Base game') }]]);
+    for (const one of all.groups || []) {
+      const id = one.groupid || 0;
+      if (id) sets.set(id, { id, order: one.order || 0, name: one.localized_name || '', dlc: !!one.dlcappid, archived: !!one.archived });
+    }
+    return new Map(all.achievements.map((one) => [one.internal_name, sets.get(one.groupid || 0) || sets.get(0)]));
   };
   /*
    * Steam's achievement hover card (AchievementTooltipBody, client/shared/achievement-tip.css) as the
@@ -627,7 +643,7 @@
     });
     return map.size ? map : null;
   };
-  const rarity = Object.freeze({ TIERS, tierOf, fmtPct, fx: tierFx, setTiers, progressTone, counts, mine, tip: markTip, reveal, hunters });
+  const rarity = Object.freeze({ TIERS, tierOf, fmtPct, fx: tierFx, setTiers, progressTone, counts, mine, sets: setsOf, tip: markTip, reveal, hunters });
 
   // A game's name by appid ('' when Steam doesn't know it); store: an app store already found
   const gameName = (appid, store) =>

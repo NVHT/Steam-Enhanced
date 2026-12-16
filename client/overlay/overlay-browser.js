@@ -3,7 +3,7 @@
  * theme's look here: the Web Browser (its tabs, address bar, find, zoom and pinning), the Game
  * Overview and Achievements (the bar's buttons while the theme's card is off). Each popup gets the tokens, fonts,
  * icons, focus ring and title bar (client/header/window-controls.css), overlay-browser.css (the
- * window's frame) and its own sheet, its <html> marked `data-se-web`. Steam names them
+ * window's frame), client/shared/steam-design.css (Steam's design system) and its own sheet, its <html> marked `data-se-web`. Steam names them
  * `OverlayBrowser_<n>_…`, `GameOverview…` and `Achievements…` (sp.js).
  */
 ((SE) => {
@@ -11,7 +11,7 @@
   const { run } = SE;
 
   const MARK = 'data-se-web'; // on its <html>: the theme's look applies
-  const BASE = 'core\\/(?:tokens|font|motion|icons-nav|icons-ui)\\.css|client\\/header\\/window-controls\\.css|client\\/overlay\\/overlay-browser\\.css';
+  const BASE = 'core\\/(?:tokens|font|motion|icons-nav|icons-ui)\\.css|client\\/header\\/window-controls\\.css|client\\/overlay\\/overlay-browser\\.css|client\\/shared\\/steam-design\\.css';
   const WINDOWS = [ // Steam's window name's start → the sheets it gets, and what more runs there (→ its undo)
     ['OverlayBrowser_', new RegExp(`^(?:${BASE}|compat\\/extendium\\/extendium\\.css)$`)], // Extendium's bar sits in its address bar
     ['GameOverview', new RegExp(`^(?:${BASE}|client\\/overlay\\/overlay-game-overview\\.css)$`)],

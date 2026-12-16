@@ -85,9 +85,6 @@
   // A plain URL from a template prop (Steam passes either a URL or an element).
   const urlOf = (v) => (typeof v === 'string' && /^(https?:|\/|data:image\/(?!gif))/.test(v) ? v : '');
 
-  const steamClient = () =>
-    SE.global('SteamClient', (sc) => typeof sc?.Apps?.GetMyAchievementsForApp === 'function') || window.SteamClient || null;
-
   /* ---------- Reading a Steam toast ---------- */
 
   const BUTTONS = 'button, [role="button"], .DialogButton';
@@ -305,13 +302,7 @@
 
   function achievements(appid) {
     if (!achCache.has(appid)) {
-      const sc = steamClient();
-      const p = sc?.Apps?.GetMyAchievementsForApp
-        ? Promise.resolve(sc.Apps.GetMyAchievementsForApp(String(appid)))
-            .then(r => (typeof r === 'string' ? JSON.parse(r) : r))
-            .then(r => (r?.result === 1 && Array.isArray(r.data?.rgAchievements) ? r.data.rgAchievements : []))
-            .catch(() => [])
-        : Promise.resolve([]);
+      const p = SE.rarity.mine(appid).then(list => list || []);
       achCache.set(appid, p);
       setTimeout(() => achCache.delete(appid), 15000); // a new unlock changes the list
     }

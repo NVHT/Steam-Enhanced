@@ -1,9 +1,9 @@
 /*
  * Steam's own Achievements window in the overlay (the bar's Achievements while the theme's card is
  * off), given the theme's look: overlay-browser.js marks its <html> `data-se-web` and brings this
- * sheet with overlay-browser.css (the window's frame, title bar and Steam's design system led to
- * the theme's palette). Steam's classes, from sp.js: CompactHeader _3BfZdHf…, AchievementsTable
- * _1BnbXfd…, AchievementRow ZjLfk-Y…, PinnedSection _19Vm5Rp…, the search field's below. Steam's own rules are sp.css's:
+ * sheet with overlay-browser.css and client/shared/steam-design.css (the window's frame and title
+ * bar; Steam's design system, its switch and search field). Steam's classes, from sp.js: CompactHeader _3BfZdHf…, AchievementsTable
+ * _1BnbXfd…, AchievementRow ZjLfk-Y…, PinnedSection _19Vm5Rp…. Steam's own rules are sp.css's:
  * these beat them by the <html> mark.
  */
 
@@ -17,51 +17,6 @@ html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._3BfZdHfjYYh4SgetsHLs0M {
 html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._1BnbXfdEvRubouJucJRU7z {
   overflow: hidden;
   border-radius: var(--se-radius-card);
-}
-
-/* Search: the theme's search field (--se-search-*), its magnifier at the start. Steam's ControlBox
-   _2gL71Yq…, Variant-inset _2Z-Zr4U…, its icon slot _1SbormT…, TextEntry _1vE-LsK… */
-html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._2gL71Yq-HzVI9oOGyWu3jH._2Z-Zr4UW8-jHrU5olM_rpn {
-  gap: var(--se-search-gap);
-  box-sizing: border-box;
-  height: var(--se-search-h);
-  padding: 0 var(--se-search-pad);
-  border: 0;
-  border-radius: var(--se-search-radius);
-  background: var(--se-search-bg);
-  box-shadow: var(--se-search-edge);
-}
-
-html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._2gL71Yq-HzVI9oOGyWu3jH._2Z-Zr4UW8-jHrU5olM_rpn:hover {
-  box-shadow: var(--se-search-edge-hover);
-}
-
-html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._2gL71Yq-HzVI9oOGyWu3jH._2Z-Zr4UW8-jHrU5olM_rpn:focus-within {
-  box-shadow: var(--se-search-edge-focus);
-}
-
-html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._2Z-Zr4UW8-jHrU5olM_rpn ._1SbormTNbavQKl4LhoMRr7 {
-  order: -1;
-  padding: 0;
-}
-
-html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._2Z-Zr4UW8-jHrU5olM_rpn ._1SbormTNbavQKl4LhoMRr7 > svg {
-  display: none;
-}
-
-html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._2Z-Zr4UW8-jHrU5olM_rpn ._1SbormTNbavQKl4LhoMRr7::before {
-  content: "";
-  width: var(--se-search-icon-size);
-  height: var(--se-search-icon-size);
-  background: var(--se-search-icon-color);
-  -webkit-mask: var(--se-icon-search) center / contain no-repeat;
-  mask: var(--se-icon-search) center / contain no-repeat;
-}
-
-html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._2Z-Zr4UW8-jHrU5olM_rpn input._1vE-LsK6l_D_5yjbywZV1p {
-  --color-placeholder-text: var(--se-search-placeholder);
-  color: var(--se-search-text);
-  font: var(--se-search-font);
 }
 
 html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._19Vm5Rp9my8iJURrNMCKUo {

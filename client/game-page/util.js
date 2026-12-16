@@ -103,9 +103,6 @@
     io.observe(anchor);
   }
 
-  const steamClient = () =>
-    SE.global('SteamClient', (sc) => typeof sc?.Apps?.GetMyAchievementsForApp === 'function');
-
   /*
    * One pass of every step per frame. Parts ask for one with schedule(); main.js sets what a
    * pass runs (setPass) and cancels a pending one when it runs a pass itself (cancelPass).
@@ -165,6 +162,6 @@
   Object.assign(ns, {
     isWide, cardPad, backdropClear, backdropOn, toggleMenu, heroArt,
     cancelPass, day, drop, formatTime, listed, own, ownClasses, parseCount, placePopup, routeApp, schedule,
-    setPass, sharedParent, srcOf, STEAM_ID_BASE, steamClient, when,
+    setPass, sharedParent, srcOf, STEAM_ID_BASE, when,
   });
 })(window.__se);

@@ -5,42 +5,13 @@
  * tags them; tier colors, initial and sparkles: client/shared/achievement-tiers.css). Tier by
  * global unlock rate: Legendary ≤ 5%, Epic ≤ 15%, Rare ≤ 35%, Uncommon ≤ 60%, Common above.
  * Steam's own rules are sp.css's; the overlay's Achievements window draws the same parts
- * (client/overlay/overlay-browser.css, overlay-achievements-window.css).
+ * (client/overlay/overlay-achievements-window.css). Steam's colour scales, switches and search field:
+ * client/shared/steam-design.css.
  */
 
-/*
- * Steam's design system reads colour scales and body text colours Steam sets on the window: set
- * again on the page, they lead to the theme's palette (as overlay-browser.css does for the overlay):
- * dull 1–5 grounds, 6–8 edges, 9–10 solid fills, 11–12 text; accent 1–8 its tints, 9–12 the accent.
- * greyneutral-4 is the page's ground and its art's fade.
- */
+/* The page's ground and its art's fade (the other scales: client/shared/steam-design.css) */
 .gioyPMOZttYFcnmgLnsWf {
-  --radius-sm: var(--se-radius-xs);
-  --radius-md: var(--se-radius-sm);
-  --radius-lg: var(--se-radius-md);
   --color-greyneutral-4: var(--se-bg);
-  --color-dull-1: var(--se-bg);
-  --color-dull-2: var(--se-surface);
-  --color-dull-3: var(--se-surface-2);
-  --color-dull-4: var(--se-hover);
-  --color-dull-5: var(--se-selected);
-  --color-dull-6: var(--se-white-07);
-  --color-dull-7: var(--se-white-10);
-  --color-dull-8: var(--se-white-14);
-  --color-dull-9: var(--se-selected);
-  --color-dull-10: color-mix(in srgb, var(--se-selected), #fff 8%);
-  --color-dull-11: var(--se-text-muted);
-  --color-dull-12: var(--se-text-strong);
-  --color-accent-9: var(--se-accent);
-  --color-accent-10: var(--se-accent-hover);
-  --color-accent-11: var(--se-accent);
-  --color-accent-12: var(--se-accent-hover);
-  --color-text-body-title: var(--se-text-strong);
-  --color-text-body-subtitle: var(--se-text);
-  --color-text-body-body: var(--se-text);
-  --color-text-body-description: var(--se-text-muted);
-  --color-text-body-note: var(--se-text-faint);
-  --color-rare: var(--se-gold);
 }
 
 /* The page's panel (AchievementsPage _3wZikWk…), with div to outrank Steam's 4px corner
@@ -375,95 +346,6 @@
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
   background: var(--se-hover);
-}
-
-/*
- * Its switches (Toggle Root _3i_h6xY…, Track wCPKWvw…, Handle _14qr0P2…; aria-checked on it or
- * around it, as sp.css reads it): the theme's switch, as the overlay's window draws Steam's
- * (overlay-browser.css)
- */
-.gioyPMOZttYFcnmgLnsWf ._3i_h6xYLxqWT-wquwrB4P8 {
-  --track-width: var(--se-switch-w);
-  --track-height: var(--se-switch-h);
-  --toggle-transition: transform var(--se-dur) var(--se-ease), background-color var(--se-dur) var(--se-ease);
-}
-
-.gioyPMOZttYFcnmgLnsWf ._3i_h6xYLxqWT-wquwrB4P8:is(:hover, :focus) {
-  outline: none;
-}
-
-.gioyPMOZttYFcnmgLnsWf ._3i_h6xYLxqWT-wquwrB4P8:focus-visible {
-  outline: var(--se-focus-outline);
-  outline-offset: var(--se-focus-offset);
-}
-
-.gioyPMOZttYFcnmgLnsWf ._3i_h6xYLxqWT-wquwrB4P8 .wCPKWvwCOuo-4mHzhEcBW {
-  background: var(--se-field);
-  box-shadow: var(--se-edge);
-}
-
-.gioyPMOZttYFcnmgLnsWf ._3i_h6xYLxqWT-wquwrB4P8 .wCPKWvwCOuo-4mHzhEcBW::before {
-  background: var(--se-accent);
-  transition: transform var(--se-dur) var(--se-ease);
-}
-
-.gioyPMOZttYFcnmgLnsWf ._3i_h6xYLxqWT-wquwrB4P8 ._14qr0P2xMoRiEbcekixcZh {
-  position: relative;
-  width: var(--se-switch-knob);
-  height: var(--se-switch-knob);
-  margin: calc((var(--se-switch-h) - var(--se-switch-knob)) / 2);
-  background: var(--se-text-muted);
-}
-
-.gioyPMOZttYFcnmgLnsWf [aria-checked="true"] ._3i_h6xYLxqWT-wquwrB4P8 ._14qr0P2xMoRiEbcekixcZh,
-.gioyPMOZttYFcnmgLnsWf ._3i_h6xYLxqWT-wquwrB4P8[aria-checked="true"] ._14qr0P2xMoRiEbcekixcZh {
-  background: var(--se-bg-ink);
-  transform: translateX(calc(var(--se-switch-w) - var(--se-switch-h)));
-}
-
-/* Search: the theme's search field (--se-search-*), its magnifier at the start. Variant-inset
-   _2Z-Zr4U…, its icon slot _1SbormT…, TextEntry _1vE-LsK… */
-.gioyPMOZttYFcnmgLnsWf ._2gL71Yq-HzVI9oOGyWu3jH._2Z-Zr4UW8-jHrU5olM_rpn {
-  gap: var(--se-search-gap);
-  box-sizing: border-box;
-  height: var(--se-search-h);
-  padding: 0 var(--se-search-pad);
-  border: 0;
-  border-radius: var(--se-search-radius);
-  background: var(--se-search-bg);
-  box-shadow: var(--se-search-edge);
-}
-
-.gioyPMOZttYFcnmgLnsWf ._2gL71Yq-HzVI9oOGyWu3jH._2Z-Zr4UW8-jHrU5olM_rpn:hover {
-  box-shadow: var(--se-search-edge-hover);
-}
-
-.gioyPMOZttYFcnmgLnsWf ._2gL71Yq-HzVI9oOGyWu3jH._2Z-Zr4UW8-jHrU5olM_rpn:focus-within {
-  box-shadow: var(--se-search-edge-focus);
-}
-
-.gioyPMOZttYFcnmgLnsWf ._2Z-Zr4UW8-jHrU5olM_rpn ._1SbormTNbavQKl4LhoMRr7 {
-  order: -1;
-  padding: 0;
-}
-
-.gioyPMOZttYFcnmgLnsWf ._2Z-Zr4UW8-jHrU5olM_rpn ._1SbormTNbavQKl4LhoMRr7 > svg {
-  display: none;
-}
-
-.gioyPMOZttYFcnmgLnsWf ._2Z-Zr4UW8-jHrU5olM_rpn ._1SbormTNbavQKl4LhoMRr7::before {
-  content: "";
-  width: var(--se-search-icon-size);
-  height: var(--se-search-icon-size);
-  background: var(--se-search-icon-color);
-  -webkit-mask: var(--se-icon-search) center / contain no-repeat;
-  mask: var(--se-icon-search) center / contain no-repeat;
-}
-
-.gioyPMOZttYFcnmgLnsWf ._2Z-Zr4UW8-jHrU5olM_rpn input._1vE-LsK6l_D_5yjbywZV1p {
-  --color-placeholder-text: var(--se-search-placeholder);
-  color: var(--se-search-text);
-  font: var(--se-search-font);
 }
 
 /* Section labels: Pinned (PinnedSection's own) and Unlocked, Locked (the table's, in a row box

@@ -140,10 +140,7 @@
 
     /* ---------- What Steam has ---------- */
 
-    const load = async (appid) => {
-      const answer = await client().Apps.GetMyAchievementsForApp(String(appid));
-      return answer?.result === 1 ? answer.data?.rgAchievements || [] : [];
-    };
+    const load = async (appid) => (await SE.rarity.mine(appid)) || [];
     const ofPlayer = (appid, steamid) =>
       SE.steamService('GetUserAchievements', 'CPlayer_GetUserAchievements_Request', (ask) => {
         ask.set_appid(appid);
@@ -167,15 +164,11 @@
         })),
         kept(`achievement sets ${appid}`, 600, () => ofPlayer(appid, selfId())),
       ]);
-      if (!all.achievements?.length) return null;
-      const sets = new Map([[0, { id: 0, order: -1, name: t('Base game') }]]);
-      for (const one of all.groups || []) {
-        const id = one.groupid || 0;
-        if (id) sets.set(id, { id, order: one.order || 0, name: one.localized_name || '', dlc: !!one.dlcappid, archived: !!one.archived });
-      }
+      const named = SE.rarity.sets(all);
+      if (!named) return null;
       const open = new Set((mine.groups || []).filter((one) => one.is_achievable).map((one) => one.groupid || 0));
       return new Map(all.achievements.map((one) => {
-        const set = sets.get(one.groupid || 0) || sets.get(0);
+        const set = named.get(one.internal_name);
         return [one.internal_name, {
           key: one.internal_key || 0,
           set,

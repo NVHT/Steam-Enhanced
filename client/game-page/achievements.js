@@ -6,7 +6,7 @@
 ((SE) => {
   const ns = window.__seGamePageParts;
   if (!ns) return;
-  const { day, drop, listed, own, parseCount, placePopup, routeApp, schedule, steamClient, when } = ns;
+  const { day, drop, listed, own, parseCount, placePopup, routeApp, schedule, when } = ns;
   const { live } = ns;
 
   const { C, esc, fromProps, mark, cssVar: setVar, unmark } = SE;
@@ -298,13 +298,10 @@
   const ASK_AGAIN_MS = 30000;
   const ownRun = (live.achRun = {}); // gone with destroy() (main.js), or this file run again
   const alive = () => live.achRun === ownRun;
-  async function askAchievements(sc, appid) {
+  async function askAchievements(appid) {
     for (let i = 0; ; i++) {
-      try {
-        let r = await sc.Apps.GetMyAchievementsForApp(String(appid));
-        if (typeof r === 'string') r = JSON.parse(r);
-        if (r?.result === 1 && Array.isArray(r.data?.rgAchievements)) return r.data.rgAchievements;
-      } catch { /* refused, or an answer that isn't JSON: asked again below */ }
+      const list = await SE.rarity.mine(appid); // null: refused, asked again below
+      if (list) return list;
       if (i >= RETRY_MS.length || !alive()) return null;
       await new Promise((resolve) => setTimeout(resolve, RETRY_MS[i]));
     }
@@ -312,8 +309,7 @@
 
   function achData(appid, key) {
     if (SE.isShortcut(SE.run(() => SE.appStore().GetAppOverviewByAppID(appid)))) return ownAchData(appid, key);
-    const sc = steamClient();
-    if (!appid || !sc) return null;
+    if (!appid) return null;
     const had = asked.get(appid);
     const failed = had && !had.data && !had.waiting && performance.now() - had.at > ASK_AGAIN_MS;
     if (had && had.key === key && !failed) return had.data;
@@ -322,7 +318,7 @@
     asked.set(appid, entry);
     if (asked.size > ASKED_MAX) asked.delete(asked.keys().next().value);
 
-    askAchievements(sc, appid).then((all) => {
+    askAchievements(appid).then((all) => {
       if (!alive()) return;
       if (all) entry.data = digest(all);
       entry.waiting = false;

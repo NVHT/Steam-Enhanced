@@ -215,7 +215,7 @@
     ['desktop', 'compat/steam-size-on-disk/', ['size-on-disk.css', 'size-on-disk.js']],
     ['main', 'compat/playercount-badge/', ['playercount-badge.css']],
     ['main', 'compat/protondb-library-badges/', ['protondb-library-badges.css']],
-    ['tiers', 'client/shared/', ['achievement-tiers.css']],
+    ['tiers', 'client/shared/', ['steam-design.css', 'achievement-tiers.css']], // steam-design.css: for the Achievements page and Steam's overlay windows (overlay-browser.js)
     ['overlay', 'client/shared/', ['achievement-tip.css']], // for Steam's Achievements window (overlay-browser.js)
     ['desktop', 'compat/achievement-manager/', ['achievement-manager.css', 'achievement-manager.js']],
     ['desktop', 'compat/steamgriddb/', ['steamgriddb.css', 'steamgriddb-browser.css', 'steamgriddb.js']],
