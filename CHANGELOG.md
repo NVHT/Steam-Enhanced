@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.8.7**](#v1-8-7) | Dec 16, 2026 | New colour presets and a Play colour, the hub on Workshop pages, a drawing for every Steam toast |
 | [**1.8.6**](#v1-8-6) | Dec 15, 2026 | Profiles at the page width with their art lined up, Vivid presets, Store demos |
 | [**1.8.5**](#v1-8-5) | Dec 15, 2026 | Toasts that build in like the mark, the Achievements page in the theme's look, overlay cards on pages |
 | [**1.8.4**](#v1-8-4) | Dec 14, 2026 | The in-game overlay redesigned, a Developer tab that shows its errors |
@@ -72,11 +73,42 @@
 
 <br>
 
+<a name="v1-8-7"></a>
+
+## 1.8.7 · Dec 16, 2026
+
+> Colours redrawn, five presets to a mood plus a Systems group, and a Play colour that turns every Play button to your accent. A game's Workshop gets the hub's header card, Steam's own toasts each get a drawing of their own, and the review dialog takes the theme's look.
+
+**Client**
+- **Colours**: the presets are redrawn, five to a mood, each with an accent of its own, plus a Systems group; Custom sits beside Enhanced and can set Play's colour too.
+- **Play colour**: Green, or Accent: every Play button in your accent, with Install turning grey beside it.
+- **Toasts**: Steam's own notices each get a drawing: updates, sign-in, Remote Play, badges and rewards, events, Replay. Friends without a profile background get one for their kind of toast.
+- **Review dialog**: Yes and No as the theme's segmented control, and Visibility as the theme's picker.
+- **Controller Layout**: its window in the theme's grounds, title bar and cards, blurred with the other dialogs.
+
+**Library**
+- **Achievements page**: Steam's colours, switches and search field drawn as in the overlay's Achievements window, from one place.
+
+**Community**
+- **Workshop**: a game's Workshop shows the hub's header card with the Workshop's pitch in it, and its shelves, lists and filters in the theme's look.
+- **Hub**: Store Page keeps the accent when an extension adds buttons before it, and the toolbar spans the page.
+- **Discussions**: the post menu is the theme's popup panel; awards and names sit level.
+
+**Fixes and polish**
+- **Install and Play**: Install, Update and Resume, and Play in your accent, are deep enough for white text to read on every preset.
+- **Review dialog**: Escape closes the Visibility list, not the dialog with your review in it.
+- **Store game page**: a few rules that slowed the page as it loaded are gone.
+
+**Under the hood**
+- **Achievements**: one way to read your achievements and their sets, everywhere the theme shows them.
+
+<br>
+
 <a name="v1-8-6"></a>
 
-## 1.8.6 · Dec 15, 2026
-
-> Community profiles keep Steam's layout at the page width: showcases stay where their art meets the background, the side column and comments sit beside them, and every block is a see-through card over the art. Six Vivid colour presets, and Store pages that show demos as they should.
+<details>
+<summary><b>1.8.6</b> · Dec 15, 2026 · Community profiles keep Steam's layout at the page width: showcases stay where their art meets the background, the side column and comments sit beside them, and every block is a see-through card over the art. Six Vivid colour presets, and Store pages that show demos as they should.</summary>
+<br>
 
 **Community**
 - **Profiles**: Steam's own layout, filled out to the page width. The showcases keep Steam's place, so showcase art cut to meet the background lines up, full-width backgrounds included; the side column and the comments move out beside them, and the header, columns and showcases are see-through cards.
@@ -93,6 +125,8 @@
 
 **Fixes and polish**
 - **Store country**: the wishlist sale count and the overlay's DLC card use your country's prices.
+
+</details>
 
 <br>
 
