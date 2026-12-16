@@ -11,6 +11,7 @@
   const { t } = SE;
 
   const TARGET = 4;
+  const MANY = 'data-se-ev-many';
   const KIND_BY_TYPE = {
     10: t('Release'),
     11: t('Release'),
@@ -71,6 +72,7 @@
     let dead = false;
     let asked = false;
     let events = [];
+    let manyGrid = null; // the grid marked MANY
     const dateOf = (ev) => (ev.rtime32_start_time ? shortDay(new Date(ev.rtime32_start_time * 1000)) : '');
 
     // Steam's tile: the summary's kind, and the row of kind and date (one still to come has no span)
@@ -88,6 +90,7 @@
 
     $.add(() => {
       dead = true;
+      manyGrid?.removeAttribute(MANY);
       for (const node of added) node.remove();
       for (const node of document.querySelectorAll('[data-se-ev-label]')) node.removeAttribute('data-se-ev-label');
       added.length = 0;
@@ -96,6 +99,11 @@
     const pass = async () => {
       const grid = document.querySelector('[data-featuretarget="events-row"] .early_access_announcements h2 + div');
       if (!grid) return;
+      // Three tiles or more take smaller words (events.css): a mark, as a :has() on the grid
+      // restyled the page per insertion
+      const many = grid.childElementCount >= 3;
+      if (grid.hasAttribute(MANY) !== many) grid.toggleAttribute(MANY, many);
+      manyGrid = grid;
       const existing = [...grid.querySelectorAll('a.OtherEvents_EventCtn')];
       if (!existing.length) return;
       existing.filter((tile) => !tile.closest('[data-se-extra-event]')).forEach(label);

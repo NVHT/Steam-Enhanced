@@ -481,10 +481,13 @@ html.se-app-hero-on #broadcast[data-se-viewer] .viewer_links a::after {
 html.se-app-hero-on #broadcast[data-se-viewer] .viewer_links > .ZfSk6AxA-Tw-:not(:has(> .SVGIcon_ChatBubble)) {
   order: 1;
   --se-link-icon: var(--se-icon-share);
+  --se-link-label: var(--se-t-share, "Share");
 }
 
-html.se-app-hero-on #broadcast[data-se-viewer] .viewer_links > .ZfSk6AxA-Tw-:not(:has(> .SVGIcon_ChatBubble)) a::after {
-  content: var(--se-t-share, "Share");
+/* The words set on the button above, not by a :has() over the link: that one restyled the page
+   on every insertion */
+html.se-app-hero-on #broadcast[data-se-viewer] .viewer_links > .ZfSk6AxA-Tw- a::after {
+  content: var(--se-link-label);
 }
 
 html.se-app-hero-on #broadcast[data-se-viewer] .viewer_links > .tool-tip-source:has(> .HbhpxnAX2Kk-) {
@@ -499,10 +502,7 @@ html.se-app-hero-on #broadcast[data-se-viewer] .viewer_links .HbhpxnAX2Kk-::afte
 html.se-app-hero-on #broadcast[data-se-viewer] .viewer_links > .ZfSk6AxA-Tw-:has(> .SVGIcon_ChatBubble) {
   order: 3;
   --se-link-icon: var(--se-icon-bubble);
-}
-
-html.se-app-hero-on #broadcast[data-se-viewer] .viewer_links > .ZfSk6AxA-Tw-:has(> .SVGIcon_ChatBubble) a::after {
-  content: var(--se-t-chat, "Chat");
+  --se-link-label: var(--se-t-chat, "Chat");
 }
 
 /* Chat shown: its button on */

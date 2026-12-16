@@ -20,6 +20,7 @@
   const SECTION = '#gameAreaDLCSection';
   const CARD = 'data-se-dlc-card';
   const ROW = 'a.game_area_dlc_row';
+  const SECONDARY = 'data-se-secondary';
 
   web.define(async (dom) => {
     const { el } = dom;
@@ -32,6 +33,7 @@
     const arts = new Map(); // row → its art
     const priced = new Set(); // prices tagged as the store's chip
     const moved = []; // [label, parent, next sibling] Augmented Steam put each checkbox at
+    let addSelected = null; // Augmented Steam's Add selected link, while marked
 
     const flagOf = (row) => (row.classList.contains('ds_owned') ? 'owned' : row.classList.contains('ds_wishlist') ? 'wishlist' : null);
 
@@ -85,6 +87,15 @@
         moved.push([panel, panel.parentElement, panel.nextSibling]);
         table.append(panel);
       }
+      // Add selected: the secondary button (shared/purchase.css) while Add all shows, so that's
+      // the card's one filled one; while Steam hides Add all (a long list, until See All), Add
+      // selected stays filled. A mark, not CSS :has(): that one restyled the page per insertion.
+      const add = section.querySelector('#es_selected_btn .btn_addtocart > a');
+      const all = section.querySelector('#dlc_purchase_action');
+      const quiet = !!all && !/none/.test(all.getAttribute('style') || '');
+      if (add !== addSelected) addSelected?.removeAttribute(SECONDARY);
+      addSelected = add;
+      if (add && add.hasAttribute(SECONDARY) !== quiet) add.toggleAttribute(SECONDARY, quiet);
       for (const row of section.querySelectorAll(ROW)) syncRow(row);
       for (const [row, art] of arts) {
         if (!row.isConnected) {
@@ -98,6 +109,7 @@
     $.observe(pass, { filter: (record) => !!record.target.closest?.(SECTION) && !record.target.closest('.se-dlc-art') });
     $.add(() => {
       section.removeAttribute(CARD);
+      addSelected?.removeAttribute(SECONDARY);
       for (const price of section.querySelectorAll('[data-se-dlc-words]')) price.removeAttribute('data-se-dlc-words');
       for (const price of priced) dom.untagPrice(price);
       priced.clear();

@@ -219,8 +219,10 @@ html.se-store-app #game_area_purchase[data-se-buy-card] .game_area_purchase_game
   grid-auto-flow: row dense;
 }
 
-/* Its lines across both columns; its bar in the second, ending where every other row's does. */
-html.se-store-app #game_area_purchase[data-se-buy-card] .game_area_purchase_game:has(> .game_purchase_action > .game_purchase_action_bg ~ .game_purchase_action_bg) > * {
+/* Its lines across both columns; its bar in the second, ending where every other row's does. The
+   lines told as the bar's siblings: a :has() on the box over `> *` restyled the page per insertion. */
+html.se-store-app #game_area_purchase[data-se-buy-card] .game_area_purchase_game > .game_purchase_action:has(> .game_purchase_action_bg ~ .game_purchase_action_bg) ~ *,
+html.se-store-app #game_area_purchase[data-se-buy-card] .game_area_purchase_game > :has(~ .game_purchase_action > .game_purchase_action_bg ~ .game_purchase_action_bg) {
   grid-column: 1 / -1;
 }
 

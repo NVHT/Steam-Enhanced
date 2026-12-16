@@ -339,19 +339,6 @@ html.se-store-app #gameAreaDLCSection[data-se-dlc-card] #dlc_purchase_action {
   margin-inline-start: var(--se-space-2) !important; /* the gap after Add selected, only while shown */
 }
 
-/* Add selected: the secondary button while Add all shows, so that's the card's one filled one;
-   while Steam hides Add all (a long list, until See All), Add selected stays filled. */
-html.se-store-app:not(#se-none) #gameAreaDLCSection[data-se-dlc-card]:has(#dlc_purchase_action:not([style*="none"])) #es_selected_btn .btn_addtocart > a {
-  background: var(--se-btn-bg);
-  box-shadow: var(--se-btn-edge);
-  color: var(--se-btn-color);
-}
-
-html.se-store-app:not(#se-none) #gameAreaDLCSection[data-se-dlc-card]:has(#dlc_purchase_action:not([style*="none"])) #es_selected_btn .btn_addtocart > a:hover {
-  background: var(--se-btn-bg-hover);
-  color: var(--se-btn-color-hover);
-}
-
 /* ---------- More than Steam shows at first ----------
  * Steam's pager (#dlc_footer: "Showing 1 – 5 of 196", then See All, which hides the pager, shows
  * #game_area_dlc_expanded's rows and fades in Add all): in the foot's first column, See All as a

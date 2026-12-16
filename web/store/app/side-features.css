@@ -95,7 +95,11 @@ html.se-store-app #category_block > div:not(.game_area_features_list_ctn) > div 
   background: none;
 }
 
-html.se-store-app #category_block > div:not(.game_area_features_list_ctn) > div > div:not(:first-child):has(> div > svg) > div {
+/* Its icon box and label band, told from each other's svg: a :has() on the row over `> div`
+   restyled the page per insertion. */
+html.se-store-app #category_block > div:not(.game_area_features_list_ctn) > div > div:not(:first-child) > div:has(> svg),
+html.se-store-app #category_block > div:not(.game_area_features_list_ctn) > div > div:not(:first-child) > div:has(> svg) ~ div,
+html.se-store-app #category_block > div:not(.game_area_features_list_ctn) > div > div:not(:first-child) > div:has(~ div > svg) {
   height: auto;
   background: none;
   color: var(--se-text-muted);
