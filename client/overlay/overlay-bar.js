@@ -81,7 +81,7 @@
     return { node, label };
   };
 
-  // part: its choice in the In the bar setting (settings-schema.js overlay-bar-parts), which hides it
+  // part: its choice in the In the bar setting (settings-schema-areas.js overlay-bar-parts), which hides it
   const stat = (label, part) => {
     const node = el('div', 'se-ov-stat');
     node.dataset.seOvPart = part;

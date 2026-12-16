@@ -85,7 +85,8 @@
   --se-danger-btn-fg: var(--se-danger-text);
   --se-danger-btn-bg-hover: var(--se-stop);
   --se-danger-btn-fg-hover: var(--se-text-strong);
-  --se-play: #388620; /* 4.6:1 under white text (AA) */
+  --se-play: #388620; /* 4.6:1 under white text (AA); a palette token too (Colours' Custom) */
+  --se-play-ink: var(--se-running); /* Play's colour as an icon on a dark ground (Play button, Tint) */
 
   /* Store item flags: on wishlist, in library, in cart; pre-purchase pill; live broadcast */
   --se-wish: #ff8fb8;

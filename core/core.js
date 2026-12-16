@@ -188,7 +188,7 @@
   }
 
   /*
-   * Web pages › Sites (client/shared/settings/settings-schema.js): a Store or Community page whose
+   * Web pages › Sites (client/shared/settings/settings-schema-areas.js): a Store or Community page whose
    * group is off (Front page, Game pages…: the site loader's `groups`, known once it has loaded),
    * or Support turned off, is left as Steam draws it, the theme out of the page
    * entirely but for options/web/restyle-off.css, which gives Steam's font back (core/font.css

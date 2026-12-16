@@ -35,7 +35,7 @@
 /* The icon in its state's colour (grey states keep their white) */
 ._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone="play"] .se-pb-icon,
 .se-hs-play[data-se-pb-tone="play"] .se-pb-icon {
-  color: var(--se-running);
+  color: var(--se-play-ink);
 }
 
 ._1FnJ6dPuknQFQ2RTpKTI16[data-se-pb-tone="install"] .se-pb-icon,

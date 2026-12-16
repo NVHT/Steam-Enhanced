@@ -33,64 +33,63 @@
     ['faint', '--se-text-faint', t('Faint'), t('Text')],
     ['accent', '--se-color-accent', t('Accent'), t('Accent')],
     ['onAccent', '--se-on-accent', t('On the accent'), t('Accent')],
+    ['play', '--se-play', t('Play'), t('Accent')],
   ].map(([key, token, label, group]) => ({ key, token, label, group }));
 
-  // Text colours and what they sit on, for the editor's contrast marks (WCAG AA, 4.5:1)
-  const READ_ON = { strong: 'selected', text: 'surface2', dim: 'surface2', muted: 'selected', faint: 'surface2', onAccent: 'accent' };
+  // Text colours and what they sit on, for the editor's contrast marks (WCAG AA, 4.5:1); Play is a
+  // ground under white words
+  const READ_ON = { strong: 'selected', text: 'surface2', dim: 'surface2', muted: 'selected', faint: 'surface2', onAccent: 'accent', play: 'strong' };
 
   const LINES = { hairline: 'rgba(255, 255, 255, .06)', divider: 'rgba(255, 255, 255, .08)' };
   /*
-   * The presets: Enhanced is tokens.css's own values; each other preset sets every token. A
-   * preset's `group` is the mood the settings window files it under (Neutral, Cool, Warm, Vivid).
+   * The presets: Enhanced is tokens.css's own values; each other preset sets every token but Play
+   * (tokens.css's green: only Custom sets its own). A
+   * preset's `group` is the mood the settings window files it under (Neutral, Cool, Warm, Vivid,
+   * Systems; Enhanced alone under Default, with Custom). Five a group, each with an accent hue of
+   * its own; Systems keep their design systems' own colours.
    */
   const PRESETS = [
     {
-      v: 'enhanced', label: t('Enhanced'), group: t('Neutral'), colors: {
+      v: 'enhanced', label: t('Enhanced'), group: t('Default'), colors: {
         bg: '#171a20', sidebar: '#1d2128', surface: '#1f242b', surface2: '#262c35', field: '#15181d', ink: '#0f1115',
         hover: '#2c3440', selected: '#33404f', track: '#3a424d', border: '#4a525e', ...LINES,
         strong: '#ffffff', text: '#e6e8eb', dim: '#b8c0c8', muted: '#a2acb7', faint: '#8994a2', accent: '#7cc4ff', onAccent: '#0f1115',
+        play: '#388620',
       },
     },
     {
-      v: 'graphite', label: t('Graphite'), group: t('Neutral'), colors: {
-        bg: '#1c1c1c', sidebar: '#202020', surface: '#262626', surface2: '#2e2e2e', field: '#161616', ink: '#0e0e0e',
-        hover: '#333333', selected: '#3b3b3b', track: '#444444', border: '#555555', ...LINES,
-        strong: '#ffffff', text: '#f3f3f3', dim: '#d6d6d6', muted: '#bdbdbd', faint: '#9a9a9a', accent: '#60cdff', onAccent: '#001a28',
+      v: 'void', label: t('Void'), group: t('Neutral'), colors: {
+        bg: '#000000', sidebar: '#000000', surface: '#0a0a0a', surface2: '#141414', field: '#000000', ink: '#000000',
+        hover: '#1c1c1c', selected: '#262626', track: '#303030', border: '#3d3d3d', ...LINES,
+        strong: '#ffffff', text: '#e6e6e6', dim: '#bababa', muted: '#929292', faint: '#7f7f7f', accent: '#ffffff', onAccent: '#000000',
       },
     },
     {
-      v: 'nebula', label: t('Nebula'), group: t('Cool'), colors: {
-        bg: '#0d0f1e', sidebar: '#12152b', surface: '#151833', surface2: '#1d2142', field: '#0a0c18', ink: '#07081a',
-        hover: '#232852', selected: '#2c315e', track: '#343a6b', border: '#454c80', ...LINES,
-        strong: '#ffffff', text: '#e8e9ff', dim: '#c3c6ee', muted: '#a9add6', faint: '#8b90bf', accent: '#a493ff', onAccent: '#120b33',
+      v: 'ash', label: t('Ash'), group: t('Neutral'), colors: {
+        bg: '#161718', sidebar: '#191b1c', surface: '#1e2021', surface2: '#26282a', field: '#111213', ink: '#0a0a0b',
+        hover: '#2e3033', selected: '#37393c', track: '#404447', border: '#505458', ...LINES,
+        strong: '#ffffff', text: '#e7e8ea', dim: '#c2c4c7', muted: '#b0b3b5', faint: '#989c9f', accent: '#b5c2cf', onAccent: '#121315',
       },
     },
     {
-      v: 'mono', label: t('Mono'), group: t('Neutral'), colors: {
-        bg: '#111111', sidebar: '#151515', surface: '#191919', surface2: '#212121', field: '#0c0c0c', ink: '#0a0a0a',
-        hover: '#282828', selected: '#303030', track: '#3a3a3a', border: '#4a4a4a', ...LINES,
-        strong: '#ffffff', text: '#e8e8e8', dim: '#c4c4c4', muted: '#a6a6a6', faint: '#8c8c8c', accent: '#ececec', onAccent: '#111111',
+      v: 'pewter', label: t('Pewter'), group: t('Neutral'), colors: {
+        bg: '#191b18', sidebar: '#1d1e1c', surface: '#222421', surface2: '#292c28', field: '#141514', ink: '#0c0d0c',
+        hover: '#323531', selected: '#3a3e3a', track: '#444943', border: '#545a53', ...LINES,
+        strong: '#ffffff', text: '#e7e9e7', dim: '#c3c6c2', muted: '#b1b5b0', faint: '#9a9e99', accent: '#a9c4a2', onAccent: '#111410',
       },
     },
     {
-      v: 'tonal', label: t('Tonal'), group: t('Cool'), colors: {
-        bg: '#141218', sidebar: '#19171d', surface: '#1d1b20', surface2: '#2b2930', field: '#0f0d13', ink: '#0d0b10',
-        hover: '#36333d', selected: '#4a4458', track: '#49454f', border: '#5b5763', ...LINES,
-        strong: '#ffffff', text: '#e6e0e9', dim: '#ddd7e0', muted: '#cac4d0', faint: '#a49eac', accent: '#d0bcff', onAccent: '#381e72',
+      v: 'smoke', label: t('Smoke'), group: t('Neutral'), colors: {
+        bg: '#171618', sidebar: '#1b191c', surface: '#201e21', surface2: '#28262a', field: '#121113', ink: '#0a0a0b',
+        hover: '#302e33', selected: '#39373c', track: '#444047', border: '#545058', ...LINES,
+        strong: '#ffffff', text: '#e8e7ea', dim: '#c4c2c7', muted: '#b3b0b5', faint: '#9c989f', accent: '#bba8d9', onAccent: '#131116',
       },
     },
     {
-      v: 'ember', label: t('Ember'), group: t('Warm'), colors: {
-        bg: '#1a1614', sidebar: '#1e1a18', surface: '#241f1c', surface2: '#2e2926', field: '#120f0e', ink: '#0a0908',
-        hover: '#37312d', selected: '#413b37', track: '#4d4742', border: '#625b56', ...LINES,
-        strong: '#ffffff', text: '#f2e6dc', dim: '#c9beb6', muted: '#b0a69f', faint: '#9a918a', accent: '#ffb366', onAccent: '#100d0c',
-      },
-    },
-    {
-      v: 'forest', label: t('Forest'), group: t('Warm'), colors: {
-        bg: '#121815', sidebar: '#161c19', surface: '#1a221e', surface2: '#242c28', field: '#0d110f', ink: '#070a08',
-        hover: '#2b3430', selected: '#353e39', track: '#414a45', border: '#545e59', ...LINES,
-        strong: '#ffffff', text: '#dcebe2', dim: '#b5c3bb', muted: '#9eaba4', faint: '#89968e', accent: '#7fd8a6', onAccent: '#0b0e0d',
+      v: 'clay', label: t('Clay'), group: t('Neutral'), colors: {
+        bg: '#181616', sidebar: '#1c1a1a', surface: '#211f1f', surface2: '#292626', field: '#131111', ink: '#0b0a0a',
+        hover: '#322f2f', selected: '#3c3737', track: '#464141', border: '#585151', ...LINES,
+        strong: '#ffffff', text: '#e9e7e7', dim: '#c6c2c2', muted: '#b5b0b0', faint: '#9e9999', accent: '#d1a3a0', onAccent: '#151010',
       },
     },
     {
@@ -101,6 +100,41 @@
       },
     },
     {
+      v: 'nebula', label: t('Nebula'), group: t('Cool'), colors: {
+        bg: '#0d0f1e', sidebar: '#12152b', surface: '#151833', surface2: '#1d2142', field: '#0a0c18', ink: '#07081a',
+        hover: '#232852', selected: '#2c315e', track: '#343a6b', border: '#454c80', ...LINES,
+        strong: '#ffffff', text: '#e8e9ff', dim: '#c3c6ee', muted: '#a9add6', faint: '#8b90bf', accent: '#a493ff', onAccent: '#120b33',
+      },
+    },
+    {
+      v: 'aurora', label: t('Aurora'), group: t('Cool'), colors: {
+        bg: '#10141e', sidebar: '#131723', surface: '#161b29', surface2: '#1c2233', field: '#0c0f17', ink: '#07090d',
+        hover: '#22293f', selected: '#28314b', track: '#2f3958', border: '#3b486d', ...LINES,
+        strong: '#ffffff', text: '#dfe4f1', dim: '#b4bcd4', muted: '#a1aac4', faint: '#8892af', accent: '#55f0bb', onAccent: '#091813',
+      },
+    },
+    {
+      v: 'storm', label: t('Storm'), group: t('Cool'), colors: {
+        bg: '#14191f', sidebar: '#171c23', surface: '#1c2129', surface2: '#222932', field: '#101418', ink: '#0a0c0f',
+        hover: '#29313d', selected: '#303a48', track: '#384454', border: '#455468', ...LINES,
+        strong: '#ffffff', text: '#e2e7ee', dim: '#bac3cf', muted: '#a7b1be', faint: '#8f99a8', accent: '#facc15', onAccent: '#191402',
+      },
+    },
+    {
+      v: 'coral', label: t('Coral'), group: t('Cool'), colors: {
+        bg: '#0f1420', sidebar: '#131927', surface: '#171e2e', surface2: '#20283a', field: '#0a0e17', ink: '#05070c',
+        hover: '#283146', selected: '#313b53', track: '#3c4762', border: '#515d79', ...LINES,
+        strong: '#ffffff', text: '#e3e8f4', dim: '#bcc3d2', muted: '#a6aec0', faint: '#9099ad', accent: '#ff8a65', onAccent: '#1a0c06',
+      },
+    },
+    {
+      v: 'ember', label: t('Ember'), group: t('Warm'), colors: {
+        bg: '#1a1614', sidebar: '#1e1a18', surface: '#241f1c', surface2: '#2e2926', field: '#120f0e', ink: '#0a0908',
+        hover: '#37312d', selected: '#413b37', track: '#4d4742', border: '#625b56', ...LINES,
+        strong: '#ffffff', text: '#f2e6dc', dim: '#c9beb6', muted: '#b0a69f', faint: '#9a918a', accent: '#ffb366', onAccent: '#100d0c',
+      },
+    },
+    {
       v: 'rosewood', label: t('Rosewood'), group: t('Warm'), colors: {
         bg: '#1a1316', sidebar: '#1f171a', surface: '#251b20', surface2: '#2f252a', field: '#120d0f', ink: '#0a0809',
         hover: '#372d32', selected: '#41363c', track: '#4e4247', border: '#62565b', ...LINES,
@@ -108,31 +142,24 @@
       },
     },
     {
-      v: 'slate', label: t('Slate'), group: t('Neutral'), colors: {
-        bg: '#1b1f24', sidebar: '#1e2328', surface: '#22272e', surface2: '#2b3038', field: '#131619', ink: '#0b0c0e',
-        hover: '#33383f', selected: '#3c4149', track: '#474d54', border: '#5a6067', ...LINES,
-        strong: '#ffffff', text: '#dde4ec', dim: '#b8bec6', muted: '#a8afb7', faint: '#9399a1', accent: '#8fb3d9', onAccent: '#101316',
+      v: 'olive', label: t('Olive'), group: t('Warm'), colors: {
+        bg: '#1a1b13', sidebar: '#1e1f16', surface: '#24251b', surface2: '#2d2e21', field: '#14150f', ink: '#0c0c09',
+        hover: '#373829', selected: '#414330', track: '#4d4e39', border: '#5f6247', ...LINES,
+        strong: '#ffffff', text: '#ecede3', dim: '#cbcdbc', muted: '#babca9', faint: '#a4a691', accent: '#bfca72', onAccent: '#13140b',
       },
     },
     {
-      v: 'midnight', label: t('Midnight'), group: t('Cool'), colors: {
-        bg: '#090c14', sidebar: '#0c1019', surface: '#10151f', surface2: '#1a1f2a', field: '#06080e', ink: '#040508',
-        hover: '#232832', selected: '#2d323d', track: '#393f4a', border: '#4e545f', ...LINES,
-        strong: '#ffffff', text: '#dfe6f5', dim: '#b6bcca', muted: '#959ca9', faint: '#828894', accent: '#4d9fff', onAccent: '#05070c',
+      v: 'mulberry', label: t('Mulberry'), group: t('Warm'), colors: {
+        bg: '#1a1416', sidebar: '#1f171a', surface: '#241b1e', surface2: '#2d2226', field: '#140f11', ink: '#0c090a',
+        hover: '#372a2e', selected: '#413137', track: '#4d3a40', border: '#604850', ...LINES,
+        strong: '#ffffff', text: '#ece4e7', dim: '#ccbdc2', muted: '#bbaab0', faint: '#a59399', accent: '#c77dff', onAccent: '#140d1a',
       },
     },
     {
-      v: 'sand', label: t('Sand'), group: t('Warm'), colors: {
-        bg: '#1c1a17', sidebar: '#201e1b', surface: '#26231f', surface2: '#302d29', field: '#141210', ink: '#0b0a09',
-        hover: '#383530', selected: '#423f3a', track: '#4e4a45', border: '#625e58', ...LINES,
-        strong: '#ffffff', text: '#eee8de', dim: '#c6c1b8', muted: '#b1aca4', faint: '#9a958e', accent: '#e6c07b', onAccent: '#11100e',
-      },
-    },
-    {
-      v: 'void', label: t('Void'), group: t('Neutral'), colors: {
-        bg: '#000000', sidebar: '#000000', surface: '#0a0a0a', surface2: '#141414', field: '#000000', ink: '#000000',
-        hover: '#1c1c1c', selected: '#262626', track: '#303030', border: '#3d3d3d', ...LINES,
-        strong: '#ffffff', text: '#e6e6e6', dim: '#bababa', muted: '#929292', faint: '#7f7f7f', accent: '#ffffff', onAccent: '#000000',
+      v: 'linen', label: t('Linen'), group: t('Warm'), colors: {
+        bg: '#1a1714', sidebar: '#1f1b17', surface: '#24211b', surface2: '#2d2822', field: '#14120f', ink: '#0c0a09',
+        hover: '#37322a', selected: '#413b31', track: '#4d453a', border: '#605648', ...LINES,
+        strong: '#ffffff', text: '#ece9e4', dim: '#ccc6bd', muted: '#bbb4aa', faint: '#a59d93', accent: '#f0e0c0', onAccent: '#181613',
       },
     },
     {
@@ -157,24 +184,53 @@
       },
     },
     {
-      v: 'coral', label: t('Coral'), group: t('Vivid'), colors: {
-        bg: '#0f1420', sidebar: '#131927', surface: '#171e2e', surface2: '#20283a', field: '#0a0e17', ink: '#05070c',
-        hover: '#283146', selected: '#313b53', track: '#3c4762', border: '#515d79', ...LINES,
-        strong: '#ffffff', text: '#e3e8f4', dim: '#bcc3d2', muted: '#a6aec0', faint: '#9099ad', accent: '#ff8a65', onAccent: '#1a0c06',
+      v: 'cobalt', label: t('Cobalt'), group: t('Vivid'), colors: {
+        bg: '#0c1120', sidebar: '#0f1527', surface: '#131a2f', surface2: '#1b233b', field: '#080b16', ink: '#04060c',
+        hover: '#242e4a', selected: '#2d3858', track: '#384467', border: '#4c5a80', ...LINES,
+        strong: '#ffffff', text: '#e1e8fa', dim: '#b9c2d8', muted: '#a3adc5', faint: '#8d97af', accent: '#4f8dff', onAccent: '#030817',
       },
     },
     {
-      v: 'amber', label: t('Amber'), group: t('Vivid'), colors: {
-        bg: '#19160f', sidebar: '#1e1a12', surface: '#242016', surface2: '#2e291d', field: '#120f0a', ink: '#0a0805',
-        hover: '#373124', selected: '#423b2c', track: '#4f4636', border: '#655b49', ...LINES,
-        strong: '#ffffff', text: '#f4ecd8', dim: '#cdc5b1', muted: '#b8b09b', faint: '#a29a86', accent: '#ffc93c', onAccent: '#1a1404',
+      v: 'emerald', label: t('Emerald'), group: t('Vivid'), colors: {
+        bg: '#0d1712', sidebar: '#101c16', surface: '#14221b', surface2: '#1c2c24', field: '#09100c', ink: '#040805',
+        hover: '#24372d', selected: '#2d4237', track: '#384f43', border: '#4c6658', ...LINES,
+        strong: '#ffffff', text: '#ddf3e6', dim: '#b5cbbe', muted: '#9fb5a8', faint: '#899f92', accent: '#22e06a', onAccent: '#03160b',
+      },
+    },
+    // Systems: other design systems' dark palettes, their names kept as they are in every language
+    {
+      v: 'fluent', label: 'Fluent', group: t('Systems'), colors: {
+        bg: '#202020', sidebar: '#1c1c1c', surface: '#2b2b2b', surface2: '#323232', field: '#1d1d1d', ink: '#141414',
+        hover: '#3a3a3a', selected: '#404040', track: '#454545', border: '#5a5a5a', ...LINES,
+        strong: '#ffffff', text: '#f3f3f3', dim: '#d1d1d1', muted: '#c5c5c5', faint: '#9e9e9e', accent: '#60cdff', onAccent: '#000000',
       },
     },
     {
-      v: 'jade', label: t('Jade'), group: t('Vivid'), colors: {
-        bg: '#141616', sidebar: '#181b1b', surface: '#1d2020', surface2: '#262a2a', field: '#0e1010', ink: '#070808',
-        hover: '#2e3333', selected: '#373d3d', track: '#434a4a', border: '#58605f', ...LINES,
-        strong: '#ffffff', text: '#e4eeec', dim: '#bec8c6', muted: '#a8b2b0', faint: '#929c9a', accent: '#2dd4bf', onAccent: '#04201c',
+      v: 'metro', label: 'Metro', group: t('Systems'), colors: {
+        bg: '#000000', sidebar: '#0a0a0a', surface: '#141414', surface2: '#1f1f1f', field: '#000000', ink: '#000000',
+        hover: '#2b2b2b', selected: '#333333', track: '#3d3d3d', border: '#4d4d4d', ...LINES,
+        strong: '#ffffff', text: '#ffffff', dim: '#cccccc', muted: '#b3b3b3', faint: '#999999', accent: '#1ba1e2', onAccent: '#000000',
+      },
+    },
+    {
+      v: 'vgui2', label: 'VGUI2', group: t('Systems'), colors: {
+        bg: '#2e3529', sidebar: '#343b2e', surface: '#3a4233', surface2: '#3e4637', field: '#262c22', ink: '#1d211a',
+        hover: '#475240', selected: '#4b5843', track: '#5a6a50', border: '#6e7d63', ...LINES,
+        strong: '#ffffff', text: '#dee5d7', dim: '#cdd4c6', muted: '#c8d0c0', faint: '#a9b39e', accent: '#c4b550', onAccent: '#1d1b08',
+      },
+    },
+    {
+      v: 'apple', label: 'Apple Dark Mode', group: t('Systems'), colors: {
+        bg: '#1c1c1e', sidebar: '#232325', surface: '#2c2c2e', surface2: '#3a3a3c', field: '#161618', ink: '#0f0f10',
+        hover: '#48484a', selected: '#4e4e50', track: '#58585c', border: '#636366', ...LINES,
+        strong: '#ffffff', text: '#f5f5f7', dim: '#d1d1d6', muted: '#d1d1d6', faint: '#aeaeb2', accent: '#0a84ff', onAccent: '#000000',
+      },
+    },
+    {
+      v: 'material', label: 'Material 3', group: t('Systems'), colors: {
+        bg: '#141218', sidebar: '#19171d', surface: '#1d1b20', surface2: '#2b2930', field: '#0f0d13', ink: '#0d0b10',
+        hover: '#36333d', selected: '#4a4458', track: '#49454f', border: '#5b5763', ...LINES,
+        strong: '#ffffff', text: '#e6e0e9', dim: '#ddd7e0', muted: '#cac4d0', faint: '#a49eac', accent: '#d0bcff', onAccent: '#381e72',
       },
     },
   ];
@@ -185,7 +241,7 @@
     const out = {};
     for (const { key } of PALETTE_TOKENS) {
       const value = typeof colors?.[key] === 'string' ? colors[key].trim() : '';
-      out[key] = COLOUR.test(value) ? value.toLowerCase() : base[key];
+      out[key] = COLOUR.test(value) ? value.toLowerCase() : base[key] || PRESETS[0].colors[key];
     }
     return out;
   };

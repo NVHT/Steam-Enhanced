@@ -270,7 +270,7 @@
   const browser = window.__seOverlayCardsParts.browser(ns); // Steam's window, styled: no card
   const controller = window.__seOverlayCardsParts.controller(ns);
   const CARDS = [overview, achievements, notes, clock, guides, discussions, workshop, dlc, media, friends, controller, recording]; // the toolbar's order
-  // Each card's choice in the Cards setting (settings-schema.js overlay-cards): one turned off is Steam's window again
+  // Each card's choice in the Cards setting (settings-schema-areas.js overlay-cards): one turned off is Steam's window again
   const CARD_KEYS = new Map([
     [overview, 'overview'], [achievements, 'achievements'], [notes, 'notes'], [clock, 'clock'], [guides, 'guides'], [discussions, 'discussions'],
     [workshop, 'workshop'], [dlc, 'dlc'], [media, 'media'], [friends, 'friends'], [controller, 'controller'], [recording, 'recording'],

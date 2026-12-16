@@ -74,7 +74,7 @@
     ['all', 'core/', ['font.css', 'tokens.css', 'icons-nav.css', 'icons-ui.css', 'icons-ui-settings.css', 'icons-ui-text.css', 'motion.css', 'images.css', 'images.js', 'levels.css']],
     ['all', 'client/shared/', ['popups/popup-layer.css', 'search-field.css', 'segmented.css', 'window-blur.css']],
     // The theme's settings, kept in step in every window (their stylesheets: applyOptions below)
-    ['all', 'client/shared/', ['settings/settings-palette.js', 'settings/settings-schema.js', 'settings/settings.js']],
+    ['all', 'client/shared/', ['settings/settings-palette.js', 'settings/settings-schema.js', 'settings/settings-schema-look.js', 'settings/settings-schema-areas.js', 'settings/settings.js']],
     // Theme settings › Developer: Record in every window but menus and toasts, Debug mode in every
     // window, Steam developer mode and the report (main)
     ['content', 'core/', ['debug-record.js']],

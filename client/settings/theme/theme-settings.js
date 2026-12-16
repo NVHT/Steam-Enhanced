@@ -460,10 +460,10 @@
         tile.append(swatch, make('span', 'se-ts-palette-name', choice.label));
         return { tile, preset };
       });
-      // Presets in their groups' first-seen order, Custom after the last
+      // Presets in their groups' first-seen order, Custom beside the default (the first group)
       for (const { tile, preset } of tiles) if (preset) rowOf(preset.group || t('Other')).append(tile);
-      const last = [...groups.values()].pop() || rowOf(t('Other'));
-      for (const { tile, preset } of tiles) if (!preset) last.append(tile);
+      const first = [...groups.values()][0] || rowOf(t('Other'));
+      for (const { tile, preset } of tiles) if (!preset) first.append(tile);
       radios(box, t('Colours'), 'palette', tiles.map(({ tile }) => tile), (value) => pick(item, value));
       return box;
     };
