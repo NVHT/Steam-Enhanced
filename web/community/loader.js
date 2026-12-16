@@ -148,6 +148,7 @@
       { css: 'shared/ui-icons.css', on: ['ui'] },
       { css: 'shared/ui-tooltips.css', on: ['ui'] },
       { css: 'shared/ui-footer.css', on: ['ui'] },
+      { css: 'shared/ui-error.css', on: ['ui'] },
       { js: 'shared/compose.js', on: ['ui'] },
       { css: 'shared/small-header.css', on: ['inventory', 'activitySettings', 'editProfile', 'review', 'badges', 'achievements', 'trades'] },
       { css: 'dmca/page.css', js: 'dmca/page.js', on: ['dmca'] },

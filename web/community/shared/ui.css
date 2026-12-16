@@ -19,12 +19,13 @@
  *   - Tooltips: Steam's (.community_tooltip) and the title tooltips (shared/tips.js) in the
  *     theme's tooltip style.
  *   - Chips: the classic tabs and sort links of the pages that show them, one selector list.
+ *   - Error page: Steam's "Sorry!" box as one card.
  *
  * Classes are Steam's (SteamTracking: steamcommunity.com/public/css/skin_1/globalv2.css,
  * buttons.css, profilev2.css, forums.css). Tokens come from core/tokens.css.
  *
  * Continued, by section, in ui-comments.css, ui-friends.css, ui-icons.css, ui-tooltips.css,
- * ui-footer.css (same folder), listed after this file in web/community/loader.js: together
+ * ui-footer.css, ui-error.css (same folder), listed after this file in web/community/loader.js: together
  * they keep one file's order.
  */
 
