@@ -6,7 +6,9 @@
  * paletteCSS), so Custom's own Play colour waits while this is on.
  */
 :root:root:root {
-  --se-play: color-mix(in srgb, var(--se-accent) 62%, var(--se-bg-ink));
+  --se-play: color-mix(in srgb, var(--se-accent) 37%, var(--se-bg-ink));
+  /* tokens.css's face lifts toward a fixed lime: here toward the accent, as Install's does */
+  --se-play-fill: linear-gradient(180deg, color-mix(in srgb, var(--se-play) 72%, var(--se-accent) 28%), var(--se-play));
   --se-play-ink: var(--se-accent);
   --se-install: color-mix(in srgb, var(--se-text) 30%, var(--se-bg-ink));
   --se-install-fill: linear-gradient(180deg, color-mix(in srgb, var(--se-install) 80%, var(--se-accent) 20%), var(--se-install));

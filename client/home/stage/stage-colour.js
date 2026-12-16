@@ -24,7 +24,7 @@
     ['--se-accent-strong', 'color-mix(in srgb, var(--se-accent) 55%, transparent)'],
     ['--se-eyebrow-color', 'var(--se-accent)'],
     ['--se-focus-outline', '2px solid var(--se-accent)'],
-    ['--se-install', 'color-mix(in srgb, var(--se-accent) 62%, var(--se-bg-ink))'],
+    ['--se-install', 'color-mix(in srgb, var(--se-accent) 37%, var(--se-bg-ink))'],
     ['--se-install-fill', 'linear-gradient(180deg, color-mix(in srgb, var(--se-install) 72%, var(--se-accent) 28%), var(--se-install))'],
   ];
 

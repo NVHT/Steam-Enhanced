@@ -269,8 +269,9 @@
   --se-initials-weight: 700;
   --se-initials-spacing: .02em;
   --se-play-fill: linear-gradient(180deg, color-mix(in srgb, var(--se-play) 72%, #b6f07a 28%), var(--se-play)); /* Play button face */
-  /* Install (and Update, Resume) button face: Play's recipe in the accent, deepened so white reads */
-  --se-install: color-mix(in srgb, var(--se-accent) 62%, var(--se-bg-ink));
+  /* Install (and Update, Resume) button face: Play's recipe in the accent, deepened so white reads
+     (AA on every preset, a white accent too) */
+  --se-install: color-mix(in srgb, var(--se-accent) 37%, var(--se-bg-ink));
   --se-install-fill: linear-gradient(180deg, color-mix(in srgb, var(--se-install) 72%, var(--se-accent) 28%), var(--se-install));
   /* Hovered, every Play and Install button alike (the game page's lifts its own face the same way) */
   --se-play-fill-hover: linear-gradient(var(--se-white-10), var(--se-white-10)), var(--se-play-fill);

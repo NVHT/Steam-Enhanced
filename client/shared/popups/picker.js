@@ -267,6 +267,7 @@
     // The row menu closes itself; a rename or a delete question ends before the picker goes back
     if (pickMenu && !pickMenu.released) return;
     e.stopPropagation();
+    e.preventDefault(); // a modal <dialog> the picker opened in closes on Escape's default action
     if (pickEdit) paintPick();
     else backPick();
   }
