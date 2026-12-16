@@ -63,6 +63,12 @@
   }
 }
 
+/* A game's Workshop (Steam's new React page): its own header and the art layers behind it give
+   way to the hub's card (hub/workshop.js buildWorkshopHeader) */
+html.se-community-hub [data-se-hub-replaced] {
+  display: none;
+}
+
 /* ---------- Backdrop ---------- */
 
 html.se-community-hub .apphub_background {
@@ -185,7 +191,7 @@ html.se-community-hub .apphub_HeaderStandardTop {
 
 /* Everything else in the header (dividers, responsive copies, empty wrappers) */
 /* !important: another rule in this file sets display with !important */
-html.se-community-hub :is(.apphub_HomeHeaderContent, .apphub_HeaderTop, .apphub_HeaderBottom, .apphub_HeaderStandardTop) > :not(.apphub_HeaderTop, .apphub_HeaderBottom, .apphub_HeaderStandardTop, .apphub_OtherSiteInfo, .apphub_AppDetails, .apphub_AppName, .apphub_sectionTabs, .apphub_Stats, .apphub_recentFriendsArea) {
+html.se-community-hub :is(.apphub_HomeHeaderContent, .apphub_HeaderTop, .apphub_HeaderBottom, .apphub_HeaderStandardTop) > :not(.apphub_HeaderTop, .apphub_HeaderBottom, .apphub_HeaderStandardTop, .apphub_OtherSiteInfo, .apphub_AppDetails, .apphub_AppName, .apphub_sectionTabs, .apphub_Stats, .apphub_recentFriendsArea, .se-hub-pitch) {
   display: none !important;
 }
 
@@ -256,7 +262,8 @@ html.se-community-hub .apphub_AppName {
   white-space: normal;
 }
 
-/* Store Page and the other site links: pills, the first in the accent */
+/* Store Page and the other site links: pills, Store Page in the accent (by its link: extensions
+   put their own buttons first) */
 /* !important: Steam's own rules (apphub_gamepad.css) set display at equal or higher weight */
 html.se-community-hub .apphub_OtherSiteInfo {
   grid-area: site;
@@ -274,8 +281,7 @@ html.se-community-hub .apphub_OtherSiteInfo > * {
 
 /* !important: Steam's own rules (buttons.css) set color with !important; another rule in this file
    sets background with !important */
-html.se-community-hub:not(#se-none) .apphub_OtherSiteInfo > [class*="btn_"]:first-child,
-html.se-community-hub:not(#se-none) .apphub_OtherSiteInfo > [class*="btnv6_"]:first-child {
+html.se-community-hub:not(#se-none) .apphub_OtherSiteInfo > a[href*="store.steampowered.com/"] {
   background: var(--se-btn-primary-bg) !important;
   box-shadow: none;
   color: var(--se-btn-primary-color) !important;
@@ -283,8 +289,7 @@ html.se-community-hub:not(#se-none) .apphub_OtherSiteInfo > [class*="btnv6_"]:fi
 
 /* !important: Steam's own rules (buttons.css) set color with !important; another rule in this file
    sets background with !important */
-html.se-community-hub:not(#se-none) .apphub_OtherSiteInfo > [class*="btn_"]:first-child:hover,
-html.se-community-hub:not(#se-none) .apphub_OtherSiteInfo > [class*="btnv6_"]:first-child:hover {
+html.se-community-hub:not(#se-none) .apphub_OtherSiteInfo > a[href*="store.steampowered.com/"]:hover {
   background: var(--se-btn-primary-bg-hover) !important;
   color: var(--se-btn-primary-color) !important;
 }
@@ -558,11 +563,14 @@ html.se-community-hub a.apphub_more_friends_who_play:active {
 }
 
 /* Section tabs: a segmented control on glass, the current tab raised. The feed's sort chips
-   (.se-hub-sort, hub/page.js) are the same control */
+   (.se-hub-sort, hub/page.js), a game's Workshop menu and its list's sorts ([data-se-ws-menu],
+   [data-se-ws-sorts], hub/page.js, workshop/page.css) are the same control */
 /* !important: Steam's own rules (community_gamepad.css) set display, margin, padding at equal or
    higher weight; height, width can come inline from Steam's markup or scripts */
 html.se-community-hub .apphub_sectionTabs,
-html.se-community-hub .se-hub-sort {
+html.se-community-hub .se-hub-sort,
+html.se-community-hub [data-se-ws-menu],
+html.se-community-hub [data-se-ws-sorts] {
   grid-area: tabs;
   justify-self: start;
   display: flex !important;
@@ -585,7 +593,9 @@ html.se-community-hub .se-hub-sort {
    hover with a blue border-bottom); another rule in this file sets background, color with
    !important; display can come inline from Steam's markup or scripts */
 html.se-community-hub .apphub_sectionTab,
-html.se-community-hub .se-hub-sort__chip {
+html.se-community-hub .se-hub-sort__chip,
+html.se-community-hub [data-se-ws-menu] > :not([popover]),
+html.se-community-hub [data-se-ws-sorts] > * {
   display: inline-flex !important;
   align-items: center;
   float: none !important;
@@ -622,7 +632,9 @@ html.se-community-hub .apphub_sectionTab.admin {
 
 /* !important: another rule in this file sets color with !important */
 html.se-community-hub .apphub_sectionTab:hover,
-html.se-community-hub .se-hub-sort__chip:hover {
+html.se-community-hub .se-hub-sort__chip:hover,
+html.se-community-hub [data-se-ws-menu] > :not([popover]):hover,
+html.se-community-hub [data-se-ws-sorts] > :hover {
   color: var(--se-white) !important;
 }
 
@@ -630,7 +642,9 @@ html.se-community-hub .se-hub-sort__chip:hover {
    background, color at equal or higher weight; the theme's shared rules (web/community/shared/ui.css)
    set background, color with !important */
 html.se-community-hub .apphub_sectionTab.active,
-html.se-community-hub .se-hub-sort__chip[aria-pressed="true"] {
+html.se-community-hub .se-hub-sort__chip[aria-pressed="true"],
+html.se-community-hub [data-se-ws-menu] > .PaiSGO8eD8Y- /* Steam's current item: no stable mark */,
+html.se-community-hub [data-se-ws-sorts] > .GL-WxjUbwGc- /* Steam's current sort: no stable mark */ {
   background: var(--se-selected) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);

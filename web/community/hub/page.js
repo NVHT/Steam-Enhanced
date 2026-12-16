@@ -128,7 +128,7 @@
   };
 
   // bump the version when the parts change
-  const partsKey = (appid) => `se-hub-parts:5:${appid}`;
+  const partsKey = (appid) => `se-hub-parts:6:${appid}`;
 
   /** Names of the functions a subtree's inline handlers (on*, javascript: links) call. */
   const handlerCalls = (root) => {
@@ -211,15 +211,13 @@
       const template = document.createElement('template');
       template.innerHTML = slice;
       const parts = {};
-      const calls = new Set();
-      for (const selector of CONTENT_PARTS) {
-        const node = template.content.querySelector(selector);
-        parts[selector] = node?.outerHTML ?? null;
-        if (node) for (const name of handlerCalls(node)) calls.add(name);
-      }
+      for (const selector of CONTENT_PARTS) parts[selector] = template.content.querySelector(selector)?.outerHTML ?? null;
       // A page without the stats (an error page, a sign-in wall) is not a set worth keeping
       if (!parts['.apphub_Stats']) return null;
-      parts.defs = inlineDefinitions(html, calls);
+      // The whole card too, for a page with none of its own (a game's Workshop)
+      const header = template.content.querySelector('.apphub_HomeHeader');
+      parts.header = header?.outerHTML ?? null;
+      parts.defs = inlineDefinitions(html, handlerCalls(header ?? template.content));
       try {
         sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), parts }));
       } catch {
@@ -683,6 +681,9 @@
       watched.clear();
     });
   };
+
+  // What hub/workshop.js shares: the home tab's header, its handlers and the kept social strip
+  web.parts.hub = { appIdOf, homeParts, partNode, defineHandlers, savedSocial, buildSocial };
 
   web.define(async (dom) => {
     const $ = dom.scope();

@@ -91,11 +91,24 @@ html.se-community-hub .se-hub-toolbar > .apphub_SectionFilter {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--se-space-2);
-  margin-bottom: 0 !important;
+  max-width: none; /* Steam's cap (its old 946px column): the row wrapped inside it */
+  margin: 0 !important; /* Steam's margin: 0 auto centred that capped box */
   padding: 0 !important;
   background: none !important;
   box-shadow: none;
+}
+
+/* Steam's phone menu holder (its only content, a heading, hidden here) took a gap of its own */
+html.se-community-hub .se-hub-toolbar > .apphub_SectionFilter > .responsive_local_menu,
+html.se-community-hub .se-hub-toolbar > .apphub_SectionFilter .localmenu_subarea {
+  display: contents;
+}
+
+/* Steam's wrapper of the sort and its period (display: flex inline) at the row's gap */
+html.se-community-hub .se-hub-toolbar > .apphub_SectionFilter > div:has(> .se-hub-sort) {
+  gap: var(--se-space-2);
 }
 
 /* Steam's empty spacers (clearing divs) in the row would each take a gap */
@@ -190,8 +203,7 @@ html.se-community-hub .se-hub-sort__chip:active {
    end and height */
 html.se-community-hub .se-hub-toolbar .appHubSearchContainer {
   --se-search-h: var(--se-hub-toolbar-h);
-  flex: 0 1 260px;
-  margin-inline-start: auto;
+  flex: 0 0 260px;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -202,9 +214,15 @@ html.se-community-hub .se-hub-toolbar .appHubSearchTextForm {
   display: flex;
 }
 
+/* Steam's magnifier picture after the field: the field draws its own, Enter searches */
+html.se-community-hub .se-hub-toolbar .appHubSearchTextForm > img {
+  display: none;
+}
+
 html.se-community-hub .se-hub-toolbar .appHubSearchContainer input[data-se-search] {
   flex: 1 1 auto;
   width: 100%;
+  min-width: 0;
 }
 
 /* The period dropdown beside the chips sizes to its choice */

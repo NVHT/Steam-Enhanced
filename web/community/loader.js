@@ -160,6 +160,7 @@
       { css: 'edit-profile/page.css', js: 'edit-profile/page.js', on: ['editProfile'] },
       { js: '../shared/select.js', on: ['hub', 'hubGuides', 'discussionsHome'] },
       { css: 'hub/page.css', js: 'hub/page.js', on: ['hub'] },
+      { js: 'hub/workshop.js', on: ['hub'] },
       { css: 'hub/toolbar.css', on: ['hub'] },
       { css: 'hub/feed.css', on: ['hub'] },
       { css: 'hub/posts.css', on: ['hub'] },

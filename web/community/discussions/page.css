@@ -273,6 +273,13 @@ html.se-community-discussions .forum_op .authorline {
 /* The author's name row over the date, at the avatar's side. Steam's header is now
    .forum_op_avatar + .authorline.author_name_group (its name row, then the date): the header's
    centring above centred both across the group's width, far from the avatar */
+/* Inside the header the margin above (for an .authorline that is the header) pushed the avatar
+   8px below the name and date's middle */
+/* !important: the rule above sets margin with !important */
+html.se-community-discussions .forum_op_header > .authorline {
+  margin: 0 !important;
+}
+
 html.se-community-discussions .forum_op .author_name_group {
   flex-direction: column;
   align-items: flex-start;
@@ -313,9 +320,10 @@ html.se-community-discussions .forum_op .forum_op_header {
 /*
  * A post's actions (Quote, Award, the menu's trigger; Steam shows them on hover, forums.css):
  * the theme's icon buttons, as a reply's Report (ui-comments.css), in place of Steam's images and
- * dark tiles. Its menu's rows (Report this post…) keep Steam's look.
+ * dark tiles; its menu (Report this post…) the theme's popup panel.
  */
 html.se-community-discussions .forum_comment_actions_ctn {
+  align-self: flex-start; /* on the name's line, as a reply's, not between the name and the date */
   align-items: center;
   gap: var(--se-space-1);
 }
@@ -336,6 +344,7 @@ html.se-community-discussions .forum_comment_actions_ctn a.forum_comment_action 
   background: none;
   color: var(--se-text-muted);
   font-size: 0; /* Steam's &nbsp; around its image */
+  line-height: 0; /* that &nbsp; is a grid row of its own: at the inherited 16px it lifted the icon */
   transition: background-color var(--se-dur), color var(--se-dur);
 }
 
@@ -353,6 +362,73 @@ html.se-community-discussions .forum_comment_actions_ctn a.forum_comment_action:
   background: currentColor;
   -webkit-mask: var(--se-fca-icon) center / contain no-repeat;
   mask: var(--se-fca-icon) center / contain no-repeat;
+}
+
+/* The ••• menu (Report this post, Block): Steam's tooltip copies it into the body, its copy
+   wrapping the original; the theme's popup panel and menu rows (ui.css .popup_menu), Steam's
+   display kept, as it hides Quote and Award there */
+html.se-community-discussions body > .forum_comment_action_menu {
+  padding: var(--se-menu-pad);
+  border-radius: var(--se-menu-radius);
+  background: var(--se-panel-bg);
+  box-shadow: var(--se-panel-shadow);
+  backdrop-filter: var(--se-blur-panel);
+}
+
+html.se-community-discussions body > .forum_comment_action_menu > .forum_comment_action_menu {
+  padding: 0;
+  background: none;
+}
+
+html.se-community-discussions body > .forum_comment_action_menu a.forum_comment_action {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: var(--se-menu-item-pad);
+  border-radius: var(--se-menu-item-radius);
+  background: none;
+  color: var(--se-text-dim);
+  font: var(--se-menu-item-font);
+  white-space: nowrap;
+}
+
+html.se-community-discussions body > .forum_comment_action_menu a.forum_comment_action:hover {
+  background: var(--se-hover);
+  --se-text-faint: var(--se-text-muted);
+  --se-label-color: var(--se-text-muted);
+  --se-offline: var(--se-text-muted);
+  color: var(--se-white);
+}
+
+html.se-community-discussions body > .forum_comment_action_menu a.forum_comment_action > .non_breaking_space {
+  display: none;
+}
+
+html.se-community-discussions body > .forum_comment_action_menu a.forum_comment_action > img {
+  width: var(--se-icon-glyph);
+  height: var(--se-icon-glyph);
+  max-height: none;
+  margin-inline-end: var(--se-space-2);
+  padding: 0;
+  object-fit: contain;
+}
+
+/* The rows Steam has (Report, Block, and Quote and Award on a narrow window): the theme's icons,
+   masked on the img (an img takes no pseudo-element), Steam's picture pushed out of its box; a row
+   not listed keeps Steam's picture */
+html.se-community-discussions body > .forum_comment_action_menu img[src*="icon_flag"] { --se-fcm-icon: var(--se-icon-flag); }
+html.se-community-discussions body > .forum_comment_action_menu img[src*="icon_block"] { --se-fcm-icon: var(--se-icon-exclude); }
+html.se-community-discussions body > .forum_comment_action_menu img[src*="topicicon_reply"] { --se-fcm-icon: var(--se-icon-quote); }
+html.se-community-discussions body > .forum_comment_action_menu img[src*="award_icon"] { --se-fcm-icon: var(--se-icon-badge); }
+
+html.se-community-discussions body > .forum_comment_action_menu img[src*="icon_flag"],
+html.se-community-discussions body > .forum_comment_action_menu img[src*="icon_block"],
+html.se-community-discussions body > .forum_comment_action_menu img[src*="topicicon_reply"],
+html.se-community-discussions body > .forum_comment_action_menu img[src*="award_icon"] {
+  object-position: -9999px 0;
+  background: currentColor;
+  -webkit-mask: var(--se-fcm-icon) center / contain no-repeat;
+  mask: var(--se-fcm-icon) center / contain no-repeat;
 }
 
 html.se-community-discussions .forum_comment_actions_ctn a.forum_comment_action:hover {
@@ -394,9 +470,17 @@ html.se-community-discussions .forum_op_footer:not(:has(> :not(:empty))) {
   display: none;
 }
 
-/* "Has the game" (Steam's icon beside a name): on the name's line, not its baseline (it rode high) */
+/* "Has the game" (Steam's icon beside a name): on the name's line, not its baseline (it rode high);
+   the theme's library icon, masked on the img itself (an img takes no pseudo-element), Steam's
+   picture pushed out of its box */
 html.se-community-discussions :is(.forum_op, .forumtopic_comments) img.inlibrary {
   align-self: center;
+  width: var(--se-icon-md);
+  height: var(--se-icon-md);
+  object-position: -9999px 0;
+  background: var(--se-text-muted);
+  -webkit-mask: var(--se-icon-library) center / contain no-repeat;
+  mask: var(--se-icon-library) center / contain no-repeat;
 }
 
 /* Replies */
@@ -450,6 +534,21 @@ html.se-community-discussions .forumtopic_comments .author_name_group > * {
 /* Steam writes a line break after a quote, a blank line under the quote's own margin */
 html.se-community-discussions :is(.forum_op .content, .forumtopic_comments .commentthread_comment_text) > blockquote + br {
   display: none;
+}
+
+/* The name row centred, not on its baseline (ui-comments.css): the award chips are taller than the
+   name and rode above its middle */
+html.se-community-discussions :is(.forum_op, .forumtopic_comments) .author_name_group .flex_row {
+  align-items: center;
+}
+
+/* Awards: bare icon and count, a tint only on hover */
+html.se-community-discussions .community_award_ctn > .community_award {
+  background: none;
+}
+
+html.se-community-discussions .community_award_ctn > .community_award:hover {
+  background: var(--se-hover);
 }
 
 /* A post with no awards still has their box in the name row, taking a gap of its own */
@@ -549,6 +648,7 @@ html.se-community-discussions .forumtopic_comments .commentthread_entry_autosubs
   align-items: center;
   gap: var(--se-space-2);
   margin-inline-end: var(--se-space-2);
+  padding: 0; /* globalv2.css's padding-bottom: 8px lifted it off the bar's centre */
   color: var(--se-text-muted);
   font: var(--se-type-small);
 }
