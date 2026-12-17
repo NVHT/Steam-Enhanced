@@ -21,7 +21,7 @@
  * The dialog is its window: the head stays, the page scrolls under it, and the window keeps
  * Steam's size (grown to each page, it ran past the screen)
  */
-[data-se-groupset]._2VY6HOZXxO2AsBaLssl0Uy {
+[data-se-groupset].PKgMAKL-54s- {
   position: relative;
   isolation: isolate;
   flex-direction: column !important;
@@ -39,16 +39,16 @@
  * dialogs (.se-dialog-art, dialogs-rebuilt.css): head and page lie on it with no surface of their own
  */
 /* The head here is taller than a friend dialog's (the tabs under the chat): the art reaches past it */
-[data-se-groupset]._2VY6HOZXxO2AsBaLssl0Uy > .se-dialog-art {
+[data-se-groupset].PKgMAKL-54s- > .se-dialog-art {
   height: calc(var(--se-dialog-art-h) + 120px);
 }
 
-[data-se-groupset]._2VY6HOZXxO2AsBaLssl0Uy > :not(.se-dialog-art) {
+[data-se-groupset].PKgMAKL-54s- > :not(.se-dialog-art) {
   position: relative;
   z-index: var(--se-z-raised);
 }
 
-[data-se-groupset] .xSTLmzylFJdIfak7ZdhuA {
+[data-se-groupset] .WGEaJmueUJc- {
   position: relative;
   flex: none;
   width: auto;
@@ -60,7 +60,7 @@
 }
 
 /* The title, "Group Settings", as the dialogs' eyebrow (dialogs-rebuilt.css) */
-[data-se-groupset] .xSTLmzylFJdIfak7ZdhuA .uyoPtKbi4K01XGuYF5-C_ {
+[data-se-groupset] .WGEaJmueUJc- .mdeQw3IBiT0- {
   margin: 0 0 var(--se-space-3) !important;
   padding: 0;
   font: var(--se-eyebrow-font) !important;
@@ -78,7 +78,7 @@
  * The pages as tabs: Steam's nav items drawn as the segmented control's track and buttons
  * (client/shared/segmented.css; React owns their classes, so they can't carry its markup)
  */
-[data-se-groupset] .xSTLmzylFJdIfak7ZdhuA .MWzjHR-uqa-svGrdXYfUl {
+[data-se-groupset] .WGEaJmueUJc- .aj4L10-ztdM- {
   display: inline-flex;
   flex-direction: row;
   align-self: flex-start;
@@ -94,7 +94,7 @@
   box-shadow: var(--se-search-edge);
 }
 
-[data-se-groupset] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV {
+[data-se-groupset] .aj4L10-ztdM- .GW0ArmTPqBI- {
   position: relative;
   flex: none;
   gap: var(--se-space-2);
@@ -107,18 +107,18 @@
 }
 
 /* The hit area out to --se-hit above and below, as the segmented control's */
-[data-se-groupset] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV::after {
+[data-se-groupset] .aj4L10-ztdM- .GW0ArmTPqBI-::after {
   content: '';
   position: absolute;
   inset: calc((100% - var(--se-hit)) / 2) 0;
 }
 
-[data-se-groupset] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV:is(:hover, .gpfocus):not(._1DfstUr4tIt3Jdt7Mrxfxo) {
+[data-se-groupset] .aj4L10-ztdM- .GW0ArmTPqBI-:is(:hover, .gpfocus):not(._7tnBrOVeP24-) {
   background: var(--se-hairline) !important;
   color: var(--se-text-strong) !important;
 }
 
-[data-se-groupset] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV._1DfstUr4tIt3Jdt7Mrxfxo {
+[data-se-groupset] .aj4L10-ztdM- .GW0ArmTPqBI-._7tnBrOVeP24- {
   background: var(--se-selected) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -126,7 +126,7 @@
   color: var(--se-text-strong) !important;
 }
 
-[data-se-groupset] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV:focus-visible {
+[data-se-groupset] .aj4L10-ztdM- .GW0ArmTPqBI-:focus-visible {
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);
 }
@@ -135,7 +135,7 @@
  * Each page's duotone icon (16 px, so its fill shows), in Steam's order: an unsaved chat's Save,
  * Invite Links; a saved group's General, Channels, Permissions, Invite Links, Invited Users, Bans
  */
-[data-se-groupset] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV::before {
+[data-se-groupset] .aj4L10-ztdM- .GW0ArmTPqBI-::before {
   content: '';
   flex: none;
   width: var(--se-icon-md);
@@ -146,44 +146,44 @@
 }
 
 /* A saved group's five or six tabs: a narrower step each, and the row up to Leave's square */
-[data-se-groupset="saved"] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV {
+[data-se-groupset="saved"] .aj4L10-ztdM- .GW0ArmTPqBI- {
   padding: 0 var(--se-space-2);
 }
 
-[data-se-groupset="saved"] .xSTLmzylFJdIfak7ZdhuA .MWzjHR-uqa-svGrdXYfUl {
+[data-se-groupset="saved"] .WGEaJmueUJc- .aj4L10-ztdM- {
   max-width: calc(100% - var(--se-control-h-sm) - var(--se-space-4));
 }
 
-[data-se-groupset="unsaved"] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV:nth-child(2) {
+[data-se-groupset="unsaved"] .aj4L10-ztdM- .GW0ArmTPqBI-:nth-child(2) {
   --se-gs-icon: var(--se-icon-link);
 }
 
 /* An unsaved chat's Leave Group Chat page: the head's Leave button does it */
-[data-se-groupset="unsaved"] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV:nth-child(3) {
+[data-se-groupset="unsaved"] .aj4L10-ztdM- .GW0ArmTPqBI-:nth-child(3) {
   display: none !important;
 }
 
-[data-se-groupset="saved"] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV:nth-child(1) {
+[data-se-groupset="saved"] .aj4L10-ztdM- .GW0ArmTPqBI-:nth-child(1) {
   --se-gs-icon: var(--se-icon-settings);
 }
 
-[data-se-groupset="saved"] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV:nth-child(2) {
+[data-se-groupset="saved"] .aj4L10-ztdM- .GW0ArmTPqBI-:nth-child(2) {
   --se-gs-icon: var(--se-icon-bubble);
 }
 
-[data-se-groupset="saved"] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV:nth-child(3) {
+[data-se-groupset="saved"] .aj4L10-ztdM- .GW0ArmTPqBI-:nth-child(3) {
   --se-gs-icon: var(--se-icon-shield);
 }
 
-[data-se-groupset="saved"] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV:nth-child(4) {
+[data-se-groupset="saved"] .aj4L10-ztdM- .GW0ArmTPqBI-:nth-child(4) {
   --se-gs-icon: var(--se-icon-link);
 }
 
-[data-se-groupset="saved"] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV:nth-child(5) {
+[data-se-groupset="saved"] .aj4L10-ztdM- .GW0ArmTPqBI-:nth-child(5) {
   --se-gs-icon: var(--se-icon-friends);
 }
 
-[data-se-groupset="saved"] .MWzjHR-uqa-svGrdXYfUl ._2YV0m3IRCNOoUV9YhJNFnV:nth-child(6) {
+[data-se-groupset="saved"] .aj4L10-ztdM- .GW0ArmTPqBI-:nth-child(6) {
   --se-gs-icon: var(--se-icon-exclude);
 }
 
@@ -191,7 +191,7 @@
  * Leave (Steam's sidebar foot button, its confirm): a small red button on the tabs' row, its end
  * on the page's right edge (the head's padding), centred on the tabs' track
  */
-[data-se-groupset] ._1NqKTWvxtFgflRlqLTtv7e {
+[data-se-groupset] ._37Np8Tty-3A- {
   position: absolute !important;
   bottom: calc(var(--se-space-4) + var(--se-space-half));
   inset-inline-end: var(--se-space-6);
@@ -203,7 +203,7 @@
   color: var(--se-danger-btn-fg) !important;
 }
 
-[data-se-groupset] ._1NqKTWvxtFgflRlqLTtv7e:is(:hover, .gpfocus) {
+[data-se-groupset] ._37Np8Tty-3A-:is(:hover, .gpfocus) {
   background: var(--se-danger-btn-bg-hover) !important;
   color: var(--se-danger-btn-fg-hover) !important;
 }
@@ -212,7 +212,7 @@
  * A saved group's Leave: the icon alone on a square, beside six tabs (its name in its tooltip,
  * group-settings.js; the label stays for screen readers)
  */
-[data-se-groupset="saved"] ._1NqKTWvxtFgflRlqLTtv7e {
+[data-se-groupset="saved"] ._37Np8Tty-3A- {
   justify-content: center;
   /* No gap: the hidden label would still take one beside the icon, pushing it off centre */
   gap: 0;
@@ -222,11 +222,11 @@
 }
 
 /* Steam's exit glyph gives way to the theme's duotone one, in the label's tone */
-[data-se-groupset] ._1NqKTWvxtFgflRlqLTtv7e svg {
+[data-se-groupset] ._37Np8Tty-3A- svg {
   display: none !important;
 }
 
-[data-se-groupset] ._1NqKTWvxtFgflRlqLTtv7e::before {
+[data-se-groupset] ._37Np8Tty-3A-::before {
   content: '';
   flex: none;
   width: var(--se-icon-sm);
@@ -238,7 +238,7 @@
 
 /* ---------- The page ---------- */
 
-[data-se-groupset] ._3mf9BBKxhIVdrt6nIWBt4x {
+[data-se-groupset] .P3mtQAa-3Iw- {
   flex: 1;
   background: none !important;
   min-height: 0;
@@ -250,12 +250,12 @@
  * The page lies on the art too: Steam's page wrapper (DialogContent _3t8HxXdv…) also carries
  * .DialogContent, which dialogs.css paints in the dialog colour
  */
-[data-se-groupset] ._3mf9BBKxhIVdrt6nIWBt4x > .DialogContent:not(#se-none) {
+[data-se-groupset] .P3mtQAa-3Iw- > .DialogContent:not(#se-none) {
   background: none;
 }
 
 /* The page's title ("Invite Links", "General"…): the tab names it */
-[data-se-groupset] .e600t61ObcLA11pIZAVb9 {
+[data-se-groupset] ._3G23IHGAeMw- {
   display: none !important;
 }
 
@@ -315,13 +315,13 @@
  * _3-e9k12t…, Avatar _2TJPfQdx…, NoIconLabel _2c3OKW25…; its own rules (sp.css: a 148 px circle
  * that grows on hover, the "No icon" label placed 94 px down) give way to these.
  */
-[data-se-groupset] ._38sRYifM5bHCBBAIeuABUx > * {
+[data-se-groupset] .diGe13S7xQI- > * {
   display: flex;
   align-items: flex-start;
   gap: var(--se-space-6);
 }
 
-[data-se-groupset] ._38sRYifM5bHCBBAIeuABUx ._3-e9k12ttwoC0nGNdXyJeV {
+[data-se-groupset] .diGe13S7xQI- .SndvjV9f0zM- {
   flex: none;
   display: flex;
   flex-direction: column;
@@ -333,11 +333,11 @@
 }
 
 /* Steam's "Icon" label over the picture: the tile says it */
-[data-se-groupset] ._3-e9k12ttwoC0nGNdXyJeV > .DialogLabel {
+[data-se-groupset] .SndvjV9f0zM- > .DialogLabel {
   display: none;
 }
 
-[data-se-groupset] ._38sRYifM5bHCBBAIeuABUx ._2TJPfQdxYFN81vJw-YW9ok {
+[data-se-groupset] .diGe13S7xQI- .i8WTE0FzQbU- {
   width: 96px;
   height: 96px;
   margin: 0;
@@ -353,13 +353,13 @@
   transition: none;
 }
 
-[data-se-groupset] ._38sRYifM5bHCBBAIeuABUx ._2TJPfQdxYFN81vJw-YW9ok:hover {
+[data-se-groupset] .diGe13S7xQI- .i8WTE0FzQbU-:hover {
   transform: none;
   filter: none;
 }
 
 /* "No icon", centred on the empty tile */
-[data-se-groupset] ._38sRYifM5bHCBBAIeuABUx ._2c3OKW255HvX-X5cpenCgx {
+[data-se-groupset] .diGe13S7xQI- .RgcT-bjmVt4- {
   top: 0;
   display: grid;
   place-items: center;
@@ -375,7 +375,7 @@
  * "Change Icon" / "Add Icon" as a link under the tile. !important: the theme's DialogButton
  * skin (client/dialogs/dialogs.css), itself !important against Steam's
  */
-[data-se-groupset] ._3-e9k12ttwoC0nGNdXyJeV button.DialogButton:not(#se-none) {
+[data-se-groupset] .SndvjV9f0zM- button.DialogButton:not(#se-none) {
   width: auto;
   height: auto !important;
   min-height: 0 !important;
@@ -386,12 +386,12 @@
   color: var(--se-accent) !important;
 }
 
-[data-se-groupset] ._3-e9k12ttwoC0nGNdXyJeV button.DialogButton:not(#se-none):is(:hover, .gpfocus):enabled {
+[data-se-groupset] .SndvjV9f0zM- button.DialogButton:not(#se-none):is(:hover, .gpfocus):enabled {
   background: var(--se-accent-tint) !important;
   color: var(--se-accent) !important;
 }
 
-[data-se-groupset] ._3-e9k12ttwoC0nGNdXyJeV button.DialogButton:not(#se-none):disabled {
+[data-se-groupset] .SndvjV9f0zM- button.DialogButton:not(#se-none):disabled {
   display: none;
 }
 
@@ -417,7 +417,7 @@
  * Steam's list wraps nothing, so the card is drawn by the rows themselves: the first and last
  * round its corners.
  */
-[data-se-groupset] .Rv511F1U683LQWJLvan2r {
+[data-se-groupset] .VVlcDR3Rzkk- {
   display: flex;
   flex-wrap: wrap;
   gap: var(--se-space-2);
@@ -425,7 +425,7 @@
 }
 
 /* The create buttons: icon and label centred. !important: the DialogButton skin's padding (dialogs.css) */
-[data-se-groupset] .Rv511F1U683LQWJLvan2r button.DialogButton:not(#se-none) {
+[data-se-groupset] .VVlcDR3Rzkk- button.DialogButton:not(#se-none) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -488,12 +488,12 @@
  * Steam's dark room glyphs give way to the theme's duotone ones in the muted tone: a text
  * channel's bubble, a voice channel's mic (in the create buttons too)
  */
-[data-se-groupset] :is(.ChatGroupSettingsChannels_Row ._DialogRowLabel, .Rv511F1U683LQWJLvan2r button.DialogButton) svg {
+[data-se-groupset] :is(.ChatGroupSettingsChannels_Row ._DialogRowLabel, .VVlcDR3Rzkk- button.DialogButton) svg {
   display: none;
 }
 
 [data-se-groupset] .ChatGroupSettingsChannels_Row ._DialogRowLabel::before,
-[data-se-groupset] .Rv511F1U683LQWJLvan2r button.DialogButton::after {
+[data-se-groupset] .VVlcDR3Rzkk- button.DialogButton::after {
   content: '';
   flex: none;
   order: -1;
@@ -505,7 +505,7 @@
 }
 
 [data-se-groupset] .ChatGroupSettingsChannels_Row ._DialogRowLabel:not(se-none):has(svg:not(.SVGIcon_TextRoom)),
-[data-se-groupset] .Rv511F1U683LQWJLvan2r button.DialogButton:has(svg:not(.SVGIcon_TextRoom)) {
+[data-se-groupset] .VVlcDR3Rzkk- button.DialogButton:has(svg:not(.SVGIcon_TextRoom)) {
   --se-gs-room: var(--se-icon-mic);
 }
 
@@ -594,12 +594,12 @@
  * _1PFRw63S…, Back _2jkBm4Wv…, RoleNameHeader _29XR1SNM…, FixedRoleName _1aH13bil…,
  * PermissionsDescription smf_g4nX…
  */
-[data-se-groupset] .smf_g4nX5ambmZVuWX6AG {
+[data-se-groupset] .r-75-1iFXvg- {
   font: var(--se-type-small);
   color: var(--se-text-muted);
 }
 
-[data-se-groupset] .smf_g4nX5ambmZVuWX6AG a {
+[data-se-groupset] .r-75-1iFXvg- a {
   border: 0;
   color: var(--se-accent);
 }
@@ -659,7 +659,7 @@
   padding: 0 var(--se-space-4) !important;
 }
 
-[data-se-groupset] ._1PFRw63SmEC5gmtojKrml1 ._2jkBm4Wv_CFFjeaDrhEKax {
+[data-se-groupset] .bCqt0HwGm10- .DAF1o8ZSmeY- {
   gap: var(--se-space-1);
   margin: 0 0 var(--se-space-3);
   font: 600 var(--se-fs-base) var(--se-font);
@@ -667,11 +667,11 @@
   color: var(--se-accent);
 }
 
-[data-se-groupset] ._1PFRw63SmEC5gmtojKrml1 ._2jkBm4Wv_CFFjeaDrhEKax svg polyline {
+[data-se-groupset] .bCqt0HwGm10- .DAF1o8ZSmeY- svg polyline {
   stroke: currentColor;
 }
 
-[data-se-groupset] ._29XR1SNMJVrwOTq4Ssc0HJ._1aH13bilXD26v3MbunavIS {
+[data-se-groupset] .gbX-cvtbeAI-.nMlHzojffxc- {
   font: 800 var(--se-fs-2xl) / 1.2 var(--se-font);
   text-transform: none;
   color: var(--se-text-strong);
@@ -792,7 +792,7 @@
 }
 
 /* The roles' heading: under the description, no taller than its line */
-[data-se-groupset] .roleList ._29XR1SNMJVrwOTq4Ssc0HJ {
+[data-se-groupset] .roleList .gbX-cvtbeAI- {
   min-height: 0;
   margin: var(--se-space-5) 0 var(--se-space-2);
   align-items: center;
@@ -806,7 +806,7 @@
  * "You do not have permission…" (Steam's Notification, module 36308 _1cjXkI2J…: blue capitals): a
  * quiet line in the muted tone, the theme's duotone lock before it
  */
-[data-se-groupset] ._1cjXkI2JrN71BK7A2YXaYa {
+[data-se-groupset] ._9lntNgxNKbc- {
   align-items: center;
   gap: var(--se-space-2);
   height: auto;
@@ -816,11 +816,11 @@
   color: var(--se-text-muted);
 }
 
-[data-se-groupset] ._1cjXkI2JrN71BK7A2YXaYa svg {
+[data-se-groupset] ._9lntNgxNKbc- svg {
   display: none;
 }
 
-[data-se-groupset] ._1cjXkI2JrN71BK7A2YXaYa::before {
+[data-se-groupset] ._9lntNgxNKbc-::before {
   content: '';
   flex: none;
   width: var(--se-icon-sm);
@@ -836,11 +836,11 @@
  * _2xRhyKnM…, PermissionToggle _1gPDLO3h… (module 36308), its ToggleRow _1MBq0fYr… (sp.css: its
  * own rgba(59, 63, 72, .5) box, 12 px apart)
  */
-[data-se-groupset] ._1PFRw63SmEC5gmtojKrml1 ._2xRhyKnM3bD57wEJR8YrPS {
+[data-se-groupset] .bCqt0HwGm10- .M2yNRzx5ROg- {
   margin: 0 0 var(--se-space-5);
 }
 
-[data-se-groupset] ._1PFRw63SmEC5gmtojKrml1 ._1gPDLO3hXAj6KoEe8uTClT {
+[data-se-groupset] .bCqt0HwGm10- .I6U82kv1OMs- {
   min-height: 48px;
   box-sizing: border-box;
   margin: 0;
@@ -850,34 +850,34 @@
   box-shadow: inset 1px 0 0 var(--se-hairline), inset -1px 0 0 var(--se-hairline), inset 0 1px 0 var(--se-hairline);
 }
 
-[data-se-groupset] ._1PFRw63SmEC5gmtojKrml1 .PermissionsSectionHeader + ._1gPDLO3hXAj6KoEe8uTClT {
+[data-se-groupset] .bCqt0HwGm10- .PermissionsSectionHeader + .I6U82kv1OMs- {
   border-start-start-radius: var(--se-radius-md);
   border-start-end-radius: var(--se-radius-md);
 }
 
-[data-se-groupset] ._1PFRw63SmEC5gmtojKrml1 ._1gPDLO3hXAj6KoEe8uTClT:last-child {
+[data-se-groupset] .bCqt0HwGm10- .I6U82kv1OMs-:last-child {
   border-end-start-radius: var(--se-radius-md);
   border-end-end-radius: var(--se-radius-md);
   box-shadow: var(--se-edge);
 }
 
-[data-se-groupset] ._1PFRw63SmEC5gmtojKrml1 .PermissionsSectionHeader + ._1gPDLO3hXAj6KoEe8uTClT:last-child {
+[data-se-groupset] .bCqt0HwGm10- .PermissionsSectionHeader + .I6U82kv1OMs-:last-child {
   border-radius: var(--se-radius-md);
 }
 
 /* A toggle's label in the theme's type; a locked one muted rather than at Steam's 30 % */
-[data-se-groupset] ._1PFRw63SmEC5gmtojKrml1 ._1gPDLO3hXAj6KoEe8uTClT ._1Dhs8IG9_tJWb3XP9ccN9M {
+[data-se-groupset] .bCqt0HwGm10- .I6U82kv1OMs- .QmaNeg5jX08- {
   font: 500 var(--se-fs-md) / 1.4 var(--se-font);
   color: var(--se-text);
 }
 
-[data-se-groupset] ._1PFRw63SmEC5gmtojKrml1 ._1gPDLO3hXAj6KoEe8uTClT ._1Dhs8IG9_tJWb3XP9ccN9M.M8qsAk8m30GwcGz7HCVnv {
+[data-se-groupset] .bCqt0HwGm10- .I6U82kv1OMs- .QmaNeg5jX08-.h-6omscqZ1U- {
   opacity: 1;
   color: var(--se-text-faint);
 }
 
 /* A page still loading (Invited Accounts, Bans): Steam's throbber centred in the page, not at its corner */
-[data-se-groupset] ._3t8HxXdv4QoWO7f3awdiCQ form:has(> * > .SteamLogoThrobber, > .SteamLogoThrobber, > * > .LoadingThrobber, > .LoadingThrobber) {
+[data-se-groupset] .PNnrjigc60E- form:has(> * > .SteamLogoThrobber, > .SteamLogoThrobber, > * > .LoadingThrobber, > .LoadingThrobber) {
   display: flex;
   flex: 1;
   align-items: center;

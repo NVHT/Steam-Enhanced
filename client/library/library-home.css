@@ -4,7 +4,7 @@
  * Shelf collapse button; Shelf tools (Add shelf, Arrange shelves); Recent Games and Play Next.
  */
 
-._3bkuozxKIatrWG3aeisthc._2zIRlEsAfHhI-_3bZ3X60z {
+.mMY4RL6XOF8-.gVzYUTNw3dA- {
   /* PlaytimeDetails Header */
   color: var(--se-text-muted) !important;
   font-size: var(--se-fs-xs) !important;
@@ -12,17 +12,17 @@
   letter-spacing: .08em !important;
 }
 
-._3bkuozxKIatrWG3aeisthc:is(.ma8y_VgPze1mscYhW6-oS, ._3JWBBEulYkYmDLJr485oex) {
+.mMY4RL6XOF8-:is(.vUYEotW5MJo-, .TWe-fCnvkV0-) {
   /* PlayedTotal, PlayedRecent */
   color: var(--se-text) !important;
 }
 
-._3AjoLnMNKxYmNTGTJCLfgs {
+.syOmqQrP1-0- {
   /* LibraryItemActionButton (the play / download button on a card) */
   border-radius: var(--se-radius-sm) !important;
 }
 
-.V7RuDNUxhxoBRaiGWbk3B {
+.UFY-KpUxpp8- {
   /* Showcase (shelf) */
   padding-top: 0 !important;
   margin-bottom: var(--se-space-5);
@@ -33,15 +33,15 @@
  * Steam tints the current value and the arrow separately; the theme's pill already
  * gives the whole control its ground, so both go clear and the arrow becomes a small chevron.
  */
-._30PVtUudUBJBzac0vEncl_ .DialogDropDown_CurrentDisplay,
-._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown_CurrentDisplay {
+._3b3zmQdXQNU- .DialogDropDown_CurrentDisplay,
+.O5lPglDeCIk- .DialogDropDown_CurrentDisplay {
   padding: 0 !important;
   background: none !important;
   border-radius: 0 !important;
 }
 
-._30PVtUudUBJBzac0vEncl_ .DialogDropDown_Arrow,
-._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown_Arrow {
+._3b3zmQdXQNU- .DialogDropDown_Arrow,
+.O5lPglDeCIk- .DialogDropDown_Arrow {
   width: 10px !important;
   height: 10px !important;
   padding: 0 !important;
@@ -51,8 +51,8 @@
   align-items: center;
 }
 
-._30PVtUudUBJBzac0vEncl_ .DialogDropDown_Arrow svg,
-._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown_Arrow svg {
+._3b3zmQdXQNU- .DialogDropDown_Arrow svg,
+.O5lPglDeCIk- .DialogDropDown_Arrow svg {
   width: 10px;
   height: 10px;
   fill: var(--se-text-muted) !important;
@@ -65,7 +65,7 @@
  * They now sit fully inside the cover, 8 px above its edge, as frosted pills;
  * the bottom margin gives back the space so the shelf keeps its height.
  */
-._1LJqx_qFOC8199RBQO5kU8 {
+.etfNssUOoWY- {
   margin-top: calc(-1 * var(--se-space-6)) !important;
   margin-bottom: var(--se-space-2) !important;
   padding: var(--se-space-half) var(--se-space-2) !important;
@@ -77,14 +77,14 @@
   white-space: nowrap;
 }
 
-._1LJqx_qFOC8199RBQO5kU8:not(._1KR40mXc7Z4Dss99aBDbyN, ._1H3NRDhuiZh5xH5jZsiI38, ._3lWVD8RYypVvbk60T5Vqcs, .YMFWNw7ysEz2lagC8pW5N, ._2DHhHuQVbivzEpsIvhaAys, ._2-196-NjaMB6Mbhh7xGpXB) {
+.etfNssUOoWY-:not(.VJZzQ0bQVW4-, .mefPxVMQRuk-, .N9zwyBfVrTk-, .ZrVcA2yjnYg-, ._8hLi1nxKtCo-, .Rl23UMimttE-) {
   /* No backdrop blur: drawn once per cover, a blur each made shelves scroll heavily */
   background: var(--se-chip-hover) !important;
   color: var(--se-text) !important;
 }
 
 /* Metacritic (MCGreen/Orange/Red) and Steam review colors stay, as solid pills with dark text */
-._1LJqx_qFOC8199RBQO5kU8:is(._1KR40mXc7Z4Dss99aBDbyN, ._1H3NRDhuiZh5xH5jZsiI38, ._3lWVD8RYypVvbk60T5Vqcs) {
+.etfNssUOoWY-:is(.VJZzQ0bQVW4-, .mefPxVMQRuk-, .N9zwyBfVrTk-) {
   min-width: 34px;
   color: var(--se-bg-ink) !important;
   font-weight: 700 !important;
@@ -100,7 +100,7 @@
  * Block-level flex: an inline box ignores the negative top margin that lifts the label onto
  * the cover, and it slipped below, where the cover's clip hid it.
  */
-._1LJqx_qFOC8199RBQO5kU8:has(svg, img) {
+.etfNssUOoWY-:has(svg, img) {
   display: flex !important;
   width: fit-content !important;
   margin-inline: auto !important;
@@ -115,7 +115,7 @@
  * Steam's medal (CompletionAwardStack / CompletionAward) is sized from --award-base;
  * setting that keeps the medal's own 2:3 box, so it sits beside the text, not over it
  */
-._1LJqx_qFOC8199RBQO5kU8:has(svg, img) ._2EZqJBCxzsAuIxcN4FeHLr {
+.etfNssUOoWY-:has(svg, img) .lZEi3h4e520- {
   --award-base: 16px !important;
   flex: 0 0 auto;
 }
@@ -124,7 +124,7 @@
  * On Home's shelves the label is a chip in the cover's top right corner, across from the release
  * chip (client/library/cover-state.css: 32 px at 6 px in), of its family (the ink fill and edge),
  * 24 px tall and centred on that chip's line, so it sits clear of the status chip and the friends
- * playing at the foot. Draggable ._1pwP4eeP1zQD7PEgmsep0W holds the cover and its label: Steam's,
+ * playing at the foot. Draggable .E6FHi-jyiIw- holds the cover and its label: Steam's,
  * or the theme's .se-sort-tag where Steam draws none. client/home/sort-tags.js writes the text
  * for Hours, Achievements, Size and Steam Review (data-se-tag: "493 h", "22%", "108 GB", "94%"),
  * a tone (muted; a review's good, mixed or bad) and an achievement's fill (--se-tag-fill, a 2 px
@@ -133,13 +133,13 @@
  * more. Scores (Metacritic,
  * Steam Review): a coloured dot, not a coloured pill. !important: the label rules above.
  */
-.V7RuDNUxhxoBRaiGWbk3B ._1pwP4eeP1zQD7PEgmsep0W:has(._1LJqx_qFOC8199RBQO5kU8),
-.V7RuDNUxhxoBRaiGWbk3B ._1pwP4eeP1zQD7PEgmsep0W:has(> .se-sort-tag) {
+.UFY-KpUxpp8- .E6FHi-jyiIw-:has(.etfNssUOoWY-),
+.UFY-KpUxpp8- .E6FHi-jyiIw-:has(> .se-sort-tag) {
   position: relative;
 }
 
-.V7RuDNUxhxoBRaiGWbk3B ._1LJqx_qFOC8199RBQO5kU8:not(#se-none),
-.V7RuDNUxhxoBRaiGWbk3B .se-sort-tag {
+.UFY-KpUxpp8- .etfNssUOoWY-:not(#se-none),
+.UFY-KpUxpp8- .se-sort-tag {
   position: absolute;
   top: 10px;
   inset-inline-end: 6px;
@@ -169,63 +169,63 @@
 }
 
 /* No release chip on the cover: the whole top edge, less the insets */
-.V7RuDNUxhxoBRaiGWbk3B ._1pwP4eeP1zQD7PEgmsep0W:not(:has(.se-cover-release)) ._1LJqx_qFOC8199RBQO5kU8:not(#se-none),
-.V7RuDNUxhxoBRaiGWbk3B ._1pwP4eeP1zQD7PEgmsep0W:not(:has(.se-cover-release)) > .se-sort-tag {
+.UFY-KpUxpp8- .E6FHi-jyiIw-:not(:has(.se-cover-release)) .etfNssUOoWY-:not(#se-none),
+.UFY-KpUxpp8- .E6FHi-jyiIw-:not(:has(.se-cover-release)) > .se-sort-tag {
   max-width: calc(100% - 12px);
 }
 
 /* The theme's text in Steam's label, its own words hidden */
-.V7RuDNUxhxoBRaiGWbk3B ._1LJqx_qFOC8199RBQO5kU8[data-se-tag]:not(#se-none) {
+.UFY-KpUxpp8- .etfNssUOoWY-[data-se-tag]:not(#se-none) {
   font-size: 0 !important;
 }
 
-.V7RuDNUxhxoBRaiGWbk3B ._1LJqx_qFOC8199RBQO5kU8[data-se-tag]::after,
-.V7RuDNUxhxoBRaiGWbk3B .se-sort-tag::after {
+.UFY-KpUxpp8- .etfNssUOoWY-[data-se-tag]::after,
+.UFY-KpUxpp8- .se-sort-tag::after {
   content: attr(data-se-tag);
   font: 700 var(--se-fs-xs)/24px var(--se-font);
 }
 
-.V7RuDNUxhxoBRaiGWbk3B ._1LJqx_qFOC8199RBQO5kU8[data-se-tone="muted"]::after,
-.V7RuDNUxhxoBRaiGWbk3B .se-sort-tag[data-se-tone="muted"]::after {
+.UFY-KpUxpp8- .etfNssUOoWY-[data-se-tone="muted"]::after,
+.UFY-KpUxpp8- .se-sort-tag[data-se-tone="muted"]::after {
   color: var(--se-text-muted);
 }
 
 /* All achieved: gold beside Steam's medal, as the label's own rule */
-.V7RuDNUxhxoBRaiGWbk3B ._1LJqx_qFOC8199RBQO5kU8:has(svg, img):not(#se-none) {
+.UFY-KpUxpp8- .etfNssUOoWY-:has(svg, img):not(#se-none) {
   display: flex !important;
   color: var(--se-gold-text) !important;
 }
 
-.V7RuDNUxhxoBRaiGWbk3B ._1LJqx_qFOC8199RBQO5kU8._1KR40mXc7Z4Dss99aBDbyN {
+.UFY-KpUxpp8- .etfNssUOoWY-.VJZzQ0bQVW4- {
   --se-tag-dot: var(--se-mc-good);
 }
 
-.V7RuDNUxhxoBRaiGWbk3B ._1LJqx_qFOC8199RBQO5kU8._1H3NRDhuiZh5xH5jZsiI38 {
+.UFY-KpUxpp8- .etfNssUOoWY-.mefPxVMQRuk- {
   --se-tag-dot: var(--se-mc-mixed);
 }
 
-.V7RuDNUxhxoBRaiGWbk3B ._1LJqx_qFOC8199RBQO5kU8._3lWVD8RYypVvbk60T5Vqcs {
+.UFY-KpUxpp8- .etfNssUOoWY-.N9zwyBfVrTk- {
   --se-tag-dot: var(--se-mc-bad);
 }
 
-.V7RuDNUxhxoBRaiGWbk3B .se-sort-tag[data-se-tone="good"] {
+.UFY-KpUxpp8- .se-sort-tag[data-se-tone="good"] {
   --se-tag-dot: var(--se-review-positive);
 }
 
-.V7RuDNUxhxoBRaiGWbk3B .se-sort-tag[data-se-tone="mixed"] {
+.UFY-KpUxpp8- .se-sort-tag[data-se-tone="mixed"] {
   --se-tag-dot: var(--se-warning);
 }
 
-.V7RuDNUxhxoBRaiGWbk3B .se-sort-tag[data-se-tone="bad"] {
+.UFY-KpUxpp8- .se-sort-tag[data-se-tone="bad"] {
   --se-tag-dot: var(--se-danger);
 }
 
-.V7RuDNUxhxoBRaiGWbk3B ._1LJqx_qFOC8199RBQO5kU8._1KR40mXc7Z4Dss99aBDbyN::before,
-.V7RuDNUxhxoBRaiGWbk3B ._1LJqx_qFOC8199RBQO5kU8._1H3NRDhuiZh5xH5jZsiI38::before,
-.V7RuDNUxhxoBRaiGWbk3B ._1LJqx_qFOC8199RBQO5kU8._3lWVD8RYypVvbk60T5Vqcs::before,
-.V7RuDNUxhxoBRaiGWbk3B .se-sort-tag[data-se-tone="good"]::before,
-.V7RuDNUxhxoBRaiGWbk3B .se-sort-tag[data-se-tone="mixed"]::before,
-.V7RuDNUxhxoBRaiGWbk3B .se-sort-tag[data-se-tone="bad"]::before {
+.UFY-KpUxpp8- .etfNssUOoWY-.VJZzQ0bQVW4-::before,
+.UFY-KpUxpp8- .etfNssUOoWY-.mefPxVMQRuk-::before,
+.UFY-KpUxpp8- .etfNssUOoWY-.N9zwyBfVrTk-::before,
+.UFY-KpUxpp8- .se-sort-tag[data-se-tone="good"]::before,
+.UFY-KpUxpp8- .se-sort-tag[data-se-tone="mixed"]::before,
+.UFY-KpUxpp8- .se-sort-tag[data-se-tone="bad"]::before {
   content: "";
   display: inline-block;
   width: 8px;
@@ -240,14 +240,14 @@
  * The count badge beside "Favorites" sat below the name: Steam aligns that
  * row to the top (CollectionDropDown), so center it and let the badge box hug its pill.
  */
-._1YdRdM9TZ_3Xolwv9aVEv- ._DialogInputContainer,
-._1YdRdM9TZ_3Xolwv9aVEv- {
+.HgAA6kqj8wo- ._DialogInputContainer,
+.HgAA6kqj8wo- {
   align-items: center !important;
 }
 
-._1LJqx_qFOC8199RBQO5kU8 *:has(svg, img):not(se-none),
-._1LJqx_qFOC8199RBQO5kU8 svg:not(se-none),
-._1LJqx_qFOC8199RBQO5kU8 img:not(se-none) {
+.etfNssUOoWY- *:has(svg, img):not(se-none),
+.etfNssUOoWY- svg:not(se-none),
+.etfNssUOoWY- img:not(se-none) {
   position: static !important;
   inset: auto !important;
   transform: none !important;
@@ -257,7 +257,7 @@
   max-height: 18px !important;
 }
 
-._1LJqx_qFOC8199RBQO5kU8 *:has(svg, img):not(se-none) {
+.etfNssUOoWY- *:has(svg, img):not(se-none) {
   display: inline-flex !important;
   align-items: center !important;
   width: auto !important;
@@ -266,14 +266,14 @@
 }
 
 /* :not(se-none): the weight of the :has(svg, img) these had, which any svg or img inside meets */
-._1LJqx_qFOC8199RBQO5kU8:not(se-none) svg,
-._1LJqx_qFOC8199RBQO5kU8:not(se-none) img {
+.etfNssUOoWY-:not(se-none) svg,
+.etfNssUOoWY-:not(se-none) img {
   width: 12px !important;
   height: 18px !important;
 }
 
 /* Two medals (base game and DLC) overlap slightly, as Steam intends */
-._1LJqx_qFOC8199RBQO5kU8:has(svg, img) ._2c-xpzS0W1WUVgT3vTqNDB + ._2c-xpzS0W1WUVgT3vTqNDB {
+.etfNssUOoWY-:has(svg, img) .DCmcOlBUfIY- + .DCmcOlBUfIY- {
   margin-left: calc(-1 * var(--se-space-1)) !important;
 }
 
@@ -287,26 +287,26 @@
  * grew back from 0 in a fading grey and pushed the covers down. A game dragged over the shelves
  * keeps Steam's dashed outline (DropOption, DropTarget).
  */
-.V7RuDNUxhxoBRaiGWbk3B:not(._1HgDLE-DG3HVYV4bVvKdAJ *, ._3oXyqYCk5syor0ZiuqyboQ *) {
+.UFY-KpUxpp8-:not(._0lDNOjqDiYY- *, ._1Ve-Oi9TvTI- *) {
   border-width: 0 !important;
   padding-inline: 0 !important;
   transition: none !important;
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z:not(._2Ho8z58cxQIJljp55uGkdt) {
+.MhmN-N-2kUI-:not(.iTYn2I9yKrw-) {
   /* ShowcaseHeader, unless reordering */
   padding-inline: 0 !important;
   border-inline-width: 0 !important;
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z ._1YdRdM9TZ_3Xolwv9aVEv-,
-._23SnllqT_AqZ1C_QHcNQ4Z ._1YdRdM9TZ_3Xolwv9aVEv- ._DialogInputContainer,
-._23SnllqT_AqZ1C_QHcNQ4Z ._1YdRdM9TZ_3Xolwv9aVEv- .DialogDropDown_CurrentDisplay {
+.MhmN-N-2kUI- .HgAA6kqj8wo-,
+.MhmN-N-2kUI- .HgAA6kqj8wo- ._DialogInputContainer,
+.MhmN-N-2kUI- .HgAA6kqj8wo- .DialogDropDown_CurrentDisplay {
   margin-inline-start: 0 !important;
   padding-inline-start: 0 !important;
 }
 
-.V7RuDNUxhxoBRaiGWbk3B ._1VMQWnw-9FBp-MVXUbWfS_ {
+.UFY-KpUxpp8- ._8X6IEnzf1X0- {
   /* ChildrenContainer: the covers */
   margin-inline: 0 !important;
 }
@@ -318,19 +318,19 @@
  * row scrolled into a long shelf too). Reduced motion: core/motion.css,
  * options/appearance/motion-reduced.css.
  */
-.V7RuDNUxhxoBRaiGWbk3B .DGRkX_HYUzbFaqRysWQVi._1IbFazcMmDTDEKFF0UG34d {
+.UFY-KpUxpp8- .tvTQjzHvd7Y-.XidfOqKCwTc- {
   transition: none;
 }
 
-.V7RuDNUxhxoBRaiGWbk3B ._1IbFazcMmDTDEKFF0UG34d [role="row"]:not([aria-rowindex="1"]) > * {
+.UFY-KpUxpp8- .XidfOqKCwTc- [role="row"]:not([aria-rowindex="1"]) > * {
   animation: se-menu-in var(--se-dur-long) var(--se-ease) backwards;
 }
 
-.V7RuDNUxhxoBRaiGWbk3B ._1IbFazcMmDTDEKFF0UG34d [role="row"]:not([aria-rowindex="1"], [aria-rowindex="2"]) > * {
+.UFY-KpUxpp8- .XidfOqKCwTc- [role="row"]:not([aria-rowindex="1"], [aria-rowindex="2"]) > * {
   animation-delay: var(--se-dur-fast);
 }
 
-._1-skwOMFU54o8vsHS7-ZDu {
+.GvGthuB6XH4- {
   /* NewUpdates (the scrolling row) */
   margin-inline: 0 !important;
 }
@@ -339,15 +339,15 @@
  * What's New's arrows come from Steam's "pageable" header (PageLeft/PageRight of
  * module 29158), now in the same round-button rules as the shelf arrows above.
  */
-.bsNegRKT1Hbv4tqHrOk9- {
+.SdyOJ8PQ040- {
   /* PageClickContainer */
   display: flex;
   align-items: center;
   gap: var(--se-space-1);
 }
 
-.bsNegRKT1Hbv4tqHrOk9- ._14b-hQsLwSwYcELtknxCUX,
-.bsNegRKT1Hbv4tqHrOk9- ._3IIEUTw03Vm3Mk54jlnUaT {
+.SdyOJ8PQ040- .E7kPfHFmBhE-,
+.SdyOJ8PQ040- .L5GzBtvwZOw- {
   margin-inline-end: 0 !important;
 }
 
@@ -356,13 +356,13 @@
  * The button in a card's corner on hover (EventOptions) that opens Remove / Show Less /
  * Show More: a rounded-square "⋯" like the header's buttons, instead of the 15 px gray square.
  */
-._2-p7shAZYrRijpaTU9bAFR {
+.elUsDdX4Q6k- {
   top: 8px !important;
   inset-inline-end: 8px !important;
   padding: 0 !important;
 }
 
-._2-p7shAZYrRijpaTU9bAFR > div {
+.elUsDdX4Q6k- > .tD7OLdyQtjY- {
   width: 28px !important;
   height: 28px !important;
   border-radius: var(--se-radius-sm);
@@ -372,29 +372,31 @@
 }
 
 /* The hit area grows to --se-hit around the 28 px button; the look stays */
-._2-p7shAZYrRijpaTU9bAFR > div::before {
+.elUsDdX4Q6k- > .tD7OLdyQtjY-::before {
   content: "";
   position: absolute;
   inset: calc((28px - var(--se-hit)) / 2);
 }
 
-._2-p7shAZYrRijpaTU9bAFR:hover > div {
+.elUsDdX4Q6k-:hover > .tD7OLdyQtjY- {
   background: var(--se-accent-surface) !important;
   box-shadow: 0 4px 12px -4px var(--se-black-70), inset 0 0 0 1px var(--se-accent);
 }
 
-/* The "⋯": a mask in the text tone, white on hover */
-._2-p7shAZYrRijpaTU9bAFR > div::after {
+/* The "⋯": a mask in the text tone, white on hover. Steam's own :after (its hover arrow, shown
+   through --news-event-options-hovered) is this pseudo-element: opacity keeps the dots up. */
+.elUsDdX4Q6k- > .tD7OLdyQtjY-::after {
   content: "";
   position: absolute;
   inset: 0;
+  opacity: 1;
   background: var(--se-text);
   -webkit-mask: var(--se-icon-dots-light) center / var(--se-icon-glyph) no-repeat;
   mask: var(--se-icon-dots-light) center / var(--se-icon-glyph) no-repeat;
   pointer-events: none;
 }
 
-._2-p7shAZYrRijpaTU9bAFR:hover > div::after {
+.elUsDdX4Q6k-:hover > .tD7OLdyQtjY-::after {
   background: var(--se-text-strong);
 }
 
@@ -404,7 +406,7 @@
  * A toggle with one icon, the theme's duotone rows: muted while the shelf shows one row, lit as
  * selected while it shows all. Steam turns its arrow to say which (rotate(270deg) collapsed).
  */
-._23SnllqT_AqZ1C_QHcNQ4Z ._3sz4Ldugm_cV_JaHOErVR8 {
+.MhmN-N-2kUI- .zpLV94fNZcw- {
   box-sizing: border-box;
   width: 32px !important;
   height: 32px !important;
@@ -420,7 +422,7 @@
   transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z ._3sz4Ldugm_cV_JaHOErVR8:hover {
+.MhmN-N-2kUI- .zpLV94fNZcw-:hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -428,7 +430,7 @@
   color: var(--se-text);
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z ._3sz4Ldugm_cV_JaHOErVR8:not(:has(svg[style*="270deg"])) {
+.MhmN-N-2kUI- .zpLV94fNZcw-:not(:has(svg[style*="270deg"])) {
   /* expanded */
   background: var(--se-selected) !important;
   --se-text-faint: var(--se-text-muted);
@@ -437,11 +439,11 @@
   color: var(--se-text-strong);
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z ._3sz4Ldugm_cV_JaHOErVR8 svg {
+.MhmN-N-2kUI- .zpLV94fNZcw- svg {
   display: none !important;
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z ._3sz4Ldugm_cV_JaHOErVR8::after {
+.MhmN-N-2kUI- .zpLV94fNZcw-::after {
   content: "";
   display: block;
   width: 16px;
@@ -457,7 +459,7 @@
  * in "…" instead of running into the next card; the icon is a clean circle. (The row's
  * cards: client/home/whats-new.css.)
  */
-._2hemZcvJgBSV9YvlToW1Zv {
+.dJqzHJwwVZI- {
   box-sizing: border-box;
   max-width: 100% !important;
   min-width: 0;
@@ -465,7 +467,7 @@
   font-weight: 400 !important;
 }
 
-._2hemZcvJgBSV9YvlToW1Zv ._28IqrZIgxpqkUQyhdaLDUN {
+.dJqzHJwwVZI- .l-LiNZMxAiU- {
   /* GameName */
   min-width: 0;
   overflow: hidden;
@@ -474,18 +476,18 @@
   color: var(--se-text-dim) !important;
 }
 
-._2hemZcvJgBSV9YvlToW1Zv:hover {
+.dJqzHJwwVZI-:hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
 }
 
-._2hemZcvJgBSV9YvlToW1Zv:hover ._28IqrZIgxpqkUQyhdaLDUN {
+.dJqzHJwwVZI-:hover .l-LiNZMxAiU- {
   color: var(--se-text-strong) !important;
 }
 
-._3tdftHFf8tvdJW34S-KwjR {
+.pm7R4FXmyX8- {
   /* GameIcon */
   flex: 0 0 auto;
   width: 20px !important;
@@ -495,7 +497,7 @@
   overflow: hidden;
 }
 
-._3tdftHFf8tvdJW34S-KwjR img {
+.pm7R4FXmyX8- img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -507,7 +509,7 @@
  * button (SettingsButton) at the far end with the page arrows, one set of 32 px rounded-square
  * buttons.
  */
-._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO {
+.txLryFC2Jig- .eKkZxjHwX84- {
   /* HeaderPageControls */
   align-items: center !important;
   gap: var(--se-space-2);
@@ -515,7 +517,7 @@
 }
 
 /* Its cards' count after the name, "· 12" (client/home/home-shelves.js), as the shelf headers show theirs */
-._17uEBe5Ri8TMsnfELvs8-N .se-news-count[data-se-count]::after {
+.txLryFC2Jig- .se-news-count[data-se-count]::after {
   content: "· " attr(data-se-count);
   margin-left: var(--se-space-1);
   font: var(--se-label-font);
@@ -524,7 +526,7 @@
   color: var(--se-text-dim);
 }
 
-._17uEBe5Ri8TMsnfELvs8-N .bsNegRKT1Hbv4tqHrOk9- {
+.txLryFC2Jig- .SdyOJ8PQ040- {
   /* PageClickContainer: the arrows as far apart as the settings button is from them */
   gap: var(--se-space-2);
   /* Steam's auto start split the free space with the title's, leaving the gear mid-row */
@@ -536,7 +538,7 @@
  * in one box (SettingsAndUndoContainer): the note first, then the button beside the arrows. The
  * note's text muted, Undo a small button.
  */
-._17uEBe5Ri8TMsnfELvs8-N .woCAUvqQuIps1o6Odrfb3 {
+.txLryFC2Jig- .Fka5uWiaAMU- {
   align-items: center;
   gap: var(--se-space-2);
 }
@@ -552,7 +554,7 @@
   }
 }
 
-._17uEBe5Ri8TMsnfELvs8-N ._2Yry4I6mF5baTtagAVA_cr {
+.txLryFC2Jig- .STED7-VCG-c- {
   /* UpdateLoweredPriorityNotice */
   animation-name: se-wn-note-out;
   display: flex;
@@ -567,7 +569,7 @@
   color: var(--se-text-muted) !important;
 }
 
-._17uEBe5Ri8TMsnfELvs8-N ._2Yry4I6mF5baTtagAVA_cr ._2sdvic79rOzTYDZw2nrgmL {
+.txLryFC2Jig- .STED7-VCG-c- .Boxofi2JEFQ- {
   /* UpdateLoweredPriorityUndo */
   display: flex;
   align-items: center;
@@ -583,7 +585,7 @@
   transition: background-color var(--se-dur) var(--se-ease);
 }
 
-._17uEBe5Ri8TMsnfELvs8-N ._2Yry4I6mF5baTtagAVA_cr ._2sdvic79rOzTYDZw2nrgmL:hover {
+.txLryFC2Jig- .STED7-VCG-c- .Boxofi2JEFQ-:hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -591,11 +593,11 @@
 }
 
 /* Steam's empty slot after the settings button */
-._17uEBe5Ri8TMsnfELvs8-N ._2o5c89vAnrXN8C60QTSMqO > div:empty {
+.txLryFC2Jig- .eKkZxjHwX84- > div:empty {
   display: none;
 }
 
-._17uEBe5Ri8TMsnfELvs8-N ._2hfibYuzyMOQ0sj2egsHh0 {
+.txLryFC2Jig- .tnPNdVoAYFw- {
   /* Name, as Home's panel headings ("WHAT'S NEW · 24", client/home/stage/stage-tray.css .se-hs-nh) */
   font: var(--se-label-font) !important;
   letter-spacing: var(--se-label-spacing) !important;
@@ -605,7 +607,7 @@
   margin-inline-end: auto;
 }
 
-._17uEBe5Ri8TMsnfELvs8-N ._1eFe5VbyACJE4RVGpOWKMC {
+.txLryFC2Jig- .nyk5sVqGJYg- {
   /* SettingsButton */
   display: flex !important;
   align-items: center;
@@ -619,7 +621,7 @@
   transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
 }
 
-._17uEBe5Ri8TMsnfELvs8-N ._1eFe5VbyACJE4RVGpOWKMC:hover {
+.txLryFC2Jig- .nyk5sVqGJYg-:hover {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -628,11 +630,11 @@
 }
 
 /* Steam's filled gear goes; the core settings icon (duotone in its mask) */
-._17uEBe5Ri8TMsnfELvs8-N ._1eFe5VbyACJE4RVGpOWKMC svg {
+.txLryFC2Jig- .nyk5sVqGJYg- svg {
   display: none !important;
 }
 
-._17uEBe5Ri8TMsnfELvs8-N ._1eFe5VbyACJE4RVGpOWKMC::after {
+.txLryFC2Jig- .nyk5sVqGJYg-::after {
   content: "";
   display: block;
   width: 16px;
@@ -652,7 +654,7 @@
  * header's 48 px height. Without that header (What's New off or still loading) they keep a short
  * row at the shelves' top, at the end. AddShowcaseRow's rules go.
  */
-._3SkuN_ykQuWGF94fclHdhJ {
+.E7wIk29vQGI- {
   display: flex !important;
   justify-content: flex-end !important;
   align-items: center;
@@ -661,7 +663,7 @@
   padding: 0 !important;
 }
 
-._2AUVZlzQq67qe3yhLZsPPB:has(._17uEBe5Ri8TMsnfELvs8-N ._1eFe5VbyACJE4RVGpOWKMC) ._3SkuN_ykQuWGF94fclHdhJ:not(#se-none) {
+.td8i5i5b0Hw-:has(.txLryFC2Jig- .nyk5sVqGJYg-) .E7wIk29vQGI-:not(#se-none) {
   position: absolute;
   top: var(--se-space-4);
   inset-inline-end: calc(var(--se-space-5) + 3 * 32px + 3 * var(--se-space-2));
@@ -672,11 +674,11 @@
 
 /* Steam's note with Undo after Show Less / Show More widens What's New's buttons for a while:
    the tools step aside until it goes */
-._2AUVZlzQq67qe3yhLZsPPB:has(._17uEBe5Ri8TMsnfELvs8-N ._2Yry4I6mF5baTtagAVA_cr) ._3SkuN_ykQuWGF94fclHdhJ {
+.td8i5i5b0Hw-:has(.txLryFC2Jig- .STED7-VCG-c-) .E7wIk29vQGI- {
   visibility: hidden;
 }
 
-._3SkuN_ykQuWGF94fclHdhJ::after {
+.E7wIk29vQGI-::after {
   content: "";
   order: 3;
   width: 1px;
@@ -684,12 +686,12 @@
   background: var(--se-hairline);
 }
 
-._3SkuN_ykQuWGF94fclHdhJ > ._1PhK8scyztOxjJwWUpkiLJ {
+.E7wIk29vQGI- > .tG7qCineEyU- {
   /* RuleLeft, RuleRight */
   display: none !important;
 }
 
-._3SkuN_ykQuWGF94fclHdhJ ._2aw5aUUo3lrK6wxJb4_ms5 {
+.E7wIk29vQGI- .p0oatbGjOv4- {
   /* AddShowcase */
   display: inline-flex !important;
   flex: none !important;
@@ -710,8 +712,8 @@
   transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
 }
 
-._3SkuN_ykQuWGF94fclHdhJ ._2aw5aUUo3lrK6wxJb4_ms5:hover,
-._3SkuN_ykQuWGF94fclHdhJ._3dQDoCmoAJqOiOK7oAJIKM ._2aw5aUUo3lrK6wxJb4_ms5 {
+.E7wIk29vQGI- .p0oatbGjOv4-:hover,
+.E7wIk29vQGI-.INRc5UHfMrs- .p0oatbGjOv4- {
   /* ButtonHovered */
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
@@ -721,17 +723,17 @@
 }
 
 /* Reached by Tab (client/home/shelf-arrange.js makes it a button) */
-._3SkuN_ykQuWGF94fclHdhJ ._2aw5aUUo3lrK6wxJb4_ms5:focus-visible {
+.E7wIk29vQGI- .p0oatbGjOv4-:focus-visible {
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);
 }
 
 /* Steam's ringed plus goes; the core plus before the words */
-._3SkuN_ykQuWGF94fclHdhJ ._2aw5aUUo3lrK6wxJb4_ms5 svg {
+.E7wIk29vQGI- .p0oatbGjOv4- svg {
   display: none !important;
 }
 
-._3SkuN_ykQuWGF94fclHdhJ ._2aw5aUUo3lrK6wxJb4_ms5::before {
+.E7wIk29vQGI- .p0oatbGjOv4-::before {
   content: "";
   flex: none;
   width: 14px;
@@ -785,7 +787,7 @@
   mask: var(--se-icon-grip) center / 20px no-repeat;
 }
 
-._3SkuN_ykQuWGF94fclHdhJ ._2aw5aUUo3lrK6wxJb4_ms5._1MNhU5EYdeegJRmQ51prWb,
+.E7wIk29vQGI- .p0oatbGjOv4-.ho6xL8OGVB4-,
 .se-shelf-arrange:disabled:not(.se-none) {
   /* Disabled: an empty shelf waiting to be set (Steam's); fewer than two shelves (the theme's) */
   opacity: var(--se-btn-disabled-opacity) !important;
@@ -800,8 +802,8 @@
  * collection shelf. They take their content's height and a collection shelf's room under it.
  * !important: Steam's inline height (sp.js).
  */
-._1RLnyCu6_DW-NTlpHTBhig,
-._3iXvgnyrIW0ldDNbrIhAyc {
+._4oykDUahyE0-,
+.IshZxlCqRzI- {
   height: auto !important;
   padding-bottom: var(--se-space-4);
 }
@@ -812,8 +814,8 @@
  * cover about 9 px past its box above and 11 px below, ring included. Room round them inside it,
  * given back by as much outside, so nothing moves
  */
-._1RLnyCu6_DW-NTlpHTBhig > ._3CJctA7pLVdwHzNF5JmORE,
-._3iXvgnyrIW0ldDNbrIhAyc > ._3CJctA7pLVdwHzNF5JmORE {
+._4oykDUahyE0- > ._2GDwall-nk8-,
+.IshZxlCqRzI- > ._2GDwall-nk8- {
   padding-block: var(--se-space-3) var(--se-space-4);
   margin-block: calc(-1 * var(--se-space-3)) calc(-1 * var(--se-space-4));
 }
@@ -822,8 +824,8 @@
  * Date labels over the cards ("Yesterday", "This week"): Steam's 1px divider-thin type
  * becomes the same small muted label as What's New's dates.
  */
-._1ANYFgwMyPpwJjIndAdGSr,
-._1NfcbH4-VtKb4Li2YePACD {
+._8uPv4QfHqkk-,
+.WI2nPeaJvFI- {
   /* AddedDate (Recent Games, Play Next) */
   font-size: var(--se-fs-sm) !important;
   font-weight: 600 !important;
@@ -834,7 +836,7 @@
 
 /* A game paged to the front inside a day carries its day (client/home/home-shelves.js): in
    EmptyDate, Steam's blank slot, at AddedDate's size */
-._1esfEVxhqNfh8fzr_kEGKa ._33gR3fahL5J0_5r8o8YyOi[data-se-date]::after {
+.Ga0gQQGsqjc- ._3Jt0WATDdeY-[data-se-date]::after {
   content: attr(data-se-date);
   white-space: nowrap;
   font: 600 var(--se-fs-sm)/14px var(--se-font);
@@ -842,8 +844,8 @@
 }
 
 /* Play Next's line under its title */
-._1kdinbVqPuXSbJRQa_pAuw,
-._2VByWZ91DPPVmK_PDiHEmq {
+.nC5xWv6ACu4-,
+.WvW2fvHqId4- {
   /* PlayNextSubHead, PlayNextCarouselSubHeading */
   font-size: var(--se-fs-base) !important;
   font-weight: 400 !important;
@@ -855,21 +857,21 @@
 /*
  * The wide first Recent Games card: one rounded card, its art's own corners square inside it.
  */
-.WYgDg9NyCcMIVuMyZ_NBC._3VOR2AeYATx3qSE0I-Pm-5 {
+._8yMpZzQWXLQ-.LhH5J207YUM- {
   /* LibraryItemBox.Landscape */
   border-radius: var(--se-radius-md) !important;
   overflow: hidden !important;
   background: var(--se-field) !important;
 }
 
-.WYgDg9NyCcMIVuMyZ_NBC._3VOR2AeYATx3qSE0I-Pm-5 img {
+._8yMpZzQWXLQ-.LhH5J207YUM- img {
   border-radius: 0 !important;
 }
 
 /* It lifts on hover and focus as every other cover: Steam leaves its Landscape card out of the
    tilt (sp.css, HoversEnabled ... LibraryItemBox:hover:not(.Landscape)) */
-._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC._3VOR2AeYATx3qSE0I-Pm-5:hover,
-._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC._3VOR2AeYATx3qSE0I-Pm-5._2YsY_x7hLyKlUqjX9bhn0R {
+.gk1GWMw9Zas- ._8yMpZzQWXLQ-.LhH5J207YUM-:hover,
+.gk1GWMw9Zas- ._8yMpZzQWXLQ-.LhH5J207YUM-.tA9AB-m3NW0- {
   /* ShowAsHovered */
   z-index: var(--se-z-raised);
   transform: rotateX(3deg) translateZ(15px);
@@ -879,14 +881,14 @@
 /*
  * The wide card's art is a game's header capsule (about 2.1:1, the card about 1.4:1): whole and
  * centred, never cropped, over Steam's own blurred copy of it filling the card. That copy lives
- * in the card's footer (RecentGameFooter ._2d1hSvdpY5L2-GN1EnUb9Z: FooterBlurImageContainer
- * .RhmvOTLHkomDhCTDX9hLA, its img ._2nq-zpLz_Efnz7D3Qzi4mA), so the footer becomes the card's
+ * in the card's footer (RecentGameFooter .tl3IX5nnQlU-: FooterBlurImageContainer
+ * .snjJF49ONH4-, its img .TJ3t3DUoIlU-), so the footer becomes the card's
  * backdrop and the rest of it goes: Time played and its lines (the hover card says the same).
  * The Play button sits under the theme's chip like any cover's (client/home/home-shelves.js,
  * client/library/cover-state.css), or goes with the chips off (cover-chips-off.css).
  * !important: Steam's own footer and image rules (sp.css), some at equal weight.
  */
-._3VOR2AeYATx3qSE0I-Pm-5 ._2d1hSvdpY5L2-GN1EnUb9Z {
+.LhH5J207YUM- .tl3IX5nnQlU- {
   inset: 0 !important;
   z-index: var(--se-z-base) !important;
   height: auto !important;
@@ -895,11 +897,11 @@
   pointer-events: none;
 }
 
-._3VOR2AeYATx3qSE0I-Pm-5 ._2d1hSvdpY5L2-GN1EnUb9Z > :not(.RhmvOTLHkomDhCTDX9hLA) {
+.LhH5J207YUM- .tl3IX5nnQlU- > :not(.snjJF49ONH4-) {
   display: none !important;
 }
 
-._3VOR2AeYATx3qSE0I-Pm-5 ._2d1hSvdpY5L2-GN1EnUb9Z > .RhmvOTLHkomDhCTDX9hLA {
+.LhH5J207YUM- .tl3IX5nnQlU- > .snjJF49ONH4- {
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
@@ -907,7 +909,7 @@
 }
 
 /* Steam places the copy by offsets of its own; the blur thins its edges, so it overhangs them */
-._3VOR2AeYATx3qSE0I-Pm-5 ._2d1hSvdpY5L2-GN1EnUb9Z ._2nq-zpLz_Efnz7D3Qzi4mA {
+.LhH5J207YUM- .tl3IX5nnQlU- .TJ3t3DUoIlU- {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -921,20 +923,20 @@
 /*
  * The wide card (Recent Games' and Play Next's first) takes the art's shape (a header capsule,
  * 460 × 215) at Steam's height: the art fills it whole. Steam sizes the card and its holders to
- * the carousel's item width: !important. The item (RecentGame ._1esfEVxhqNfh8fzr_kEGKa,
- * PlayNextSuggestion ._2a9SnCjTTOhX5y6SfbKFkC), its media container (._2XftMcBO9aY7VXCivzuW7-,
- * ._2AcrNSWTpZfTiTG4z0ZQpk) and Draggable ._1pwP4eeP1zQD7PEgmsep0W follow the card
- * (FeaturedCapsule .xp7A-08Y404Of3FBHqX32).
+ * the carousel's item width: !important. The item (RecentGame .Ga0gQQGsqjc-,
+ * PlayNextSuggestion ._24Rcpny8PZE-), its media container (.otbD9L-pqbo-,
+ * .AFWGtNGrRHc-) and Draggable .E6FHi-jyiIw- follow the card
+ * (FeaturedCapsule .SyVelFS-IFg-).
  */
-._1esfEVxhqNfh8fzr_kEGKa:has(.xp7A-08Y404Of3FBHqX32),
-._2a9SnCjTTOhX5y6SfbKFkC:has(.xp7A-08Y404Of3FBHqX32),
-:is(._1esfEVxhqNfh8fzr_kEGKa, ._2a9SnCjTTOhX5y6SfbKFkC):has(.xp7A-08Y404Of3FBHqX32) ._2XftMcBO9aY7VXCivzuW7-,
-:is(._1esfEVxhqNfh8fzr_kEGKa, ._2a9SnCjTTOhX5y6SfbKFkC):has(.xp7A-08Y404Of3FBHqX32) ._2AcrNSWTpZfTiTG4z0ZQpk,
-:is(._1esfEVxhqNfh8fzr_kEGKa, ._2a9SnCjTTOhX5y6SfbKFkC):has(.xp7A-08Y404Of3FBHqX32) ._1pwP4eeP1zQD7PEgmsep0W {
+.Ga0gQQGsqjc-:has(.SyVelFS-IFg-),
+._24Rcpny8PZE-:has(.SyVelFS-IFg-),
+:is(.Ga0gQQGsqjc-, ._24Rcpny8PZE-):has(.SyVelFS-IFg-) .otbD9L-pqbo-,
+:is(.Ga0gQQGsqjc-, ._24Rcpny8PZE-):has(.SyVelFS-IFg-) .AFWGtNGrRHc-,
+:is(.Ga0gQQGsqjc-, ._24Rcpny8PZE-):has(.SyVelFS-IFg-) .E6FHi-jyiIw- {
   width: auto !important;
 }
 
-.WYgDg9NyCcMIVuMyZ_NBC.xp7A-08Y404Of3FBHqX32 {
+._8yMpZzQWXLQ-.SyVelFS-IFg- {
   width: auto !important;
   aspect-ratio: 460 / 215;
 }
@@ -945,12 +947,12 @@
  * 2:3 shape, Steam's header art and its blurred copy hidden under it. A game without a cover
  * anywhere shows its name there instead (.se-lead-noart).
  */
-.WYgDg9NyCcMIVuMyZ_NBC.xp7A-08Y404Of3FBHqX32[data-se-portrait] {
+._8yMpZzQWXLQ-.SyVelFS-IFg-[data-se-portrait] {
   aspect-ratio: 2 / 3;
 }
 
-.WYgDg9NyCcMIVuMyZ_NBC.xp7A-08Y404Of3FBHqX32[data-se-portrait] ._2IYf7aM4eYQ2Oh-ntmzHbm,
-.WYgDg9NyCcMIVuMyZ_NBC.xp7A-08Y404Of3FBHqX32[data-se-portrait] ._2d1hSvdpY5L2-GN1EnUb9Z {
+._8yMpZzQWXLQ-.SyVelFS-IFg-[data-se-portrait] .u3hyiCLBqlw-,
+._8yMpZzQWXLQ-.SyVelFS-IFg-[data-se-portrait] .tl3IX5nnQlU- {
   visibility: hidden;
 }
 
@@ -979,7 +981,7 @@
 }
 
 /* PortraitImage.Landscape: the card's height (Steam pins it to the top only), above the backdrop */
-._2IYf7aM4eYQ2Oh-ntmzHbm._3VOR2AeYATx3qSE0I-Pm-5 {
+.u3hyiCLBqlw-.LhH5J207YUM- {
   top: 0 !important;
   bottom: 0 !important;
   z-index: var(--se-z-raised);
@@ -987,8 +989,8 @@
   background: none !important;
 }
 
-._2IYf7aM4eYQ2Oh-ntmzHbm._3VOR2AeYATx3qSE0I-Pm-5 img,
-img._2IYf7aM4eYQ2Oh-ntmzHbm._3VOR2AeYATx3qSE0I-Pm-5 {
+.u3hyiCLBqlw-.LhH5J207YUM- img,
+img.u3hyiCLBqlw-.LhH5J207YUM- {
   width: 100% !important;
   height: 100% !important;
   object-fit: contain !important;
@@ -1001,7 +1003,7 @@ img._2IYf7aM4eYQ2Oh-ntmzHbm._3VOR2AeYATx3qSE0I-Pm-5 {
  * (client/library/sort-segments.css orders the header); the toolbar's 8 px from the picker, as
  * the Collapser (the header's gap is 16)
  */
-._23SnllqT_AqZ1C_QHcNQ4Z > [data-se-ready-off]:not(#se-none) {
+.MhmN-N-2kUI- > [data-se-ready-off]:not(#se-none) {
   order: 3;
   margin-inline-start: calc(var(--se-space-2) - var(--se-space-4));
 }

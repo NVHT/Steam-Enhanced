@@ -5,8 +5,8 @@
  * collection's; the name, its pencil, count and summary give way to the game's name and a line
  * of facts (.se-cpv). Chips, sort and view switch stay where they are.
  *
- * Steam's CollectionName ._2oJt3qYLAqr6xMjnpmBFLN, EditButton ._12pDikfkuNH_o3MHKU1skz, the
- * name's side buttons ._8JUfQypf4Uxt2i_hxBk_t and ._2cTiGDjpUyBonh9hRHHcwz.
+ * Steam's CollectionName ._-5DvQLwqgoA-, EditButton .iox-msckCuw-, the
+ * name's side buttons .Jm4JmPqWI-c- and .pRnalWXToiI-.
  */
 
 .se-cpv-art {
@@ -19,10 +19,10 @@
 }
 
 /* The collection's words give way to the game's */
-[data-se-cbanner][data-se-preview] ._2oJt3qYLAqr6xMjnpmBFLN,
-[data-se-cbanner][data-se-preview] ._12pDikfkuNH_o3MHKU1skz,
-[data-se-cbanner][data-se-preview] ._8JUfQypf4Uxt2i_hxBk_t,
-[data-se-cbanner][data-se-preview] ._2cTiGDjpUyBonh9hRHHcwz,
+[data-se-cbanner][data-se-preview] ._-5DvQLwqgoA-,
+[data-se-cbanner][data-se-preview] .iox-msckCuw-,
+[data-se-cbanner][data-se-preview] .Jm4JmPqWI-c-,
+[data-se-cbanner][data-se-preview] .pRnalWXToiI-,
 [data-se-cbanner][data-se-preview] > .se-cb-count,
 [data-se-cbanner][data-se-preview] > .se-cb-summary {
   display: none !important; /* beats the name's own display (collections.css, a long name's -webkit-box) */

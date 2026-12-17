@@ -26,7 +26,7 @@
   display: none !important;
 }
 
-.se-dl-library + ._1bq4x9pa4-9RLY-dXWUZTp {
+.se-dl-library + .kBw3oxuz7a0- {
   flex: 1 1 0;
   min-width: 0;
 }
@@ -135,16 +135,16 @@
   display: none;
 }
 
-.se-dl-native-list ._3xRRJfD2xy95i9NhJxLTp0 {
+.se-dl-native-list .vkanknXlxnc- {
   width: 100%;
   height: 100%;
 }
 
-.se-dl-native-list ._3xRRJfD2xy95i9NhJxLTp0 > :not(._9sPoVBFyE_vE87mnZJ5aB) {
+.se-dl-native-list .vkanknXlxnc- > :not(.uht8-6ZJUF0-) {
   display: none !important;
 }
 
-.se-dl-native-list ._3xRRJfD2xy95i9NhJxLTp0 > ._9sPoVBFyE_vE87mnZJ5aB {
+.se-dl-native-list .vkanknXlxnc- > .uht8-6ZJUF0- {
   flex: 1 1 auto !important;
   width: 100% !important;
   min-width: 0 !important;
@@ -184,7 +184,7 @@
 }
 
 /* Queue entries: Steam's draggable wrapper around each card, spaced like the cards */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._21P7c4MWmsU2QSZeL-uyZo:not([data-se-dl-ghost]) {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .bUnE1y97uIw-:not([data-se-dl-ghost]) {
   margin: 0 0 var(--se-space-2) !important;
   border-radius: var(--se-radius-lg);
   outline-offset: 2px;

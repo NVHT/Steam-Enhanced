@@ -89,7 +89,7 @@
   overflow: hidden;
 }
 
-.multiChatDialog[data-se-chat] .MemberListColumn .friend :is(.nOdcT-MoOaXGePXLyPe0H /* playerName */, ._2Ri005Wg_uXDTa71kdRbcN /* richPresenceLabel */) {
+.multiChatDialog[data-se-chat] .MemberListColumn .friend :is(.DiM-YEuAiRQ- /* playerName */, .KzNkmPbkAaI- /* richPresenceLabel */) {
   display: block;
   margin: 0 !important;
   white-space: nowrap !important;
@@ -97,31 +97,31 @@
   text-overflow: ellipsis;
 }
 
-.multiChatDialog[data-se-chat] .MemberListColumn .nOdcT-MoOaXGePXLyPe0H {
+.multiChatDialog[data-se-chat] .MemberListColumn .DiM-YEuAiRQ- {
   font: 600 var(--se-fs-base)/16px var(--se-font), sans-serif !important;
   color: var(--se-text) !important;
 }
 
-.multiChatDialog[data-se-chat] .MemberListColumn ._2Ri005Wg_uXDTa71kdRbcN {
+.multiChatDialog[data-se-chat] .MemberListColumn .KzNkmPbkAaI- {
   font: 500 var(--se-fs-sm)/15px var(--se-font), sans-serif !important;
   color: var(--se-text-faint) !important;
 }
 
 /* With a game showing, its rich presence ("Playing on: …") is the third line: left out */
 /* (_3sxE7F… richPresenceContainer, _1cB0q… gameName, _2Ri00… richPresenceLabel) */
-.multiChatDialog[data-se-chat] .MemberListColumn ._3sxE7F1LV2IcSX68YsH9dI:has(._1cB0qtF0paHWWyj1XNcnbG) ._2Ri005Wg_uXDTa71kdRbcN:not(._1cB0qtF0paHWWyj1XNcnbG) {
+.multiChatDialog[data-se-chat] .MemberListColumn ._9lhfreYH7b4-:has(.-rLUGeiOB5k-) .KzNkmPbkAaI-:not(.-rLUGeiOB5k-) {
   display: none !important;
 }
 
-.multiChatDialog[data-se-chat] .MemberListColumn .online ._2Ri005Wg_uXDTa71kdRbcN {
+.multiChatDialog[data-se-chat] .MemberListColumn .online .KzNkmPbkAaI- {
   color: var(--se-online) !important;
 }
 
-.multiChatDialog[data-se-chat] .MemberListColumn .awayOrSnooze ._2Ri005Wg_uXDTa71kdRbcN {
+.multiChatDialog[data-se-chat] .MemberListColumn .awayOrSnooze .KzNkmPbkAaI- {
   color: color-mix(in srgb, var(--se-online) 70%, transparent) !important;
 }
 
-.multiChatDialog[data-se-chat] .MemberListColumn .ingame ._2Ri005Wg_uXDTa71kdRbcN {
+.multiChatDialog[data-se-chat] .MemberListColumn .ingame .KzNkmPbkAaI- {
   color: var(--se-running) !important;
 }
 

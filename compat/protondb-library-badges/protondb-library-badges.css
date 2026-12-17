@@ -16,7 +16,7 @@
 
 /* ---------- 1. Play bar stat ---------- */
 
-._1U7LKpx70kEsz3jJwAFOi- ._1kiZKVbDe-9Ikootk57kpA:has(> .pdb-stat-icon):not(#se-none) {
+.xs-pwV5Sklo- .pcJlQbCSw0s-:has(> .pdb-stat-icon):not(#se-none) {
   --se-stat-icon: var(--se-icon-protondb);
 }
 
@@ -25,16 +25,16 @@
  * wrapper, so the flex item is the wrapper (or the stat, without one). Order 3: after Size on
  * Disk (1) and Player Count (2), before Achievements (9).
  */
-._1mDAVT4sTzFRwJtlKCw2Ws > * > :is(
-  ._1kiZKVbDe-9Ikootk57kpA:has(> .pdb-stat-icon),
-  :has(> ._1kiZKVbDe-9Ikootk57kpA > .pdb-stat-icon)
+.DX26wbzR1iU- > * > :is(
+  .pcJlQbCSw0s-:has(> .pdb-stat-icon),
+  :has(> .pcJlQbCSw0s- > .pdb-stat-icon)
 ):not(#se-none) {
   order: 3;
 }
 
 /* ---------- 2. Library sidebar dots ---------- */
 
-._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8[data-pdb-tier]:not(#se-none)::before {
+.-RwMs73Mz64- .UKRxXJKPRQ4-[data-pdb-tier]:not(#se-none)::before {
   order: 2;
   width: 7px;
   height: 7px;
@@ -42,16 +42,16 @@
 }
 
 /* The dot takes the free space; the status icons follow it */
-._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8[data-pdb-tier] ._2-J2nMJ1zmDok8-jqXlf1e:not(#se-none):not(#se-pdb) {
+.-RwMs73Mz64- .UKRxXJKPRQ4-[data-pdb-tier] ._427CiQ3-YWY-:not(#se-none):not(#se-pdb) {
   margin-left: 0;
 }
 
 /* Filled tiers lose the plugin's dark ring; Pending stays a ring; No data a faint dot */
-._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8[data-pdb-tier]:not([data-pdb-tier="pending"], [data-pdb-tier="unknown"]):not(#se-none)::before {
+.-RwMs73Mz64- .UKRxXJKPRQ4-[data-pdb-tier]:not([data-pdb-tier="pending"], [data-pdb-tier="unknown"]):not(#se-none)::before {
   box-shadow: none;
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8[data-pdb-tier="unknown"]:not(#se-none)::before {
+.-RwMs73Mz64- .UKRxXJKPRQ4-[data-pdb-tier="unknown"]:not(#se-none)::before {
   background: var(--se-white-14);
   box-shadow: none;
 }
@@ -71,7 +71,7 @@
 /* ---------- 4. Dots toggle ---------- */
 
 /* Both toolbars (classic sidebar and title-bar list) read the same icon. */
-.se-sidebar-icons .pdb-dots-toggle > ._3mzKdQXht__YHo6PX1LmB6 {
+.se-sidebar-icons .pdb-dots-toggle > ._7U251swWt7s- {
   --se-sidebar-icon: var(--se-icon-protondb);
 }
 

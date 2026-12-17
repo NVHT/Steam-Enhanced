@@ -12,7 +12,7 @@
  * inside a margin the shadow falls in. The Steam button's anchor takes the margin back
  * (client/header/menu/placement.js). The window is marked Steam_Root_Menu by Steam.
  */
-html.Steam_Root_Menu .PP7LM0Ow1K5qkR8WElLpt:not(#se-none) {
+html.Steam_Root_Menu .JFSzUCtMXFw-:not(#se-none) {
   background: transparent !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -20,7 +20,7 @@ html.Steam_Root_Menu .PP7LM0Ow1K5qkR8WElLpt:not(#se-none) {
 }
 
 /* A left room the screen's edge narrowed (placement.js): the shadow fades out across it */
-html.Steam_Root_Menu[data-se-room-narrow] .PP7LM0Ow1K5qkR8WElLpt:not(#se-none) {
+html.Steam_Root_Menu[data-se-room-narrow] .JFSzUCtMXFw-:not(#se-none) {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--se-pop-room-left));
   mask-image: linear-gradient(to right, transparent, #000 var(--se-pop-room-left));
 }
@@ -31,7 +31,7 @@ html.Steam_Root_Menu[data-se-room-narrow] .PP7LM0Ow1K5qkR8WElLpt:not(#se-none) {
  * !important: Steam's menu CSS module (contextMenu, in steamui/sp.js) sets the surface, corners,
  * shadow and margin on it.
  */
-html.Steam_Root_Menu ._2EstNjFIIZm_WUSKm5Wt7n:not(#se-none) {
+html.Steam_Root_Menu .n2n5yuvfD-s-:not(#se-none) {
   margin: var(--se-pop-room-top) var(--se-pop-room-side) var(--se-pop-room-bottom) var(--se-pop-room-left, var(--se-pop-room-side)) !important;
   border-radius: var(--se-radius-menu) !important;
   background: var(--se-surface) !important;
@@ -40,7 +40,7 @@ html.Steam_Root_Menu ._2EstNjFIIZm_WUSKm5Wt7n:not(#se-none) {
   animation: se-menu-in var(--se-dur) var(--se-ease);
 }
 
-html.Steam_Root_Menu ._2EstNjFIIZm_WUSKm5Wt7n[data-se-closing]:not(#se-none) {
+html.Steam_Root_Menu .n2n5yuvfD-s-[data-se-closing]:not(#se-none) {
   animation: se-menu-out var(--se-dur-fast) var(--se-ease-in) forwards;
   pointer-events: none;
 }

@@ -11,16 +11,16 @@
  *   │ [ footer row         ]   │  game: friends playing · friend: badge + Steam level
  *   └──────────────────────────┘
  *
- * Friend card (module 24336, playtime from 55116): miniProfile ._2QPdq7GZ_03AD1ioPixVXW, Content
- * ._1xTATKELHR-lRS_s3A4yzd, backgrounds ._3MrYvAGQ-g7bNccn6VJNpK (video / image) and
- * ._3HzZhZyBuR0K4qXaQoHMxI (blurred avatar), Header ._3CZcHyWskP9Hc5t7AOo75A, Player
- * ._2jZ0A5VjGTNGTQm03FbLrF (+ online / in-game / offline / watchingbroadcast), playerAvatar
- * ._36eQg-jp1ebbdaE6PBniHu, Frame ._2nPONxDUmK4rQXzK4Y3vG2, playerContent ._2-pwJCHlrc7zxN4iup2TR7,
- * personaName .qiP8aEgNz331tt6X4NMNW, awayStatusLabel ._1FgWIOIaRCAekjhGj0zFWq, GameContainer
- * ._7-U6jtoeGvesTm7JFGH0-, gameLogo .A0XYrZMFUpzFpMU7qBrhJ, gameContent ._3YwnZTz_58lZ5anORkzDg3,
- * gameState ._3Hxc3f2ZlkYTKbrxVoS9sq, richPresence ._39T3EbAEqqKrJl5rX1-qPW, Bottom
- * ._26ga2HHZL2HlK6wwFImcgX, FeaturedContainer ._1KDhdcZYSzJ8bcqGIVKlWI, PlaytimeSection
- * ._1s3b90MDEzWiXAzyEg4vu2, PlaytimeContent ._28NsonuduTy4g7L-pE1ocN, TimePlayed .KiUMH-qZUhdrtWF93sxVo.
+ * Friend card (module 24336, playtime from 55116): miniProfile .tJCpCo5r9dY-, Content
+ * .vOGePKVOcl4-, backgrounds .muiMo43G1Mg- (video / image) and
+ * ._84ZaP76AcBk- (blurred avatar), Header .W9WrG6H-58k-, Player
+ * .gVMK7GEJtxc- (+ online / in-game / offline / watchingbroadcast), playerAvatar
+ * .aLLtr4iXlQQ-, Frame .lgtcHnfBxhs-, playerContent .y9n13dnyfCw-,
+ * personaName .yVNUkOCIdd4-, awayStatusLabel .Ggu8D-7EzqA-, GameContainer
+ * .IdfuZLuribQ-, gameLogo .DCC9W4izxl0-, gameContent .ayL7gitFbYs-,
+ * gameState ._4-gcw3hITg8-, richPresence .UxdrnEX3kUU-, Bottom
+ * .UGtn0gSxtMk-, FeaturedContainer .hTquQzAOTec-, PlaytimeSection
+ * .OiT2-Fnh6z8-, PlaytimeContent .XxaxS58baxs-, TimePlayed .Y3cLoU7i-3w-.
  *
  * The web pages' friend card (.miniprofile_hover) is the same design: web/shared/miniprofile.css.
  * Sizes are core/tokens.css (--se-hc-*).
@@ -31,7 +31,7 @@
 /* ── Shared pieces ─────────────────────────────────────────────────────── */
 
 /* A playtime tile: value large on top, label small under it */
-._28NsonuduTy4g7L-pE1ocN > div:not(.se-none):not(#se-none) {
+.XxaxS58baxs- > div:not(.se-none):not(#se-none) {
   min-width: 0;
   margin: 0 !important;
   padding: var(--se-space-2) var(--se-space-3);
@@ -46,13 +46,13 @@
 
 /* ── Friend card ───────────────────────────────────────────────────────── */
 
-._2QPdq7GZ_03AD1ioPixVXW:not(#se-none) {
+.tJCpCo5r9dY-:not(#se-none) {
   border-radius: var(--se-radius-lg);
   background: var(--se-surface);
   box-shadow: var(--se-shadow-pop);
 }
 
-._1xTATKELHR-lRS_s3A4yzd:not(#se-none) {
+.vOGePKVOcl4-:not(#se-none) {
   display: flex;
   flex-direction: column;
   width: var(--se-hc-width);
@@ -62,8 +62,8 @@
 }
 
 /* Banner: the profile background (video or image), else the blurred avatar, fading into the card */
-._1xTATKELHR-lRS_s3A4yzd ._3MrYvAGQ-g7bNccn6VJNpK:not(#se-none),
-._1xTATKELHR-lRS_s3A4yzd ._3HzZhZyBuR0K4qXaQoHMxI:not(#se-none) {
+.vOGePKVOcl4- .muiMo43G1Mg-:not(#se-none),
+.vOGePKVOcl4- ._84ZaP76AcBk-:not(#se-none) {
   bottom: auto;
   height: var(--se-hc-banner);
   background: var(--se-bg-ink);
@@ -71,52 +71,52 @@
   mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._3MrYvAGQ-g7bNccn6VJNpK video:not(#se-none),
-._1xTATKELHR-lRS_s3A4yzd ._3MrYvAGQ-g7bNccn6VJNpK img:not(#se-none) {
+.vOGePKVOcl4- .muiMo43G1Mg- video:not(#se-none),
+.vOGePKVOcl4- .muiMo43G1Mg- img:not(#se-none) {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
 /* No glass over the sections: they sit on the card's surface */
-._1xTATKELHR-lRS_s3A4yzd ._1QhpYlQvI1J05uCM2I2e3X:not(#se-none) {
+.vOGePKVOcl4- .c8rm5taJRsE-:not(#se-none) {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
 /* Section order: name, game, playtime, badge and level, mutual friends (the banners are absolute) */
-._1xTATKELHR-lRS_s3A4yzd > ._3CZcHyWskP9Hc5t7AOo75A { order: 1; }
-._1xTATKELHR-lRS_s3A4yzd > ._7-U6jtoeGvesTm7JFGH0- { order: 2; }
-._1xTATKELHR-lRS_s3A4yzd > ._1s3b90MDEzWiXAzyEg4vu2 { order: 3; }
-._1xTATKELHR-lRS_s3A4yzd > ._26ga2HHZL2HlK6wwFImcgX { order: 4; }
-._1xTATKELHR-lRS_s3A4yzd > ._3AWk3BnPfsx8KJEGVge4Cr { order: 5; }
+.vOGePKVOcl4- > .W9WrG6H-58k- { order: 1; }
+.vOGePKVOcl4- > .IdfuZLuribQ- { order: 2; }
+.vOGePKVOcl4- > .OiT2-Fnh6z8- { order: 3; }
+.vOGePKVOcl4- > .UGtn0gSxtMk- { order: 4; }
+.vOGePKVOcl4- > ._19GIiDBM-wg- { order: 5; }
 
 /* Avatar and name at the banner's foot */
-._1xTATKELHR-lRS_s3A4yzd ._3CZcHyWskP9Hc5t7AOo75A:not(#se-none) {
+.vOGePKVOcl4- .W9WrG6H-58k-:not(#se-none) {
   height: auto;
   padding: 66px var(--se-space-3) 0;
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._2jZ0A5VjGTNGTQm03FbLrF:not(#se-none) {
+.vOGePKVOcl4- .gVMK7GEJtxc-:not(#se-none) {
   --se-hc-ring: var(--se-offline);
   align-items: flex-end;
   gap: var(--se-space-3);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._2jZ0A5VjGTNGTQm03FbLrF.online:not(#se-none) {
+.vOGePKVOcl4- .gVMK7GEJtxc-.online:not(#se-none) {
   --se-hc-ring: var(--se-online);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._2jZ0A5VjGTNGTQm03FbLrF.in-game:not(#se-none) {
+.vOGePKVOcl4- .gVMK7GEJtxc-.in-game:not(#se-none) {
   --se-hc-ring: var(--se-running);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._2jZ0A5VjGTNGTQm03FbLrF.watchingbroadcast:not(#se-none) {
+.vOGePKVOcl4- .gVMK7GEJtxc-.watchingbroadcast:not(#se-none) {
   --se-hc-ring: var(--se-hc-broadcast);
 }
 
 /* The avatar: a rounded square in a status ring (Steam's square, frame and status bar go) */
-._1xTATKELHR-lRS_s3A4yzd ._36eQg-jp1ebbdaE6PBniHu:not(#se-none) {
+.vOGePKVOcl4- .aLLtr4iXlQQ-:not(#se-none) {
   flex: none;
   width: 64px;
   height: 64px;
@@ -125,42 +125,42 @@
   box-shadow: 0 0 0 2px var(--se-surface), 0 0 0 4px var(--se-hc-ring);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._36eQg-jp1ebbdaE6PBniHu img:not(._2nPONxDUmK4rQXzK4Y3vG2):not(#se-none),
-._1xTATKELHR-lRS_s3A4yzd ._36eQg-jp1ebbdaE6PBniHu video:not(.se-none):not(#se-none) {
+.vOGePKVOcl4- .aLLtr4iXlQQ- img:not(.lgtcHnfBxhs-):not(#se-none),
+.vOGePKVOcl4- .aLLtr4iXlQQ- video:not(.se-none):not(#se-none) {
   width: 100%;
   height: 100%;
   border-radius: var(--se-avatar-radius);
   object-fit: cover;
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._36eQg-jp1ebbdaE6PBniHu > :not(img, video, picture, ._2nPONxDUmK4rQXzK4Y3vG2):empty,
-._1xTATKELHR-lRS_s3A4yzd ._36eQg-jp1ebbdaE6PBniHu ._2nPONxDUmK4rQXzK4Y3vG2,
-._1xTATKELHR-lRS_s3A4yzd ._36eQg-jp1ebbdaE6PBniHu ._1YdpXFoH7P9pEEXDMITSHu,
-._1xTATKELHR-lRS_s3A4yzd ._36eQg-jp1ebbdaE6PBniHu .avatarStatus,
-._1xTATKELHR-lRS_s3A4yzd ._36eQg-jp1ebbdaE6PBniHu .AvatarStatus {
+.vOGePKVOcl4- .aLLtr4iXlQQ- > :not(img, video, picture, .lgtcHnfBxhs-):empty,
+.vOGePKVOcl4- .aLLtr4iXlQQ- .lgtcHnfBxhs-,
+.vOGePKVOcl4- .aLLtr4iXlQQ- .eaHMkm6mH20-,
+.vOGePKVOcl4- .aLLtr4iXlQQ- .avatarStatus,
+.vOGePKVOcl4- .aLLtr4iXlQQ- .AvatarStatus {
   display: none !important;
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._2jZ0A5VjGTNGTQm03FbLrF ._2-pwJCHlrc7zxN4iup2TR7:not(#se-none) {
+.vOGePKVOcl4- .gVMK7GEJtxc- .y9n13dnyfCw-:not(#se-none) {
   min-width: 0;
   margin: 0 0 var(--se-space-1);
   padding: 0;
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._2-pwJCHlrc7zxN4iup2TR7 .qiP8aEgNz331tt6X4NMNW:not(#se-none) {
+.vOGePKVOcl4- .y9n13dnyfCw- .yVNUkOCIdd4-:not(#se-none) {
   font: 700 var(--se-fs-xl)/1.25 var(--se-font);
   letter-spacing: -.01em;
   text-shadow: 0 2px 12px var(--se-black-60);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._2-pwJCHlrc7zxN4iup2TR7 .qiP8aEgNz331tt6X4NMNW:not(._2TAWSrfSd1CiZ9WSYsc69c) ._2VUw8xyYCaD1WduLCK3nlW:not(#se-none),
-._1xTATKELHR-lRS_s3A4yzd ._2-pwJCHlrc7zxN4iup2TR7 .qiP8aEgNz331tt6X4NMNW.h_So5GaEfmXOgB9hCC0Is ._2VUw8xyYCaD1WduLCK3nlW:not(#se-none) {
+.vOGePKVOcl4- .y9n13dnyfCw- .yVNUkOCIdd4-:not(._1m1KTkH3GjI-) .yjHG9mbKfm4-:not(#se-none),
+.vOGePKVOcl4- .y9n13dnyfCw- .yVNUkOCIdd4-.mwHzy7NJhJk- .yjHG9mbKfm4-:not(#se-none) {
   max-width: 200px;
   color: var(--se-text-strong);
 }
 
 /* "( real name )" under a nickname */
-._1xTATKELHR-lRS_s3A4yzd ._2-pwJCHlrc7zxN4iup2TR7 .qiP8aEgNz331tt6X4NMNW._2TAWSrfSd1CiZ9WSYsc69c:not(#se-none) {
+.vOGePKVOcl4- .y9n13dnyfCw- .yVNUkOCIdd4-._1m1KTkH3GjI-:not(#se-none) {
   font: 500 var(--se-fs-sm)/1.4 var(--se-font);
   text-shadow: none;
   color: var(--se-text-muted);
@@ -170,7 +170,7 @@
  * Online / Away / "Last online 10 hours ago": short text in the ring's color, in sentence case
  * (as an uppercase label the long ones wrapped onto two lines)
  */
-._1xTATKELHR-lRS_s3A4yzd ._2-pwJCHlrc7zxN4iup2TR7 ._1FgWIOIaRCAekjhGj0zFWq:not(#se-none) {
+.vOGePKVOcl4- .y9n13dnyfCw- .Ggu8D-7EzqA-:not(#se-none) {
   max-width: 200px;
   overflow: hidden;
   white-space: nowrap;
@@ -183,13 +183,13 @@
 }
 
 /* Offline grey is too dim over the banner: the muted text color instead */
-._1xTATKELHR-lRS_s3A4yzd ._2jZ0A5VjGTNGTQm03FbLrF.offline ._2-pwJCHlrc7zxN4iup2TR7 ._1FgWIOIaRCAekjhGj0zFWq:not(#se-none) {
+.vOGePKVOcl4- .gVMK7GEJtxc-.offline .y9n13dnyfCw- .Ggu8D-7EzqA-:not(#se-none) {
   color: var(--se-text-muted);
 }
 
 /* Not friends / Blocked: a small chip in the corner */
-._1xTATKELHR-lRS_s3A4yzd ._3Ea91LEoevcAXAuoA2-uLa:not(#se-none),
-._1xTATKELHR-lRS_s3A4yzd ._39Jef4sV4jnGy6XES6JdVs:not(#se-none) {
+.vOGePKVOcl4- .fbkPk4kqT14-:not(#se-none),
+.vOGePKVOcl4- .TI-9NNXiqzI-:not(#se-none) {
   top: 10px;
   inset-inline-end: 10px;
   padding: var(--se-space-half) var(--se-space-2);
@@ -200,7 +200,7 @@
   color: var(--se-gold-text);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._39Jef4sV4jnGy6XES6JdVs:not(#se-none) {
+.vOGePKVOcl4- .TI-9NNXiqzI-:not(#se-none) {
   color: var(--se-danger-text);
 }
 
@@ -209,7 +209,7 @@
  * the card. The text block is laid out as part of the grid (display: contents) so the tiles can
  * span both columns.
  */
-._1xTATKELHR-lRS_s3A4yzd ._7-U6jtoeGvesTm7JFGH0-:not(#se-none) {
+.vOGePKVOcl4- .IdfuZLuribQ-:not(#se-none) {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
@@ -221,7 +221,7 @@
   z-index: auto;
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._7-U6jtoeGvesTm7JFGH0- .A0XYrZMFUpzFpMU7qBrhJ:not(#se-none) {
+.vOGePKVOcl4- .IdfuZLuribQ- .DCC9W4izxl0-:not(#se-none) {
   position: static;
   grid-column: 1;
   grid-row: 1 / span 2;
@@ -233,18 +233,18 @@
   box-shadow: var(--se-edge-divider);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._7-U6jtoeGvesTm7JFGH0- ._3YwnZTz_58lZ5anORkzDg3:not(#se-none) {
+.vOGePKVOcl4- .IdfuZLuribQ- .ayL7gitFbYs-:not(#se-none) {
   display: contents;
   font: 600 var(--se-fs-md)/1.3 var(--se-font);
   color: var(--se-text-strong);
 }
 
 /* Without art, the text takes the whole row */
-._1xTATKELHR-lRS_s3A4yzd ._7-U6jtoeGvesTm7JFGH0-:not(:has(> .A0XYrZMFUpzFpMU7qBrhJ)):not(#se-none) {
+.vOGePKVOcl4- .IdfuZLuribQ-:not(:has(> .DCC9W4izxl0-)):not(#se-none) {
   grid-template-columns: minmax(0, 1fr);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._7-U6jtoeGvesTm7JFGH0- ._3Hxc3f2ZlkYTKbrxVoS9sq:not(#se-none) {
+.vOGePKVOcl4- .IdfuZLuribQ- ._4-gcw3hITg8-:not(#se-none) {
   grid-column: -2;
   align-self: end;
   padding: 0;
@@ -254,17 +254,17 @@
   color: var(--se-running);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._7-U6jtoeGvesTm7JFGH0- ._3hSAG74hI2XkboOz8Vpg5L ._3Hxc3f2ZlkYTKbrxVoS9sq:not(#se-none) {
+.vOGePKVOcl4- .IdfuZLuribQ- .Vu9XIZWBmwQ- ._4-gcw3hITg8-:not(#se-none) {
   color: var(--se-hc-broadcast);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._7-U6jtoeGvesTm7JFGH0- ._39T3EbAEqqKrJl5rX1-qPW:not(#se-none) {
+.vOGePKVOcl4- .IdfuZLuribQ- .UxdrnEX3kUU-:not(#se-none) {
   grid-column: -2;
   font: 500 var(--se-fs-sm)/1.4 var(--se-font);
   color: var(--se-text-muted);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._7-U6jtoeGvesTm7JFGH0- .FmBWyeU1wuwOi6NsbQ4c2:not(#se-none) {
+.vOGePKVOcl4- .IdfuZLuribQ- .-ZWvjbdSHXw-:not(#se-none) {
   grid-column: 1 / -1;
   width: 100%;
   height: auto;
@@ -275,7 +275,7 @@
 }
 
 /* Playtime (this game, or the game page's game when they are playing something else) */
-._1xTATKELHR-lRS_s3A4yzd ._1s3b90MDEzWiXAzyEg4vu2:not(#se-none) {
+.vOGePKVOcl4- .OiT2-Fnh6z8-:not(#se-none) {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
@@ -292,17 +292,17 @@
  * playing it): the game's art on its own row, the tiles across the card under it, so the
  * labels have room for one line.
  */
-._1xTATKELHR-lRS_s3A4yzd > ._1s3b90MDEzWiXAzyEg4vu2:not(#se-none) {
+.vOGePKVOcl4- > .OiT2-Fnh6z8-:not(#se-none) {
   flex-direction: column;
   align-items: stretch;
   margin: var(--se-space-3) var(--se-hc-pad) 0;
 }
 
-._1xTATKELHR-lRS_s3A4yzd > ._1s3b90MDEzWiXAzyEg4vu2 > img:not(#se-none) {
+.vOGePKVOcl4- > .OiT2-Fnh6z8- > img:not(#se-none) {
   align-self: flex-start;
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._1s3b90MDEzWiXAzyEg4vu2 > img:not(#se-none) {
+.vOGePKVOcl4- .OiT2-Fnh6z8- > img:not(#se-none) {
   flex: none;
   width: 86px;
   height: 40px;
@@ -312,7 +312,7 @@
   box-shadow: var(--se-edge-divider);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._28NsonuduTy4g7L-pE1ocN:not(#se-none) {
+.vOGePKVOcl4- .XxaxS58baxs-:not(#se-none) {
   flex: 1 1 auto;
   align-self: stretch;
   min-width: 0;
@@ -322,7 +322,7 @@
 }
 
 /* "26.2 hrs" large; "played recently" under it */
-._1xTATKELHR-lRS_s3A4yzd ._28NsonuduTy4g7L-pE1ocN .KiUMH-qZUhdrtWF93sxVo:not(#se-none) {
+.vOGePKVOcl4- .XxaxS58baxs- .Y3cLoU7i-3w-:not(#se-none) {
   display: block;
   font: 700 var(--se-fs-lg)/22px var(--se-font);
   letter-spacing: 0;
@@ -331,7 +331,7 @@
 }
 
 /* Badge and Steam level: the footer row */
-._1xTATKELHR-lRS_s3A4yzd ._26ga2HHZL2HlK6wwFImcgX:not(#se-none) {
+.vOGePKVOcl4- .UGtn0gSxtMk-:not(#se-none) {
   display: flex;
   align-items: center;
   gap: var(--se-space-2);
@@ -341,11 +341,11 @@
   background: var(--se-surface-2);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._26ga2HHZL2HlK6wwFImcgX:empty {
+.vOGePKVOcl4- .UGtn0gSxtMk-:empty {
   display: none;
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._26ga2HHZL2HlK6wwFImcgX ._1KDhdcZYSzJ8bcqGIVKlWI:not(#se-none) {
+.vOGePKVOcl4- .UGtn0gSxtMk- .hTquQzAOTec-:not(#se-none) {
   flex: 1;
   min-width: 0;
   height: auto;
@@ -356,16 +356,16 @@
 }
 
 /* The level: just the ring, at the end of the row */
-._1xTATKELHR-lRS_s3A4yzd ._26ga2HHZL2HlK6wwFImcgX ._1KDhdcZYSzJ8bcqGIVKlWI:has(.friendPlayerLevel):not(#se-none) {
+.vOGePKVOcl4- .UGtn0gSxtMk- .hTquQzAOTec-:has(.friendPlayerLevel):not(#se-none) {
   flex: none;
   order: 2;
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._26ga2HHZL2HlK6wwFImcgX ._1KDhdcZYSzJ8bcqGIVKlWI:has(.friendPlayerLevel) ._39hariVfr4A85k8c2TC_x1:not(#se-none) {
+.vOGePKVOcl4- .UGtn0gSxtMk- .hTquQzAOTec-:has(.friendPlayerLevel) .yk9Vhsv1R1I-:not(#se-none) {
   display: none;
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._26ga2HHZL2HlK6wwFImcgX .friendPlayerLevel:not(#se-none) {
+.vOGePKVOcl4- .UGtn0gSxtMk- .friendPlayerLevel:not(#se-none) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -376,12 +376,12 @@
   line-height: 1;
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._26ga2HHZL2HlK6wwFImcgX .friendPlayerLevel ._3vvwMiUuxFKnz-LwGwe5Do:not(#se-none) {
+.vOGePKVOcl4- .UGtn0gSxtMk- .friendPlayerLevel ._09eWVnweoF8-:not(#se-none) {
   font: 700 var(--se-fs-xs)/1 var(--se-font);
   color: var(--se-text-strong);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._1KDhdcZYSzJ8bcqGIVKlWI .qP4hsoQxxvaLVT3Gkm4J8:not(#se-none) {
+.vOGePKVOcl4- .hTquQzAOTec- .fGoygYjbW50-:not(#se-none) {
   flex: none;
   width: var(--se-card-art);
   height: var(--se-card-art);
@@ -389,7 +389,7 @@
 
 /* The badge art keeps its own shape: rounding its corners cut the art off. Sized to the box,
    whatever size Steam serves it at. */
-._1xTATKELHR-lRS_s3A4yzd ._1KDhdcZYSzJ8bcqGIVKlWI ._1oWOaeg_sFX88v15LwM2PO:not(#se-none) {
+.vOGePKVOcl4- .hTquQzAOTec- .GfwCcJI8Vgc-:not(#se-none) {
   display: block;
   width: 100%;
   height: 100%;
@@ -397,28 +397,28 @@
   object-fit: contain;
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._26ga2HHZL2HlK6wwFImcgX ._39hariVfr4A85k8c2TC_x1:not(#se-none) {
+.vOGePKVOcl4- .UGtn0gSxtMk- .yk9Vhsv1R1I-:not(#se-none) {
   min-width: 0;
   margin: 0;
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._26ga2HHZL2HlK6wwFImcgX ._39hariVfr4A85k8c2TC_x1 ._2mCgtDakdGp_qrKcyIcZii:not(#se-none) {
+.vOGePKVOcl4- .UGtn0gSxtMk- .yk9Vhsv1R1I- .tF7oTMhWdDg-:not(#se-none) {
   font: 600 var(--se-fs-base)/18px var(--se-font);
   color: var(--se-text-strong);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._26ga2HHZL2HlK6wwFImcgX ._39hariVfr4A85k8c2TC_x1 ._3DelZ7HZu1TfU115lLc7vl:not(#se-none) {
+.vOGePKVOcl4- .UGtn0gSxtMk- .yk9Vhsv1R1I- .Uw1JA4OREuk-:not(#se-none) {
   font: 500 var(--se-fs-xs)/16px var(--se-font);
   color: var(--se-text-muted);
 }
 
 /* Mutual friends, under everything */
-._1xTATKELHR-lRS_s3A4yzd ._3AWk3BnPfsx8KJEGVge4Cr:not(#se-none) {
+.vOGePKVOcl4- ._19GIiDBM-wg-:not(#se-none) {
   margin: var(--se-space-2) var(--se-space-3) 0;
   font: 500 var(--se-fs-sm)/1.4 var(--se-font);
   color: var(--se-text-muted);
 }
 
-._1xTATKELHR-lRS_s3A4yzd ._3AWk3BnPfsx8KJEGVge4Cr:empty {
+.vOGePKVOcl4- ._19GIiDBM-wg-:empty {
   display: none;
 }

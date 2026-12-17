@@ -57,14 +57,14 @@
 /*
  * My review (module 83779): the verdict as a tile row like the theme's lists, the review text
  * in the body color, Likes / Comments as quiet stats and the reactions as wrapping chips.
- * ReviewMetadata ._2ID9U4dgdadY74FJ3YHhbB (also Steam's section Highlight ._38t1mljBjmJfqjpVzMT1CG),
- * ReviewIcon ._1izIEyRuLgphVa7NKAGtIb, thumbs-down box .H3AIY0blJD66-WY00q3AI, ReviewDescription
- * ._2xqsVJC_WssHXEpRf5Ocxj, PlayedForTime .BDa6lbTAdR4RwtqgRNUnO, ReviewText ._3k8QEeaHvwc2EQBC7nteqS,
- * CommentsGroup ._2Z3ghRCL5qh2cqXrrd9l8Z, CommentsContainer ._17u7kJzj4gno8unUOzRaz-, reminder box
- * ._1ckgRqBDUbThcwQTHHL6K0; reactions (awardicon chunk) IconList ._2cI0LExX5UtjoTq7F6CTwY,
- * IconContainer ._6f_B5nDywKxTeX2mN82H, ReactionCount ._18GX_0BWySenzVNaYO4IsZ.
+ * ReviewMetadata .CTqj-H20fCs- (also Steam's section Highlight .xHIANR30EtQ-),
+ * ReviewIcon .Oqpp4HYlCEQ-, thumbs-down box .Onrm2rfeS-I-, ReviewDescription
+ * ._2y9DWpoXDus-, PlayedForTime ._8vZilrY2-i4-, ReviewText .fP9om1N3dgw-,
+ * CommentsGroup .h-Uv8MnexvU-, CommentsContainer .tmWRXRbUAJg-, reminder box
+ * ._46LN560hKtw-; reactions (awardicon chunk) IconList .b3bQbkVwMm8-,
+ * IconContainer .j69e3vZtBU0-, ReactionCount .pzm1L8w9RaY-.
  */
-[data-se-sec="review"] ._2ID9U4dgdadY74FJ3YHhbB:not(#se-none) {
+[data-se-sec="review"] .CTqj-H20fCs-:not(#se-none) {
   align-items: center;
   gap: var(--se-space-3);
   margin: 0 0 var(--se-space-3);
@@ -76,7 +76,7 @@
 }
 
 /* It opens the review to edit: the verdict lights on hover */
-[data-se-sec="review"] ._2ID9U4dgdadY74FJ3YHhbB:hover ._2xqsVJC_WssHXEpRf5Ocxj > :first-child:not(#se-none) {
+[data-se-sec="review"] .CTqj-H20fCs-:hover ._2y9DWpoXDus- > :first-child:not(#se-none) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -86,7 +86,7 @@
   --se-rv-indent: calc(24px + var(--se-space-3));
 }
 
-[data-se-sec="review"] ._2ID9U4dgdadY74FJ3YHhbB ._1izIEyRuLgphVa7NKAGtIb:not(#se-none) {
+[data-se-sec="review"] .CTqj-H20fCs- .Oqpp4HYlCEQ-:not(#se-none) {
   flex: none;
   box-sizing: border-box;
   width: 24px;
@@ -98,46 +98,46 @@
 }
 
 /* The theme's duotone thumb in place of Steam's drawing (Steam's ThumbsDown flips it for a down vote) */
-[data-se-sec="review"] ._2ID9U4dgdadY74FJ3YHhbB svg._1izIEyRuLgphVa7NKAGtIb:not(#se-none),
-[data-se-sec="review"] ._2ID9U4dgdadY74FJ3YHhbB .H3AIY0blJD66-WY00q3AI svg:not(#se-none) {
+[data-se-sec="review"] .CTqj-H20fCs- svg.Oqpp4HYlCEQ-:not(#se-none),
+[data-se-sec="review"] .CTqj-H20fCs- .Onrm2rfeS-I- svg:not(#se-none) {
   display: block;
   background: currentColor;
   -webkit-mask: var(--se-icon-thumb) center / contain no-repeat;
   mask: var(--se-icon-thumb) center / contain no-repeat;
 }
 
-[data-se-sec="review"] ._2ID9U4dgdadY74FJ3YHhbB svg._1izIEyRuLgphVa7NKAGtIb > *,
-[data-se-sec="review"] ._2ID9U4dgdadY74FJ3YHhbB .H3AIY0blJD66-WY00q3AI svg > * {
+[data-se-sec="review"] .CTqj-H20fCs- svg.Oqpp4HYlCEQ- > *,
+[data-se-sec="review"] .CTqj-H20fCs- .Onrm2rfeS-I- svg > * {
   display: none;
 }
 
-[data-se-sec="review"] ._2ID9U4dgdadY74FJ3YHhbB .H3AIY0blJD66-WY00q3AI:not(#se-none) {
+[data-se-sec="review"] .CTqj-H20fCs- .Onrm2rfeS-I-:not(#se-none) {
   color: var(--se-danger);
 }
 
 /* A down vote: Steam's box holds the svg, which fills it (the up vote's svg is the 24 px box itself) */
-[data-se-sec="review"] ._2ID9U4dgdadY74FJ3YHhbB .H3AIY0blJD66-WY00q3AI svg:not(#se-none) {
+[data-se-sec="review"] .CTqj-H20fCs- .Onrm2rfeS-I- svg:not(#se-none) {
   width: 100%;
   height: 100%;
 }
 
-[data-se-sec="review"] ._2xqsVJC_WssHXEpRf5Ocxj:not(#se-none) {
+[data-se-sec="review"] ._2y9DWpoXDus-:not(#se-none) {
   min-width: 0;
   gap: var(--se-space-half);
 }
 
-[data-se-sec="review"] ._2xqsVJC_WssHXEpRf5Ocxj > :first-child:not(#se-none) {
+[data-se-sec="review"] ._2y9DWpoXDus- > :first-child:not(#se-none) {
   font: 700 var(--se-fs-md)/20px var(--se-font);
   color: var(--se-text-strong);
 }
 
-[data-se-sec="review"] .BDa6lbTAdR4RwtqgRNUnO:not(#se-none) {
+[data-se-sec="review"] ._8vZilrY2-i4-:not(#se-none) {
   padding: 0;
   font: 500 var(--se-fs-base)/18px var(--se-font);
   color: var(--se-text-muted);
 }
 
-[data-se-sec="review"] ._3k8QEeaHvwc2EQBC7nteqS:not(#se-none) {
+[data-se-sec="review"] .fP9om1N3dgw-:not(#se-none) {
   margin-inline-start: var(--se-rv-indent);
   font: 500 var(--se-fs-md)/1.5 var(--se-font);
   color: var(--se-text-dim);
@@ -147,7 +147,7 @@
  * ReviewPresentGroup: the text, then Likes · Comments with Edit at the row's end (ButtonsGroup
  * goes beside the stats, the one gap in column 2: dense placement), the reactions under them.
  */
-[data-se-sec="review"] ._1dJCMFMRR8Y45OEO-WQ6DS:not(#se-none) {
+[data-se-sec="review"] .tcJQlLeW4r4-:not(#se-none) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-auto-flow: row dense;
@@ -155,17 +155,17 @@
   column-gap: var(--se-space-4);
 }
 
-[data-se-sec="review"] ._1dJCMFMRR8Y45OEO-WQ6DS > *:not(#se-none) {
+[data-se-sec="review"] .tcJQlLeW4r4- > *:not(#se-none) {
   grid-column: 1 / -1;
   min-width: 0;
 }
 
-[data-se-sec="review"] ._1dJCMFMRR8Y45OEO-WQ6DS > div:has(> ._2Z3ghRCL5qh2cqXrrd9l8Z):not(#se-none) {
+[data-se-sec="review"] .tcJQlLeW4r4- > div:has(> .h-Uv8MnexvU-):not(#se-none) {
   grid-column: 1;
   margin-inline-start: var(--se-rv-indent);
 }
 
-[data-se-sec="review"] ._1dJCMFMRR8Y45OEO-WQ6DS > ._3d2-pzOgAfdsqyPcaKw6oz:not(#se-none) {
+[data-se-sec="review"] .tcJQlLeW4r4- > .qsj2LB8fnYo-:not(#se-none) {
   /* ButtonsGroup */
   grid-column: 2;
   align-self: end;
@@ -173,7 +173,7 @@
 }
 
 /* Edit: a link, like the headings' (Steam's button, achievements.css .se-ach-view's look) */
-[data-se-sec="review"] ._3d2-pzOgAfdsqyPcaKw6oz button:not([data-se-replaced]):not(#se-none):not(#se-none2) {
+[data-se-sec="review"] .qsj2LB8fnYo- button:not([data-se-replaced]):not(#se-none):not(#se-none2) {
   width: auto !important;
   min-height: 0;
   margin: 0 !important;
@@ -183,7 +183,7 @@
   color: var(--se-accent) !important;
 }
 
-[data-se-sec="review"] ._3d2-pzOgAfdsqyPcaKw6oz button:not([data-se-replaced]):not(#se-none):not(#se-none2):is(:hover, :focus-visible) {
+[data-se-sec="review"] .qsj2LB8fnYo- button:not([data-se-replaced]):not(#se-none):not(#se-none2):is(:hover, :focus-visible) {
   background: none !important;
   color: var(--se-text-strong) !important;
   text-decoration: underline;
@@ -194,22 +194,22 @@
  * Likes · Comments: the theme's duotone thumb and bubble, each with its count, the words kept for
  * screen readers only; muted, brighter on hover (they open the review page)
  */
-[data-se-sec="review"] ._2Z3ghRCL5qh2cqXrrd9l8Z:not(#se-none) {
+[data-se-sec="review"] .h-Uv8MnexvU-:not(#se-none) {
   flex-direction: row;
   flex-wrap: wrap;
   gap: var(--se-space-1) var(--se-space-4);
   margin: var(--se-space-3) 0 0;
 }
 
-[data-se-sec="review"] ._17u7kJzj4gno8unUOzRaz-:not(#se-none) {
+[data-se-sec="review"] .tmWRXRbUAJg-:not(#se-none) {
   align-items: center;
   gap: var(--se-space-1);
   font: 600 var(--se-fs-sm)/16px var(--se-font);
   color: var(--se-text-muted);
 }
 
-[data-se-sec="review"] ._17u7kJzj4gno8unUOzRaz- ._2cFKqVak8vsZdvk9mKdum_:not(#se-none),
-[data-se-sec="review"] ._17u7kJzj4gno8unUOzRaz- .szq-QUt-0soxUfoD65BC7:not(#se-none) {
+[data-se-sec="review"] .tmWRXRbUAJg- .CMj0fhfV694-:not(#se-none),
+[data-se-sec="review"] .tmWRXRbUAJg- .xb4wcDaLuyY-:not(#se-none) {
   flex: none;
   width: 16px;
   height: 16px;
@@ -220,18 +220,18 @@
   mask: var(--se-icon-thumb) center / contain no-repeat;
 }
 
-[data-se-sec="review"] ._17u7kJzj4gno8unUOzRaz- .szq-QUt-0soxUfoD65BC7:not(#se-none) {
+[data-se-sec="review"] .tmWRXRbUAJg- .xb4wcDaLuyY-:not(#se-none) {
   -webkit-mask-image: var(--se-icon-bubble);
   mask-image: var(--se-icon-bubble);
 }
 
-[data-se-sec="review"] ._17u7kJzj4gno8unUOzRaz- ._2cFKqVak8vsZdvk9mKdum_ > *,
-[data-se-sec="review"] ._17u7kJzj4gno8unUOzRaz- .szq-QUt-0soxUfoD65BC7 > * {
+[data-se-sec="review"] .tmWRXRbUAJg- .CMj0fhfV694- > *,
+[data-se-sec="review"] .tmWRXRbUAJg- .xb4wcDaLuyY- > * {
   display: none;
 }
 
 /* "Likes:" / "Comments:", read but not shown */
-[data-se-sec="review"] ._17u7kJzj4gno8unUOzRaz- ._2EyEa4GxazAthx5c83AUGO:not(#se-none) {
+[data-se-sec="review"] .tmWRXRbUAJg- .Rzwi78S1na4-:not(#se-none) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -240,24 +240,24 @@
   white-space: nowrap;
 }
 
-[data-se-sec="review"] ._17u7kJzj4gno8unUOzRaz- ._2FYBwhP98BAjYNtW0mlkR7:not(#se-none) {
+[data-se-sec="review"] .tmWRXRbUAJg- .N1DBvKqz-ys-:not(#se-none) {
   margin: 0;
   font-weight: 600;
   color: inherit;
 }
 
-[data-se-sec="review"] ._17u7kJzj4gno8unUOzRaz-:hover:not(#se-none) {
+[data-se-sec="review"] .tmWRXRbUAJg-:hover:not(#se-none) {
   color: var(--se-text-strong);
 }
 
 /* Reactions: chips that wrap instead of running off the card */
-[data-se-sec="review"] ._2cI0LExX5UtjoTq7F6CTwY:not(#se-none) {
+[data-se-sec="review"] .b3bQbkVwMm8-:not(#se-none) {
   flex-wrap: wrap;
   gap: var(--se-space-1);
   padding-top: var(--se-space-3);
 }
 
-[data-se-sec="review"] ._6f_B5nDywKxTeX2mN82H:not(#se-none) {
+[data-se-sec="review"] .j69e3vZtBU0-:not(#se-none) {
   align-items: center;
   gap: var(--se-space-1);
   margin: 0;
@@ -266,21 +266,21 @@
   background: var(--se-surface-2);
 }
 
-[data-se-sec="review"] ._6f_B5nDywKxTeX2mN82H:hover:not(#se-none) {
+[data-se-sec="review"] .j69e3vZtBU0-:hover:not(#se-none) {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
 }
 
-[data-se-sec="review"] ._18GX_0BWySenzVNaYO4IsZ:not(#se-none) {
+[data-se-sec="review"] .pzm1L8w9RaY-:not(#se-none) {
   padding: 0;
   font: 700 var(--se-fs-base)/18px var(--se-font);
   color: var(--se-text-dim);
 }
 
 /* "You've played N more hours" reminder: an accent-tinted note, not a blue outline */
-[data-se-sec="review"] ._1ckgRqBDUbThcwQTHHL6K0:not(#se-none) {
+[data-se-sec="review"] ._46LN560hKtw-:not(#se-none) {
   margin: 0 0 var(--se-space-3);
   padding: var(--se-space-2) var(--se-space-3);
   border: 0;
@@ -293,26 +293,26 @@
 
 /*
  * Notes (module 82332): each note a row with a note icon, like the theme's lists; "Untitled"
- * muted, "View all" as the accent link. NoteLink ._2L6IIbLCMWUJcOhliUVqKb, Untitled
- * .AvA0nDJdAGTxkLQxguvnv, ViewAllLink ._2AEMZFc1Ww_IHff0xyfNc8.
+ * muted, "View all" as the accent link. NoteLink ._40ouJlAkkgI-, Untitled
+ * .aA5XLOadCxw-, ViewAllLink ._5peTJrMiu7Y-.
  */
 /*
  * No notes yet. Full width (data-se-solo, layout.js): one line, its heading and New note. Beside
  * Controller: the heading and a quiet "No notes yet", so its half doesn't read as blank.
  */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"][data-se-solo]:not(:has(._2L6IIbLCMWUJcOhliUVqKb)) ._1Q2q_tQ9_Eq8YdEHNAHS3F:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="notes"][data-se-solo]:not(:has(._40ouJlAkkgI-)) .dAbleiHmMlo-:not(#se-none) {
   margin-bottom: 0;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"][data-se-solo]:not(:has(._2L6IIbLCMWUJcOhliUVqKb)) ._5uvIN6jXDXzzck59F-nhv:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="notes"][data-se-solo]:not(:has(._40ouJlAkkgI-)) ._7Ul8rpgfZss-:not(#se-none) {
   display: none !important; /* !important: the side column's Body rule (overview.css) */
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"]:not([data-se-solo]):not(:has(._2L6IIbLCMWUJcOhliUVqKb)) ._1Q2q_tQ9_Eq8YdEHNAHS3F:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="notes"]:not([data-se-solo]):not(:has(._40ouJlAkkgI-)) .dAbleiHmMlo-:not(#se-none) {
   margin-bottom: var(--se-space-2);
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"]:not([data-se-solo]):not(:has(._2L6IIbLCMWUJcOhliUVqKb)) ._5uvIN6jXDXzzck59F-nhv::before {
+.e7kJUePEtDg- [data-se-sec="notes"]:not([data-se-solo]):not(:has(._40ouJlAkkgI-)) ._7Ul8rpgfZss-::before {
   content: var(--se-t-no-notes-yet, "No notes yet");
   font: 500 var(--se-fs-sm)/18px var(--se-font);
   color: var(--se-text-faint);
@@ -320,22 +320,22 @@
 
 /* Steam Workshop in half the column: Visit this Workshop, too wide for the heading's line, starts the
    next one, over View My Subscriptions */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"]:not([data-se-solo]) ._1Q2q_tQ9_Eq8YdEHNAHS3F .se-ach-view:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="workshop"]:not([data-se-solo]) .dAbleiHmMlo- .se-ach-view:not(#se-none) {
   margin-inline-start: 0;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"]:not([data-se-solo]) ._1Q2q_tQ9_Eq8YdEHNAHS3F:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="workshop"]:not([data-se-solo]) .dAbleiHmMlo-:not(#se-none) {
   margin-bottom: var(--se-space-2);
   row-gap: var(--se-space-3);
 }
 
 /* Steam Workshop: View My Subscriptions right under its heading (Visit this Workshop is in it) */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"] [data-se-textbtn]:not([data-se-replaced]):not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="workshop"] [data-se-textbtn]:not([data-se-replaced]):not(#se-none) {
   margin: 0 !important; /* !important: the cards' link rule below */
   text-align: left !important;
 }
 
-[data-se-sec="notes"] ._2L6IIbLCMWUJcOhliUVqKb:not(#se-none) {
+[data-se-sec="notes"] ._40ouJlAkkgI-:not(#se-none) {
   display: flex;
   align-items: center;
   gap: var(--se-space-2);
@@ -348,7 +348,7 @@
   transition: background-color var(--se-dur) var(--se-ease);
 }
 
-[data-se-sec="notes"] ._2L6IIbLCMWUJcOhliUVqKb:not(._2AEMZFc1Ww_IHff0xyfNc8)::before {
+[data-se-sec="notes"] ._40ouJlAkkgI-:not(._5peTJrMiu7Y-)::before {
   content: '';
   flex: none;
   width: 16px;
@@ -357,22 +357,22 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg fill='white' fill-opacity='.32' stroke='none'%3E%3Cpath d='M6 3.5h8.5l4 4V19a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5z'/%3E%3C/g%3E%3Cpath d='M6 3.5h8.5l4 4V19a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5z'/%3E%3Cpath d='M14.5 3.5v4h4M8.5 12.5h7M8.5 16h5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-[data-se-sec="notes"] ._2L6IIbLCMWUJcOhliUVqKb:hover:not(#se-none) {
+[data-se-sec="notes"] ._40ouJlAkkgI-:hover:not(#se-none) {
   background: var(--se-surface-2);
   color: var(--se-text-strong);
   text-decoration: none;
 }
 
-[data-se-sec="notes"] ._2L6IIbLCMWUJcOhliUVqKb:hover::before {
+[data-se-sec="notes"] ._40ouJlAkkgI-:hover::before {
   background: var(--se-accent);
 }
 
-[data-se-sec="notes"] ._2L6IIbLCMWUJcOhliUVqKb.AvA0nDJdAGTxkLQxguvnv:not(#se-none) {
+[data-se-sec="notes"] ._40ouJlAkkgI-.aA5XLOadCxw-:not(#se-none) {
   font-style: normal;
   color: var(--se-text-muted);
 }
 
-[data-se-sec="notes"] ._2L6IIbLCMWUJcOhliUVqKb._2AEMZFc1Ww_IHff0xyfNc8:not(#se-none) {
+[data-se-sec="notes"] ._40ouJlAkkgI-._5peTJrMiu7Y-:not(#se-none) {
   width: fit-content;
   margin: var(--se-space-2) 0 0;
   padding: 0;
@@ -380,20 +380,20 @@
   color: var(--se-accent);
 }
 
-[data-se-sec="notes"] ._2L6IIbLCMWUJcOhliUVqKb._2AEMZFc1Ww_IHff0xyfNc8:hover:not(#se-none) {
+[data-se-sec="notes"] ._40ouJlAkkgI-._5peTJrMiu7Y-:hover:not(#se-none) {
   background: none;
   color: var(--se-text-strong);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-[data-se-sec="controller"] .bG5F-o9ZUikaoNCIniMEa div:not(#se-none),
-[data-se-sec="controller"] .bG5F-o9ZUikaoNCIniMEa span:not(#se-none) {
+[data-se-sec="controller"] .O-InVXlTNOo- div:not(#se-none),
+[data-se-sec="controller"] .O-InVXlTNOo- span:not(#se-none) {
   font-size: var(--se-fs-base);
   line-height: 1.4;
 }
 
-[data-se-sec="controller"] .bG5F-o9ZUikaoNCIniMEa svg:not(#se-none) {
+[data-se-sec="controller"] .O-InVXlTNOo- svg:not(#se-none) {
   width: 44px !important;
   height: 44px !important;
   flex: none;
@@ -498,7 +498,7 @@
 /* Community content hidden; every DLC shown (the theme's grid, client/game-page/cards.js). */
 [data-se-sec="community"],
 [data-se-hidden],
-.A6G1leLXs7Vqw45hoXg-l,
+.kd02BYd1OWw-,
 .CommunityContentContainer {
   display: none !important;
 }
@@ -603,9 +603,9 @@
 }
 
 /* The patterned strip is Steam's WorkshopContainer background image. */
-[data-se-sec="workshop"] ._176QJCynkEUSdR_-9btdAW:not(#se-none),
+[data-se-sec="workshop"] ._16XMX-NFf5I-:not(#se-none),
 [data-se-sec="workshop"] .WorkshopContainer:not(#se-none),
-[data-se-sec="workshop"] ._1zmwcbn8AgDTiWuHGyMD2w:not(#se-none),
+[data-se-sec="workshop"] .Ot1BKZbqS0E-:not(#se-none),
 [data-se-sec="workshop"] .WorkshopHightlight:not(#se-none) {
   background: none !important;
   padding: 0 !important;
@@ -652,7 +652,7 @@
  * A comment's reply box (Steam's same component, AddReply: no data-se-post) is that box always,
  * without the picture.
  */
-[data-se-sec="activity"] ._3x31AgESSlUqX3D4MTHv2m:not(#se-none),
+[data-se-sec="activity"] .oFIS05jaupg-:not(#se-none),
 [data-se-sec="activity"] .PostTextEntry:not(#se-none) {
   position: relative;
   isolation: isolate;
@@ -672,7 +672,7 @@
 }
 
 /* The post box: a column for your picture, the text where the feed's names start */
-[data-se-sec="activity"] ._3x31AgESSlUqX3D4MTHv2m[data-se-post]:not(#se-none),
+[data-se-sec="activity"] .oFIS05jaupg-[data-se-post]:not(#se-none),
 [data-se-sec="activity"] .PostTextEntry[data-se-post]:not(#se-none) {
   grid-template-columns: 36px minmax(0, 1fr);
   column-gap: calc(var(--se-space-5) + var(--se-space-half));
@@ -680,14 +680,14 @@
 
 /* Every part placed by row, in the last column: the box behind them is placed too, and an
    auto-placed part would skip the cells it covers */
-[data-se-sec="activity"] :is(._3x31AgESSlUqX3D4MTHv2m, .PostTextEntry) > :not(#se-none) {
+[data-se-sec="activity"] :is(.oFIS05jaupg-, .PostTextEntry) > :not(#se-none) {
   grid-column: -2;
   grid-row: 1;
   min-width: 0;
   margin: 0 !important;
 }
 
-[data-se-sec="activity"] :is(._3x31AgESSlUqX3D4MTHv2m, .PostTextEntry) > .se-post-av:not(#se-none) {
+[data-se-sec="activity"] :is(.oFIS05jaupg-, .PostTextEntry) > .se-post-av:not(#se-none) {
   grid-column: 1;
   grid-row: 1;
   align-self: start;
@@ -706,8 +706,8 @@
 }
 
 /* The box, open: behind the field and the buttons' row */
-[data-se-sec="activity"] :is(._3x31AgESSlUqX3D4MTHv2m, .PostTextEntry)[data-se-post="open"]::before,
-[data-se-sec="activity"] ._3x31AgESSlUqX3D4MTHv2m:not([data-se-post])::before,
+[data-se-sec="activity"] :is(.oFIS05jaupg-, .PostTextEntry)[data-se-post="open"]::before,
+[data-se-sec="activity"] .oFIS05jaupg-:not([data-se-post])::before,
 [data-se-sec="activity"] .PostTextEntry:not([data-se-post])::before {
   content: "";
   grid-column: -2;
@@ -720,7 +720,7 @@
 }
 
 /* PostTextEntryArea: Steam puts the class on the field and, in some builds, on its wrapper */
-[data-se-sec="activity"] div:is(._1JlC29Ic6L-QvL-39X_d-X, .PostTextEntryArea):not(#se-none) {
+[data-se-sec="activity"] div:is(._3hcvNUmPUSU-, .PostTextEntryArea):not(#se-none) {
   grid-row: 1;
   height: auto !important;
   min-height: 0 !important;
@@ -730,7 +730,7 @@
 }
 
 /* The field: a muted line at rest, three lines of text in the box once open */
-[data-se-sec="activity"] :is(._3x31AgESSlUqX3D4MTHv2m, .PostTextEntry) textarea:not(#se-none) {
+[data-se-sec="activity"] :is(.oFIS05jaupg-, .PostTextEntry) textarea:not(#se-none) {
   box-sizing: border-box;
   display: block;
   width: 100% !important;
@@ -751,29 +751,29 @@
   overflow: hidden;
 }
 
-[data-se-sec="activity"] :is(._3x31AgESSlUqX3D4MTHv2m, .PostTextEntry)[data-se-post="open"] textarea:not(#se-none),
-[data-se-sec="activity"] :is(._3x31AgESSlUqX3D4MTHv2m, .PostTextEntry):not([data-se-post]) textarea:not(#se-none) {
+[data-se-sec="activity"] :is(.oFIS05jaupg-, .PostTextEntry)[data-se-post="open"] textarea:not(#se-none),
+[data-se-sec="activity"] :is(.oFIS05jaupg-, .PostTextEntry):not([data-se-post]) textarea:not(#se-none) {
   height: 84px !important;
   max-height: 84px;
   padding: var(--se-space-3) var(--se-space-3) 0 !important;
   overflow: auto;
 }
 
-[data-se-sec="activity"] :is(._3x31AgESSlUqX3D4MTHv2m, .PostTextEntry) textarea::placeholder {
+[data-se-sec="activity"] :is(.oFIS05jaupg-, .PostTextEntry) textarea::placeholder {
   font-style: normal !important;
   color: var(--se-text-muted) !important;
 }
 
 /* Controls (emoji, Cancel, Post): folded at rest, a row under the text once open */
-[data-se-sec="activity"] :is(._3x31AgESSlUqX3D4MTHv2m, .PostTextEntry)[data-se-post=""] > ._37e7DrDNmf1FmsMGA5y0A0:not(#se-none),
-[data-se-sec="activity"] :is(._3x31AgESSlUqX3D4MTHv2m, .PostTextEntry)[data-se-post=""] > .Controls:not(#se-none) {
+[data-se-sec="activity"] :is(.oFIS05jaupg-, .PostTextEntry)[data-se-post=""] > ._7KEBQ6ILfcM-:not(#se-none),
+[data-se-sec="activity"] :is(.oFIS05jaupg-, .PostTextEntry)[data-se-post=""] > .Controls:not(#se-none) {
   display: none !important;
 }
 
-[data-se-sec="activity"] :is(._3x31AgESSlUqX3D4MTHv2m, .PostTextEntry)[data-se-post="open"] > ._37e7DrDNmf1FmsMGA5y0A0:not(#se-none),
-[data-se-sec="activity"] :is(._3x31AgESSlUqX3D4MTHv2m, .PostTextEntry)[data-se-post="open"] > .Controls:not(#se-none),
-[data-se-sec="activity"] :is(._3x31AgESSlUqX3D4MTHv2m, .PostTextEntry):not([data-se-post]) > ._37e7DrDNmf1FmsMGA5y0A0:not(#se-none),
-[data-se-sec="activity"] :is(._3x31AgESSlUqX3D4MTHv2m, .PostTextEntry):not([data-se-post]) > .Controls:not(#se-none) {
+[data-se-sec="activity"] :is(.oFIS05jaupg-, .PostTextEntry)[data-se-post="open"] > ._7KEBQ6ILfcM-:not(#se-none),
+[data-se-sec="activity"] :is(.oFIS05jaupg-, .PostTextEntry)[data-se-post="open"] > .Controls:not(#se-none),
+[data-se-sec="activity"] :is(.oFIS05jaupg-, .PostTextEntry):not([data-se-post]) > ._7KEBQ6ILfcM-:not(#se-none),
+[data-se-sec="activity"] :is(.oFIS05jaupg-, .PostTextEntry):not([data-se-post]) > .Controls:not(#se-none) {
   grid-row: 2;
   display: flex !important;
   align-items: center;
@@ -787,8 +787,8 @@
 }
 
 /* Steam's spacer between the emoji and Post: the emoji pushes the rest to the end instead */
-[data-se-sec="activity"] :is(._37e7DrDNmf1FmsMGA5y0A0, .Controls) > ._33rj8CoAI3J6C0dO_aOwIS:not(#se-none),
-[data-se-sec="activity"] :is(._37e7DrDNmf1FmsMGA5y0A0, .Controls) > .FormattingSpacer:not(#se-none) {
+[data-se-sec="activity"] :is(._7KEBQ6ILfcM-, .Controls) > .TWqAqeTQl4Q-:not(#se-none),
+[data-se-sec="activity"] :is(._7KEBQ6ILfcM-, .Controls) > .FormattingSpacer:not(#se-none) {
   display: none !important;
 }
 
@@ -797,7 +797,7 @@
  * inside it transparent over the whole box (it still takes the click), its icon, glow and
  * new-emoticon dot hidden, never drawn as disabled (it works before the field is clicked).
  */
-[data-se-sec="activity"] :is(._37e7DrDNmf1FmsMGA5y0A0, .Controls) > :first-child:not(#se-none) {
+[data-se-sec="activity"] :is(._7KEBQ6ILfcM-, .Controls) > :first-child:not(#se-none) {
   position: relative;
   display: inline-flex !important;
   flex: none;
@@ -811,14 +811,14 @@
   box-shadow: none !important;
 }
 
-[data-se-sec="activity"] :is(._37e7DrDNmf1FmsMGA5y0A0, .Controls) > :first-child:not(#se-none):hover {
+[data-se-sec="activity"] :is(._7KEBQ6ILfcM-, .Controls) > :first-child:not(#se-none):hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
 }
 
-[data-se-sec="activity"] :is(._37e7DrDNmf1FmsMGA5y0A0, .Controls) > :first-child::after {
+[data-se-sec="activity"] :is(._7KEBQ6ILfcM-, .Controls) > :first-child::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -828,11 +828,11 @@
   pointer-events: none;
 }
 
-[data-se-sec="activity"] :is(._37e7DrDNmf1FmsMGA5y0A0, .Controls) > :first-child:hover::after {
+[data-se-sec="activity"] :is(._7KEBQ6ILfcM-, .Controls) > :first-child:hover::after {
   background: var(--se-text);
 }
 
-[data-se-sec="activity"] :is(._37e7DrDNmf1FmsMGA5y0A0, .Controls) > :first-child *:not(#se-none) {
+[data-se-sec="activity"] :is(._7KEBQ6ILfcM-, .Controls) > :first-child *:not(#se-none) {
   border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -841,8 +841,8 @@
   animation: none !important;
 }
 
-[data-se-sec="activity"] :is(._37e7DrDNmf1FmsMGA5y0A0, .Controls) > :first-child .bACIuqv-b_9TztCczFK19:not(#se-none),
-[data-se-sec="activity"] :is(._37e7DrDNmf1FmsMGA5y0A0, .Controls) > :first-child .EmoticonButton:not(#se-none) {
+[data-se-sec="activity"] :is(._7KEBQ6ILfcM-, .Controls) > :first-child .BCC9TVr8XcI-:not(#se-none),
+[data-se-sec="activity"] :is(._7KEBQ6ILfcM-, .Controls) > :first-child .EmoticonButton:not(#se-none) {
   position: absolute !important;
   inset: 0 !important;
   width: auto !important;
@@ -855,16 +855,16 @@
 }
 
 [data-se-sec="activity"] [data-se-emo-dot]:not(#se-none),
-[data-se-sec="activity"] .bACIuqv-b_9TztCczFK19::before,
+[data-se-sec="activity"] .BCC9TVr8XcI-::before,
 [data-se-sec="activity"] .EmoticonButton::before,
-[data-se-sec="activity"] .bACIuqv-b_9TztCczFK19::after,
+[data-se-sec="activity"] .BCC9TVr8XcI-::after,
 [data-se-sec="activity"] .EmoticonButton::after {
   display: none !important;
 }
 
 /* Cancel (the theme's, activity.js) and Post: text buttons, Post filled once there is text */
 .se-post-cancel,
-[data-se-sec="activity"] ._2JSyABqFEh-v_dwaTnBydR:not(#se-none),
+[data-se-sec="activity"] ._4zOfrIgara8-:not(#se-none),
 [data-se-sec="activity"] .PostButton:not(#se-none) {
   display: inline-flex !important;
   flex: none;
@@ -894,36 +894,36 @@
   color: var(--se-text-strong) !important;
 }
 
-[data-se-sec="activity"] ._2JSyABqFEh-v_dwaTnBydR:not(#se-none),
+[data-se-sec="activity"] ._4zOfrIgara8-:not(#se-none),
 [data-se-sec="activity"] .PostButton:not(#se-none) {
   background: var(--se-hairline) !important;
   color: var(--se-text-faint) !important;
   cursor: default;
 }
 
-[data-se-sec="activity"] :is(._2JSyABqFEh-v_dwaTnBydR, .PostButton) p:not(#se-none),
-[data-se-sec="activity"] :is(._2JSyABqFEh-v_dwaTnBydR, .PostButton) ._3jvEkfXhmZjvEbkpEv5EsH:not(#se-none),
-[data-se-sec="activity"] :is(._2JSyABqFEh-v_dwaTnBydR, .PostButton) .Label:not(#se-none) {
+[data-se-sec="activity"] :is(._4zOfrIgara8-, .PostButton) p:not(#se-none),
+[data-se-sec="activity"] :is(._4zOfrIgara8-, .PostButton) .QGtfokYwNFU-:not(#se-none),
+[data-se-sec="activity"] :is(._4zOfrIgara8-, .PostButton) .Label:not(#se-none) {
   margin: 0 !important;
   font: inherit !important;
   color: inherit !important;
 }
 
 /* Enabled (there is text): the accent, dark text */
-[data-se-sec="activity"] ._2JSyABqFEh-v_dwaTnBydR:is(.bGfjajFo4DI-ULSQxw1KY, .Enabled):not(#se-none),
-[data-se-sec="activity"] .PostButton:is(.bGfjajFo4DI-ULSQxw1KY, .Enabled):not(#se-none) {
+[data-se-sec="activity"] ._4zOfrIgara8-:is(.mVFkbKfd5Ic-, .Enabled):not(#se-none),
+[data-se-sec="activity"] .PostButton:is(.mVFkbKfd5Ic-, .Enabled):not(#se-none) {
   background: var(--se-accent) !important;
   color: var(--se-bg-ink) !important;
   cursor: pointer;
 }
 
-[data-se-sec="activity"] ._2JSyABqFEh-v_dwaTnBydR:is(.bGfjajFo4DI-ULSQxw1KY, .Enabled):not(#se-none):hover,
-[data-se-sec="activity"] .PostButton:is(.bGfjajFo4DI-ULSQxw1KY, .Enabled):not(#se-none):hover {
+[data-se-sec="activity"] ._4zOfrIgara8-:is(.mVFkbKfd5Ic-, .Enabled):not(#se-none):hover,
+[data-se-sec="activity"] .PostButton:is(.mVFkbKfd5Ic-, .Enabled):not(#se-none):hover {
   filter: brightness(1.08);
 }
 
 /* The "Activity" heading over the post box and feed, as the news carousel's (news.css) */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="activity"] ._1Q2q_tQ9_Eq8YdEHNAHS3F:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="activity"] .dAbleiHmMlo-:not(#se-none) {
   display: block !important;
   margin: 0 0 var(--se-space-4) !important;
   padding: 0 !important;
@@ -931,7 +931,7 @@
 }
 
 /* Additional content rows (Manual, soundtracks) hover like the theme's rows. */
-[data-se-sec="additionalcontent"] ._11iUUsCpGW7-08wUrrGpge:not(#se-none),
+[data-se-sec="additionalcontent"] .TGt-Ppi3xcc-:not(#se-none),
 [data-se-sec="additionalcontent"] .AdditionalItem:not(#se-none) {
   border-radius: var(--se-radius-md) !important;
   padding: var(--se-space-1) !important;
@@ -941,7 +941,7 @@
   transition: background-color var(--se-dur) var(--se-ease);
 }
 
-[data-se-sec="additionalcontent"] ._11iUUsCpGW7-08wUrrGpge:not(#se-none):hover,
+[data-se-sec="additionalcontent"] .TGt-Ppi3xcc-:not(#se-none):hover,
 [data-se-sec="additionalcontent"] .AdditionalItem:not(#se-none):hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
@@ -949,6 +949,6 @@
   --se-offline: var(--se-text-muted);
 }
 
-[data-se-sec="additionalcontent"] :is(._11iUUsCpGW7-08wUrrGpge, .AdditionalItem) img:not(#se-none) {
+[data-se-sec="additionalcontent"] :is(.TGt-Ppi3xcc-, .AdditionalItem) img:not(#se-none) {
   border-radius: var(--se-radius-sm);
 }

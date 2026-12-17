@@ -7,7 +7,7 @@
  *   neutral 36px tile · Download (blue) and Play (green): labelled buttons of one size, like the
  *   game page's Install and Play · remove turns red
  */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action] {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action] {
   --dl-btn-bg: var(--se-white-07);
   --dl-btn-ring: var(--se-white-10);
   --dl-btn-hover: var(--se-white-14);
@@ -37,7 +37,7 @@
  * plain button. Only these: the rules after this one (sizes, each action's face variables) stay
  * light enough to tune the tile.
  */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action]:not(#se-none) {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action]:not(#se-none) {
   border: 0 !important;
   border-radius: var(--se-radius-md) !important;
   background: var(--dl-btn-bg) !important;
@@ -48,27 +48,27 @@
   color: var(--se-text-strong) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action]:not(#se-none):hover {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action]:not(#se-none):hover {
   background: var(--dl-btn-hover) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action]:active {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action]:active {
   transform: scale(.96);
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action]:focus-visible {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action]:focus-visible {
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);
 }
 
 /* Labelled ones (Play, Clear all) size to the label */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action][data-se-dl-text] {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action][data-se-dl-text] {
   width: auto !important;
   padding: 0 var(--se-space-4) 0 var(--se-space-3) !important;
 }
 
 /* Clear all: a ghost link right after its section's count, red once pointed at */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action="clear"][data-se-dl-text]:not(#se-none) {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action="clear"][data-se-dl-text]:not(#se-none) {
   --dl-btn-bg: transparent;
   --dl-btn-ring: transparent;
   height: 26px !important;
@@ -80,7 +80,7 @@
 }
 
 /* Steam's nested markup inside a tile: flattened, its own icon hidden */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action] :not(svg, svg *) {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action] :not(svg, svg *) {
   display: contents !important;
   font: inherit !important;
   letter-spacing: 0 !important;
@@ -88,11 +88,11 @@
   color: inherit !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action] svg:not(.se-dl-icon) {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action] svg:not(.se-dl-icon) {
   display: none !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action] svg.se-dl-icon {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action] svg.se-dl-icon {
   display: block !important;
   flex: none !important;
   width: 18px !important;
@@ -109,36 +109,36 @@
   color: inherit;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action] svg.se-dl-icon .tone {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action] svg.se-dl-icon .tone {
   fill: currentColor !important;
   fill-opacity: var(--se-icon-duo) !important;
   stroke: none !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action] svg.se-dl-icon :not(.tone) {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action] svg.se-dl-icon :not(.tone) {
   fill: none !important;
 }
 
 /* Download and Play: one size, so they line up row to row */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) :is([data-se-dl-action="download"], [data-se-dl-action="play"])[data-se-dl-text] {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) :is([data-se-dl-action="download"], [data-se-dl-action="play"])[data-se-dl-text] {
   min-width: 120px !important;
   padding: 0 var(--se-space-4) 0 var(--se-space-3) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) :is([data-se-dl-action="download"], [data-se-dl-action="play"]) svg.se-dl-icon {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) :is([data-se-dl-action="download"], [data-se-dl-action="play"]) svg.se-dl-icon {
   width: 16px !important;
   min-width: 16px !important;
   height: 16px !important;
 }
 
 /* Settings: over the art, on the stat cards' solid face (downloads.css --dl-card), so busy art never swallows it */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action="settings"] {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action="settings"] {
   --dl-btn-bg: var(--dl-card);
   --dl-btn-hover: color-mix(in srgb, var(--se-white) 10%, var(--se-bg-ink));
 }
 
 /* Download: the Install face every Install button wears */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action="download"] {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action="download"] {
   --dl-btn-bg: var(--se-install-fill);
   --dl-btn-ring: transparent;
   --dl-btn-hover: var(--se-install-fill-hover);
@@ -146,36 +146,36 @@
 }
 
 /* Remove: quiet until hovered, then red */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action="remove"]:not(#se-none) {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action="remove"]:not(#se-none) {
   color: var(--se-white-75) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action="remove"]:not(#se-none):hover {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action="remove"]:not(#se-none):hover {
   --dl-btn-hover: color-mix(in srgb, var(--se-danger) 85%, transparent);
   --dl-btn-ring: transparent;
   color: var(--se-text-strong) !important;
 }
 
 /* Play: the face every Play button wears */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action="play"] {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action="play"] {
   --dl-btn-bg: var(--se-play-fill);
   --dl-btn-ring: transparent;
   --dl-btn-hover: var(--se-play-fill-hover);
   color: var(--se-text-strong) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-action="clear"][data-se-dl-text]:not(#se-none):hover {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-action="clear"][data-se-dl-text]:not(#se-none):hover {
   --dl-btn-hover: color-mix(in srgb, var(--se-danger) 16%, transparent);
   color: var(--se-danger-text) !important;
 }
 
 /* Section actions sit right after the title and its count, the actions of that section */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .qq2xItSXjpCsNrcxyPJtO [data-se-dl-action] {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .jJwiIDfMuJE- [data-se-dl-action] {
   margin-left: var(--se-space-1) !important;
 }
 
 /* The jump bar ("Completed (3) · View") at the list's foot */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .mw7VZNUZJWOhSrh3-kiym {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .etO-wyBjhiw- {
   left: 8px;
   right: 8px;
   bottom: 10px !important;
@@ -190,15 +190,15 @@
   color: var(--se-text-muted) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .mw7VZNUZJWOhSrh3-kiym:not(._2S18z89-a_4mTjE5Lnl0wf) {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .etO-wyBjhiw-:not(.IStGOTXGR4s-) {
   transform: translateY(calc(100% + 12px)) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .mw7VZNUZJWOhSrh3-kiym .TK9wvF55dyA6RcOclozC8,
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .mw7VZNUZJWOhSrh3-kiym ._1CGnw50aAma6AYKF51Qzsm {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .etO-wyBjhiw- .E-VA5n4h1iQ-,
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .etO-wyBjhiw- ._5WsGYqGq2Qk- {
   color: var(--se-text) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .mw7VZNUZJWOhSrh3-kiym ._26xEjt23hBWk4HaJpFeQt6 {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .etO-wyBjhiw- .WCDRfqirLZs- {
   color: var(--se-accent) !important;
 }

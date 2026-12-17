@@ -24,7 +24,7 @@
   }
 
   /* Steam clears the overlay to show a pinned window's opacity (PreviewPinnedView) */
-  html:has(._3dzz4sqvcDWyrwFhHBVubL) .se-ov-cards {
+  html:has(._9mqe3k-6agA-) .se-ov-cards {
     opacity: 0;
   }
 }

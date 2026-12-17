@@ -162,10 +162,10 @@
   line-height: 0 !important;
 }
 
-.MillenniumSettings .MillenniumThemes_ThemeItem ._2o2fXzn99OddeqZMjbDuxQ:not(#se-none),
-.MillenniumSettings .MillenniumPlugins_PluginField ._2o2fXzn99OddeqZMjbDuxQ:not(#se-none),
-.MillenniumSettings .MillenniumThemes_ThemeItem ._1aw7cA3mAZfWt8idAlVJWi:not(#se-none),
-.MillenniumSettings .MillenniumPlugins_PluginField ._1aw7cA3mAZfWt8idAlVJWi:not(#se-none) {
+.MillenniumSettings .MillenniumThemes_ThemeItem .BS96L19566Q-:not(#se-none),
+.MillenniumSettings .MillenniumPlugins_PluginField .BS96L19566Q-:not(#se-none),
+.MillenniumSettings .MillenniumThemes_ThemeItem .d9idqOcUtlU-:not(#se-none),
+.MillenniumSettings .MillenniumPlugins_PluginField .d9idqOcUtlU-:not(#se-none) {
   align-items: center !important;
   gap: var(--se-space-2) !important;
 }

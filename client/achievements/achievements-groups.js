@@ -13,11 +13,11 @@
   const { esc, mark, unmark, fromProps } = SE;
   window.__seAchievementGroups?.destroy();
 
-  const PAGE = '.gioyPMOZttYFcnmgLnsWf'; // AchievementsPageContainer
+  const PAGE = '.VYkhSm5FPfE-'; // AchievementsPageContainer
   const TABLE = `${PAGE} .${SE.C.AchievementsTable}`; // AchievementsTable
-  const SUMMARY = `${PAGE} ._2Cap9kDsIiQhd0jROKcZh1`; // SummaryHeading: its props carry the appid
-  const SEARCH = `${PAGE} ._1vE-LsK6l_D_5yjbywZV1p input`; // TextEntry
-  const TOGGLE = `${PAGE} ._3i_h6xYLxqWT-wquwrB4P8`; // Toggle Root: Show Global Stats first
+  const SUMMARY = `${PAGE} .F0eRwJLT4Nw-`; // SummaryHeading: its props carry the appid
+  const SEARCH = `${PAGE} .WKhffzvaq2A- input`; // TextEntry
+  const TOGGLE = `${PAGE} .d-BLqkeCLbk-`; // Toggle Root: Show Global Stats first
   const OWN = 'se-achg';
   const run = {}; // this run's: an answer arriving after destroy() or a re-run paints nothing
 

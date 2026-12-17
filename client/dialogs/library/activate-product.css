@@ -20,18 +20,18 @@
  *   [ Retail CD/DVD  237ABCDGHJLPRST 23          17 ]
  *   [                             Confirm ][ Cancel  ]
  *
- * ActivateProductDialog _2siQZCB9yAOkiG8N-zRZEe, HeaderContainer _2IWpfqj8UL5hUs7n-pxnUy,
- * InfoIconContainer _3sqYFYR9Cl3T6Iy-0a3EJ2, ProductActivationInfoContainerDesktop
- * _2V8QeCkR06XqFUJO_GDTVP, InfoBody _1fFighONx9alttArw-qWFo, InfoExampleHeader
- * _3kLa_RUiNSrm_Nr6tz7blu, InfoExample _2sEmBD0BnXW-eo2PlLcaLV, CodeInput _2JbjuHCSB0QxUPIMEQbqAi,
- * SSAPopupContainer _1owkFCglLGehIqHVK5lK9M, AgreementPrompt _2YRcWxZcevUI1t94cXgVax,
- * SSAContainer _3m3ry1aX6zf5f8KT9_7RU5, ResultBody _1aSkOCX_EmlK4A7z7HBIj,
- * ResultAcceptButton _2Zs0BojLb-Un2w18hzddNl, ProductName _2yUw38WTqPyZaPo3WENI46.
+ * ActivateProductDialog D-q4a9zc2y0-, HeaderContainer l-axxMR0He8-,
+ * InfoIconContainer USe2LI8Ak-o-, ProductActivationInfoContainerDesktop
+ * MPXNXJa9wxc-, InfoBody _9PO7-Jp7fVA-, InfoExampleHeader
+ * zkS6pXIkv1Q-, InfoExample tiOvs-K9tI4-, CodeInput W-Zhz4c4mcM-,
+ * SSAPopupContainer BzF7J-DZwgo-, AgreementPrompt Y6Jff6yS4k0-,
+ * SSAContainer GWL9u6OgdCQ-, ResultBody PpQ9IUT3Y8A-,
+ * ResultAcceptButton RT757IMG6Ac-, ProductName PqzNJq03-9E-.
  *
  * Big Picture (.GamepadMode) keeps Steam's dialog.
  */
 
-._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *):not(#se-none) {
+.D-q4a9zc2y0-:not(.GamepadMode *):not(#se-none) {
   --ap-good: #67d48a;
   /*
    * Shrink to the column, never stretch: Steam measures the dialog in an unconstrained host
@@ -44,7 +44,7 @@
 }
 
 /* The column's width; the dialog and Steam's modal frame shrink to it */
-._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) > .DialogContent_InnerWidth:not(#se-none) {
+.D-q4a9zc2y0-:not(.GamepadMode *) > .DialogContent_InnerWidth:not(#se-none) {
   box-sizing: border-box;
   width: 520px;
   max-width: none;
@@ -53,20 +53,20 @@
 
 /* ---------- EnterCode: one column ---------- */
 
-._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) .se-ap-form:not(se-none):not(#se-none),
-._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) div:has(> ._2IWpfqj8UL5hUs7n-pxnUy):not(#se-none) {
+.D-q4a9zc2y0-:not(.GamepadMode *) .se-ap-form:not(se-none):not(#se-none),
+.D-q4a9zc2y0-:not(.GamepadMode *) div:has(> .l-axxMR0He8-):not(#se-none) {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
 /* The info card's parts join the column, so the description can sit under the title */
-._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) ._2V8QeCkR06XqFUJO_GDTVP:not(#se-none) {
+.D-q4a9zc2y0-:not(.GamepadMode *) .MPXNXJa9wxc-:not(#se-none) {
   display: contents;
 }
 
 /* Title row: Steam's heading */
-._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) ._2IWpfqj8UL5hUs7n-pxnUy:not(#se-none) {
+.D-q4a9zc2y0-:not(.GamepadMode *) .l-axxMR0He8-:not(#se-none) {
   order: 1;
   box-sizing: border-box;
   display: flex;
@@ -78,13 +78,13 @@
   gap: var(--se-space-2);
 }
 
-._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) ._2IWpfqj8UL5hUs7n-pxnUy > .DialogHeader:not(#se-none) {
+.D-q4a9zc2y0-:not(.GamepadMode *) .l-axxMR0He8- > .DialogHeader:not(#se-none) {
   margin: 0 !important;
   padding: 0 !important;
 }
 
 /* Description: under the title */
-._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) ._1fFighONx9alttArw-qWFo:not(#se-none) {
+.D-q4a9zc2y0-:not(.GamepadMode *) ._9PO7-Jp7fVA-:not(#se-none) {
   order: 2;
   max-width: none;
   margin: 0 0 var(--se-space-3);
@@ -96,14 +96,14 @@
 
 /* ---------- Code field ---------- */
 
-._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) .DialogInput_Wrapper:has(._2JbjuHCSB0QxUPIMEQbqAi):not(#se-none) {
+.D-q4a9zc2y0-:not(.GamepadMode *) .DialogInput_Wrapper:has(.W-Zhz4c4mcM-):not(#se-none) {
   order: 3;
   position: relative;
   width: auto;
   margin: 0 !important;
 }
 
-._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) input._2JbjuHCSB0QxUPIMEQbqAi:not(#se-none) {
+.D-q4a9zc2y0-:not(.GamepadMode *) input.W-Zhz4c4mcM-:not(#se-none) {
   box-sizing: border-box;
   width: 100%;
   height: 44px;
@@ -117,17 +117,17 @@
   outline: none !important;
 }
 
-._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) input._2JbjuHCSB0QxUPIMEQbqAi::placeholder {
+.D-q4a9zc2y0-:not(.GamepadMode *) input.W-Zhz4c4mcM-::placeholder {
   color: var(--se-white-14);
   letter-spacing: .14em;
 }
 
 /* Field ring follows the status: green on a known format, amber on an unusual one */
-._2siQZCB9yAOkiG8N-zRZEe:has(.se-ap-status[data-tone="ok"]) input._2JbjuHCSB0QxUPIMEQbqAi:not(#se-none):not(#se-none) {
+.D-q4a9zc2y0-:has(.se-ap-status[data-tone="ok"]) input.W-Zhz4c4mcM-:not(#se-none):not(#se-none) {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ap-good) 55%, transparent), 0 0 0 3px color-mix(in srgb, var(--ap-good) 14%, transparent) !important;
 }
 
-._2siQZCB9yAOkiG8N-zRZEe:has(.se-ap-status[data-tone="unusual"]) input._2JbjuHCSB0QxUPIMEQbqAi:focus:not(#se-none):not(#se-none) {
+.D-q4a9zc2y0-:has(.se-ap-status[data-tone="unusual"]) input.W-Zhz4c4mcM-:focus:not(#se-none):not(#se-none) {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-warning) 50%, transparent), 0 0 0 3px color-mix(in srgb, var(--se-warning) 12%, transparent) !important;
 }
 
@@ -170,7 +170,7 @@ button.se-ap-clear:not(#se-none) {
   transition: opacity var(--se-dur) var(--se-ease), visibility 0s linear var(--se-dur), background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
 }
 
-._2siQZCB9yAOkiG8N-zRZEe[data-se-ap-filled] button.se-ap-clear:not(#se-none) {
+.D-q4a9zc2y0-[data-se-ap-filled] button.se-ap-clear:not(#se-none) {
   opacity: 1;
   visibility: visible;
   transition-delay: 0s;
@@ -273,17 +273,17 @@ button.se-ap-clear svg {
 /* ---------- Formats ---------- */
 
 /* Steam's "Example product codes" label: the labelled rows say it (and keep the dialog short) */
-._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) ._3kLa_RUiNSrm_Nr6tz7blu:not(#se-none) {
+.D-q4a9zc2y0-:not(.GamepadMode *) .zkS6pXIkv1Q-:not(#se-none) {
   display: none !important;
 }
 
 /* Built: the cards stand in for Steam's sample lines */
-._2siQZCB9yAOkiG8N-zRZEe[data-se-ap-built] ._2sEmBD0BnXW-eo2PlLcaLV {
+.D-q4a9zc2y0-[data-se-ap-built] .tiOvs-K9tI4- {
   display: none !important;
 }
 
 /* Unbuilt: Steam's sample lines, monospace, in one framed card */
-._2siQZCB9yAOkiG8N-zRZEe:not([data-se-ap-built]):not(.GamepadMode *) ._2sEmBD0BnXW-eo2PlLcaLV:not(#se-none) {
+.D-q4a9zc2y0-:not([data-se-ap-built]):not(.GamepadMode *) .tiOvs-K9tI4-:not(#se-none) {
   order: 6;
   padding: var(--se-space-1) var(--se-space-3);
   background: var(--se-bg);
@@ -293,13 +293,13 @@ button.se-ap-clear svg {
   color: var(--se-text-muted) !important;
 }
 
-._2siQZCB9yAOkiG8N-zRZEe:not([data-se-ap-built]):not(.GamepadMode *) ._3kLa_RUiNSrm_Nr6tz7blu + ._2sEmBD0BnXW-eo2PlLcaLV:not(#se-none) {
+.D-q4a9zc2y0-:not([data-se-ap-built]):not(.GamepadMode *) .zkS6pXIkv1Q- + .tiOvs-K9tI4-:not(#se-none) {
   padding-top: var(--se-space-2);
   border-start-start-radius: var(--se-radius-md);
   border-start-end-radius: var(--se-radius-md);
 }
 
-._2siQZCB9yAOkiG8N-zRZEe:not([data-se-ap-built]):not(.GamepadMode *) ._2sEmBD0BnXW-eo2PlLcaLV:last-child:not(#se-none) {
+.D-q4a9zc2y0-:not([data-se-ap-built]):not(.GamepadMode *) .tiOvs-K9tI4-:last-child:not(#se-none) {
   margin-bottom: var(--se-space-4);
   padding-bottom: var(--se-space-2);
   border-end-start-radius: var(--se-radius-md);
@@ -376,18 +376,18 @@ button.se-ap-clear svg {
 }
 
 /* Footer (and anything else Steam adds) last */
-._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) .se-ap-form:not(se-none) > :not(._2IWpfqj8UL5hUs7n-pxnUy, ._2V8QeCkR06XqFUJO_GDTVP, .DialogInput_Wrapper, .se-ap-status):not(#se-none),
-._2siQZCB9yAOkiG8N-zRZEe:not(.GamepadMode *) div > :not(._2IWpfqj8UL5hUs7n-pxnUy, ._2V8QeCkR06XqFUJO_GDTVP, .DialogInput_Wrapper, .se-ap-status):is(._2IWpfqj8UL5hUs7n-pxnUy ~ *, :has(~ ._2IWpfqj8UL5hUs7n-pxnUy)):not(#se-none) {
+.D-q4a9zc2y0-:not(.GamepadMode *) .se-ap-form:not(se-none) > :not(.l-axxMR0He8-, .MPXNXJa9wxc-, .DialogInput_Wrapper, .se-ap-status):not(#se-none),
+.D-q4a9zc2y0-:not(.GamepadMode *) div > :not(.l-axxMR0He8-, .MPXNXJa9wxc-, .DialogInput_Wrapper, .se-ap-status):is(.l-axxMR0He8- ~ *, :has(~ .l-axxMR0He8-)):not(#se-none) {
   order: 9;
 }
 
 /* ---------- Results ---------- */
 
-._2siQZCB9yAOkiG8N-zRZEe:is([data-se-ap="success"], [data-se-ap="failure"], [data-se-ap="result"]):not(#se-none) {
+.D-q4a9zc2y0-:is([data-se-ap="success"], [data-se-ap="failure"], [data-se-ap="result"]):not(#se-none) {
   text-align: center;
 }
 
-._2siQZCB9yAOkiG8N-zRZEe:is([data-se-ap="success"], [data-se-ap="failure"], [data-se-ap="result"]) .DialogHeader:not(#se-none) {
+.D-q4a9zc2y0-:is([data-se-ap="success"], [data-se-ap="failure"], [data-se-ap="result"]) .DialogHeader:not(#se-none) {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -398,7 +398,7 @@ button.se-ap-clear svg {
 }
 
 /* Badge over the headline: a neutral disc (::before) under its glyph (::after) */
-._2siQZCB9yAOkiG8N-zRZEe:is([data-se-ap="success"], [data-se-ap="failure"], [data-se-ap="result"]) .DialogHeader::before {
+.D-q4a9zc2y0-:is([data-se-ap="success"], [data-se-ap="failure"], [data-se-ap="result"]) .DialogHeader::before {
   content: '';
   width: 64px;
   height: 64px;
@@ -408,7 +408,7 @@ button.se-ap-clear svg {
   box-shadow: var(--se-edge-soft);
 }
 
-._2siQZCB9yAOkiG8N-zRZEe:is([data-se-ap="success"], [data-se-ap="failure"], [data-se-ap="result"]) .DialogHeader::after {
+.D-q4a9zc2y0-:is([data-se-ap="success"], [data-se-ap="failure"], [data-se-ap="result"]) .DialogHeader::after {
   content: '';
   position: absolute;
   top: 16px;
@@ -420,19 +420,19 @@ button.se-ap-clear svg {
   -webkit-mask: var(--ap-glyph) center / contain no-repeat;
 }
 
-._2siQZCB9yAOkiG8N-zRZEe[data-se-ap="success"] {
+.D-q4a9zc2y0-[data-se-ap="success"] {
   --ap-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='12' rx='2.5' fill='black' fill-opacity='.32' stroke='none'/%3E%3Crect x='3' y='8' width='18' height='12' rx='2.5'/%3E%3Cpath d='M7 8V6.5A2.5 2.5 0 0 1 9.5 4h5A2.5 2.5 0 0 1 17 6.5V8M9 14l2 2 4-4'/%3E%3C/svg%3E");
 }
 
-._2siQZCB9yAOkiG8N-zRZEe:is([data-se-ap="failure"], [data-se-ap="result"]) {
+.D-q4a9zc2y0-:is([data-se-ap="failure"], [data-se-ap="result"]) {
   --ap-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='black' fill-opacity='.32' stroke='none'/%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7.6v5.2M12 16.2v.2'/%3E%3C/svg%3E");
 }
 
-._2siQZCB9yAOkiG8N-zRZEe[data-se-ap="success"] ._2yUw38WTqPyZaPo3WENI46 {
+.D-q4a9zc2y0-[data-se-ap="success"] .PqzNJq03-9E- {
   color: var(--se-accent);
 }
 
-._2siQZCB9yAOkiG8N-zRZEe ._1aSkOCX_EmlK4A7z7HBIj:not(#se-none) {
+.D-q4a9zc2y0- .PpQ9IUT3Y8A-:not(#se-none) {
   max-width: 42ch;
   margin: 0 auto var(--se-space-5);
   text-align: center;
@@ -440,7 +440,7 @@ button.se-ap-clear svg {
   color: var(--se-text-muted) !important;
 }
 
-._2siQZCB9yAOkiG8N-zRZEe button._2Zs0BojLb-Un2w18hzddNl:not(#se-none) {
+.D-q4a9zc2y0- button.RT757IMG6Ac-:not(#se-none) {
   display: block;
   width: auto;
   min-width: 180px;
@@ -449,7 +449,7 @@ button.se-ap-clear svg {
 
 /* ---------- Busy ---------- */
 
-._2siQZCB9yAOkiG8N-zRZEe[data-se-ap="busy"]:not(#se-none) {
+.D-q4a9zc2y0-[data-se-ap="busy"]:not(#se-none) {
   display: grid;
   place-items: center;
   min-height: 220px;
@@ -457,12 +457,12 @@ button.se-ap-clear svg {
 
 /* ---------- Subscriber Agreement ---------- */
 
-._2siQZCB9yAOkiG8N-zRZEe ._2YRcWxZcevUI1t94cXgVax:not(#se-none) {
+.D-q4a9zc2y0- .Y6Jff6yS4k0-:not(#se-none) {
   margin: var(--se-space-1) 0 var(--se-space-3);
   color: var(--se-text-muted) !important;
 }
 
-._2siQZCB9yAOkiG8N-zRZEe ._3m3ry1aX6zf5f8KT9_7RU5:not(#se-none) {
+.D-q4a9zc2y0- .GWL9u6OgdCQ-:not(#se-none) {
   max-height: min(46vh, 420px);
   margin-bottom: var(--se-space-4);
   padding: var(--se-space-4) var(--se-space-4);
@@ -474,16 +474,16 @@ button.se-ap-clear svg {
   color: var(--se-text-muted);
 }
 
-._2siQZCB9yAOkiG8N-zRZEe ._3m3ry1aX6zf5f8KT9_7RU5 h1,
-._2siQZCB9yAOkiG8N-zRZEe ._3m3ry1aX6zf5f8KT9_7RU5 h2,
-._2siQZCB9yAOkiG8N-zRZEe ._3m3ry1aX6zf5f8KT9_7RU5 h3,
-._2siQZCB9yAOkiG8N-zRZEe ._3m3ry1aX6zf5f8KT9_7RU5 h4,
-._2siQZCB9yAOkiG8N-zRZEe ._3m3ry1aX6zf5f8KT9_7RU5 strong,
-._2siQZCB9yAOkiG8N-zRZEe ._3m3ry1aX6zf5f8KT9_7RU5 b {
+.D-q4a9zc2y0- .GWL9u6OgdCQ- h1,
+.D-q4a9zc2y0- .GWL9u6OgdCQ- h2,
+.D-q4a9zc2y0- .GWL9u6OgdCQ- h3,
+.D-q4a9zc2y0- .GWL9u6OgdCQ- h4,
+.D-q4a9zc2y0- .GWL9u6OgdCQ- strong,
+.D-q4a9zc2y0- .GWL9u6OgdCQ- b {
   color: var(--se-text);
 }
 
-._2siQZCB9yAOkiG8N-zRZEe ._3m3ry1aX6zf5f8KT9_7RU5 a {
+.D-q4a9zc2y0- .GWL9u6OgdCQ- a {
   color: var(--se-accent);
 }
 
@@ -501,7 +501,7 @@ button.se-ap-clear svg {
 @media (prefers-reduced-motion: reduce) {
   .se-ap,
   .se-ap *,
-  ._2siQZCB9yAOkiG8N-zRZEe input._2JbjuHCSB0QxUPIMEQbqAi {
+  .D-q4a9zc2y0- input.W-Zhz4c4mcM- {
     transition: none !important;
   }
 }

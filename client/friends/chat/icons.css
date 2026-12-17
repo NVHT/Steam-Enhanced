@@ -152,7 +152,7 @@
  * ::before icon can reach, so the <svg> itself is the pill, as tall as a reaction's, its glyph
  * (filled in currentColor) in the muted tone. Over Steam's 19 px, faded, stroked look (sp.css).
  */
-.multiChatDialog[data-se-chat] svg._2FJUPOjT7afeB0125mqdQt {
+.multiChatDialog[data-se-chat] svg.NGsh1AjXLo4- {
   box-sizing: border-box;
   flex: none;
   width: 24px;
@@ -168,7 +168,7 @@
   transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
 }
 
-.multiChatDialog[data-se-chat] svg._2FJUPOjT7afeB0125mqdQt:hover {
+.multiChatDialog[data-se-chat] svg.NGsh1AjXLo4-:hover {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);

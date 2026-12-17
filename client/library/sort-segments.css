@@ -16,7 +16,7 @@
   box-shadow: none !important;
 }
 
-[data-se-sortseg] ._1ljKTq3H58WbDZGNPfM0TY,
+[data-se-sortseg] .k1lnPXZhBOg-,
 [data-se-sortseg] .DialogDropDown {
   /* SortingDropDownLabel ("SORT BY") and Steam's dropdown */
   display: none !important;
@@ -26,26 +26,26 @@
  * In a shelf header the control sits at the right end, after the divider line and before
  * the page arrows (flex order only; Steam's element order is untouched).
  */
-._23SnllqT_AqZ1C_QHcNQ4Z > ._1PhK8scyztOxjJwWUpkiLJ {
+.MhmN-N-2kUI- > .tG7qCineEyU- {
   /* Rule */
   order: 1;
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z > [data-se-sortseg] {
+.MhmN-N-2kUI- > [data-se-sortseg] {
   order: 2;
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z > ._29NTOneobxPjUfxHUk9N8Y {
+.MhmN-N-2kUI- > .mKdoxb-zfGs- {
   /* PageButtons */
   order: 3;
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z > ._3sz4Ldugm_cV_JaHOErVR8 {
+.MhmN-N-2kUI- > .zpLV94fNZcw- {
   /* Collapser */
   order: 4;
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z > ._1OGfHXv6ksR1Ub-OuLN2NB {
+.MhmN-N-2kUI- > .TgdDNgcqsfs- {
   /* DragHandle (hidden) */
   order: 5;
 }
@@ -54,7 +54,7 @@
  * Shelf header
  * A bold name that opens the shelf picker, no line at rest, a light toolbar on the right.
  */
-._23SnllqT_AqZ1C_QHcNQ4Z {
+.MhmN-N-2kUI- {
   gap: var(--se-space-4) !important;
   min-height: 48px;
 }
@@ -64,7 +64,7 @@
  * sits in Steam's inner dropdown box, which sets its own thin weight, so every part of
  * the picker is set here.
  */
-._23SnllqT_AqZ1C_QHcNQ4Z ._1YdRdM9TZ_3Xolwv9aVEv- {
+.MhmN-N-2kUI- .HgAA6kqj8wo- {
   height: 36px;
   margin-inline-start: calc(-1 * var(--se-space-2)) !important;
   padding: 0 var(--se-space-2) !important;
@@ -73,14 +73,14 @@
   transition: background var(--se-dur) var(--se-ease);
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z ._1YdRdM9TZ_3Xolwv9aVEv-:hover {
+.MhmN-N-2kUI- .HgAA6kqj8wo-:hover {
   background: var(--se-surface-2) !important;
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z ._1YdRdM9TZ_3Xolwv9aVEv- ._DialogInputContainer,
-._23SnllqT_AqZ1C_QHcNQ4Z ._1YdRdM9TZ_3Xolwv9aVEv- .DialogDropDown_CurrentDisplay,
-._23SnllqT_AqZ1C_QHcNQ4Z ._1YdRdM9TZ_3Xolwv9aVEv- .tfg3_RdonFKIGYRd12bKl,
-._23SnllqT_AqZ1C_QHcNQ4Z ._1YdRdM9TZ_3Xolwv9aVEv- .DialogInputLabelGroup {
+.MhmN-N-2kUI- .HgAA6kqj8wo- ._DialogInputContainer,
+.MhmN-N-2kUI- .HgAA6kqj8wo- .DialogDropDown_CurrentDisplay,
+.MhmN-N-2kUI- .HgAA6kqj8wo- .SpCQuB1Wonc-,
+.MhmN-N-2kUI- .HgAA6kqj8wo- .DialogInputLabelGroup {
   display: flex !important;
   align-items: center !important;
   gap: var(--se-space-2) !important;
@@ -93,7 +93,7 @@
 }
 
 /* The count after the name, "· 8", in its label style, instead of a pill */
-._23SnllqT_AqZ1C_QHcNQ4Z [data-se-count]::after {
+.MhmN-N-2kUI- [data-se-count]::after {
   content: "· " attr(data-se-count) !important;
   padding: 0 !important;
   border-radius: 0 !important;
@@ -105,12 +105,12 @@
   line-height: 20px !important;
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z [data-se-count] {
+.MhmN-N-2kUI- [data-se-count] {
   top: 0 !important;
   margin-inline-start: 0 !important;
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z ._1YdRdM9TZ_3Xolwv9aVEv- .DialogDropDown_Arrow {
+.MhmN-N-2kUI- .HgAA6kqj8wo- .DialogDropDown_Arrow {
   display: flex !important;
   align-items: center;
   width: 14px !important;
@@ -120,13 +120,13 @@
   background: none !important;
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z ._1YdRdM9TZ_3Xolwv9aVEv- .DialogDropDown_Arrow svg {
+.MhmN-N-2kUI- .HgAA6kqj8wo- .DialogDropDown_Arrow svg {
   width: 14px !important;
   height: 14px !important;
   fill: var(--se-text-muted) !important;
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z ._1YdRdM9TZ_3Xolwv9aVEv-:hover .DialogDropDown_Arrow svg {
+.MhmN-N-2kUI- .HgAA6kqj8wo-:hover .DialogDropDown_Arrow svg {
   fill: var(--se-text) !important;
 }
 
@@ -134,7 +134,7 @@
  * No line at rest: the gap separates the name from the toolbar. The line appears only
  * on hover, as the slim drag bar with its grip.
  */
-._23SnllqT_AqZ1C_QHcNQ4Z:not(:hover) > ._1PhK8scyztOxjJwWUpkiLJ {
+.MhmN-N-2kUI-:not(:hover) > .tG7qCineEyU- {
   background: transparent !important;
 }
 
@@ -143,7 +143,7 @@
  * the Sort and expand buttons beside them and 8 px from each (the heading's 16 px gap, less 8).
  * Their chevrons and states: client/library/library.css.
  */
-._23SnllqT_AqZ1C_QHcNQ4Z > ._29NTOneobxPjUfxHUk9N8Y {
+.MhmN-N-2kUI- > .mKdoxb-zfGs- {
   /* PageButtons */
   display: flex !important;
   align-items: center;
@@ -155,12 +155,12 @@
  * A shelf whose covers all fit (both arrows Disabled, as Play Next's few) shows none; they come
  * back once it can page. !important: the display above.
  */
-._23SnllqT_AqZ1C_QHcNQ4Z > ._29NTOneobxPjUfxHUk9N8Y:has(> ._3uMa3icVa3JTCGQKPeUikO._1MNhU5EYdeegJRmQ51prWb):has(> ._2kWWyBO7w_F76NB8sBw86c._1MNhU5EYdeegJRmQ51prWb) {
+.MhmN-N-2kUI- > .mKdoxb-zfGs-:has(> .tcEmxHLqot4-.ho6xL8OGVB4-):has(> .gDJF5-pbbZo-.ho6xL8OGVB4-) {
   display: none !important;
 }
 
-._23SnllqT_AqZ1C_QHcNQ4Z ._29NTOneobxPjUfxHUk9N8Y ._3uMa3icVa3JTCGQKPeUikO,
-._23SnllqT_AqZ1C_QHcNQ4Z ._29NTOneobxPjUfxHUk9N8Y ._2kWWyBO7w_F76NB8sBw86c {
+.MhmN-N-2kUI- .mKdoxb-zfGs- .tcEmxHLqot4-,
+.MhmN-N-2kUI- .mKdoxb-zfGs- .gDJF5-pbbZo- {
   width: 32px !important;
   height: 32px !important;
   margin: 0 !important;

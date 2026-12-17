@@ -135,12 +135,12 @@
  * Status icons beside a friend's name (friends list, chats, hover card): the device icons and
  * the snooze "ZZZ" in the theme's dual-tone style (outline over a 32% fill), in the friend's
  * status color.
- * PersonaStatusIcon .KxAI_M9gWx3OnKSshHOs6 (+ MobilePhoneIcon ._1iRFj5lJrMqMnRb3GZYPSw,
- * SteamDeckIcon ._2oLqcfqHHKKAK0WfzjXMg_, VRIcon ._368tz9TSOLGiG2mNMLScMz; Big Picture has no
+ * PersonaStatusIcon .da-aiolTzeA- (+ MobilePhoneIcon .blHJJNodWx8-,
+ * SteamDeckIcon .mTNeCLqRe-M-, VRIcon .BcFXA8lWH3E-; Big Picture has no
  * class of its own), each holding an SVGIcon_* <svg>. Steam's <svg> becomes a box painting the
  * theme icon through a mask; its own drawing is hidden.
  */
-.KxAI_M9gWx3OnKSshHOs6:not(.GamepadMode *):not(#se-none) {
+.da-aiolTzeA-:not(.GamepadMode *):not(#se-none) {
   --se-status-icon-color: var(--se-text-faint);
   display: inline-flex;
   align-items: center;
@@ -152,26 +152,26 @@
   color: var(--se-status-icon-color);
 }
 
-.KxAI_M9gWx3OnKSshHOs6.online:not(.GamepadMode *):not(#se-none) {
+.da-aiolTzeA-.online:not(.GamepadMode *):not(#se-none) {
   --se-status-icon-color: var(--se-online);
 }
 
-.KxAI_M9gWx3OnKSshHOs6.ingame:not(.GamepadMode *):not(#se-none) {
+.da-aiolTzeA-.ingame:not(.GamepadMode *):not(#se-none) {
   --se-status-icon-color: var(--se-running);
 }
 
-.KxAI_M9gWx3OnKSshHOs6.watchingbroadcast:not(.GamepadMode *):not(#se-none) {
+.da-aiolTzeA-.watchingbroadcast:not(.GamepadMode *):not(#se-none) {
   --se-status-icon-color: var(--se-broadcast);
 }
 
-.KxAI_M9gWx3OnKSshHOs6.awayOrSnooze:not(.GamepadMode *):not(#se-none) {
+.da-aiolTzeA-.awayOrSnooze:not(.GamepadMode *):not(#se-none) {
   color: color-mix(in srgb, var(--se-status-icon-color) 70%, transparent);
 }
 
-.KxAI_M9gWx3OnKSshHOs6:not(.GamepadMode *) .SVGIcon_MobilePhone:not(#se-none),
-.KxAI_M9gWx3OnKSshHOs6:not(.GamepadMode *) .SVGIcon_BigPicture:not(#se-none),
-.KxAI_M9gWx3OnKSshHOs6:not(.GamepadMode *) .SVGIcon_SteamDeck:not(#se-none),
-.KxAI_M9gWx3OnKSshHOs6:not(.GamepadMode *) .SVGIcon_VRIcon:not(#se-none) {
+.da-aiolTzeA-:not(.GamepadMode *) .SVGIcon_MobilePhone:not(#se-none),
+.da-aiolTzeA-:not(.GamepadMode *) .SVGIcon_BigPicture:not(#se-none),
+.da-aiolTzeA-:not(.GamepadMode *) .SVGIcon_SteamDeck:not(#se-none),
+.da-aiolTzeA-:not(.GamepadMode *) .SVGIcon_VRIcon:not(#se-none) {
   display: block;
   width: 14px;
   height: 14px;
@@ -180,32 +180,32 @@
   mask: var(--se-status-icon) center / contain no-repeat;
 }
 
-.KxAI_M9gWx3OnKSshHOs6:not(.GamepadMode *) :is(.SVGIcon_MobilePhone, .SVGIcon_BigPicture, .SVGIcon_SteamDeck, .SVGIcon_VRIcon) > * {
+.da-aiolTzeA-:not(.GamepadMode *) :is(.SVGIcon_MobilePhone, .SVGIcon_BigPicture, .SVGIcon_SteamDeck, .SVGIcon_VRIcon) > * {
   visibility: hidden;
 }
 
-.KxAI_M9gWx3OnKSshHOs6 .SVGIcon_MobilePhone {
+.da-aiolTzeA- .SVGIcon_MobilePhone {
   --se-status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg fill='white' fill-opacity='.32' stroke='none'%3E%3Crect x='6.5' y='2.5' width='11' height='19' rx='2.5'/%3E%3C/g%3E%3Crect x='6.5' y='2.5' width='11' height='19' rx='2.5'/%3E%3Cpath d='M11 18h2'/%3E%3C/svg%3E");
 }
 
-.KxAI_M9gWx3OnKSshHOs6 .SVGIcon_BigPicture {
+.da-aiolTzeA- .SVGIcon_BigPicture {
   --se-status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg fill='white' fill-opacity='.32' stroke='none'%3E%3Cpath d='M17.32 5H6.68a4 4 0 0 0-3.98 3.59l-.02.15C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26l-.02-.15A4 4 0 0 0 17.32 5z'/%3E%3C/g%3E%3Cpath d='M17.32 5H6.68a4 4 0 0 0-3.98 3.59l-.02.15C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26l-.02-.15A4 4 0 0 0 17.32 5z'/%3E%3Cpath d='M6 11h4M8 9v4M15 12h.01M18 10h.01'/%3E%3C/svg%3E");
 }
 
-.KxAI_M9gWx3OnKSshHOs6 .SVGIcon_SteamDeck {
+.da-aiolTzeA- .SVGIcon_SteamDeck {
   --se-status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg fill='white' fill-opacity='.32' stroke='none'%3E%3Crect x='2' y='6.5' width='20' height='11' rx='3'/%3E%3C/g%3E%3Crect x='2' y='6.5' width='20' height='11' rx='3'/%3E%3Crect x='7.5' y='9' width='9' height='6' rx='1'/%3E%3Cpath d='M4.5 10.5h.01M19.5 13.5h.01'/%3E%3C/svg%3E");
 }
 
-.KxAI_M9gWx3OnKSshHOs6 .SVGIcon_VRIcon {
+.da-aiolTzeA- .SVGIcon_VRIcon {
   --se-status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg fill='white' fill-opacity='.32' stroke='none'%3E%3Cpath d='M4 7h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-2-2.5h-4L8 17H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z'/%3E%3C/g%3E%3Cpath d='M4 7h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-2-2.5h-4L8 17H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z'/%3E%3C/svg%3E");
 }
 
 /*
- * Snooze (SnoozeContainer ._1DsumfIa3MlkzUV9EXY5W9, its three Z letters ._2n0EiKMGRP-r_BI5tDtttu;
- * Medium ._1iYPlsChibPe7Ga9B3c5Wm, Large ._3BESV4eFnr4EnaSaJSdk6T): a dual-tone moon in the
+ * Snooze (SnoozeContainer .SF1sJnuMqxw-, its three Z letters .rALHh8gNXzk-;
+ * Medium .BPUdGzLfnOs-, Large .JOLhLnwh07k-): a dual-tone moon in the
  * status color that breathes gently while Steam animates it, instead of three glowing Zs.
  */
-._1DsumfIa3MlkzUV9EXY5W9:not(.GamepadMode *):not(#se-none) {
+.SF1sJnuMqxw-:not(.GamepadMode *):not(#se-none) {
   --se-snooze-size: 14px;
   --se-status-icon-color: var(--se-online);
   display: inline-flex;
@@ -218,28 +218,28 @@
   color: color-mix(in srgb, var(--se-status-icon-color) 80%, transparent);
 }
 
-._1DsumfIa3MlkzUV9EXY5W9._1iYPlsChibPe7Ga9B3c5Wm:not(.GamepadMode *):not(#se-none) {
+.SF1sJnuMqxw-.BPUdGzLfnOs-:not(.GamepadMode *):not(#se-none) {
   --se-snooze-size: 16px;
 }
 
-._1DsumfIa3MlkzUV9EXY5W9._3BESV4eFnr4EnaSaJSdk6T:not(.GamepadMode *):not(#se-none) {
+.SF1sJnuMqxw-.JOLhLnwh07k-:not(.GamepadMode *):not(#se-none) {
   --se-snooze-size: 20px;
   filter: drop-shadow(0 1px 4px var(--se-black-60));
 }
 
-._1DsumfIa3MlkzUV9EXY5W9.in-game:not(.GamepadMode *):not(#se-none) {
+.SF1sJnuMqxw-.in-game:not(.GamepadMode *):not(#se-none) {
   --se-status-icon-color: var(--se-running);
 }
 
-._1DsumfIa3MlkzUV9EXY5W9.watchingbroadcast:not(.GamepadMode *):not(#se-none) {
+.SF1sJnuMqxw-.watchingbroadcast:not(.GamepadMode *):not(#se-none) {
   --se-status-icon-color: var(--se-broadcast);
 }
 
-._1DsumfIa3MlkzUV9EXY5W9:not(.GamepadMode *) ._2n0EiKMGRP-r_BI5tDtttu:not(#se-none) {
+.SF1sJnuMqxw-:not(.GamepadMode *) .rALHh8gNXzk-:not(#se-none) {
   display: none;
 }
 
-._1DsumfIa3MlkzUV9EXY5W9:not(.GamepadMode *)::before {
+.SF1sJnuMqxw-:not(.GamepadMode *)::before {
   content: '';
   width: 100%;
   height: 100%;
@@ -248,7 +248,7 @@
   mask: var(--se-icon-snooze) center / contain no-repeat;
 }
 
-._1DsumfIa3MlkzUV9EXY5W9._2rXc7hLg6bohWZ-JpRcYEB:not(.GamepadMode *)::before {
+.SF1sJnuMqxw-.h-MpRJExIDY-:not(.GamepadMode *)::before {
   animation: se-snooze-breathe var(--se-dur-breathe) var(--se-ease-inout) infinite;
 }
 
@@ -257,7 +257,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ._1DsumfIa3MlkzUV9EXY5W9._2rXc7hLg6bohWZ-JpRcYEB:not(.GamepadMode *)::before {
+  .SF1sJnuMqxw-.h-MpRJExIDY-:not(.GamepadMode *)::before {
     animation: none;
   }
 }

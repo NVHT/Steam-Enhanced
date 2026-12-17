@@ -28,7 +28,7 @@ html body.se-header-actions-ready::before {
 }
 
 /* Page buttons (top and size from the :not(#se-none) rules below) */
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy {
+html body.se-header-actions-ready .AvYYV-KXj-0- {
   position: fixed;
   z-index: calc(var(--se-z-sticky) + 2);
   height: auto;
@@ -38,30 +38,30 @@ html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy {
   overflow-y: auto;
 }
 
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy ._2D64jIEK7wpUR_NlObDW76 {
+html body.se-header-actions-ready .AvYYV-KXj-0- .TeJUR2Ktcfk- {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy ._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD {
+html body.se-header-actions-ready .AvYYV-KXj-0- .TeJUR2Ktcfk- > ._9i6wly5eFP8- {
   flex: 0 0 auto;
   align-self: center;
 }
 
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > * {
+html body.se-header-actions-ready .lTKivHuJlDM- > * {
   flex-shrink: 0;
   margin-inline: 0;
 }
 
-html body.se-header-actions-ready ._3yD46y5pd3zOGR7CzKs0mC {
+html body.se-header-actions-ready .VqBHOVNze5M- {
   width: var(--se-steam-home-width, 44px) !important;
   min-width: var(--se-steam-home-width, 44px) !important;
   padding: 0 !important;
   justify-content: center;
 }
 
-html body.se-header-actions-ready ._3yD46y5pd3zOGR7CzKs0mC > :not(:first-child) {
+html body.se-header-actions-ready .VqBHOVNze5M- > :not(:first-child) {
   display: none;
 }
 
@@ -71,11 +71,11 @@ html body.se-header-actions-ready ._3yD46y5pd3zOGR7CzKs0mC > :not(:first-child) 
  * Wrapper's black ground showed through as a line beside the game list and the dock. The rail
  * and dock already cover the window's sides: drop the edge.
  */
-html body.se-header-actions-ready ._1ENHEsrSLcTRtPQFl1F-wL {
+html body.se-header-actions-ready .q3O-Z2poN58- {
   border: 0;
 }
 
-html body.se-header-actions-ready ._1rDh5rXSFZJOqCa4UpnI4z {
+html body.se-header-actions-ready .XE0-5ReyAJc- {
   margin-inline-start: var(--se-rail-width);
   min-width: 0;
   position: relative;
@@ -85,8 +85,8 @@ html body.se-header-actions-ready ._1rDh5rXSFZJOqCa4UpnI4z {
  * Round the content frame's top corners where it meets the title bar, rail and friends dock.
  * Painted as rail-colored corner masks so nothing inside the frame is clipped.
  */
-html body.se-header-actions-ready ._1rDh5rXSFZJOqCa4UpnI4z::before,
-html body.se-header-actions-ready ._1rDh5rXSFZJOqCa4UpnI4z::after {
+html body.se-header-actions-ready .XE0-5ReyAJc-::before,
+html body.se-header-actions-ready .XE0-5ReyAJc-::after {
   --se-frame-r: var(--se-radius-lg);
   content: '';
   position: absolute;
@@ -97,12 +97,12 @@ html body.se-header-actions-ready ._1rDh5rXSFZJOqCa4UpnI4z::after {
   pointer-events: none;
 }
 
-html body.se-header-actions-ready ._1rDh5rXSFZJOqCa4UpnI4z::before {
+html body.se-header-actions-ready .XE0-5ReyAJc-::before {
   left: 0;
   background: radial-gradient(circle at 100% 100%, transparent calc(var(--se-frame-r) - .5px), var(--se-rail-bg) var(--se-frame-r));
 }
 
-html body.se-header-actions-ready ._1rDh5rXSFZJOqCa4UpnI4z::after {
+html body.se-header-actions-ready .XE0-5ReyAJc-::after {
   right: 0;
   background: radial-gradient(circle at 0 100%, transparent calc(var(--se-frame-r) - .5px), var(--se-rail-bg) var(--se-frame-r));
 }
@@ -111,24 +111,24 @@ html body.se-header-actions-ready ._1rDh5rXSFZJOqCa4UpnI4z::after {
  * The same top corners on the Library pane beside the game list. clip-path rounds only what
  * is painted, so the pane keeps its own scrolling; the list's surface shows through the cut.
  */
-html body.se-header-actions-ready ._3xRRJfD2xy95i9NhJxLTp0 {
+html body.se-header-actions-ready .vkanknXlxnc- {
   background: var(--se-rail-bg);
 }
 
-html body.se-header-actions-ready ._3xRRJfD2xy95i9NhJxLTp0 > :not(._9sPoVBFyE_vE87mnZJ5aB, ._298_NBin_2wV9a3P1Smj5i) {
+html body.se-header-actions-ready .vkanknXlxnc- > :not(.uht8-6ZJUF0-) {
   clip-path: inset(0 round var(--se-radius-lg) var(--se-radius-lg) 0 0);
 }
 
 /* In a column, flex-basis controls height rather than width. */
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy .se-native-header-button,
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-native-header-button,
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy .se-header-action,
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-header-action,
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy ._2Szzh5sKyGgnLUR870zbDE,
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._2Szzh5sKyGgnLUR870zbDE,
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy ._3yD46y5pd3zOGR7CzKs0mC,
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC,
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._5wILZhsLODVwGfcJ0hKmJ:not(.se-header-action):not(.se-native-header-button) {
+html body.se-header-actions-ready .AvYYV-KXj-0- .se-native-header-button,
+html body.se-header-actions-ready .vhl-71y9Fbg- .se-native-header-button,
+html body.se-header-actions-ready .AvYYV-KXj-0- .se-header-action,
+html body.se-header-actions-ready .vhl-71y9Fbg- .se-header-action,
+html body.se-header-actions-ready .AvYYV-KXj-0- ._3pKfin8hHyw-,
+html body.se-header-actions-ready .vhl-71y9Fbg- ._3pKfin8hHyw-,
+html body.se-header-actions-ready .AvYYV-KXj-0- .VqBHOVNze5M-,
+html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M-,
+html body.se-header-actions-ready .vhl-71y9Fbg- .g6Q-3IUe2mE-:not(.se-header-action):not(.se-native-header-button) {
   box-sizing: border-box;
   flex: 0 0 var(--se-steam-home-height, 36px) !important;
   width: var(--se-steam-home-width, 44px) !important;
@@ -140,13 +140,13 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._5wILZhsLODVwGfcJ0hK
   margin: 0 !important;
 }
 
-html body.se-header-actions-ready ._3yD46y5pd3zOGR7CzKs0mC > :first-child {
+html body.se-header-actions-ready .VqBHOVNze5M- > :first-child {
   margin: 0 !important;
   align-self: center;
 }
 
 /* Notifications use a nested icon wrapper instead of a direct SVG child. */
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3mGEzzp18imtSzGPkduedi {
+html body.se-header-actions-ready .vhl-71y9Fbg- ._56LqNWkTRfo- {
   width: var(--se-steam-home-width, 44px);
   height: var(--se-steam-home-height, 36px);
   display: flex;
@@ -155,7 +155,7 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3mGEzzp18imtSzGPkdu
   margin: 0;
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .RtSv39ZoBOySnb8XQ5hJf {
+html body.se-header-actions-ready .vhl-71y9Fbg- .NrXJnE7n0oc- {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -166,11 +166,11 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .RtSv39ZoBOySnb8XQ5hJ
  * The bell's glyph is the theme's ::before. Steam's own icon box (its SVG already hidden) kept
  * its 16px beside it, so the pair centered together and pushed the bell 8px left: drop it.
  */
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo .RtSv39ZoBOySnb8XQ5hJf > :is(.Vy5kHbMfQZiqjJWvcWar7, svg, :has(svg)):not(#se-none) {
+html body.se-header-actions-ready .d6lC1DgobB8- .NrXJnE7n0oc- > :is(._36RSrgerwls-, svg, :has(svg)):not(#se-none) {
   display: none !important;
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC > :first-child {
+html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M- > :first-child {
   box-sizing: border-box;
   min-width: 0;
   min-height: 0;
@@ -179,7 +179,7 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs
   justify-content: center;
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC > :first-child img {
+html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M- > :first-child img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover;
@@ -214,7 +214,7 @@ html body.se-header-actions-ready {
 }
 
 /* The title bar. Rail controls read their size from these, so pin them inside it. */
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo {
+html body.se-header-actions-ready .d6lC1DgobB8- {
   --se-steam-home-width: var(--se-rail-btn);
   --se-steam-home-height: var(--se-rail-btn);
   position: relative;
@@ -227,13 +227,13 @@ html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo {
   box-shadow: none !important;
 }
 
-html body.se-header-actions-ready .qP17eBPXkfezFfexZ4hC3 {
+html body.se-header-actions-ready ._4YWFTMJvaL0- {
   height: var(--se-rail-bar);
   align-self: center;
 }
 
 /* Steam menu button moves to the top of the rail, under the title bar. */
-html body.se-header-actions-ready ._3s0lkohH8wU2do0K1il28Y:not(#se-none) {
+html body.se-header-actions-ready .wea-05Lcymo-:not(#se-none) {
   position: fixed;
   top: calc(var(--se-rail-bar) + 12px);
   left: 0;
@@ -250,7 +250,7 @@ html body.se-header-actions-ready ._3s0lkohH8wU2do0K1il28Y:not(#se-none) {
 }
 
 /* Page buttons: full-width column so the accent bar can sit on the rail's edge. */
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy:not(#se-none) {
+html body.se-header-actions-ready .AvYYV-KXj-0-:not(#se-none) {
   top: calc(var(--se-rail-bar) + 12px + var(--se-rail-btn));
   left: 0;
   width: var(--se-rail-width);
@@ -262,7 +262,7 @@ html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy:not(#se-none) {
   align-items: center;
 }
 
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy::before {
+html body.se-header-actions-ready .AvYYV-KXj-0-::before {
   content: '';
   flex: 0 0 1px;
   width: 24px;
@@ -271,7 +271,7 @@ html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy::before {
   background: var(--se-divider);
 }
 
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy ._2D64jIEK7wpUR_NlObDW76:not(#se-none) {
+html body.se-header-actions-ready .AvYYV-KXj-0- .TeJUR2Ktcfk-:not(#se-none) {
   gap: calc(var(--se-rail-gap) + var(--se-rail-label-room));
   width: 100%;
   padding: 0;
@@ -284,7 +284,7 @@ html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy ._2D64jIEK7wpUR_NlObDW
  * Steam pads each page item 10 px left/right (4 px on the first); that pushed the
  * buttons off the rail's center line and hid the accent bar. center a full-width row.
  */
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy ._2D64jIEK7wpUR_NlObDW76 > ._7AlhCx3XGzBeIrQaCneUD:not(#se-none) {
+html body.se-header-actions-ready .AvYYV-KXj-0- .TeJUR2Ktcfk- > ._9i6wly5eFP8-:not(#se-none) {
   margin: 0 !important;
   padding: 0 !important;
   width: var(--se-rail-width);
@@ -295,16 +295,16 @@ html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy ._2D64jIEK7wpUR_NlObDW
 }
 
 /* No tiles at rest; a soft fill on hover. */
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo .se-native-header-button:not(#se-none),
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy .se-native-header-button:not(#se-none),
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-native-header-button:not(#se-none),
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo .se-header-action:not(#se-none),
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy .se-header-action:not(#se-none),
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-header-action:not(#se-none),
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo ._2Szzh5sKyGgnLUR870zbDE:not(#se-none),
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy ._2Szzh5sKyGgnLUR870zbDE:not(#se-none),
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._2Szzh5sKyGgnLUR870zbDE:not(#se-none),
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._5wILZhsLODVwGfcJ0hKmJ:not(.se-header-action):not(.se-native-header-button):not(#se-none) {
+html body.se-header-actions-ready .d6lC1DgobB8- .se-native-header-button:not(#se-none),
+html body.se-header-actions-ready .AvYYV-KXj-0- .se-native-header-button:not(#se-none),
+html body.se-header-actions-ready .vhl-71y9Fbg- .se-native-header-button:not(#se-none),
+html body.se-header-actions-ready .d6lC1DgobB8- .se-header-action:not(#se-none),
+html body.se-header-actions-ready .AvYYV-KXj-0- .se-header-action:not(#se-none),
+html body.se-header-actions-ready .vhl-71y9Fbg- .se-header-action:not(#se-none),
+html body.se-header-actions-ready .d6lC1DgobB8- ._3pKfin8hHyw-:not(#se-none),
+html body.se-header-actions-ready .AvYYV-KXj-0- ._3pKfin8hHyw-:not(#se-none),
+html body.se-header-actions-ready .vhl-71y9Fbg- ._3pKfin8hHyw-:not(#se-none),
+html body.se-header-actions-ready .vhl-71y9Fbg- .g6Q-3IUe2mE-:not(.se-header-action):not(.se-native-header-button):not(#se-none) {
   background: transparent !important;
   border-radius: var(--se-radius-md) !important;
   color: var(--se-text-muted);
@@ -312,16 +312,16 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._5wILZhsLODVwGfcJ0hK
   transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
 }
 
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo .se-native-header-button:not(#se-none):hover,
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy .se-native-header-button:not(#se-none):hover,
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-native-header-button:not(#se-none):hover,
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo .se-header-action:not(#se-none):hover,
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy .se-header-action:not(#se-none):hover,
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-header-action:not(#se-none):hover,
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo ._2Szzh5sKyGgnLUR870zbDE:not(#se-none):hover,
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy ._2Szzh5sKyGgnLUR870zbDE:not(#se-none):hover,
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._2Szzh5sKyGgnLUR870zbDE:not(#se-none):hover,
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._5wILZhsLODVwGfcJ0hKmJ:not(.se-header-action):not(.se-native-header-button):not(#se-none):hover {
+html body.se-header-actions-ready .d6lC1DgobB8- .se-native-header-button:not(#se-none):hover,
+html body.se-header-actions-ready .AvYYV-KXj-0- .se-native-header-button:not(#se-none):hover,
+html body.se-header-actions-ready .vhl-71y9Fbg- .se-native-header-button:not(#se-none):hover,
+html body.se-header-actions-ready .d6lC1DgobB8- .se-header-action:not(#se-none):hover,
+html body.se-header-actions-ready .AvYYV-KXj-0- .se-header-action:not(#se-none):hover,
+html body.se-header-actions-ready .vhl-71y9Fbg- .se-header-action:not(#se-none):hover,
+html body.se-header-actions-ready .d6lC1DgobB8- ._3pKfin8hHyw-:not(#se-none):hover,
+html body.se-header-actions-ready .AvYYV-KXj-0- ._3pKfin8hHyw-:not(#se-none):hover,
+html body.se-header-actions-ready .vhl-71y9Fbg- ._3pKfin8hHyw-:not(#se-none):hover,
+html body.se-header-actions-ready .vhl-71y9Fbg- .g6Q-3IUe2mE-:not(.se-header-action):not(.se-native-header-button):not(#se-none):hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -334,13 +334,13 @@ html body.se-header-actions-ready .se-native-header-button[data-se-icon="steam"]
 }
 
 /* Current page: accent tint and a bar on the rail's left edge. */
-html body.se-header-actions-ready ._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ:not(._2cO0HdvLEGAdhosLekWsmo) ._19axKcqYRuaJ8vdYKYmtTQ:not(#se-none) {
+html body.se-header-actions-ready ._9i6wly5eFP8-._1CKlUMeUypQ-:not(.bCgE577BMXA-) ._7Ncqx72nJZs-:not(#se-none) {
   background: var(--se-accent-tint) !important;
   color: var(--se-accent) !important;
   text-shadow: none;
 }
 
-html body.se-header-actions-ready ._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ:not(._2cO0HdvLEGAdhosLekWsmo) ._19axKcqYRuaJ8vdYKYmtTQ.se-menu-icon:not(#se-none)::after {
+html body.se-header-actions-ready ._9i6wly5eFP8-._1CKlUMeUypQ-:not(.bCgE577BMXA-) ._7Ncqx72nJZs-.se-menu-icon:not(#se-none)::after {
   content: '' !important;
   display: block !important;
   position: absolute;
@@ -356,7 +356,7 @@ html body.se-header-actions-ready ._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsd
 
 /* Bell: transparent with a green dot when there is something new. Announcements gets the same
    dot while a post in its menu is unread (client/header/announcements.js). */
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .RtSv39ZoBOySnb8XQ5hJf:not(#se-none) {
+html body.se-header-actions-ready .vhl-71y9Fbg- .NrXJnE7n0oc-:not(#se-none) {
   position: relative;
   background: transparent !important;
   width: var(--se-rail-btn);
@@ -365,7 +365,7 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .RtSv39ZoBOySnb8XQ5hJ
   color: var(--se-text-muted);
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .RtSv39ZoBOySnb8XQ5hJf:not(#se-none):hover {
+html body.se-header-actions-ready .vhl-71y9Fbg- .NrXJnE7n0oc-:not(#se-none):hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -373,8 +373,8 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .RtSv39ZoBOySnb8XQ5hJ
   color: var(--se-text-strong);
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .RtSv39ZoBOySnb8XQ5hJf._3L1c8C0o_xXzPy26aoLBFd::after,
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._5wILZhsLODVwGfcJ0hKmJ:not(.se-header-action):not(.se-native-header-button)[data-se-unread]::after {
+html body.se-header-actions-ready .vhl-71y9Fbg- .NrXJnE7n0oc-.EsVz4cR6b1w-::after,
+html body.se-header-actions-ready .vhl-71y9Fbg- .g6Q-3IUe2mE-:not(.se-header-action):not(.se-native-header-button)[data-se-unread]::after {
   content: '';
   position: absolute;
   top: 9px;
@@ -412,7 +412,7 @@ body.se-header-actions-ready .se-header-action[data-se-debug-count]::after {
  * (client/header/header-actions.js) from top centre, with rounded ends over a faint track, eased
  * between updates: the scroll-to-top button's edge trace.
  */
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-header-action .se-download-progress {
+html body.se-header-actions-ready .vhl-71y9Fbg- .se-header-action .se-download-progress {
   inset: 4px;
   width: auto;
   height: auto;
@@ -420,27 +420,27 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-header-action .se
   background: none;
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-header-action .se-download-progress::before {
+html body.se-header-actions-ready .vhl-71y9Fbg- .se-header-action .se-download-progress::before {
   display: none;
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-download-ring {
+html body.se-header-actions-ready .vhl-71y9Fbg- .se-download-ring {
   display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-download-ring path {
+html body.se-header-actions-ready .vhl-71y9Fbg- .se-download-ring path {
   fill: none;
   stroke-width: 2.5;
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-download-ring-track {
+html body.se-header-actions-ready .vhl-71y9Fbg- .se-download-ring-track {
   stroke: var(--se-white-10);
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-download-ring-value {
+html body.se-header-actions-ready .vhl-71y9Fbg- .se-download-ring-value {
   stroke: var(--se-accent);
   stroke-linecap: round;
   stroke-dasharray: 0 100;
@@ -449,18 +449,18 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-download-ring-val
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u .se-download-ring-value {
+  html body.se-header-actions-ready .vhl-71y9Fbg- .se-download-ring-value {
     transition: none;
   }
 }
 
 /* Avatar: a rounded square (as in the toasts), with a status ring (blue online, green in game, gray otherwise). */
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC:not(#se-none) {
+html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M-:not(#se-none) {
   background: transparent !important;
   --se-status: var(--se-offline);
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC:not(#se-none) > :first-child {
+html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M-:not(#se-none) > :first-child {
   width: 30px !important;
   height: 30px !important;
   flex: 0 0 30px;
@@ -471,11 +471,11 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs
 
 /* Steam's status strip on the avatar's edge: the ring already shows the status. Anything in the
    avatar that isn't the picture (or a wrapper holding it) goes. */
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC:not(#se-none) > :first-child :is(.avatarStatus, :not(img):not(:has(img))):not(img) {
+html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M-:not(#se-none) > :first-child :is(.avatarStatus, :not(img):not(:has(img))):not(img) {
   display: none !important;
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC:not(#se-none):hover > :first-child {
+html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M-:not(#se-none):hover > :first-child {
   box-shadow: 0 0 0 2px var(--se-rail-bg), 0 0 0 4px var(--se-status), 0 0 0 7px var(--se-hairline);
 }
 
@@ -483,12 +483,12 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs
  * A button stays lit while its menu is open: Steam's menus (data-se-menu-open, set by
  * client/header/menu/placement.js), the theme's own (aria-expanded, client/shared/popups/popup-layer.js).
  */
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo .se-header-action:is([data-se-menu-open], [aria-expanded="true"]):not(#se-none),
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo .se-native-header-button:is([data-se-menu-open], [aria-expanded="true"]):not(#se-none),
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo ._2Szzh5sKyGgnLUR870zbDE:is([data-se-menu-open], [aria-expanded="true"]):not(#se-none),
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo .RtSv39ZoBOySnb8XQ5hJf:is([data-se-menu-open], [aria-expanded="true"]):not(#se-none),
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo ._5wILZhsLODVwGfcJ0hKmJ:not(.se-header-action):not(.se-native-header-button)[aria-expanded="true"]:not(#se-none),
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo [data-se-menu-open] > .se-native-header-button:not(#se-none),
+html body.se-header-actions-ready .d6lC1DgobB8- .se-header-action:is([data-se-menu-open], [aria-expanded="true"]):not(#se-none),
+html body.se-header-actions-ready .d6lC1DgobB8- .se-native-header-button:is([data-se-menu-open], [aria-expanded="true"]):not(#se-none),
+html body.se-header-actions-ready .d6lC1DgobB8- ._3pKfin8hHyw-:is([data-se-menu-open], [aria-expanded="true"]):not(#se-none),
+html body.se-header-actions-ready .d6lC1DgobB8- .NrXJnE7n0oc-:is([data-se-menu-open], [aria-expanded="true"]):not(#se-none),
+html body.se-header-actions-ready .d6lC1DgobB8- .g6Q-3IUe2mE-:not(.se-header-action):not(.se-native-header-button)[aria-expanded="true"]:not(#se-none),
+html body.se-header-actions-ready .d6lC1DgobB8- [data-se-menu-open] > .se-native-header-button:not(#se-none),
 /* a page icon's section menu (nav-rail.js) the same way; the current page keeps its accent tint */
 html body.se-header-actions-ready .se-menu-icon[aria-expanded="true"]:not(#se-none) {
   background: var(--se-hover) !important;
@@ -498,7 +498,7 @@ html body.se-header-actions-ready .se-menu-icon[aria-expanded="true"]:not(#se-no
   color: var(--se-text-strong);
 }
 
-html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo ._3yD46y5pd3zOGR7CzKs0mC[data-se-menu-open]:not(#se-none) > :first-child {
+html body.se-header-actions-ready .d6lC1DgobB8- .VqBHOVNze5M-[data-se-menu-open]:not(#se-none) > :first-child {
   box-shadow: 0 0 0 2px var(--se-rail-bg, var(--se-sidebar)), 0 0 0 4px var(--se-status), 0 0 0 7px var(--se-white-10);
 }
 
@@ -507,7 +507,7 @@ html body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo ._3yD46y5pd3zOGR7CzKs
  * the bell, Announcements, Games, Downloads, Settings (a menu: Steam Settings, Millennium, Library Manager;
  * client/header/header-actions.js) and your avatar are at the rail's foot.
  */
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm,
+html body.se-header-actions-ready .lTKivHuJlDM-,
 html body.se-header-actions-ready .se-header-actions {
   display: flex;
   flex-direction: row;
@@ -521,30 +521,30 @@ html body.se-header-actions-ready .se-header-actions {
  * Friends and minimize included. The controls' end inset stays their 10 px
  * (client/header/header-actions.css), the rail's own (60 - 40) / 2.
  */
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u {
+html body.se-header-actions-ready .vhl-71y9Fbg- {
   padding-inline-end: var(--se-rail-gap);
 }
 
-html body.se-header-actions-ready .qP17eBPXkfezFfexZ4hC3 {
+html body.se-header-actions-ready ._4YWFTMJvaL0- {
   --se-wc-size: var(--se-rail-btn);
 }
 
-html body.se-header-actions-ready .qP17eBPXkfezFfexZ4hC3:has(.title-area:not(.OSX)) {
+html body.se-header-actions-ready ._4YWFTMJvaL0-:has(.title-area:not(.OSX)) {
   width: calc(3 * var(--se-rail-btn) + 2 * var(--se-rail-gap) + 10px);
 }
 
-html body.se-header-actions-ready .qP17eBPXkfezFfexZ4hC3 .title-area:not(.OSX) .title-bar-actions {
+html body.se-header-actions-ready ._4YWFTMJvaL0- .title-area:not(.OSX) .title-bar-actions {
   gap: var(--se-rail-gap);
 }
 
 /* …and the rail tiles' corners */
-html body.se-header-actions-ready .qP17eBPXkfezFfexZ4hC3 .title-area:not(.OSX) .title-bar-actions .title-area-icon:is(.minimizeButton, .maximizeButton, .restoreButton, .closeButton) {
+html body.se-header-actions-ready ._4YWFTMJvaL0- .title-area:not(.OSX) .title-bar-actions .title-area-icon:is(.minimizeButton, .maximizeButton, .restoreButton, .closeButton) {
   border-radius: var(--se-radius-md);
 }
 
 /* Not kept. Hidden, never removed: Steam's own buttons stay mounted. */
 html body.se-header-actions-ready .se-header-actions > [data-se-action="add"],
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > :is(._3LKQ3S_yqrebeNLF6aeiog, :has(._3LKQ3S_yqrebeNLF6aeiog)) {
+html body.se-header-actions-ready .lTKivHuJlDM- > :is(._-7-qiduVay0-, :has(._-7-qiduVay0-)) {
   display: none;
 }
 
@@ -558,9 +558,9 @@ html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > :is(._3LKQ3S_yqrebe
  * menus open beside it (client/header/menu/placement.js, client/header/header-actions.js);
  * hovering the avatar shows your card (client/friends/dock/friend-card.js).
  */
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > :is(.se-header-action:is([data-se-action="settings"], [data-se-action="games"]), ._3mGEzzp18imtSzGPkduedi, :has(.RtSv39ZoBOySnb8XQ5hJf), ._3yD46y5pd3zOGR7CzKs0mC, :has(._3yD46y5pd3zOGR7CzKs0mC)),
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > .se-header-actions > .se-header-action[data-se-action="downloads"],
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > :is(._5wILZhsLODVwGfcJ0hKmJ, :has(._5wILZhsLODVwGfcJ0hKmJ:not(.se-header-action))):not(.se-header-actions, .se-header-action, ._3LKQ3S_yqrebeNLF6aeiog, :has(._3LKQ3S_yqrebeNLF6aeiog)) {
+html body.se-header-actions-ready .lTKivHuJlDM- > :is(.se-header-action:is([data-se-action="settings"], [data-se-action="games"]), ._56LqNWkTRfo-, :has(.NrXJnE7n0oc-), .VqBHOVNze5M-, :has(.VqBHOVNze5M-)),
+html body.se-header-actions-ready .lTKivHuJlDM- > .se-header-actions > .se-header-action[data-se-action="downloads"],
+html body.se-header-actions-ready .lTKivHuJlDM- > :is(.g6Q-3IUe2mE-, :has(.g6Q-3IUe2mE-:not(.se-header-action))):not(.se-header-actions, .se-header-action, ._-7-qiduVay0-, :has(._-7-qiduVay0-)) {
   position: fixed;
   left: calc((var(--se-rail-width) - var(--se-rail-btn)) / 2);
   z-index: calc(var(--se-z-sticky) + 2);
@@ -568,12 +568,12 @@ html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > :is(._5wILZhsLODVwG
   --se-rail-name-h: var(--se-rail-name-room, calc(var(--se-fs-2xs) * 1.3 + var(--se-space-1)));
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC[data-se-name]:not(#se-none) {
+html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M-[data-se-name]:not(#se-none) {
   position: relative;
   overflow: visible !important;
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC[data-se-name]:not(#se-none)::after {
+html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M-[data-se-name]:not(#se-none)::after {
   content: attr(data-se-name);
   position: absolute;
   top: calc(100% + var(--se-space-1));
@@ -589,18 +589,18 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs
   pointer-events: none;
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC[data-se-name]:not(#se-none):hover::after {
+html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M-[data-se-name]:not(#se-none):hover::after {
   color: var(--se-text-strong);
 }
 
 /* Your Steam Wallet's balance ("Under avatar: Wallet" or "Both", client/navigation/title-bar.js):
    under the name when both show, blurred until the avatar or the balance is pointed at */
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC[data-se-wallet]:not(#se-none) {
+html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M-[data-se-wallet]:not(#se-none) {
   position: relative;
   overflow: visible !important; /* Steam clips the avatar's box (its own rule, sp.css) */
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC[data-se-wallet]:not(#se-none)::before {
+html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M-[data-se-wallet]:not(#se-none)::before {
   content: attr(data-se-wallet);
   position: absolute;
   top: calc(100% + var(--se-space-1));
@@ -618,38 +618,38 @@ html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs
   transition: filter var(--se-dur-fast) var(--se-ease);
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC[data-se-wallet][data-se-name]:not(#se-none)::before {
+html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M-[data-se-wallet][data-se-name]:not(#se-none)::before {
   top: calc(100% + var(--se-space-1) + var(--se-fs-2xs) * 1.3);
 }
 
-html body.se-header-actions-ready ._1-9sir4j_KQiMqdkZjQN0u ._3yD46y5pd3zOGR7CzKs0mC[data-se-wallet]:not(#se-none):hover::before {
+html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M-[data-se-wallet]:not(#se-none):hover::before {
   filter: none;
   color: var(--se-text-strong);
 }
 
 /* Each its own rule: in one :is() the settings selector's weight would win every offset,
    stacking the three on one spot. */
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > :is(._3yD46y5pd3zOGR7CzKs0mC, :has(._3yD46y5pd3zOGR7CzKs0mC)) {
+html body.se-header-actions-ready .lTKivHuJlDM- > :is(.VqBHOVNze5M-, :has(.VqBHOVNze5M-)) {
   bottom: calc(var(--se-space-3) + var(--se-rail-name-h));
 }
 
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > .se-header-action[data-se-action="settings"] {
+html body.se-header-actions-ready .lTKivHuJlDM- > .se-header-action[data-se-action="settings"] {
   bottom: calc(var(--se-space-3) + var(--se-rail-name-h) + var(--se-rail-btn) + var(--se-rail-gap) + var(--se-rail-label-room));
 }
 
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > .se-header-actions > .se-header-action[data-se-action="downloads"] {
+html body.se-header-actions-ready .lTKivHuJlDM- > .se-header-actions > .se-header-action[data-se-action="downloads"] {
   bottom: calc(var(--se-space-3) + var(--se-rail-name-h) + var(--se-foot-n, 2) * (var(--se-rail-btn) + var(--se-rail-gap) + var(--se-rail-label-room)));
 }
 
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > .se-header-action[data-se-action="games"] {
+html body.se-header-actions-ready .lTKivHuJlDM- > .se-header-action[data-se-action="games"] {
   bottom: calc(var(--se-space-3) + var(--se-rail-name-h) + var(--se-foot-n, 3) * (var(--se-rail-btn) + var(--se-rail-gap) + var(--se-rail-label-room)));
 }
 
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > :is(._5wILZhsLODVwGfcJ0hKmJ, :has(._5wILZhsLODVwGfcJ0hKmJ:not(.se-header-action))):not(.se-header-actions, .se-header-action, ._3LKQ3S_yqrebeNLF6aeiog, :has(._3LKQ3S_yqrebeNLF6aeiog)) {
+html body.se-header-actions-ready .lTKivHuJlDM- > :is(.g6Q-3IUe2mE-, :has(.g6Q-3IUe2mE-:not(.se-header-action))):not(.se-header-actions, .se-header-action, ._-7-qiduVay0-, :has(._-7-qiduVay0-)) {
   bottom: calc(var(--se-space-3) + var(--se-rail-name-h) + var(--se-foot-n, 4) * (var(--se-rail-btn) + var(--se-rail-gap) + var(--se-rail-label-room)));
 }
 
-html body.se-header-actions-ready ._3cykd-VfN_xBxf3Qxriccm > :is(._3mGEzzp18imtSzGPkduedi, :has(.RtSv39ZoBOySnb8XQ5hJf)) {
+html body.se-header-actions-ready .lTKivHuJlDM- > :is(._56LqNWkTRfo-, :has(.NrXJnE7n0oc-)) {
   bottom: calc(var(--se-space-3) + var(--se-rail-name-h) + var(--se-foot-n, 5) * (var(--se-rail-btn) + var(--se-rail-gap) + var(--se-rail-label-room)));
 }
 

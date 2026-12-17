@@ -18,12 +18,12 @@
  * ring. Steam fixes the section's height (UpdatesContainer, 300 or 324 px): it follows the
  * cards instead.
  */
-._17uEBe5Ri8TMsnfELvs8-N:has(._11cYvnWDwOeGdlUpfGNlYt) {
+.txLryFC2Jig-:has(.-HS-8MO6BLs-) {
   height: auto !important;
   padding-bottom: var(--se-space-3) !important;
 }
 
-._11cYvnWDwOeGdlUpfGNlYt {
+.-HS-8MO6BLs- {
   container-type: inline-size;
 }
 
@@ -31,20 +31,20 @@
  * BoxCarouselContents, the scrolling strip, clips above its top (overflow-y: hidden): room
  * there for a hovered card's lift and ring, the strip raised by as much so nothing moves
  */
-._11cYvnWDwOeGdlUpfGNlYt > ._3CJctA7pLVdwHzNF5JmORE {
+.-HS-8MO6BLs- > ._2GDwall-nk8- {
   padding-top: var(--se-space-2);
   margin-top: calc(-1 * var(--se-space-2));
 }
 
 @container (width >= 2000px) {
-  ._3YO5BpDmZERh_G8kaWbaSJ {
+  .u7u0gP63s2w- {
     --se-wn-cards: 8;
     --se-wn-summary-lines: 2;
   }
 }
 
 /* The card: its day, art, title, then the game */
-._3YO5BpDmZERh_G8kaWbaSJ {
+.u7u0gP63s2w- {
   /* PartnerEventRowCapsule */
   display: grid !important;
   grid-template-columns: minmax(0, 1fr);
@@ -60,7 +60,7 @@
   transition: transform var(--se-dur) var(--se-ease);
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ:hover {
+.u7u0gP63s2w-:hover {
   transform: translateY(-3px);
 }
 
@@ -68,12 +68,12 @@
  * News Steam has no art for: an empty card. Zero wide rather than hidden, so Steam's paging,
  * which walks the cards in order, still counts it as shown.
  */
-._3YO5BpDmZERh_G8kaWbaSJ:empty {
+.u7u0gP63s2w-:empty {
   width: 0 !important;
   margin: 0 !important;
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ:focus-visible {
+.u7u0gP63s2w-:focus-visible {
   outline: none;
 }
 
@@ -82,12 +82,12 @@
  * (composited), since the image box itself clips. Its other children, the summary and a timed
  * event's dates, are placed over it.
  */
-._3YO5BpDmZERh_G8kaWbaSJ .B-vCdL38RiJlhfSRgZv78 {
+.u7u0gP63s2w- .mWdALOLaxxc- {
   grid-area: art;
   isolation: isolate;
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ .B-vCdL38RiJlhfSRgZv78::before {
+.u7u0gP63s2w- .mWdALOLaxxc-::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -99,12 +99,12 @@
   transition: opacity var(--se-dur) var(--se-ease);
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ:is(:hover, :focus-visible, .gpfocus) .B-vCdL38RiJlhfSRgZv78::before {
+.u7u0gP63s2w-:is(:hover, :focus-visible, .gpfocus) .mWdALOLaxxc-::before {
   opacity: 1;
 }
 
 /* The picture stays sharp: a slow, small zoom instead of Steam's blur and darkening */
-._3YO5BpDmZERh_G8kaWbaSJ ._1-W_ZQ4XyImc86SJFamGha {
+.u7u0gP63s2w- .SQgIESHEBZ8- {
   /* PartnerEventRowCapsule_MainImage */
   filter: none !important;
   opacity: 1 !important;
@@ -112,12 +112,12 @@
   transition: transform var(--se-dur-slow) var(--se-ease) !important;
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ:is(:hover, :focus-visible, .gpfocus) ._1-W_ZQ4XyImc86SJFamGha {
+.u7u0gP63s2w-:is(:hover, :focus-visible, .gpfocus) .SQgIESHEBZ8- {
   transform: scale(1.04) !important;
 }
 
 /* EventSummaryContainer: over the art, clear; its text rises from the foot */
-._3YO5BpDmZERh_G8kaWbaSJ ._3Rb_j3lgHaVVIud4Gla7_m {
+.u7u0gP63s2w- ._3tZX7A6YJ4s- {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -130,7 +130,7 @@
  * EventSummaryType: the news's kind, always on the art, level with the ⋯ button across from
  * it (library-home.css): the same 8 px in, height and corners
  */
-._3YO5BpDmZERh_G8kaWbaSJ ._1vIlyxb5BAwKPUkOfO94qZ {
+.u7u0gP63s2w- ._3WDDgKauxfw- {
   position: absolute;
   top: var(--se-space-2);
   inset-inline-start: var(--se-space-2);
@@ -153,17 +153,17 @@
   transform: none !important;
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ ._1vIlyxb5BAwKPUkOfO94qZ:empty {
+.u7u0gP63s2w- ._3WDDgKauxfw-:empty {
   display: none;
 }
 
 /* Kinds Steam names at length ("Steam Award Nomination Request"), shortened by
    client/home/home-shelves.js ("Steam Awards") */
-._3YO5BpDmZERh_G8kaWbaSJ ._1vIlyxb5BAwKPUkOfO94qZ[data-se-short] {
+.u7u0gP63s2w- ._3WDDgKauxfw-[data-se-short] {
   font-size: 0;
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ ._1vIlyxb5BAwKPUkOfO94qZ[data-se-short]::after {
+.u7u0gP63s2w- ._3WDDgKauxfw-[data-se-short]::after {
   content: attr(data-se-short);
   font: var(--se-label-font);
   line-height: 28px;
@@ -176,7 +176,7 @@
  * clips at the padding's edge, so the space under them is a border in the panel's colour (a
  * bottom padding would show the fourth line through it).
  */
-._3YO5BpDmZERh_G8kaWbaSJ ._3XsLynGyI82XQfWQ8FBuOT {
+.u7u0gP63s2w- .xIprSwMzyC0- {
   max-height: none !important;
   margin: 0 !important;
   padding: var(--se-space-2) var(--se-space-3) 0 !important;
@@ -195,12 +195,12 @@
   transition: transform var(--se-dur-mid) var(--se-ease), opacity var(--se-dur-mid) var(--se-ease) !important;
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ:is(:hover, :focus-visible, .gpfocus) ._3XsLynGyI82XQfWQ8FBuOT {
+.u7u0gP63s2w-:is(:hover, :focus-visible, .gpfocus) .xIprSwMzyC0- {
   opacity: 1;
   transform: translateY(0) !important;
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ ._3XsLynGyI82XQfWQ8FBuOT:empty {
+.u7u0gP63s2w- .xIprSwMzyC0-:empty {
   display: none;
 }
 
@@ -209,7 +209,7 @@
  * line in the corner (a long range wrapped, the pill spreading across the art), cut short with
  * an ellipsis on a narrow card
  */
-._3YO5BpDmZERh_G8kaWbaSJ ._3OSZu24hLN7YKjqGi7I2Xp {
+.u7u0gP63s2w- .gqnK7zNeRhA- {
   bottom: var(--se-space-2) !important;
   inset-inline-end: var(--se-space-2) !important;
   box-sizing: border-box;
@@ -227,18 +227,18 @@
   transition: opacity var(--se-dur) var(--se-ease);
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ:is(:hover, :focus-visible, .gpfocus) ._3OSZu24hLN7YKjqGi7I2Xp {
+.u7u0gP63s2w-:is(:hover, :focus-visible, .gpfocus) .gqnK7zNeRhA- {
   opacity: 0;
 }
 
 /* The title: two lines kept for every card, so the line under it sits level across the row */
-._3YO5BpDmZERh_G8kaWbaSJ .aqYQCF7Ny9x3EKcjCOTRY {
+.u7u0gP63s2w- .Ib1aAtF3hU0- {
   /* PartnerEventRowCapsule_TextCtn */
   grid-area: title;
   padding: var(--se-space-2) 0 var(--se-space-1) !important;
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ ._1Gu1U2_kcg3AWLrXQgX5S6 div.DVBcpUzJ0x6kaRMfug0OJ {
+.u7u0gP63s2w- .uSTq2c5RP68- div.g94c1CBeTlQ- {
   /* TextTitle */
   height: 2.7em;
   max-height: none !important;
@@ -249,12 +249,12 @@
   transition: color var(--se-dur) var(--se-ease);
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ:is(:hover, :focus-visible, .gpfocus) ._1Gu1U2_kcg3AWLrXQgX5S6 div.DVBcpUzJ0x6kaRMfug0OJ {
+.u7u0gP63s2w-:is(:hover, :focus-visible, .gpfocus) .uSTq2c5RP68- div.g94c1CBeTlQ- {
   color: var(--se-text-strong) !important;
 }
 
 /* GameIconAndName: the game as plain text with its icon, no pill */
-._3YO5BpDmZERh_G8kaWbaSJ ._3_xMyCJAh_Dv99KgZ54P3j {
+.u7u0gP63s2w- .MT95s3XfSEU- {
   grid-area: game;
   display: flex !important;
   align-items: center;
@@ -271,14 +271,14 @@
   font-weight: 400 !important;
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ ._3_xMyCJAh_Dv99KgZ54P3j ._3tdftHFf8tvdJW34S-KwjR {
+.u7u0gP63s2w- .MT95s3XfSEU- .pm7R4FXmyX8- {
   /* GameIcon */
   width: 16px !important;
   height: 16px !important;
   border-radius: var(--se-radius-xs) !important;
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ ._3_xMyCJAh_Dv99KgZ54P3j ._28IqrZIgxpqkUQyhdaLDUN {
+.u7u0gP63s2w- .MT95s3XfSEU- .l-LiNZMxAiU- {
   /* GameName */
   min-width: 0;
   overflow: hidden;
@@ -288,12 +288,12 @@
   transition: color var(--se-dur) var(--se-ease);
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ ._3_xMyCJAh_Dv99KgZ54P3j:hover ._28IqrZIgxpqkUQyhdaLDUN {
+.u7u0gP63s2w- .MT95s3XfSEU-:hover .l-LiNZMxAiU- {
   color: var(--se-text-strong) !important;
 }
 
 /* EventTime: the day over the art, Recent Games' date label; a repeat keeps its line */
-._3YO5BpDmZERh_G8kaWbaSJ ._2rlKqvybYupc-uk64cdQ8D {
+.u7u0gP63s2w- .mddqIlScOcI- {
   grid-area: time;
   margin-bottom: var(--se-space-2);
   padding: 0 !important;
@@ -306,6 +306,6 @@
   color: var(--se-text-muted) !important;
 }
 
-._3YO5BpDmZERh_G8kaWbaSJ ._2rlKqvybYupc-uk64cdQ8D[data-se-repeat]:not([data-se-lead]) {
+.u7u0gP63s2w- .mddqIlScOcI-[data-se-repeat]:not([data-se-lead]) {
   visibility: hidden;
 }

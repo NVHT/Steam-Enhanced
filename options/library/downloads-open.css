@@ -4,13 +4,13 @@
  * game page's sections and Home's panels are when open, in place of their cards
  * (client/downloads/downloads.css --dl-glass, --dl-card).
  *
- * Page ._1bq4x9pa4-9RLY-dXWUZTp (BasicUI .fqntpaymdveMMSFkyHYNz out), queue column
- * ._1l0LmmqDUXH19SjfELddn7, TopSection ._373v1eWNyaPKhgnea9FZSt, EmptyItem ._1zv2D9H37p5yuOJNsCemS3.
+ * Page .kBw3oxuz7a0- (BasicUI ._56uyDt9g8cs- out), queue column
+ * .NO8c6DUrNZo-, TopSection .-XITyBpX2sc-, EmptyItem .HN4VK7-osJs-.
  */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1l0LmmqDUXH19SjfELddn7,
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._373v1eWNyaPKhgnea9FZSt ._1zv2D9H37p5yuOJNsCemS3,
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .se-dlh-stat,
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .se-dlh-graph {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .NO8c6DUrNZo-,
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .-XITyBpX2sc- .HN4VK7-osJs-,
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .se-dlh-stat,
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .se-dlh-graph {
   border-radius: 0;
   background: none;
   box-shadow: var(--se-rule-top);

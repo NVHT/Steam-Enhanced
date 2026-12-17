@@ -11,11 +11,11 @@
  * Its place, before Achievements where the theme puts its own (the plugin appends it last), and
  * Steam's tooltip in place of the OS one are set by client/game-page/player-count.js.
  */
-._1U7LKpx70kEsz3jJwAFOi- #playercount-badge:not(#se-none) {
+.xs-pwV5Sklo- #playercount-badge:not(#se-none) {
   color: var(--se-text) !important;
 }
 
-._1U7LKpx70kEsz3jJwAFOi- #playercount-badge [data-playercount-value]:not(#se-none) {
+.xs-pwV5Sklo- #playercount-badge [data-playercount-value]:not(#se-none) {
   color: inherit !important;
 }
 

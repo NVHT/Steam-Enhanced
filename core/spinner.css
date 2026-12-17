@@ -58,7 +58,7 @@
 /* ---------- Boxes ---------- */
 
 .SteamLogoThrobber:not(.se-none):not(se-none):not(#se-none),
-html[data-se-startup] ._3CN5DkgNMvdtT9fJhNOj_v:not(#se-none),
+html[data-se-startup] .ToVqP8nsCN8-:not(#se-none),
 html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none),
 html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none) {
   position: relative;
@@ -75,11 +75,11 @@ html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none) {
 }
 
 .SteamLogoThrobber:not(.se-none):not(se-none):not(#se-none)::before,
-html[data-se-startup] ._3CN5DkgNMvdtT9fJhNOj_v:not(#se-none)::before,
+html[data-se-startup] .ToVqP8nsCN8-:not(#se-none)::before,
 html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none)::before,
 html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::before,
 .SteamLogoThrobber:not(.se-none):not(se-none):not(#se-none)::after,
-html[data-se-startup] ._3CN5DkgNMvdtT9fJhNOj_v:not(#se-none)::after,
+html[data-se-startup] .ToVqP8nsCN8-:not(#se-none)::after,
 html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none)::after,
 html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::after {
   content: "";
@@ -98,7 +98,7 @@ html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::after {
  * at 12 o'clock) and the track. The mask keeps the ring and the dots.
  */
 .SteamLogoThrobber:not(.se-none):not(se-none):not(#se-none)::before,
-html[data-se-startup] ._3CN5DkgNMvdtT9fJhNOj_v:not(#se-none)::before,
+html[data-se-startup] .ToVqP8nsCN8-:not(#se-none)::before,
 html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none)::before,
 html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::before {
   z-index: 2;
@@ -106,7 +106,7 @@ html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::before {
 }
 
 .SteamLogoThrobber:not(.se-none):not(se-none):not(#se-none)::before,
-html[data-se-startup] ._3CN5DkgNMvdtT9fJhNOj_v:not(#se-none)::before,
+html[data-se-startup] .ToVqP8nsCN8-:not(#se-none)::before,
 html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none)::before,
 html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::before,
 .se-spin-arc:not(#se-none) {
@@ -140,7 +140,7 @@ html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::before,
 
 /* Still (or floating, or breathing): the mark */
 .SteamLogoThrobber:not(.se-none):not(se-none):not(#se-none)::after,
-html[data-se-startup] ._3CN5DkgNMvdtT9fJhNOj_v:not(#se-none)::after,
+html[data-se-startup] .ToVqP8nsCN8-:not(#se-none)::after,
 html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none)::after,
 html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::after {
   z-index: 1;
@@ -166,13 +166,13 @@ html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none) {
  * in whatever box they get; smaller boxes keep their own size. The theme's own spinners
  * (.se-spin-arc, and Steam's startup box) size themselves and are not capped.
  */
-.SteamLogoThrobber:not(._3CN5DkgNMvdtT9fJhNOj_v):not(se-none):not(#se-none)::before,
+.SteamLogoThrobber:not(.ToVqP8nsCN8-):not(se-none):not(#se-none)::before,
 html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none)::before,
 html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::before {
   height: min(100%, var(--se-spinner-max));
 }
 
-.SteamLogoThrobber:not(._3CN5DkgNMvdtT9fJhNOj_v):not(se-none):not(#se-none)::after,
+.SteamLogoThrobber:not(.ToVqP8nsCN8-):not(se-none):not(#se-none)::after,
 html:is(.se-store, .se-community, .se-help) .LoadingThrobber:not(#se-none)::after,
 html:is(.se-store, .se-community, .se-help) .throbber:not(#se-none)::after {
   height: calc(min(100%, var(--se-spinner-max)) * .7);
@@ -229,7 +229,7 @@ img:is([src*="steam_spinner.png"], [src*="throbber"]):not(#se-none) {
    happening) and holds the mark. Outranks web/shared/base.css, which stops every animation. */
 @media (prefers-reduced-motion: reduce) {
   html:not(#se-none) .SteamLogoThrobber::before,
-  html:not(#se-none) ._3CN5DkgNMvdtT9fJhNOj_v::before,
+  html:not(#se-none) .ToVqP8nsCN8-::before,
   html:not(#se-none) .LoadingThrobber::before,
   html:not(#se-none) .throbber::before,
   html:not(#se-none) .se-spin-arc {
@@ -237,7 +237,7 @@ img:is([src*="steam_spinner.png"], [src*="throbber"]):not(#se-none) {
     animation-iteration-count: infinite !important;
   }
   html:not(#se-none) .SteamLogoThrobber::after,
-  html:not(#se-none) ._3CN5DkgNMvdtT9fJhNOj_v::after,
+  html:not(#se-none) .ToVqP8nsCN8-::after,
   html:not(#se-none) .LoadingThrobber::after,
   html:not(#se-none) .throbber::after {
     animation: none !important;

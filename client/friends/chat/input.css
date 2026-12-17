@@ -37,15 +37,15 @@
   margin-bottom: 0 !important;
 }
 
-.multiChatDialog[data-se-chat] .chatEntry :is(._3Ule3rolhZJiBN4yNNtk1s /* chatEntryControls */, .W0OhkJtz8zMUW8Mhu0BMO /* chatEntryActionsContainer */, ._2WfNoLBdfKwyutA6ho4aSH /* chatEntryActionsGroup */) {
+.multiChatDialog[data-se-chat] .chatEntry :is(.pvP8JT4e7EA- /* chatEntryControls */, .-OdMBhmRPrM- /* chatEntryActionsContainer */, .CVH0kQ-5qJ4- /* chatEntryActionsGroup */) {
   display: contents !important;
 }
 
-.multiChatDialog[data-se-chat] .chatEntry .RVIs84dAE6wHcjH9tkinc._3zOBeq5W4cNK3lRz_7aroW /* attach */ {
+.multiChatDialog[data-se-chat] .chatEntry .kzKCSSWaRZ4-.KRQYA30hbUE- /* attach */ {
   order: -1;
 }
 
-.multiChatDialog[data-se-chat] .chatEntry ._113iuw_HlE_qSgt9cGWCSv,
+.multiChatDialog[data-se-chat] .chatEntry .FcUxYTJ41iw-,
 .multiChatDialog[data-se-chat] .chatEntry .chatTextarea {
   order: 0;
   flex: 1 1 0 !important;
@@ -53,12 +53,12 @@
   min-width: 0;
 }
 
-.multiChatDialog[data-se-chat] .chatEntry .RVIs84dAE6wHcjH9tkinc:not(._3zOBeq5W4cNK3lRz_7aroW, .Aupswi7-c-w3XwNO5cp2i) /* send */ {
+.multiChatDialog[data-se-chat] .chatEntry .kzKCSSWaRZ4-:not(.KRQYA30hbUE-, ._1zsmA-mI3cU-) /* send */ {
   order: 9;
   margin-inline-start: var(--se-space-half) !important;
 }
 
-.multiChatDialog[data-se-chat] :is(._113iuw_HlE_qSgt9cGWCSv /* chatTextarea */, .chatTextarea) {
+.multiChatDialog[data-se-chat] :is(.FcUxYTJ41iw- /* chatTextarea */, .chatTextarea) {
   align-self: center !important;
   box-sizing: content-box !important;
   height: 20px;
@@ -78,21 +78,21 @@
 
 /* It grows with input content, up to eight lines */
 @supports (field-sizing: content) {
-  .multiChatDialog[data-se-chat] ._113iuw_HlE_qSgt9cGWCSv,
+  .multiChatDialog[data-se-chat] .FcUxYTJ41iw-,
   .multiChatDialog[data-se-chat] .chatTextarea {
     height: auto;
     field-sizing: content;
   }
 }
 
-.multiChatDialog[data-se-chat] ._113iuw_HlE_qSgt9cGWCSv::placeholder,
+.multiChatDialog[data-se-chat] .FcUxYTJ41iw-::placeholder,
 .multiChatDialog[data-se-chat] .chatTextarea::placeholder {
   color: var(--se-text-faint) !important;
   opacity: 1;
 }
 
 /* Attach (EmbedButton) and emoticons (EmoticonPickerButton) light like the rail; send waits gray */
-.multiChatDialog[data-se-chat] .chatEntry .RVIs84dAE6wHcjH9tkinc:is(._3zOBeq5W4cNK3lRz_7aroW /* EmbedButton */, .Aupswi7-c-w3XwNO5cp2i /* EmoticonPickerButton */):hover {
+.multiChatDialog[data-se-chat] .chatEntry .kzKCSSWaRZ4-:is(.KRQYA30hbUE- /* EmbedButton */, ._1zsmA-mI3cU- /* EmoticonPickerButton */):hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -100,7 +100,7 @@
   color: var(--se-text-strong) !important;
 }
 
-.multiChatDialog[data-se-chat] .chatEntry .RVIs84dAE6wHcjH9tkinc:not(._3zOBeq5W4cNK3lRz_7aroW, .Aupswi7-c-w3XwNO5cp2i) {
+.multiChatDialog[data-se-chat] .chatEntry .kzKCSSWaRZ4-:not(.KRQYA30hbUE-, ._1zsmA-mI3cU-) {
   background: var(--se-hairline) !important;
   color: var(--se-text-faint) !important;
 }
@@ -111,13 +111,13 @@
   --se-chat-ico-emoticon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='%23000' fill-opacity='.32' stroke='none'/%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M8.5 14.5a4.5 4.5 0 0 0 7 0'/%3E%3Cpath d='M9.5 10h.01M14.5 10h.01' stroke-width='2.4'/%3E%3C/svg%3E");
 }
 
-.multiChatDialog[data-se-chat] .chatEntry .RVIs84dAE6wHcjH9tkinc > svg,
-.multiChatDialog[data-se-chat] .chatEntry .RVIs84dAE6wHcjH9tkinc > div,
-.multiChatDialog[data-se-chat] .chatEntry .RVIs84dAE6wHcjH9tkinc > img {
+.multiChatDialog[data-se-chat] .chatEntry .kzKCSSWaRZ4- > svg,
+.multiChatDialog[data-se-chat] .chatEntry .kzKCSSWaRZ4- > div,
+.multiChatDialog[data-se-chat] .chatEntry .kzKCSSWaRZ4- > img {
   display: none !important;
 }
 
-.multiChatDialog[data-se-chat] .chatEntry .RVIs84dAE6wHcjH9tkinc::before {
+.multiChatDialog[data-se-chat] .chatEntry .kzKCSSWaRZ4-::before {
   content: "";
   width: 18px;
   /* Send; attach and emoticons are --se-tile-icon (below) */
@@ -127,25 +127,25 @@
   mask: var(--se-chat-ico) center / contain no-repeat;
 }
 
-.multiChatDialog[data-se-chat] .chatEntry .RVIs84dAE6wHcjH9tkinc._3zOBeq5W4cNK3lRz_7aroW {
+.multiChatDialog[data-se-chat] .chatEntry .kzKCSSWaRZ4-.KRQYA30hbUE- {
   --se-chat-ico: var(--se-chat-ico-attach);
 }
 
-.multiChatDialog[data-se-chat] .chatEntry .RVIs84dAE6wHcjH9tkinc.Aupswi7-c-w3XwNO5cp2i {
+.multiChatDialog[data-se-chat] .chatEntry .kzKCSSWaRZ4-._1zsmA-mI3cU- {
   --se-chat-ico: var(--se-chat-ico-emoticon);
 }
 
-.multiChatDialog[data-se-chat] .chatEntry .RVIs84dAE6wHcjH9tkinc:not(._3zOBeq5W4cNK3lRz_7aroW, .Aupswi7-c-w3XwNO5cp2i) {
+.multiChatDialog[data-se-chat] .chatEntry .kzKCSSWaRZ4-:not(.KRQYA30hbUE-, ._1zsmA-mI3cU-) {
   --se-chat-ico: var(--se-icon-send);
 }
 
-.multiChatDialog[data-se-chat] .chatEntry .RVIs84dAE6wHcjH9tkinc:is(._3zOBeq5W4cNK3lRz_7aroW, .Aupswi7-c-w3XwNO5cp2i)::before {
+.multiChatDialog[data-se-chat] .chatEntry .kzKCSSWaRZ4-:is(.KRQYA30hbUE-, ._1zsmA-mI3cU-)::before {
   width: var(--se-tile-icon);
   height: var(--se-tile-icon);
 }
 
 /* Send: blue once there is something to send (Steam marks an empty box .disabled) */
-.multiChatDialog[data-se-chat] .chatEntry .RVIs84dAE6wHcjH9tkinc:not(._3zOBeq5W4cNK3lRz_7aroW, .Aupswi7-c-w3XwNO5cp2i, .jaQN2IyN4P8LZXJ6P11qy /* disabled */) {
+.multiChatDialog[data-se-chat] .chatEntry .kzKCSSWaRZ4-:not(.KRQYA30hbUE-, ._1zsmA-mI3cU-, ._4X5-n9MaD8g- /* disabled */) {
   background: var(--se-accent) !important;
   color: var(--se-bg-ink) !important;
 }

@@ -9,9 +9,9 @@
  * modal frame, the hero art, eyebrow, game name and capsules) is in dialogs-rebuilt.css, listed
  * right after.
  */
-:root ._2Sj4-UDM-dHSxtxwQ_Pwwz._2Sj4-UDM-dHSxtxwQ_Pwwz ._DialogInputContainer,
-:root ._1ZpBQtDqcKBbfIIv01Vs1R > div,
-:root ._30wJO3MC4x-I1OWpy1TAeE._DialogInputContainer {
+:root .mT9IdiktM58-.mT9IdiktM58- ._DialogInputContainer,
+:root .Y-UitQZyw1I- > div,
+:root .AWM2T-sfNd0-._DialogInputContainer {
   padding: var(--se-space-1) !important;
   border: 0 !important;
   border-radius: var(--se-radius-lg) !important;
@@ -20,9 +20,9 @@
   color: var(--se-text-dim) !important;
 }
 
-:root ._2Sj4-UDM-dHSxtxwQ_Pwwz._2Sj4-UDM-dHSxtxwQ_Pwwz .lYnGtW6EEZqmYUVJH2wLC,
-/* DropDownItems */ :root ._1ZpBQtDqcKBbfIIv01Vs1R ._1ZtpSq62fy_8W-_0pMn5cu,
-/* SortingDropDownItems */ :root ._2oAiZidGyUxL-hfupFDQ2m {
+:root .mT9IdiktM58-.mT9IdiktM58- .-Q70IKhkxYU-,
+/* DropDownItems */ :root .Y-UitQZyw1I- .v-diYmvQeTY-,
+/* SortingDropDownItems */ :root .S7ceo4XABGY- {
   /* DialogDropDownMenu_Item */
   margin: 0 !important;
   padding: var(--se-space-2) var(--se-space-3) !important;
@@ -32,9 +32,9 @@
   font-size: var(--se-fs-base) !important;
 }
 
-:root ._2Sj4-UDM-dHSxtxwQ_Pwwz._2Sj4-UDM-dHSxtxwQ_Pwwz .lYnGtW6EEZqmYUVJH2wLC:is(:focus, :hover),
-:root ._1ZpBQtDqcKBbfIIv01Vs1R ._1ZtpSq62fy_8W-_0pMn5cu:is(:focus, :hover),
-:root ._2oAiZidGyUxL-hfupFDQ2m:is(:focus, :hover) {
+:root .mT9IdiktM58-.mT9IdiktM58- .-Q70IKhkxYU-:is(:focus, :hover),
+:root .Y-UitQZyw1I- .v-diYmvQeTY-:is(:focus, :hover),
+:root .S7ceo4XABGY-:is(:focus, :hover) {
   background: var(--se-selected) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -48,21 +48,21 @@
  * PartnerEvent card, its title band, the Rate Up / Discuss / Share bar (module 49946)
  * and the close / previous / next buttons beside it (ControlSection).
  */
-._1KsYSVzmvIfRivBTcx-_GE {
+.vO1QeI3w9Dk- {
   /* PartnerEvent */
   border-radius: var(--se-radius-lg) !important;
   background: var(--se-surface) !important;
   box-shadow: 0 24px 60px -16px var(--se-black-90), inset 0 0 0 1px var(--se-hairline) !important;
 }
 
-._3_SEiDNs-lzwV7cTF6gcgt ._3z2NYCkFizMu4fMvWTIBUG {
+.zMH1K8bigkM- .bD0kY0dKy3k- {
   /* InLibraryView EventDetailTitleContainer */
   padding: var(--se-space-5) var(--se-space-6) var(--se-space-4) !important;
   background: var(--se-white-03) !important;
   border-bottom: 1px solid var(--se-hairline);
 }
 
-._3_SEiDNs-lzwV7cTF6gcgt .TqEPC9bhvVpZ1rb3Z8Mbd {
+.zMH1K8bigkM- ._3wNjVve5vqc- {
   /* EventDetailTitle */
   font-size: var(--se-fs-3xl) !important;
   font-weight: 700 !important;
@@ -70,52 +70,52 @@
   color: var(--se-text) !important;
 }
 
-._20f2sKS2M7PlPSnPCinT26 {
+.ay-K0NBOIuc- {
   /* EventDetailsSubTitle */
   font-size: var(--se-fs-lg) !important;
   font-weight: 400 !important;
   color: var(--se-text-muted) !important;
 }
 
-._3_SEiDNs-lzwV7cTF6gcgt ._2KsEbGy9kiSDeQpcqEc9DG {
+.zMH1K8bigkM- .qpxV4nQHXMc- {
   /* EventDetailTimeInfo: "SMALL UPDATE / PATCH NOTES POSTED Wed" */
   font-size: var(--se-fs-xs) !important;
   letter-spacing: .06em;
   color: var(--se-text-muted) !important;
 }
 
-._32mHvRSmD7AVK9OIOPlaFu {
+.Dw62Gq5AJZE- {
   /* LibraryEventBodyContainer */
   padding: var(--se-space-5) var(--se-space-6) !important;
 }
 
-._32mHvRSmD7AVK9OIOPlaFu .A_A2B6fTn_MPLlGCmsLtd {
+.Dw62Gq5AJZE- .aFhUTUuEGZ4- {
   /* EventDetailsBody */
   font-size: var(--se-fs-md) !important;
   line-height: 1.6 !important;
   color: var(--se-text-dim) !important;
 }
 
-._32mHvRSmD7AVK9OIOPlaFu .A_A2B6fTn_MPLlGCmsLtd b,
-._32mHvRSmD7AVK9OIOPlaFu .A_A2B6fTn_MPLlGCmsLtd strong,
-._32mHvRSmD7AVK9OIOPlaFu .A_A2B6fTn_MPLlGCmsLtd h1,
-._32mHvRSmD7AVK9OIOPlaFu .A_A2B6fTn_MPLlGCmsLtd h2,
-._32mHvRSmD7AVK9OIOPlaFu .A_A2B6fTn_MPLlGCmsLtd h3 {
+.Dw62Gq5AJZE- .aFhUTUuEGZ4- b,
+.Dw62Gq5AJZE- .aFhUTUuEGZ4- strong,
+.Dw62Gq5AJZE- .aFhUTUuEGZ4- h1,
+.Dw62Gq5AJZE- .aFhUTUuEGZ4- h2,
+.Dw62Gq5AJZE- .aFhUTUuEGZ4- h3 {
   color: var(--se-text) !important;
 }
 
-._32mHvRSmD7AVK9OIOPlaFu .A_A2B6fTn_MPLlGCmsLtd a:not(.LinkButton, .WidgetTag) {
+.Dw62Gq5AJZE- .aFhUTUuEGZ4- a:not(.LinkButton, .WidgetTag) {
   color: var(--se-accent) !important;
 }
 
-._32mHvRSmD7AVK9OIOPlaFu .A_A2B6fTn_MPLlGCmsLtd img,
-._32mHvRSmD7AVK9OIOPlaFu .A_A2B6fTn_MPLlGCmsLtd video,
-._32mHvRSmD7AVK9OIOPlaFu .A_A2B6fTn_MPLlGCmsLtd iframe {
+.Dw62Gq5AJZE- .aFhUTUuEGZ4- img,
+.Dw62Gq5AJZE- .aFhUTUuEGZ4- video,
+.Dw62Gq5AJZE- .aFhUTUuEGZ4- iframe {
   border-radius: var(--se-radius-md);
 }
 
 /* Rate Up / Discuss / Share */
-.mKmrOjr9bGjKAolgp9NoD {
+.hZ-dKtI-DOE- {
   /* Container */
   gap: var(--se-space-2);
   padding: var(--se-space-4) var(--se-space-6) var(--se-space-5) !important;
@@ -123,9 +123,9 @@
   border-top: 1px solid var(--se-hairline);
 }
 
-._3Kelh1-_v6xHfRjF68n7NB,
-._16xC0mtOWoLbvSQbmo_ycv,
-._3ctGqQID5-8adtd7HlZ3YM {
+._48uVrbfJQEM-,
+.Lt6SJZ-PR1A-,
+.vmIVedNuofw- {
   /* Vote, Discuss, Share groups */
   align-items: center;
   gap: var(--se-space-1);
@@ -136,12 +136,12 @@
   box-shadow: var(--se-edge);
 }
 
-._3Kelh1-_v6xHfRjF68n7NB .DialogButton,
-._3Kelh1-_v6xHfRjF68n7NB button:not(.se-none),
-._16xC0mtOWoLbvSQbmo_ycv .DialogButton,
-._16xC0mtOWoLbvSQbmo_ycv button:not(.se-none),
-._3ctGqQID5-8adtd7HlZ3YM .DialogButton,
-._3ctGqQID5-8adtd7HlZ3YM button:not(.se-none) {
+._48uVrbfJQEM- .DialogButton,
+._48uVrbfJQEM- button:not(.se-none),
+.Lt6SJZ-PR1A- .DialogButton,
+.Lt6SJZ-PR1A- button:not(.se-none),
+.vmIVedNuofw- .DialogButton,
+.vmIVedNuofw- button:not(.se-none) {
   min-width: 0 !important;
   margin: 0 !important;
   border: 0 !important;
@@ -151,12 +151,12 @@
   color: var(--se-text) !important;
 }
 
-._3Kelh1-_v6xHfRjF68n7NB .DialogButton:hover,
-._3Kelh1-_v6xHfRjF68n7NB button:not(.se-none):hover,
-._16xC0mtOWoLbvSQbmo_ycv .DialogButton:hover,
-._16xC0mtOWoLbvSQbmo_ycv button:not(.se-none):hover,
-._3ctGqQID5-8adtd7HlZ3YM .DialogButton:hover,
-._3ctGqQID5-8adtd7HlZ3YM button:not(.se-none):hover {
+._48uVrbfJQEM- .DialogButton:hover,
+._48uVrbfJQEM- button:not(.se-none):hover,
+.Lt6SJZ-PR1A- .DialogButton:hover,
+.Lt6SJZ-PR1A- button:not(.se-none):hover,
+.vmIVedNuofw- .DialogButton:hover,
+.vmIVedNuofw- button:not(.se-none):hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -164,16 +164,16 @@
   color: var(--se-text-strong) !important;
 }
 
-._3Kelh1-_v6xHfRjF68n7NB ._2OXBSB7B1AuT3O2sUF46T9,
-._16xC0mtOWoLbvSQbmo_ycv ._2OXBSB7B1AuT3O2sUF46T9,
-.rHz7G5xZ3qXUYUcBW2bzX._2OXBSB7B1AuT3O2sUF46T9 {
+._48uVrbfJQEM- .wErgDaiILYk-,
+.Lt6SJZ-PR1A- .wErgDaiILYk-,
+.yGT3R-m6gZk-.wErgDaiILYk- {
   /* VoteButtonSelected */
   background: var(--se-accent-surface) !important;
   color: var(--se-accent) !important;
 }
 
-._3csl-MPe-hKuT8hQpOqEG5,
-.QQy4BCjcpjCfAvTKAqBq3 {
+.OobKWZLrT2Q-,
+.zoD9wRMnlzg- {
   /* VoteCount, DiscussionCount */
   margin: 0 var(--se-space-1) 0 var(--se-space-2) !important;
   padding: 0 !important;
@@ -184,8 +184,8 @@
   font-weight: 700 !important;
 }
 
-._3csl-MPe-hKuT8hQpOqEG5 svg,
-.QQy4BCjcpjCfAvTKAqBq3 svg {
+.OobKWZLrT2Q- svg,
+.zoD9wRMnlzg- svg {
   width: 20px !important;
   height: 20px !important;
   margin: 0 var(--se-space-1) 0 0 !important;
@@ -193,27 +193,27 @@
 }
 
 /* Close, previous, next and the game button beside the post */
-._1_vCR1dPfyJ7_yukwDqblf,
-._1t_97P9KMsEBaPq9y-6OUl {
+.TlGGn2-aFiY-,
+.QHtC9T0nSOI- {
   /* CloseButton, ScrollButton */
   border: 0 !important;
   background: var(--se-surface-2) !important;
   box-shadow: 0 8px 24px -8px var(--se-black-80), inset 0 0 0 1px var(--se-hairline) !important;
 }
 
-._1t_97P9KMsEBaPq9y-6OUl {
+.QHtC9T0nSOI- {
   border-radius: var(--se-radius-md) !important;
 }
 
-._1_vCR1dPfyJ7_yukwDqblf:hover,
-._1t_97P9KMsEBaPq9y-6OUl:hover {
+.TlGGn2-aFiY-:hover,
+.QHtC9T0nSOI-:hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
 }
 
-._1t_97P9KMsEBaPq9y-6OUl._2a5oSdTIcFV3c3ymUNsu6l img {
+.QHtC9T0nSOI-.KdR0M-oN1oY- img {
   /* GameArt */
   border-radius: var(--se-radius-sm) !important;
   padding: var(--se-space-1) !important;
@@ -223,14 +223,14 @@
  * The bar's buttons are DiscussionButton (Rate Up, thumbs down, Discuss) and the
  * Share group's own child, not DialogButtons; and the groups get room between them.
  */
-._9x4Z7eMgdwfAVMr16ZaJ0 {
+.gFqPN18pEI8- {
   /* InnerContainer: Vote + Discuss */
   gap: var(--se-space-2);
   margin: 0 !important;
 }
 
-.rHz7G5xZ3qXUYUcBW2bzX,
-._3ctGqQID5-8adtd7HlZ3YM > * {
+.yGT3R-m6gZk-,
+.vmIVedNuofw- > * {
   /* DiscussionButton, Share */
   display: inline-flex !important;
   align-items: center;
@@ -251,8 +251,8 @@
   cursor: pointer;
 }
 
-.rHz7G5xZ3qXUYUcBW2bzX:hover,
-._3ctGqQID5-8adtd7HlZ3YM > *:hover {
+.yGT3R-m6gZk-:hover,
+.vmIVedNuofw- > *:hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -260,8 +260,8 @@
   color: var(--se-text-strong) !important;
 }
 
-.rHz7G5xZ3qXUYUcBW2bzX svg,
-._3ctGqQID5-8adtd7HlZ3YM > * svg {
+.yGT3R-m6gZk- svg,
+.vmIVedNuofw- > * svg {
   flex: 0 0 auto;
   width: 18px !important;
   height: 18px !important;
@@ -269,10 +269,10 @@
   fill: currentColor !important;
 }
 
-.rHz7G5xZ3qXUYUcBW2bzX span:not(.se-none),
-.rHz7G5xZ3qXUYUcBW2bzX ._3P2XeK0HGdzGWS3fRQ4_vX,
-._3ctGqQID5-8adtd7HlZ3YM > * span:not(.se-none),
-._3ctGqQID5-8adtd7HlZ3YM > * ._3P2XeK0HGdzGWS3fRQ4_vX {
+.yGT3R-m6gZk- span:not(.se-none),
+.yGT3R-m6gZk- .x25qTcshK-4-,
+.vmIVedNuofw- > * span:not(.se-none),
+.vmIVedNuofw- > * .x25qTcshK-4- {
   line-height: 1 !important;
 }
 
@@ -281,10 +281,10 @@
  * pins them (position: absolute) to the button's bottom-left, so at 18 px they were
  * tiny and the thumbs-down sat low. Back in line, larger, with the empty margin trimmed.
  */
-.rHz7G5xZ3qXUYUcBW2bzX ._2akzufsslA5YAnC95zYx0K,
-.rHz7G5xZ3qXUYUcBW2bzX ._34YgMAbrVXVMMfXvsZAU9_,
-.rHz7G5xZ3qXUYUcBW2bzX ._3ZqxxB_poSsEYBW1s4t1OY,
-.rHz7G5xZ3qXUYUcBW2bzX ._1PTQ2mq0eTaG8ifW8juu81 {
+.yGT3R-m6gZk- ._6SdwjlcjQF4-,
+.yGT3R-m6gZk- ._8m3-fAAnr8I-,
+.yGT3R-m6gZk- .LQZsciPFbvE-,
+.yGT3R-m6gZk- .oo8VFYEMJNU- {
   position: static !important;
   inset: auto !important;
   width: 28px !important;
@@ -292,36 +292,36 @@
   margin: calc(-1 * var(--se-space-1)) calc(-1 * var(--se-space-1)) !important;
 }
 
-.rHz7G5xZ3qXUYUcBW2bzX ._3ZqxxB_poSsEYBW1s4t1OY,
-.rHz7G5xZ3qXUYUcBW2bzX ._1PTQ2mq0eTaG8ifW8juu81 {
+.yGT3R-m6gZk- .LQZsciPFbvE-,
+.yGT3R-m6gZk- .oo8VFYEMJNU- {
   /* Thumbs down */
   transform: scaleY(-1) !important;
 }
 
-.rHz7G5xZ3qXUYUcBW2bzX ._2akzufsslA5YAnC95zYx0K,
-.rHz7G5xZ3qXUYUcBW2bzX ._3ZqxxB_poSsEYBW1s4t1OY {
+.yGT3R-m6gZk- ._6SdwjlcjQF4-,
+.yGT3R-m6gZk- .LQZsciPFbvE- {
   fill: var(--se-text-dim) !important;
 }
 
-.rHz7G5xZ3qXUYUcBW2bzX:hover ._2akzufsslA5YAnC95zYx0K,
-.rHz7G5xZ3qXUYUcBW2bzX:hover ._3ZqxxB_poSsEYBW1s4t1OY {
+.yGT3R-m6gZk-:hover ._6SdwjlcjQF4-,
+.yGT3R-m6gZk-:hover .LQZsciPFbvE- {
   fill: var(--se-text-strong) !important;
 }
 
-.rHz7G5xZ3qXUYUcBW2bzX ._34YgMAbrVXVMMfXvsZAU9_,
-.rHz7G5xZ3qXUYUcBW2bzX ._1PTQ2mq0eTaG8ifW8juu81 {
+.yGT3R-m6gZk- ._8m3-fAAnr8I-,
+.yGT3R-m6gZk- .oo8VFYEMJNU- {
   /* Your vote */
   fill: var(--se-accent) !important;
 }
 
 /* The thumbs-down button is icon-only: square it up */
-.rHz7G5xZ3qXUYUcBW2bzX:not(:has(._3P2XeK0HGdzGWS3fRQ4_vX)) {
+.yGT3R-m6gZk-:not(:has(.x25qTcshK-4-)) {
   width: 42px !important;
   padding: 0 !important;
 }
 
 /* The thumb beside the vote count */
-._3csl-MPe-hKuT8hQpOqEG5 .Sf3urgalDvD2sZqNjEV9i {
+.OobKWZLrT2Q- .kg-spn-7ESc- {
   width: 30px !important;
   height: 30px !important;
   margin: calc(-1 * var(--se-space-1)) 0 calc(-1 * var(--se-space-1)) calc(-1 * var(--se-space-1)) !important;
@@ -332,7 +332,7 @@
  * Steam's desktop context menu (contextMenu / contextMenuContents / contextMenuItem,
  * module 24892): the same dark rounded panel and inset rounded rows as the dropdowns.
  */
-:root .PP7LM0Ow1K5qkR8WElLpt {
+:root .JFSzUCtMXFw- {
   /* contextMenu */
   border-radius: var(--se-radius-lg) !important;
   /*
@@ -346,21 +346,21 @@
 }
 
 /* Keep the detached context-menu canvas clear, including native submenus. */
-html._14wqdluDeDnnEcg3OSLEmd,
-html._14wqdluDeDnnEcg3OSLEmd body,
-body.ContextMenuPopupBody div:has(._2yAm5LY_eu-Vg_52l0HFlM) {
+html._75X6HzwBhoc-,
+html._75X6HzwBhoc- body,
+body.ContextMenuPopupBody div:has(.vBujnFG7jC4-) {
   background: transparent !important;
   box-shadow: none !important;
 }
 
-.PP7LM0Ow1K5qkR8WElLpt ._2EstNjFIIZm_WUSKm5Wt7n {
+.JFSzUCtMXFw- .n2n5yuvfD-s- {
   /* contextMenuContents */
   padding: var(--se-space-1) !important;
   background: transparent !important;
   gap: 1px;
 }
 
-:root ._1n7Wloe5jZ6fSuvV18NNWI {
+:root ._76JQCA2LSJ0- {
   /* contextMenuItem */
   padding: var(--se-space-2) var(--se-space-3) !important;
   border: 0 !important;
@@ -370,7 +370,7 @@ body.ContextMenuPopupBody div:has(._2yAm5LY_eu-Vg_52l0HFlM) {
   font-size: var(--se-fs-md) !important;
 }
 
-:root ._1n7Wloe5jZ6fSuvV18NNWI:is(:hover, ._18z-3vkWndCBO5WJgFldRK) {
+:root ._76JQCA2LSJ0-:is(:hover, ._1Zkw8Hwe0PE-) {
   /* Hover, active */
   background: var(--se-selected) !important;
   --se-text-faint: var(--se-text-muted);
@@ -379,18 +379,18 @@ body.ContextMenuPopupBody div:has(._2yAm5LY_eu-Vg_52l0HFlM) {
   color: var(--se-text-strong) !important;
 }
 
-:root ._1n7Wloe5jZ6fSuvV18NNWI.disabled,
-:root ._1n7Wloe5jZ6fSuvV18NNWI.disabled:hover {
+:root ._76JQCA2LSJ0-.disabled,
+:root ._76JQCA2LSJ0-.disabled:hover {
   background: transparent !important;
   color: var(--se-white-25) !important;
 }
 
-:root ._1n7Wloe5jZ6fSuvV18NNWI.menuChecked {
+:root ._76JQCA2LSJ0-.menuChecked {
   color: var(--se-accent) !important;
 }
 
-.WUOrULWKkGLl3ZUQdDXg8,
-.IjIBR_wDDi2N77Oz4KAT4 {
+._1PjdoSdI-Ds-,
+.TeCmREWVgIQ- {
   /* separators */
   margin: var(--se-space-1) var(--se-space-2) !important;
   height: 1px !important;
@@ -404,7 +404,7 @@ body.ContextMenuPopupBody div:has(._2yAm5LY_eu-Vg_52l0HFlM) {
  * order, in any language: 1 Alphabetical, 4 Hours Played, 5 Last Played are hidden.
  * Only a list of exactly 10 items is touched, so any other list stays whole.
  */
-._1ZpBQtDqcKBbfIIv01Vs1R div:has(> ._1ZtpSq62fy_8W-_0pMn5cu:nth-child(10):last-child) > ._1ZtpSq62fy_8W-_0pMn5cu:is(:nth-child(1), :nth-child(4), :nth-child(5)) {
+.Y-UitQZyw1I- div:has(> .v-diYmvQeTY-:nth-child(10):last-child) > .v-diYmvQeTY-:is(:nth-child(1), :nth-child(4), :nth-child(5)) {
   display: none !important;
 }
 
@@ -412,13 +412,13 @@ body.ContextMenuPopupBody div:has(._2yAm5LY_eu-Vg_52l0HFlM) {
  * The sort menu opens under its button, 6 px below, instead of 70 px to the left
  * (Steam offsets it for its own layout); rows a little tighter.
  */
-._1ZpBQtDqcKBbfIIv01Vs1R {
+.Y-UitQZyw1I- {
   margin-inline-start: 0 !important;
   min-width: 220px !important;
   transform: translateY(6px) !important;
 }
 
-._1ZpBQtDqcKBbfIIv01Vs1R ._1ZtpSq62fy_8W-_0pMn5cu {
+.Y-UitQZyw1I- .v-diYmvQeTY- {
   padding: var(--se-space-2) var(--se-space-3) !important;
   line-height: 18px !important;
 }
@@ -427,22 +427,22 @@ body.ContextMenuPopupBody div:has(._2yAm5LY_eu-Vg_52l0HFlM) {
  * Dropdown and right-click menus scroll without showing a scrollbar. Wheel, keys
  * and dragging the list still scroll it.
  */
-._2Sj4-UDM-dHSxtxwQ_Pwwz,
-._1ZpBQtDqcKBbfIIv01Vs1R,
-._30wJO3MC4x-I1OWpy1TAeE,
-.PP7LM0Ow1K5qkR8WElLpt,
-._2Sj4-UDM-dHSxtxwQ_Pwwz *,
-._1ZpBQtDqcKBbfIIv01Vs1R *,
-._30wJO3MC4x-I1OWpy1TAeE *,
-.PP7LM0Ow1K5qkR8WElLpt * {
+.mT9IdiktM58-,
+.Y-UitQZyw1I-,
+.AWM2T-sfNd0-,
+.JFSzUCtMXFw-,
+.mT9IdiktM58- *,
+.Y-UitQZyw1I- *,
+.AWM2T-sfNd0- *,
+.JFSzUCtMXFw- * {
   scrollbar-width: none !important;
 }
 
 /* No drawn bar either (core/scrollbars.js), in their inner scrollers too */
-._2Sj4-UDM-dHSxtxwQ_Pwwz,
-._1ZpBQtDqcKBbfIIv01Vs1R,
-._30wJO3MC4x-I1OWpy1TAeE,
-.PP7LM0Ow1K5qkR8WElLpt {
+.mT9IdiktM58-,
+.Y-UitQZyw1I-,
+.AWM2T-sfNd0-,
+.JFSzUCtMXFw- {
   --se-bar: none;
 }
 
@@ -453,8 +453,8 @@ body.ContextMenuPopupBody div:has(._2yAm5LY_eu-Vg_52l0HFlM) {
  * to play games"). Both now use the theme's dark surface, and so does the theme's
  * own tip (.se-tip, client/header/header-tooltips.js): one tooltip look.
  */
-._2FxbHJzYoH024ko7zqcJOf,
-._3XGRklQrZMakU2xaYB0cLD,
+.sT2QLMTaLYc-,
+.DfVfulWxy6w-,
 .se-tip {
   padding: var(--se-space-1) var(--se-space-2) !important;
   border: 0 !important;
@@ -474,18 +474,18 @@ body.ContextMenuPopupBody div:has(._2yAm5LY_eu-Vg_52l0HFlM) {
  * still closing after it left one (client/header/header-tooltips.js sets the attributes).
  */
 /* !important: another rule in this file sets display with !important */
-body[data-se-tip-muted] ._2FxbHJzYoH024ko7zqcJOf,
-body[data-se-tip-muted] ._3XGRklQrZMakU2xaYB0cLD,
-:is(._2FxbHJzYoH024ko7zqcJOf, ._3XGRklQrZMakU2xaYB0cLD)[data-se-tip-muted] {
+body[data-se-tip-muted] .sT2QLMTaLYc-,
+body[data-se-tip-muted] .DfVfulWxy6w-,
+:is(.sT2QLMTaLYc-, .DfVfulWxy6w-)[data-se-tip-muted] {
   display: none !important;
 }
 
-:is(._3XGRklQrZMakU2xaYB0cLD) ._1LhVfNukndDa_XWzq0vdg1 {
+:is(.DfVfulWxy6w-) .am1KoA5n2i8- {
   color: var(--se-text-strong) !important;
   font-weight: 600;
 }
 
-:is(._3XGRklQrZMakU2xaYB0cLD) .i4LuYcvtfPgYKx3qqvKUq {
+:is(.DfVfulWxy6w-) .HVVNV2EsOwg- {
   color: var(--se-text-muted) !important;
   margin: var(--se-space-1) var(--se-space-half) !important;
 }
@@ -495,11 +495,11 @@ body[data-se-tip-muted] ._3XGRklQrZMakU2xaYB0cLD,
  * Games / Soundtracks / Software / Videos / Tools and Group by Collection: rounded
  * rows that light up on hover, theme checkboxes, the count as a quiet number.
  */
-.EDl_mzaY3WxkgmYVD8W4d {
+.vm3RsfjZ-6o- {
   padding: var(--se-space-1) !important;
 }
 
-.EDl_mzaY3WxkgmYVD8W4d ._1BAKXmqQdWRWmWX9_CbhuY {
+.vm3RsfjZ-6o- .Ms21PK5mdjY- {
   align-items: center;
   gap: var(--se-space-2);
   min-height: 34px;
@@ -514,7 +514,7 @@ body[data-se-tip-muted] ._3XGRklQrZMakU2xaYB0cLD,
   transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
 }
 
-.EDl_mzaY3WxkgmYVD8W4d ._1BAKXmqQdWRWmWX9_CbhuY:hover:not(._1MAuQug6YmX05JxGIy637e) {
+.vm3RsfjZ-6o- .Ms21PK5mdjY-:hover:not(.b2N-TSWiyr4-) {
   background: var(--se-selected) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -522,24 +522,24 @@ body[data-se-tip-muted] ._3XGRklQrZMakU2xaYB0cLD,
   color: var(--se-text-strong) !important;
 }
 
-.EDl_mzaY3WxkgmYVD8W4d ._1BAKXmqQdWRWmWX9_CbhuY._1MAuQug6YmX05JxGIy637e {
+.vm3RsfjZ-6o- .Ms21PK5mdjY-.b2N-TSWiyr4- {
   color: var(--se-white-25) !important;
 }
 
 /* The rest of the box is the global .DialogCheckbox skin below */
-.EDl_mzaY3WxkgmYVD8W4d ._1BAKXmqQdWRWmWX9_CbhuY .DialogCheckbox {
+.vm3RsfjZ-6o- .Ms21PK5mdjY- .DialogCheckbox {
   flex: 0 0 18px !important;
   width: 18px !important;
   height: 18px !important;
   margin: 0 !important;
 }
 
-.EDl_mzaY3WxkgmYVD8W4d ._1BAKXmqQdWRWmWX9_CbhuY .DialogCheckbox svg {
+.vm3RsfjZ-6o- .Ms21PK5mdjY- .DialogCheckbox svg {
   width: 13px !important;
   height: 13px !important;
 }
 
-.EDl_mzaY3WxkgmYVD8W4d ._3kSh7qVSTDcPDePx9kya8C {
+.vm3RsfjZ-6o- ._0zrNKN0XxSI- {
   display: inline-flex !important;
   flex-direction: row !important;
   align-items: center;
@@ -547,7 +547,7 @@ body[data-se-tip-muted] ._3XGRklQrZMakU2xaYB0cLD,
   white-space: nowrap;
 }
 
-.EDl_mzaY3WxkgmYVD8W4d ._3A3N3EnrSNMQLL058Qbzsn {
+.vm3RsfjZ-6o- .-j9Q2SZBSI0- {
   display: inline-flex !important;
   align-items: center;
   line-height: 1;
@@ -555,11 +555,11 @@ body[data-se-tip-muted] ._3XGRklQrZMakU2xaYB0cLD,
   margin: 0 !important;
 }
 
-.EDl_mzaY3WxkgmYVD8W4d ._3A3N3EnrSNMQLL058Qbzsn[data-se-n] {
+.vm3RsfjZ-6o- .-j9Q2SZBSI0-[data-se-n] {
   font-size: 0 !important;
 }
 
-.EDl_mzaY3WxkgmYVD8W4d ._3A3N3EnrSNMQLL058Qbzsn[data-se-n]::after {
+.vm3RsfjZ-6o- .-j9Q2SZBSI0-[data-se-n]::after {
   content: attr(data-se-n);
   font: 600 var(--se-fs-sm) var(--se-font);
   color: var(--se-text-faint);
@@ -568,7 +568,7 @@ body[data-se-tip-muted] ._3XGRklQrZMakU2xaYB0cLD,
   background: var(--se-hairline);
 }
 
-.EDl_mzaY3WxkgmYVD8W4d ._2kvdTEDgtIT7T9wZIzanom {
+.vm3RsfjZ-6o- .EricJad6tHA- {
   height: 1px !important;
   margin: var(--se-space-1) var(--se-space-2) !important;
   background: var(--se-white-07) !important;
@@ -773,11 +773,11 @@ div.DialogButton:not(.GamepadMode *):not(se-none):not(#se-none):focus-visible {
 }
 
 /* Menu rows sit in clipped panels: the ring goes inside them */
-:root ._2Sj4-UDM-dHSxtxwQ_Pwwz._2Sj4-UDM-dHSxtxwQ_Pwwz .lYnGtW6EEZqmYUVJH2wLC:focus-visible,
-:root ._1ZpBQtDqcKBbfIIv01Vs1R ._1ZtpSq62fy_8W-_0pMn5cu:focus-visible,
-:root ._2oAiZidGyUxL-hfupFDQ2m:focus-visible,
-:root ._1n7Wloe5jZ6fSuvV18NNWI:focus-visible,
-.EDl_mzaY3WxkgmYVD8W4d ._1BAKXmqQdWRWmWX9_CbhuY:focus-visible {
+:root .mT9IdiktM58-.mT9IdiktM58- .-Q70IKhkxYU-:focus-visible,
+:root .Y-UitQZyw1I- .v-diYmvQeTY-:focus-visible,
+:root .S7ceo4XABGY-:focus-visible,
+:root ._76JQCA2LSJ0-:focus-visible,
+.vm3RsfjZ-6o- .Ms21PK5mdjY-:focus-visible {
   outline: var(--se-focus-outline) !important;
   outline-offset: calc(-1 * var(--se-focus-offset));
 }
@@ -818,8 +818,8 @@ div.DialogButton:not(.GamepadMode *):not(se-none):not(#se-none):focus-visible {
 }
 
 /* Sign in to Steam (two builds of the same form). */
-._12BVjL3eO97hYIP0GX9FM4,
-._3qmSyGsE3lUbQ3I6EupEkL {
+.sljnSz9B7VM-,
+.sljnSz9B7VM- {
   height: 44px !important;
   border: 0 !important;
   border-radius: var(--se-radius-md) !important;
@@ -829,27 +829,27 @@ div.DialogButton:not(.GamepadMode *):not(se-none):not(#se-none):focus-visible {
   font: 400 var(--se-fs-lg) var(--se-font) !important;
 }
 
-._12BVjL3eO97hYIP0GX9FM4:focus,
-._3qmSyGsE3lUbQ3I6EupEkL:focus {
+.sljnSz9B7VM-:focus,
+.sljnSz9B7VM-:focus {
   outline: none !important;
   box-shadow: var(--se-search-edge-focus) !important;
 }
 
-._3b5iWfynCg_r6hD9d08oXV,
-.mzaiXpVN6CA3ShKkuc-Kp {
+.F2-23fRyFdg-,
+.F2-23fRyFdg- {
   font: 700 var(--se-fs-xs) var(--se-font) !important;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--se-text-faint) !important;
 }
 
-._3b5iWfynCg_r6hD9d08oXV:is(._1zuuucB7YqhY_RMCWAJp6G, ._3-UE4mB4gOy3AWNuY8o1qm),
-.mzaiXpVN6CA3ShKkuc-Kp:is(._1zuuucB7YqhY_RMCWAJp6G, ._3-UE4mB4gOy3AWNuY8o1qm) {
+.F2-23fRyFdg-:is(.jAjiX6ujKzY-, .jAjiX6ujKzY-),
+.F2-23fRyFdg-:is(.jAjiX6ujKzY-, .jAjiX6ujKzY-) {
   color: var(--se-accent) !important;
 }
 
-._3r0A-NOc7ara3PHSF3Irh,
-._1iV-SYZJ3fUTepUJrqIiDi {
+.Rq9MD5lNpxw-,
+.Rq9MD5lNpxw- {
   height: 44px !important;
   border: 0 !important;
   border-radius: var(--se-radius-md) !important;
@@ -859,27 +859,27 @@ div.DialogButton:not(.GamepadMode *):not(se-none):not(#se-none):focus-visible {
   box-shadow: none !important;
 }
 
-._3r0A-NOc7ara3PHSF3Irh:hover:not(:disabled),
-._1iV-SYZJ3fUTepUJrqIiDi:hover:not(:disabled) {
+.Rq9MD5lNpxw-:hover:not(:disabled),
+.Rq9MD5lNpxw-:hover:not(:disabled) {
   background: var(--se-accent-hover) !important;
 }
 
-._3r0A-NOc7ara3PHSF3Irh:disabled,
-._1iV-SYZJ3fUTepUJrqIiDi:disabled {
+.Rq9MD5lNpxw-:disabled,
+.Rq9MD5lNpxw-:disabled {
   background: var(--se-accent-tint) !important;
   color: color-mix(in srgb, var(--se-accent) 45%, transparent) !important;
 }
 
-._2yqO16VrJmXTQtsz8EQTY9,
-._133lDyNuBy35wBkBuuiS1p {
+._0O9XQ4NvNgg-,
+._0O9XQ4NvNgg- {
   border: 0 !important;
   border-radius: var(--se-radius-xs) !important;
   background: var(--se-check) !important;
   box-shadow: var(--se-edge-mid) !important;
 }
 
-.TpNVwh59sdZg5-Vj6Q3gI,
-._2bMOoAzbbOJ3mQGF4jDCvp {
+._17vA1ePJ-dw-,
+._17vA1ePJ-dw- {
   border-radius: var(--se-radius-lg) !important;
   overflow: hidden;
 }

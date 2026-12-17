@@ -227,7 +227,7 @@
 }
 
 .se-fdock[data-chat="1"] .multiChatDialog .ChatTabs .chatTab,
-.se-fdock[data-chat="1"] .multiChatDialog .ChatTabs ._2XZq-_f6npaQdAgeRzKIkz {
+.se-fdock[data-chat="1"] .multiChatDialog .ChatTabs .CKeTo7GUttw- {
   display: flex !important;
   flex: 0 0 auto;
   height: 40px !important;
@@ -241,9 +241,9 @@
 }
 
 .se-fdock[data-chat="1"] .multiChatDialog .ChatTabs .chatTab:hover,
-.se-fdock[data-chat="1"] .multiChatDialog .ChatTabs ._2XZq-_f6npaQdAgeRzKIkz:hover,
+.se-fdock[data-chat="1"] .multiChatDialog .ChatTabs .CKeTo7GUttw-:hover,
 .se-fdock[data-chat="1"] .multiChatDialog .ChatTabs .chatTab.active,
-.se-fdock[data-chat="1"] .multiChatDialog .ChatTabs ._2XZq-_f6npaQdAgeRzKIkz.Yd-DsWkYiFiYwpci--Yk_,
+.se-fdock[data-chat="1"] .multiChatDialog .ChatTabs .CKeTo7GUttw-.vkipGY2XbEk-,
 .se-fdock[data-chat="1"] .multiChatDialog .ChatTabs .chatTab[aria-selected="true"] {
   color: var(--se-text) !important;
   background: var(--se-hover) !important;
@@ -252,7 +252,7 @@
   --se-offline: var(--se-text-muted);
 }
 
-.se-fdock[data-chat="1"] .multiChatDialog .ChatTabs .nOdcT-MoOaXGePXLyPe0H,
+.se-fdock[data-chat="1"] .multiChatDialog .ChatTabs .DiM-YEuAiRQ-,
 .se-fdock[data-chat="1"] .multiChatDialog .ChatTabs .ChatTabName {
   overflow: hidden;
   text-overflow: ellipsis;

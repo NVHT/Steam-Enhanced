@@ -46,18 +46,18 @@ html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .ModalPosition_Content,
 html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .DialogContent,
 html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .DialogContent_InnerWidth,
 html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .PagedSettingsDialog,
-html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .CFTLX2wIKOK3hNV-fS7_V,
+html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .rLxoT9L8pa8-,
 html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .MillenniumSettings,
-html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .MillenniumSettings .OX7USkJ5dDP_icD00Gal6,
+html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .MillenniumSettings .DzZHob0k3yg-,
 html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .se-ts {
   background: none !important;
 }
 
 /* The controller configurator's window (Controller Layout): its page and panes */
 html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) [id^="GamepadUI_ControllerConfigurator_"],
-html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .APY6jDS50MNUPuX38IgC0,
-html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) ._3RsRfCOW7Do0JNHcEs2nqX,
-html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) ._3FS5uBh6SB9gq4vjbnKa4G {
+html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .Q64pj49RJlQ-,
+html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .NHXiw6qft7c-,
+html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .hDpsquVqI7U- {
   background: none !important;
 }
 
@@ -65,13 +65,13 @@ html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) ._3FS5uBh6SB9gq4vjbnKa4
  * Sidebars (Settings' PageListColumn, the theme's settings; the configurator's title bar, top band,
  * controller list and footer)
  */
-html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) ._2kwFFHckg8jvnwJfg9-la8,
+html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .OrbQbwXDhqM-,
 html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .se-ts-side,
-html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) ._1E_SL1bTibeQ3PQRBZoS_-,
-html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) ._20sN9G_C5kZ9GO_mVUuWTD,
-html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .TYpuuReNb2qPgvjWhRNpL,
-html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) ._3rsQRA6-lR_jrdiuv3ARnf,
-html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) ._3T1iFy2maYycwqgFuzERyf {
+html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .fWRX0yh9hj0-,
+html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .Jp6TVvPw4kc-,
+html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) ._9-W88iYO7xI-,
+html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) .mryI3CCKuX4-,
+html[data-se-blur="dialogs"]:not(#se-none):not(#se-none) ._7byyHZsSfW4- {
   background: color-mix(in srgb, var(--se-bg-ink) 24%, transparent) !important;
 }
 

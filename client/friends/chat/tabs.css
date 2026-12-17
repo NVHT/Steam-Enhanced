@@ -25,7 +25,7 @@
 }
 
 /* One tile for every icon button: header actions, the type box's buttons, voice controls */
-.multiChatDialog[data-se-chat] :is( .chatHeader .chatRoomHeaderButton, .chatHeader .chatRoomButton, .chatHeader .chatActionMenuButton, .chatHeader .ContextMenuButton, .chatTabSelector, .chatTabOpenFriendsList, .chatEntry .RVIs84dAE6wHcjH9tkinc /* chatSubmitButton */, .chatEntry .VoiceToggle, .activeVoiceButtons button, .OneOnOneVoiceRoomControls .VoiceToggleIconCtn ) {
+.multiChatDialog[data-se-chat] :is( .chatHeader .chatRoomHeaderButton, .chatHeader .chatRoomButton, .chatHeader .chatActionMenuButton, .chatHeader .ContextMenuButton, .chatTabSelector, .chatTabOpenFriendsList, .chatEntry .kzKCSSWaRZ4- /* chatSubmitButton */, .chatEntry .VoiceToggle, .activeVoiceButtons button, .OneOnOneVoiceRoomControls .VoiceToggleIconCtn ) {
   box-sizing: border-box !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -65,7 +65,7 @@
   color: var(--se-text-strong) !important;
 }
 
-.multiChatDialog[data-se-chat] :is( .chatHeader .chatRoomHeaderButton, .chatHeader .chatRoomButton, .chatHeader .chatActionMenuButton, .chatHeader .ContextMenuButton, .chatTabSelector, .chatTabOpenFriendsList, .chatEntry .RVIs84dAE6wHcjH9tkinc, .chatEntry .VoiceToggle, .activeVoiceButtons button, .OneOnOneVoiceRoomControls .VoiceToggleIconCtn ) svg {
+.multiChatDialog[data-se-chat] :is( .chatHeader .chatRoomHeaderButton, .chatHeader .chatRoomButton, .chatHeader .chatActionMenuButton, .chatHeader .ContextMenuButton, .chatTabSelector, .chatTabOpenFriendsList, .chatEntry .kzKCSSWaRZ4-, .chatEntry .VoiceToggle, .activeVoiceButtons button, .OneOnOneVoiceRoomControls .VoiceToggleIconCtn ) svg {
   position: static !important;
   width: var(--se-tile-icon) !important;
   height: var(--se-tile-icon) !important;
@@ -81,7 +81,7 @@
 .multiChatDialog[data-se-chat] .chatHeader .ContextMenuButton:focus-visible,
 .multiChatDialog[data-se-chat] .chatTabSelector:not(.se-none):focus-visible,
 .multiChatDialog[data-se-chat] .chatTabOpenFriendsList:not(.se-none):focus-visible,
-.multiChatDialog[data-se-chat] .chatEntry .RVIs84dAE6wHcjH9tkinc:focus-visible,
+.multiChatDialog[data-se-chat] .chatEntry .kzKCSSWaRZ4-:focus-visible,
 .multiChatDialog[data-se-chat] .chatEntry .VoiceToggle:focus-visible,
 .multiChatDialog[data-se-chat] .activeVoiceButtons button:not(.se-none):focus-visible,
 .multiChatDialog[data-se-chat] .OneOnOneVoiceRoomControls .VoiceToggleIconCtn:focus-visible,
@@ -118,14 +118,14 @@
   padding-inline-start: var(--se-space-2) !important;
 }
 
-.multiChatDialog[data-se-chat] :is(.chatTabList > div, ._3f1rJf0BU79ub9YR2KihaT /* ChatTabTransitionGroup */) {
+.multiChatDialog[data-se-chat] :is(.chatTabList > div, ._3FQwjlIgi7w- /* ChatTabTransitionGroup */) {
   gap: var(--se-space-1) !important;
   margin: 0 !important;
   border: 0 !important;
   align-items: center;
 }
 
-.multiChatDialog[data-se-chat] :is(.chatTab, ._2XZq-_f6npaQdAgeRzKIkz /* ChatTab */) {
+.multiChatDialog[data-se-chat] :is(.chatTab, .CKeTo7GUttw- /* ChatTab */) {
   position: relative;
   display: flex !important;
   align-items: center !important;
@@ -147,20 +147,20 @@
 }
 
 .multiChatDialog[data-se-chat] .chatTab::before,
-.multiChatDialog[data-se-chat] ._2XZq-_f6npaQdAgeRzKIkz::before,
+.multiChatDialog[data-se-chat] .CKeTo7GUttw-::before,
 .multiChatDialog[data-se-chat] .chatTab::after,
-.multiChatDialog[data-se-chat] ._2XZq-_f6npaQdAgeRzKIkz::after {
+.multiChatDialog[data-se-chat] .CKeTo7GUttw-::after {
   display: none !important;
 }
 
 .multiChatDialog[data-se-chat] .chatTab:hover,
-.multiChatDialog[data-se-chat] ._2XZq-_f6npaQdAgeRzKIkz:hover {
+.multiChatDialog[data-se-chat] .CKeTo7GUttw-:hover {
   background: var(--se-chat-row-hover) !important;
   color: var(--se-text) !important;
 }
 
 /* The open chat */
-.multiChatDialog[data-se-chat] :is(.chatTab.active, ._2XZq-_f6npaQdAgeRzKIkz.Yd-DsWkYiFiYwpci--Yk_ /* Active */) {
+.multiChatDialog[data-se-chat] :is(.chatTab.active, .CKeTo7GUttw-.vkipGY2XbEk- /* Active */) {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -169,11 +169,11 @@
 }
 
 /* Steam's glow, highlight and orange unread wash are replaced by the tile and the count pill */
-.multiChatDialog[data-se-chat] :is(.chatTab, ._2XZq-_f6npaQdAgeRzKIkz) :is(.chatTabHighlight, .UnreadGlow, ._2ve8VIOIUS5rjAzmJvjVS- /* UnreadGlow */) {
+.multiChatDialog[data-se-chat] :is(.chatTab, .CKeTo7GUttw-) :is(.chatTabHighlight, .UnreadGlow, .EBqbcec7G8A- /* UnreadGlow */) {
   display: none !important;
 }
 
-.multiChatDialog[data-se-chat] :is(.ChatTabContent, ._21I8pyEfvklCsrYIcsBtYY /* ChatTabContent_Friend */, ._3hCFlMxf40SP2WVNOubSvf /* ChatTabContent_ChatRoom */) {
+.multiChatDialog[data-se-chat] :is(.ChatTabContent, .uwnLAc75hlo- /* ChatTabContent_Friend */, .v1pd95TowBQ- /* ChatTabContent_ChatRoom */) {
   display: flex !important;
   align-items: center !important;
   gap: var(--se-space-2);
@@ -205,8 +205,8 @@
 
 .multiChatDialog[data-se-chat] .ChatTabs .chatTab.active .avatarHolder img.avatar,
 .multiChatDialog[data-se-chat] .ChatTabs .chatTab.active .avatarHolder .avatar:not(se-none),
-.multiChatDialog[data-se-chat] .ChatTabs ._2XZq-_f6npaQdAgeRzKIkz.Yd-DsWkYiFiYwpci--Yk_ .avatarHolder img.avatar,
-.multiChatDialog[data-se-chat] .ChatTabs ._2XZq-_f6npaQdAgeRzKIkz.Yd-DsWkYiFiYwpci--Yk_ .avatarHolder .avatar:not(se-none) {
+.multiChatDialog[data-se-chat] .ChatTabs .CKeTo7GUttw-.vkipGY2XbEk- .avatarHolder img.avatar,
+.multiChatDialog[data-se-chat] .ChatTabs .CKeTo7GUttw-.vkipGY2XbEk- .avatarHolder .avatar:not(se-none) {
   box-shadow: 0 0 0 2px var(--se-hover), 0 0 0 4px var(--se-chat-ring, var(--se-border-strong)) !important;
 }
 
@@ -239,7 +239,7 @@
 }
 
 /* One line: the name; Steam's second line (status or game) leaves the tab */
-.multiChatDialog[data-se-chat] .ChatTabs :is(.nOdcT-MoOaXGePXLyPe0H /* playerName */, ._1HNpQBKKKQ1tG2OZH3CSsh /* ChatTabContent_ChatRoomName */, .chatTabName) {
+.multiChatDialog[data-se-chat] .ChatTabs :is(.DiM-YEuAiRQ- /* playerName */, ._6utW6katxYQ- /* ChatTabContent_ChatRoomName */, .chatTabName) {
   margin: 0 !important;
   font: 600 var(--se-fs-base)/18px var(--se-font), sans-serif !important;
   letter-spacing: 0 !important;
@@ -250,7 +250,7 @@
   text-overflow: ellipsis;
 }
 
-.multiChatDialog[data-se-chat] .ChatTabs :is(._3sxE7F1LV2IcSX68YsH9dI /* richPresenceContainer */, ._2Ri005Wg_uXDTa71kdRbcN /* richPresenceLabel */, ._2saJTAocZ9TnYXTGvnqUMC /* playerNickname */) {
+.multiChatDialog[data-se-chat] .ChatTabs :is(._9lhfreYH7b4- /* richPresenceContainer */, .KzNkmPbkAaI- /* richPresenceLabel */, .eOmjO6XkTx4- /* playerNickname */) {
   display: none !important;
 }
 
@@ -259,7 +259,7 @@
  * hit box (client/friends/chat/chat-tooltips.js, inset 0) stays on the button: static, it
  * stretched over the whole tab, and a click anywhere on the tab closed it.
  */
-.multiChatDialog[data-se-chat] :is(.chatTabClose, ._1JXI4j2_xSpVK1YjyEuebr /* CloseButton */) {
+.multiChatDialog[data-se-chat] :is(.chatTabClose, .f4-Y24cYh0c- /* CloseButton */) {
   position: relative !important;
   flex: none;
   display: flex !important;
@@ -278,25 +278,25 @@
 }
 
 .multiChatDialog[data-se-chat] .chatTab:is(:hover, .active) .chatTabClose,
-.multiChatDialog[data-se-chat] ._2XZq-_f6npaQdAgeRzKIkz:is(:hover, .Yd-DsWkYiFiYwpci--Yk_) .chatTabClose,
-.multiChatDialog[data-se-chat] .chatTab:is(:hover, .active) ._1JXI4j2_xSpVK1YjyEuebr,
-.multiChatDialog[data-se-chat] ._2XZq-_f6npaQdAgeRzKIkz:is(:hover, .Yd-DsWkYiFiYwpci--Yk_) ._1JXI4j2_xSpVK1YjyEuebr {
+.multiChatDialog[data-se-chat] .CKeTo7GUttw-:is(:hover, .vkipGY2XbEk-) .chatTabClose,
+.multiChatDialog[data-se-chat] .chatTab:is(:hover, .active) .f4-Y24cYh0c-,
+.multiChatDialog[data-se-chat] .CKeTo7GUttw-:is(:hover, .vkipGY2XbEk-) .f4-Y24cYh0c- {
   opacity: 1 !important;
 }
 
 .multiChatDialog[data-se-chat] .chatTabClose:hover,
-.multiChatDialog[data-se-chat] ._1JXI4j2_xSpVK1YjyEuebr:hover {
+.multiChatDialog[data-se-chat] .f4-Y24cYh0c-:hover {
   background: var(--se-divider) !important;
   color: var(--se-text-strong);
 }
 
 .multiChatDialog[data-se-chat] .chatTabClose > svg,
-.multiChatDialog[data-se-chat] ._1JXI4j2_xSpVK1YjyEuebr > svg {
+.multiChatDialog[data-se-chat] .f4-Y24cYh0c- > svg {
   display: none !important;
 }
 
 .multiChatDialog[data-se-chat] .chatTabClose::before,
-.multiChatDialog[data-se-chat] ._1JXI4j2_xSpVK1YjyEuebr::before {
+.multiChatDialog[data-se-chat] .f4-Y24cYh0c-::before {
   content: "";
   width: 12px;
   height: 12px;
@@ -324,12 +324,12 @@
   text-align: center !important;
 }
 
-.multiChatDialog[data-se-chat] .ChatTabs :is(.chatUnreadCircle, .jMumuBBbjOf_v5JU9RpmZ /* UnreadCircle */) {
+.multiChatDialog[data-se-chat] .ChatTabs :is(.chatUnreadCircle, .yOIMuEX86OY- /* UnreadCircle */) {
   display: none !important;
 }
 
 /* A friend in voice: the tile tints green */
-.multiChatDialog[data-se-chat] :is(.chatTab.VoiceActive, ._2XZq-_f6npaQdAgeRzKIkz._3oBG-wxQS7a_pEKk1hBUPx /* VoiceActive */) {
+.multiChatDialog[data-se-chat] :is(.chatTab.VoiceActive, .CKeTo7GUttw-.M8sfB4zkLHo- /* VoiceActive */) {
   background: color-mix(in srgb, var(--se-running) 12%, transparent) !important;
 }
 

@@ -16,11 +16,11 @@
  * sheet is its ModalPosition_Content (corners and edge: the modal frame in dialogs-rebuilt.css),
  * filling the window; the form scrolls when it holds more.
  */
-._2JKpGzeAiwmBdY73bfRXz- {
+.qZZ16FPt9vM- {
   background: none !important;
 }
 
-._2JKpGzeAiwmBdY73bfRXz- > .ModalPosition_Content {
+.qZZ16FPt9vM- > .ModalPosition_Content {
   display: flex;
   flex-direction: column;
   width: 100% !important;
@@ -31,7 +31,7 @@
   background: var(--se-surface) !important;
 }
 
-._1I-uT20jYsj5wUT4VIGjW8 {
+.Ll2TPCS-DJk- {
   /* WhatsNewSettingsContent: the window's height, the form scrolling inside it */
   flex: 1;
   min-height: 0;
@@ -43,7 +43,7 @@
  * share the last row and stretch it to the window's foot (its rows: the switch, the hidden-games
  * count, the Priority label, the lists; the explainers and the Visibility label are hidden)
  */
-._1n-sV5GdQis4Wh9XN3GJ7L {
+.EUt8deSGksM- {
   display: grid !important;
   flex: 1 1 auto !important;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -53,16 +53,16 @@
   overflow-y: auto !important;
 }
 
-._1n-sV5GdQis4Wh9XN3GJ7L > * {
+.EUt8deSGksM- > * {
   grid-column: 1 / -1;
 }
 
-._1n-sV5GdQis4Wh9XN3GJ7L > ._25JfLo9lwRM2V_2fUDsAaA {
+.EUt8deSGksM- > .Bl-slCdepd8- {
   grid-column: auto;
 }
 
 /* The title, its ⓘ beside it */
-._2JKpGzeAiwmBdY73bfRXz- .DialogHeader {
+.qZZ16FPt9vM- .DialogHeader {
   display: flex;
   align-items: center;
   gap: var(--se-space-2);
@@ -210,18 +210,18 @@
 }
 
 /* Only product updates (Steam's switch on, its knob marked on): the other news fades, outlined dashed */
-._2JKpGzeAiwmBdY73bfRXz-:has(.DialogToggleField ._3IWp5BnnsY_aMKCxhCjShP._317lekDG36odwSaDLtFQgd) .se-wns-news[data-other] {
+.qZZ16FPt9vM-:has(.DialogToggleField ._9dCz1-niBHE-._4C5QmCMW3EU-) .se-wns-news[data-other] {
   opacity: .3;
 }
 
-._2JKpGzeAiwmBdY73bfRXz-:has(.DialogToggleField ._3IWp5BnnsY_aMKCxhCjShP._317lekDG36odwSaDLtFQgd) .se-wns-news[data-other] .se-wns-art {
+.qZZ16FPt9vM-:has(.DialogToggleField ._9dCz1-niBHE-._4C5QmCMW3EU-) .se-wns-news[data-other] .se-wns-art {
   outline: 1px dashed var(--se-accent-line);
   outline-offset: -1px;
   box-shadow: none;
 }
 
 /* Section labels: "Priority settings"; "Visibility settings" goes, the card above saying it */
-._2JKpGzeAiwmBdY73bfRXz- .DialogLabel {
+.qZZ16FPt9vM- .DialogLabel {
   margin: var(--se-space-4) 0 var(--se-space-2) !important;
   text-transform: uppercase !important;
   font: var(--se-label-font) !important;
@@ -229,17 +229,17 @@
   color: var(--se-label-color) !important;
 }
 
-._2JKpGzeAiwmBdY73bfRXz- .DialogLabel:has(+ .DialogToggleField) {
+.qZZ16FPt9vM- .DialogLabel:has(+ .DialogToggleField) {
   display: none !important;
 }
 
 /* The explainers (WhatsNewHeaderText): both in the ⓘ */
-._2JKpGzeAiwmBdY73bfRXz- .fyxt0H7Cwfirf9908slPp {
+.qZZ16FPt9vM- ._348eVNCbz9Y- {
   display: none !important;
 }
 
 /* A setting row: the switch */
-._2JKpGzeAiwmBdY73bfRXz- ._DialogInputContainer {
+.qZZ16FPt9vM- ._DialogInputContainer {
   margin: 0 0 var(--se-space-2) !important;
   padding: var(--se-space-3) var(--se-space-4) !important;
   border: 0 !important;
@@ -248,20 +248,20 @@
   box-shadow: var(--se-edge) !important;
 }
 
-._2JKpGzeAiwmBdY73bfRXz- .DialogToggle_Label {
+.qZZ16FPt9vM- .DialogToggle_Label {
   font-size: var(--se-fs-md) !important;
   font-weight: 500 !important;
   color: var(--se-text) !important;
 }
 
-._2JKpGzeAiwmBdY73bfRXz- .DialogToggle_Description {
+.qZZ16FPt9vM- .DialogToggle_Description {
   margin-top: var(--se-space-half) !important;
   font-size: var(--se-fs-sm) !important;
   color: var(--se-text-muted) !important;
 }
 
 /* The hidden-games count (the row that isn't the switch or a list): a quiet line with an eye-off */
-._2JKpGzeAiwmBdY73bfRXz- ._DialogInputContainer:not(._25JfLo9lwRM2V_2fUDsAaA, .DialogToggleField):has(> .displayColumn > .DialogToggle_Label) {
+.qZZ16FPt9vM- ._DialogInputContainer:not(.Bl-slCdepd8-, .DialogToggleField):has(> .displayColumn > .DialogToggle_Label) {
   display: flex;
   align-items: center;
   gap: var(--se-space-2);
@@ -270,7 +270,7 @@
   box-shadow: none !important;
 }
 
-._2JKpGzeAiwmBdY73bfRXz- ._DialogInputContainer:not(._25JfLo9lwRM2V_2fUDsAaA, .DialogToggleField):has(> .displayColumn > .DialogToggle_Label)::before {
+.qZZ16FPt9vM- ._DialogInputContainer:not(.Bl-slCdepd8-, .DialogToggleField):has(> .displayColumn > .DialogToggle_Label)::before {
   content: "";
   flex: 0 0 auto;
   width: 16px;
@@ -280,7 +280,7 @@
   mask: var(--se-icon-eye-off) center / contain no-repeat;
 }
 
-._2JKpGzeAiwmBdY73bfRXz- ._DialogInputContainer:not(._25JfLo9lwRM2V_2fUDsAaA, .DialogToggleField):has(> .displayColumn > .DialogToggle_Label) .DialogToggle_Label {
+.qZZ16FPt9vM- ._DialogInputContainer:not(.Bl-slCdepd8-, .DialogToggleField):has(> .displayColumn > .DialogToggle_Label) .DialogToggle_Label {
   font-size: var(--se-fs-sm) !important;
   font-weight: 400 !important;
   color: var(--se-text-muted) !important;
@@ -290,7 +290,7 @@
  * WhatsNewPriorityContainer: a list of games filling its half, or a dashed box while it has none,
  * its message in the middle
  */
-._2JKpGzeAiwmBdY73bfRXz- ._DialogInputContainer._25JfLo9lwRM2V_2fUDsAaA {
+.qZZ16FPt9vM- ._DialogInputContainer.Bl-slCdepd8- {
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -299,7 +299,7 @@
   font-size: var(--se-fs-sm) !important;
 }
 
-._2JKpGzeAiwmBdY73bfRXz- ._25JfLo9lwRM2V_2fUDsAaA > .displayColumn {
+.qZZ16FPt9vM- .Bl-slCdepd8- > .displayColumn {
   /* Steam's alignSelfCenter, kept for the empty message only */
   display: flex;
   flex-direction: column;
@@ -308,7 +308,7 @@
   align-self: stretch;
 }
 
-._2JKpGzeAiwmBdY73bfRXz- ._DialogInputContainer._25JfLo9lwRM2V_2fUDsAaA:not(:has(._2C3-Rj_GA3KP7GklMymoPM)) {
+.qZZ16FPt9vM- ._DialogInputContainer.Bl-slCdepd8-:not(:has(.PcHx83jY6OE-)) {
   justify-content: center;
   padding: var(--se-space-4) !important;
   border: 1px dashed var(--se-white-12) !important;
@@ -317,12 +317,12 @@
   text-align: center;
 }
 
-._2JKpGzeAiwmBdY73bfRXz- ._25JfLo9lwRM2V_2fUDsAaA:not(:has(._2C3-Rj_GA3KP7GklMymoPM)) > .displayColumn {
+.qZZ16FPt9vM- .Bl-slCdepd8-:not(:has(.PcHx83jY6OE-)) > .displayColumn {
   flex: 0 0 auto;
   justify-content: center;
 }
 
-._2JKpGzeAiwmBdY73bfRXz- ._25JfLo9lwRM2V_2fUDsAaA ._3Hf53stS1-9flruoPqwO0O {
+.qZZ16FPt9vM- .Bl-slCdepd8- .g8OQ-9zhn1k- {
   /* DialogLabelSoft: the list's heading, or the empty message */
   font-size: var(--se-fs-sm) !important;
   font-weight: 400 !important;
@@ -330,7 +330,7 @@
   color: var(--se-text-muted) !important;
 }
 
-._2JKpGzeAiwmBdY73bfRXz- .VwcCoDMU0ROCpRAJ_cXTx {
+.qZZ16FPt9vM- .oYFxuF7Y7I0- {
   /* WhatsNewGameListSection: its half's height, then it scrolls */
   flex: 1;
   min-height: 0;
@@ -340,14 +340,14 @@
   overflow-y: auto !important;
 }
 
-._2JKpGzeAiwmBdY73bfRXz- .VwcCoDMU0ROCpRAJ_cXTx ._2C3-Rj_GA3KP7GklMymoPM {
+.qZZ16FPt9vM- .oYFxuF7Y7I0- .PcHx83jY6OE- {
   /* WhatsNewGameListRow */
   align-items: center;
   gap: var(--se-space-2);
   min-height: 36px;
 }
 
-._2JKpGzeAiwmBdY73bfRXz- .VwcCoDMU0ROCpRAJ_cXTx .DialogToggle_Description {
+.qZZ16FPt9vM- .oYFxuF7Y7I0- .DialogToggle_Description {
   min-width: 0;
   margin: 0 !important;
   padding: 0 !important;
@@ -363,7 +363,7 @@
  * glyph at the row's end, red on the danger fill on hover (as the theme's other removes); its other class (UpdateLoweredPriorityUndo,
  * shared with What's New's Undo note) brings Steam's grey fill, cleared here
  */
-._2JKpGzeAiwmBdY73bfRXz- .VwcCoDMU0ROCpRAJ_cXTx ._3XBggeqHxK4fIrbu_ULi1y {
+.qZZ16FPt9vM- .oYFxuF7Y7I0- .vMwG-2v2R2M- {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -380,16 +380,16 @@
   transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
 }
 
-._2JKpGzeAiwmBdY73bfRXz- .VwcCoDMU0ROCpRAJ_cXTx ._3XBggeqHxK4fIrbu_ULi1y:hover {
+.qZZ16FPt9vM- .oYFxuF7Y7I0- .vMwG-2v2R2M-:hover {
   background: var(--se-danger-surface) !important;
   color: var(--se-danger);
 }
 
-._2JKpGzeAiwmBdY73bfRXz- .VwcCoDMU0ROCpRAJ_cXTx ._3XBggeqHxK4fIrbu_ULi1y svg {
+.qZZ16FPt9vM- .oYFxuF7Y7I0- .vMwG-2v2R2M- svg {
   display: none;
 }
 
-._2JKpGzeAiwmBdY73bfRXz- .VwcCoDMU0ROCpRAJ_cXTx ._3XBggeqHxK4fIrbu_ULi1y::after {
+.qZZ16FPt9vM- .oYFxuF7Y7I0- .vMwG-2v2R2M-::after {
   content: "";
   display: block;
   width: 16px;

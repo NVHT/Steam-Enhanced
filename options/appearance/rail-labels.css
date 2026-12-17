@@ -38,7 +38,7 @@ html body.se-header-actions-ready :hover > .se-rail-label {
 }
 
 /* The current page's name in its accent, as its icon (the same match as nav-rail.css's) */
-html body.se-header-actions-ready ._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ:not(._2cO0HdvLEGAdhosLekWsmo) .se-menu-icon > .se-rail-label {
+html body.se-header-actions-ready ._9i6wly5eFP8-._1CKlUMeUypQ-:not(.bCgE577BMXA-) .se-menu-icon > .se-rail-label {
   color: var(--se-accent);
 }
 
@@ -46,6 +46,6 @@ html body.se-header-actions-ready ._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsd
  * The page buttons' column scrolls (nav-rail.css): room under its last button for that one's
  * label, which no gap follows. Its selector is nav-rail.css's padding rule's, later in the cascade.
  */
-html body.se-header-actions-ready ._3Z3ohQ8-1NKnCZkbS6fvy ._2D64jIEK7wpUR_NlObDW76:not(#se-none) {
+html body.se-header-actions-ready .AvYYV-KXj-0- .TeJUR2Ktcfk-:not(#se-none) {
   padding-bottom: var(--se-rail-label-h);
 }

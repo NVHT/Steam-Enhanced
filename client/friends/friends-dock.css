@@ -7,11 +7,11 @@
  * Friends & Chat tree and pop-out conversation flyout. Paired with
  * `client/friends/dock/`.
  */
-html body.se-header-actions-ready[data-se-fdock="open"] ._1rDh5rXSFZJOqCa4UpnI4z {
+html body.se-header-actions-ready[data-se-fdock="open"] .XE0-5ReyAJc- {
   margin-inline-end: var(--se-fd-w);
 }
 
-html body.se-header-actions-ready[data-se-fdock="rail"] ._1rDh5rXSFZJOqCa4UpnI4z {
+html body.se-header-actions-ready[data-se-fdock="rail"] .XE0-5ReyAJc- {
   margin-inline-end: var(--se-fd-rail);
 }
 
@@ -762,9 +762,9 @@ html .se-fd-me::before {
   box-shadow: none !important;
 }
 
-.se-fd-steam ._1qeW35auMlJ5pJVNtBC-bF,
-.se-fd-steam ._1osHa9KHOmdCDNrA232z4N,
-.se-fd-steam ._2OoTJwlWvzvAysWOOEQaXS {
+.se-fd-steam .u-hyk5J5tIY-,
+.se-fd-steam .doqBDS-zTtg-,
+.se-fd-steam .DHv28C3kLqY- {
   display: none !important;
 }
 

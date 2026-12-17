@@ -238,26 +238,26 @@
   margin: 0 0 0 var(--se-space-2) !important;
 }
 
-.friendlist:not(.GamepadMode) .currentUserContainer .nOdcT-MoOaXGePXLyPe0H {
+.friendlist:not(.GamepadMode) .currentUserContainer .DiM-YEuAiRQ- {
   font: 700 var(--se-fs-md)/1.3 var(--se-font), sans-serif !important;
   color: var(--se-text) !important;
 }
 
-.friendlist:not(.GamepadMode) .currentUserContainer ._3sxE7F1LV2IcSX68YsH9dI {
+.friendlist:not(.GamepadMode) .currentUserContainer ._9lhfreYH7b4- {
   margin: 0 !important;
 }
 
-.friendlist:not(.GamepadMode) .currentUserContainer ._2Ri005Wg_uXDTa71kdRbcN {
+.friendlist:not(.GamepadMode) .currentUserContainer .KzNkmPbkAaI- {
   margin: 0 !important;
   font: 600 var(--se-fs-sm)/1.3 var(--se-font), sans-serif !important;
   color: var(--se-online) !important;
 }
 
-.friendlist:not(.GamepadMode) .currentUserContainer.ingame ._2Ri005Wg_uXDTa71kdRbcN {
+.friendlist:not(.GamepadMode) .currentUserContainer.ingame .KzNkmPbkAaI- {
   color: var(--se-running) !important;
 }
 
-.friendlist:not(.GamepadMode) .currentUserContainer.offline ._2Ri005Wg_uXDTa71kdRbcN {
+.friendlist:not(.GamepadMode) .currentUserContainer.offline .KzNkmPbkAaI- {
   color: var(--se-text-muted) !important;
 }
 

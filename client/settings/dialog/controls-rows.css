@@ -10,18 +10,18 @@
  * tile as every other row (see Row icons); the connection ("USB",
  * "Steam Controller Puck") reads as a quiet detail beside Details.
  */
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c][data-se-ctl] ._2tALpM7z8naXJ35Pp5fNAG,
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c][data-se-ctl] ._2VcTlXFC64Jtg9gvtT6cmY,
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c][data-se-ctl] ._3jMlJm4PQCA8SfNlUR99Fo,
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c][data-se-ctl] .JASigq2q1TdofKTOw7MQt,
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c][data-se-ctl] ._3IdIX2_eZXnDrm2wqIpTSQ,
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c][data-se-ctl] ._28B5PnW21FOp5fzffM9K6 {
+.rLxoT9L8pa8- [data-se-c][data-se-ctl] .KCUAMncpiAg-,
+.rLxoT9L8pa8- [data-se-c][data-se-ctl] .bQjqavPfRH4-,
+.rLxoT9L8pa8- [data-se-c][data-se-ctl] .ApdBYSq-TZo-,
+.rLxoT9L8pa8- [data-se-c][data-se-ctl] .SBmmgYjWLsc-,
+.rLxoT9L8pa8- [data-se-c][data-se-ctl] .eaDVQYw2JvM-,
+.rLxoT9L8pa8- [data-se-c][data-se-ctl] ._3iwIPSh7qSw- {
   position: static !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V .JASigq2q1TdofKTOw7MQt > ._30lE6NZfqKKk3ozfL--IYQ:not(#se-none),
-.CFTLX2wIKOK3hNV-fS7_V ._3IdIX2_eZXnDrm2wqIpTSQ > ._30lE6NZfqKKk3ozfL--IYQ:not(#se-none),
-.CFTLX2wIKOK3hNV-fS7_V ._28B5PnW21FOp5fzffM9K6 > ._30lE6NZfqKKk3ozfL--IYQ:not(#se-none) {
+.rLxoT9L8pa8- .SBmmgYjWLsc- > .-qiP0m4W5k0-:not(#se-none),
+.rLxoT9L8pa8- .eaDVQYw2JvM- > .-qiP0m4W5k0-:not(#se-none),
+.rLxoT9L8pa8- ._3iwIPSh7qSw- > .-qiP0m4W5k0-:not(#se-none) {
   position: absolute !important;
   left: 26.5px;
   top: 50%;
@@ -32,16 +32,16 @@
   fill: currentColor;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V .JASigq2q1TdofKTOw7MQt,
-.CFTLX2wIKOK3hNV-fS7_V ._3IdIX2_eZXnDrm2wqIpTSQ,
-.CFTLX2wIKOK3hNV-fS7_V ._28B5PnW21FOp5fzffM9K6 {
+.rLxoT9L8pa8- .SBmmgYjWLsc-,
+.rLxoT9L8pa8- .eaDVQYw2JvM-,
+.rLxoT9L8pa8- ._3iwIPSh7qSw- {
   gap: var(--se-space-2) !important;
   padding: 0 !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V .JASigq2q1TdofKTOw7MQt > ._1afD5GFkn8LOOPGvTn_n3a,
-.CFTLX2wIKOK3hNV-fS7_V ._3IdIX2_eZXnDrm2wqIpTSQ > ._1afD5GFkn8LOOPGvTn_n3a,
-.CFTLX2wIKOK3hNV-fS7_V ._28B5PnW21FOp5fzffM9K6 > ._1afD5GFkn8LOOPGvTn_n3a {
+.rLxoT9L8pa8- .SBmmgYjWLsc- > .v5AlAvVCAPQ-,
+.rLxoT9L8pa8- .eaDVQYw2JvM- > .v5AlAvVCAPQ-,
+.rLxoT9L8pa8- ._3iwIPSh7qSw- > .v5AlAvVCAPQ- {
   font: 500 var(--se-fs-base) var(--se-font) !important;
   color: var(--se-text-muted) !important;
 }
@@ -50,7 +50,7 @@
  * Non-game controller layouts: Edit and the layout-settings button sit at the row's end;
  * the settings button is a 34px square with the theme's sliders icon instead of a cog.
  */
-.CFTLX2wIKOK3hNV-fS7_V ._3FYSCKU0zMm_zbWS56SCVu {
+.rLxoT9L8pa8- .aXroEyj5Pvo- {
   width: auto !important;
   min-width: 0 !important;
   gap: var(--se-space-2) !important;
@@ -58,7 +58,7 @@
   align-items: center;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V button._1S-PihOJGJBAP5oCKeB7jy.DialogButton:not(#se-none):not(#se-p2) {
+.rLxoT9L8pa8- button.GOkSOjcE7hg-.DialogButton:not(#se-none):not(#se-p2) {
   position: relative;
   width: var(--se-control-h) !important;
   min-width: var(--se-control-h) !important;
@@ -67,11 +67,11 @@
   padding: 0 !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V button._1S-PihOJGJBAP5oCKeB7jy > svg {
+.rLxoT9L8pa8- button.GOkSOjcE7hg- > svg {
   display: none !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V button._1S-PihOJGJBAP5oCKeB7jy.DialogButton::after {
+.rLxoT9L8pa8- button.GOkSOjcE7hg-.DialogButton::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -83,12 +83,12 @@
   mask: var(--se-icon-sliders) center / 17px 17px no-repeat;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V button._1S-PihOJGJBAP5oCKeB7jy.DialogButton:hover::after {
+.rLxoT9L8pa8- button.GOkSOjcE7hg-.DialogButton:hover::after {
   background: var(--se-text-strong);
 }
 
 /* Icons Steam puts inside the label (first controller row) join the tile column (see Row icons). */
-.CFTLX2wIKOK3hNV-fS7_V [data-se-licon-el] {
+.rLxoT9L8pa8- [data-se-licon-el] {
   position: absolute !important;
   left: 26.5px;
   top: 50%;
@@ -102,15 +102,15 @@
   color: var(--se-text-muted) !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V [data-se-licon-el] svg,
-.CFTLX2wIKOK3hNV-fS7_V [data-se-licon-el] img,
-.CFTLX2wIKOK3hNV-fS7_V svg[data-se-licon-el] {
+.rLxoT9L8pa8- [data-se-licon-el] svg,
+.rLxoT9L8pa8- [data-se-licon-el] img,
+.rLxoT9L8pa8- svg[data-se-licon-el] {
   width: 17px !important;
   height: 17px !important;
 }
 
 /* Notifications: Steam's pinned "Email / Toast / Mobile / Feed" header gets the page color behind it. */
-.CFTLX2wIKOK3hNV-fS7_V [data-se-sticky] {
+.rLxoT9L8pa8- [data-se-sticky] {
   background: var(--se-bg) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -119,96 +119,96 @@
 }
 
 /* Voice: microphone test row. */
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c][data-se-name]::before {
+.rLxoT9L8pa8- [data-se-c][data-se-name]::before {
   content: attr(data-se-name);
   flex: 0 0 auto;
   font: 600 var(--se-fs-md)/19px var(--se-font);
   color: var(--se-text);
 }
 
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c][data-se-name] > ._2tALpM7z8naXJ35Pp5fNAG:empty {
+.rLxoT9L8pa8- [data-se-c][data-se-name] > .KCUAMncpiAg-:empty {
   display: none !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c][data-se-name] > .PSZtxj2h3MlyYv-c9dgke {
+.rLxoT9L8pa8- [data-se-c][data-se-name] > .VG45c-H2PHw- {
   flex: 1 1 auto !important;
   max-width: none !important;
   justify-content: flex-end;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V ._2Dptk9e7W_k4zYB5wfRTcp {
+.rLxoT9L8pa8- .ehWFnDzt8TE- {
   flex: 1 1 auto;
   justify-content: flex-end;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V ._2Dptk9e7W_k4zYB5wfRTcp .Qeg4qAFIMLaYd3mHOBndS {
+.rLxoT9L8pa8- .ehWFnDzt8TE- .UwstVrELHZ4- {
   flex: 0 1 220px !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V ._2Dptk9e7W_k4zYB5wfRTcp button.DialogButton:not(#se-none):not(#se-mt) {
+.rLxoT9L8pa8- .ehWFnDzt8TE- button.DialogButton:not(#se-none):not(#se-mt) {
   box-sizing: border-box !important;
   flex: 0 0 auto !important;
 }
 
 /* Controls with a link beside them (Broadcast › Configure microphone): keep them together on the right. */
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c] .PSZtxj2h3MlyYv-c9dgke ._2o2fXzn99OddeqZMjbDuxQ {
+.rLxoT9L8pa8- [data-se-c] .VG45c-H2PHw- .BS96L19566Q- {
   justify-content: flex-end !important;
   gap: var(--se-space-4) !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c] .PSZtxj2h3MlyYv-c9dgke a {
+.rLxoT9L8pa8- [data-se-c] .VG45c-H2PHw- a {
   font: 600 var(--se-fs-base) var(--se-font) !important;
   color: var(--se-accent) !important;
 }
 
 /* Slider value (Music volume) after the slider. */
-.CFTLX2wIKOK3hNV-fS7_V .SliderControlPanelGroup {
+.rLxoT9L8pa8- .SliderControlPanelGroup {
   display: flex !important;
   align-items: center !important;
   gap: var(--se-space-3) !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V .SliderControlPanelGroup > ._32UKkQuhmS8Wq50hS4B1-m,
-.CFTLX2wIKOK3hNV-fS7_V .SliderControlPanelGroup > ._11I0_AlsB40ak50752rsuy,
-.CFTLX2wIKOK3hNV-fS7_V ._1aw7cA3mAZfWt8idAlVJWi:has(.SliderControlPanelGroup) ._32UKkQuhmS8Wq50hS4B1-m,
-.CFTLX2wIKOK3hNV-fS7_V ._1aw7cA3mAZfWt8idAlVJWi:has(.SliderControlPanelGroup) ._11I0_AlsB40ak50752rsuy,
-.CFTLX2wIKOK3hNV-fS7_V ._2o2fXzn99OddeqZMjbDuxQ > :not(.SliderControlPanelGroup):is(.SliderControlPanelGroup ~ *, :has(~ .SliderControlPanelGroup)) {
+.rLxoT9L8pa8- .SliderControlPanelGroup > ._4Oy5nGKs-t4-,
+.rLxoT9L8pa8- .SliderControlPanelGroup > .mA3CQrjmNSA-,
+.rLxoT9L8pa8- .d9idqOcUtlU-:has(.SliderControlPanelGroup) ._4Oy5nGKs-t4-,
+.rLxoT9L8pa8- .d9idqOcUtlU-:has(.SliderControlPanelGroup) .mA3CQrjmNSA-,
+.rLxoT9L8pa8- .BS96L19566Q- > :not(.SliderControlPanelGroup):is(.SliderControlPanelGroup ~ *, :has(~ .SliderControlPanelGroup)) {
   order: 3;
 }
 
 /* Sliders in rows: fixed widths (wider with notch labels). */
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c] .SliderControlPanelGroup:not(#se-none) {
+.rLxoT9L8pa8- [data-se-c] .SliderControlPanelGroup:not(#se-none) {
   width: 260px !important;
   min-width: 260px !important;
   max-width: 260px !important;
   flex: 0 0 260px !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c] .SliderControlPanelGroup:has(:is(.e0efcQA_bsMrsliwxhqgM, ._2yM7SDNRgnEnGEZIf-WSoG)):not(#se-none) {
+.rLxoT9L8pa8- [data-se-c] .SliderControlPanelGroup:has(:is(.eOdk-LHIMm4-, .MG-bKpXBaVY-)):not(#se-none) {
   width: 320px !important;
   min-width: 320px !important;
   max-width: 320px !important;
   flex-basis: 320px !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V ._33qb7abUTG1LOwGga5vNvA,
-.CFTLX2wIKOK3hNV-fS7_V ._2aCoHO7mXYYdPXMN0USBAW {
+.rLxoT9L8pa8- .ou5AKMwS240-,
+.rLxoT9L8pa8- .fabcIwFUsS8- {
   display: none !important;
 }
 
 /* Default-value carat */
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c] .SliderControlPanelGroup ._3MFttrfqgYK9N5XuY4_jB9,
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c] .SliderControlPanelGroup ._23hjXB5XSry64xirVGpWAY,
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c] .SliderControlPanelGroup ._1Bp-Dhm6lWLcZvwcL4tmu_,
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c] .SliderControlPanelGroup ._1udlGGE4F5pggcpxovorUd,
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c] .SliderControlPanelGroup .SliderControl {
+.rLxoT9L8pa8- [data-se-c] .SliderControlPanelGroup .Hw82KDIRyH0-,
+.rLxoT9L8pa8- [data-se-c] .SliderControlPanelGroup .Ct1W6wKv3q8-,
+.rLxoT9L8pa8- [data-se-c] .SliderControlPanelGroup .KNxX-kGdm9o-,
+.rLxoT9L8pa8- [data-se-c] .SliderControlPanelGroup .HsioiS8tolM-,
+.rLxoT9L8pa8- [data-se-c] .SliderControlPanelGroup .SliderControl {
   flex: 1 1 auto !important;
   width: 100% !important;
   min-width: 0 !important;
   max-width: none !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V [data-se-sval] {
+.rLxoT9L8pa8- [data-se-sval] {
   position: absolute !important;
   right: 18px;
   top: 50%;
@@ -220,18 +220,18 @@
   color: var(--se-text) !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c]:has([data-se-sval]) ._1aw7cA3mAZfWt8idAlVJWi {
+.rLxoT9L8pa8- [data-se-c]:has([data-se-sval]) .d9idqOcUtlU- {
   margin-right: var(--se-space-7) !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V button.DialogButton[data-se-primary]:not(#se-none):not(#se-p) {
+.rLxoT9L8pa8- button.DialogButton[data-se-primary]:not(#se-none):not(#se-p) {
   background: var(--se-accent) !important;
   color: var(--se-bg-ink) !important;
 }
 
 /* Checkboxes (notification "Notify me via" grid) */
-.CFTLX2wIKOK3hNV-fS7_V .DialogCheckbox:not(.se-none):not(.se-none):not(.se-none):not(se-none):not(#se-none),
-.CFTLX2wIKOK3hNV-fS7_V [role="checkbox"]:not(.eKmEXJCm_lgme24Fp_HWt):not(button):not(._9Ql-oVe_j8E-vsDdyVdWo):not(._3Sl0QHQ69uK7ZMQo5vBfrA):not(#se-none) {
+.rLxoT9L8pa8- .DialogCheckbox:not(.se-none):not(.se-none):not(.se-none):not(se-none):not(#se-none),
+.rLxoT9L8pa8- [role="checkbox"]:not(.kwxrGJQL5-4-):not(button):not(.afIqIzaVohw-):not(.AZmUeQj5Llg-):not(#se-none) {
   width: 18px !important;
   height: 18px !important;
   min-width: 18px !important;
@@ -241,31 +241,31 @@
   box-shadow: var(--se-edge-mid) !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V .DialogCheckbox.Active:not(.se-none):not(.se-none):not(.se-none):not(se-none):not(#se-none),
-.CFTLX2wIKOK3hNV-fS7_V [role="checkbox"][aria-checked="true"]:not(.eKmEXJCm_lgme24Fp_HWt):not(button):not(._9Ql-oVe_j8E-vsDdyVdWo):not(._3Sl0QHQ69uK7ZMQo5vBfrA):not(#se-none) {
+.rLxoT9L8pa8- .DialogCheckbox.Active:not(.se-none):not(.se-none):not(.se-none):not(se-none):not(#se-none),
+.rLxoT9L8pa8- [role="checkbox"][aria-checked="true"]:not(.kwxrGJQL5-4-):not(button):not(.afIqIzaVohw-):not(.AZmUeQj5Llg-):not(#se-none) {
   background: var(--se-accent) !important;
   box-shadow: none !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V [role="checkbox"][aria-checked="true"][aria-disabled="true"]:not(.eKmEXJCm_lgme24Fp_HWt):not(button):not(._9Ql-oVe_j8E-vsDdyVdWo):not(._3Sl0QHQ69uK7ZMQo5vBfrA):not(#se-none) {
+.rLxoT9L8pa8- [role="checkbox"][aria-checked="true"][aria-disabled="true"]:not(.kwxrGJQL5-4-):not(button):not(.afIqIzaVohw-):not(.AZmUeQj5Llg-):not(#se-none) {
   background: var(--se-control-off) !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V :is(.DialogCheckbox, [role="checkbox"]:not(.eKmEXJCm_lgme24Fp_HWt):not(button):not(._9Ql-oVe_j8E-vsDdyVdWo):not(._3Sl0QHQ69uK7ZMQo5vBfrA)) svg {
+.rLxoT9L8pa8- :is(.DialogCheckbox, [role="checkbox"]:not(.kwxrGJQL5-4-):not(button):not(.afIqIzaVohw-):not(.AZmUeQj5Llg-)) svg {
   width: 12px !important;
   height: 12px !important;
   color: var(--se-bg-ink) !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V :is(.DialogCheckbox, [role="checkbox"]:not(.eKmEXJCm_lgme24Fp_HWt):not(button):not(._9Ql-oVe_j8E-vsDdyVdWo):not(._3Sl0QHQ69uK7ZMQo5vBfrA)) svg path,
-.CFTLX2wIKOK3hNV-fS7_V :is(.DialogCheckbox, [role="checkbox"]:not(.eKmEXJCm_lgme24Fp_HWt):not(button):not(._9Ql-oVe_j8E-vsDdyVdWo):not(._3Sl0QHQ69uK7ZMQo5vBfrA)) svg polyline {
+.rLxoT9L8pa8- :is(.DialogCheckbox, [role="checkbox"]:not(.kwxrGJQL5-4-):not(button):not(.afIqIzaVohw-):not(.AZmUeQj5Llg-)) svg path,
+.rLxoT9L8pa8- :is(.DialogCheckbox, [role="checkbox"]:not(.kwxrGJQL5-4-):not(button):not(.afIqIzaVohw-):not(.AZmUeQj5Llg-)) svg polyline {
   stroke: var(--se-bg-ink) !important;
 }
 
 /* Page specifics */
 /* Account's header row: its avatar and name (the banner around them: pages.css, Account). */
-.lqhIkQ_wpSeJd6Y8bYFCo,
-._2SLehb0Hvx-jWmuv0gPqB- {
+.usL-E33sgBc-,
+._9nFmK3EnjqI- {
   padding: 0 !important;
   background: none !important;
   box-shadow: none !important;
@@ -273,8 +273,8 @@
   align-items: center !important;
 }
 
-._3pvJGaTdYhMOK8Tq7hShp4,
-._2Qyhcy1iiwhD1Mn6m4teKQ {
+.dHW0kvtgxks-,
+.dl7nTSYhu0M- {
   /* Avatar */
   width: 72px !important;
   height: 72px !important;
@@ -283,10 +283,10 @@
   box-shadow: 0 0 0 2px var(--se-surface), 0 0 0 4px var(--se-online) !important;
 }
 
-/* Steam's 1px border and drop shadow on the picture (sp.css ._3h-QRJGxnVOIExtHD1R0f2) made it
+/* Steam's 1px border and drop shadow on the picture (sp.css .SZjygYPGg9E-) made it
    73px in the 72px box and drew a line inside the ring: the picture fills the box, plain */
-._3pvJGaTdYhMOK8Tq7hShp4 img,
-._2Qyhcy1iiwhD1Mn6m4teKQ img {
+.dHW0kvtgxks- img,
+.dl7nTSYhu0M- img {
   box-sizing: border-box;
   width: 100% !important;
   height: 100% !important;
@@ -298,31 +298,31 @@
 
 /* The profile frame and Steam's status strip are left out, as on every theme avatar (the ring
    shows the status) */
-._3pvJGaTdYhMOK8Tq7hShp4 .avatarFrame,
-._2Qyhcy1iiwhD1Mn6m4teKQ .avatarFrame,
-._3pvJGaTdYhMOK8Tq7hShp4 .X_mJE4BYV5StDPwZhSiAu /* avatarFrame */,
-._2Qyhcy1iiwhD1Mn6m4teKQ .X_mJE4BYV5StDPwZhSiAu /* avatarFrame */,
-._3pvJGaTdYhMOK8Tq7hShp4 .avatarStatus:not(#se-none),
-._2Qyhcy1iiwhD1Mn6m4teKQ .avatarStatus:not(#se-none),
-._3pvJGaTdYhMOK8Tq7hShp4 ._3xUpb5DWXPFNcHHIcv-9pe:not(#se-none) /* avatarStatus */,
-._2Qyhcy1iiwhD1Mn6m4teKQ ._3xUpb5DWXPFNcHHIcv-9pe:not(#se-none) /* avatarStatus */ {
+.dHW0kvtgxks- .avatarFrame,
+.dl7nTSYhu0M- .avatarFrame,
+.dHW0kvtgxks- ._2KbeoaNSkCU- /* avatarFrame */,
+.dl7nTSYhu0M- ._2KbeoaNSkCU- /* avatarFrame */,
+.dHW0kvtgxks- .avatarStatus:not(#se-none),
+.dl7nTSYhu0M- .avatarStatus:not(#se-none),
+.dHW0kvtgxks- .EeWmhKXgAF8-:not(#se-none) /* avatarStatus */,
+.dl7nTSYhu0M- .EeWmhKXgAF8-:not(#se-none) /* avatarStatus */ {
   /* !important: Steam's avatar module sets the frame's and the strip's display (the strip's at an
      online holder's weight, so it carries an id's) */
   display: none !important;
 }
 
-._2neyMP841w6Hpbx1y_-nOs,
-._2nksWzc3nto0qQdizUQHbE {
+.zHRP-X0Ubpc-,
+.cQjloUSNDFQ- {
   font: 600 var(--se-fs-base) var(--se-font) !important;
 }
 
-._2neyMP841w6Hpbx1y_-nOs > :first-child,
-._2nksWzc3nto0qQdizUQHbE > :first-child {
+.zHRP-X0Ubpc- > :first-child,
+.cQjloUSNDFQ- > :first-child {
   font: 800 var(--se-fs-3xl)/28px var(--se-font) !important;
   color: var(--se-text-strong) !important;
 }
 
-.onPxgvGKxGbKdE7dDWrMx {
+.KTfXqPwdNAE- {
   display: flex !important;
   gap: var(--se-space-3) !important;
   margin: var(--se-space-5) 0 0 !important;
@@ -330,8 +330,8 @@
 }
 
 /* FatButtonRow */
-.TEWmsM70ZLEOxLAjDMpcv:not(#se-none),
-.JA6JIY08WWMEfWP-sZkZ2:not(#se-none) {
+._0MmUrot5OVQ-:not(#se-none),
+.sdAv22MJO9o-:not(#se-none) {
   /* FatButton → tile */
   flex: 1 1 0 !important;
   min-width: 0 !important;
@@ -354,16 +354,16 @@
   transition: background-color var(--se-dur) var(--se-ease) !important;
 }
 
-.TEWmsM70ZLEOxLAjDMpcv:not(#se-none):hover,
-.JA6JIY08WWMEfWP-sZkZ2:not(#se-none):hover {
+._0MmUrot5OVQ-:not(#se-none):hover,
+.sdAv22MJO9o-:not(#se-none):hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
 }
 
-.TEWmsM70ZLEOxLAjDMpcv > :first-child,
-.JA6JIY08WWMEfWP-sZkZ2 > :first-child {
+._0MmUrot5OVQ- > :first-child,
+.sdAv22MJO9o- > :first-child {
   grid-row: 1 / span 2;
   width: 42px !important;
   height: 42px !important;
@@ -376,23 +376,23 @@
   fill: currentColor;
 }
 
-.TEWmsM70ZLEOxLAjDMpcv > :first-child svg,
-.JA6JIY08WWMEfWP-sZkZ2 > :first-child svg {
+._0MmUrot5OVQ- > :first-child svg,
+.sdAv22MJO9o- > :first-child svg {
   width: 100% !important;
   height: 100% !important;
   color: var(--se-text-muted) !important;
 }
 
-.TEWmsM70ZLEOxLAjDMpcv ._3wadwgMy2-9k8uOKh3iSdT,
-.JA6JIY08WWMEfWP-sZkZ2 ._3wadwgMy2-9k8uOKh3iSdT {
+._0MmUrot5OVQ- .DRwZz6j7DGQ-,
+.sdAv22MJO9o- .DRwZz6j7DGQ- {
   margin: 0 !important;
   font: 700 var(--se-fs-md) var(--se-font) !important;
   color: var(--se-text) !important;
   align-self: end;
 }
 
-.TEWmsM70ZLEOxLAjDMpcv ._3Wb9yDmYPUJksCr7HmaT9H,
-.JA6JIY08WWMEfWP-sZkZ2 ._3Wb9yDmYPUJksCr7HmaT9H {
+._0MmUrot5OVQ- .Pl3wuAV1-WU-,
+.sdAv22MJO9o- .Pl3wuAV1-WU- {
   margin: var(--se-space-half) 0 0 !important;
   font: 500 var(--se-fs-sm) var(--se-font) !important;
   color: var(--se-text-muted) !important;
@@ -403,6 +403,6 @@
   max-width: 100%;
 }
 
-._35ztZulp_gETT1gOElpfvK {
+.-hjN0N-oUHA- {
   color: var(--se-accent) !important;
 }

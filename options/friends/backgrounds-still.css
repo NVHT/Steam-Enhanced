@@ -4,6 +4,6 @@
  * blurred avatar, stays. The theme's dialogs and toasts take the still from SE.profileBackground.
  * Its selector is hover-cards.css's banner rule's, later in the cascade.
  */
-._1xTATKELHR-lRS_s3A4yzd ._3MrYvAGQ-g7bNccn6VJNpK video:not(#se-none) {
+.vOGePKVOcl4- .muiMo43G1Mg- video:not(#se-none) {
   display: none;
 }

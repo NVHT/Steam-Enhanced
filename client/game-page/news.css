@@ -99,12 +99,12 @@
 
 /* A wide game page: six to a view (a page's width: news-cards.js). Home's What's New sets
    its own (stage-panels.css) */
-._27RcNu8aXKBpYkHcNNrt-X > .se-news {
+.e7kJUePEtDg- > .se-news {
   container-type: inline-size;
 }
 
 @container (min-width: 1800px) {
-  ._27RcNu8aXKBpYkHcNNrt-X > .se-news .se-news-track {
+  .e7kJUePEtDg- > .se-news .se-news-track {
     grid-auto-columns: calc((100% - 5 * var(--se-space-5)) / 6);
   }
 }

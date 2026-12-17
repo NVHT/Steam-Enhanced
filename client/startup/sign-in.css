@@ -410,7 +410,7 @@ html[data-se-login="chooser"] .se-startup-bg::after {
  * centres, for a failed sign-in and for Steam Guard: under the lockup on the left, like the
  * sign-in form.
  */
-html:is([data-se-login="failure"], [data-se-login="guard"]) .yJskfS6UJMuhCvWheUjae:not(#se-none) {
+html:is([data-se-login="failure"], [data-se-login="guard"]) ._3M1tVbU6uAM-:not(#se-none) {
   position: fixed; /* to the window: Steam centres its own box */
   inset: 124px 64px auto;
   align-items: flex-start;
@@ -424,11 +424,11 @@ html:is([data-se-login="failure"], [data-se-login="guard"]) .yJskfS6UJMuhCvWheUj
 }
 
 /* Steam's logo row: the lockup stands in for it. */
-html:is([data-se-login="failure"], [data-se-login="guard"]) .yJskfS6UJMuhCvWheUjae .oAWNw68bqhTRPJd84QL1Z:not(#se-none) {
+html:is([data-se-login="failure"], [data-se-login="guard"]) ._3M1tVbU6uAM- ._4p53BqicMtw-:not(#se-none) {
   display: none;
 }
 
-html:is([data-se-login="failure"], [data-se-login="guard"]) .yJskfS6UJMuhCvWheUjae ._3dtTo2VZCmIdsqb6yzVcS6:not(#se-none) {
+html:is([data-se-login="failure"], [data-se-login="guard"]) ._3M1tVbU6uAM- .nr0J1UoEl8s-:not(#se-none) {
   width: 100%;
   margin: 0;
   padding: 0;
@@ -440,13 +440,13 @@ html:is([data-se-login="failure"], [data-se-login="guard"]) .yJskfS6UJMuhCvWheUj
  * title, what happened, Retry (and Go offline when there's no connection), the error reference.
  * The bar at the foot turns red at the step that failed (startup.js, startup.css).
  */
-html[data-se-login="failure"] ._3dtTo2VZCmIdsqb6yzVcS6 > ._1xA3zY8qsXnoz5X0yTpzVp:not(#se-none) {
+html[data-se-login="failure"] .nr0J1UoEl8s- > .DJzHz8vrR58-:not(#se-none) {
   align-items: flex-start;
   padding: 0;
   gap: var(--se-space-3) !important; /* !important: Steam sets the gap inline (sp.js, the login module's column) */
 }
 
-html[data-se-login="failure"] .ckyl8s69ac87iY9v9cBL:not(#se-none) {
+html[data-se-login="failure"] .eDuVIFYKU84-:not(#se-none) {
   margin: 0;
   padding: 0;
   color: var(--se-text-strong);
@@ -455,7 +455,7 @@ html[data-se-login="failure"] .ckyl8s69ac87iY9v9cBL:not(#se-none) {
   text-align: left;
 }
 
-html[data-se-login="failure"] ._3x7ANq5knLAC5UtPzq1u5k:not(#se-none) {
+html[data-se-login="failure"] .sH-b0kW7QCY-:not(#se-none) {
   margin: 0;
   padding: 0;
   color: var(--se-text-dim);
@@ -463,14 +463,14 @@ html[data-se-login="failure"] ._3x7ANq5knLAC5UtPzq1u5k:not(#se-none) {
   text-align: left;
 }
 
-html[data-se-login="failure"] ._3Hv75NSt0fVMwiHkA0ygfL:not(#se-none) {
+html[data-se-login="failure"] .z8NjGLKg3z0-:not(#se-none) {
   justify-content: flex-start !important; /* !important: Steam sets the row's layout inline (sp.js, the login module's row) */
   gap: var(--se-btn-gap);
   margin-top: var(--se-space-2);
 }
 
 /* Retry: the primary, sized like the sign-in button. */
-html[data-se-login="failure"] ._3_ywpZx7p0NUA6i6aDRhG0:not(#se-none) {
+html[data-se-login="failure"] .Y0ZBzWFxTiU-:not(#se-none) {
   width: auto;
   min-width: 120px;
   height: 36px !important; /* !important: dialogs.css sizes Steam's login submit button with !important */
@@ -479,18 +479,18 @@ html[data-se-login="failure"] ._3_ywpZx7p0NUA6i6aDRhG0:not(#se-none) {
   font: 700 var(--se-fs-md) var(--se-font) !important; /* !important: the same rule in dialogs.css */
 }
 
-html[data-se-login="failure"] ._3_ywpZx7p0NUA6i6aDRhG0:focus-visible {
+html[data-se-login="failure"] .Y0ZBzWFxTiU-:focus-visible {
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);
 }
 
 /* Go offline: the secondary. */
-html[data-se-login="failure"] ._3I_9j9dHmJkUk6hkskNGbA:not(#se-none) {
+html[data-se-login="failure"] ._4pLGekYMMsE-:not(#se-none) {
   margin: 0;
   padding: 0;
 }
 
-html[data-se-login="failure"] .LlCy5xHhJOBsK0dwvwFiZ:not(#se-none) {
+html[data-se-login="failure"] .-wYn7tUZ-Qc-:not(#se-none) {
   width: auto;
   height: 36px;
   margin: 0;
@@ -504,17 +504,17 @@ html[data-se-login="failure"] .LlCy5xHhJOBsK0dwvwFiZ:not(#se-none) {
   cursor: pointer;
 }
 
-html[data-se-login="failure"] .LlCy5xHhJOBsK0dwvwFiZ:not(#se-none):hover {
+html[data-se-login="failure"] .-wYn7tUZ-Qc-:not(#se-none):hover {
   background: var(--se-btn-bg-hover);
   color: var(--se-btn-color-hover);
 }
 
-html[data-se-login="failure"] .LlCy5xHhJOBsK0dwvwFiZ:focus-visible {
+html[data-se-login="failure"] .-wYn7tUZ-Qc-:focus-visible {
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);
 }
 
-html[data-se-login="failure"] ._36ocUpHPapyxxRIWSdS1NO:not(#se-none) {
+html[data-se-login="failure"] .zVwUzNr57F4-:not(#se-none) {
   margin: var(--se-space-4) 0 0;
   padding: 0;
   color: var(--se-text-faint);
@@ -528,16 +528,16 @@ html[data-se-login="failure"] ._36ocUpHPapyxxRIWSdS1NO:not(#se-none) {
  * the code and the links.
  */
 /* The screen's column: Steam's wrappers dissolve so their parts can be put in order. */
-html[data-se-login="guard"] form > ._1xA3zY8qsXnoz5X0yTpzVp:not(#se-none),
-html[data-se-login="guard"] ._3dtTo2VZCmIdsqb6yzVcS6 > ._1xA3zY8qsXnoz5X0yTpzVp:not(#se-none) {
+html[data-se-login="guard"] form > .DJzHz8vrR58-:not(#se-none),
+html[data-se-login="guard"] .nr0J1UoEl8s- > .DJzHz8vrR58-:not(#se-none) {
   align-items: flex-start;
   padding: 0;
   gap: var(--se-space-3) !important; /* !important: Steam sets the gap inline (sp.js, the login module's column) */
 }
 
-html[data-se-login="guard"] ._150fBMw5kqH2Cz_p4RTp5Z,
-html[data-se-login="guard"] ._1xA3zY8qsXnoz5X0yTpzVp:has(> ._1wyzmoizDxt1_jtJkEWuXa),
-html[data-se-login="guard"] ._1wyzmoizDxt1_jtJkEWuXa:not(.se-none) {
+html[data-se-login="guard"] ._8tHxNur8iVQ-,
+html[data-se-login="guard"] .DJzHz8vrR58-:has(> .riI5q82cESo-),
+html[data-se-login="guard"] .riI5q82cESo-:not(.se-none) {
   display: contents;
 }
 
@@ -545,10 +545,10 @@ html[data-se-login="guard"] ._1wyzmoizDxt1_jtJkEWuXa:not(.se-none) {
  * The instruction, as the title ("Enter the code from your Steam Mobile App"...). Steam gives
  * its boxes padding and room for the drawing; the startup window is short, so none of it stays.
  */
-html[data-se-login="guard"] ._33U5MpTzkUI1G-YrMwHjOa:not(#se-none),
-html[data-se-login="guard"] ._2FF7DFRbKtCkOJb2cLhqbk:not(#se-none),
-html[data-se-login="guard"] .oiJ1RKOjn4pU_HwQ7K_9J:not(#se-none),
-html[data-se-login="guard"] .D2wDvK5PPSMMovLI504J1:not(#se-none) {
+html[data-se-login="guard"] .urTXd9G8cNM-:not(#se-none),
+html[data-se-login="guard"] .tk1GT5on9gQ-:not(#se-none),
+html[data-se-login="guard"] ._4cSRMvOczro-:not(#se-none),
+html[data-se-login="guard"] .gjs7dr1G9B4-:not(#se-none) {
   order: 1;
   display: block !important; /* !important: Steam lays the code's line out inline (sp.js, the login module's row) */
   width: auto;
@@ -562,25 +562,25 @@ html[data-se-login="guard"] .D2wDvK5PPSMMovLI504J1:not(#se-none) {
   text-align: left;
 }
 
-html[data-se-login="guard"] :is(._33U5MpTzkUI1G-YrMwHjOa, ._2FF7DFRbKtCkOJb2cLhqbk, .oiJ1RKOjn4pU_HwQ7K_9J) *:not(#se-none) {
+html[data-se-login="guard"] :is(.urTXd9G8cNM-, .tk1GT5on9gQ-, ._4cSRMvOczro-) *:not(#se-none) {
   align-items: flex-start;
   margin: 0;
   padding: 0;
   text-align: left;
 }
 
-html[data-se-login="guard"] ._16xa6JKOM6UxBn0KiTQ6qc:not(#se-none),
-html[data-se-login="guard"] ._1rTwS3qPZ8aLPyP90OZSgY:not(#se-none) {
+html[data-se-login="guard"] .EUZmbwRThEY-:not(#se-none),
+html[data-se-login="guard"] .koI0X-poWGo-:not(#se-none) {
   color: inherit;
   font: inherit;
 }
 
-html[data-se-login="guard"] ._1x7e7uBi8V0DRQr18bLhgL:not(#se-none) {
+html[data-se-login="guard"] .ik9s3tnOv3M-:not(#se-none) {
   color: var(--se-accent);
 }
 
 /* The backup code's own line under its title. */
-html[data-se-login="guard"] .oiJ1RKOjn4pU_HwQ7K_9J ._1maTE41FBhseFUGoRndEZN:not(#se-none) {
+html[data-se-login="guard"] ._4cSRMvOczro- .zS2JKIAoqLs-:not(#se-none) {
   margin-top: var(--se-space-1);
   color: var(--se-text-dim);
   font: 500 var(--se-fs-md)/1.45 var(--se-font);
@@ -588,13 +588,13 @@ html[data-se-login="guard"] .oiJ1RKOjn4pU_HwQ7K_9J ._1maTE41FBhseFUGoRndEZN:not(
 }
 
 /* Steam's phone and envelope drawings: the title says it. */
-html[data-se-login="guard"] ._1LQLTpv1Wc9Og_CjEDhwUz,
-html[data-se-login="guard"] ._1tKOM6kFMJ5bX02eJaVJuS {
+html[data-se-login="guard"] .QDXFvQ1VRGs-,
+html[data-se-login="guard"] .iI4-KPYmClQ- {
   display: none;
 }
 
 /* "Account name: …" and what protects it. */
-html[data-se-login="guard"] ._3YghC3pSEVXvRvcefF9imL:not(#se-none) {
+html[data-se-login="guard"] ._6uA-qQnXgqs-:not(#se-none) {
   order: 2;
   display: flex;
   flex-direction: column;
@@ -604,36 +604,36 @@ html[data-se-login="guard"] ._3YghC3pSEVXvRvcefF9imL:not(#se-none) {
   text-align: left;
 }
 
-html[data-se-login="guard"] ._3YghC3pSEVXvRvcefF9imL ._1maTE41FBhseFUGoRndEZN:not(#se-none) {
+html[data-se-login="guard"] ._6uA-qQnXgqs- .zS2JKIAoqLs-:not(#se-none) {
   color: var(--se-text-muted);
   font: 500 var(--se-fs-md)/1.45 var(--se-font);
 }
 
-html[data-se-login="guard"] ._2vGa9R21vKtCftqXaF-zlx:not(#se-none) {
+html[data-se-login="guard"] .g2m1tomZf5Y-:not(#se-none) {
   color: var(--se-text-strong);
   font-weight: 700;
 }
 
-html[data-se-login="guard"] ._2B5YFPWgcdxOGNlMyi6lGQ:not(#se-none) {
+html[data-se-login="guard"] .DSy9L5eaj5o-:not(#se-none) {
   color: var(--se-text-dim);
   font: 500 var(--se-fs-md)/1.45 var(--se-font);
 }
 
 /* The code (its boxes: client/dialogs/utility/standalone.css) with the wrong-code line over it. */
-html[data-se-login="guard"] ._150fBMw5kqH2Cz_p4RTp5Z > ._1xA3zY8qsXnoz5X0yTpzVp:not(#se-none) {
+html[data-se-login="guard"] ._8tHxNur8iVQ- > .DJzHz8vrR58-:not(#se-none) {
   order: 3;
   align-items: flex-start;
   margin-top: var(--se-space-1);
 }
 
-html[data-se-login="guard"] ._3QfTGN2Nik8ZpRND4qHypV:not(#se-none) {
+html[data-se-login="guard"] .A44IVG2oXaA-:not(#se-none) {
   color: var(--se-danger-text);
   font: 500 var(--se-fs-base)/1.4 var(--se-font);
   text-align: left;
 }
 
 /* Waiting for the phone: the theme's spinner in place of Steam's phone picture. */
-html[data-se-login="guard"] ._1wyzmoizDxt1_jtJkEWuXa > img:not(#se-none) {
+html[data-se-login="guard"] .riI5q82cESo- > img:not(#se-none) {
   order: 3;
   content: var(--se-spinner-image);
   width: 40px;
@@ -642,7 +642,7 @@ html[data-se-login="guard"] ._1wyzmoizDxt1_jtJkEWuXa > img:not(#se-none) {
 }
 
 /* The links: backup code / code instead under the code; help at the window's foot, as on the form. */
-html[data-se-login="guard"] ._1VGvKq8aejCLYIXuvsQUN4:not(#se-none) {
+html[data-se-login="guard"] .FCVI1-X5QXI-:not(#se-none) {
   order: 4;
   display: flex;
   flex-direction: column;
@@ -651,11 +651,11 @@ html[data-se-login="guard"] ._1VGvKq8aejCLYIXuvsQUN4:not(#se-none) {
   margin: 0;
 }
 
-html[data-se-login="guard"] ._1Km5Oqhbeuf4xo2BPIkQ2v:not(#se-none) {
+html[data-se-login="guard"] ._-7t7WL8ib4U-:not(#se-none) {
   margin: 0;
 }
 
-html[data-se-login="guard"] ._2GmYiBCtWUCWZ0JLymkz-n:not(#se-none) {
+html[data-se-login="guard"] .aDxXoSR2-2M-:not(#se-none) {
   order: 4;
   margin: 0;
   padding: 0;
@@ -666,17 +666,17 @@ html[data-se-login="guard"] ._2GmYiBCtWUCWZ0JLymkz-n:not(#se-none) {
   cursor: pointer;
 }
 
-html[data-se-login="guard"] ._2GmYiBCtWUCWZ0JLymkz-n:not(#se-none):hover {
+html[data-se-login="guard"] .aDxXoSR2-2M-:not(#se-none):hover {
   color: var(--se-accent-hover);
 }
 
-html[data-se-login="guard"] ._2GmYiBCtWUCWZ0JLymkz-n:focus-visible {
+html[data-se-login="guard"] .aDxXoSR2-2M-:focus-visible {
   border-radius: var(--se-radius-xs);
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);
 }
 
-html[data-se-login="guard"] a._2GmYiBCtWUCWZ0JLymkz-n:not(#se-none) {
+html[data-se-login="guard"] a.aDxXoSR2-2M-:not(#se-none) {
   position: fixed;
   left: 64px;
   bottom: var(--se-space-5);
@@ -684,7 +684,7 @@ html[data-se-login="guard"] a._2GmYiBCtWUCWZ0JLymkz-n:not(#se-none) {
   font-size: var(--se-fs-sm);
 }
 
-html[data-se-login="guard"] a._2GmYiBCtWUCWZ0JLymkz-n:not(#se-none):hover {
+html[data-se-login="guard"] a.aDxXoSR2-2M-:not(#se-none):hover {
   color: var(--se-text-strong);
 }
 
@@ -693,20 +693,20 @@ html[data-se-login="guard"] a._2GmYiBCtWUCWZ0JLymkz-n:not(#se-none):hover {
  * The startup window's frame around the list. Everything is top-aligned and compact so the
  * list and the switch at the foot always fit the window.
  */
-html[data-se-login="chooser"] ._27A5ub1QLLIMmgywKVMg4z:not(#se-none) {
+html[data-se-login="chooser"] ._2kR6F-RzxEw-:not(#se-none) {
   gap: 0;
   padding-inline: var(--se-space-5);
   background: none;
 }
 
-html[data-se-login="chooser"] ._27A5ub1QLLIMmgywKVMg4z ._29VQq5eE-j95L-SafIOc1T:not(#se-none) {
+html[data-se-login="chooser"] ._2kR6F-RzxEw- .-K9zwTpW3Rs-:not(#se-none) {
   justify-content: flex-start;
   align-items: center;
   padding: 104px 0 var(--se-space-5); /* the lockup's foot (startup.css: 40 + 64) */
 }
 
 /* Steam's header: the lockup (startup.js) stands in for it, centred over the list. */
-html[data-se-login="chooser"] ._27A5ub1QLLIMmgywKVMg4z ._2E_ejdBSC79L4iDC4FAMHY:not(#se-none) {
+html[data-se-login="chooser"] ._2kR6F-RzxEw- .cLR-lHLFrhI-:not(#se-none) {
   display: none;
 }
 
@@ -715,7 +715,7 @@ html[data-se-login="chooser"] .se-startup-lockup {
   translate: -50% 0;
 }
 
-html[data-se-login="chooser"] ._27A5ub1QLLIMmgywKVMg4z ._1Tsmp8q3Beodvix_OSedxk:not(#se-none) {
+html[data-se-login="chooser"] ._2kR6F-RzxEw- .uB2Ff-dOA4E-:not(#se-none) {
   flex: 1 0 auto;
   align-self: stretch;
   align-items: center;
@@ -723,30 +723,30 @@ html[data-se-login="chooser"] ._27A5ub1QLLIMmgywKVMg4z ._1Tsmp8q3Beodvix_OSedxk:
   background: none;
 }
 
-html[data-se-login="chooser"] ._27A5ub1QLLIMmgywKVMg4z ._2OLQBEFErC3eaxHeD7--LU:not(#se-none) {
+html[data-se-login="chooser"] ._2kR6F-RzxEw- .h64NzMgcDZQ-:not(#se-none) {
   padding: var(--se-space-3) 0 0;
   color: var(--se-text);
   font: 800 var(--se-fs-4xl)/34px var(--se-font);
   letter-spacing: -.015em;
 }
 
-html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H:not(#se-none) {
+html[data-se-login="chooser"] .J2EqT-H6LPA-:not(#se-none) {
   flex: 1 0 auto;
   align-self: stretch;
   margin-top: var(--se-space-4);
 }
 
-html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M9HbGeKVWXVykt0Zmw4n:not(#se-none) {
+html[data-se-login="chooser"] .J2EqT-H6LPA- .QSsiXA-DiE8-.QSsiXA-DiE8-:not(#se-none) {
   margin-top: auto;
 }
 
 /* The list, wherever it appears */
-._1cpxSyGwDz13Qlo95Kbo5H:not(#se-none) {
+.J2EqT-H6LPA-:not(#se-none) {
   gap: var(--se-space-5);
   overflow: visible;
 }
 
-._1cpxSyGwDz13Qlo95Kbo5H ._3_UJISaXYkHIzh4veFFlVT .MQo3fYnDGRxXsAJDgXZ_J:not(#se-none) {
+.J2EqT-H6LPA- .Catu-Nc52Eg- .h7ttK49pfIk-:not(#se-none) {
   margin: 0;
   color: var(--se-text);
   font: 800 var(--se-fs-4xl)/34px var(--se-font);
@@ -754,7 +754,7 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
   text-align: center;
 }
 
-._1cpxSyGwDz13Qlo95Kbo5H ._3_UJISaXYkHIzh4veFFlVT .B4i0JkS5Gn4YOH_8Qr-H-:not(#se-none) {
+.J2EqT-H6LPA- .Catu-Nc52Eg- ._9t3IjTej7UM-:not(#se-none) {
   color: var(--se-text-muted);
   font: 400 var(--se-fs-md)/20px var(--se-font);
   text-align: center;
@@ -765,7 +765,7 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
  * Account after four accounts) fell under its foot. From five tiles they get smaller; past what
  * the row holds, it scrolls sideways. The side padding keeps the end rings (8 px out) unclipped.
  */
-._1cpxSyGwDz13Qlo95Kbo5H ._1rFuHnL8fa-9b2nm_ZMF4L:not(#se-none) {
+.J2EqT-H6LPA- .JP-uQ9bgt4Q-:not(#se-none) {
   --se-si-tile: 136px; /* an account's width */
   --se-si-av: 104px; /* its picture */
   flex-wrap: nowrap;
@@ -775,20 +775,20 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
   overflow: auto hidden;
 }
 
-._1cpxSyGwDz13Qlo95Kbo5H ._1rFuHnL8fa-9b2nm_ZMF4L:has(> .hPf0QcicQJpY6-6E43gi6:nth-child(5)):not(#se-none) {
+.J2EqT-H6LPA- .JP-uQ9bgt4Q-:has(> .NYFwsUw3zBw-:nth-child(5)):not(#se-none) {
   --se-si-tile: 108px;
   --se-si-av: 80px;
   gap: var(--se-space-4);
 }
 
-._1cpxSyGwDz13Qlo95Kbo5H ._1rFuHnL8fa-9b2nm_ZMF4L:has(> .hPf0QcicQJpY6-6E43gi6:nth-child(6)):not(#se-none) {
+.J2EqT-H6LPA- .JP-uQ9bgt4Q-:has(> .NYFwsUw3zBw-:nth-child(6)):not(#se-none) {
   --se-si-tile: 92px;
   --se-si-av: 68px;
   gap: var(--se-space-3);
 }
 
 /* Each account: the toast's rounded-square avatar inside the startup's ring, its name under it. */
-._1rFuHnL8fa-9b2nm_ZMF4L .hPf0QcicQJpY6-6E43gi6:not(#se-none) {
+.JP-uQ9bgt4Q- .NYFwsUw3zBw-:not(#se-none) {
   flex: 0 0 var(--se-si-tile);
   gap: 0;
   padding: var(--se-space-2) 0 0;
@@ -797,7 +797,7 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
   transform: none;
 }
 
-._1rFuHnL8fa-9b2nm_ZMF4L .hPf0QcicQJpY6-6E43gi6 ._1q5iGs9FEBhJcXc2mY3HPG:not(#se-none) {
+.JP-uQ9bgt4Q- .NYFwsUw3zBw- .wgcVdagL2Lo-:not(#se-none) {
   position: relative;
   flex: none;
   width: var(--se-si-av);
@@ -812,7 +812,7 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
 }
 
 /* Clipped a little inside the edge, so square images with a frame (Steam's "?") lose it. */
-._1rFuHnL8fa-9b2nm_ZMF4L .hPf0QcicQJpY6-6E43gi6 ._1q5iGs9FEBhJcXc2mY3HPG > img:not(#se-none) {
+.JP-uQ9bgt4Q- .NYFwsUw3zBw- .wgcVdagL2Lo- > img:not(#se-none) {
   display: block;
   width: 100%;
   height: 100%;
@@ -832,7 +832,7 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
   initial-value: 0deg;
 }
 
-._1rFuHnL8fa-9b2nm_ZMF4L .hPf0QcicQJpY6-6E43gi6 ._1q5iGs9FEBhJcXc2mY3HPG::before {
+.JP-uQ9bgt4Q- .NYFwsUw3zBw- .wgcVdagL2Lo-::before {
   content: "";
   position: absolute;
   inset: -8px;
@@ -847,11 +847,11 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
 }
 
 /* Pointing at an account runs the arc; the keyboard's or the menu's choice holds it still. */
-._1rFuHnL8fa-9b2nm_ZMF4L .hPf0QcicQJpY6-6E43gi6:is(:hover, :focus-visible, .gpfocus, ._1Bj4ekFS3Y3McdYpme6WhO) ._1q5iGs9FEBhJcXc2mY3HPG::before {
+.JP-uQ9bgt4Q- .NYFwsUw3zBw-:is(:hover, :focus-visible, .gpfocus, .RVKy6q7gXDw-) .wgcVdagL2Lo-::before {
   background: conic-gradient(from calc(var(--se-si-arc) - 45deg), var(--se-accent) 0 25%, var(--se-accent-line) 0);
 }
 
-._1rFuHnL8fa-9b2nm_ZMF4L .hPf0QcicQJpY6-6E43gi6:hover ._1q5iGs9FEBhJcXc2mY3HPG::before {
+.JP-uQ9bgt4Q- .NYFwsUw3zBw-:hover .wgcVdagL2Lo-::before {
   animation: se-signin-ring var(--se-dur-busy) linear infinite;
 }
 
@@ -862,20 +862,20 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
 }
 
 /* Add account: an empty disc with Steam's plus, drawn at the theme's icon weight. */
-._1rFuHnL8fa-9b2nm_ZMF4L .hPf0QcicQJpY6-6E43gi6._1vFy9XM83l2YQ2QjmWl1CK ._1q5iGs9FEBhJcXc2mY3HPG:not(#se-none) {
+.JP-uQ9bgt4Q- .NYFwsUw3zBw-.Rkk7CwqzO4E- .wgcVdagL2Lo-:not(#se-none) {
   margin-block: 0 var(--se-space-4);
   background: color-mix(in srgb, var(--se-surface) 80%, transparent);
   color: var(--se-text-muted);
 }
 
-._1rFuHnL8fa-9b2nm_ZMF4L .hPf0QcicQJpY6-6E43gi6._1vFy9XM83l2YQ2QjmWl1CK ._1q5iGs9FEBhJcXc2mY3HPG svg:not(#se-none) {
+.JP-uQ9bgt4Q- .NYFwsUw3zBw-.Rkk7CwqzO4E- .wgcVdagL2Lo- svg:not(#se-none) {
   width: 100%;
   height: 100%;
   box-sizing: border-box;
   padding: 34%;
 }
 
-._1rFuHnL8fa-9b2nm_ZMF4L .hPf0QcicQJpY6-6E43gi6._1vFy9XM83l2YQ2QjmWl1CK:hover ._1q5iGs9FEBhJcXc2mY3HPG:not(#se-none) {
+.JP-uQ9bgt4Q- .NYFwsUw3zBw-.Rkk7CwqzO4E-:hover .wgcVdagL2Lo-:not(#se-none) {
   color: var(--se-accent);
 }
 
@@ -883,21 +883,21 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
  * The name always shows; the account name under it appears on hover (as in Steam), so a name
  * that is the same as the account name isn't doubled.
  */
-._1rFuHnL8fa-9b2nm_ZMF4L .hPf0QcicQJpY6-6E43gi6 ._3ywfzCGY59FNeDwi9wBXUv:not(#se-none) {
+.JP-uQ9bgt4Q- .NYFwsUw3zBw- .JDKRfeNuz4w-:not(#se-none) {
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   text-align: center;
 }
 
-._1rFuHnL8fa-9b2nm_ZMF4L .hPf0QcicQJpY6-6E43gi6 ._3ywfzCGY59FNeDwi9wBXUv._1TlEvP30mzqbqbKluifFEN:not(#se-none) {
+.JP-uQ9bgt4Q- .NYFwsUw3zBw- .JDKRfeNuz4w-.fp-GXibSTwI-:not(#se-none) {
   margin: 0;
   opacity: 1;
   color: var(--se-text);
   font: 700 var(--se-fs-lg)/20px var(--se-font);
 }
 
-._1rFuHnL8fa-9b2nm_ZMF4L .hPf0QcicQJpY6-6E43gi6 ._3ywfzCGY59FNeDwi9wBXUv.cG5NAvF5GI4xApThQ-oON:not(#se-none) {
+.JP-uQ9bgt4Q- .NYFwsUw3zBw- .JDKRfeNuz4w-.AykEVOIpXsk-:not(#se-none) {
   min-height: 16px;
   margin-top: var(--se-space-half);
   color: var(--se-text-muted);
@@ -909,7 +909,7 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
  * shown only while the account is pointed at or the button has the keyboard. The button is a
  * full hit target; the 26px disc is its ::before.
  */
-._1rFuHnL8fa-9b2nm_ZMF4L .szwarX82VO26tR6sfO_XV ._1q5iGs9FEBhJcXc2mY3HPG ._3bvVUTxEPL3cm065bRRLEg:not(#se-none) {
+.JP-uQ9bgt4Q- .AEJ-hUMSXr0- .wgcVdagL2Lo- ._7fYw6qDY6lY-:not(#se-none) {
   inset: calc(var(--se-si-av) - 19px) auto auto calc(var(--se-si-av) - 19px);
   z-index: var(--se-z-raised);
   flex: none !important;
@@ -933,7 +933,7 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
   transition: opacity var(--se-dur) !important;
 }
 
-._1rFuHnL8fa-9b2nm_ZMF4L .szwarX82VO26tR6sfO_XV ._1q5iGs9FEBhJcXc2mY3HPG ._3bvVUTxEPL3cm065bRRLEg:not(#se-none)::before {
+.JP-uQ9bgt4Q- .AEJ-hUMSXr0- .wgcVdagL2Lo- ._7fYw6qDY6lY-:not(#se-none)::before {
   content: "";
   position: absolute;
   inset: 3px;
@@ -944,20 +944,20 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
   transition: background-color var(--se-dur);
 }
 
-._1rFuHnL8fa-9b2nm_ZMF4L .szwarX82VO26tR6sfO_XV:is(:hover, ._1Bj4ekFS3Y3McdYpme6WhO) ._1q5iGs9FEBhJcXc2mY3HPG ._3bvVUTxEPL3cm065bRRLEg:not(#se-none),
-._1rFuHnL8fa-9b2nm_ZMF4L .szwarX82VO26tR6sfO_XV ._1q5iGs9FEBhJcXc2mY3HPG ._3bvVUTxEPL3cm065bRRLEg:not(#se-none):focus-visible {
+.JP-uQ9bgt4Q- .AEJ-hUMSXr0-:is(:hover, .RVKy6q7gXDw-) .wgcVdagL2Lo- ._7fYw6qDY6lY-:not(#se-none),
+.JP-uQ9bgt4Q- .AEJ-hUMSXr0- .wgcVdagL2Lo- ._7fYw6qDY6lY-:not(#se-none):focus-visible {
   opacity: 1 !important;
 }
 
-._1rFuHnL8fa-9b2nm_ZMF4L .szwarX82VO26tR6sfO_XV ._1q5iGs9FEBhJcXc2mY3HPG ._3bvVUTxEPL3cm065bRRLEg:not(#se-none):is(:hover, :focus-visible) {
+.JP-uQ9bgt4Q- .AEJ-hUMSXr0- .wgcVdagL2Lo- ._7fYw6qDY6lY-:not(#se-none):is(:hover, :focus-visible) {
   color: var(--se-bg-ink) !important;
 }
 
-._1rFuHnL8fa-9b2nm_ZMF4L .szwarX82VO26tR6sfO_XV ._1q5iGs9FEBhJcXc2mY3HPG ._3bvVUTxEPL3cm065bRRLEg:not(#se-none):is(:hover, :focus-visible)::before {
+.JP-uQ9bgt4Q- .AEJ-hUMSXr0- .wgcVdagL2Lo- ._7fYw6qDY6lY-:not(#se-none):is(:hover, :focus-visible)::before {
   background: var(--se-accent);
 }
 
-._1rFuHnL8fa-9b2nm_ZMF4L ._3bvVUTxEPL3cm065bRRLEg ._1ytPahj2hONDeZYLCN7eEu:not(#se-none) {
+.JP-uQ9bgt4Q- ._7fYw6qDY6lY- ._6TflMOQrUnc-:not(#se-none) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -965,18 +965,18 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
   height: 100%;
 }
 
-._1rFuHnL8fa-9b2nm_ZMF4L ._3bvVUTxEPL3cm065bRRLEg ._1ytPahj2hONDeZYLCN7eEu svg:not(#se-none) {
+.JP-uQ9bgt4Q- ._7fYw6qDY6lY- ._6TflMOQrUnc- svg:not(#se-none) {
   width: 14px;
   height: 14px;
 }
 
-._1rFuHnL8fa-9b2nm_ZMF4L ._3bvVUTxEPL3cm065bRRLEg ._1ytPahj2hONDeZYLCN7eEu svg * {
+.JP-uQ9bgt4Q- ._7fYw6qDY6lY- ._6TflMOQrUnc- svg * {
   fill: currentColor !important;
   stroke: currentColor !important;
 }
 
 /* "Ask which account to use each time": a pill. */
-._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M9HbGeKVWXVykt0Zmw4n:not(#se-none) {
+.J2EqT-H6LPA- .QSsiXA-DiE8-.QSsiXA-DiE8-:not(#se-none) {
   flex: none;
   align-self: center;
   margin-top: 0;
@@ -994,7 +994,7 @@ html[data-se-login="chooser"] ._1cpxSyGwDz13Qlo95Kbo5H .-M9HbGeKVWXVykt0Zmw4n.-M
     animation: none;
     display: none;
   }
-  ._1rFuHnL8fa-9b2nm_ZMF4L .hPf0QcicQJpY6-6E43gi6:hover ._1q5iGs9FEBhJcXc2mY3HPG::before {
+  .JP-uQ9bgt4Q- .NYFwsUw3zBw-:hover .wgcVdagL2Lo-::before {
     animation: none;
   }
 }

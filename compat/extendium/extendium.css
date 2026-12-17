@@ -27,7 +27,7 @@
  * Browser (html[data-se-web], client/overlay/overlay-browser.js; Steam's URLBar _26Gmfe0…) it stays
  * there, after the address.
  */
-:is([data-se-urlbar="bar"], html[data-se-web] ._26Gmfe09NRsnF7eprTZYdY) .extensions-bar-container:not(#se-none) {
+:is([data-se-urlbar="bar"], html[data-se-web] ._2Yu5V-q6G-I-) .extensions-bar-container:not(#se-none) {
   --se-ext-i-puzzle: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23000%22%20fill-opacity%3D%22.32%22%20stroke%3D%22none%22%20d%3D%22M19.44%207.85c-.05.32.06.65.29.88l1.57%201.57a2.41%202.41%200%200%201%200%203.41l-1.61%201.61a.98.98%200%200%201-.84.28c-.47-.07-.8-.48-.97-.93a2.5%202.5%200%201%200-3.21%203.21c.45.17.86.5.93.97a.98.98%200%200%201-.28.84l-1.61%201.61a2.41%202.41%200%200%201-3.41%200l-1.57-1.57a1.03%201.03%200%200%200-.88-.29c-.49.07-.84.5-1.02.97a2.5%202.5%200%201%201-3.24-3.24c.46-.18.89-.53.97-1.02a1.03%201.03%200%200%200-.29-.88l-1.57-1.57a2.41%202.41%200%200%201%200-3.41L4.23%208.77c.24-.24.58-.35.92-.3.52.08.88.53%201.07%201.01a2.5%202.5%200%201%200%203.26-3.26c-.48-.2-.93-.56-1.01-1.07-.05-.34.06-.68.3-.92l1.53-1.53a2.41%202.41%200%200%201%203.41%200l1.57%201.57c.23.23.56.34.88.29.49-.07.84-.5%201.02-.97a2.5%202.5%200%201%201%203.24%203.24c-.46.18-.89.53-.97%201.02z%22%2F%3E%3Cpath%20d%3D%22M19.44%207.85c-.05.32.06.65.29.88l1.57%201.57a2.41%202.41%200%200%201%200%203.41l-1.61%201.61a.98.98%200%200%201-.84.28c-.47-.07-.8-.48-.97-.93a2.5%202.5%200%201%200-3.21%203.21c.45.17.86.5.93.97a.98.98%200%200%201-.28.84l-1.61%201.61a2.41%202.41%200%200%201-3.41%200l-1.57-1.57a1.03%201.03%200%200%200-.88-.29c-.49.07-.84.5-1.02.97a2.5%202.5%200%201%201-3.24-3.24c.46-.18.89-.53.97-1.02a1.03%201.03%200%200%200-.29-.88l-1.57-1.57a2.41%202.41%200%200%201%200-3.41L4.23%208.77c.24-.24.58-.35.92-.3.52.08.88.53%201.07%201.01a2.5%202.5%200%201%200%203.26-3.26c-.48-.2-.93-.56-1.01-1.07-.05-.34.06-.68.3-.92l1.53-1.53a2.41%202.41%200%200%201%203.41%200l1.57%201.57c.23.23.56.34.88.29.49-.07.84-.5%201.02-.97a2.5%202.5%200%201%201%203.24%203.24c-.46.18-.89.53-.97%201.02z%22%2F%3E%3C%2Fsvg%3E");
 
   order: 2;
@@ -56,7 +56,7 @@
 }
 
 /* Extendium's margin settings (inline) exist to clear other skins' bars; this one has room. */
-:is([data-se-urlbar="bar"], html[data-se-web] ._26Gmfe09NRsnF7eprTZYdY) .extensions-bar:not(#se-none) {
+:is([data-se-urlbar="bar"], html[data-se-web] ._2Yu5V-q6G-I-) .extensions-bar:not(#se-none) {
   align-items: center;
   gap: var(--se-space-half);
   margin: 0 !important;
@@ -64,7 +64,7 @@
   border-radius: 0;
 }
 
-:is([data-se-urlbar="bar"], html[data-se-web] ._26Gmfe09NRsnF7eprTZYdY) .extension-button:not(#se-none) {
+:is([data-se-urlbar="bar"], html[data-se-web] ._2Yu5V-q6G-I-) .extension-button:not(#se-none) {
   display: grid;
   place-items: center;
   width: 32px;
@@ -77,7 +77,7 @@
   transition: background-color var(--se-dur-fast), color var(--se-dur-fast);
 }
 
-:is([data-se-urlbar="bar"], html[data-se-web] ._26Gmfe09NRsnF7eprTZYdY) .extension-button:not(#se-none):hover {
+:is([data-se-urlbar="bar"], html[data-se-web] ._2Yu5V-q6G-I-) .extension-button:not(#se-none):hover {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -85,13 +85,13 @@
   color: var(--se-text-strong);
 }
 
-:is([data-se-urlbar="bar"], html[data-se-web] ._26Gmfe09NRsnF7eprTZYdY) .extension-button:not(#se-none):focus-visible {
+:is([data-se-urlbar="bar"], html[data-se-web] ._2Yu5V-q6G-I-) .extension-button:not(#se-none):focus-visible {
   box-shadow: none;
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);
 }
 
-:is([data-se-urlbar="bar"], html[data-se-web] ._26Gmfe09NRsnF7eprTZYdY) .extension-button:not(#se-none) > img {
+:is([data-se-urlbar="bar"], html[data-se-web] ._2Yu5V-q6G-I-) .extension-button:not(#se-none) > img {
   width: 18px;
   height: 18px;
   object-fit: contain;
@@ -99,11 +99,11 @@
 }
 
 /* The puzzle button: the theme's duotone icon in place of Extendium's grey outline. */
-:is([data-se-urlbar="bar"], html[data-se-web] ._26Gmfe09NRsnF7eprTZYdY) .extension-button[title="Extensions"]:not(#se-none) > svg {
+:is([data-se-urlbar="bar"], html[data-se-web] ._2Yu5V-q6G-I-) .extension-button[title="Extensions"]:not(#se-none) > svg {
   display: none !important;
 }
 
-:is([data-se-urlbar="bar"], html[data-se-web] ._26Gmfe09NRsnF7eprTZYdY) .extension-button[title="Extensions"]:not(#se-none)::before {
+:is([data-se-urlbar="bar"], html[data-se-web] ._2Yu5V-q6G-I-) .extension-button[title="Extensions"]:not(#se-none)::before {
   content: '';
   width: 18px;
   height: 18px;
@@ -112,7 +112,7 @@
 }
 
 /* An update ready: a running-green dot, cut out of the bar's background. */
-:is([data-se-urlbar="bar"], html[data-se-web] ._26Gmfe09NRsnF7eprTZYdY) .extension-button:not(#se-none) .update-dot {
+:is([data-se-urlbar="bar"], html[data-se-web] ._2Yu5V-q6G-I-) .extension-button:not(#se-none) .update-dot {
   top: 4px;
   right: 4px;
   width: 7px;

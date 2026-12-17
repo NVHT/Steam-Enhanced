@@ -31,7 +31,7 @@
 .amw-root input:not(.se-none),
 .amw-root [role="button"],
 .amw-root .DialogDropDown,
-.amw-root .v8oJcDOQF6xmlVTw4VhOr,
+.amw-root .NpNHKlakUCs-,
 .amw-root .amx-seg,
 .amw-root .amw-tools {
   -webkit-app-region: no-drag;
@@ -157,7 +157,7 @@
  * Steam's dropdowns (sort, filter) and text fields as in the Settings window: the theme styles
  * them inside Settings pages only (client/settings/dialog/controls.css), so the same rules here.
  */
-.amw-root .v8oJcDOQF6xmlVTw4VhOr:not(#se-none):not(#se-dd),
+.amw-root .NpNHKlakUCs-:not(#se-none):not(#se-dd),
 .amw-root .DialogDropDown:not(#se-none):not(#se-dd) {
   min-width: 150px !important;
   height: 34px !important;
@@ -174,7 +174,7 @@
   transition: background-color var(--se-dur-fast);
 }
 
-.amw-root .v8oJcDOQF6xmlVTw4VhOr:not(#se-none):not(#se-dd):hover,
+.amw-root .NpNHKlakUCs-:not(#se-none):not(#se-dd):hover,
 .amw-root .DialogDropDown:not(#se-none):not(#se-dd):hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
@@ -182,7 +182,7 @@
   --se-offline: var(--se-text-muted);
 }
 
-.amw-root ._3OHR1e3u08hK7hMx4fFy_L {
+.amw-root .O6SsL9fKklo- {
   /* DropDownControlButtonContents */
   width: 100%;
   display: flex !important;
@@ -199,7 +199,7 @@
   text-overflow: ellipsis;
 }
 
-.amw-root :is(._3OHR1e3u08hK7hMx4fFy_L, .DialogDropDown) svg {
+.amw-root :is(.O6SsL9fKklo-, .DialogDropDown) svg {
   width: 12px !important;
   height: 12px !important;
   flex: 0 0 12px;
@@ -208,7 +208,7 @@
 }
 
 .amw-root .DialogTextInputBase:not(#se-none),
-.amw-root ._3ZR32BdxJUNwAA6Fu6n00p:not(#se-none) {
+.amw-root .UyZdvt4zZpI-:not(#se-none) {
   height: 34px !important;
   padding: 0 var(--se-space-3) !important;
   box-sizing: border-box !important;

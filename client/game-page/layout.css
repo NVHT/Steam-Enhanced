@@ -17,7 +17,7 @@
  * the play bar under it, clear of the art and the logo.
  */
 
-._2gZXhRmKUk68pA28-5ZmGQ {
+.tBc3IiNaaho- {
   /* Header */
   container-type: inline-size;
   position: relative;
@@ -26,7 +26,7 @@
   z-index: var(--se-z-raised);
 }
 
-._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP.NZMJ6g2iVnFsOOp-lDmIP:not(._1amMH3zqcKV3WYkLKNId8R) {
+.tBc3IiNaaho- .i9KcRmbfbvg-.i9KcRmbfbvg-:not(.c8uauX6-os0-) {
   /* TopCapsule (not NoArt). --se-gp-hero-fit: the room the band under it leaves, or lacks (layout.js) */
   --header-height: calc(100cqw * 620 / 1920 + var(--se-gp-hero-fit, 0px)) !important;
   height: var(--header-height) !important;
@@ -35,7 +35,7 @@
 }
 
 /* Paint the corner above every artwork layer without clipping banner controls. */
-._2gZXhRmKUk68pA28-5ZmGQ::before {
+.tBc3IiNaaho-::before {
   --se-hero-corner: var(--se-radius-lg);
   content: '';
   position: absolute;
@@ -53,12 +53,12 @@
 }
 
 /* Keep the full hero artwork visible without affecting the separately positioned logo. */
-._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP:not(._1amMH3zqcKV3WYkLKNId8R) img:not(._3NBxSLAZLbbbnul8KfDFjw):not(._2Eh7Soh97QONu_grMi2m66 img) {
+.tBc3IiNaaho- .i9KcRmbfbvg-:not(.c8uauX6-os0-) img:not(.MDlRNe2WCnA-):not(.qmSsmzf9b4E- img) {
   object-fit: contain !important;
   object-position: center top !important;
 }
 
-._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP:not(._1amMH3zqcKV3WYkLKNId8R) [style*="background-image"]:not(._2Eh7Soh97QONu_grMi2m66):not(._2Eh7Soh97QONu_grMi2m66 *) {
+.tBc3IiNaaho- .i9KcRmbfbvg-:not(.c8uauX6-os0-) [style*="background-image"]:not(.qmSsmzf9b4E-):not(.qmSsmzf9b4E- *) {
   background-size: contain !important;
   background-repeat: no-repeat !important;
   background-position: center top !important;
@@ -72,17 +72,17 @@
  * boxes are held one by one: their holders are display: contents (below), and the container also
  * holds the play bar, which shows at once.
  */
-._2gZXhRmKUk68pA28-5ZmGQ ._1IX7FPSY9Jb82KhBVBSkZa,
-._2gZXhRmKUk68pA28-5ZmGQ ._2Eh7Soh97QONu_grMi2m66,
-._27RcNu8aXKBpYkHcNNrt-X > ._1U7LKpx70kEsz3jJwAFOi-,
-._27RcNu8aXKBpYkHcNNrt-X > ._25oBZpa3dUcMw8QAsa2u67 > ._2jPMy2QZr8bWi6yrk5ZzHA > ._37mmOlZM_8n5yJAG5CHiW7 > *,
-._27RcNu8aXKBpYkHcNNrt-X > ._25oBZpa3dUcMw8QAsa2u67 > ._2jPMy2QZr8bWi6yrk5ZzHA > [data-se-sec],
-._27RcNu8aXKBpYkHcNNrt-X > .OhSdLYuggDtBcWjYP0j_9 > ._2aor4XVOYzN1PBSREk0UbO > *,
-._27RcNu8aXKBpYkHcNNrt-X > .OhSdLYuggDtBcWjYP0j_9 > ._1sZgBDTw5NH-yuVDZK1SUU > *,
-._27RcNu8aXKBpYkHcNNrt-X > .se-hltb-card,
-._27RcNu8aXKBpYkHcNNrt-X > .se-news,
-._27RcNu8aXKBpYkHcNNrt-X > div:not(._1U7LKpx70kEsz3jJwAFOi-, ._3-V8vjmrwuJM6Ws3tsjFJj),
-._27RcNu8aXKBpYkHcNNrt-X > .OhSdLYuggDtBcWjYP0j_9 > div:not(._2aor4XVOYzN1PBSREk0UbO, ._1sZgBDTw5NH-yuVDZK1SUU) {
+.tBc3IiNaaho- .rzNYjeGJ-u8-,
+.tBc3IiNaaho- .qmSsmzf9b4E-,
+.e7kJUePEtDg- > .xs-pwV5Sklo-,
+.e7kJUePEtDg- > ._4kRDxEI2EMY- > ._1Xf7shL-iHY- > .cqJul5CqzuU- > *,
+.e7kJUePEtDg- > ._4kRDxEI2EMY- > ._1Xf7shL-iHY- > [data-se-sec],
+.e7kJUePEtDg- > .HXrEg6CEJKI- > .LcjeGTqjtIs- > *,
+.e7kJUePEtDg- > .HXrEg6CEJKI- > ._55I3oyLe33U- > *,
+.e7kJUePEtDg- > .se-hltb-card,
+.e7kJUePEtDg- > .se-news,
+.e7kJUePEtDg- > div:not(.xs-pwV5Sklo-, .dK5e9X-GnA8-),
+.e7kJUePEtDg- > .HXrEg6CEJKI- > div:not(.LcjeGTqjtIs-, ._55I3oyLe33U-) {
   /* HeaderBackgroundImage (the art), BoxSizer (the logo), the play bar (InPage); the info card's
      pieces, its notes, both columns' cards (RightColumn, LeftColumn), How Long To Beat, News, and any
      card Steam puts straight in the page or its column holder (the review prompt, the post-game
@@ -92,26 +92,26 @@
 
 /* Let go together, each a step after the one before: the logo, the play bar, the band. Without the
    step where there's nothing to follow (page-reveal.js: data-se-quick) */
-._27RcNu8aXKBpYkHcNNrt-X > ._1U7LKpx70kEsz3jJwAFOi- {
+.e7kJUePEtDg- > .xs-pwV5Sklo- {
   transition-delay: var(--se-dur-mid);
 }
 
-._27RcNu8aXKBpYkHcNNrt-X > ._1U7LKpx70kEsz3jJwAFOi-[data-se-quick] {
+.e7kJUePEtDg- > .xs-pwV5Sklo-[data-se-quick] {
   transition-delay: 0s;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X[data-se-quick] {
+.e7kJUePEtDg-[data-se-quick] {
   --se-gp-step: 0s;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X > ._25oBZpa3dUcMw8QAsa2u67 > ._2jPMy2QZr8bWi6yrk5ZzHA > ._37mmOlZM_8n5yJAG5CHiW7 > *,
-._27RcNu8aXKBpYkHcNNrt-X > ._25oBZpa3dUcMw8QAsa2u67 > ._2jPMy2QZr8bWi6yrk5ZzHA > [data-se-sec],
-._27RcNu8aXKBpYkHcNNrt-X > .OhSdLYuggDtBcWjYP0j_9 > ._2aor4XVOYzN1PBSREk0UbO > *,
-._27RcNu8aXKBpYkHcNNrt-X > .OhSdLYuggDtBcWjYP0j_9 > ._1sZgBDTw5NH-yuVDZK1SUU > *,
-._27RcNu8aXKBpYkHcNNrt-X > .se-hltb-card,
-._27RcNu8aXKBpYkHcNNrt-X > .se-news,
-._27RcNu8aXKBpYkHcNNrt-X > div:not(._1U7LKpx70kEsz3jJwAFOi-, ._3-V8vjmrwuJM6Ws3tsjFJj),
-._27RcNu8aXKBpYkHcNNrt-X > .OhSdLYuggDtBcWjYP0j_9 > div:not(._2aor4XVOYzN1PBSREk0UbO, ._1sZgBDTw5NH-yuVDZK1SUU) {
+.e7kJUePEtDg- > ._4kRDxEI2EMY- > ._1Xf7shL-iHY- > .cqJul5CqzuU- > *,
+.e7kJUePEtDg- > ._4kRDxEI2EMY- > ._1Xf7shL-iHY- > [data-se-sec],
+.e7kJUePEtDg- > .HXrEg6CEJKI- > .LcjeGTqjtIs- > *,
+.e7kJUePEtDg- > .HXrEg6CEJKI- > ._55I3oyLe33U- > *,
+.e7kJUePEtDg- > .se-hltb-card,
+.e7kJUePEtDg- > .se-news,
+.e7kJUePEtDg- > div:not(.xs-pwV5Sklo-, .dK5e9X-GnA8-),
+.e7kJUePEtDg- > .HXrEg6CEJKI- > div:not(.LcjeGTqjtIs-, ._55I3oyLe33U-) {
   transition-delay: var(--se-gp-step, var(--se-dur-long));
 }
 
@@ -119,22 +119,22 @@
  * The logo drawn once page-reveal.js has it loaded (data-se-logo-in), not at Steam's Loaded class
  * (sp.css TitleLogo display: none until then): on a revisit Steam's load handler runs ~0.3 s later
  */
-._2gZXhRmKUk68pA28-5ZmGQ img._3NBxSLAZLbbbnul8KfDFjw[data-se-logo-in] {
+.tBc3IiNaaho- img.MDlRNe2WCnA-[data-se-logo-in] {
   /* AppDetailsOverviewPanel_Header TitleLogo */
   display: inline-block;
 }
 
-._2gZXhRmKUk68pA28-5ZmGQ[data-se-art-wait] ._1IX7FPSY9Jb82KhBVBSkZa,
-._2gZXhRmKUk68pA28-5ZmGQ[data-se-logo-wait] ._2Eh7Soh97QONu_grMi2m66,
-._27RcNu8aXKBpYkHcNNrt-X > ._1U7LKpx70kEsz3jJwAFOi-[data-se-bar-wait],
-._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-wait] > ._25oBZpa3dUcMw8QAsa2u67 > ._2jPMy2QZr8bWi6yrk5ZzHA > ._37mmOlZM_8n5yJAG5CHiW7 > *,
-._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-wait] > ._25oBZpa3dUcMw8QAsa2u67 > ._2jPMy2QZr8bWi6yrk5ZzHA > [data-se-sec],
-._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-wait] > .OhSdLYuggDtBcWjYP0j_9 > ._2aor4XVOYzN1PBSREk0UbO > *,
-._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-wait] > .OhSdLYuggDtBcWjYP0j_9 > ._1sZgBDTw5NH-yuVDZK1SUU > *,
-._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-wait] > .se-hltb-card,
-._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-wait] > .se-news,
-._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-wait] > div:not(._1U7LKpx70kEsz3jJwAFOi-, ._3-V8vjmrwuJM6Ws3tsjFJj),
-._27RcNu8aXKBpYkHcNNrt-X[data-se-gp-wait] > .OhSdLYuggDtBcWjYP0j_9 > div:not(._2aor4XVOYzN1PBSREk0UbO, ._1sZgBDTw5NH-yuVDZK1SUU) {
+.tBc3IiNaaho-[data-se-art-wait] .rzNYjeGJ-u8-,
+.tBc3IiNaaho-[data-se-logo-wait] .qmSsmzf9b4E-,
+.e7kJUePEtDg- > .xs-pwV5Sklo-[data-se-bar-wait],
+.e7kJUePEtDg-[data-se-gp-wait] > ._4kRDxEI2EMY- > ._1Xf7shL-iHY- > .cqJul5CqzuU- > *,
+.e7kJUePEtDg-[data-se-gp-wait] > ._4kRDxEI2EMY- > ._1Xf7shL-iHY- > [data-se-sec],
+.e7kJUePEtDg-[data-se-gp-wait] > .HXrEg6CEJKI- > .LcjeGTqjtIs- > *,
+.e7kJUePEtDg-[data-se-gp-wait] > .HXrEg6CEJKI- > ._55I3oyLe33U- > *,
+.e7kJUePEtDg-[data-se-gp-wait] > .se-hltb-card,
+.e7kJUePEtDg-[data-se-gp-wait] > .se-news,
+.e7kJUePEtDg-[data-se-gp-wait] > div:not(.xs-pwV5Sklo-, .dK5e9X-GnA8-),
+.e7kJUePEtDg-[data-se-gp-wait] > .HXrEg6CEJKI- > div:not(.LcjeGTqjtIs-, ._55I3oyLe33U-) {
   opacity: 0;
   transition: none;
 }
@@ -143,11 +143,11 @@
  * A game seen before (page-reveal.js): the info card's box keeps last visit's height while Steam
  * loads its text, which fades in there (the cover, its first piece, already shows)
  */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-info-room] {
+.e7kJUePEtDg- [data-se-info-room] {
   min-height: var(--se-gp-info-h);
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-info-late] > div:not(:first-child) {
+.e7kJUePEtDg- [data-se-info-late] > div:not(:first-child) {
   animation: se-fade-in var(--se-dur-mid) var(--se-ease-standard);
 }
 
@@ -157,7 +157,7 @@
  * its box and fades out itself (below), so they only drew a band under it, kept from the game
  * shown before.
  */
-._2gZXhRmKUk68pA28-5ZmGQ .HNbe3eZf6H7dtJ042x1vM.HSQWw9HUAP6jtA2OZjS-u {
+.tBc3IiNaaho- .oAbYPcN6xMk-.EqH7klwhYE0- {
   display: none;
 }
 
@@ -165,7 +165,7 @@
  * One page colour behind the hero and the content: Steam's Glassy body (a lighter gradient, sp.css)
  * showed behind the art, then the content's --se-bg started under it in a hard line.
  */
-._2Nq6ov7A1hGcHXVOXNt_OE ._3lDczhulqraStjCitLYJ1K._3FmxxjyWNHU1PrBGnBe6tm {
+.Ts7QPz3pNsA- .xOfwJtO8ewM-.xJCu416q0eo- {
   /* AppDetailsMain Body (Glassy) */
   background: var(--se-bg);
 }
@@ -174,7 +174,7 @@
  * The pages' holder (AppDetailsTransitionGroup): Steam's own #22242a (sp.css) showed for a frame
  * or two of every switch, before the next page's body covered it, off the game's colours.
  */
-._2Dd4T78PcCTUVgOtDGFY5j:not(.se-none) {
+._5vCM-W9orgY-:not(.se-none) {
   background: var(--se-bg);
 }
 
@@ -182,23 +182,23 @@
  * No parallax: HighPerfMode (sp.css, div.HighPerfMode HeaderBackgroundImage) sets the art back in
  * 3D so it scrolls at half speed; scrolled, its faded foot slid down under the content, cut off.
  */
-._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP ._1IX7FPSY9Jb82KhBVBSkZa {
+.tBc3IiNaaho- .i9KcRmbfbvg- .rzNYjeGJ-u8- {
   transform: none;
 }
 
 /* Steam caps the artwork container at 320px and its image at 1660px. */
-._2gZXhRmKUk68pA28-5ZmGQ ._1IX7FPSY9Jb82KhBVBSkZa {
+.tBc3IiNaaho- .rzNYjeGJ-u8- {
   width: 100% !important;
   height: 100% !important;
   max-height: none !important;
 }
 
-._2gZXhRmKUk68pA28-5ZmGQ ._1IX7FPSY9Jb82KhBVBSkZa .QlR9EFwTdUNm_J5vx54_Z {
+.tBc3IiNaaho- .rzNYjeGJ-u8- ._1SO3fzpXZMg- {
   width: 100% !important;
   height: 100% !important;
 }
 
-._2gZXhRmKUk68pA28-5ZmGQ .QlR9EFwTdUNm_J5vx54_Z > img.HNbe3eZf6H7dtJ042x1vM {
+.tBc3IiNaaho- ._1SO3fzpXZMg- > img.oAbYPcN6xMk- {
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
@@ -218,18 +218,18 @@
  * window's art never gets there. !important and the weight: the rules above.
  */
 @media (min-aspect-ratio: 2 / 1) {
-  ._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP.NZMJ6g2iVnFsOOp-lDmIP:not(._1amMH3zqcKV3WYkLKNId8R) {
+  .tBc3IiNaaho- .i9KcRmbfbvg-.i9KcRmbfbvg-:not(.c8uauX6-os0-) {
     --header-height: calc(min(100cqw * 620 / 1920, 60vh) + var(--se-gp-hero-fit, 0px)) !important;
   }
 
-  ._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP:not(._1amMH3zqcKV3WYkLKNId8R) .QlR9EFwTdUNm_J5vx54_Z > img.HNbe3eZf6H7dtJ042x1vM:not(._3NBxSLAZLbbbnul8KfDFjw):not(._2Eh7Soh97QONu_grMi2m66 img) {
+  .tBc3IiNaaho- .i9KcRmbfbvg-:not(.c8uauX6-os0-) ._1SO3fzpXZMg- > img.oAbYPcN6xMk-:not(.MDlRNe2WCnA-):not(.qmSsmzf9b4E- img) {
     object-fit: cover !important;
     object-position: center 30% !important;
   }
 }
 
 /* A hero taller or shorter than its art's shape, fitted to the band (layout.js): filled the same way */
-._2gZXhRmKUk68pA28-5ZmGQ[data-se-hero-fit] .NZMJ6g2iVnFsOOp-lDmIP:not(._1amMH3zqcKV3WYkLKNId8R) .QlR9EFwTdUNm_J5vx54_Z > img.HNbe3eZf6H7dtJ042x1vM:not(._3NBxSLAZLbbbnul8KfDFjw):not(._2Eh7Soh97QONu_grMi2m66 img) {
+.tBc3IiNaaho-[data-se-hero-fit] .i9KcRmbfbvg-:not(.c8uauX6-os0-) ._1SO3fzpXZMg- > img.oAbYPcN6xMk-:not(.MDlRNe2WCnA-):not(.qmSsmzf9b4E- img) {
   object-fit: cover !important;
   object-position: center 30% !important;
 }
@@ -238,12 +238,12 @@
  * The game logo (BoxSizer) above the art. Where it sits is the Logo place setting: centred
  * above the play bar (options/library/logo-centred.css) or where Steam puts it.
  */
-._2gZXhRmKUk68pA28-5ZmGQ ._2Eh7Soh97QONu_grMi2m66 {
+.tBc3IiNaaho- .qmSsmzf9b4E- {
   z-index: var(--se-z-raised-2);
 }
 
 /* TitleLogo */
-._2gZXhRmKUk68pA28-5ZmGQ ._2Eh7Soh97QONu_grMi2m66 ._3NBxSLAZLbbbnul8KfDFjw {
+.tBc3IiNaaho- .qmSsmzf9b4E- .MDlRNe2WCnA- {
   filter: drop-shadow(0 6px 24px var(--se-black-60));
 }
 
@@ -256,7 +256,7 @@
  * features, more facts and How Long To Beat (columns 2-3) and the achievements (columns 4-6). Under the band, the sections (columns 1-4) and the side cards (columns 5-6) stack
  * independently by their measured `--se-span` row spans.
  */
-._27RcNu8aXKBpYkHcNNrt-X {
+.e7kJUePEtDg- {
   /* Container */
   /*
    * The cover as wide as a 2:3 cover the band's height (layout.js, --se-gp-band): no cap, which
@@ -298,7 +298,7 @@
  * Under the band: the feed and the rest from the cover's left edge to the side cards
  * (columns 1-4); those under the achievements (columns 5-6, below)
  */
-:where(._27RcNu8aXKBpYkHcNNrt-X > *, ._27RcNu8aXKBpYkHcNNrt-X > ._25oBZpa3dUcMw8QAsa2u67 > ._2jPMy2QZr8bWi6yrk5ZzHA > *, ._27RcNu8aXKBpYkHcNNrt-X > ._25oBZpa3dUcMw8QAsa2u67 > ._2jPMy2QZr8bWi6yrk5ZzHA > ._37mmOlZM_8n5yJAG5CHiW7 > *, ._27RcNu8aXKBpYkHcNNrt-X > .OhSdLYuggDtBcWjYP0j_9 > *, ._27RcNu8aXKBpYkHcNNrt-X > .OhSdLYuggDtBcWjYP0j_9 > :is(._2aor4XVOYzN1PBSREk0UbO, ._1sZgBDTw5NH-yuVDZK1SUU) > *) {
+:where(.e7kJUePEtDg- > *, .e7kJUePEtDg- > ._4kRDxEI2EMY- > ._1Xf7shL-iHY- > *, .e7kJUePEtDg- > ._4kRDxEI2EMY- > ._1Xf7shL-iHY- > .cqJul5CqzuU- > *, .e7kJUePEtDg- > .HXrEg6CEJKI- > *, .e7kJUePEtDg- > .HXrEg6CEJKI- > :is(.LcjeGTqjtIs-, ._55I3oyLe33U-) > *) {
   grid-column: 1 / 5;
   grid-row-end: span var(--se-span, 1);
   min-width: 0;
@@ -306,17 +306,17 @@
   margin: 0 0 var(--se-space-4) !important;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X > ._1Qa-Aq8WFiF9584yU_1xuC,
-/* Backdrop: Steam's glass, not needed */ ._27RcNu8aXKBpYkHcNNrt-X ._1FXWy2UilVZIppT-PetDWw {
+.e7kJUePEtDg- > .Qk5VHyLKkwI-,
+/* Backdrop: Steam's glass, not needed */ .e7kJUePEtDg- .bj4N-kC5Y8E- {
   /* GameInfoShadow */
   display: none !important;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X > .OhSdLYuggDtBcWjYP0j_9,
-/* ColumnContainer */ ._27RcNu8aXKBpYkHcNNrt-X > .OhSdLYuggDtBcWjYP0j_9 > :is(._2aor4XVOYzN1PBSREk0UbO, ._1sZgBDTw5NH-yuVDZK1SUU),
-/* RightColumn, LeftColumn */ ._27RcNu8aXKBpYkHcNNrt-X > ._25oBZpa3dUcMw8QAsa2u67,
-/* AppGameInfoContainer */ ._27RcNu8aXKBpYkHcNNrt-X > ._25oBZpa3dUcMw8QAsa2u67 > ._2jPMy2QZr8bWi6yrk5ZzHA,
-._27RcNu8aXKBpYkHcNNrt-X > ._25oBZpa3dUcMw8QAsa2u67 > ._2jPMy2QZr8bWi6yrk5ZzHA > ._37mmOlZM_8n5yJAG5CHiW7 {
+.e7kJUePEtDg- > .HXrEg6CEJKI-,
+/* ColumnContainer */ .e7kJUePEtDg- > .HXrEg6CEJKI- > :is(.LcjeGTqjtIs-, ._55I3oyLe33U-),
+/* RightColumn, LeftColumn */ .e7kJUePEtDg- > ._4kRDxEI2EMY-,
+/* AppGameInfoContainer */ .e7kJUePEtDg- > ._4kRDxEI2EMY- > ._1Xf7shL-iHY-,
+.e7kJUePEtDg- > ._4kRDxEI2EMY- > ._1Xf7shL-iHY- > .cqJul5CqzuU- {
   display: contents !important;
 }
 
@@ -325,7 +325,7 @@
  * marker sits at the bar's top edge: when it leaves the screen Steam swaps the bar
  * for its compact top bar.
  */
-._27RcNu8aXKBpYkHcNNrt-X > span {
+.e7kJUePEtDg- > span {
   grid-row: 1 !important;
   grid-column: 1 !important;
   align-self: start;
@@ -333,7 +333,7 @@
   margin-top: 0 !important;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X > ._3Yf8b2v5oOD8Wqsxu04ar._1U7LKpx70kEsz3jJwAFOi- {
+.e7kJUePEtDg- > .Aq5NYlWgszU-.xs-pwV5Sklo- {
   /* Play bar, in page */
   grid-row: 1 !important;
   grid-column: 1 / -1 !important;
@@ -351,7 +351,7 @@
 }
 
 /* LinksSection */
-._27RcNu8aXKBpYkHcNNrt-X > ._3-V8vjmrwuJM6Ws3tsjFJj {
+.e7kJUePEtDg- > .dK5e9X-GnA8- {
   grid-row: 2 !important;
   grid-column: 1 / -1 !important;
   order: 2;
@@ -369,7 +369,7 @@
  * the window's foot. The achievements add no height either (contain:
  * size); their icons are sized to fill it.
  */
-._27RcNu8aXKBpYkHcNNrt-X ._1Id6ZFEUVa5PKEMIvSg4nE:not(#se-none) {
+.e7kJUePEtDg- .l7lg4qCRHE8-:not(#se-none) {
   /* Portrait: the cover */
   grid-column: 1 !important;
   grid-row: 3 / 8 !important;
@@ -379,13 +379,13 @@
   margin: 0 0 var(--se-space-6) !important;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X ._3cntzF30xAuwn1ARWJjvCb:not(#se-none) {
+.e7kJUePEtDg- .jzBHd10XbDk-:not(#se-none) {
   /* Stats: Developer · Publisher · Released */
   grid-column: 2 / 4 !important;
   grid-row: 3 !important;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X ._2AMl0koRXkR77BaY7Sa3Ie:not(#se-none) {
+.e7kJUePEtDg- .bmnzKJIt-5g-:not(#se-none) {
   /* Description */
   grid-column: 2 / 4 !important;
   grid-row: 4 !important;
@@ -393,7 +393,7 @@
 }
 
 /* The description cut to the band's room (layout.js), its last line fading under More */
-._27RcNu8aXKBpYkHcNNrt-X ._2AMl0koRXkR77BaY7Sa3Ie[data-se-desc-cut] {
+.e7kJUePEtDg- .bmnzKJIt-5g-[data-se-desc-cut] {
   max-height: var(--se-gp-desc-h);
   overflow: hidden;
   -webkit-mask: linear-gradient(#000 calc(100% - 1lh), transparent);
@@ -401,7 +401,7 @@
 }
 
 /* More / Less at the description's foot, its end (friends.css: the look); its hit area 32 px */
-._27RcNu8aXKBpYkHcNNrt-X .se-gp-desc-more {
+.e7kJUePEtDg- .se-gp-desc-more {
   position: relative;
   grid-column: 2 / 4;
   grid-row: 4;
@@ -409,26 +409,26 @@
   align-self: end;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X .se-gp-desc-more::before {
+.e7kJUePEtDg- .se-gp-desc-more::before {
   content: '';
   position: absolute;
   inset: -7px -4px;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X .nkIX48cHLbjc0eaP5CNmM:not(#se-none) {
+.e7kJUePEtDg- .rwAR5Wjn4Ho-:not(#se-none) {
   /* FeaturesList */
   grid-column: 2 / 4 !important;
   grid-row: 5 !important;
   margin-bottom: var(--se-gp-gap, var(--se-space-5)) !important;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X .nkIX48cHLbjc0eaP5CNmM:has(+ .se-gp-facts):not(#se-none) {
+.e7kJUePEtDg- .rwAR5Wjn4Ho-:has(+ .se-gp-facts):not(#se-none) {
   /* FeaturesList, with more facts after it: the spare room goes under those */
   margin-bottom: var(--se-space-4) !important;
 }
 
 /* More facts (client/game-page/facts.js): reviews, Metacritic, in library since… */
-._27RcNu8aXKBpYkHcNNrt-X .se-gp-facts {
+.e7kJUePEtDg- .se-gp-facts {
   grid-column: 2 / 4;
   grid-row: 6;
   /* !important: the grid's pieces take a 16 px foot margin !important (the :where() rule above) */
@@ -436,7 +436,7 @@
 }
 
 /* How Long To Beat: the middle's foot, beside the achievements */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="hltb"]:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="hltb"]:not(#se-none) {
   grid-column: 2 / 4 !important;
   grid-row: 7 !important;
   margin-bottom: var(--se-space-6) !important;
@@ -449,7 +449,7 @@
  * The achievements: the band's last columns, past a hairline. Their own height doesn't size the
  * band (contain: size): achievements.js counts the icon rows to fit.
  */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"]:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="achievements"]:not(#se-none) {
   grid-column: 4 / -1 !important;
   grid-row: 3 / 8 !important;
   align-self: stretch;
@@ -463,16 +463,16 @@
  * Under the band, the side cards (Friends who play, My review, Controller, Notes, DLC, add-ons, trading cards,
  * screenshots, Workshop) in columns 5-6, under the achievements, the feed beside them
  */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="review"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="controller"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="mastersubincluded"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="dlc"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="additionalcontent"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="cards"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="screenshots"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"] {
+.e7kJUePEtDg- [data-se-sec="friends"],
+.e7kJUePEtDg- [data-se-sec="review"],
+.e7kJUePEtDg- [data-se-sec="controller"],
+.e7kJUePEtDg- [data-se-sec="notes"],
+.e7kJUePEtDg- [data-se-sec="mastersubincluded"],
+.e7kJUePEtDg- [data-se-sec="dlc"],
+.e7kJUePEtDg- [data-se-sec="additionalcontent"],
+.e7kJUePEtDg- [data-se-sec="cards"],
+.e7kJUePEtDg- [data-se-sec="screenshots"],
+.e7kJUePEtDg- [data-se-sec="workshop"] {
   grid-column: 5 / -1;
   /* Past the divider beside the feed (below), so the headings line up; the hairline over
      each runs the column's whole width, as the band's foot does */
@@ -489,16 +489,16 @@
  * last line, clear of the hairlines between cards (as the pairs' divider, below). The right half
  * of a pair draws the pair's own divider instead.
  */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"]::after,
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="review"]::after,
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="controller"]::after,
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"]::after,
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="mastersubincluded"]::after,
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="dlc"]::after,
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="additionalcontent"]::after,
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="cards"]::after,
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="screenshots"]::after,
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"]::after {
+.e7kJUePEtDg- [data-se-sec="friends"]::after,
+.e7kJUePEtDg- [data-se-sec="review"]::after,
+.e7kJUePEtDg- [data-se-sec="controller"]::after,
+.e7kJUePEtDg- [data-se-sec="notes"]::after,
+.e7kJUePEtDg- [data-se-sec="mastersubincluded"]::after,
+.e7kJUePEtDg- [data-se-sec="dlc"]::after,
+.e7kJUePEtDg- [data-se-sec="additionalcontent"]::after,
+.e7kJUePEtDg- [data-se-sec="cards"]::after,
+.e7kJUePEtDg- [data-se-sec="screenshots"]::after,
+.e7kJUePEtDg- [data-se-sec="workshop"]::after {
   content: "";
   position: absolute;
   top: var(--se-space-5);
@@ -509,8 +509,8 @@
   pointer-events: none;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"]:not([data-se-solo])::after,
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"]:not([data-se-solo])::after {
+.e7kJUePEtDg- [data-se-sec="notes"]:not([data-se-solo])::after,
+.e7kJUePEtDg- [data-se-sec="workshop"]:not([data-se-solo])::after {
   content: none;
 }
 
@@ -522,22 +522,22 @@
  * absolute, so it sizes nothing). One without its partner (data-se-solo) keeps the whole width.
  * !important margins: the grid's pieces take theirs !important (the :where() rule above).
  */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="controller"]:not([data-se-solo]),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="additionalcontent"]:not([data-se-solo]) {
+.e7kJUePEtDg- [data-se-sec="controller"]:not([data-se-solo]),
+.e7kJUePEtDg- [data-se-sec="additionalcontent"]:not([data-se-solo]) {
   grid-column: 5;
   margin-right: calc(-1 * var(--se-space-3)) !important;
   padding-right: var(--se-space-3);
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"]:not([data-se-solo]),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"]:not([data-se-solo]) {
+.e7kJUePEtDg- [data-se-sec="notes"]:not([data-se-solo]),
+.e7kJUePEtDg- [data-se-sec="workshop"]:not([data-se-solo]) {
   grid-column: 6;
   margin-left: calc(-1 * var(--se-space-3)) !important;
   padding-left: var(--se-space-3);
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"]:not([data-se-solo])::before,
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"]:not([data-se-solo])::before {
+.e7kJUePEtDg- [data-se-sec="notes"]:not([data-se-solo])::before,
+.e7kJUePEtDg- [data-se-sec="workshop"]:not([data-se-solo])::before {
   content: "";
   position: absolute;
   /* From the headings to the taller half's last line, clear of the hairlines above and below */
@@ -550,38 +550,38 @@
 }
 
 /* A card Steam renders empty on some games (layout.js): no blank band between two hairlines */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-blank]:not(#se-none) {
+.e7kJUePEtDg- [data-se-blank]:not(#se-none) {
   display: none !important; /* !important: the band's grid places (above) */
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="friends"] {
+.e7kJUePEtDg- [data-se-sec="friends"] {
   order: 13;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="review"] {
+.e7kJUePEtDg- [data-se-sec="review"] {
   order: 14;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="controller"] {
+.e7kJUePEtDg- [data-se-sec="controller"] {
   order: 15;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notes"] {
+.e7kJUePEtDg- [data-se-sec="notes"] {
   order: 16;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="mastersubincluded"] {
+.e7kJUePEtDg- [data-se-sec="mastersubincluded"] {
   order: 17;
 }
 
 /* Right column, full width */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="notice"] {
+.e7kJUePEtDg- [data-se-sec="notice"] {
   order: 19;
 }
 
 /* Steam's notes beside the info card (layout.js tags them notice): a shortcut's explanation, Steam
    Play's tool on Linux (CompatToolContainer, white-space: pre in Steam's rule), wrapped */
-._27RcNu8aXKBpYkHcNNrt-X > ._25oBZpa3dUcMw8QAsa2u67 > ._2jPMy2QZr8bWi6yrk5ZzHA > [data-se-sec="notice"] {
+.e7kJUePEtDg- > ._4kRDxEI2EMY- > ._1Xf7shL-iHY- > [data-se-sec="notice"] {
   white-space: normal;
   font-size: var(--se-fs-sm);
   line-height: 1.5;
@@ -589,18 +589,18 @@
 }
 
 /* Description */
-._27RcNu8aXKBpYkHcNNrt-X ._2AMl0koRXkR77BaY7Sa3Ie {
+.e7kJUePEtDg- .bmnzKJIt-5g- {
   order: 20;
 }
 
 /* FeaturesList: chips */
-._27RcNu8aXKBpYkHcNNrt-X .nkIX48cHLbjc0eaP5CNmM {
+.e7kJUePEtDg- .rwAR5Wjn4Ho- {
   order: 21;
 }
 
 /* The news carousel (news.js), on top of the feed: over Spotlights and the activity; it and the
    activity each past a hairline, as the side cards are (padding, inside the box: its span counts it) */
-._27RcNu8aXKBpYkHcNNrt-X > .se-news {
+.e7kJUePEtDg- > .se-news {
   order: 21;
   padding-top: var(--se-space-5);
   padding-bottom: var(--se-space-4); /* 32 px before the next, with the grid's 16: the side cards' */
@@ -608,21 +608,21 @@
 }
 
 /* Spotlights (spotlights.css styles the cards themselves) */
-._27RcNu8aXKBpYkHcNNrt-X ._11kuVRYZvWXn-3rBJ_6yL8 {
+.e7kJUePEtDg- .kfyQ13Ys17s- {
   order: 22;
   width: auto !important;
   padding: 0 !important;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X ._11kuVRYZvWXn-3rBJ_6yL8:empty {
+.e7kJUePEtDg- .kfyQ13Ys17s-:empty {
   display: none !important;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X ._11kuVRYZvWXn-3rBJ_6yL8 > div:last-child {
+.e7kJUePEtDg- .kfyQ13Ys17s- > div:last-child {
   margin-bottom: 0 !important;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"] {
+.e7kJUePEtDg- [data-se-sec="achievements"] {
   order: 24;
 }
 
@@ -631,15 +631,15 @@
  * marked data-se-ach-ready after 0.7 s, 4 while it's still asked for): Steam's plain card showed for a moment as the page built,
  * and on a return to the page, when Steam renders its insides anew. Its room is kept.
  */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"]:not([data-se-ach-ready], :has(.se-ach-banner)) {
+.e7kJUePEtDg- [data-se-sec="achievements"]:not([data-se-ach-ready], :has(.se-ach-banner)) {
   opacity: 0;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="activityrollup"] {
+.e7kJUePEtDg- [data-se-sec="activityrollup"] {
   order: 27;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="activity"] {
+.e7kJUePEtDg- [data-se-sec="activity"] {
   order: 29;
   padding-top: var(--se-space-5);
   padding-bottom: var(--se-space-4);
@@ -653,7 +653,7 @@
  * its hairline and heading (Steam's text) and puts the prompt first; the feed steps up under it
  * without its own
  */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="reviewask"]:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="reviewask"]:not(#se-none) {
   order: 28;
   display: flex;
   flex-direction: column;
@@ -662,17 +662,17 @@
 }
 
 /* First, without the 20 px Steam puts before every spotlight but the first (sp.css) */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="reviewask"] > [data-se-rv-slot]:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="reviewask"] > [data-se-rv-slot]:not(#se-none) {
   order: -1;
   margin-top: 0;
 }
 
 /* A spotlight that was first now follows the prompt: the room Steam gives the others */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="reviewask"][data-se-rv-prompt] > :first-child:not([data-se-rv-slot]) {
+.e7kJUePEtDg- [data-se-sec="reviewask"][data-se-rv-prompt] > :first-child:not([data-se-rv-slot]) {
   margin-top: var(--se-space-5);
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="reviewask"][data-se-heading]::before {
+.e7kJUePEtDg- [data-se-sec="reviewask"][data-se-heading]::before {
   content: attr(data-se-heading);
   order: -2;
   display: block;
@@ -684,65 +684,65 @@
   color: var(--se-text-dim);
 }
 
-._27RcNu8aXKBpYkHcNNrt-X[data-se-rv-ask] [data-se-sec="activity"]:not(#se-none) {
+.e7kJUePEtDg-[data-se-rv-ask] [data-se-sec="activity"]:not(#se-none) {
   padding-top: 0;
   box-shadow: none;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X[data-se-rv-ask] [data-se-sec="activity"] ._1Q2q_tQ9_Eq8YdEHNAHS3F:not(#se-none) {
+.e7kJUePEtDg-[data-se-rv-ask] [data-se-sec="activity"] .dAbleiHmMlo-:not(#se-none) {
   display: none !important; /* !important: the heading's display: block !important (cards.css) */
 }
 
 /* Under the heading, as the post box is: no room of its own above it (overview.css --se-rv-pad) */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="reviewask"] ._3LE-6w1ItIAB4CKJFCa3Od:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="reviewask"] .uSPWpZWGB-M-:not(#se-none) {
   --se-rv-pad: 0px;
 }
 
 /* DLC, add-ons, cards, screenshots and Workshop, under Notes */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="dlc"] {
+.e7kJUePEtDg- [data-se-sec="dlc"] {
   order: 18;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="additionalcontent"],
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="workshop"] {
+.e7kJUePEtDg- [data-se-sec="additionalcontent"],
+.e7kJUePEtDg- [data-se-sec="workshop"] {
   order: 19;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="cards"] {
+.e7kJUePEtDg- [data-se-sec="cards"] {
   order: 20;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="screenshots"] {
+.e7kJUePEtDg- [data-se-sec="screenshots"] {
   order: 21;
 }
 
-._1sZgBDTw5NH-yuVDZK1SUU ._3yTl3RiWfo-Itg-xp967wP {
+._55I3oyLe33U- .zt9a8XZk-Pw- {
   /* ActivityFeedContainer: Steam caps it at 66% */
   width: 100% !important;
   max-width: 100% !important;
   margin-bottom: 0 !important;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec] > ._2r4TK4BAuU-J4FuF_O7v_5 {
+.e7kJUePEtDg- [data-se-sec] > .pPDrGEY0Zu4- {
   margin: 0 !important;
 }
 
 /* The feed and its summary are not boxed: open on the page, like the band */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="activity"] > ._2r4TK4BAuU-J4FuF_O7v_5 > ._31ptFGGMZrSQc5BCX1e5lm:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="activityrollup"] > ._2r4TK4BAuU-J4FuF_O7v_5 > ._31ptFGGMZrSQc5BCX1e5lm:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="activity"] > .pPDrGEY0Zu4- > .EbDIB4Z1fD4-:not(#se-none),
+.e7kJUePEtDg- [data-se-sec="activityrollup"] > .pPDrGEY0Zu4- > .EbDIB4Z1fD4-:not(#se-none) {
   background: none !important;
   box-shadow: none !important;
   border-radius: 0 !important;
   overflow: visible;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="activity"] > ._2r4TK4BAuU-J4FuF_O7v_5 > ._31ptFGGMZrSQc5BCX1e5lm > ._5uvIN6jXDXzzck59F-nhv:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="activityrollup"] > ._2r4TK4BAuU-J4FuF_O7v_5 > ._31ptFGGMZrSQc5BCX1e5lm > ._5uvIN6jXDXzzck59F-nhv:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="activity"] > .pPDrGEY0Zu4- > .EbDIB4Z1fD4- > ._7Ul8rpgfZss-:not(#se-none),
+.e7kJUePEtDg- [data-se-sec="activityrollup"] > .pPDrGEY0Zu4- > .EbDIB4Z1fD4- > ._7Ul8rpgfZss-:not(#se-none) {
   padding: 0 !important;
 }
 
 /* The game info pieces, now on the page itself */
-._27RcNu8aXKBpYkHcNNrt-X ._1Id6ZFEUVa5PKEMIvSg4nE:not(#se-none) {
+.e7kJUePEtDg- .l7lg4qCRHE8-:not(#se-none) {
   /* Portrait: the cover */
   z-index: auto !important;
   width: auto !important;
@@ -758,8 +758,8 @@
  * No padding: Steam's box keeps its 2:3 shape with padding-top: 150%, which on top of the full
  * height made it twice the cover's height and the art, cropped to the cover, twice as large.
  */
-._27RcNu8aXKBpYkHcNNrt-X ._1Id6ZFEUVa5PKEMIvSg4nE ._3JzkHhrsBKThuVrwsu3Q7T:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X ._1Id6ZFEUVa5PKEMIvSg4nE ._3JzkHhrsBKThuVrwsu3Q7T img:not(#se-none) {
+.e7kJUePEtDg- .l7lg4qCRHE8- .W9n6qGCoZlE-:not(#se-none),
+.e7kJUePEtDg- .l7lg4qCRHE8- .W9n6qGCoZlE- img:not(#se-none) {
   display: block;
   width: 100% !important;
   height: 100% !important;
@@ -770,12 +770,12 @@
 }
 
 /* ZoomInButton: the cover is always shown large, so native zoom is not needed */
-._27RcNu8aXKBpYkHcNNrt-X ._1Id6ZFEUVa5PKEMIvSg4nE ._2mMT5wI35EZKZ_XeO7BfPu {
+.e7kJUePEtDg- .l7lg4qCRHE8- .FzV4c9KiF74- {
   display: none !important;
 }
 
 /* Stats: Developer · Publisher · Franchise · Released, one line */
-._27RcNu8aXKBpYkHcNNrt-X ._3cntzF30xAuwn1ARWJjvCb:not(#se-none) {
+.e7kJUePEtDg- .jzBHd10XbDk-:not(#se-none) {
   display: flex !important;
   /* Four long facts (two developers, a franchise) are wider than the column: the last ones go to a
      second line, never cut off at the edge */
@@ -788,14 +788,14 @@
   padding: 0 !important;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X ._3cntzF30xAuwn1ARWJjvCb > * {
+.e7kJUePEtDg- .jzBHd10XbDk- > * {
   flex: none;
   min-width: 0;
   max-width: 100%;
 }
 
 /* Description: five lines, the rest a click away on the Store */
-._27RcNu8aXKBpYkHcNNrt-X ._2AMl0koRXkR77BaY7Sa3Ie ._3GkV1NVDKuXYTLyRt2Uirz:not(#se-none) {
+.e7kJUePEtDg- .bmnzKJIt-5g- .xftA50eui60-:not(#se-none) {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 5;
@@ -807,7 +807,7 @@
 
 /* Narrow windows: tighter page edges (the left column shrinks on its own) */
 @media (max-width: 1180px) {
-  ._27RcNu8aXKBpYkHcNNrt-X {
+  .e7kJUePEtDg- {
     padding: 0 var(--se-space-4) var(--se-space-6) !important;
     column-gap: var(--se-space-4);
   }

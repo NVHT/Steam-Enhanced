@@ -35,8 +35,8 @@
 }
 
 /* Steam's separators go: the theme's dividers place themselves. !important: dialogs.css's separator rule. */
-[data-se-lib-menu] .WUOrULWKkGLl3ZUQdDXg8,
-[data-se-lib-menu] .IjIBR_wDDi2N77Oz4KAT4,
+[data-se-lib-menu] ._1PjdoSdI-Ds-,
+[data-se-lib-menu] .TeCmREWVgIQ-,
 [data-se-lib-menu] hr:not(.se-none) {
   display: none !important;
 }
@@ -254,7 +254,7 @@
   color: var(--se-danger) !important;
 }
 
-:root [data-se-lib-menu] [data-se-gm-danger]:is(:hover, :focus-visible, ._18z-3vkWndCBO5WJgFldRK, .gpfocus):not(#se-none) {
+:root [data-se-lib-menu] [data-se-gm-danger]:is(:hover, :focus-visible, ._1Zkw8Hwe0PE-, .gpfocus):not(#se-none) {
   background: var(--se-danger-surface) !important;
   color: var(--se-danger-text) !important;
 }
@@ -406,7 +406,7 @@
   color: var(--se-text-strong) !important;
 }
 
-:root [data-se-lib-menu] [data-se-gm-action]:is(:hover, :focus-visible, ._18z-3vkWndCBO5WJgFldRK, .gpfocus):not(#se-none) {
+:root [data-se-lib-menu] [data-se-gm-action]:is(:hover, :focus-visible, ._1Zkw8Hwe0PE-, .gpfocus):not(#se-none) {
   background: var(--se-gm-tint-hover, var(--se-selected)) !important;
 }
 

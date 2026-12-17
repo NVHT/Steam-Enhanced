@@ -226,22 +226,22 @@
 
 /*
  * A row Steam disables with a reason (Find Games to Play Together: sp.js
- * ChatroomContextMenuDisableableItem _2BbdeQcdqy7ATc2431QNtL, its DisabledDescriptor
- * _3TXSuIQPqQndes4gH_DrSc): in a theme menu the reason is the row's hint (group-menus.js), so
+ * ChatroomContextMenuDisableableItem NLDOMjr3slo-, its DisabledDescriptor
+ * vAORquvv0KI-): in a theme menu the reason is the row's hint (group-menus.js), so
  * Steam's copy goes; in Steam's own chat menus (a voice channel's) it sits on its own line
  * under the name instead of running on from it
  */
-[data-se-gm] ._3TXSuIQPqQndes4gH_DrSc {
+[data-se-gm] .vAORquvv0KI- {
   display: none !important;
 }
 
-.contextMenuItem._2BbdeQcdqy7ATc2431QNtL {
+.contextMenuItem.NLDOMjr3slo- {
   flex-direction: column !important;
   align-items: flex-start !important;
   justify-content: center !important;
 }
 
-.contextMenuItem._2BbdeQcdqy7ATc2431QNtL ._3TXSuIQPqQndes4gH_DrSc {
+.contextMenuItem.NLDOMjr3slo- .vAORquvv0KI- {
   display: block;
   margin-top: var(--se-space-half);
   font: var(--se-type-small);

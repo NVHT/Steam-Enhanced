@@ -222,7 +222,7 @@
 }
 
 /* Notifications: Toast / Sound columns. */
-.CFTLX2wIKOK3hNV-fS7_V ._2zGUtyw-lRSsEUPY1qaqf7 {
+.rLxoT9L8pa8- .-gX48zI5kYw- {
   /* NotificationSectionHeader */
   display: flex !important;
   align-items: flex-end !important;
@@ -231,12 +231,12 @@
   padding: 0 var(--se-space-4) 0 var(--se-space-1) !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V ._2zGUtyw-lRSsEUPY1qaqf7 [data-se-sec]:not(#se-none) {
+.rLxoT9L8pa8- .-gX48zI5kYw- [data-se-sec]:not(#se-none) {
   margin: 0 !important;
   padding: 0 !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V ._27r3CjIYhU20TsukVgm25C {
+.rLxoT9L8pa8- .ax09xz49Grs- {
   display: grid !important;
   grid-template-columns: 104px 104px; /* wide enough for the uppercase "Play Sound" heading */
   justify-items: center;
@@ -246,11 +246,11 @@
 }
 
 /* Toggles */
-.CFTLX2wIKOK3hNV-fS7_V ._27r3CjIYhU20TsukVgm25C > * {
+.rLxoT9L8pa8- .ax09xz49Grs- > * {
   margin: 0 !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V ._2zGUtyw-lRSsEUPY1qaqf7 ._27r3CjIYhU20TsukVgm25C > * {
+.rLxoT9L8pa8- .-gX48zI5kYw- .ax09xz49Grs- > * {
   white-space: nowrap;
   padding: 0 !important;
   font: var(--se-label-font) !important;

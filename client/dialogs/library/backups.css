@@ -16,31 +16,31 @@
  * Restore: the same card, then "BACKUPS FOUND" and a chip per game in place of Steam's sentence.
  * Icons stay neutral; only the failure text takes a tone.
  *
- * BackupAppsDialog YmQ9vcw08n7STkTEQLiYW, BackupAppsContent cBVQzUqhygc4rrsrAVaAf,
- * BackupAppInput _3h_6VENNNeSv1LxRpIP263, BackupAppsBrowse v71Rz05Rte4GxZMKzvwAO,
- * BackupAppsIndicator _24O5i9aa5PKJmbP0tL_Jbf, BackupAppsBar _1cpd2EVhu3enwXF7ZaEIuE,
- * ResultMessage _1MhH8GEfbC2CockG6DE_4, Checkmark AdaZjNmjZyFjebARyeD3d,
- * Exclamation Mtfia7HxpGXdeOeMWobSm, DialogBodyText _2Nmi6ONpGvLOgRE87Ky2MA,
- * Error _3WuW55JICXrYcPUy-vqMIL, Success n7a6ADEuosAef3zl_uaWA, ExtraPadding _3XJVQHmJH6TijvWtED4ula.
+ * BackupAppsDialog BQSWptemN2U-, BackupAppsContent GBM78ZNuFp4-,
+ * BackupAppInput igX44nl-X7c-, BackupAppsBrowse HXV-uhugnwM-,
+ * BackupAppsIndicator BmN8engmzAU-, BackupAppsBar kZ9pCeuJ5PA-,
+ * ResultMessage nmuyvMLGeOc-, Checkmark _3hr51zOGMq0-,
+ * Exclamation _7jTfwl6w3FQ-, DialogBodyText jCSQoDIvbNc-,
+ * Error PIolx8vqzg8-, Success V2FXTuZyCOk-, ExtraPadding JhHeMsTk29I-.
  */
 
 /* ---------- Text ---------- */
 
 /* "Choose a directory to create the backup files:" as the card's label */
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup="backup"] ._2Nmi6ONpGvLOgRE87Ky2MA:has(+ .cBVQzUqhygc4rrsrAVaAf):not(#se-none) {
+.BQSWptemN2U-[data-se-backup="backup"] .jCSQoDIvbNc-:has(+ .GBM78ZNuFp4-):not(#se-none) {
   padding: 0 0 var(--se-space-2) !important;
   font: 500 var(--se-fs-base)/1.4 var(--se-font) !important;
   color: var(--se-text-muted) !important;
 }
 
 /* Once it's working, the folder line below says where, so the "Choose a directory" prompt goes */
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup="backup"]:not([data-se-backup-step="choose"]) ._2Nmi6ONpGvLOgRE87Ky2MA:only-child:not(#se-none) {
+.BQSWptemN2U-[data-se-backup="backup"]:not([data-se-backup-step="choose"]) .jCSQoDIvbNc-:only-child:not(#se-none) {
   display: none !important;
 }
 
 /* ---------- Folder card ---------- */
 
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup] .cBVQzUqhygc4rrsrAVaAf:not(#se-none) {
+.BQSWptemN2U-[data-se-backup] .GBM78ZNuFp4-:not(#se-none) {
   display: flex;
   align-items: center;
   gap: var(--se-space-3);
@@ -54,16 +54,16 @@
   transition: background-color var(--se-dur) var(--se-ease), box-shadow var(--se-dur) var(--se-ease);
 }
 
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup] .cBVQzUqhygc4rrsrAVaAf:not(#se-none):hover {
+.BQSWptemN2U-[data-se-backup] .GBM78ZNuFp4-:not(#se-none):hover {
   box-shadow: var(--se-edge-lift);
 }
 
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup] .cBVQzUqhygc4rrsrAVaAf:not(#se-none):has(button:focus-visible) {
+.BQSWptemN2U-[data-se-backup] .GBM78ZNuFp4-:not(#se-none):has(button:focus-visible) {
   box-shadow: var(--se-search-edge-focus);
 }
 
 /* The read-only field stays mounted (Steam's value) but the card face shows the path */
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup] .cBVQzUqhygc4rrsrAVaAf ._3h_6VENNNeSv1LxRpIP263:not(#se-none) {
+.BQSWptemN2U-[data-se-backup] .GBM78ZNuFp4- .igX44nl-X7c-:not(#se-none) {
   display: none !important;
 }
 
@@ -83,8 +83,8 @@
   transition: color var(--se-dur) var(--se-ease);
 }
 
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup-picked] .se-bk-face > svg,
-.cBVQzUqhygc4rrsrAVaAf:hover .se-bk-face > svg {
+.BQSWptemN2U-[data-se-backup-picked] .se-bk-face > svg,
+.GBM78ZNuFp4-:hover .se-bk-face > svg {
   color: var(--se-text-dim);
 }
 
@@ -107,7 +107,7 @@
   color: var(--se-text-strong);
 }
 
-.YmQ9vcw08n7STkTEQLiYW:not([data-se-backup-picked]) .se-bk-title {
+.BQSWptemN2U-:not([data-se-backup-picked]) .se-bk-title {
   color: var(--se-text-dim);
 }
 
@@ -116,7 +116,7 @@
   color: var(--se-text-faint);
 }
 
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup] button.v71Rz05Rte4GxZMKzvwAO:not(#se-none) {
+.BQSWptemN2U-[data-se-backup] button.HXV-uhugnwM-:not(#se-none) {
   flex: 0 0 auto;
   width: auto;
   min-width: 108px;
@@ -126,12 +126,12 @@
 
 /* ---------- Backup: the folder while it works, as a read-only line ---------- */
 
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup="backup"]:not([data-se-backup-step="choose"]) ._3h_6VENNNeSv1LxRpIP263:not(#se-none) {
+.BQSWptemN2U-[data-se-backup="backup"]:not([data-se-backup-step="choose"]) .igX44nl-X7c-:not(#se-none) {
   position: relative;
   margin: 0 0 var(--se-space-1);
 }
 
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup="backup"]:not([data-se-backup-step="choose"]) ._3h_6VENNNeSv1LxRpIP263::before {
+.BQSWptemN2U-[data-se-backup="backup"]:not([data-se-backup-step="choose"]) .igX44nl-X7c-::before {
   content: '';
   position: absolute;
   inset-inline-start: 14px;
@@ -145,7 +145,7 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z' fill='black' fill-opacity='.32' stroke='none'/%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup="backup"]:not([data-se-backup-step="choose"]) ._3h_6VENNNeSv1LxRpIP263 .DialogTextInputBase:not(#se-none) {
+.BQSWptemN2U-[data-se-backup="backup"]:not([data-se-backup-step="choose"]) .igX44nl-X7c- .DialogTextInputBase:not(#se-none) {
   padding-inline-start: var(--se-space-7) !important;
   background: var(--se-white-04) !important;
   box-shadow: none !important;
@@ -155,13 +155,13 @@
 
 /* ---------- Backup: progress ---------- */
 
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup-step="progress"] ._2Nmi6ONpGvLOgRE87Ky2MA:has(._24O5i9aa5PKJmbP0tL_Jbf):not(#se-none) {
+.BQSWptemN2U-[data-se-backup-step="progress"] .jCSQoDIvbNc-:has(.BmN8engmzAU-):not(#se-none) {
   padding: var(--se-space-3) 0 0 !important;
   font: 500 var(--se-fs-md)/1.4 var(--se-font) !important;
   color: var(--se-text) !important;
 }
 
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup] ._24O5i9aa5PKJmbP0tL_Jbf:not(#se-none) {
+.BQSWptemN2U-[data-se-backup] .BmN8engmzAU-:not(#se-none) {
   min-height: 0;
   height: 8px;
   margin: var(--se-space-3) 0 0;
@@ -169,7 +169,7 @@
   background: var(--se-white-10);
 }
 
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup] ._1cpd2EVhu3enwXF7ZaEIuE:not(#se-none) {
+.BQSWptemN2U-[data-se-backup] .kZ9pCeuJ5PA-:not(#se-none) {
   border-radius: inherit;
   background: var(--se-accent);
 }
@@ -195,7 +195,7 @@
 
 /* ---------- Backup: result ---------- */
 
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup] ._1MhH8GEfbC2CockG6DE_4:not(#se-none) {
+.BQSWptemN2U-[data-se-backup] .nmuyvMLGeOc-:not(#se-none) {
   align-items: center;
   gap: var(--se-space-3);
   margin-top: var(--se-space-1);
@@ -207,12 +207,12 @@
   color: var(--se-text) !important;
 }
 
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup] ._1MhH8GEfbC2CockG6DE_4._3WuW55JICXrYcPUy-vqMIL:not(#se-none) {
+.BQSWptemN2U-[data-se-backup] .nmuyvMLGeOc-.PIolx8vqzg8-:not(#se-none) {
   color: var(--se-danger-text) !important;
 }
 
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup] ._1MhH8GEfbC2CockG6DE_4 .AdaZjNmjZyFjebARyeD3d:not(#se-none),
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup] ._1MhH8GEfbC2CockG6DE_4 .Mtfia7HxpGXdeOeMWobSm:not(#se-none) {
+.BQSWptemN2U-[data-se-backup] .nmuyvMLGeOc- ._3hr51zOGMq0-:not(#se-none),
+.BQSWptemN2U-[data-se-backup] .nmuyvMLGeOc- ._7jTfwl6w3FQ-:not(#se-none) {
   flex: 0 0 auto;
   width: 20px;
   height: 20px;
@@ -223,7 +223,7 @@
 /* ---------- Games ---------- */
 
 /* Restore: Steam's run-on sentence gives way to the chips */
-.YmQ9vcw08n7STkTEQLiYW[data-se-backup="restore"][data-se-backup-step="found"] ._3XJVQHmJH6TijvWtED4ula:not(#se-none) {
+.BQSWptemN2U-[data-se-backup="restore"][data-se-backup-step="found"] .JhHeMsTk29I-:not(#se-none) {
   display: none !important;
 }
 
@@ -297,8 +297,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .YmQ9vcw08n7STkTEQLiYW[data-se-backup] .cBVQzUqhygc4rrsrAVaAf,
-  .YmQ9vcw08n7STkTEQLiYW[data-se-backup] ._1cpd2EVhu3enwXF7ZaEIuE,
+  .BQSWptemN2U-[data-se-backup] .GBM78ZNuFp4-,
+  .BQSWptemN2U-[data-se-backup] .kZ9pCeuJ5PA-,
   .se-bk-face > svg {
     transition: none !important;
   }

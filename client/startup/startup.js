@@ -212,11 +212,12 @@
   const removeBackgroundLayer = () => {
     bgLayer?.remove();
     bgLayer = null;
-    if (bgLayerHost) SE.unmark(bgLayerHost, 'data-se-startup-host');
     bgLayerHost = null;
     bgLayerKind = '';
   };
 
+  // Steam's wall is an <img> beside the form (startup.css hides it): the layer goes right after
+  // it, in the same positioned wrapper, under the form.
   const mountBackgroundLayer = (kind) => {
     const host = document.querySelector(`.${CLS.animatedBg}`);
     if (kind === 'steam' || !host) {
@@ -237,10 +238,9 @@
       bgLayer.innerHTML = sparksMarkup();
       window.__seClient.sparks.pictures().forEach((picture, i) => bgLayer.style.setProperty(`--se-spark-${i}`, picture));
     }
-    host.append(bgLayer);
+    host.after(bgLayer);
     bgLayerHost = host;
     bgLayerKind = kind;
-    SE.mark(host, 'data-se-startup-host');
   };
 
   // Tag sign-in form elements structurally so sign-in.css remains resilient to hash changes.

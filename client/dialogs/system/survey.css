@@ -14,8 +14,8 @@
  * title's look are the shared ones (dialogs-rebuilt.css); the sections' rows keep System Information's
  * look (utility/library-tools.css).
  * Steam's classes (sp.js, the hardware survey module): HardwareSurveyDialog
- * ._3v2Gg_GCpLHpHQDLFQ7cvI, Prompt ._2TaU1qJcGZu77jX5M0E6V4, HardwareSurveySections
- * ._3f3VJUtyLXUf_JDFE-BaQ6.
+ * ._3KT-hD-zy4Y-, Prompt .EMiySXP6K2M-, HardwareSurveySections
+ * .E-VnYMf44ys-.
  */
 
 [data-se-survey]:not(#se-none) {
@@ -86,7 +86,7 @@
 }
 
 /* Steam's question, as the step's last line before the buttons */
-[data-se-survey="ask"] ._2TaU1qJcGZu77jX5M0E6V4:not(#se-none) {
+[data-se-survey="ask"] .EMiySXP6K2M-:not(#se-none) {
   margin: var(--se-space-1) 0 0;
   color: var(--se-text-strong);
   font: 700 var(--se-fs-md) / 1.4 var(--se-font);
@@ -177,12 +177,12 @@
   color: var(--se-text-strong);
 }
 
-[data-se-survey="review"] ._3f3VJUtyLXUf_JDFE-BaQ6:not(#se-none) {
+[data-se-survey="review"] .E-VnYMf44ys-:not(#se-none) {
   order: 3;
   height: 220px;
   margin: 0;
 }
 
-[data-se-survey="review"]:not([data-se-survey-open]) ._3f3VJUtyLXUf_JDFE-BaQ6:not(#se-none) {
+[data-se-survey="review"]:not([data-se-survey-open]) .E-VnYMf44ys-:not(#se-none) {
   display: none;
 }

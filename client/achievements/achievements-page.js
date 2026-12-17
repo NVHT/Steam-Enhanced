@@ -18,12 +18,12 @@
   const { TIERS, tierOf, fmtPct, fx } = SE.rarity;
   window.__seAchievementsPage?.destroy();
 
-  const PAGE = '.gioyPMOZttYFcnmgLnsWf'; // AchievementsPageContainer
+  const PAGE = '.VYkhSm5FPfE-'; // AchievementsPageContainer
   const ICON = `${PAGE} .${C.HiddenLabel_AchievementIconWrapper}`;
-  const ROW = '.ZjLfk-YYYg2BeAX0wJt3k'; // AchievementRow
-  const RATE = '.duFFD6JnLWyjjpuQrgjmq'; // GlobalProgressSection
-  const SUMMARY = `${PAGE} ._2Cap9kDsIiQhd0jROKcZh1`; // SummaryHeading
-  const COUNT = '._2d9vai7rjfYszJbUlShoM6'; // UnlockedCount
+  const ROW = '.FG2fskqwjdY-'; // AchievementRow
+  const RATE = '._8bMU-c7g7HI-'; // GlobalProgressSection
+  const SUMMARY = `${PAGE} .F0eRwJLT4Nw-`; // SummaryHeading
+  const COUNT = '.oc7J2Zzuqyc-'; // UnlockedCount
   const FX = 'se-ach-fx';
   const OWN = 'se-achp-tiers'; // the summary's pills
   const run = {}; // this run's: a list arriving after destroy() or a re-run paints nothing
@@ -107,7 +107,7 @@
 
   // The wide cover in place of Steam's portrait one (its ArtworkLink _2fgRWeq…)
   function cover(appid) {
-    const link = document.querySelector(`${PAGE} ._2fgRWeqCxu3KBguIv00_qq`);
+    const link = document.querySelector(`${PAGE} .VOVyhMzD2JI-`);
     if (!link || link.__seCover === appid) return;
     const urls = SE.headerURLs(appid);
     if (!urls.length) return;
@@ -184,7 +184,7 @@
   // ControlBox _2gL71Yq…) as a chip after playtime (PlaytimeItems _3qW-w_8…). Steam's line (its
   // count, then a link opening the friends who play) is hidden; the chip copies its words in a
   // playtime chip's text classes, and a click on it is passed to Steam's link.
-  const CONTROL = '._2gL71Yq-HzVI9oOGyWu3jH';
+  const CONTROL = '.SPBgilcrPoU-';
   let moved = null; // Steam's line, hidden
 
   // The outermost box around the words that holds no control
@@ -197,7 +197,7 @@
 
   function friends() {
     const box = document.querySelector(CMP_BOX);
-    const items = document.querySelector(`${PAGE} ._3qW-w_839W6G9A6h4vA3p1`);
+    const items = document.querySelector(`${PAGE} .w0K741OLJWs-`);
     let chip = items?.querySelector(':scope > .se-achp-friends');
     const line = box && lineIn(box);
     if (!items || !line) {
@@ -226,7 +226,7 @@
     const words = chip.firstChild;
     // A playtime chip's words (not its separator _2v8lnOh…, hidden here, which a chip also holds)
     const like = [...items.querySelectorAll(':scope > div:not(.se-achp-friends) *')].find((node) =>
-      !node.firstElementChild && node.textContent.trim() && !node.closest('._2v8lnOhHPKk5DrlAD0yAwc'));
+      !node.firstElementChild && node.textContent.trim() && !node.closest('.vNNhEahPBA0-'));
     if (like && words.className !== like.className) words.className = like.className;
     // Word by word: the count and the link are apart, with no space between them in the text
     const text = [...line.querySelectorAll('*')]
@@ -244,8 +244,8 @@
    */
   function comparing() {
     const box = document.querySelector(`${PAGE} .${CMP_OPEN}`);
-    for (const track of box?.querySelectorAll('._1i6AhxSEgz1FAUyiEt1Xsk') || []) {
-      if (!track.querySelector(':scope > ._3WOeX9PHv29FSw4EKlG77h')) continue;
+    for (const track of box?.querySelectorAll('.GHgOdVtfrgI-') || []) {
+      if (!track.querySelector(':scope > .tfw018uk03s-')) continue;
       const frs = (track.getAttribute('style') || '').match(/[\d.]+fr/g);
       SE.attr(track, 'data-se-done', frs && parseFloat(frs[frs.length - 1]) === 0 ? '' : null);
     }
@@ -257,7 +257,7 @@
    * state, a Set of group ids in the hook right after a Map of folded groups (its useState pair, sp.js):
    * emptied, the summary comes back.
    */
-  const HIDDEN = `${PAGE} ._1k0JDUgLJn2C81slOn9tE`;
+  const HIDDEN = `${PAGE} .E8sd2-owKfI-`;
   const TABLE = `${PAGE} .${C.AchievementsTable}`;
   const kind = (v) => Object.prototype.toString.call(v);
   const setHook = (f) => {
@@ -313,10 +313,10 @@
    * _3WOeX9P…). The box's child it leaves (the count's row, its count hidden: friends()) collapses
    * and the line under it (an empty leaf) goes (data-se-cmp-gone).
    */
-  const CMP_BOX = `${PAGE} ._3yQg8ImDrqj78xIoWem3m5, ${PAGE} ._2lSMTrlRCO3dEI-pM3uZt6`;
-  const CMP_OPEN = '_2lSMTrlRCO3dEI-pM3uZt6';
-  const CMP_TRIGGER = '._2gL71Yq-HzVI9oOGyWu3jH.xqG5GdDEeYauX2ots2DLl';
-  const FILTER = `${PAGE} ._2gL71Yq-HzVI9oOGyWu3jH[role="combobox"]:not(.xqG5GdDEeYauX2ots2DLl)`;
+  const CMP_BOX = `${PAGE} .K09F10Jw1wQ-, ${PAGE} .XvHzuKj2nq8-`;
+  const CMP_OPEN = 'XvHzuKj2nq8-';
+  const CMP_TRIGGER = '.SPBgilcrPoU-.xqG5GdDEeYauX2ots2DLl';
+  const FILTER = `${PAGE} .SPBgilcrPoU-[role="combobox"]:not(.xqG5GdDEeYauX2ots2DLl)`;
   const cmp = { row: null, group: null, trigger: null, filter: null, kids: 0, x: 0, y: 0, room: 0, frame: 0, gone: [] };
   // Placed from the observer itself: it runs after the frame's layout, so its reads cost nothing
   // (from a frame callback they paid Steam's pending layout, ~20–45 ms each on this page)
@@ -345,7 +345,7 @@
     let row = box?.parentElement;
     if (trigger && box.classList.contains(CMP_OPEN)) {
       row = trigger;
-      while (row.parentElement !== box && !row.parentElement.querySelector('._3WOeX9PHv29FSw4EKlG77h')) row = row.parentElement;
+      while (row.parentElement !== box && !row.parentElement.querySelector('.tfw018uk03s-')) row = row.parentElement;
     }
     if (!trigger || !group || !row?.parentElement) {
       if (cmp.row) untuckCompare();

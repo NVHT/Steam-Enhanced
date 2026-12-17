@@ -67,12 +67,12 @@ html[data-se-backdrop] body.se-header-actions-ready::before {
   background: none;
 }
 
-html[data-se-backdrop] body.se-header-actions-ready ._3Z7VQ1IMk4E3HsHvrkLNgo {
+html[data-se-backdrop] body.se-header-actions-ready .d6lC1DgobB8- {
   background: none !important;
 }
 
 /* Steam's half-pixel line over a game's page (AppDetailsMain): clear, so the page keeps its place */
-html[data-se-backdrop] ._2Nq6ov7A1hGcHXVOXNt_OE {
+html[data-se-backdrop] .Ts7QPz3pNsA- {
   border-top-color: transparent;
 }
 
@@ -84,7 +84,7 @@ html[data-se-backdrop] .se-title-search {
 
 /* The game list (GameListHomeAndSearch Container, the whole column). !important:
    sidebar-icons.css's own */
-html[data-se-backdrop] ._3x1HklzyDs4TEjACrRO2tB {
+html[data-se-backdrop] .jsz9DAW75D8- {
   background: none !important;
 }
 
@@ -109,16 +109,16 @@ html[data-se-backdrop] .se-fd-steam .friendlist:not(.GamepadMode) {
 }
 
 /* Rows pointed at, and selected in the game's accent */
-html[data-se-backdrop] ._3x1HklzyDs4TEjACrRO2tB,
+html[data-se-backdrop] .jsz9DAW75D8-,
 html[data-se-backdrop] .se-fd-steam .friendlist:not(.GamepadMode) {
   --se-hover: var(--se-white-07);
   --se-selected: color-mix(in srgb, var(--se-color-accent, #7cc4ff) 14%, transparent);
 }
 
 /* The frame's painted corners (nav-rail.css) and the hero's (layout.css) would show solid */
-html[data-se-backdrop] body.se-header-actions-ready ._1rDh5rXSFZJOqCa4UpnI4z::before,
-html[data-se-backdrop] body.se-header-actions-ready ._1rDh5rXSFZJOqCa4UpnI4z::after,
-html[data-se-backdrop] ._2gZXhRmKUk68pA28-5ZmGQ::before {
+html[data-se-backdrop] body.se-header-actions-ready .XE0-5ReyAJc-::before,
+html[data-se-backdrop] body.se-header-actions-ready .XE0-5ReyAJc-::after,
+html[data-se-backdrop] .tBc3IiNaaho-::before {
   content: none;
 }
 
@@ -126,11 +126,11 @@ html[data-se-backdrop] ._2gZXhRmKUk68pA28-5ZmGQ::before {
  * The page: its pane (MainPanel) square, not clipped round (nav-rail.css), and nothing on the pages'
  * holder (AppDetailsTransitionGroup)
  */
-html[data-se-backdrop] body.se-header-actions-ready ._3xRRJfD2xy95i9NhJxLTp0 > ._3BFcmjAaMyP6GTPwc0VyWi {
+html[data-se-backdrop] body.se-header-actions-ready .vkanknXlxnc- > .OnJ8dHEJeWk- {
   clip-path: none;
 }
 
-html[data-se-backdrop] ._2Dd4T78PcCTUVgOtDGFY5j:not(.se-none) {
+html[data-se-backdrop] ._5vCM-W9orgY-:not(.se-none) {
   background: none;
 }
 
@@ -138,7 +138,7 @@ html[data-se-backdrop] ._2Dd4T78PcCTUVgOtDGFY5j:not(.se-none) {
  * The hero art: layout.css's fade to its foot, and one to the top and each side too. Three masks,
  * each cutting the last.
  */
-html[data-se-backdrop] ._2gZXhRmKUk68pA28-5ZmGQ .QlR9EFwTdUNm_J5vx54_Z > img.HNbe3eZf6H7dtJ042x1vM {
+html[data-se-backdrop] .tBc3IiNaaho- ._1SO3fzpXZMg- > img.oAbYPcN6xMk- {
   --se-bd-foot: linear-gradient(#000 34%, rgb(0 0 0 / .86) 46%, rgb(0 0 0 / .66) 57%, rgb(0 0 0 / .45) 67%, rgb(0 0 0 / .27) 76%, rgb(0 0 0 / .13) 84%, rgb(0 0 0 / .05) 91%, rgb(0 0 0 / .01) 96%, transparent);
   --se-bd-sides: linear-gradient(90deg, transparent, rgb(0 0 0 / .1) .15%, rgb(0 0 0 / .5) .45%, rgb(0 0 0 / .9) .8%, #000 1%, #000 99%, rgb(0 0 0 / .9) 99.2%, rgb(0 0 0 / .5) 99.55%, rgb(0 0 0 / .1) 99.85%, transparent);
   --se-bd-top: linear-gradient(transparent, rgb(0 0 0 / .1) 2%, rgb(0 0 0 / .5) 7%, rgb(0 0 0 / .9) 12%, #000 16%);
@@ -152,18 +152,18 @@ html[data-se-backdrop] .se-gp-hero {
 }
 
 /* The compact bar, over the page as it scrolls: frosted, no slab. !important: layout.css's own */
-html[data-se-backdrop] ._2L3s2nzh7yCnNESfI5_dN1._39RheXihcN6H2k2muQTjkI ._3fLo166MlaNqP8r8tTyRz {
+html[data-se-backdrop] ._6Skb7ujdQCY-.Lh7dHPO6x9M- .nXL8r1X8zLo- {
   background: color-mix(in srgb, var(--se-bg-ink) 40%, transparent) !important;
   backdrop-filter: var(--se-blur-bar);
   box-shadow: none !important;
 }
 
 /* The page itself clear (AppDetailsMain's Body, Container). !important: layout.css's on the last */
-html[data-se-backdrop] ._2Nq6ov7A1hGcHXVOXNt_OE ._3lDczhulqraStjCitLYJ1K._3FmxxjyWNHU1PrBGnBe6tm {
+html[data-se-backdrop] .Ts7QPz3pNsA- .xOfwJtO8ewM-.xJCu416q0eo- {
   background: none;
 }
 
-html[data-se-backdrop] ._27RcNu8aXKBpYkHcNNrt-X {
+html[data-se-backdrop] .e7kJUePEtDg- {
   background: none !important;
   /* Its cards and their rows, dark glass: the page's alone, menus and dialogs keep the palette's */
   --se-surface: color-mix(in srgb, var(--se-bg-ink) 28%, transparent);
@@ -231,7 +231,7 @@ html[data-se-backdrop] .se-hs-stage .se-hs-art::after {
 }
 
 /* The feed's date lines scroll with it: pinned, they need a solid ground (activity.css) */
-html[data-se-backdrop] [data-se-sec="activity"] ._19LfMT7PFWg2xHOqNjR99q:not(#se-none),
+html[data-se-backdrop] [data-se-sec="activity"] .l03g-bF3byg-:not(#se-none),
 html[data-se-backdrop] [data-se-sec="activity"] .AppActivityDate:not(#se-none) {
   position: static;
   background: none;
@@ -240,7 +240,7 @@ html[data-se-backdrop] [data-se-sec="activity"] .AppActivityDate:not(#se-none) {
 /* Steam keeps the page it leaves drawn under the next one for 0.8 s (AppDetailsTransitionExit):
    it would show through. It fades out while the next one's hero is still held (page-reveal.js);
    hidden at once, the page cut out in a frame */
-html[data-se-backdrop] ._2Nq6ov7A1hGcHXVOXNt_OE._3bkBJzcCjCELn8Prxy5Mkm {
+html[data-se-backdrop] .Ts7QPz3pNsA-.FcMG2BRXDXw- {
   opacity: 0;
   transition: opacity var(--se-dur-mid) var(--se-ease-standard);
 }

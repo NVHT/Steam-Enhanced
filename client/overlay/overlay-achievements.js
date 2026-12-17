@@ -706,9 +706,9 @@
      * AchievementIconWrapper _1DmdUWk…, AchievementTooltipBody qKGAkzR….
      */
     const steamWindow = (doc) => {
-      const ROW = '.ZjLfk-YYYg2BeAX0wJt3k';
+      const ROW = '.FG2fskqwjdY-';
       const ICON = `.${SE.C.HiddenLabel_AchievementIconWrapper}`;
-      const TIP = '.qKGAkzRGZQ9oo5pqwWwPX';
+      const TIP = '._2KGKjN-sgQI-';
       let byName = new Map();
       let frame = 0;
       const unmark = (row) => {

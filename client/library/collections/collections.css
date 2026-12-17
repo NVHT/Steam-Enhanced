@@ -21,13 +21,13 @@
   --se-cb-ctrl-b: calc(var(--se-cb-foot) - (var(--se-cb-ctrl-h) - var(--se-cb-chip-h)) / 2);
 }
 
-._2q70uOe6xM3-c5XIVfBLe6[data-se-cpage]:not(#se-none) {
+.eEyAzyXoyfA-[data-se-cpage]:not(#se-none) {
   position: relative;
   padding: 0 0 var(--se-space-5);
   border-color: transparent;
 }
 
-.u1xD3KJEgksF_J_5TLZzO[data-se-cpage]:not(#se-none) {
+.v-FPNUwrkrc-[data-se-cpage]:not(#se-none) {
   padding: 0 0 var(--se-space-5);
 }
 
@@ -146,8 +146,8 @@
 }
 
 /* The name: Steam's CollectionName / Your collections' Label */
-[data-se-cbanner] ._2oJt3qYLAqr6xMjnpmBFLN:not(#se-none),
-[data-se-cbanner] ._3ONu7-h8EhRcUI72YoSVbD:not(#se-none) {
+[data-se-cbanner] ._-5DvQLwqgoA-:not(#se-none),
+[data-se-cbanner] .f34mXrSmKHY-:not(#se-none) {
   min-width: 0;
   max-width: 100%;
   margin: var(--se-space-1) 0 var(--se-space-3);
@@ -161,7 +161,7 @@
 }
 
 /* A long name: a step smaller, on two lines before it's cut */
-[data-se-cbanner][data-se-long] ._2oJt3qYLAqr6xMjnpmBFLN:not(#se-none) {
+[data-se-cbanner][data-se-long] ._-5DvQLwqgoA-:not(#se-none) {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -182,7 +182,7 @@
   margin: var(--se-space-1) 0 var(--se-space-3);
 }
 
-[data-se-cbanner="collection"] input._2oJt3qYLAqr6xMjnpmBFLN:not(#se-none) {
+[data-se-cbanner="collection"] input._-5DvQLwqgoA-:not(#se-none) {
   box-sizing: border-box;
   width: 100%;
   height: auto;
@@ -203,11 +203,11 @@
  * (onRenameKey). Steam's buttons (EditButton + Pencil, + Close) stay in the page, hidden, as what
  * the name and Esc press.
  */
-[data-se-cbanner] ._12pDikfkuNH_o3MHKU1skz:not(#se-none) {
+[data-se-cbanner] .iox-msckCuw-:not(#se-none) {
   display: none;
 }
 
-[data-se-cbanner="collection"] ._2oJt3qYLAqr6xMjnpmBFLN[tabindex]:focus-visible {
+[data-se-cbanner="collection"] ._-5DvQLwqgoA-[tabindex]:focus-visible {
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);
 }
@@ -243,7 +243,7 @@
  * SearchFilterInput's FilterTags, Steam's bright blue; an Error tag red): the theme's chips in
  * the accent, a rule being what the collection is made of
  */
-[data-se-cpage="collection"] ._172OFJhtx4Jt2ydY6-9IUm ._3gzh_NvTKey56JeHY7Q1WW:not(#se-none) {
+[data-se-cpage="collection"] .VclgRi2SNLs- .Jn65c3essfs-:not(#se-none) {
   box-sizing: border-box;
   height: 28px;
   margin: 0 var(--se-space-2) 0 0;
@@ -257,7 +257,7 @@
   color: var(--se-accent);
 }
 
-[data-se-cpage="collection"] ._172OFJhtx4Jt2ydY6-9IUm ._3gzh_NvTKey56JeHY7Q1WW._2cpSBApqycTLpwhqkkTLNf:not(#se-none) {
+[data-se-cpage="collection"] .VclgRi2SNLs- .Jn65c3essfs-.SaqTkSJX7XQ-:not(#se-none) {
   background: color-mix(in srgb, var(--se-danger) 18%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-danger) 40%, transparent);
   color: var(--se-danger);
@@ -267,53 +267,53 @@
  * An empty collection's message (Steam's EmptyGridMessageContainer and its lines): a dashed
  * panel where the covers would be, the theme's muted text
  */
-[data-se-cpage="collection"] .Vl8Ft_SzabXluAKbqE-vN:not(#se-none) {
+[data-se-cpage="collection"] .cwhqLh3-yZE-:not(#se-none) {
   margin-top: var(--se-space-4);
   padding: var(--se-space-7) var(--se-space-5);
   border-radius: var(--se-radius-lg);
   box-shadow: inset 0 0 0 2px var(--se-hairline);
 }
 
-[data-se-cpage="collection"] .Vl8Ft_SzabXluAKbqE-vN ._15p_9xq6fzy0U3pCRV0mAC:not(#se-none) {
+[data-se-cpage="collection"] .cwhqLh3-yZE- ._0116CyyHrUE-:not(#se-none) {
   margin: 0;
   font: 500 var(--se-fs-md)/1.5 var(--se-font), sans-serif;
   color: var(--se-text-muted);
 }
 
 /* Clicking the name renames it, where it has a pencil (collections.js onNameClick) */
-[data-se-cbanner="collection"]:has(._12pDikfkuNH_o3MHKU1skz) ._2oJt3qYLAqr6xMjnpmBFLN {
+[data-se-cbanner="collection"]:has(.iox-msckCuw-) ._-5DvQLwqgoA- {
   cursor: pointer;
 }
 
-[data-se-cbanner="all"] ._3ONu7-h8EhRcUI72YoSVbD:not(#se-none) {
+[data-se-cbanner="all"] .f34mXrSmKHY-:not(#se-none) {
   margin-bottom: 0;
   font-size: var(--se-fs-4xl);
 }
 
 /* Your collections' info icon and the dynamic-collection button sit beside the name */
-[data-se-cbanner] > :not([class*="se-cb-"]):not(._2oJt3qYLAqr6xMjnpmBFLN):not(._3ONu7-h8EhRcUI72YoSVbD) {
+[data-se-cbanner] > :not([class*="se-cb-"]):not(._-5DvQLwqgoA-):not(.f34mXrSmKHY-) {
   margin-bottom: var(--se-space-3);
 }
 
-[data-se-cbanner="all"] > :not([class*="se-cb-"]):not(._3ONu7-h8EhRcUI72YoSVbD) {
+[data-se-cbanner="all"] > :not([class*="se-cb-"]):not(.f34mXrSmKHY-) {
   order: 3;
   margin-bottom: 0;
 }
 
-[data-se-cbanner] ._8JUfQypf4Uxt2i_hxBk_t:not(#se-none) {
+[data-se-cbanner] .Jm4JmPqWI-c-:not(#se-none) {
   border-radius: var(--se-radius-sm);
 }
 
-[data-se-cbanner] ._2cTiGDjpUyBonh9hRHHcwz:not(#se-none) {
+[data-se-cbanner] .pRnalWXToiI-:not(#se-none) {
   font: 600 var(--se-fs-base)/16px var(--se-font), sans-serif;
   letter-spacing: 0;
   text-transform: none;
 }
 
 /* The chips and the count replace Steam's "(8)" and the rule */
-[data-se-cbanner] ._3Xgxj6vaGiKSEal2iaSrYl,
-[data-se-cbanner] ._1grg9gmk1v5ri4iOuDymaz,
-[data-se-cbanner] ._2wbrxC_eBJa8BqRcsMJhlb {
+[data-se-cbanner] .twqiWHenKiY-,
+[data-se-cbanner] .UAe3NP5ClVg-,
+[data-se-cbanner] .loLhCjQqYXI- {
   display: none !important;
 }
 
@@ -425,17 +425,17 @@
   min-height: 0;
 }
 
-[data-se-cpage="collection"] .BpxCzVzPf5Y8EFlz5bZrP .se-pick-btn:not(#se-none) {
+[data-se-cpage="collection"] .dRimiGcGOyM- .se-pick-btn:not(#se-none) {
   height: var(--se-cb-chip-h);
   min-height: 0;
 }
 
-[data-se-cpage="collection"] .rz1mrOnj9WN6UErES7qsq {
+[data-se-cpage="collection"] .UYRGqIOA01g- {
   position: static !important;
   padding-top: var(--se-space-3);
 }
 
-[data-se-cpage="collection"] .rz1mrOnj9WN6UErES7qsq > .BpxCzVzPf5Y8EFlz5bZrP:not(#se-none) {
+[data-se-cpage="collection"] .UYRGqIOA01g- > .dRimiGcGOyM-:not(#se-none) {
   position: absolute;
   z-index: var(--se-z-raised-3);
   top: calc(var(--se-cb-h) - var(--se-cb-ctrl-b) - var(--se-cb-ctrl-h));
@@ -452,7 +452,7 @@
  * Steam's "Showing ready to play only" beside the sort picker (Library setting): its box holds
  * the line, drawn as the ready to play button (client/library/library.css)
  */
-[data-se-cpage="collection"] ._3t1pLSlyQNch796PyUolcK {
+[data-se-cpage="collection"] .tv7FzDV-iEw- {
   margin: 0;
   padding: 0;
   display: flex;
@@ -469,7 +469,7 @@
  * A section with no name (every sort but the grouped ones) still draws Steam's header: an empty
  * label and the rule, sticky at the top. Nothing to say there
  */
-[data-se-cpage="collection"] ._3bWISeqP3H2j6YJnFwVEwu:has(> ._2hvQbTq62AjXQS4tZqVepi:empty) {
+[data-se-cpage="collection"] ._8-d8yGXegFc-:has(> .C0WA3QeWkDw-:empty) {
   display: none;
 }
 
@@ -495,7 +495,7 @@
 }
 
 /* The section's count beside its name ("OVER 100 HOURS  1"; collections-grid.js sizeSection) */
-._3bWISeqP3H2j6YJnFwVEwu > ._2hvQbTq62AjXQS4tZqVepi[data-se-count]:not(:empty)::after {
+._8-d8yGXegFc- > .C0WA3QeWkDw-[data-se-count]:not(:empty)::after {
   content: attr(data-se-count);
   margin-inline-start: var(--se-space-2);
   font-weight: 500;
@@ -503,7 +503,7 @@
   color: var(--se-text-faint);
 }
 
-[data-se-section] > ._3bWISeqP3H2j6YJnFwVEwu:not(#se-none) {
+[data-se-section] > ._8-d8yGXegFc-:not(#se-none) {
   margin-inline-end: calc(-1 * var(--se-space-5));
 }
 
@@ -577,7 +577,7 @@
 }
 
 /* Grid: a collection's covers as cards */
-[data-se-cpage="collection"] .WYgDg9NyCcMIVuMyZ_NBC._3ANruIVwRSgaU7L1eWRnf8:not(#se-none) {
+[data-se-cpage="collection"] ._8yMpZzQWXLQ-.z2w0io9VnaI-:not(#se-none) {
   position: relative;
   border-radius: var(--se-radius-lg);
   box-shadow: inset 0 0 0 1px var(--se-hairline), 0 16px 30px -16px var(--se-black-90);
@@ -591,14 +591,14 @@
   --se-cc-label-h: 60px;
 }
 
-[data-se-grown] ._1pwP4eeP1zQD7PEgmsep0W {
+[data-se-grown] .E6FHi-jyiIw- {
   height: calc(100% - var(--se-cc-label-h));
 }
 
 /*
  * Wide view (collections-grid.js wideArt): the game's header capsule fills the cover, first in
  * it so Steam's chips, buttons and shine stay over it; Steam's vertical cover
- * (PortraitImage ._2IYf7aM4eYQ2Oh-ntmzHbm) hidden under it
+ * (PortraitImage .u3hyiCLBqlw-) hidden under it
  */
 .se-cc-wide {
   position: absolute;
@@ -609,7 +609,7 @@
   pointer-events: none;
 }
 
-[data-se-wide] ._2IYf7aM4eYQ2Oh-ntmzHbm {
+[data-se-wide] .u3hyiCLBqlw- {
   visibility: hidden;
 }
 
@@ -696,7 +696,7 @@
 }
 
 /* The release chip (client/library/cover-state.css) shares the top left: friends playing after it */
-.WYgDg9NyCcMIVuMyZ_NBC:has(> .se-cover-release) > .se-cc-friends {
+._8yMpZzQWXLQ-:has(> .se-cover-release) > .se-cc-friends {
   inset-inline-start: calc(6px + 24px + var(--se-space-1));
 }
 
@@ -720,7 +720,7 @@
 }
 
 /* Friends playing: the theme's pill (client/library/library.css), here in the card's corner */
-[data-se-cpage="collection"] .WYgDg9NyCcMIVuMyZ_NBC:has(> .se-cc-badges) ._3dncOt2dhpnFYQn-WYQ3Mb._1To_QGbZaU8E2oNA55J2Ye {
+[data-se-cpage="collection"] ._8yMpZzQWXLQ-:has(> .se-cc-badges) .Tw8K34-7yGg-.X-NTsLhXYXY- {
   display: none !important;
 }
 
@@ -729,7 +729,7 @@
  * line instead (collections-grid.js); Metacritic keeps its colour as a dot (below)
  */
 /* !important: over the theme's own flex for a note with a medal (library-home.css, "100% Complete") */
-[data-se-grown] ._1LJqx_qFOC8199RBQO5kU8 {
+[data-se-grown] .etfNssUOoWY- {
   display: none !important;
 }
 
@@ -815,37 +815,37 @@
  * the line of totals (.se-ct-line). Steam's tiles are square (its grid sizes them), so the
  * footer takes its height from the cover art's room.
  */
-._3IWn-2rn7x98o5fDd0rAxb {
+.wtOWS2NgsTY- {
   --se-ct-foot: 64px;
 }
 
-._3IWn-2rn7x98o5fDd0rAxb._3W8lKTPeGjQw_u3gHgyNWd {
+.wtOWS2NgsTY-._7hgSI2KCl8w- {
   --se-ct-foot: 40px;
 }
 
-._3IWn-2rn7x98o5fDd0rAxb:not(._2_dwxMdH27kBf-gQ3Wrk7z):not(#se-none) {
+.wtOWS2NgsTY-:not(._74Mly2HX940-):not(#se-none) {
   border-radius: var(--se-radius-lg) !important;
   background: var(--se-surface) !important;
   box-shadow: inset 0 0 0 1px var(--se-hairline), 0 16px 30px -16px var(--se-black-90);
 }
 
-._3IWn-2rn7x98o5fDd0rAxb:not(._2_dwxMdH27kBf-gQ3Wrk7z):not(#se-none):is(:hover, :focus) {
+.wtOWS2NgsTY-:not(._74Mly2HX940-):not(#se-none):is(:hover, :focus) {
   box-shadow: var(--se-shadow-ring);
 }
 
-._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5:not(#se-none) {
+.wtOWS2NgsTY- .pHJzrOSjRdY-:not(#se-none) {
   perspective: none;
 }
 
 /* The covers' room: the tile above its footer, a shade darker than the card */
-._3IWn-2rn7x98o5fDd0rAxb:not(._2_dwxMdH27kBf-gQ3Wrk7z) ._2ERAQD94mxjbyV0G5P9ic5:not(#se-none) {
+.wtOWS2NgsTY-:not(._74Mly2HX940-) .pHJzrOSjRdY-:not(#se-none) {
   bottom: var(--se-ct-foot);
   overflow: hidden;
   background: var(--se-bg);
 }
 
 /* A soft blur of the collection's most-played game behind the covers */
-._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5 .akZKnBQkmOCFmiD2JWwfo:not(#se-none) {
+.wtOWS2NgsTY- .pHJzrOSjRdY- .uLbFNhoUMEU-:not(#se-none) {
   inset: 0;
   width: 100%;
   height: 100%;
@@ -855,14 +855,14 @@
   z-index: 0;
 }
 
-._3IWn-2rn7x98o5fDd0rAxb ._2I7jw4GCsxatT6FjGyk7c8 {
+.wtOWS2NgsTY- .GXLl3HYMFPA- {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
 /* Three of its covers, fanned */
-._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5 ._3n796D6GS1fdlXhRnRUfRv:not(#se-none) {
+.wtOWS2NgsTY- .pHJzrOSjRdY- ._4ByDzyItVCc-:not(#se-none) {
   inset: 0;
   display: block;
   -webkit-mask-image: none;
@@ -870,7 +870,7 @@
   z-index: var(--se-z-raised);
 }
 
-._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5 ._3vMgn8Qn1EVGWMwVbRBBUA:not(#se-none) {
+.wtOWS2NgsTY- .pHJzrOSjRdY- .ucQ3x1tYC3g-:not(#se-none) {
   position: absolute;
   inset: 0;
   width: auto;
@@ -878,14 +878,14 @@
   transform: none;
 }
 
-._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5 ._2UWA0lTcI8lQgQsbWucD8x:not(#se-none) {
+.wtOWS2NgsTY- .pHJzrOSjRdY- .GBn9G-eD8p0-:not(#se-none) {
   position: absolute;
   inset: 0;
   display: block;
   transform: none !important;
 }
 
-._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5 ._2zbkblS0wKex2zlrf1kmkQ:not(#se-none) {
+.wtOWS2NgsTY- .pHJzrOSjRdY- .eI0lRW-S0TA-:not(#se-none) {
   position: absolute;
   top: 12.5%;
   left: 33.5%;
@@ -900,69 +900,69 @@
   transition: transform var(--se-dur-slow) var(--se-ease);
 }
 
-._3IWn-2rn7x98o5fDd0rAxb ._2zbkblS0wKex2zlrf1kmkQ:nth-child(n+4) {
+.wtOWS2NgsTY- .eI0lRW-S0TA-:nth-child(n+4) {
   display: none !important;
 }
 
-._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5 ._2zbkblS0wKex2zlrf1kmkQ:nth-child(1):not(#se-none) {
+.wtOWS2NgsTY- .pHJzrOSjRdY- .eI0lRW-S0TA-:nth-child(1):not(#se-none) {
   left: 14.5%;
   transform: rotate(-9deg);
   z-index: var(--se-z-raised);
 }
 
-._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5 ._2zbkblS0wKex2zlrf1kmkQ:nth-child(2):not(#se-none) {
+.wtOWS2NgsTY- .pHJzrOSjRdY- .eI0lRW-S0TA-:nth-child(2):not(#se-none) {
   transform: none;
   z-index: var(--se-z-raised-3);
 }
 
-._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5 ._2zbkblS0wKex2zlrf1kmkQ:nth-child(3):not(#se-none) {
+.wtOWS2NgsTY- .pHJzrOSjRdY- .eI0lRW-S0TA-:nth-child(3):not(#se-none) {
   left: 52.5%;
   transform: rotate(9deg);
   z-index: var(--se-z-raised-2);
 }
 
 /* One or two games: centered and larger, or a pair; the lone game's art fills the tile behind it */
-._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5._3R8nXajfnNy5rZnEzeV1MR ._2zbkblS0wKex2zlrf1kmkQ:nth-child(1):not(#se-none) {
+.wtOWS2NgsTY- .pHJzrOSjRdY-.jyB5FsQjZt4- .eI0lRW-S0TA-:nth-child(1):not(#se-none) {
   top: 8%;
   left: 29%;
   width: 42%;
   transform: none;
 }
 
-._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5._3R8nXajfnNy5rZnEzeV1MR .akZKnBQkmOCFmiD2JWwfo:not(#se-none) {
+.wtOWS2NgsTY- .pHJzrOSjRdY-.jyB5FsQjZt4- .uLbFNhoUMEU-:not(#se-none) {
   opacity: .7;
 }
 
-._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5.Bd6i4gNn_kJb7zE-pfKSI ._2zbkblS0wKex2zlrf1kmkQ:nth-child(1):not(#se-none) {
+.wtOWS2NgsTY- .pHJzrOSjRdY-.ULiDIMT7p9Y- .eI0lRW-S0TA-:nth-child(1):not(#se-none) {
   left: 22%;
   transform: rotate(-6deg);
 }
 
-._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5.Bd6i4gNn_kJb7zE-pfKSI ._2zbkblS0wKex2zlrf1kmkQ:nth-child(2):not(#se-none) {
+.wtOWS2NgsTY- .pHJzrOSjRdY-.ULiDIMT7p9Y- .eI0lRW-S0TA-:nth-child(2):not(#se-none) {
   left: 45%;
   transform: rotate(6deg);
 }
 
-._3IWn-2rn7x98o5fDd0rAxb:hover ._2ERAQD94mxjbyV0G5P9ic5 ._2zbkblS0wKex2zlrf1kmkQ:nth-child(1):not(#se-none) {
+.wtOWS2NgsTY-:hover .pHJzrOSjRdY- .eI0lRW-S0TA-:nth-child(1):not(#se-none) {
   transform: rotate(-12deg) translateX(-4%);
 }
 
-._3IWn-2rn7x98o5fDd0rAxb:hover ._2ERAQD94mxjbyV0G5P9ic5 ._2zbkblS0wKex2zlrf1kmkQ:nth-child(3):not(#se-none) {
+.wtOWS2NgsTY-:hover .pHJzrOSjRdY- .eI0lRW-S0TA-:nth-child(3):not(#se-none) {
   transform: rotate(12deg) translateX(4%);
 }
 
 /* A lone cover has no fan to open: it stays square to the tile */
-._3IWn-2rn7x98o5fDd0rAxb:hover ._2ERAQD94mxjbyV0G5P9ic5._3R8nXajfnNy5rZnEzeV1MR ._2zbkblS0wKex2zlrf1kmkQ:nth-child(1):not(#se-none) {
+.wtOWS2NgsTY-:hover .pHJzrOSjRdY-.jyB5FsQjZt4- .eI0lRW-S0TA-:nth-child(1):not(#se-none) {
   transform: none;
 }
 
-._3IWn-2rn7x98o5fDd0rAxb ._1Nb1zAXqh_mFJMZDAHu6L6 {
+.wtOWS2NgsTY- .qSdGOyptyG8- {
   display: block;
   width: 100%;
 }
 
 /* The name at the footer's top, the line of totals under it */
-._3IWn-2rn7x98o5fDd0rAxb:not(._2_dwxMdH27kBf-gQ3Wrk7z) ._1J1LQ0vGtpM3n0xw7XwQM6:not(#se-none) {
+.wtOWS2NgsTY-:not(._74Mly2HX940-) .H2XNQHgdejE-:not(#se-none) {
   left: 0;
   right: 0;
   bottom: 0;
@@ -983,7 +983,7 @@
 }
 
 /* The name on one line, cut */
-._3IWn-2rn7x98o5fDd0rAxb:not(._2_dwxMdH27kBf-gQ3Wrk7z) ._1J1LQ0vGtpM3n0xw7XwQM6 > div:first-child {
+.wtOWS2NgsTY-:not(._74Mly2HX940-) .H2XNQHgdejE- > div:first-child {
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
@@ -991,7 +991,7 @@
 }
 
 /* Steam's count (CollectionLabelCount): the line of totals says it */
-._3IWn-2rn7x98o5fDd0rAxb:not(._2_dwxMdH27kBf-gQ3Wrk7z) ._36QQLBgXFUVTOhU9jMkCWD {
+.wtOWS2NgsTY-:not(._74Mly2HX940-) .Lxnj-N2Ior8- {
   display: none !important;
 }
 
@@ -1010,11 +1010,11 @@
 }
 
 /* Small tiles: the name only */
-._3IWn-2rn7x98o5fDd0rAxb._3W8lKTPeGjQw_u3gHgyNWd .se-ct-line {
+.wtOWS2NgsTY-._7hgSI2KCl8w- .se-ct-line {
   display: none;
 }
 
-._3IWn-2rn7x98o5fDd0rAxb[data-se-coll="favorite"] ._1J1LQ0vGtpM3n0xw7XwQM6 > div:first-child::before {
+.wtOWS2NgsTY-[data-se-coll="favorite"] .H2XNQHgdejE- > div:first-child::before {
   content: '';
   display: inline-block;
   width: 14px;
@@ -1025,14 +1025,14 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z' fill='%23000' fill-opacity='.32' stroke='%23000' stroke-width='1.75' stroke-linejoin='round' stroke-linecap='round'%3E%3C/path%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-._3IWn-2rn7x98o5fDd0rAxb._3W8lKTPeGjQw_u3gHgyNWd ._1J1LQ0vGtpM3n0xw7XwQM6:not(#se-none) {
+.wtOWS2NgsTY-._7hgSI2KCl8w- .H2XNQHgdejE-:not(#se-none) {
   padding: 0 var(--se-space-2);
   align-items: center;
   font-size: var(--se-fs-sm);
 }
 
 /* The dynamic-collection mark moves to the top corner */
-._3IWn-2rn7x98o5fDd0rAxb .sZaUDqkKPd-EtHyaNfoKG svg:not(#se-none) {
+.wtOWS2NgsTY- .ZymhdJYJSzQ- svg:not(#se-none) {
   top: 8px;
   bottom: auto;
   right: 8px;
@@ -1041,7 +1041,7 @@
 }
 
 /* New collection */
-._3IWn-2rn7x98o5fDd0rAxb._2_dwxMdH27kBf-gQ3Wrk7z:not(#se-none) {
+.wtOWS2NgsTY-._74Mly2HX940-:not(#se-none) {
   flex-direction: column;
   gap: var(--se-space-2);
   border-radius: var(--se-radius-lg) !important;
@@ -1050,13 +1050,13 @@
   color: var(--se-text-muted);
 }
 
-._3IWn-2rn7x98o5fDd0rAxb._2_dwxMdH27kBf-gQ3Wrk7z:not(#se-none):hover {
+.wtOWS2NgsTY-._74Mly2HX940-:not(#se-none):hover {
   box-shadow: inset 0 0 0 2px var(--se-accent-line) !important;
   background: color-mix(in srgb, var(--se-accent) 5%, transparent) !important;
   color: var(--se-accent);
 }
 
-._3IWn-2rn7x98o5fDd0rAxb._2_dwxMdH27kBf-gQ3Wrk7z .g0-tUEN69PBXlaY8cML51:not(#se-none) {
+.wtOWS2NgsTY-._74Mly2HX940- .FlcH9NDFhPw-:not(#se-none) {
   position: static;
   margin: 0;
   width: 18px;
@@ -1065,7 +1065,7 @@
   transform: none;
 }
 
-._3IWn-2rn7x98o5fDd0rAxb._2_dwxMdH27kBf-gQ3Wrk7z ._1J1LQ0vGtpM3n0xw7XwQM6:not(#se-none) {
+.wtOWS2NgsTY-._74Mly2HX940- .H2XNQHgdejE-:not(#se-none) {
   position: static;
   width: auto;
   padding: 0;
@@ -1078,12 +1078,12 @@
 }
 
 /* Match the Library cover hover ring in collection game grids. */
-.WYgDg9NyCcMIVuMyZ_NBC._3ANruIVwRSgaU7L1eWRnf8:is(:hover, ._2YsY_x7hLyKlUqjX9bhn0R) {
+._8yMpZzQWXLQ-.z2w0io9VnaI-:is(:hover, .tA9AB-m3NW0-) {
   box-shadow: var(--se-shadow-ring) !important;
 }
 
 /* No glow under a hovered cover: Steam's blurred, brightened copy of its art
    (LibraryImageBackgroundGlow, sp.css) */
-[data-se-cpage] ._6zcMsloKVA3_bv5nQ0OQE {
+[data-se-cpage] .HPyb0UmuLIA- {
   display: none;
 }

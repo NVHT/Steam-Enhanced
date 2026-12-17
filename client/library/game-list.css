@@ -8,7 +8,7 @@
  * `client/library/game-list.js`.
  */
 /* Rows */
-._2-O4ZG0KrnSrzISHBKctFQ {
+.-RwMs73Mz64- {
   position: relative;
   margin: 0 var(--se-space-2);
   overflow: visible !important;
@@ -18,7 +18,7 @@
   color: var(--se-text);
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ:is(:hover, ._3cMVyOc-9F9Jvp3uKF7_xj):not(#se-none) {
+.-RwMs73Mz64-:is(:hover, .m4Uw1LHj1yE-):not(#se-none) {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -26,14 +26,14 @@
   color: var(--se-text-strong);
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8:not(#se-none) {
+.-RwMs73Mz64- .UKRxXJKPRQ4-:not(#se-none) {
   position: relative;
   gap: var(--se-space-2);
   min-height: 26px;
   padding: 0 var(--se-space-2);
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ .ga1hyw11cdBVodrCAidPF:not(#se-none) {
+.-RwMs73Mz64- .GGW11AtKLLk-:not(#se-none) {
   width: 20px;
   height: 20px;
   margin: 0;
@@ -42,36 +42,36 @@
 }
 
 /* Names: installed games bright, the rest quiet */
-._2-O4ZG0KrnSrzISHBKctFQ._2ws8DONH9fxQjPXEmRpujE:not(#se-none),
-._2-O4ZG0KrnSrzISHBKctFQ._2ws8DONH9fxQjPXEmRpujE:not(#se-none) span {
+.-RwMs73Mz64-.j5MzeD3aTVk-:not(#se-none),
+.-RwMs73Mz64-.j5MzeD3aTVk-:not(#se-none) span {
   color: var(--se-text);
   font-weight: 600;
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph:not(#se-none) {
+.-RwMs73Mz64-.GCqm8FcnQTc-:not(#se-none) {
   color: var(--se-text-faint);
   font-weight: 500;
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph:is(:hover, ._3cMVyOc-9F9Jvp3uKF7_xj):not(#se-none) {
+.-RwMs73Mz64-.GCqm8FcnQTc-:is(:hover, .m4Uw1LHj1yE-):not(#se-none) {
   color: var(--se-text-dim);
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph .ga1hyw11cdBVodrCAidPF {
+.-RwMs73Mz64-.GCqm8FcnQTc- .GGW11AtKLLk- {
   opacity: .45;
   filter: saturate(.4);
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph:is(:hover, ._3cMVyOc-9F9Jvp3uKF7_xj) .ga1hyw11cdBVodrCAidPF {
+.-RwMs73Mz64-.GCqm8FcnQTc-:is(:hover, .m4Uw1LHj1yE-) .GGW11AtKLLk- {
   opacity: .75;
 }
 
 /*
  * Status icons (tools, wrong OS, cloud error, friends playing) sit at the row's end, after
  * the name, so the game's icon stays clean.
- * StatusIcon _2-J2nMJ1zmDok8-jqXlf1e, FriendIsPlaying cNZ3wORgnf1KSNhI2eE2M.
+ * StatusIcon _427CiQ3-YWY-, FriendIsPlaying F0FBzraM4Jw-.
  */
-._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8 ._2-J2nMJ1zmDok8-jqXlf1e:not(#se-none) {
+.-RwMs73Mz64- .UKRxXJKPRQ4- ._427CiQ3-YWY-:not(#se-none) {
   order: 3;
   width: auto;
   height: auto;
@@ -81,12 +81,12 @@
   gap: var(--se-space-1);
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8 ._2-J2nMJ1zmDok8-jqXlf1e:empty {
+.-RwMs73Mz64- .UKRxXJKPRQ4- ._427CiQ3-YWY-:empty {
   margin-inline-start: calc(-1 * var(--se-space-2));
   /* No gap kept for an empty column */
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ ._2-J2nMJ1zmDok8-jqXlf1e svg {
+.-RwMs73Mz64- ._427CiQ3-YWY- svg {
   width: 14px;
   height: 14px;
   opacity: .7;
@@ -96,7 +96,7 @@
  * Friends playing: a small two-person glyph in the running green at the row's end. The box
  * stays 18 px so Steam's hover (who is playing) is easy to reach.
  */
-._2-O4ZG0KrnSrzISHBKctFQ .cNZ3wORgnf1KSNhI2eE2M:not(#se-none) {
+.-RwMs73Mz64- .F0FBzraM4Jw-:not(#se-none) {
   position: static;
   flex: none;
   display: grid;
@@ -113,7 +113,7 @@
   transition: opacity var(--se-dur) var(--se-ease), background-color var(--se-dur) var(--se-ease);
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ .cNZ3wORgnf1KSNhI2eE2M::before {
+.-RwMs73Mz64- .F0FBzraM4Jw-::before {
   content: '';
   width: 14px;
   height: 14px;
@@ -121,12 +121,12 @@
   -webkit-mask: var(--se-icon-friends) center / contain no-repeat;
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ .cNZ3wORgnf1KSNhI2eE2M:hover {
+.-RwMs73Mz64- .F0FBzraM4Jw-:hover {
   opacity: 1;
   background: color-mix(in srgb, var(--se-running) 16%, transparent);
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ .cNZ3wORgnf1KSNhI2eE2M > * {
+.-RwMs73Mz64- .F0FBzraM4Jw- > * {
   display: none;
 }
 
@@ -138,7 +138,7 @@
  *   queued:      a clock, in the accent, quieter
  *   running:     a play triangle on a soft green tile that breathes
  */
-._2-O4ZG0KrnSrzISHBKctFQ .se-gl-status[data-se-state]:not(#se-none) {
+.-RwMs73Mz64- .se-gl-status[data-se-state]:not(#se-none) {
   /* Above the selected row's white text color on its spans */
   position: relative;
   flex: none;
@@ -152,7 +152,7 @@
 }
 
 /* On a row without Steam's status column, the icon still keeps to the row's end */
-._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8 > .se-gl-status[data-se-state]:not(#se-none) {
+.-RwMs73Mz64- .UKRxXJKPRQ4- > .se-gl-status[data-se-state]:not(#se-none) {
   order: 3;
   margin-inline-start: auto;
 }
@@ -167,7 +167,7 @@
 /*
  * The trace (game-list.js adds it to every icon, shown while downloading, and sets the value's
  * dash: its share of the edge, the path's pathLength being 100). The id pads beat Steam's row
- * icons' white colour and grey stroke (`… ._1vO6BoiVslZgs1kqDGdUs8 svg:not(.SVGIcon_FriendIcon)`
+ * icons' white colour and grey stroke (`… .UKRxXJKPRQ4- svg:not(.SVGIcon_FriendIcon)`
  * and its `path`, steamui's library CSS) and the status column's dimmed svg above.
  */
 .se-gl-trace:not(#se-none) {
@@ -217,7 +217,7 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg fill='%23000' fill-opacity='.32' stroke='none'%3E%3Ccircle cx='12' cy='12' r='9'%3E%3C/circle%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='9'%3E%3C/circle%3E%3Cpath d='M12 7.5V12l3 2'%3E%3C/path%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ .se-gl-status[data-se-state="running"]:not(#se-none) {
+.-RwMs73Mz64- .se-gl-status[data-se-state="running"]:not(#se-none) {
   color: var(--se-running);
   background: color-mix(in srgb, var(--se-running) 18%, transparent);
 }
@@ -266,8 +266,8 @@
 }
 
 /* Selected game: the selected fill (as .Container.Selected below) and a bar on the list's edge */
-._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ:not(#se-none),
-._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ:not(#se-none) {
+.ODPRTCMa5g0-.-RwMs73Mz64-:not(#se-none),
+.ODPRTCMa5g0- .-RwMs73Mz64-:not(#se-none) {
   background: var(--se-selected);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -276,8 +276,8 @@
   color: var(--se-text-strong);
 }
 
-._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ:not(#se-none) span,
-._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ:not(#se-none) span {
+.ODPRTCMa5g0-.-RwMs73Mz64-:not(#se-none) span,
+.ODPRTCMa5g0- .-RwMs73Mz64-:not(#se-none) span {
   color: var(--se-text-strong);
 }
 
@@ -286,17 +286,17 @@
  * .GameListItem :hover`): a blue block over the row's fill, under the palette's or a game's
  * colours. The row's own fill shows; the friends-playing badge and the status button keep theirs.
  */
-._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ div:hover:not(.cNZ3wORgnf1KSNhI2eE2M, .se-gl-status, #se-none),
-._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ span:hover:not(.cNZ3wORgnf1KSNhI2eE2M, .se-gl-status, #se-none),
-._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ img:hover:not(#se-none),
-._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ div:hover:not(.cNZ3wORgnf1KSNhI2eE2M, .se-gl-status, #se-none),
-._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ span:hover:not(.cNZ3wORgnf1KSNhI2eE2M, .se-gl-status, #se-none),
-._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ img:hover:not(#se-none) {
+.ODPRTCMa5g0-.-RwMs73Mz64- div:hover:not(.F0FBzraM4Jw-, .se-gl-status, #se-none),
+.ODPRTCMa5g0-.-RwMs73Mz64- span:hover:not(.F0FBzraM4Jw-, .se-gl-status, #se-none),
+.ODPRTCMa5g0-.-RwMs73Mz64- img:hover:not(#se-none),
+.ODPRTCMa5g0- .-RwMs73Mz64- div:hover:not(.F0FBzraM4Jw-, .se-gl-status, #se-none),
+.ODPRTCMa5g0- .-RwMs73Mz64- span:hover:not(.F0FBzraM4Jw-, .se-gl-status, #se-none),
+.ODPRTCMa5g0- .-RwMs73Mz64- img:hover:not(#se-none) {
   background-color: transparent;
 }
 
-._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ::before,
-._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ::before {
+.ODPRTCMa5g0-.-RwMs73Mz64-::before,
+.ODPRTCMa5g0- .-RwMs73Mz64-::before {
   content: '';
   position: absolute;
   inset-inline-start: -8px;
@@ -309,20 +309,20 @@
 }
 
 /* Right-click menu open on a row */
-._3km84Vscc0uS91f0RN_30C._2-O4ZG0KrnSrzISHBKctFQ:not(#se-none) {
+.ciraVRYHgg0-.-RwMs73Mz64-:not(#se-none) {
   background: var(--se-selected);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
 }
 
-._3km84Vscc0uS91f0RN_30C ._1vO6BoiVslZgs1kqDGdUs8:not(#se-none) {
+.ciraVRYHgg0- .UKRxXJKPRQ4-:not(#se-none) {
   padding-top: 0;
   padding-bottom: 0;
 }
 
 /* Collection headers */
-._2sYIghGVXJr6tsQVvcryy8:not(#se-none) {
+.MSDmMwRUhl8-:not(#se-none) {
   align-items: center;
   gap: var(--se-space-2);
   margin: 0 var(--se-space-2);
@@ -334,19 +334,19 @@
   color: var(--se-label-color);
 }
 
-._2sYIghGVXJr6tsQVvcryy8:not(#se-none):hover {
+.MSDmMwRUhl8-:not(#se-none):hover {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
 }
 
-._2sYIghGVXJr6tsQVvcryy8:is(.sXMOsx8OIRalBMxO9yFY5, ._1dcGFHhye9BeEOg7CkFNQG):not(#se-none) {
+.MSDmMwRUhl8-:is(.lZFTRY-an5I-, .kUMEEFFmcpk-):not(#se-none) {
   background: var(--se-accent-tint);
 }
 
 /* The collapse toggle: a chevron that turns when the group is closed */
-._2sYIghGVXJr6tsQVvcryy8 ._3SFRZYIb9Y2q7YsVtB3YKb:not(#se-none) {
+.MSDmMwRUhl8- .FaUYZVAae0c-:not(#se-none) {
   flex: none;
   width: 14px;
   height: 14px;
@@ -354,11 +354,11 @@
   display: flex;
 }
 
-._2sYIghGVXJr6tsQVvcryy8 ._3SFRZYIb9Y2q7YsVtB3YKb > svg {
+.MSDmMwRUhl8- .FaUYZVAae0c- > svg {
   display: none;
 }
 
-._2sYIghGVXJr6tsQVvcryy8 ._3SFRZYIb9Y2q7YsVtB3YKb::before {
+.MSDmMwRUhl8- .FaUYZVAae0c-::before {
   content: '';
   width: 14px;
   height: 14px;
@@ -367,15 +367,15 @@
   transition: transform var(--se-dur) var(--se-ease);
 }
 
-._2sYIghGVXJr6tsQVvcryy8 ._3SFRZYIb9Y2q7YsVtB3YKb._2hFLgYbxE-5r06ns3QN334::before {
+.MSDmMwRUhl8- .FaUYZVAae0c-.B2AQ1VG-f9Y-::before {
   transform: rotate(-90deg);
 }
 
-._2sYIghGVXJr6tsQVvcryy8 ._3SFRZYIb9Y2q7YsVtB3YKb:hover {
+.MSDmMwRUhl8- .FaUYZVAae0c-:hover {
   color: var(--se-text);
 }
 
-._2sYIghGVXJr6tsQVvcryy8 ._3cV3O8FnPQqpJO5kIMUlLX:not(#se-none) {
+.MSDmMwRUhl8- .YLKRbLP83xg-:not(#se-none) {
   align-items: center;
   gap: var(--se-space-1);
   padding: 0;
@@ -384,7 +384,7 @@
 
 /* A name too long for the list ends in an ellipsis in place, as a game's; Steam's hover copy
    shows it whole (below) */
-._2sYIghGVXJr6tsQVvcryy8 ._2mZ8LlvoUiyeEUtIWuTri:not(#se-none) {
+.MSDmMwRUhl8- ._4QGmbBWRPhs-:not(#se-none) {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -396,8 +396,8 @@
   color: var(--se-label-color);
 }
 
-._2sYIghGVXJr6tsQVvcryy8 ._3cV3O8FnPQqpJO5kIMUlLX:hover ._2mZ8LlvoUiyeEUtIWuTri:not(#se-none),
-._2sYIghGVXJr6tsQVvcryy8:is(.sXMOsx8OIRalBMxO9yFY5, ._1dcGFHhye9BeEOg7CkFNQG) ._2mZ8LlvoUiyeEUtIWuTri:not(#se-none) {
+.MSDmMwRUhl8- .YLKRbLP83xg-:hover ._4QGmbBWRPhs-:not(#se-none),
+.MSDmMwRUhl8-:is(.lZFTRY-an5I-, .kUMEEFFmcpk-) ._4QGmbBWRPhs-:not(#se-none) {
   color: var(--se-text-dim);
 }
 
@@ -406,7 +406,7 @@
  * client/library/game-list.js): the same quiet number as the Friends list's section headers
  * (client/friends/list/friends.css).
  */
-._2sYIghGVXJr6tsQVvcryy8 ._29uten9Yy8q-n7woDEOXVF:not(#se-none) {
+.MSDmMwRUhl8- .ESzo3D8iDho-:not(#se-none) {
   order: 2;
   flex: none;
   height: auto;
@@ -419,14 +419,14 @@
 
 /* The number (its ::after) the count's one flex item, centred: on the count's own line box it sat
    on that line's baseline, high in a row taller than its words (the hover copy's) */
-._2sYIghGVXJr6tsQVvcryy8 ._29uten9Yy8q-n7woDEOXVF[data-se-count]:not(#se-none) {
+.MSDmMwRUhl8- .ESzo3D8iDho-[data-se-count]:not(#se-none) {
   display: inline-flex;
   align-items: center;
   align-self: center;
   font-size: 0;
 }
 
-._2sYIghGVXJr6tsQVvcryy8 ._29uten9Yy8q-n7woDEOXVF[data-se-count]::after {
+.MSDmMwRUhl8- .ESzo3D8iDho-[data-se-count]::after {
   content: attr(data-se-count);
   margin: 0;
   padding: 0;
@@ -440,16 +440,16 @@
 
 /* Lit (hovered or selected): faint text steps up to muted, AA on --se-hover and --se-selected
    (--se-text-faint is only 4.1 / 3.4 on them) */
-._2sYIghGVXJr6tsQVvcryy8:hover ._29uten9Yy8q-n7woDEOXVF:not(#se-none),
-._2sYIghGVXJr6tsQVvcryy8:hover ._29uten9Yy8q-n7woDEOXVF[data-se-count]::after {
+.MSDmMwRUhl8-:hover .ESzo3D8iDho-:not(#se-none),
+.MSDmMwRUhl8-:hover .ESzo3D8iDho-[data-se-count]::after {
   color: var(--se-text-muted);
 }
 
-._2sYIghGVXJr6tsQVvcryy8.Selected ._29uten9Yy8q-n7woDEOXVF[data-se-count]::after {
+.MSDmMwRUhl8-.Selected .ESzo3D8iDho-[data-se-count]::after {
   color: var(--se-text-strong);
 }
 
-._2sYIghGVXJr6tsQVvcryy8 ._1PxXcZNpN0cCxbnjEoTdYT {
+.MSDmMwRUhl8- .hAhno59uKwQ- {
   display: none;
 }
 
@@ -457,11 +457,11 @@
  * A game downloading
  * Steam writes "Name - 1% (310.2 Mbps)"; the name keeps the row, Steam's label moves into the
  * status icon's tooltip, and a thin bar under the row fills to the percentage
- * (--se-dl-pct, set by client/library/game-list.js). GameListEntryLabels -BsLCHlCHg50lwvxnBWt1,
- * DownloadDash _2RggXvVkWMDvvxFegjtKso, DownloadProgress _3uk3F1BmAJQR6rl1TPcaif,
- * AppIconDownloading _2kzMb_F7UTOEdecAFftN-l, DownloadProgressSVG f6-7-5CWFxNqF2BycKWlb.
+ * (--se-dl-pct, set by client/library/game-list.js). GameListEntryLabels YuhmDn-twd4-,
+ * DownloadDash SJL91Yc0gOo-, DownloadProgress MIRPCLiqTN4-,
+ * AppIconDownloading uK-YUiFKT3c-, DownloadProgressSVG Kn9cozgdIBw-.
  */
-._2-O4ZG0KrnSrzISHBKctFQ .-BsLCHlCHg50lwvxnBWt1 {
+.-RwMs73Mz64- .YuhmDn-twd4- {
   display: flex !important;
   align-items: center;
   gap: var(--se-space-2);
@@ -469,7 +469,7 @@
   min-width: 0;
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ .-BsLCHlCHg50lwvxnBWt1 ._2SXJM0PeFEi3gbC7V3S5pE {
+.-RwMs73Mz64- .YuhmDn-twd4- ._6ro9yCwxPkY- {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -477,12 +477,12 @@
   white-space: nowrap;
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ .-BsLCHlCHg50lwvxnBWt1 ._2RggXvVkWMDvvxFegjtKso,
-._2-O4ZG0KrnSrzISHBKctFQ .-BsLCHlCHg50lwvxnBWt1 ._3uk3F1BmAJQR6rl1TPcaif:not(#se-none) {
+.-RwMs73Mz64- .YuhmDn-twd4- .SJL91Yc0gOo-,
+.-RwMs73Mz64- .YuhmDn-twd4- .MIRPCLiqTN4-:not(#se-none) {
   display: none !important;
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8[style*="--se-dl-pct"]::after {
+.-RwMs73Mz64- .UKRxXJKPRQ4-[style*="--se-dl-pct"]::after {
   content: "";
   position: absolute;
   left: 40px;
@@ -499,8 +499,8 @@
  * its own progress ring and a margin; here it stays the same rounded square as every other
  * icon, in the same place, and the row's bar and text carry the progress
  */
-._2-O4ZG0KrnSrzISHBKctFQ ._2kzMb_F7UTOEdecAFftN-l:not(#se-none),
-._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8 > div:not(._2-J2nMJ1zmDok8-jqXlf1e):has(> .ga1hyw11cdBVodrCAidPF):not(#se-none) {
+.-RwMs73Mz64- .uK-YUiFKT3c-:not(#se-none),
+.-RwMs73Mz64- .UKRxXJKPRQ4- > div:not(._427CiQ3-YWY-):has(> .GGW11AtKLLk-):not(#se-none) {
   position: relative !important;
   flex: 0 0 20px !important;
   box-sizing: border-box !important;
@@ -517,12 +517,12 @@
   overflow: hidden !important;
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ ._2kzMb_F7UTOEdecAFftN-l svg,
-._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8 > div:not(._2-J2nMJ1zmDok8-jqXlf1e) > svg:is(.ga1hyw11cdBVodrCAidPF ~ *, :has(~ .ga1hyw11cdBVodrCAidPF), .ga1hyw11cdBVodrCAidPF) {
+.-RwMs73Mz64- .uK-YUiFKT3c- svg,
+.-RwMs73Mz64- .UKRxXJKPRQ4- > div:not(._427CiQ3-YWY-) > svg:is(.GGW11AtKLLk- ~ *, :has(~ .GGW11AtKLLk-), .GGW11AtKLLk-) {
   display: none !important;
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ ._2kzMb_F7UTOEdecAFftN-l .ga1hyw11cdBVodrCAidPF:not(#se-none) {
+.-RwMs73Mz64- .uK-YUiFKT3c- .GGW11AtKLLk-:not(#se-none) {
   position: absolute !important;
   inset: 0 !important;
   width: 20px !important;
@@ -535,7 +535,7 @@
   transform: none !important;
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ ._2kzMb_F7UTOEdecAFftN-l .ga1hyw11cdBVodrCAidPF img:not(#se-none) {
+.-RwMs73Mz64- .uK-YUiFKT3c- .GGW11AtKLLk- img:not(#se-none) {
   position: static !important;
   width: 18px !important;
   height: 18px !important;
@@ -550,7 +550,7 @@
  * carries Updating where they carry Installed or Uninstalled); its entry keeps no margin or
  * fill of its own
  */
-._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8:has(> ._2kzMb_F7UTOEdecAFftN-l):not(#se-none) {
+.-RwMs73Mz64- .UKRxXJKPRQ4-:has(> .uK-YUiFKT3c-):not(#se-none) {
   margin-inline: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -560,10 +560,10 @@
  * When such a row is selected, Steam also gives its name and status their own lighter
  * box; the row's tint is enough
  */
-._2-O4ZG0KrnSrzISHBKctFQ .-BsLCHlCHg50lwvxnBWt1:not(#se-none),
-._2-O4ZG0KrnSrzISHBKctFQ .-BsLCHlCHg50lwvxnBWt1 ._2SXJM0PeFEi3gbC7V3S5pE:not(#se-none),
-._2-O4ZG0KrnSrzISHBKctFQ .-BsLCHlCHg50lwvxnBWt1 ._3uk3F1BmAJQR6rl1TPcaif:not(#se-none),
-._2-O4ZG0KrnSrzISHBKctFQ .-BsLCHlCHg50lwvxnBWt1 span:not(.se-none):not(#se-none) {
+.-RwMs73Mz64- .YuhmDn-twd4-:not(#se-none),
+.-RwMs73Mz64- .YuhmDn-twd4- ._6ro9yCwxPkY-:not(#se-none),
+.-RwMs73Mz64- .YuhmDn-twd4- .MIRPCLiqTN4-:not(#se-none),
+.-RwMs73Mz64- .YuhmDn-twd4- span:not(.se-none):not(#se-none) {
   background: transparent !important;
   box-shadow: none !important;
   outline: 0 !important;
@@ -573,29 +573,29 @@
  * Steam paints a downloading or queued row with its own blue fill; the row stays as quiet as
  * the others, lit only on hover or when selected
  */
-._2-O4ZG0KrnSrzISHBKctFQ._1LVQp3h_vGOZ8TuDUEge0k:not(:hover):not(._3cMVyOc-9F9Jvp3uKF7_xj):not(._1UBpAXP408Ez_L_mXhW5Q9):not(._3km84Vscc0uS91f0RN_30C):not(._1UBpAXP408Ez_L_mXhW5Q9 *):not(#se-none) {
+.-RwMs73Mz64-.NdK-SdRnZwE-:not(:hover):not(.m4Uw1LHj1yE-):not(.ODPRTCMa5g0-):not(.ciraVRYHgg0-):not(.ODPRTCMa5g0- *):not(#se-none) {
   background-color: transparent !important;
   /* Not the shorthand: it would undo the inset's padding-box clip */
   background-image: none !important;
   box-shadow: none !important;
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ._1LVQp3h_vGOZ8TuDUEge0k:is(:hover, ._3cMVyOc-9F9Jvp3uKF7_xj, ._1UBpAXP408Ez_L_mXhW5Q9):not(#se-none) {
+.-RwMs73Mz64-.NdK-SdRnZwE-:is(:hover, .m4Uw1LHj1yE-, .ODPRTCMa5g0-):not(#se-none) {
   background-image: none !important;
   box-shadow: none !important;
 }
 
 /* The queued game name matches its blue status icon. */
-._2-O4ZG0KrnSrzISHBKctFQ._1LVQp3h_vGOZ8TuDUEge0k:not(._1UBpAXP408Ez_L_mXhW5Q9) ._2SXJM0PeFEi3gbC7V3S5pE:not(#se-none) {
+.-RwMs73Mz64-.NdK-SdRnZwE-:not(.ODPRTCMa5g0-) ._6ro9yCwxPkY-:not(#se-none) {
   color: var(--se-accent) !important;
 }
 
 /* Running games use the same inset, icon alignment, and row surface as other games. */
-._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK:not(#se-none) {
+.-RwMs73Mz64-._8wbuA4yS3v8-:not(#se-none) {
   background-image: none !important;
 }
 
-._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK ._1vO6BoiVslZgs1kqDGdUs8:not(#se-none) {
+.-RwMs73Mz64-._8wbuA4yS3v8- .UKRxXJKPRQ4-:not(#se-none) {
   margin: 0 !important;
   padding-inline: var(--se-space-2) !important;
   background: transparent !important;
@@ -642,30 +642,30 @@
  * Steam's hover peek: over a header whose words overflow the list, Steam draws a copy of it
  * (HoverOverlay, sp.css) to show them whole. The copy isn't :hover itself, so it took the rows'
  * clear ground and the header under it showed through: the hover colour here, as a game row's
- * copy (._3cMVyOc-9F9Jvp3uKF7_xj, top of this file), its name whole (the header's own ends in an
+ * copy (.m4Uw1LHj1yE-, top of this file), its name whole (the header's own ends in an
  * ellipsis, above). Out of the list's row (Steam's height: 100% has nothing to fill) it was its
  * words' 19 px tall and the row's width: the row's 26 px here, as wide as its words, the row's
  * width at least
  */
 /* !important: the rows' rules above set background-color with !important */
-.Container.CollapseIconParent._2zGph-MSF37bUmk_Qlu_XG:not(.Selected) {
+.Container.CollapseIconParent.BD8exzGPZ1A-:not(.Selected) {
   background-color: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
 }
 
-._2sYIghGVXJr6tsQVvcryy8._2zGph-MSF37bUmk_Qlu_XG:not(#se-none) {
+.MSDmMwRUhl8-.BD8exzGPZ1A-:not(#se-none) {
   width: max-content;
   min-width: calc(100% - 2 * var(--se-space-2));
   height: 26px;
 }
 
-._2sYIghGVXJr6tsQVvcryy8._2zGph-MSF37bUmk_Qlu_XG ._3cV3O8FnPQqpJO5kIMUlLX:not(#se-none) {
+.MSDmMwRUhl8-.BD8exzGPZ1A- .YLKRbLP83xg-:not(#se-none) {
   flex: 1 0 auto;
 }
 
-._2sYIghGVXJr6tsQVvcryy8._2zGph-MSF37bUmk_Qlu_XG ._2mZ8LlvoUiyeEUtIWuTri:not(#se-none) {
+.MSDmMwRUhl8-.BD8exzGPZ1A- ._4QGmbBWRPhs-:not(#se-none) {
   overflow: visible;
   color: var(--se-text-dim);
 }

@@ -15,11 +15,11 @@
   /* Menus just appear (the library's right-click menus: client/library/game-menu.css), and so do
      theme settings coming and going (client/settings/theme/theme-settings.css), and an expanded
      shelf's rows (client/library/library-home.css) */
-  html:is(.Steam_Root_Menu, .Account_Menu) ._2EstNjFIIZm_WUSKm5Wt7n,
+  html:is(.Steam_Root_Menu, .Account_Menu) .n2n5yuvfD-s-,
   [data-se-lib-menu],
   [data-se-ts-appear],
   [data-se-ts-leave],
-  .V7RuDNUxhxoBRaiGWbk3B ._1IbFazcMmDTDEKFF0UG34d [role="row"] > *,
+  .UFY-KpUxpp8- .XidfOqKCwTc- [role="row"] > *,
   .se-menu {
     animation: none !important;
   }

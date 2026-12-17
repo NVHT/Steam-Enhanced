@@ -8,19 +8,19 @@
  * popovers and round buttons.
  *
  * Class sources (Steam client steamui/sp.js):
- *   29158 PageableContainer — HeaderPageControls ._2o5c89vAnrXN8C60QTSMqO,
- *         PageClickContainer .bsNegRKT1Hbv4tqHrOk9-, PageableCloseButton ._2dB1oJFsqNThak1cFya2-q
- *   3443  Spotlight — SpotlightSimpleTextBox ._1rjqv6aCi9t7H-prIq99fk, SpotlightDLC .ut0YcLYGAoSTz2Dnjw9U1,
- *         Icon .gtlfC4VRhQqlmAmTFDl1N, HideButton .R2VdUtWzknAHBOsdRzG_d
- *   68854 Post-Game Summary — GamePlaySummaryContainer ._1OMmVJHDgNwOt0Wqn0hrf9,
- *         GamePlaySummaryHeader .P_gQ8X-yCsgXeXpP68KS0, SummaryCarouselContainer ._2MKO5j24KqDdD-92hH5FXi,
- *         EventHeaderBlock ._3ugJ_KPVlOd9oeYm-fYC_w, EventDaySeparator ._284XbL-B7aHiK4XgyI2DPS,
- *         TypeSeparator ._1ms0i1dxwTqiqcXV59nenw, SummaryScreenshot ._22q2XMkRbHZD96i_GXOaHh
- *   74351 DLC rollup — Rollup ._2UySYiE8fUGGugkHVm1Qb, Contents ._2kqz-bSlDu-I49_cV_wicB,
- *         CarouselItem ._78Pwybe-fHVYEkQFFlpA5, CarouselImage ._3gB_gMsbWHUGn5Rqwe6KeC,
- *         CarouselDescription ._1XMxxg4Tf-bnjlvGWtSdmP, CarouselHeader ._3hubFyqcbN0Tp93ajVPHLl,
- *         CarouselBody ._1M3piztNHu7tsD7h8OgpuI, ViewAllRow ._1yEoLSbdr6RwEzqpyKLR4m, ViewAll ._3m6qdpFN3Mop0iw9ZE3RRa
- *   79120 DLC art — DLCArt ._2bF7XkQZA1M7jTj6txLFp-, Banner .ZvLzhhMhwBLr1gcbVh52G
+ *   29158 PageableContainer — HeaderPageControls .eKkZxjHwX84-,
+ *         PageClickContainer .SdyOJ8PQ040-, PageableCloseButton .cH7s-P2mMQI-
+ *   3443  Spotlight — SpotlightSimpleTextBox .TDiW6NuDzJQ-, SpotlightDLC ._4iKYC0GDGX0-,
+ *         Icon ._6lzaHtGEaQw-, HideButton .svRjR-auwQQ-
+ *   68854 Post-Game Summary — GamePlaySummaryContainer .bahuH5nU7yw-,
+ *         GamePlaySummaryHeader ._1ZDATBOMXwQ-, SummaryCarouselContainer ._79OZ6noNYFA-,
+ *         EventHeaderBlock .Xql-MC3dwk4-, EventDaySeparator .oeWW8wl8Nug-,
+ *         TypeSeparator .A0o-ufbEu6s-, SummaryScreenshot .FV3dDf7c19g-
+ *   74351 DLC rollup — Rollup .r4eyiEKMBTI-, Contents .EC0eE-6D7cU-,
+ *         CarouselItem .aW5RPcdvDc8-, CarouselImage .LYcGsHj-Pas-,
+ *         CarouselDescription .FWFMQk2oISA-, CarouselHeader .FAzB1XaQP30-,
+ *         CarouselBody ._2ZX2O7ku--Y-, ViewAllRow .yxRAr4-mgtY-, ViewAll .F5VtSLVZAJ0-
+ *   79120 DLC art — DLCArt .BEzBNUfnh0U-, Banner .IL2s-jjfvWE-
  *
  * Uses `:not(#se-none)` to outrank Steam's nested module selectors without `!important`.
  */
@@ -28,7 +28,7 @@
 /* ── Shared: the X on Steam's pageable headers, as the theme's rounded-square button, the page
    arrows' size beside it (client/library/library.css) ── */
 
-.bsNegRKT1Hbv4tqHrOk9- ._2dB1oJFsqNThak1cFya2-q:not(#se-none) {
+.SdyOJ8PQ040- .cH7s-P2mMQI-:not(#se-none) {
   display: flex;
   flex: none;
   align-items: center;
@@ -45,7 +45,7 @@
   transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
 }
 
-.bsNegRKT1Hbv4tqHrOk9- ._2dB1oJFsqNThak1cFya2-q:hover:not(#se-none) {
+.SdyOJ8PQ040- .cH7s-P2mMQI-:hover:not(#se-none) {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -53,20 +53,20 @@
   color: var(--se-text-strong);
 }
 
-.bsNegRKT1Hbv4tqHrOk9- ._2dB1oJFsqNThak1cFya2-q svg:not(#se-none) {
+.SdyOJ8PQ040- .cH7s-P2mMQI- svg:not(#se-none) {
   width: 12px;
   height: 12px;
 }
 
-.bsNegRKT1Hbv4tqHrOk9- ._2dB1oJFsqNThak1cFya2-q svg line:not(#se-none),
-.bsNegRKT1Hbv4tqHrOk9- ._2dB1oJFsqNThak1cFya2-q svg path:not(#se-none) {
+.SdyOJ8PQ040- .cH7s-P2mMQI- svg line:not(#se-none),
+.SdyOJ8PQ040- .cH7s-P2mMQI- svg path:not(#se-none) {
   stroke: currentColor;
   stroke-width: 24px;
 }
 
 /* ── New DLC notice: a theme card with an accent info tile, not a pink bar ── */
 
-.ut0YcLYGAoSTz2Dnjw9U1._1rjqv6aCi9t7H-prIq99fk:not(#se-none) {
+._4iKYC0GDGX0-.TDiW6NuDzJQ-:not(#se-none) {
   gap: var(--se-space-3);
   margin-bottom: var(--se-space-4);
   padding: var(--se-space-3) 52px var(--se-space-3) var(--se-space-4);
@@ -79,11 +79,11 @@
   transition: background-color var(--se-dur) var(--se-ease);
 }
 
-.ut0YcLYGAoSTz2Dnjw9U1._1rjqv6aCi9t7H-prIq99fk:hover:not(#se-none) {
+._4iKYC0GDGX0-.TDiW6NuDzJQ-:hover:not(#se-none) {
   background: var(--se-surface-2);
 }
 
-.ut0YcLYGAoSTz2Dnjw9U1 .gtlfC4VRhQqlmAmTFDl1N:not(#se-none) {
+._4iKYC0GDGX0- ._6lzaHtGEaQw-:not(#se-none) {
   flex: none;
   align-self: center;
   box-sizing: border-box;
@@ -97,7 +97,7 @@
   fill: currentColor;
 }
 
-.ut0YcLYGAoSTz2Dnjw9U1 .R2VdUtWzknAHBOsdRzG_d:not(#se-none) {
+._4iKYC0GDGX0- .svRjR-auwQQ-:not(#se-none) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -113,7 +113,7 @@
   transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
 }
 
-.ut0YcLYGAoSTz2Dnjw9U1 .R2VdUtWzknAHBOsdRzG_d:hover:not(#se-none) {
+._4iKYC0GDGX0- .svRjR-auwQQ-:hover:not(#se-none) {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -121,13 +121,13 @@
   color: var(--se-text-strong);
 }
 
-.ut0YcLYGAoSTz2Dnjw9U1 .R2VdUtWzknAHBOsdRzG_d svg:not(#se-none) {
+._4iKYC0GDGX0- .svRjR-auwQQ- svg:not(#se-none) {
   width: 100%;
   height: 100%;
 }
 
-.ut0YcLYGAoSTz2Dnjw9U1 .R2VdUtWzknAHBOsdRzG_d .SVGIcon_X_Line line:not(#se-none),
-.ut0YcLYGAoSTz2Dnjw9U1 .R2VdUtWzknAHBOsdRzG_d:hover .SVGIcon_X_Line line:not(#se-none) {
+._4iKYC0GDGX0- .svRjR-auwQQ- .SVGIcon_X_Line line:not(#se-none),
+._4iKYC0GDGX0- .svRjR-auwQQ-:hover .SVGIcon_X_Line line:not(#se-none) {
   stroke: currentColor;
 }
 
@@ -154,11 +154,11 @@
   overflow: visible !important; /* !important: the pageable's and carousel's own clipping */
 }
 
-[data-se-pgs] .P_gQ8X-yCsgXeXpP68KS0:not(#se-none) {
+[data-se-pgs] ._1ZDATBOMXwQ-:not(#se-none) {
   display: none;
 }
 
-[data-se-pgs] ._2o5c89vAnrXN8C60QTSMqO:not(#se-none) {
+[data-se-pgs] .eKkZxjHwX84-:not(#se-none) {
   position: absolute;
   top: 0;
   right: 0;
@@ -168,23 +168,23 @@
   padding: 0 !important; /* Steam sets it inline */
 }
 
-[data-se-pgs] ._3IIEUTw03Vm3Mk54jlnUaT:not(#se-none) {
+[data-se-pgs] .L5GzBtvwZOw-:not(#se-none) {
   display: none;
 }
 
 /* Heights follow the content (Steam fixes them at 170px / 90px); no well, no scrolling */
-[data-se-pgs] ._2MKO5j24KqDdD-92hH5FXi:not(#se-none),
-[data-se-pgs] ._1iO7MC6rgUjbDf49AE6hCm:not(#se-none) {
+[data-se-pgs] ._79OZ6noNYFA-:not(#se-none),
+[data-se-pgs] .rXDx-8SNsfQ-:not(#se-none) {
   height: auto;
 }
 
-[data-se-pgs] ._2MKO5j24KqDdD-92hH5FXi:not(#se-none) {
+[data-se-pgs] ._79OZ6noNYFA-:not(#se-none) {
   padding: 0;
   overflow: visible;
   background: none; /* Steam's well (sp.css) */
 }
 
-[data-se-pgs] ._2MKO5j24KqDdD-92hH5FXi::after {
+[data-se-pgs] ._79OZ6noNYFA-::after {
   content: none;
 }
 
@@ -200,9 +200,9 @@
 }
 
 /* Steam's separators between kinds and days, and its trailing pad: the grid spaces them */
-[data-se-pgs-list] > ._1ms0i1dxwTqiqcXV59nenw:not(#se-none),
-[data-se-pgs-list] > ._284XbL-B7aHiK4XgyI2DPS:not(#se-none),
-[data-se-pgs-list] > .CWJmg0DLwk-wE8QkhPwqR:not(#se-none) {
+[data-se-pgs-list] > .A0o-ufbEu6s-:not(#se-none),
+[data-se-pgs-list] > .oeWW8wl8Nug-:not(#se-none),
+[data-se-pgs-list] > .uQE2-5aRJtg-:not(#se-none) {
   display: none;
 }
 
@@ -214,11 +214,11 @@
   padding: 0;
 }
 
-[data-se-pgs-list] > [data-se-pgs-kind] ._3ugJ_KPVlOd9oeYm-fYC_w:not(#se-none) {
+[data-se-pgs-list] > [data-se-pgs-kind] .Xql-MC3dwk4-:not(#se-none) {
   display: none;
 }
 
-[data-se-pgs-list] > [data-se-pgs-kind] ._3OGeKUgr_1EvormVh8S7uH:not(#se-none) {
+[data-se-pgs-list] > [data-se-pgs-kind] .fxdxyNuDNhk-:not(#se-none) {
   width: 100%;
 }
 
@@ -232,12 +232,12 @@
  * height). The Recordings and Screenshots card (cards.css's grid) draws the same clip and
  * recording parts, beside its screenshots: all four kinds alike there, none stretched to its row.
  */
-[data-se-pgs-list] ._22q2XMkRbHZD96i_GXOaHh:not(#se-none),
-[data-se-pgs-list] .KniunRMLsSnzOWTG-tq81:not(#se-none),
-[data-se-pgs-list] .ily6w9czFJIzs8F314d2r:not(#se-none),
-[data-se-sec="screenshots"] .KniunRMLsSnzOWTG-tq81:not(#se-none),
-[data-se-sec="screenshots"] .ily6w9czFJIzs8F314d2r:not(#se-none),
-[data-se-sec="screenshots"] ._3JNo1hUKCpMJiJSM2dD5Kq:not(#se-none) {
+[data-se-pgs-list] .FV3dDf7c19g-:not(#se-none),
+[data-se-pgs-list] .K7LZ83GCLBY-:not(#se-none),
+[data-se-pgs-list] .Tn1mKjCK70w-:not(#se-none),
+[data-se-sec="screenshots"] .K7LZ83GCLBY-:not(#se-none),
+[data-se-sec="screenshots"] .Tn1mKjCK70w-:not(#se-none),
+[data-se-sec="screenshots"] .b7v6RbuCwjA-:not(#se-none) {
   /* Not stretched to a row's tallest tile (a screenshot of another shape): a band under it */
   align-self: start;
   position: relative;
@@ -254,29 +254,29 @@
  * which grew the tile by its height under the picture; stacked, the tile is the picture's 16:9.
  * Steam's 126 px minimum (sp.css, .NonFixedSize) gives way too.
  */
-[data-se-pgs-list] .KniunRMLsSnzOWTG-tq81:not(#se-none),
-[data-se-sec="screenshots"] .KniunRMLsSnzOWTG-tq81:not(#se-none) {
+[data-se-pgs-list] .K7LZ83GCLBY-:not(#se-none),
+[data-se-sec="screenshots"] .K7LZ83GCLBY-:not(#se-none) {
   display: grid;
   min-height: 0;
 }
 
-[data-se-pgs-list] .KniunRMLsSnzOWTG-tq81 > div,
-[data-se-pgs-list] .KniunRMLsSnzOWTG-tq81 > img,
-[data-se-pgs-list] .KniunRMLsSnzOWTG-tq81 > video,
-[data-se-sec="screenshots"] .KniunRMLsSnzOWTG-tq81 > div,
-[data-se-sec="screenshots"] .KniunRMLsSnzOWTG-tq81 > img,
-[data-se-sec="screenshots"] .KniunRMLsSnzOWTG-tq81 > video {
+[data-se-pgs-list] .K7LZ83GCLBY- > div,
+[data-se-pgs-list] .K7LZ83GCLBY- > img,
+[data-se-pgs-list] .K7LZ83GCLBY- > video,
+[data-se-sec="screenshots"] .K7LZ83GCLBY- > div,
+[data-se-sec="screenshots"] .K7LZ83GCLBY- > img,
+[data-se-sec="screenshots"] .K7LZ83GCLBY- > video {
   grid-area: 1 / 1;
   min-width: 0;
   min-height: 0;
 }
 
-[data-se-pgs-list] ._22q2XMkRbHZD96i_GXOaHh img:not(#se-none),
-[data-se-pgs-list] .KniunRMLsSnzOWTG-tq81 img:not(#se-none),
-[data-se-pgs-list] .ily6w9czFJIzs8F314d2r img:not(#se-none),
-[data-se-sec="screenshots"] .KniunRMLsSnzOWTG-tq81 img:not(#se-none),
-[data-se-sec="screenshots"] .ily6w9czFJIzs8F314d2r img:not(#se-none),
-[data-se-sec="screenshots"] ._3JNo1hUKCpMJiJSM2dD5Kq img:not(#se-none) {
+[data-se-pgs-list] .FV3dDf7c19g- img:not(#se-none),
+[data-se-pgs-list] .K7LZ83GCLBY- img:not(#se-none),
+[data-se-pgs-list] .Tn1mKjCK70w- img:not(#se-none),
+[data-se-sec="screenshots"] .K7LZ83GCLBY- img:not(#se-none),
+[data-se-sec="screenshots"] .Tn1mKjCK70w- img:not(#se-none),
+[data-se-sec="screenshots"] .b7v6RbuCwjA- img:not(#se-none) {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -287,8 +287,8 @@
  * chip, small and dark, at the tile's lower left; the recording's blue band gives way. The same
  * in the Recordings and Screenshots card.
  */
-[data-se-pgs-list] ._3otsG2A3AVeHm9vWp1tMw3:not(#se-none),
-[data-se-sec="screenshots"] ._3otsG2A3AVeHm9vWp1tMw3:not(#se-none) {
+[data-se-pgs-list] ._7ldhvfiZctQ-:not(#se-none),
+[data-se-sec="screenshots"] ._7ldhvfiZctQ-:not(#se-none) {
   position: absolute;
   inset: auto auto var(--se-space-2) var(--se-space-2);
   width: auto;
@@ -297,8 +297,8 @@
   background: none;
 }
 
-[data-se-pgs-list] ._2xWDffvlKnKW8aDKyFyg0n:not(#se-none),
-[data-se-sec="screenshots"] ._2xWDffvlKnKW8aDKyFyg0n:not(#se-none) {
+[data-se-pgs-list] .OUy6rHz-STg-:not(#se-none),
+[data-se-sec="screenshots"] .OUy6rHz-STg-:not(#se-none) {
   display: inline-flex;
   align-items: center;
   gap: var(--se-space-1);
@@ -311,8 +311,8 @@
   color: var(--se-text);
 }
 
-[data-se-pgs-list] ._2xWDffvlKnKW8aDKyFyg0n svg:not(#se-none),
-[data-se-sec="screenshots"] ._2xWDffvlKnKW8aDKyFyg0n svg:not(#se-none) {
+[data-se-pgs-list] .OUy6rHz-STg- svg:not(#se-none),
+[data-se-sec="screenshots"] .OUy6rHz-STg- svg:not(#se-none) {
   flex: none;
   width: auto;
   height: 12px;
@@ -381,11 +381,11 @@
 
 /* ── Available Content: flat inside its section card; DLC art as theme tiles ── */
 
-._2UySYiE8fUGGugkHVm1Qb:not(#se-none) {
+.r4eyiEKMBTI-:not(#se-none) {
   margin-bottom: 0;
 }
 
-._2UySYiE8fUGGugkHVm1Qb ._2kqz-bSlDu-I49_cV_wicB:not(#se-none) {
+.r4eyiEKMBTI- .EC0eE-6D7cU-:not(#se-none) {
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -393,56 +393,56 @@
   box-shadow: none;
 }
 
-._2UySYiE8fUGGugkHVm1Qb ._2o5c89vAnrXN8C60QTSMqO:not(#se-none) {
+.r4eyiEKMBTI- .eKkZxjHwX84-:not(#se-none) {
   align-items: center;
   min-height: 30px;
   margin-bottom: var(--se-space-2);
 }
 
-._2UySYiE8fUGGugkHVm1Qb ._78Pwybe-fHVYEkQFFlpA5:not(#se-none) {
+.r4eyiEKMBTI- .aW5RPcdvDc8-:not(#se-none) {
   border-radius: var(--se-radius-md);
   outline: none;
   text-decoration: none;
 }
 
-._2UySYiE8fUGGugkHVm1Qb ._3gB_gMsbWHUGn5Rqwe6KeC:not(#se-none) {
+.r4eyiEKMBTI- .LYcGsHj-Pas-:not(#se-none) {
   overflow: hidden;
   border-radius: var(--se-radius-sm);
   box-shadow: var(--se-shadow-card), inset 0 0 0 1px var(--se-hairline);
   transition: transform var(--se-dur) var(--se-ease);
 }
 
-._2UySYiE8fUGGugkHVm1Qb ._78Pwybe-fHVYEkQFFlpA5:hover ._3gB_gMsbWHUGn5Rqwe6KeC:not(#se-none) {
+.r4eyiEKMBTI- .aW5RPcdvDc8-:hover .LYcGsHj-Pas-:not(#se-none) {
   transform: translateY(-2px);
 }
 
-._2UySYiE8fUGGugkHVm1Qb ._1XMxxg4Tf-bnjlvGWtSdmP:not(#se-none) {
+.r4eyiEKMBTI- .FWFMQk2oISA-:not(#se-none) {
   margin-top: var(--se-space-half);
   margin-inline-start: var(--se-space-4);
 }
 
-._2UySYiE8fUGGugkHVm1Qb ._3hubFyqcbN0Tp93ajVPHLl:not(#se-none) {
+.r4eyiEKMBTI- .FAzB1XaQP30-:not(#se-none) {
   margin-bottom: var(--se-space-1);
   text-overflow: ellipsis;
   font: 700 var(--se-fs-md)/20px var(--se-font);
   color: var(--se-text);
 }
 
-._2UySYiE8fUGGugkHVm1Qb ._78Pwybe-fHVYEkQFFlpA5:hover ._3hubFyqcbN0Tp93ajVPHLl:not(#se-none) {
+.r4eyiEKMBTI- .aW5RPcdvDc8-:hover .FAzB1XaQP30-:not(#se-none) {
   color: var(--se-text-strong);
 }
 
-._2UySYiE8fUGGugkHVm1Qb ._1M3piztNHu7tsD7h8OgpuI:not(#se-none) {
+.r4eyiEKMBTI- ._2ZX2O7ku--Y-:not(#se-none) {
   font: 500 var(--se-fs-base)/19px var(--se-font);
   color: var(--se-text-muted);
 }
 
-._2UySYiE8fUGGugkHVm1Qb ._1yEoLSbdr6RwEzqpyKLR4m:not(#se-none) {
+.r4eyiEKMBTI- .yxRAr4-mgtY-:not(#se-none) {
   margin: var(--se-space-3) var(--se-space-half) 0 0;
 }
 
 /* "View all in store": the game page's text link (as "View all friends who play", .se-fr-all) */
-._2UySYiE8fUGGugkHVm1Qb ._3m6qdpFN3Mop0iw9ZE3RRa:not(#se-none) {
+.r4eyiEKMBTI- .F5VtSLVZAJ0-:not(#se-none) {
   padding: 0;
   border-radius: 0;
   background: none;
@@ -451,7 +451,7 @@
   transition: none;
 }
 
-._2UySYiE8fUGGugkHVm1Qb ._3m6qdpFN3Mop0iw9ZE3RRa:is(:hover, :focus-visible):not(#se-none) {
+.r4eyiEKMBTI- .F5VtSLVZAJ0-:is(:hover, :focus-visible):not(#se-none) {
   background: none;
   color: var(--se-text-strong);
   text-decoration: underline;
@@ -466,11 +466,11 @@
  * over the chip's start (one mask: the disc with the arrow cut out, so the chip shows through).
  * Steam's ribbon (Banner) goes, and marks which art gets one.
  */
-._2bF7XkQZA1M7jTj6txLFp- .ZvLzhhMhwBLr1gcbVh52G:not(#se-none) {
+.BEzBNUfnh0U- .IL2s-jjfvWE-:not(#se-none) {
   display: none;
 }
 
-._2bF7XkQZA1M7jTj6txLFp-:has(.ZvLzhhMhwBLr1gcbVh52G)::after {
+.BEzBNUfnh0U-:has(.IL2s-jjfvWE-)::after {
   content: var(--se-t-dlc, 'DLC');
   position: absolute;
   top: var(--se-space-2);
@@ -489,7 +489,7 @@
   pointer-events: none;
 }
 
-._2bF7XkQZA1M7jTj6txLFp-:has(.ZvLzhhMhwBLr1gcbVh52G)::before {
+.BEzBNUfnh0U-:has(.IL2s-jjfvWE-)::before {
   content: '';
   position: absolute;
   z-index: var(--se-z-raised);
@@ -507,12 +507,12 @@
 /* ── Hover cards (screenshots, DLC): the theme's popover instead of Steam's gray gradient ── */
 
 /*
- * AppDetailsHover ._38FqIwZQKW6BlRyzN66pi6, Background .rYBZBWnNW6m-N9vX0Chce (module 45050);
- * screenshot hover Hover ._2EMM516bLA2dC0r3OreZnv, Screenshot ._2pHz57SGRWZSR3oEmPPKK_, then an
+ * AppDetailsHover .RY34pSt4Lzg-, Background ._3hffuT4F3zE- (module 45050);
+ * screenshot hover Hover .yUEXc-9ytT4-, Screenshot .OVvr-pRWCSE-, then an
  * unclassed caption and date (module 84009). `isolation` keeps Steam's z-index:-3 background
  * inside the card.
  */
-._38FqIwZQKW6BlRyzN66pi6:not(#se-none) {
+.RY34pSt4Lzg-:not(#se-none) {
   isolation: isolate;
   overflow: hidden;
   padding: var(--se-space-2);
@@ -521,34 +521,34 @@
   color: var(--se-text);
 }
 
-._38FqIwZQKW6BlRyzN66pi6 .rYBZBWnNW6m-N9vX0Chce:not(#se-none) {
+.RY34pSt4Lzg- ._3hffuT4F3zE-:not(#se-none) {
   background: var(--se-surface);
 }
 
-._2EMM516bLA2dC0r3OreZnv:not(#se-none) {
+.yUEXc-9ytT4-:not(#se-none) {
   gap: var(--se-space-2);
   font: 500 var(--se-fs-base)/1.45 var(--se-font);
 }
 
-._2EMM516bLA2dC0r3OreZnv ._2pHz57SGRWZSR3oEmPPKK_:not(#se-none) {
+.yUEXc-9ytT4- .OVvr-pRWCSE-:not(#se-none) {
   border-radius: var(--se-radius-sm);
   background: var(--se-bg-ink);
 }
 
-._2EMM516bLA2dC0r3OreZnv > div:not(#se-none) {
+.yUEXc-9ytT4- > div:not(#se-none) {
   padding: 0 var(--se-space-1);
   color: var(--se-text-dim);
 }
 
 /* The date */
-._2EMM516bLA2dC0r3OreZnv > div:last-child:not(#se-none) {
+.yUEXc-9ytT4- > div:last-child:not(#se-none) {
   padding-bottom: var(--se-space-half);
   font: 600 var(--se-fs-base)/18px var(--se-font);
   color: var(--se-text-muted);
 }
 
-/* Share on a screenshot: a small frosted chip, shown on hover (ScreenshotShareIcon .gOv9M_tdWa0CEJbaLhOKY) */
-._3JNo1hUKCpMJiJSM2dD5Kq .gOv9M_tdWa0CEJbaLhOKY:not(#se-none) {
+/* Share on a screenshot: a small frosted chip, shown on hover (ScreenshotShareIcon .lRAhLlqP5yI-) */
+.b7v6RbuCwjA- .lRAhLlqP5yI-:not(#se-none) {
   top: 6px;
   right: 6px;
   display: flex;
@@ -568,23 +568,23 @@
   transition: opacity var(--se-dur) var(--se-ease), background-color var(--se-dur) var(--se-ease);
 }
 
-._3JNo1hUKCpMJiJSM2dD5Kq:is(:hover, :focus-within) .gOv9M_tdWa0CEJbaLhOKY:not(#se-none) {
+.b7v6RbuCwjA-:is(:hover, :focus-within) .lRAhLlqP5yI-:not(#se-none) {
   opacity: 1;
 }
 
-._3JNo1hUKCpMJiJSM2dD5Kq .gOv9M_tdWa0CEJbaLhOKY:hover:not(#se-none) {
+.b7v6RbuCwjA- .lRAhLlqP5yI-:hover:not(#se-none) {
   background: var(--se-accent);
   box-shadow: none;
   color: var(--se-bg-ink);
 }
 
-._3JNo1hUKCpMJiJSM2dD5Kq .gOv9M_tdWa0CEJbaLhOKY svg:not(#se-none) {
+.b7v6RbuCwjA- .lRAhLlqP5yI- svg:not(#se-none) {
   width: 100%;
   height: 100%;
   fill: currentColor;
   color: inherit;
 }
 
-._3JNo1hUKCpMJiJSM2dD5Kq .gOv9M_tdWa0CEJbaLhOKY svg :is(path, rect, line, polyline, polygon)[stroke]:not([stroke="none"]):not(#se-none) {
+.b7v6RbuCwjA- .lRAhLlqP5yI- svg :is(path, rect, line, polyline, polygon)[stroke]:not([stroke="none"]):not(#se-none) {
   stroke: currentColor;
 }

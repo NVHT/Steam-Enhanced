@@ -17,14 +17,14 @@
  * Steam's tile and cross (CollectionDelete), its header and question. !important: the tile's
  * display: flex in Steam's CollectionDeleteContainer module (steamui/css/sp.css), same specificity.
  */
-[data-se-delcoll] > .gx3vaLhXVrwPiXhU4JlSa,
+[data-se-delcoll] > .f-UH7Q02nEY-,
 [data-se-delcoll] .DialogHeader,
 [data-se-delcoll] .DialogBodyText {
   display: none !important;
 }
 
 /* The right side (CollectionDeleteRightSide): the theme's text first, then Steam's footer */
-[data-se-delcoll] ._3rTCYsnxbJIEJYKH-cf7DE:not(#se-none) {
+[data-se-delcoll] .gU2vrESCFhI-:not(#se-none) {
   display: flex;
   flex-direction: column;
   flex: 1;

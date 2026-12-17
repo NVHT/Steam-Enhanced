@@ -7,7 +7,7 @@
  */
 
 /* BoxSizerContainer: the whole art, so the logo's % are the art's (Steam insets it 16 / 26 px) */
-._2gZXhRmKUk68pA28-5ZmGQ .A14yd24JRjhFI-Q1ae6tN {
+.tBc3IiNaaho- .C-aKiFBaz1Q- {
   inset: 0;
 }
 
@@ -16,7 +16,7 @@
  * tall logo shrinks rather than running off the art; logo-free.js keeps its LOGO_RATIO. By default
  * centred near the art's foot. !important beats Steam's inline place (the saved logo position).
  */
-._2gZXhRmKUk68pA28-5ZmGQ ._2Eh7Soh97QONu_grMi2m66 {
+.tBc3IiNaaho- .qmSsmzf9b4E- {
   left: var(--se-logo-x, 50%) !important;
   top: var(--se-logo-y, 78%) !important;
   right: auto !important;
@@ -28,7 +28,7 @@
 }
 
 /* TitleLogo: fitted in the box, at its foot; !important beats Steam's place rules for it */
-._2gZXhRmKUk68pA28-5ZmGQ ._2Eh7Soh97QONu_grMi2m66 img._3NBxSLAZLbbbnul8KfDFjw {
+.tBc3IiNaaho- .qmSsmzf9b4E- img.MDlRNe2WCnA- {
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;

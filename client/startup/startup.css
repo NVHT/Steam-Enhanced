@@ -6,23 +6,13 @@
 /* Also client/startup/sign-in.css */
 /* The background */
 /*
- * Steam's drifting wall is replaced by the theme's layer (unless the style is Steam's). Its
- * FadeIn animation starts at opacity 0, so the host is held visible.
+ * Steam's drifting wall (an <img>) is replaced by the theme's layer, mounted right after it
+ * (unless the style is Steam's, which startup.js marks). Hidden before the script runs too, so
+ * the window doesn't flash Steam's look while it loads.
  */
-html[data-se-startup]:not([data-se-startup-bg="steam"]) [data-se-startup-host]._3MJTdOkAxu5hiJ565avrpz {
-  background-image: none !important;
-  background-color: var(--se-bg) !important;
-  animation: none !important;
-  opacity: 1 !important;
-}
-
-/*
- * Before startup.js runs, Steam's wall is already hidden (unless the style is Steam's, which
- * the script marks), so the window doesn't flash Steam's look while the script loads.
- */
-html:not([data-se-startup-bg="steam"]) ._3MJTdOkAxu5hiJ565avrpz {
-  background-image: none !important;
-  background-color: var(--se-bg) !important;
+html:not([data-se-startup-bg="steam"]) ._0bxuA37JkKU- {
+  visibility: hidden;
+  animation: none;
 }
 
 html[data-se-startup] .se-startup-bg {
@@ -233,13 +223,13 @@ html[data-se-startup] .se-startup-word span {
   font-weight: 500;
 }
 
-html[data-se-startup] ._1TR3CCCdSmI-0MXucYBuP2._2ngG3CCc-g0zyXymxnDnM0,
-html[data-se-startup] ._1TR3CCCdSmI-0MXucYBuP2 ._2ngG3CCc-g0zyXymxnDnM0 {
+html[data-se-startup] .ALIKoeQQuBs-.Fs9b97xiHiA-,
+html[data-se-startup] .ALIKoeQQuBs- .Fs9b97xiHiA- {
   background: transparent !important;
 }
 
-html[data-se-startup] ._1TR3CCCdSmI-0MXucYBuP2 ._3sa1NXudhvcc1U7HrlLdNQ:not(#se-none),
-html[data-se-startup] ._1TR3CCCdSmI-0MXucYBuP2._3sa1NXudhvcc1U7HrlLdNQ:not(#se-none) {
+html[data-se-startup] .ALIKoeQQuBs- .bOE8Shi4bNA-:not(#se-none),
+html[data-se-startup] .ALIKoeQQuBs-.bOE8Shi4bNA-:not(#se-none) {
   align-items: flex-start;
   justify-content: flex-start;
   padding: 280px 64px 120px; /* under the heading */
@@ -248,22 +238,22 @@ html[data-se-startup] ._1TR3CCCdSmI-0MXucYBuP2._3sa1NXudhvcc1U7HrlLdNQ:not(#se-n
 }
 
 /* The lockup stands in for the spinner; the bar shows the progress and the account. */
-html[data-se-startup] ._1TR3CCCdSmI-0MXucYBuP2 ._3CN5DkgNMvdtT9fJhNOj_v,
-html[data-se-startup] ._1TR3CCCdSmI-0MXucYBuP2 [data-se-startup-account] {
+html[data-se-startup] .ALIKoeQQuBs- .ToVqP8nsCN8-,
+html[data-se-startup] .ALIKoeQQuBs- [data-se-startup-account] {
   display: none;
 }
 
 /* Native progress bar: Steam's inline width, the bar carries the progress. */
-html[data-se-startup] ._1TR3CCCdSmI-0MXucYBuP2 ._191qxA6UisOKSvaq9gM4W6 {
+html[data-se-startup] .ALIKoeQQuBs- .TarvQgON2HU- {
   display: none !important;
 }
 
-html[data-se-startup] ._1TR3CCCdSmI-0MXucYBuP2 ._3rAIymq-pEYFB9bIdm-Aoz {
+html[data-se-startup] .ALIKoeQQuBs- ._0R2teCjQnX0- {
   gap: 0;
 }
 
 /* Steam's status line: the heading above says it (and Steam often leaves it empty). */
-html[data-se-startup] ._1TR3CCCdSmI-0MXucYBuP2 ._234vZnlQxRbmkpJ5Qq82Mc {
+html[data-se-startup] .ALIKoeQQuBs- ._66wxc2vLW9A- {
   display: none;
 }
 
@@ -422,8 +412,8 @@ html[data-se-startup] .se-startup-avatar[src] {
     left: 24px;
     right: 24px;
   }
-  html[data-se-startup] ._1TR3CCCdSmI-0MXucYBuP2 ._3sa1NXudhvcc1U7HrlLdNQ:not(#se-none),
-  html[data-se-startup] ._1TR3CCCdSmI-0MXucYBuP2._3sa1NXudhvcc1U7HrlLdNQ:not(#se-none) {
+  html[data-se-startup] .ALIKoeQQuBs- .bOE8Shi4bNA-:not(#se-none),
+  html[data-se-startup] .ALIKoeQQuBs-.bOE8Shi4bNA-:not(#se-none) {
     padding-inline: var(--se-space-5);
   }
 }

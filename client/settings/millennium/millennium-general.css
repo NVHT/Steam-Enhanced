@@ -195,9 +195,9 @@
 }
 
 /* The label spans its row, so it starts at the dropdown's left edge */
-.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] ._2tALpM7z8naXJ35Pp5fNAG:not(se-none):not(#se-none):not(#se-p2):not(#se-p3),
-.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] ._2tALpM7z8naXJ35Pp5fNAG > div:not(#se-none):not(#se-p2):not(#se-p3),
-.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] ._3jMlJm4PQCA8SfNlUR99Fo:not(se-none):not(#se-none):not(#se-p2):not(#se-p3) {
+.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] .KCUAMncpiAg-:not(se-none):not(#se-none):not(#se-p2):not(#se-p3),
+.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] .KCUAMncpiAg- > div:not(#se-none):not(#se-p2):not(#se-p3),
+.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] .ApdBYSq-TZo-:not(se-none):not(#se-none):not(#se-p2):not(#se-p3) {
   align-self: stretch !important;
   width: 100% !important;
   text-align: left !important;
@@ -216,12 +216,12 @@
 }
 
 /* Label and dropdown stacked at the row's start (Steam pushes the control to the right) */
-.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] ._2tALpM7z8naXJ35Pp5fNAG:not(se-none):not(se-none):not(#se-none):not(#se-p2),
-.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] ._2tALpM7z8naXJ35Pp5fNAG > div:not(se-none):not(#se-none):not(#se-p2),
-.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] ._3jMlJm4PQCA8SfNlUR99Fo:not(se-none):not(se-none):not(#se-none):not(#se-p2),
-.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] .PSZtxj2h3MlyYv-c9dgke:not(se-none):not(se-none):not(#se-none):not(#se-p2),
-.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] .PSZtxj2h3MlyYv-c9dgke > div:not(se-none):not(#se-none):not(#se-p2),
-.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] .PSZtxj2h3MlyYv-c9dgke > div > div:not(#se-none):not(#se-p2) {
+.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] .KCUAMncpiAg-:not(se-none):not(se-none):not(#se-none):not(#se-p2),
+.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] .KCUAMncpiAg- > div:not(se-none):not(#se-none):not(#se-p2),
+.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] .ApdBYSq-TZo-:not(se-none):not(se-none):not(#se-none):not(#se-p2),
+.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] .VG45c-H2PHw-:not(se-none):not(se-none):not(#se-none):not(#se-p2),
+.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] .VG45c-H2PHw- > div:not(se-none):not(#se-none):not(#se-p2),
+.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] .VG45c-H2PHw- > div > div:not(#se-none):not(#se-p2) {
   flex: none !important;
   width: auto !important;
   margin: 0 !important;
@@ -229,7 +229,7 @@
   text-align: left !important;
 }
 
-.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] ._3jMlJm4PQCA8SfNlUR99Fo:not(#se-none):not(#se-p2) {
+.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] .ApdBYSq-TZo-:not(#se-none):not(#se-p2) {
   font: var(--se-label-font) !important;
   letter-spacing: var(--se-label-spacing) !important;
   text-transform: uppercase !important;
@@ -238,7 +238,7 @@
 }
 
 /* Millennium's long label, renamed: its text hidden, the short name drawn in its place */
-.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] ._3jMlJm4PQCA8SfNlUR99Fo[data-se-mglabel]:not(#se-none):not(#se-p2) {
+.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] .ApdBYSq-TZo-[data-se-mglabel]:not(#se-none):not(#se-p2) {
   font-size: 0 !important;
 }
 
@@ -253,7 +253,7 @@
   color: var(--se-text-muted);
 }
 
-.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] ._1W1to_azoBRG95oNAFpf9Q:not(#se-none):not(#se-p2) {
+.MillenniumSettings [data-se-mgsec="upd"] [data-se-c] ._7IQ7dO6JJsQ-:not(#se-none):not(#se-p2) {
   display: none !important;
 }
 
@@ -365,11 +365,11 @@
   box-shadow: none !important;
 }
 
-.MillenniumSettings [data-se-mgen] [data-se-c] ._3jMlJm4PQCA8SfNlUR99Fo:not(#se-none):not(#se-p2) {
+.MillenniumSettings [data-se-mgen] [data-se-c] .ApdBYSq-TZo-:not(#se-none):not(#se-p2) {
   font-size: var(--se-fs-md) !important;
 }
 
-.MillenniumSettings [data-se-mgen] [data-se-c] ._1W1to_azoBRG95oNAFpf9Q:not(#se-none):not(#se-p2) {
+.MillenniumSettings [data-se-mgen] [data-se-c] ._7IQ7dO6JJsQ-:not(#se-none):not(#se-p2) {
   font-size: var(--se-fs-sm) !important;
   line-height: 1.4 !important;
 }
@@ -404,13 +404,13 @@
 }
 
 /* Its labels and notes: the header says it all, and the buttons name themselves */
-.MillenniumSettings [data-se-mgsec="net"] [data-se-mgfield] ._2tALpM7z8naXJ35Pp5fNAG:not(#se-none):not(#se-p2) {
+.MillenniumSettings [data-se-mgsec="net"] [data-se-mgfield] .KCUAMncpiAg-:not(#se-none):not(#se-p2) {
   display: none !important;
 }
 
 /* The proxy field fills its cell (Steam right-aligns the control at a fixed width) */
-.MillenniumSettings [data-se-mgsec="net"] [data-se-mgfield="proxy"] .PSZtxj2h3MlyYv-c9dgke:not(#se-none):not(#se-p2),
-.MillenniumSettings [data-se-mgsec="net"] [data-se-mgfield="proxy"] .PSZtxj2h3MlyYv-c9dgke div:not(#se-none):not(#se-p2) {
+.MillenniumSettings [data-se-mgsec="net"] [data-se-mgfield="proxy"] .VG45c-H2PHw-:not(#se-none):not(#se-p2),
+.MillenniumSettings [data-se-mgsec="net"] [data-se-mgfield="proxy"] .VG45c-H2PHw- div:not(#se-none):not(#se-p2) {
   flex: 1 1 auto !important;
   width: 100% !important;
   max-width: none !important;
@@ -427,8 +427,8 @@
 }
 
 /* Set username / Set password: as wide as their label (Steam fixes the button's width) */
-.MillenniumSettings [data-se-mgsec="net"] :is([data-se-mgfield="user"], [data-se-mgfield="pass"]) .PSZtxj2h3MlyYv-c9dgke:not(se-none):not(#se-none):not(#se-p2),
-.MillenniumSettings [data-se-mgsec="net"] :is([data-se-mgfield="user"], [data-se-mgfield="pass"]) .PSZtxj2h3MlyYv-c9dgke div:not(#se-none):not(#se-p2),
+.MillenniumSettings [data-se-mgsec="net"] :is([data-se-mgfield="user"], [data-se-mgfield="pass"]) .VG45c-H2PHw-:not(se-none):not(#se-none):not(#se-p2),
+.MillenniumSettings [data-se-mgsec="net"] :is([data-se-mgfield="user"], [data-se-mgfield="pass"]) .VG45c-H2PHw- div:not(#se-none):not(#se-p2),
 .MillenniumSettings [data-se-mgsec="net"] :is([data-se-mgfield="user"], [data-se-mgfield="pass"]) .DialogButton:not(se-none):not(#se-none):not(#se-p2),
 .MillenniumSettings [data-se-mgsec="net"] :is([data-se-mgfield="user"], [data-se-mgfield="pass"]) button:not(.se-none):not(#se-none):not(#se-p2) {
   flex: none !important;

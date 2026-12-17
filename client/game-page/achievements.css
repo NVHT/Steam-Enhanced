@@ -11,7 +11,7 @@
  * sets data-se-count, and --se-pct for the bar) and, beside it, "You've unlocked…" over a gold bar;
  * Steam's medal is hidden.
  */
-._2xTb6N-jUUQ-mIkMB6OVMm:not(#se-none) {
+.z6sl2O9fNqw-:not(#se-none) {
   /* HighlightDiv */
   display: grid !important;
   grid-template-columns: 52px minmax(0, 1fr);
@@ -25,7 +25,7 @@
   box-shadow: none !important;
 }
 
-._2xTb6N-jUUQ-mIkMB6OVMm::before {
+.z6sl2O9fNqw-::before {
   content: '';
   grid-column: 1;
   grid-row: 1 / span 2;
@@ -36,7 +36,7 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-gold) 35%, transparent);
 }
 
-._2xTb6N-jUUQ-mIkMB6OVMm::after {
+.z6sl2O9fNqw-::after {
   content: attr(data-se-count);
   grid-column: 1;
   grid-row: 1 / span 2;
@@ -51,7 +51,7 @@
  * then the theme's own gold bar from --se-pct (set by achievements.js), so it no longer depends
  * on how this Steam build nests its bar and medal.
  */
-._2xTb6N-jUUQ-mIkMB6OVMm > ._3jC8om-5Sci_dkUB-6VYiU:not(#se-none) {
+.z6sl2O9fNqw- > .XBJQJ9hzHpI-:not(#se-none) {
   grid-column: 2;
   grid-row: 1 / span 2 !important;
   align-self: center !important;
@@ -65,18 +65,18 @@
   color: var(--se-text) !important;
 }
 
-._2xTb6N-jUUQ-mIkMB6OVMm > ._3jC8om-5Sci_dkUB-6VYiU ._14kZVEyaz7WX57N47z4Yr1 {
+.z6sl2O9fNqw- > .XBJQJ9hzHpI- .UUwtu-7VI8U- {
   color: var(--se-text-muted) !important;
   font-weight: 600;
 }
 
-._2xTb6N-jUUQ-mIkMB6OVMm > :not(._3jC8om-5Sci_dkUB-6VYiU):not(#se-none),
-._2xTb6N-jUUQ-mIkMB6OVMm ._3-Mt5LIsZO10peYvp8gXHa {
+.z6sl2O9fNqw- > :not(.XBJQJ9hzHpI-):not(#se-none),
+.z6sl2O9fNqw- .yTWFde4NmVw- {
   /* Everything but the line, and the DLC sets wherever this build puts them */
   display: none !important;
 }
 
-._2xTb6N-jUUQ-mIkMB6OVMm > ._3jC8om-5Sci_dkUB-6VYiU::after {
+.z6sl2O9fNqw- > .XBJQJ9hzHpI-::after {
   content: '';
   flex: 0 0 100%;
   height: 6px;
@@ -88,22 +88,22 @@
  * Steam's latest-unlock tiles (Featured): the banner's recent unlocks have them. The locked section
  * steps out once its achievements are in the one grid (achievements.js).
  */
-[data-se-sec="achievements"] ._1j_gja8bHXjiS-BeSQk8hb:not(#se-none),
-[data-se-sec="achievements"] ._3ca11X3AK6npLS3emMa5Lr[data-se-ach-merged]:not(#se-none) {
+[data-se-sec="achievements"] .WDeStG3BNfE-:not(#se-none),
+[data-se-sec="achievements"] .H8XUB95CsZU-[data-se-ach-merged]:not(#se-none) {
   /* Featured, UnachievedSection: Steam's own display (flex) */
   display: none !important;
 }
 
 /* Icon rows: rounded, a little gap */
-._1rvHQ_ELBAWYmrssg3iNZE:not(#se-none) {
+.ZwJja6fjHhk-:not(#se-none) {
   gap: var(--se-space-1) !important;
 }
 
-._1rvHQ_ELBAWYmrssg3iNZE img {
+.ZwJja6fjHhk- img {
   border-radius: var(--se-radius-sm) !important;
 }
 
-._1rvHQ_ELBAWYmrssg3iNZE ._2gISWIeEzZ9PNuAzVuMaWd:not(#se-none) {
+.ZwJja6fjHhk- ._5QIdf6NHEwk-:not(#se-none) {
   /* Remainder "+66" */
   border-radius: var(--se-radius-sm) !important;
   background: var(--se-surface-2) !important;
@@ -112,14 +112,14 @@
 }
 
 /* Locked: a quiet label and a 1px divider above */
-._3ca11X3AK6npLS3emMa5Lr:not(#se-none) {
+.H8XUB95CsZU-:not(#se-none) {
   margin-top: var(--se-space-2) !important;
   padding-top: var(--se-space-2) !important;
   border: 0 !important;
   box-shadow: var(--se-rule-top);
 }
 
-._3ca11X3AK6npLS3emMa5Lr .uoFNFZ7Hs5cF1IjP2fvPw:not(#se-none) {
+.H8XUB95CsZU- .mMpcOlH36Rc-:not(#se-none) {
   margin-bottom: var(--se-space-2) !important;
   font: 600 var(--se-fs-sm) var(--se-font) !important;
   color: var(--se-text-muted) !important;
@@ -127,13 +127,13 @@
 
 /* The theme's grid in it, nothing unlocked beside (achievements.js): placed as the merged grid,
    no label or divider. !important: the section's own above */
-[data-se-sec="achievements"] ._3ca11X3AK6npLS3emMa5Lr[data-se-ach-alone]:not(#se-none) {
+[data-se-sec="achievements"] .H8XUB95CsZU-[data-se-ach-alone]:not(#se-none) {
   margin-top: 0 !important;
   padding-top: 0 !important;
   box-shadow: none;
 }
 
-[data-se-sec="achievements"] ._3ca11X3AK6npLS3emMa5Lr[data-se-ach-alone] .uoFNFZ7Hs5cF1IjP2fvPw:not(#se-none) {
+[data-se-sec="achievements"] .H8XUB95CsZU-[data-se-ach-alone] .mMpcOlH36Rc-:not(#se-none) {
   display: none !important;
 }
 
@@ -143,19 +143,19 @@
  * Every icon and the "+N" get the same rounded corners as the latest-unlock icon,
  * without Steam's gold glow.
  */
-[data-se-sec="achievements"] ._2H_ytAwp5tfeou0kdWjLl4:not(#se-none) {
+[data-se-sec="achievements"] .D-EDPu54n5Y-:not(#se-none) {
   /* ItemWrapper */
   border-radius: var(--se-radius-sm) !important;
   overflow: hidden !important;
 }
 
-[data-se-sec="achievements"] ._2H_ytAwp5tfeou0kdWjLl4 *:not(#se-none) {
+[data-se-sec="achievements"] .D-EDPu54n5Y- *:not(#se-none) {
   border-radius: var(--se-radius-sm) !important;
   box-shadow: none !important;
 }
 
-[data-se-sec="achievements"] .lZ2c49vTWJ60klQOY9l2K:not(#se-none),
-[data-se-sec="achievements"] ._2gISWIeEzZ9PNuAzVuMaWd:not(#se-none) {
+[data-se-sec="achievements"] .UHtIe8PFi9w-:not(#se-none),
+[data-se-sec="achievements"] ._5QIdf6NHEwk-:not(#se-none) {
   /* RemainderContainer, Remainder: "+N" */
   border-radius: var(--se-radius-sm) !important;
   border: 0 !important;
@@ -258,43 +258,43 @@
  * own icons get the theme's gold edge, so they match whether or not the theme draws the row.
  * The image takes the frame's rounding; hover lifts the icon and firms the edge, without glow.
  */
-:is([data-se-sec="achievements"], [data-se-sec="activity"]) ._2HUbCbZUn27MliiC8gRxGB:not(#se-none),
-:is([data-se-sec="achievements"], [data-se-sec="activity"]) ._2D_EJk8-jCnfqiwoKkOMVh:not(#se-none),
-:is([data-se-sec="achievements"], [data-se-sec="activity"]) ._1Z2eJs9-zNTKcWKy4M-oDE:not(#se-none),
-:is([data-se-sec="achievements"], [data-se-sec="activity"]) ._1R1QQtfmrxNkfIGlKSdDqG:not(#se-none),
-:is([data-se-sec="achievements"], [data-se-sec="activity"]) .kt0NXHlg2kFjVkiN_2eEL:not(#se-none),
-:is([data-se-sec="achievements"], [data-se-sec="activity"]) ._3vFmYitX2pXuOenxR0blk8:not(#se-none) {
+:is([data-se-sec="achievements"], [data-se-sec="activity"]) .BBTroHQoCyM-:not(#se-none),
+:is([data-se-sec="achievements"], [data-se-sec="activity"]) .iDBkiENX-Ts-:not(#se-none),
+:is([data-se-sec="achievements"], [data-se-sec="activity"]) .u9pUjr0QdPk-:not(#se-none),
+:is([data-se-sec="achievements"], [data-se-sec="activity"]) .pZot2CAG0rQ-:not(#se-none),
+:is([data-se-sec="achievements"], [data-se-sec="activity"]) .tzerkVxSWek-:not(#se-none),
+:is([data-se-sec="achievements"], [data-se-sec="activity"]) .rl2nPtOHt2k-:not(#se-none) {
   display: none !important;
 }
 
-:is([data-se-sec="achievements"], [data-se-sec="activity"]) ._3s4Rq3jnntBVP7HbJj1RMQ:not(#se-none),
-:is([data-se-sec="achievements"], [data-se-sec="activity"]) ._2BCoqu4wd4ehkJkelVhjb3:not(#se-none) {
+:is([data-se-sec="achievements"], [data-se-sec="activity"]) ._9jZJV0arj-M-:not(#se-none),
+:is([data-se-sec="achievements"], [data-se-sec="activity"]) .HTU-WDYrxMw-:not(#se-none) {
   box-shadow: none !important;
 }
 
 /* IconGlow: also on the image itself, so only its light goes */
-[data-se-sec="achievements"] ._2HUbCbZUn27MliiC8gRxGB:not(#se-none),
-[data-se-sec="achievements"] ._1R1QQtfmrxNkfIGlKSdDqG:not(#se-none),
-[data-se-sec="achievements"] ._2HUbCbZUn27MliiC8gRxGB:not(#se-none)::before,
-[data-se-sec="achievements"] ._1R1QQtfmrxNkfIGlKSdDqG:not(#se-none)::before,
-[data-se-sec="achievements"] ._2HUbCbZUn27MliiC8gRxGB:not(#se-none)::after,
-[data-se-sec="achievements"] ._1R1QQtfmrxNkfIGlKSdDqG:not(#se-none)::after {
+[data-se-sec="achievements"] .BBTroHQoCyM-:not(#se-none),
+[data-se-sec="achievements"] .pZot2CAG0rQ-:not(#se-none),
+[data-se-sec="achievements"] .BBTroHQoCyM-:not(#se-none)::before,
+[data-se-sec="achievements"] .pZot2CAG0rQ-:not(#se-none)::before,
+[data-se-sec="achievements"] .BBTroHQoCyM-:not(#se-none)::after,
+[data-se-sec="achievements"] .pZot2CAG0rQ-:not(#se-none)::after {
   background: none !important;
   animation: none !important;
   filter: none !important;
   box-shadow: none !important;
 }
 
-:is([data-se-sec="achievements"], [data-se-sec="activity"]) ._1fEbX-PfpZ2FhkhttWcm-V:not(#se-none),
-:is([data-se-sec="achievements"], [data-se-sec="activity"]) ._1DmdUWkRKPlUYGtbBrrRtx:not(#se-none) {
+:is([data-se-sec="achievements"], [data-se-sec="activity"]) .Ii1w0bG4Pcc-:not(#se-none),
+:is([data-se-sec="achievements"], [data-se-sec="activity"]) .dc7pWlMQLmU-:not(#se-none) {
   position: relative !important;
   border-radius: var(--se-radius-md) !important;
   overflow: hidden !important;
   transition: transform var(--se-dur) var(--se-ease);
 }
 
-:is([data-se-sec="achievements"], [data-se-sec="activity"]) ._1fEbX-PfpZ2FhkhttWcm-V:not(#se-none)::after,
-:is([data-se-sec="achievements"], [data-se-sec="activity"]) ._1DmdUWkRKPlUYGtbBrrRtx:not(#se-none)::after {
+:is([data-se-sec="achievements"], [data-se-sec="activity"]) .Ii1w0bG4Pcc-:not(#se-none)::after,
+:is([data-se-sec="achievements"], [data-se-sec="activity"]) .dc7pWlMQLmU-:not(#se-none)::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -303,27 +303,27 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-gold) 32%, transparent);
 }
 
-:is([data-se-sec="achievements"], [data-se-sec="activity"]) :is(._1fEbX-PfpZ2FhkhttWcm-V, ._1DmdUWkRKPlUYGtbBrrRtx) img:not(#se-none) {
+:is([data-se-sec="achievements"], [data-se-sec="activity"]) :is(.Ii1w0bG4Pcc-, .dc7pWlMQLmU-) img:not(#se-none) {
   border-radius: inherit !important;
 }
 
-[data-se-sec="achievements"] ._2H_ytAwp5tfeou0kdWjLl4:hover ._1fEbX-PfpZ2FhkhttWcm-V:not(#se-none),
-[data-se-sec="achievements"] ._2H_ytAwp5tfeou0kdWjLl4:hover ._1DmdUWkRKPlUYGtbBrrRtx:not(#se-none),
-[data-se-sec="activity"] :is(._26QliGU0MSP6WN4r-RtI5q, .PrimaryAchievement):hover ._1fEbX-PfpZ2FhkhttWcm-V:not(#se-none),
-[data-se-sec="activity"] :is(._26QliGU0MSP6WN4r-RtI5q, .PrimaryAchievement):hover ._1DmdUWkRKPlUYGtbBrrRtx:not(#se-none) {
+[data-se-sec="achievements"] .D-EDPu54n5Y-:hover .Ii1w0bG4Pcc-:not(#se-none),
+[data-se-sec="achievements"] .D-EDPu54n5Y-:hover .dc7pWlMQLmU-:not(#se-none),
+[data-se-sec="activity"] :is(.Gx7eqwMln4w-, .PrimaryAchievement):hover .Ii1w0bG4Pcc-:not(#se-none),
+[data-se-sec="activity"] :is(.Gx7eqwMln4w-, .PrimaryAchievement):hover .dc7pWlMQLmU-:not(#se-none) {
   transform: translateY(-2px);
 }
 
-[data-se-sec="achievements"] ._3ca11X3AK6npLS3emMa5Lr ._1fEbX-PfpZ2FhkhttWcm-V:not(#se-none)::after,
-[data-se-sec="achievements"] ._3ca11X3AK6npLS3emMa5Lr ._1DmdUWkRKPlUYGtbBrrRtx:not(#se-none)::after {
+[data-se-sec="achievements"] .H8XUB95CsZU- .Ii1w0bG4Pcc-:not(#se-none)::after,
+[data-se-sec="achievements"] .H8XUB95CsZU- .dc7pWlMQLmU-:not(#se-none)::after {
   box-shadow: var(--se-edge);
 }
 
 .se-ach-ico:hover::after,
-[data-se-sec="achievements"] ._2H_ytAwp5tfeou0kdWjLl4:hover ._1fEbX-PfpZ2FhkhttWcm-V:not(#se-none)::after,
-[data-se-sec="achievements"] ._2H_ytAwp5tfeou0kdWjLl4:hover ._1DmdUWkRKPlUYGtbBrrRtx:not(#se-none)::after,
-[data-se-sec="activity"] :is(._26QliGU0MSP6WN4r-RtI5q, .PrimaryAchievement):hover ._1fEbX-PfpZ2FhkhttWcm-V:not(#se-none)::after,
-[data-se-sec="activity"] :is(._26QliGU0MSP6WN4r-RtI5q, .PrimaryAchievement):hover ._1DmdUWkRKPlUYGtbBrrRtx:not(#se-none)::after {
+[data-se-sec="achievements"] .D-EDPu54n5Y-:hover .Ii1w0bG4Pcc-:not(#se-none)::after,
+[data-se-sec="achievements"] .D-EDPu54n5Y-:hover .dc7pWlMQLmU-:not(#se-none)::after,
+[data-se-sec="activity"] :is(.Gx7eqwMln4w-, .PrimaryAchievement):hover .Ii1w0bG4Pcc-:not(#se-none)::after,
+[data-se-sec="activity"] :is(.Gx7eqwMln4w-, .PrimaryAchievement):hover .dc7pWlMQLmU-:not(#se-none)::after {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-gold) 70%, transparent) !important;
 }
 
@@ -346,7 +346,7 @@
  * The card in the band under the hero (client/game-page/layout.css): no surface of its own, it
  * sits on the page like the description beside it.
  */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"] > ._2r4TK4BAuU-J4FuF_O7v_5:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="achievements"] > .pPDrGEY0Zu4-:not(#se-none) {
   /* AppDetailsSection: the side column's card (overview.css) */
   padding: 0;
   border-radius: 0;
@@ -354,7 +354,7 @@
   box-shadow: none;
 }
 
-[data-se-sec="achievements"] ._31ptFGGMZrSQc5BCX1e5lm:not(#se-none) {
+[data-se-sec="achievements"] .EbDIB4Z1fD4-:not(#se-none) {
   /* AppDetailsSectionContainer */
   margin: var(--se-space-2) 0 0 !important;
   border-radius: 0 !important;
@@ -363,7 +363,7 @@
   overflow: visible;
 }
 
-[data-se-sec="achievements"] ._31ptFGGMZrSQc5BCX1e5lm ._5uvIN6jXDXzzck59F-nhv:not(#se-none) {
+[data-se-sec="achievements"] .EbDIB4Z1fD4- ._7Ul8rpgfZss-:not(#se-none) {
   /* Body */
   padding: 0 !important;
 }
@@ -372,23 +372,23 @@
  * In the band, the card's boxes down to its body fill the column; the icons follow the recent
  * unlocks, the spare room under them.
  */
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"]:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"] > ._2r4TK4BAuU-J4FuF_O7v_5:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"] ._31ptFGGMZrSQc5BCX1e5lm:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"] ._31ptFGGMZrSQc5BCX1e5lm > ._5uvIN6jXDXzzck59F-nhv:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="achievements"]:not(#se-none),
+.e7kJUePEtDg- [data-se-sec="achievements"] > .pPDrGEY0Zu4-:not(#se-none),
+.e7kJUePEtDg- [data-se-sec="achievements"] .EbDIB4Z1fD4-:not(#se-none),
+.e7kJUePEtDg- [data-se-sec="achievements"] .EbDIB4Z1fD4- > ._7Ul8rpgfZss-:not(#se-none) {
   display: flex !important;
   flex-direction: column;
   min-height: 0;
 }
 
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"] > ._2r4TK4BAuU-J4FuF_O7v_5:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"] ._31ptFGGMZrSQc5BCX1e5lm:not(#se-none),
-._27RcNu8aXKBpYkHcNNrt-X [data-se-sec="achievements"] ._31ptFGGMZrSQc5BCX1e5lm > ._5uvIN6jXDXzzck59F-nhv:not(#se-none) {
+.e7kJUePEtDg- [data-se-sec="achievements"] > .pPDrGEY0Zu4-:not(#se-none),
+.e7kJUePEtDg- [data-se-sec="achievements"] .EbDIB4Z1fD4-:not(#se-none),
+.e7kJUePEtDg- [data-se-sec="achievements"] .EbDIB4Z1fD4- > ._7Ul8rpgfZss-:not(#se-none) {
   flex: 1 1 auto;
 }
 
 /* "View My Achievements" as a link on the heading's line (client/game-page/cards.js). */
-._1Q2q_tQ9_Eq8YdEHNAHS3F[data-se-has-link] {
+.dAbleiHmMlo-[data-se-has-link] {
   display: flex !important;
   flex-wrap: wrap;
   align-items: baseline;
@@ -396,7 +396,7 @@
   row-gap: var(--se-space-1);
 }
 
-._1Q2q_tQ9_Eq8YdEHNAHS3F[data-se-has-link] > :not(.se-ach-view) {
+.dAbleiHmMlo-[data-se-has-link] > :not(.se-ach-view) {
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -575,19 +575,19 @@
  */
 /* Tier colors and auras: client/shared/achievement-tiers.css. */
 .se-ach-ico[data-se-tier],
-[data-se-sec="achievements"] :is(._1fEbX-PfpZ2FhkhttWcm-V, ._1DmdUWkRKPlUYGtbBrrRtx)[data-se-tier]:not(#se-none) {
+[data-se-sec="achievements"] :is(.Ii1w0bG4Pcc-, .dc7pWlMQLmU-)[data-se-tier]:not(#se-none) {
   overflow: visible !important;
   box-shadow: var(--se-tier-aura) color-mix(in srgb, var(--se-tier) 60%, transparent) !important;
 }
 
 .se-ach-ico[data-se-tier-locked],
-[data-se-sec="achievements"] :is(._1fEbX-PfpZ2FhkhttWcm-V, ._1DmdUWkRKPlUYGtbBrrRtx)[data-se-tier-locked]:not(#se-none) {
+[data-se-sec="achievements"] :is(.Ii1w0bG4Pcc-, .dc7pWlMQLmU-)[data-se-tier-locked]:not(#se-none) {
   box-shadow: none !important;
 }
 
 /* A neutral hairline instead of the gold edge: the tier effects carry the color. */
 .se-ach-ico[data-se-tier]::after,
-[data-se-sec="achievements"] :is(._1fEbX-PfpZ2FhkhttWcm-V, ._1DmdUWkRKPlUYGtbBrrRtx)[data-se-tier]:not(#se-none)::after {
+[data-se-sec="achievements"] :is(.Ii1w0bG4Pcc-, .dc7pWlMQLmU-)[data-se-tier]:not(#se-none)::after {
   box-shadow: var(--se-edge-divider) !important;
 }
 
@@ -607,7 +607,7 @@
  * blue warming toward gold near 100% (--se-banner, set per game); mastered: gold, a filled trophy
  * with sparkles. Each tier is shown on the right by a sample of its achievements.
  */
-._2xTb6N-jUUQ-mIkMB6OVMm[data-se-replaced]:not(#se-none) {
+.z6sl2O9fNqw-[data-se-replaced]:not(#se-none) {
   /* HighlightDiv: outranks its own display: grid above */
   display: none !important;
 }
@@ -801,19 +801,19 @@
 }
 
 /*
- * Steam's set rows, a game whose achievements come in sets (GroupsSection ._3RNWlqbjgrjY8dgjfUoJvY:
- * "1 base game set", its DLC row .DLC ._3rlhwEkKW72fm952pZicBK): two chips on one line instead of
+ * Steam's set rows, a game whose achievements come in sets (GroupsSection .bUv7ZmTykyg-:
+ * "1 base game set", its DLC row .DLC .TOLkp-zTgWM-): two chips on one line instead of
  * Steam's full-width bars (sp.css: a column, a blue wash and a plum gradient). achievements.js
  * takes their height off the icon grid's room.
  */
-[data-se-sec="achievements"] ._3RNWlqbjgrjY8dgjfUoJvY {
+[data-se-sec="achievements"] .bUv7ZmTykyg- {
   flex-direction: row;
   flex-wrap: wrap;
   gap: var(--se-space-2);
   margin: 0 0 var(--se-space-4);
 }
 
-[data-se-sec="achievements"] ._3RNWlqbjgrjY8dgjfUoJvY > div {
+[data-se-sec="achievements"] .bUv7ZmTykyg- > div {
   --se-set: var(--se-accent);
   display: inline-flex;
   align-items: center;
@@ -826,7 +826,7 @@
   color: var(--se-set);
 }
 
-[data-se-sec="achievements"] ._3RNWlqbjgrjY8dgjfUoJvY > div._3rlhwEkKW72fm952pZicBK {
+[data-se-sec="achievements"] .bUv7ZmTykyg- > div.TOLkp-zTgWM- {
   --se-set: var(--se-dlc);
 }
 

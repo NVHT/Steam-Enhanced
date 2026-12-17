@@ -9,17 +9,17 @@
 
 /* The game's head: on the window's ground (Steam lays a white wash), under the title bar's
    buttons, which sit over it */
-html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._3BfZdHfjYYh4SgetsHLs0M {
+html[data-se-web] .a924d-UhvAk- .O9URyEnRjtc- {
   background: none;
 }
 
 /* The list of achievements: one card, rounded as the pinned one */
-html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._1BnbXfdEvRubouJucJRU7z {
+html[data-se-web] .a924d-UhvAk- .mO--At6y9Bk- {
   overflow: hidden;
   border-radius: var(--se-radius-card);
 }
 
-html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._19Vm5Rp9my8iJURrNMCKUo {
+html[data-se-web] .a924d-UhvAk- .hBLCLdn2tcs- {
   border-radius: var(--se-radius-card);
   background: var(--se-surface);
 }
@@ -31,35 +31,35 @@ html[data-se-web] .C9tvuqqEXGcrkcAtHrQ_R ._19Vm5Rp9my8iJURrNMCKUo {
  * AchievementIconWrapper _1DmdUWk…, Icon M5YgSyr…, RareAchievementIconGlowContainerRoot _1R1QQtf…,
  * GlobalProgressSection duFFD6J…
  */
-html[data-se-web] .ZjLfk-YYYg2BeAX0wJt3k[data-se-tier] ._1DmdUWkRKPlUYGtbBrrRtx {
+html[data-se-web] .FG2fskqwjdY-[data-se-tier] .dc7pWlMQLmU- {
   position: relative;
   border-radius: var(--se-radius-sm);
 }
 
-html[data-se-web] .ZjLfk-YYYg2BeAX0wJt3k[data-se-tier] ._1DmdUWkRKPlUYGtbBrrRtx img.M5YgSyrfvCXXY_XYhYzcl {
+html[data-se-web] .FG2fskqwjdY-[data-se-tier] .dc7pWlMQLmU- img.CK7wluN09Eo- {
   border-radius: var(--se-radius-sm);
 }
 
-html[data-se-web] .ZjLfk-YYYg2BeAX0wJt3k[data-se-tier]:not([data-se-tier-locked]) ._1DmdUWkRKPlUYGtbBrrRtx img.M5YgSyrfvCXXY_XYhYzcl {
+html[data-se-web] .FG2fskqwjdY-[data-se-tier]:not([data-se-tier-locked]) .dc7pWlMQLmU- img.CK7wluN09Eo- {
   box-shadow: 0 0 0 1px var(--se-white-10), var(--se-tier-aura) color-mix(in srgb, var(--se-tier) 60%, transparent);
 }
 
-html[data-se-web] .ZjLfk-YYYg2BeAX0wJt3k[data-se-tier] ._1R1QQtfmrxNkfIGlKSdDqG {
+html[data-se-web] .FG2fskqwjdY-[data-se-tier] .pZot2CAG0rQ- {
   display: none;
 }
 
-html[data-se-web] .ZjLfk-YYYg2BeAX0wJt3k[data-se-tier] .se-ach-spark {
+html[data-se-web] .FG2fskqwjdY-[data-se-tier] .se-ach-spark {
   animation: none;
 }
 
 /* Its text and globe (GlobalProgressText e7973cA…, GlobalProgressIcon _2os_y_b…) */
-html[data-se-web] .ZjLfk-YYYg2BeAX0wJt3k[data-se-tier] .duFFD6JnLWyjjpuQrgjmq .e7973cA3wCnzPWJJJJ1Hn,
-html[data-se-web] .ZjLfk-YYYg2BeAX0wJt3k[data-se-tier] .duFFD6JnLWyjjpuQrgjmq ._2os_y_bu7nCj8k2lal-QFT {
+html[data-se-web] .FG2fskqwjdY-[data-se-tier] ._8bMU-c7g7HI- ._2MnUdIUJr7c-,
+html[data-se-web] .FG2fskqwjdY-[data-se-tier] ._8bMU-c7g7HI- .CFeRCjyB5us- {
   color: var(--se-tier);
 }
 
 /* Its hover card: client/shared/achievement-tip.css; still in the overlay, where a twinkle over a
    game draws its eye */
-html[data-se-web] .qKGAkzRGZQ9oo5pqwWwPX .se-ach-spark {
+html[data-se-web] ._2KGKjN-sgQI- .se-ach-spark {
   animation: none;
 }

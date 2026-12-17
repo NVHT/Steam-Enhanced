@@ -12,7 +12,7 @@
  *   [ chips ......................... ][ filter ][ ⇕ ][ Details | Raw ]
  *   [ section cards, or the raw report (scrolls) ............ ]
  *   [ maker · entries · size ][ ......... ][ Submit ][ Copy ][ Close ]
- * SystemReportDialog _2TAQYpbxatDYN3Ex76KX5u, SystemReportContainer _7jaC6UFFrvcKq2UlJr1Pb.
+ * SystemReportDialog _8jrX85q9C0g-, SystemReportContainer og8-oRO1fEg-.
  * Every element from the root to DialogBody carries [data-se-sysreport-chain] and fills its parent.
  */
 
@@ -66,7 +66,7 @@
 }
 
 /* Steam's report box stays mounted for React, out of sight */
-[data-se-sysreport] ._7jaC6UFFrvcKq2UlJr1Pb:not(#se-none) {
+[data-se-sysreport] .og8-oRO1fEg-:not(#se-none) {
   display: none !important;
 }
 

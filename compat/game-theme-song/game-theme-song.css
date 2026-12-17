@@ -14,11 +14,11 @@
 /* ---------- 1. Game page ---------- */
 
 /* AppButtonsContainer > MenuButtonContainer: after Manage (layout.css puts both second) */
-.lO1IF132jJ1gc9yz2HYvV > ._3oddBTkj_FjknCgBnPqcmQ:has([data-se-icon="music"]) {
+.gEMzlQsynR0- > ._97yCnK7DYb8-:has([data-se-icon="music"]) {
   order: 3;
 }
 
-._1EAxK56o5a9Nieu5HYkJ4k [data-se-icon="music"] {
+.adOMewsWMfo- [data-se-icon="music"] {
   --se-btn-icon: var(--se-icon-music);
 }
 
@@ -26,7 +26,7 @@
  * The plugin adds a "now playing" line it never fills to the banner (TopCapsule) and positions the
  * banner for it, which wakes Steam's z-index: -1000 there. !important: its inline position.
  */
-.NZMJ6g2iVnFsOOp-lDmIP:has(> .gts-now-playing:empty) {
+.i9KcRmbfbvg-:has(> .gts-now-playing:empty) {
   position: static !important;
 }
 
@@ -303,7 +303,7 @@ html[data-se-gts] .DialogContent_InnerWidth {
 }
 
 /* Field: a row of one card, a hairline between two */
-[data-se-gts-page] .eKmEXJCm_lgme24Fp_HWt:not(#se-none) {
+[data-se-gts-page] .kwxrGJQL5-4-:not(#se-none) {
   flex: none;
   align-items: center;
   margin: 0;
@@ -313,34 +313,34 @@ html[data-se-gts] .DialogContent_InnerWidth {
   animation: none;
 }
 
-[data-se-gts-page] .eKmEXJCm_lgme24Fp_HWt:not(#se-none):first-child {
+[data-se-gts-page] .kwxrGJQL5-4-:not(#se-none):first-child {
   border-top-left-radius: var(--se-radius-lg);
   border-top-right-radius: var(--se-radius-lg);
 }
 
-[data-se-gts-page] .eKmEXJCm_lgme24Fp_HWt:not(#se-none):not(:has(+ .eKmEXJCm_lgme24Fp_HWt)) {
+[data-se-gts-page] .kwxrGJQL5-4-:not(#se-none):not(:has(+ .kwxrGJQL5-4-)) {
   border-bottom-left-radius: var(--se-radius-lg);
   border-bottom-right-radius: var(--se-radius-lg);
 }
 
-[data-se-gts-page] .eKmEXJCm_lgme24Fp_HWt:not(#se-none) + .eKmEXJCm_lgme24Fp_HWt {
+[data-se-gts-page] .kwxrGJQL5-4-:not(#se-none) + .kwxrGJQL5-4- {
   border-top: 1px solid var(--se-hairline);
 }
 
 /* Steam's separator */
-[data-se-gts-page] .eKmEXJCm_lgme24Fp_HWt:not(#se-none)::after {
+[data-se-gts-page] .kwxrGJQL5-4-:not(#se-none)::after {
   display: none;
 }
 
 /* FieldLabel */
-[data-se-gts-page] ._3jMlJm4PQCA8SfNlUR99Fo:not(#se-none) {
+[data-se-gts-page] .ApdBYSq-TZo-:not(#se-none) {
   align-items: center;
   color: var(--se-text);
   font: 600 var(--se-fs-md) / 19px var(--se-font);
 }
 
 /* FieldDescription */
-[data-se-gts-page] ._1W1to_azoBRG95oNAFpf9Q:not(#se-none) {
+[data-se-gts-page] ._7IQ7dO6JJsQ-:not(#se-none) {
   margin-top: var(--se-space-half);
   color: var(--se-text-muted);
   font: 500 var(--se-fs-base) / 1.4 var(--se-font);
@@ -348,7 +348,7 @@ html[data-se-gts] .DialogContent_InnerWidth {
 }
 
 /* A game's icon */
-[data-se-gts-page="custom"] ._2DM37juowId1V_DScp3l4 img {
+[data-se-gts-page="custom"] .-mv7APUvgY0- img {
   border-radius: var(--se-radius-sm) !important;
 }
 
@@ -364,8 +364,8 @@ html[data-se-gts] .DialogContent_InnerWidth {
 }
 
 /* SliderHandle, in both of Steam's slider modules: a 24 px handle centred on the track again at 16 */
-[data-se-gts-page] ._2tYbweNgKYhawAUtGhUcMC:not(#se-none),
-[data-se-gts-page] ._11PBfip2UlKlY3vWSz8PA4:not(#se-none) {
+[data-se-gts-page] .IbP2BX0EgtE-:not(#se-none),
+[data-se-gts-page] ._1MCEBwX9aDk-:not(#se-none) {
   width: 16px;
   height: 16px;
   margin: 0;
@@ -376,17 +376,17 @@ html[data-se-gts] .DialogContent_InnerWidth {
 }
 
 /* DescriptionValue: a slider's value at the label's end */
-[data-se-gts-page] ._32UKkQuhmS8Wq50hS4B1-m:not(#se-none),
-[data-se-gts-page] ._11I0_AlsB40ak50752rsuy:not(#se-none) {
+[data-se-gts-page] ._4Oy5nGKs-t4-:not(#se-none),
+[data-se-gts-page] .mA3CQrjmNSA-:not(#se-none) {
   color: var(--se-text);
   font: 700 var(--se-fs-base) / 19px var(--se-font);
 }
 
 /* EditableValue, and FakeEditableValue, the copy Steam measures it by: the same box */
-[data-se-gts-page] ._1RCQr6jUIflhTYf-OyG0cJ:not(#se-none),
-[data-se-gts-page] ._3aMlipGagTx2AjSsMP_yZj:not(#se-none),
-[data-se-gts-page] ._2tt9uBUyXzUVCn5TavZfrc:not(#se-none),
-[data-se-gts-page] ._1iWWSmS4pDD1vKNDTkghbh:not(#se-none) {
+[data-se-gts-page] .O2LZUCHtubo-:not(#se-none),
+[data-se-gts-page] .j2YrMR9hDME-:not(#se-none),
+[data-se-gts-page] .TmeBekwP4cI-:not(#se-none),
+[data-se-gts-page] .oylEDEXxd0k-:not(#se-none) {
   border-radius: var(--se-radius-sm);
   background: var(--se-field);
   box-shadow: var(--se-edge);
@@ -394,8 +394,8 @@ html[data-se-gts] .DialogContent_InnerWidth {
   font: 600 var(--se-fs-base) / 20px var(--se-font);
 }
 
-[data-se-gts-page] ._1RCQr6jUIflhTYf-OyG0cJ:not(#se-none):focus,
-[data-se-gts-page] ._3aMlipGagTx2AjSsMP_yZj:not(#se-none):focus {
+[data-se-gts-page] .O2LZUCHtubo-:not(#se-none):focus,
+[data-se-gts-page] .j2YrMR9hDME-:not(#se-none):focus {
   box-shadow: var(--se-search-edge-focus);
 }
 

@@ -1,9 +1,9 @@
 /*
  * Game page: the cover in a missing hero's place (game-hero.js). TopCapsule
- * ._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP, as tall as with art (layout.css), an ultrawide
+ * .tBc3IiNaaho- .i9KcRmbfbvg-, as tall as with art (layout.css), an ultrawide
  * window's cap included. !important: Steam's height and 320 px cap (sp.css), as there.
  */
-._2gZXhRmKUk68pA28-5ZmGQ .NZMJ6g2iVnFsOOp-lDmIP.NZMJ6g2iVnFsOOp-lDmIP[data-se-cover-hero] {
+.tBc3IiNaaho- .i9KcRmbfbvg-.i9KcRmbfbvg-[data-se-cover-hero] {
   --header-height: calc(min(100cqw * 620 / 1920, 60vh) + var(--se-gp-hero-fit, 0px)) !important;
   height: var(--header-height) !important;
   max-height: none !important;

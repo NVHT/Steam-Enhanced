@@ -15,23 +15,23 @@
  *   [ list (scrolls), or the empty state ........... ]
  *   [ Browse ][ 3 selected · Clear ][ ... ][ Add ][ Cancel ]
  *
- * AddNonSteamGameDialog _1tQy-wDVMFDobGfNObgSHR (on the popup's <html>), Content zhaKeChn9HPNSMtk0ami_,
- * Header _3m0MnUo45wjLOfNLpZ-3KH, Checkbox f3L-gWeCGaYVMycozN4-G, Icon _3LUXL_VMp1Xgs-ocraeTNk,
- * AppName _1kVk1iZQs3Blqmz6k0qeFV, ExePath _1LM_TWL_05e13S1LS9wHao, GameList _1e6tjguQEHdYIehM9aRmO5,
- * LoadingContainer _2xttHmlEaBDSek3NmEjep0, GameRow _1cXzMrhKqoTeIK_bPpNLIC,
- * IconContainer _1lI4JF6IbYhApR8FbMR8Nr, Footer kOsdHFGVApmVzmcTgOixo, Spacer _3bbcwJGlQfS9N6OThAq_PH,
- * BrowseButton _3XOLUJOxOIjqw9EpFcBr0z.
+ * AddNonSteamGameDialog b-TWrhXXcbw- (on the popup's <html>), Content KxUGCcjKvz4-,
+ * Header js9L--AlcBg-, Checkbox pXztbi3PH2c-, Icon _-155nN83owM-,
+ * AppName tht4-l-WEH8-, ExePath WoLprBvCjnE-, GameList uOtlrDj-4uM-,
+ * LoadingContainer _0oHACzvSSlg-, GameRow a7HNq2bJ93I-,
+ * IconContainer NuEpbz0AZ-0-, Footer _8EXskMgLNPA-, Spacer KUd9idOHMvA-,
+ * BrowseButton jjnI9ovhxJE-.
  */
 
 /* ---------- Search ---------- */
 
 /* The theme's search field: the magnifier at its start; Steam's clear action stays at the end */
-.zhaKeChn9HPNSMtk0ami_ > .DialogInput_Wrapper:not(#se-none) {
+.KxUGCcjKvz4- > .DialogInput_Wrapper:not(#se-none) {
   position: relative;
   margin: 0 !important;
 }
 
-.zhaKeChn9HPNSMtk0ami_ > .DialogInput_Wrapper::before {
+.KxUGCcjKvz4- > .DialogInput_Wrapper::before {
   content: '';
   position: absolute;
   inset-inline-start: var(--se-search-pad);
@@ -47,7 +47,7 @@
 }
 
 /* !important: dialogs.css's field rule (.DialogTextInputBase) sets these with it */
-.zhaKeChn9HPNSMtk0ami_ > .DialogInput_Wrapper .DialogTextInputBase:not(#se-none) {
+.KxUGCcjKvz4- > .DialogInput_Wrapper .DialogTextInputBase:not(#se-none) {
   height: var(--se-search-h);
   padding-inline-start: calc(var(--se-search-pad) + var(--se-search-icon-size) + var(--se-search-gap)) !important;
   border-radius: var(--se-search-radius) !important;
@@ -57,21 +57,21 @@
   color: var(--se-search-text) !important;
 }
 
-.zhaKeChn9HPNSMtk0ami_ > .DialogInput_Wrapper .DialogTextInputBase:not(#se-none):hover:not(:focus) {
+.KxUGCcjKvz4- > .DialogInput_Wrapper .DialogTextInputBase:not(#se-none):hover:not(:focus) {
   box-shadow: var(--se-search-edge-hover) !important;
 }
 
-.zhaKeChn9HPNSMtk0ami_ > .DialogInput_Wrapper .DialogTextInputBase:not(#se-none):focus {
+.KxUGCcjKvz4- > .DialogInput_Wrapper .DialogTextInputBase:not(#se-none):focus {
   box-shadow: var(--se-search-edge-focus) !important;
 }
 
-.zhaKeChn9HPNSMtk0ami_ > .DialogInput_Wrapper .DialogTextInputBase::placeholder {
+.KxUGCcjKvz4- > .DialogInput_Wrapper .DialogTextInputBase::placeholder {
   color: var(--se-search-placeholder);
 }
 
 /* ---------- List ---------- */
 
-.zhaKeChn9HPNSMtk0ami_ ._1e6tjguQEHdYIehM9aRmO5:not(#se-none) {
+.KxUGCcjKvz4- .uOtlrDj-4uM-:not(#se-none) {
   min-height: 0;
   padding: var(--se-space-1);
   border: 0;
@@ -83,14 +83,14 @@
   outline: none;
 }
 
-.zhaKeChn9HPNSMtk0ami_ ._1e6tjguQEHdYIehM9aRmO5:focus-visible {
+.KxUGCcjKvz4- .uOtlrDj-4uM-:focus-visible {
   box-shadow: none;
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);
 }
 
 /* Card row: icon | name over path | check */
-.zhaKeChn9HPNSMtk0ami_ ._1cXzMrhKqoTeIK_bPpNLIC:not(#se-none) {
+.KxUGCcjKvz4- .a7HNq2bJ93I-:not(#se-none) {
   position: relative;
   box-sizing: border-box;
   display: grid;
@@ -112,29 +112,29 @@
   transition: background-color var(--se-dur-fast) var(--se-ease), box-shadow var(--se-dur-fast) var(--se-ease);
 }
 
-.zhaKeChn9HPNSMtk0ami_ ._1cXzMrhKqoTeIK_bPpNLIC:not(#se-none):hover {
+.KxUGCcjKvz4- .a7HNq2bJ93I-:not(#se-none):hover {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
   --se-offline: var(--se-text-muted);
 }
 
-.zhaKeChn9HPNSMtk0ami_ ._1cXzMrhKqoTeIK_bPpNLIC:not(#se-none):focus-visible {
+.KxUGCcjKvz4- .a7HNq2bJ93I-:not(#se-none):focus-visible {
   box-shadow: none;
   outline: var(--se-focus-outline);
   outline-offset: var(--se-focus-offset);
 }
 
-.zhaKeChn9HPNSMtk0ami_ ._1cXzMrhKqoTeIK_bPpNLIC:has(.DialogCheckbox.Active):not(#se-none) {
+.KxUGCcjKvz4- .a7HNq2bJ93I-:has(.DialogCheckbox.Active):not(#se-none) {
   background: var(--se-accent-tint);
 }
 
-.zhaKeChn9HPNSMtk0ami_ ._1cXzMrhKqoTeIK_bPpNLIC:has(.DialogCheckbox.Active):not(#se-none):hover {
+.KxUGCcjKvz4- .a7HNq2bJ93I-:has(.DialogCheckbox.Active):not(#se-none):hover {
   background: color-mix(in srgb, var(--se-accent) 20%, transparent);
 }
 
 /* Icon tile; a program without an icon shows its initial */
-.zhaKeChn9HPNSMtk0ami_ ._1cXzMrhKqoTeIK_bPpNLIC ._1lI4JF6IbYhApR8FbMR8Nr:not(#se-none) {
+.KxUGCcjKvz4- .a7HNq2bJ93I- .NuEpbz0AZ-0-:not(#se-none) {
   grid-area: icon;
   display: grid;
   place-items: center;
@@ -146,20 +146,20 @@
   box-shadow: var(--se-edge);
 }
 
-.zhaKeChn9HPNSMtk0ami_ ._1cXzMrhKqoTeIK_bPpNLIC ._1lI4JF6IbYhApR8FbMR8Nr img:not(#se-none) {
+.KxUGCcjKvz4- .a7HNq2bJ93I- .NuEpbz0AZ-0- img:not(#se-none) {
   width: 28px;
   height: 28px;
   object-fit: contain;
   border-radius: var(--se-radius-xs);
 }
 
-.zhaKeChn9HPNSMtk0ami_ ._1lI4JF6IbYhApR8FbMR8Nr:empty::before {
+.KxUGCcjKvz4- .NuEpbz0AZ-0-:empty::before {
   content: attr(data-se-initial);
   font: 700 var(--se-fs-lg) var(--se-font);
   color: var(--se-text-faint);
 }
 
-.zhaKeChn9HPNSMtk0ami_ ._1cXzMrhKqoTeIK_bPpNLIC ._1kVk1iZQs3Blqmz6k0qeFV:not(#se-none) {
+.KxUGCcjKvz4- .a7HNq2bJ93I- .tht4-l-WEH8-:not(#se-none) {
   grid-area: name;
   align-self: end;
   min-width: 0;
@@ -173,11 +173,11 @@
   text-overflow: ellipsis;
 }
 
-.zhaKeChn9HPNSMtk0ami_ ._1cXzMrhKqoTeIK_bPpNLIC:has(.DialogCheckbox.Active) ._1kVk1iZQs3Blqmz6k0qeFV:not(#se-none) {
+.KxUGCcjKvz4- .a7HNq2bJ93I-:has(.DialogCheckbox.Active) .tht4-l-WEH8-:not(#se-none) {
   color: var(--se-text-strong);
 }
 
-.zhaKeChn9HPNSMtk0ami_ ._1cXzMrhKqoTeIK_bPpNLIC ._1LM_TWL_05e13S1LS9wHao:not(#se-none) {
+.KxUGCcjKvz4- .a7HNq2bJ93I- .WoLprBvCjnE-:not(#se-none) {
   grid-area: path;
   align-self: start;
   min-width: 0;
@@ -193,7 +193,7 @@
 }
 
 /* Round check at the row's end */
-.zhaKeChn9HPNSMtk0ami_ ._1cXzMrhKqoTeIK_bPpNLIC .f3L-gWeCGaYVMycozN4-G:not(#se-none) {
+.KxUGCcjKvz4- .a7HNq2bJ93I- .pXztbi3PH2c-:not(#se-none) {
   grid-area: check;
   display: grid;
   place-items: center;
@@ -203,7 +203,7 @@
   padding: 0;
 }
 
-.zhaKeChn9HPNSMtk0ami_ ._1cXzMrhKqoTeIK_bPpNLIC .DialogCheckbox:not(#se-none) {
+.KxUGCcjKvz4- .a7HNq2bJ93I- .DialogCheckbox:not(#se-none) {
   width: 20px !important;
   height: 20px !important;
   min-width: 20px;
@@ -215,22 +215,22 @@
   transition: background-color var(--se-dur-fast) var(--se-ease), box-shadow var(--se-dur-fast) var(--se-ease) !important;
 }
 
-.zhaKeChn9HPNSMtk0ami_ ._1cXzMrhKqoTeIK_bPpNLIC:hover .DialogCheckbox:not(#se-none):not(.Active) {
+.KxUGCcjKvz4- .a7HNq2bJ93I-:hover .DialogCheckbox:not(#se-none):not(.Active) {
   box-shadow: inset 0 0 0 1.5px var(--se-white-25) !important;
 }
 
-.zhaKeChn9HPNSMtk0ami_ ._1cXzMrhKqoTeIK_bPpNLIC .DialogCheckbox.Active:not(#se-none) {
+.KxUGCcjKvz4- .a7HNq2bJ93I- .DialogCheckbox.Active:not(#se-none) {
   background: var(--se-accent) !important;
   box-shadow: 0 0 0 3px var(--se-accent-tint) !important;
 }
 
-.zhaKeChn9HPNSMtk0ami_ ._1cXzMrhKqoTeIK_bPpNLIC .DialogCheckbox svg:not(#se-none) {
+.KxUGCcjKvz4- .a7HNq2bJ93I- .DialogCheckbox svg:not(#se-none) {
   width: 62% !important;
   height: 62% !important;
 }
 
 /* Loading: Steam's throbber, centred in the list */
-.zhaKeChn9HPNSMtk0ami_ ._2xttHmlEaBDSek3NmEjep0:not(#se-none) {
+.KxUGCcjKvz4- ._0oHACzvSSlg-:not(#se-none) {
   display: grid;
   place-items: center;
   min-height: 100%;
@@ -238,27 +238,27 @@
 
 /* ---------- Footer ---------- */
 
-.zhaKeChn9HPNSMtk0ami_ .kOsdHFGVApmVzmcTgOixo:not(#se-none) {
+.KxUGCcjKvz4- ._8EXskMgLNPA-:not(#se-none) {
   display: flex;
   align-items: center;
   gap: var(--se-space-2);
   padding-top: 0;
 }
 
-.zhaKeChn9HPNSMtk0ami_ .kOsdHFGVApmVzmcTgOixo > button.DialogButton:not(#se-none) {
+.KxUGCcjKvz4- ._8EXskMgLNPA- > button.DialogButton:not(#se-none) {
   flex: none;
   width: auto;
   min-width: 100px;
   margin: 0 !important;
 }
 
-.zhaKeChn9HPNSMtk0ami_ .kOsdHFGVApmVzmcTgOixo > ._3bbcwJGlQfS9N6OThAq_PH:not(#se-none) {
+.KxUGCcjKvz4- ._8EXskMgLNPA- > .KUd9idOHMvA-:not(#se-none) {
   flex: 1 1 auto;
 }
 
 /* Browse… and Add carry a duotone glyph (inline SVG, added by the script) */
-.zhaKeChn9HPNSMtk0ami_ .kOsdHFGVApmVzmcTgOixo > button._3XOLUJOxOIjqw9EpFcBr0z:not(#se-none),
-.zhaKeChn9HPNSMtk0ami_ .kOsdHFGVApmVzmcTgOixo > button.DialogButton.Primary:not(#se-none) {
+.KxUGCcjKvz4- ._8EXskMgLNPA- > button.jjnI9ovhxJE-:not(#se-none),
+.KxUGCcjKvz4- ._8EXskMgLNPA- > button.DialogButton.Primary:not(#se-none) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -279,14 +279,14 @@ button > svg.se-ns-btn-icon {
 }
 
 /* The selected count on Add Selected Programs */
-.zhaKeChn9HPNSMtk0ami_ .kOsdHFGVApmVzmcTgOixo > button[data-se-count]:not(#se-none) {
+.KxUGCcjKvz4- ._8EXskMgLNPA- > button[data-se-count]:not(#se-none) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--se-space-2);
 }
 
-.zhaKeChn9HPNSMtk0ami_ .kOsdHFGVApmVzmcTgOixo > button[data-se-count]::after {
+.KxUGCcjKvz4- ._8EXskMgLNPA- > button[data-se-count]::after {
   content: attr(data-se-count);
   min-width: 20px;
   height: 20px;
@@ -301,7 +301,7 @@ button > svg.se-ns-btn-icon {
 
 /* ---------- Built view ([data-se-ns]) ---------- */
 
-[data-se-ns].zhaKeChn9HPNSMtk0ami_:not(#se-none) {
+[data-se-ns].KxUGCcjKvz4-:not(#se-none) {
   container: se-ns / inline-size; /* the toolbar drops labels as the window narrows */
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -310,54 +310,54 @@ button > svg.se-ns-btn-icon {
   min-height: 0;
 }
 
-[data-se-ns].zhaKeChn9HPNSMtk0ami_ > :not(#se-none) {
+[data-se-ns].KxUGCcjKvz4- > :not(#se-none) {
   grid-column: 1 / -1;
   min-width: 0;
 }
 
-[data-se-ns].zhaKeChn9HPNSMtk0ami_ > .Xdr35d96Gm9KXkUcxmFnK:not(#se-none) {
+[data-se-ns].KxUGCcjKvz4- > .Zr-jQ-3-jZs-:not(#se-none) {
   grid-row: 1;
   margin: 0 0 var(--se-space-half) !important;
 }
 
-[data-se-ns].zhaKeChn9HPNSMtk0ami_ > .DialogInput_Wrapper:not(#se-none) {
+[data-se-ns].KxUGCcjKvz4- > .DialogInput_Wrapper:not(#se-none) {
   grid-column: 1;
   grid-row: 2;
   min-width: 150px;
 }
 
-[data-se-ns].zhaKeChn9HPNSMtk0ami_ > .DialogInput_Wrapper input:not(#se-none) {
+[data-se-ns].KxUGCcjKvz4- > .DialogInput_Wrapper input:not(#se-none) {
   width: 100%;
   min-width: 0;
 }
 
-[data-se-ns].zhaKeChn9HPNSMtk0ami_ > .se-ns-tools:not(#se-none) {
+[data-se-ns].KxUGCcjKvz4- > .se-ns-tools:not(#se-none) {
   grid-column: 2;
   grid-row: 2;
 }
 
 /* The toolbar sorts now; Steam's header row stays mounted for its click handlers */
-[data-se-ns].zhaKeChn9HPNSMtk0ami_ > ._3m0MnUo45wjLOfNLpZ-3KH:not(#se-none) {
+[data-se-ns].KxUGCcjKvz4- > .js9L--AlcBg-:not(#se-none) {
   display: none !important;
 }
 
-[data-se-ns].zhaKeChn9HPNSMtk0ami_ > ._1e6tjguQEHdYIehM9aRmO5:not(#se-none),
-[data-se-ns].zhaKeChn9HPNSMtk0ami_ > .se-ns-empty:not(#se-none) {
+[data-se-ns].KxUGCcjKvz4- > .uOtlrDj-4uM-:not(#se-none),
+[data-se-ns].KxUGCcjKvz4- > .se-ns-empty:not(#se-none) {
   grid-row: 3;
 }
 
-[data-se-ns].zhaKeChn9HPNSMtk0ami_ > .kOsdHFGVApmVzmcTgOixo:not(#se-none) {
+[data-se-ns].KxUGCcjKvz4- > ._8EXskMgLNPA-:not(#se-none) {
   grid-row: 4;
   margin: 0;
 }
 
 /* Selected view: only picked rows */
-[data-se-ns-view='selected'] ._1cXzMrhKqoTeIK_bPpNLIC:not(:has(.DialogCheckbox.Active)):not(#se-none) {
+[data-se-ns-view='selected'] .a7HNq2bJ93I-:not(:has(.DialogCheckbox.Active)):not(#se-none) {
   display: none;
 }
 
 /* Path: the folder gives way, the file name never truncates, arguments trail */
-[data-se-ns] ._1cXzMrhKqoTeIK_bPpNLIC > ._1LM_TWL_05e13S1LS9wHao:not(#se-none) {
+[data-se-ns] .a7HNq2bJ93I- > .WoLprBvCjnE-:not(#se-none) {
   display: none;
 }
 
@@ -402,25 +402,25 @@ button > svg.se-ns-btn-icon {
   color: var(--se-text-faint);
 }
 
-._1cXzMrhKqoTeIK_bPpNLIC:is(:hover, :has(.DialogCheckbox.Active)) .se-ns-dir {
+.a7HNq2bJ93I-:is(:hover, :has(.DialogCheckbox.Active)) .se-ns-dir {
   color: var(--se-text-dim);
 }
 
-._1cXzMrhKqoTeIK_bPpNLIC:is(:hover, :has(.DialogCheckbox.Active)) .se-ns-file {
+.a7HNq2bJ93I-:is(:hover, :has(.DialogCheckbox.Active)) .se-ns-file {
   color: var(--se-text);
 }
 
 /* Letter groups (sorted by name): a label above the group's first row */
-[data-se-ns] ._1cXzMrhKqoTeIK_bPpNLIC[data-se-letter]:not(#se-none) {
+[data-se-ns] .a7HNq2bJ93I-[data-se-letter]:not(#se-none) {
   margin-top: var(--se-space-5);
 }
 
-[data-se-ns] ._1cXzMrhKqoTeIK_bPpNLIC[data-se-letter]:not(#se-none):first-child,
-[data-se-ns] ._2xttHmlEaBDSek3NmEjep0 + ._1cXzMrhKqoTeIK_bPpNLIC[data-se-letter]:not(#se-none) {
+[data-se-ns] .a7HNq2bJ93I-[data-se-letter]:not(#se-none):first-child,
+[data-se-ns] ._0oHACzvSSlg- + .a7HNq2bJ93I-[data-se-letter]:not(#se-none) {
   margin-top: var(--se-space-5);
 }
 
-[data-se-ns] ._1cXzMrhKqoTeIK_bPpNLIC[data-se-letter]::before {
+[data-se-ns] .a7HNq2bJ93I-[data-se-letter]::before {
   content: attr(data-se-letter);
   position: absolute;
   inset-inline: 10px 10px;
@@ -435,7 +435,7 @@ button > svg.se-ns-btn-icon {
 }
 
 /* The group's hairline, to the right of the letter */
-[data-se-ns] ._1cXzMrhKqoTeIK_bPpNLIC[data-se-letter]::after {
+[data-se-ns] .a7HNq2bJ93I-[data-se-letter]::after {
   content: '';
   position: absolute;
   inset-inline: 30px 10px;
@@ -446,7 +446,7 @@ button > svg.se-ns-btn-icon {
 }
 
 /* Helpers hidden: uninstallers, updaters, setup tools (a pick stays shown) */
-[data-se-ns-helpers='hide'] ._1cXzMrhKqoTeIK_bPpNLIC[data-se-helper]:not(:has(.DialogCheckbox.Active)):not(#se-none) {
+[data-se-ns-helpers='hide'] .a7HNq2bJ93I-[data-se-helper]:not(:has(.DialogCheckbox.Active)):not(#se-none) {
   display: none;
 }
 
@@ -476,11 +476,11 @@ button > svg.se-ns-btn-icon {
   display: inline-flex;
 }
 
-[data-se-owned]:not(:has(.DialogCheckbox.Active)) ._1lI4JF6IbYhApR8FbMR8Nr:not(#se-none) {
+[data-se-owned]:not(:has(.DialogCheckbox.Active)) .NuEpbz0AZ-0-:not(#se-none) {
   opacity: .55;
 }
 
-[data-se-owned]:not(:has(.DialogCheckbox.Active)) ._1kVk1iZQs3Blqmz6k0qeFV:not(#se-none) {
+[data-se-owned]:not(:has(.DialogCheckbox.Active)) .tht4-l-WEH8-:not(#se-none) {
   color: var(--se-text-muted);
 }
 

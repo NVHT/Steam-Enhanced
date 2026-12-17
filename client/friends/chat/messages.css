@@ -66,7 +66,7 @@
   border-radius: 0 !important;
 }
 
-.multiChatDialog[data-se-chat] .ChatMessageBlock ._3qYm9oxf8MdyvQDJgbfCrF:hover /* MsgWithAddons */ {
+.multiChatDialog[data-se-chat] .ChatMessageBlock .BSurIEbLTEY-:hover /* MsgWithAddons */ {
   background: none !important;
 }
 
@@ -101,7 +101,7 @@
  * React, reply, more: the floating bar over a hovered line, as tiles on the bubbles' surface with
  * a hairline edge and a light shadow (a toolbar, not a panel)
  */
-.multiChatDialog[data-se-chat] ._3qYm9oxf8MdyvQDJgbfCrF ._10OzYaCdn7cgVMec9ozEJG /* Addons */ {
+.multiChatDialog[data-se-chat] .BSurIEbLTEY- .annOJrdexyI- /* Addons */ {
   top: -22px !important;
   gap: var(--se-space-half);
   padding: var(--se-space-half) !important;
@@ -110,7 +110,7 @@
   box-shadow: var(--se-edge-mid), var(--se-shadow-sm) !important;
 }
 
-.multiChatDialog[data-se-chat] ._10OzYaCdn7cgVMec9ozEJG > * {
+.multiChatDialog[data-se-chat] .annOJrdexyI- > * {
   box-sizing: border-box;
   display: flex !important;
   align-items: center;
@@ -121,7 +121,7 @@
   color: var(--se-text-muted);
 }
 
-.multiChatDialog[data-se-chat] ._10OzYaCdn7cgVMec9ozEJG > :hover {
+.multiChatDialog[data-se-chat] .annOJrdexyI- > :hover {
   background: var(--se-hover);
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -129,7 +129,7 @@
   color: var(--se-text-strong);
 }
 
-.multiChatDialog[data-se-chat] ._10OzYaCdn7cgVMec9ozEJG ._2ovvDFSsxzUoYuqzJsxecQ /* Emoticon */ {
+.multiChatDialog[data-se-chat] .annOJrdexyI- .hkbWIe5uDCY- /* Emoticon */ {
   width: var(--se-tile-icon) !important;
   height: var(--se-tile-icon) !important;
 }
@@ -140,33 +140,33 @@
  * entry bar, the others three dots. Each is a mask in the tile's color; Steam's white glyph
  * (an <img> or <svg>) is painted out.
  */
-.multiChatDialog[data-se-chat] ._10OzYaCdn7cgVMec9ozEJG {
+.multiChatDialog[data-se-chat] .annOJrdexyI- {
   /* Across, as the header's More (client/friends/chat/chat.js) */
   --se-chat-ico-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='5.5' cy='12' r='1.9'/%3E%3Ccircle cx='12' cy='12' r='1.9'/%3E%3Ccircle cx='18.5' cy='12' r='1.9'/%3E%3C/svg%3E");
 }
 
-.multiChatDialog[data-se-chat] ._10OzYaCdn7cgVMec9ozEJG > * {
+.multiChatDialog[data-se-chat] .annOJrdexyI- > * {
   --se-chat-addon-ico: var(--se-chat-ico-dots);
 }
 
 /* React: the face with a plus (icons.css), not a plain emoticon that reads as one to send */
-.multiChatDialog[data-se-chat] ._10OzYaCdn7cgVMec9ozEJG > :first-child {
+.multiChatDialog[data-se-chat] .annOJrdexyI- > :first-child {
   --se-chat-addon-ico: var(--se-chat-ico-react);
 }
 
-.multiChatDialog[data-se-chat] ._10OzYaCdn7cgVMec9ozEJG ._2ovvDFSsxzUoYuqzJsxecQ {
+.multiChatDialog[data-se-chat] .annOJrdexyI- .hkbWIe5uDCY- {
   object-position: -9999px 0;
   background: currentColor !important;
   -webkit-mask: var(--se-chat-addon-ico) center / contain no-repeat;
   mask: var(--se-chat-addon-ico) center / contain no-repeat;
 }
 
-.multiChatDialog[data-se-chat] ._10OzYaCdn7cgVMec9ozEJG ._2ovvDFSsxzUoYuqzJsxecQ > * {
+.multiChatDialog[data-se-chat] .annOJrdexyI- .hkbWIe5uDCY- > * {
   visibility: hidden !important;
 }
 
 /* A More button drawn without the Emoticon class: its own dots, in the tile's color */
-.multiChatDialog[data-se-chat] ._10OzYaCdn7cgVMec9ozEJG > :not(:first-child, ._2ovvDFSsxzUoYuqzJsxecQ) svg:not(._2ovvDFSsxzUoYuqzJsxecQ, ._2ovvDFSsxzUoYuqzJsxecQ *) {
+.multiChatDialog[data-se-chat] .annOJrdexyI- > :not(:first-child, .hkbWIe5uDCY-) svg:not(.hkbWIe5uDCY-, .hkbWIe5uDCY- *) {
   width: 16px !important;
   height: 16px !important;
   fill: currentColor !important;
@@ -174,7 +174,7 @@
 }
 
 /* Reactions: pills under the line, yours outlined in blue */
-.multiChatDialog[data-se-chat] ._1Ab0f8lGXvkC0tPjkFoYj8 /* MessageReactions */ {
+.multiChatDialog[data-se-chat] .POjB4BNwZq0- /* MessageReactions */ {
   display: flex;
   flex-wrap: wrap;
   gap: var(--se-space-1);
@@ -182,11 +182,11 @@
 }
 
 /* No reactions yet: no row (its margin spaced every line apart) */
-.multiChatDialog[data-se-chat] ._1Ab0f8lGXvkC0tPjkFoYj8:empty {
+.multiChatDialog[data-se-chat] .POjB4BNwZq0-:empty {
   display: none;
 }
 
-.multiChatDialog[data-se-chat] .UA15KlVbtDSJkqSpIAMIN /* MessageReaction */ {
+.multiChatDialog[data-se-chat] .Peoo7SZxxBg- /* MessageReaction */ {
   display: inline-flex;
   align-items: center;
   gap: var(--se-space-1);
@@ -202,13 +202,13 @@
 }
 
 /* Steam marks your own reaction only by an inline border color (#8D8E94; others #1B1C20) */
-.multiChatDialog[data-se-chat] .UA15KlVbtDSJkqSpIAMIN[style*="141, 142, 148"] {
+.multiChatDialog[data-se-chat] .Peoo7SZxxBg-[style*="141, 142, 148"] {
   background: var(--se-accent-tint) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-accent) 45%, transparent) !important;
   color: var(--se-accent);
 }
 
-.multiChatDialog[data-se-chat] .a2_2ffGgB_f8RBwW8D8Rj /* ReactionCount */ {
+.multiChatDialog[data-se-chat] .l5TjAsUnkRI- /* ReactionCount */ {
   color: inherit !important;
   font-weight: 700;
 }

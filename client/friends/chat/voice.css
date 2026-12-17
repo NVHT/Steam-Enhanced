@@ -412,7 +412,7 @@ a.connectionStatus:not(.GamepadMode *) {
   background: none !important;
 }
 
-.multiChatDialog[data-se-chat] .OneOnOneVoiceMembers .friend :is(.avatarHolder, .nibodjvvrm86uCfnnAn4g /* avatarHolder */) {
+.multiChatDialog[data-se-chat] .OneOnOneVoiceMembers .friend :is(.avatarHolder, .smhvevvCFp8- /* avatarHolder */) {
   position: relative;
   width: 30px !important;
   height: 30px !important;
@@ -423,7 +423,7 @@ a.connectionStatus:not(.GamepadMode *) {
   transform: none !important;
 }
 
-.multiChatDialog[data-se-chat] .OneOnOneVoiceMembers .friend :is(.avatarHolder, .nibodjvvrm86uCfnnAn4g) :is(img.avatar, .avatar, ._3h-QRJGxnVOIExtHD1R0f2 /* avatar */) {
+.multiChatDialog[data-se-chat] .OneOnOneVoiceMembers .friend :is(.avatarHolder, .smhvevvCFp8-) :is(img.avatar, .avatar, .SZjygYPGg9E- /* avatar */) {
   width: 100% !important;
   height: 100% !important;
   border: 0 !important;
@@ -432,7 +432,7 @@ a.connectionStatus:not(.GamepadMode *) {
   box-shadow: 0 0 0 2px var(--se-sidebar), 0 0 0 4px var(--se-running) !important;
 }
 
-.multiChatDialog[data-se-chat] .OneOnOneVoiceMembers .friend :is(.avatarStatus, .avatarFrame, ._3xUpb5DWXPFNcHHIcv-9pe /* avatarStatus */, .X_mJE4BYV5StDPwZhSiAu /* avatarFrame */) {
+.multiChatDialog[data-se-chat] .OneOnOneVoiceMembers .friend :is(.avatarStatus, .avatarFrame, .EeWmhKXgAF8- /* avatarStatus */, ._2KbeoaNSkCU- /* avatarFrame */) {
   display: none !important;
 }
 
@@ -558,7 +558,7 @@ a.connectionStatus:not(.GamepadMode *) {
  * The friend chat's tab while in voice: Steam's glowing mic over the avatar becomes a small
  * green mic before it (ChatTab _2XZq-…, MicStatus c9l09VKq…)
  */
-.multiChatDialog[data-se-chat] :is(._2XZq-_f6npaQdAgeRzKIkz, .chatTab) :is(.c9l09VKqQIXJvsl0gqItO /* MicStatus */, .MicStatus) {
+.multiChatDialog[data-se-chat] :is(.CKeTo7GUttw-, .chatTab) :is(._-4spoP03oEE- /* MicStatus */, .MicStatus) {
   position: static !important;
   flex: none;
   display: flex;
@@ -573,9 +573,9 @@ a.connectionStatus:not(.GamepadMode *) {
   color: var(--se-running);
 }
 
-.multiChatDialog[data-se-chat] ._2XZq-_f6npaQdAgeRzKIkz .c9l09VKqQIXJvsl0gqItO svg,
-.multiChatDialog[data-se-chat] ._2XZq-_f6npaQdAgeRzKIkz .MicStatus svg,
-.multiChatDialog[data-se-chat] .chatTab .c9l09VKqQIXJvsl0gqItO svg,
+.multiChatDialog[data-se-chat] .CKeTo7GUttw- ._-4spoP03oEE- svg,
+.multiChatDialog[data-se-chat] .CKeTo7GUttw- .MicStatus svg,
+.multiChatDialog[data-se-chat] .chatTab ._-4spoP03oEE- svg,
 .multiChatDialog[data-se-chat] .chatTab .MicStatus svg {
   width: 16px !important;
   height: 16px !important;
@@ -583,24 +583,24 @@ a.connectionStatus:not(.GamepadMode *) {
   margin: 0 !important;
 }
 
-.multiChatDialog[data-se-chat] ._2XZq-_f6npaQdAgeRzKIkz .c9l09VKqQIXJvsl0gqItO svg path,
-.multiChatDialog[data-se-chat] ._2XZq-_f6npaQdAgeRzKIkz .MicStatus svg path,
-.multiChatDialog[data-se-chat] .chatTab .c9l09VKqQIXJvsl0gqItO svg path,
+.multiChatDialog[data-se-chat] .CKeTo7GUttw- ._-4spoP03oEE- svg path,
+.multiChatDialog[data-se-chat] .CKeTo7GUttw- .MicStatus svg path,
+.multiChatDialog[data-se-chat] .chatTab ._-4spoP03oEE- svg path,
 .multiChatDialog[data-se-chat] .chatTab .MicStatus svg path,
-.multiChatDialog[data-se-chat] ._2XZq-_f6npaQdAgeRzKIkz .c9l09VKqQIXJvsl0gqItO svg rect,
-.multiChatDialog[data-se-chat] ._2XZq-_f6npaQdAgeRzKIkz .MicStatus svg rect,
-.multiChatDialog[data-se-chat] .chatTab .c9l09VKqQIXJvsl0gqItO svg rect,
+.multiChatDialog[data-se-chat] .CKeTo7GUttw- ._-4spoP03oEE- svg rect,
+.multiChatDialog[data-se-chat] .CKeTo7GUttw- .MicStatus svg rect,
+.multiChatDialog[data-se-chat] .chatTab ._-4spoP03oEE- svg rect,
 .multiChatDialog[data-se-chat] .chatTab .MicStatus svg rect,
-.multiChatDialog[data-se-chat] ._2XZq-_f6npaQdAgeRzKIkz .c9l09VKqQIXJvsl0gqItO svg circle,
-.multiChatDialog[data-se-chat] ._2XZq-_f6npaQdAgeRzKIkz .MicStatus svg circle,
-.multiChatDialog[data-se-chat] .chatTab .c9l09VKqQIXJvsl0gqItO svg circle,
+.multiChatDialog[data-se-chat] .CKeTo7GUttw- ._-4spoP03oEE- svg circle,
+.multiChatDialog[data-se-chat] .CKeTo7GUttw- .MicStatus svg circle,
+.multiChatDialog[data-se-chat] .chatTab ._-4spoP03oEE- svg circle,
 .multiChatDialog[data-se-chat] .chatTab .MicStatus svg circle {
   fill: currentColor !important;
 }
 
-.multiChatDialog[data-se-chat] ._2XZq-_f6npaQdAgeRzKIkz .c9l09VKqQIXJvsl0gqItO svg line,
-.multiChatDialog[data-se-chat] ._2XZq-_f6npaQdAgeRzKIkz .MicStatus svg line,
-.multiChatDialog[data-se-chat] .chatTab .c9l09VKqQIXJvsl0gqItO svg line,
+.multiChatDialog[data-se-chat] .CKeTo7GUttw- ._-4spoP03oEE- svg line,
+.multiChatDialog[data-se-chat] .CKeTo7GUttw- .MicStatus svg line,
+.multiChatDialog[data-se-chat] .chatTab ._-4spoP03oEE- svg line,
 .multiChatDialog[data-se-chat] .chatTab .MicStatus svg line {
   stroke: var(--se-danger) !important;
 }
@@ -609,7 +609,7 @@ a.connectionStatus:not(.GamepadMode *) {
   margin-inline-start: 0 !important;
 }
 
-.multiChatDialog[data-se-chat] .vs5AhAWHJLa_eDOBkDcMy:has(> .c9l09VKqQIXJvsl0gqItO) /* ChatTabRow */ {
+.multiChatDialog[data-se-chat] .IIEeOQ9-j-A-:has(> ._-4spoP03oEE-) /* ChatTabRow */ {
   display: flex;
   align-items: center;
   gap: var(--se-space-1);

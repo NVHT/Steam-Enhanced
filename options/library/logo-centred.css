@@ -8,7 +8,7 @@
  */
 
 /* BoxSizer: !important beats Steam's inline place (the saved logo position) */
-._2gZXhRmKUk68pA28-5ZmGQ ._2Eh7Soh97QONu_grMi2m66 {
+.tBc3IiNaaho- .qmSsmzf9b4E- {
   left: 50% !important;
   right: auto !important;
   top: auto !important;
@@ -17,13 +17,13 @@
 }
 
 /* TitleImageContainer */
-._2gZXhRmKUk68pA28-5ZmGQ ._2Eh7Soh97QONu_grMi2m66 ._2DVdg_N1qLNDdnxJqN-RBX {
+.tBc3IiNaaho- .qmSsmzf9b4E- .hNHwGI-JZlg- {
   justify-content: center !important;
   align-items: flex-end !important;
 }
 
 /* TitleLogo: !important beats Steam's own place rules for it */
-._2gZXhRmKUk68pA28-5ZmGQ ._2Eh7Soh97QONu_grMi2m66 ._3NBxSLAZLbbbnul8KfDFjw {
+.tBc3IiNaaho- .qmSsmzf9b4E- .MDlRNe2WCnA- {
   left: 50% !important;
   right: auto !important;
   top: auto !important;
@@ -34,7 +34,7 @@
 }
 
 /* One box for every logo, shrinking on narrow game pages; !important beats Steam's size rules */
-._2gZXhRmKUk68pA28-5ZmGQ ._2Eh7Soh97QONu_grMi2m66 img._3NBxSLAZLbbbnul8KfDFjw {
+.tBc3IiNaaho- .qmSsmzf9b4E- img.MDlRNe2WCnA- {
   width: min(760px, 78cqw) !important;
   height: min(225px, 30cqw) !important;
   max-width: none !important;
@@ -47,12 +47,12 @@
  * A game without a logo: its name (client/game-page/game-name.js) takes the logo's place, centred
  * at the art's foot, clear of the play bar.
  */
-._2gZXhRmKUk68pA28-5ZmGQ ._30acA_E0q_GuOxBqxgDJj4 {
+.tBc3IiNaaho- .jwmOqyEZJ3c- {
   /* TitleSection; sp.css pads it 24 px left and 20 px below */
   padding: 0 var(--se-space-6) var(--se-space-3);
 }
 
-._2gZXhRmKUk68pA28-5ZmGQ ._3sUYxfgWcbeGFzYMkx1YDG {
+.tBc3IiNaaho- .vFsfSZsB8Sg- {
   /* TextNameSpace */
   display: flex;
   justify-content: center;

@@ -13,14 +13,14 @@
  * marked Account_Menu by Steam. !important: Steam's menu CSS module (contextMenu, in
  * steamui/sp.js) sets the surface, corners, shadow and margin on these.
  */
-html.Account_Menu .PP7LM0Ow1K5qkR8WElLpt:not(#se-none) {
+html.Account_Menu .JFSzUCtMXFw-:not(#se-none) {
   background: transparent !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   overflow: visible !important;
 }
 
-html.Account_Menu ._2EstNjFIIZm_WUSKm5Wt7n:not(#se-none) {
+html.Account_Menu .n2n5yuvfD-s-:not(#se-none) {
   margin: var(--se-pop-room-top) var(--se-pop-room-side) var(--se-pop-room-bottom) !important;
   border-radius: var(--se-radius-menu) !important;
   background: var(--se-surface) !important;
@@ -29,14 +29,14 @@ html.Account_Menu ._2EstNjFIIZm_WUSKm5Wt7n:not(#se-none) {
   animation: se-menu-in var(--se-dur) var(--se-ease);
 }
 
-html.Account_Menu ._2EstNjFIIZm_WUSKm5Wt7n[data-se-closing]:not(#se-none) {
+html.Account_Menu .n2n5yuvfD-s-[data-se-closing]:not(#se-none) {
   animation: se-menu-out var(--se-dur-fast) var(--se-ease-in) forwards;
   pointer-events: none;
 }
 
 /* Steam's separators go: the headings divide the groups */
-[data-se-avatar-menu] .WUOrULWKkGLl3ZUQdDXg8,
-[data-se-avatar-menu] .IjIBR_wDDi2N77Oz4KAT4,
+[data-se-avatar-menu] ._1PjdoSdI-Ds-,
+[data-se-avatar-menu] .TeCmREWVgIQ-,
 [data-se-avatar-menu] hr:not(.se-none) {
   display: none !important;
 }
@@ -72,12 +72,12 @@ html.Account_Menu ._2EstNjFIIZm_WUSKm5Wt7n[data-se-closing]:not(#se-none) {
 /* Keyboard focus (Steam's arrow keys, or a focused row) is the hover highlight, as in the
    Settings menu: no ring. */
 :root [data-se-avatar-menu] [data-se-acct-icon]:not(.se-none):is(:focus, :focus-visible),
-:root [data-se-avatar-menu] .se-acct-seg ._1n7Wloe5jZ6fSuvV18NNWI:is(:focus, :focus-visible) {
+:root [data-se-avatar-menu] .se-acct-seg ._76JQCA2LSJ0-:is(:focus, :focus-visible) {
   outline: none !important;
 }
 
 :root [data-se-avatar-menu] [data-se-acct-icon]:not(.se-none):is(:focus-visible, .gpfocus),
-:root [data-se-avatar-menu] .se-acct-seg ._1n7Wloe5jZ6fSuvV18NNWI:is(:focus-visible, .gpfocus) {
+:root [data-se-avatar-menu] .se-acct-seg ._76JQCA2LSJ0-:is(:focus-visible, .gpfocus) {
   background: var(--se-selected) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -217,7 +217,7 @@ html.Account_Menu ._2EstNjFIIZm_WUSKm5Wt7n[data-se-closing]:not(#se-none) {
   padding: var(--se-space-half) var(--se-space-1) var(--se-space-1);
 }
 
-:root .se-acct-seg ._1n7Wloe5jZ6fSuvV18NNWI {
+:root .se-acct-seg ._76JQCA2LSJ0- {
   flex: 1 1 0;
   min-width: 0;
   /* The minimum hit target; the label stays centred in it */
@@ -236,28 +236,28 @@ html.Account_Menu ._2EstNjFIIZm_WUSKm5Wt7n[data-se-closing]:not(#se-none) {
 
 /* Steam's check column (StatusEntry > Icon, kept empty on the other states) and marks: the
    segment is centred on its label alone */
-.se-acct-seg ._1n7Wloe5jZ6fSuvV18NNWI::before,
-.se-acct-seg ._1n7Wloe5jZ6fSuvV18NNWI::after,
-.se-acct-seg ._1GNJUJrGs0xUpASde60jQh > ._32b_aVF7OElQOPG70LjdrJ,
-.se-acct-seg ._1n7Wloe5jZ6fSuvV18NNWI svg,
-.se-acct-seg ._1n7Wloe5jZ6fSuvV18NNWI img {
+.se-acct-seg ._76JQCA2LSJ0-::before,
+.se-acct-seg ._76JQCA2LSJ0-::after,
+.se-acct-seg .zz0Wd99P7w8- > .ve8pNw-6x4Y-,
+.se-acct-seg ._76JQCA2LSJ0- svg,
+.se-acct-seg ._76JQCA2LSJ0- img {
   display: none !important;
 }
 
-.se-acct-seg ._1GNJUJrGs0xUpASde60jQh {
+.se-acct-seg .zz0Wd99P7w8- {
   display: flex !important;
   justify-content: center;
   width: 100%;
 }
 
-.se-acct-seg ._1n7Wloe5jZ6fSuvV18NNWI * {
+.se-acct-seg ._76JQCA2LSJ0- * {
   margin: 0 !important;
   padding: 0 !important;
   text-indent: 0 !important;
   text-align: center !important;
 }
 
-:root .se-acct-seg ._1n7Wloe5jZ6fSuvV18NNWI:is([data-se-current], .menuChecked) {
+:root .se-acct-seg ._76JQCA2LSJ0-:is([data-se-current], .menuChecked) {
   background: color-mix(in srgb, var(--se-accent) 16%, transparent) !important;
   color: var(--se-accent) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-accent) 45%, transparent);

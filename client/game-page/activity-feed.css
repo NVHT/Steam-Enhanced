@@ -9,7 +9,7 @@
  * the right) over its events; every event card is the full width and only as tall as
  * its content.
  */
-[data-se-sec="activity"] .S2Fu9HxHCA5MaCLGrN2ib:not(#se-none),
+[data-se-sec="activity"] .BGEtRLmyj4E-:not(#se-none),
 [data-se-sec="activity"] .AppActivityDay:not(#se-none) {
   display: block !important;
   /* The day's heading carries the space above it (its padding-top) */
@@ -18,8 +18,8 @@
   border: 0 !important;
 }
 
-[data-se-sec="activity"] .UVeN0kaD3zv1feMj_mMw5:is(._2CB_RqM2eU0opie2AJ3Eow, .NoCommentSupport):not(#se-none),
-[data-se-sec="activity"] .Event:is(._2CB_RqM2eU0opie2AJ3Eow, .NoCommentSupport):not(#se-none) {
+[data-se-sec="activity"] .gD19oc1L2Rg-:is(.LLuDVFgMSxo-, .NoCommentSupport):not(#se-none),
+[data-se-sec="activity"] .Event:is(.LLuDVFgMSxo-, .NoCommentSupport):not(#se-none) {
   padding-bottom: var(--se-space-3) !important;
 }
 
@@ -39,7 +39,7 @@
  * one's headline, in the headline's place and tone
  */
 /* Steam's dashed, clipped box (sp.css) gives way: the faded entries are the space */
-[data-se-sec="activity"] ._2-kDc3UDR-GN6V1lBpSupb:not(#se-none) {
+[data-se-sec="activity"] .htWNfomNmC8-:not(#se-none) {
   /* Where the post box's text starts just above (cards.css: its 36 px picture column and 26 px
      gap), so Steam's line sits under "Say something…" */
   --se-feed-indent: calc(36px + var(--se-space-5) + var(--se-space-half));
@@ -116,7 +116,7 @@
 }
 
 /* Steam's line: the first entry's headline, beside its picture, in the headline's tone */
-[data-se-sec="activity"] ._2-kDc3UDR-GN6V1lBpSupb > div:not(.se-feed-ghost):not(#se-none) {
+[data-se-sec="activity"] .htWNfomNmC8- > div:not(.se-feed-ghost):not(#se-none) {
   position: absolute;
   top: calc(var(--se-space-3) + 18px);
   left: var(--se-feed-indent);
@@ -133,7 +133,7 @@
  * the name and description, the rarity row at the end (feed-groups.js); hovering opens the
  * theme's tooltip.
  */
-[data-se-sec="activity"] ._1fEbX-PfpZ2FhkhttWcm-V:not(#se-none) {
+[data-se-sec="activity"] .Ii1w0bG4Pcc-:not(#se-none) {
   --icon-size: 36px !important;
   width: 36px !important;
   height: 36px !important;
@@ -142,7 +142,7 @@
 
 /* A hidden achievement Steam won't name to you (HiddenLabel, its "?" tile, 48 px with a gradient):
    the icons' size and corners, a quiet tile with the "?" muted */
-[data-se-sec="activity"] ._1ABm6sfuqiZZDSL9z8mW1a:not(#se-none) {
+[data-se-sec="activity"] .uk8iAn5JlA8-:not(#se-none) {
   display: flex;
   flex: none;
   align-items: center;
@@ -157,13 +157,13 @@
   color: var(--se-text-muted);
 }
 
-[data-se-sec="activity"] ._1fEbX-PfpZ2FhkhttWcm-V img:not(#se-none) {
+[data-se-sec="activity"] .Ii1w0bG4Pcc- img:not(#se-none) {
   width: 100% !important;
   height: 100% !important;
   box-shadow: none !important;
 }
 
-[data-se-sec="activity"] ._26QliGU0MSP6WN4r-RtI5q:not(#se-none),
+[data-se-sec="activity"] .Gx7eqwMln4w-:not(#se-none),
 [data-se-sec="activity"] .PrimaryAchievement:not(#se-none) {
   display: flex !important;
   align-items: center !important;
@@ -174,22 +174,22 @@
   background: none !important;
 }
 
-[data-se-sec="activity"] ._26QliGU0MSP6WN4r-RtI5q ._39Y01uSRcLiDg5DneTTR0m:not(#se-none),
-[data-se-sec="activity"] .PrimaryAchievement ._39Y01uSRcLiDg5DneTTR0m:not(#se-none) {
+[data-se-sec="activity"] .Gx7eqwMln4w- .wbX1SNFc-dk-:not(#se-none),
+[data-se-sec="activity"] .PrimaryAchievement .wbX1SNFc-dk-:not(#se-none) {
   margin: 0 0 var(--se-space-half) !important;
   font: 600 var(--se-fs-md)/1.3 var(--se-font) !important;
   color: var(--se-text) !important;
 }
 
-[data-se-sec="activity"] ._26QliGU0MSP6WN4r-RtI5q ._2gLHbXukQBdrIKhqEYVvOe:not(#se-none),
-[data-se-sec="activity"] .PrimaryAchievement ._2gLHbXukQBdrIKhqEYVvOe:not(#se-none) {
+[data-se-sec="activity"] .Gx7eqwMln4w- .ZwALGlXkFIw-:not(#se-none),
+[data-se-sec="activity"] .PrimaryAchievement .ZwALGlXkFIw-:not(#se-none) {
   font: 500 var(--se-fs-base)/1.4 var(--se-font) !important;
   color: var(--se-text-muted) !important;
 }
 
-[data-se-sec="activity"] ._3rSv3w2J_INq58pcvME5iJ .SfyYvxDpnz-oGXMDxtqEf:not(#se-none),
-[data-se-sec="activity"] .RemainderContainer .SfyYvxDpnz-oGXMDxtqEf:not(#se-none),
-[data-se-sec="activity"] ._3rSv3w2J_INq58pcvME5iJ .AchievementRemainder:not(#se-none),
+[data-se-sec="activity"] .g4S9nIXSdk8- .Yo5t7elSk5U-:not(#se-none),
+[data-se-sec="activity"] .RemainderContainer .Yo5t7elSk5U-:not(#se-none),
+[data-se-sec="activity"] .g4S9nIXSdk8- .AchievementRemainder:not(#se-none),
 [data-se-sec="activity"] .RemainderContainer .AchievementRemainder:not(#se-none) {
   inset: 0 !important;
   border-radius: var(--se-radius-md);
@@ -200,7 +200,7 @@
  * The feed's avatars are drawn like those in Friends who play: 36 px, rounded square, with the
  * status ring 2 px out (green in game, blue online, dashed when away, gray offline).
  */
-[data-se-sec="activity"] ._1gVy5n_zNp3tXpwU2aV9k8:not(#se-none),
+[data-se-sec="activity"] .kIzUFDxii7Q-:not(#se-none),
 [data-se-sec="activity"] .EventActorAvatar:not(#se-none) {
   flex: none;
   width: 36px !important;
@@ -212,7 +212,7 @@
   box-shadow: none !important;
 }
 
-[data-se-sec="activity"] ._1gVy5n_zNp3tXpwU2aV9k8 *:not(img):not(#se-none),
+[data-se-sec="activity"] .kIzUFDxii7Q- *:not(img):not(#se-none),
 [data-se-sec="activity"] .EventActorAvatar *:not(img):not(#se-none) {
   background: none !important;
   border: 0 !important;
@@ -257,12 +257,12 @@
   margin-left: var(--se-space-1) !important;
 }
 
-[data-se-rate-bar] > ._21jcwMWGCL3FILnsOf5I8W:not(#se-none),
+[data-se-rate-bar] > .odHmYrCfIuQ-:not(#se-none),
 [data-se-rate-bar] > .ButtonSpacer:not(#se-none) {
   display: none !important;
 }
 
-[data-se-rate-bar] > ._2lY7z1MtJRmiRJu3ykdYfs:not(#se-none),
+[data-se-rate-bar] > ._0OIOka8cgHA-:not(#se-none),
 [data-se-rate-bar] > .RatingDetails:not(#se-none) {
   font: 500 var(--se-fs-base)/1.3 var(--se-font) !important;
   color: var(--se-text-muted) !important;
@@ -330,7 +330,7 @@
   display: none !important;
 }
 
-[data-se-rate-bar] ._2lVtDi3eSjGcLfXVsRgoUy:not(#se-none),
+[data-se-rate-bar] .LE4X3Zn4Gq0-:not(#se-none),
 [data-se-rate-bar] .BackgroundEffects:not(#se-none) {
   display: none !important;
 }
@@ -350,7 +350,7 @@
  * its edge traced in the accent colour by how far down the page you are; it rises in when Steam
  * shows it.
  */
-.sG1Gf1SWuzJQ8dxDWU6DT:not(#se-none),
+.AV-m4-pcR3c-:not(#se-none),
 .ScrollToTopButtonPosition:not(#se-none) {
   left: 0 !important;
   top: 0 !important;
@@ -367,7 +367,7 @@
   position: relative;
 }
 
-._1J21tLst5SEhBPkVRT53UV:not(#se-none),
+.e8-rf3Iuvpw-:not(#se-none),
 .ScrollToTopButton:not(#se-none) {
   position: absolute !important;
   left: var(--se-top-x, -200px) !important;
@@ -382,12 +382,12 @@
   transition: transform var(--se-dur-slow) var(--se-ease), opacity var(--se-dur) var(--se-ease) !important;
 }
 
-._1J21tLst5SEhBPkVRT53UV:is(._28ZR8gHitOrJaSLxcIAl2p, .Visible):not(#se-none),
-.ScrollToTopButton:is(._28ZR8gHitOrJaSLxcIAl2p, .Visible):not(#se-none) {
+.e8-rf3Iuvpw-:is(.ceAsvWIygUQ-, .Visible):not(#se-none),
+.ScrollToTopButton:is(.ceAsvWIygUQ-, .Visible):not(#se-none) {
   transform: none;
 }
 
-._1J21tLst5SEhBPkVRT53UV > div:not(#se-none),
+.e8-rf3Iuvpw- > div:not(#se-none),
 .ScrollToTopButton > div:not(#se-none) {
   position: relative;
   display: block !important;
@@ -404,7 +404,7 @@
   transition: background-color var(--se-dur) var(--se-ease);
 }
 
-._1J21tLst5SEhBPkVRT53UV > div::before,
+.e8-rf3Iuvpw- > div::before,
 .ScrollToTopButton > div::before {
   content: '';
   position: absolute;
@@ -431,7 +431,7 @@
   stroke-dashoffset: calc((1 - var(--se-scroll, 0)) * 100px);
 }
 
-._1J21tLst5SEhBPkVRT53UV > div::after,
+.e8-rf3Iuvpw- > div::after,
 .ScrollToTopButton > div::after {
   content: '';
   position: absolute;
@@ -442,19 +442,19 @@
   mask: var(--se-icon-arrow-top) center / var(--se-tile-icon) no-repeat;
 }
 
-._1J21tLst5SEhBPkVRT53UV:hover > div:not(#se-none),
+.e8-rf3Iuvpw-:hover > div:not(#se-none),
 .ScrollToTopButton:hover > div:not(#se-none) {
   background-color: var(--se-top-face-hover) !important;
 }
 
 /* The ratings under a feed event always show (Steam fades them in only on hover). */
-[data-se-sec="activity"] .EhWKRN0QCGwfB7zcx7DwQ:not(#se-none),
+[data-se-sec="activity"] ._5KwNwvnMbFk-:not(#se-none),
 [data-se-sec="activity"] .ActivityCommentThreadMinimized:not(#se-none) {
   justify-content: flex-start !important;
   padding-top: var(--se-space-2) !important;
 }
 
-[data-se-sec="activity"] ._34ZDOJFxOtspOltAZYWy-O:not(svg):not(#se-none),
+[data-se-sec="activity"] ._3n9NxSTG6b4-:not(svg):not(#se-none),
 [data-se-sec="activity"] .CommentThread:not(svg):not(#se-none) {
   opacity: 1 !important;
 }
@@ -469,19 +469,19 @@
 }
 
 /* The ratings row always shows, whatever Steam fades or hides until hover (feed, featured news, anywhere). */
-._1yWgPveQ73QeYCdLcs6oFQ:not(#se-none),
+.A83pAHwLuA8-:not(#se-none),
 .RatingBar:not(#se-none),
 [data-se-rate-bar]:not(#se-none),
-._1yWgPveQ73QeYCdLcs6oFQ > *:not(#se-none),
+.A83pAHwLuA8- > *:not(#se-none),
 .RatingBar > *:not(#se-none),
 [data-se-rate-bar] > *:not(#se-none),
-[data-se-sec="activity"] ._3KynfhyRTjRbiUVeqUdUBJ:not(#se-none),
+[data-se-sec="activity"] .pqp-DqOpCA4-:not(#se-none),
 [data-se-sec="activity"] .RatingContainer:not(#se-none) {
   visibility: visible !important;
   opacity: 1 !important;
 }
 
-.EhWKRN0QCGwfB7zcx7DwQ:not(#se-none),
+._5KwNwvnMbFk-:not(#se-none),
 .ActivityCommentThreadMinimized:not(#se-none) {
   opacity: 1 !important;
 }

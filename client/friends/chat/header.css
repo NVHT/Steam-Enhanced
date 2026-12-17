@@ -263,31 +263,31 @@
   height: auto !important;
 }
 
-.multiChatDialog[data-se-chat] .chatHeader :is(.nOdcT-MoOaXGePXLyPe0H /* playerName */, .chatRoomGroupHeaderName) {
+.multiChatDialog[data-se-chat] .chatHeader :is(.DiM-YEuAiRQ- /* playerName */, .chatRoomGroupHeaderName) {
   font: 700 var(--se-fs-lg)/1.3 var(--se-font), sans-serif !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
   color: var(--se-text) !important;
 }
 
-.multiChatDialog[data-se-chat] .chatHeader :is(._2Ri005Wg_uXDTa71kdRbcN /* richPresenceLabel */, ._1cB0qtF0paHWWyj1XNcnbG /* gameName */) {
+.multiChatDialog[data-se-chat] .chatHeader :is(.KzNkmPbkAaI- /* richPresenceLabel */, .-rLUGeiOB5k- /* gameName */) {
   margin: 0 !important;
   font: 600 var(--se-fs-base)/1.3 var(--se-font), sans-serif !important;
   color: var(--se-text-faint) !important;
 }
 
-.multiChatDialog[data-se-chat] .chatHeader .online ._2Ri005Wg_uXDTa71kdRbcN,
-.multiChatDialog[data-se-chat] .chatHeader .online ._1cB0qtF0paHWWyj1XNcnbG {
+.multiChatDialog[data-se-chat] .chatHeader .online .KzNkmPbkAaI-,
+.multiChatDialog[data-se-chat] .chatHeader .online .-rLUGeiOB5k- {
   color: var(--se-online) !important;
 }
 
-.multiChatDialog[data-se-chat] .chatHeader .awayOrSnooze ._2Ri005Wg_uXDTa71kdRbcN,
-.multiChatDialog[data-se-chat] .chatHeader .awayOrSnooze ._1cB0qtF0paHWWyj1XNcnbG {
+.multiChatDialog[data-se-chat] .chatHeader .awayOrSnooze .KzNkmPbkAaI-,
+.multiChatDialog[data-se-chat] .chatHeader .awayOrSnooze .-rLUGeiOB5k- {
   color: color-mix(in srgb, var(--se-online) 70%, transparent) !important;
 }
 
-.multiChatDialog[data-se-chat] .chatHeader .ingame ._2Ri005Wg_uXDTa71kdRbcN,
-.multiChatDialog[data-se-chat] .chatHeader .ingame ._1cB0qtF0paHWWyj1XNcnbG {
+.multiChatDialog[data-se-chat] .chatHeader .ingame .KzNkmPbkAaI-,
+.multiChatDialog[data-se-chat] .chatHeader .ingame .-rLUGeiOB5k- {
   color: var(--se-running) !important;
 }
 
@@ -346,7 +346,7 @@
 }
 
 /* The avatar sits in the gutter, level with the name */
-.multiChatDialog[data-se-chat] .ChatSpeaker :is(.speakerAvatar, .nibodjvvrm86uCfnnAn4g /* avatarHolder */) {
+.multiChatDialog[data-se-chat] .ChatSpeaker :is(.speakerAvatar, .smhvevvCFp8- /* avatarHolder */) {
   position: absolute !important;
   top: 6px;
   inset-inline-start: var(--se-chat-gutter);
@@ -356,8 +356,8 @@
   transform: none !important;
 }
 
-.multiChatDialog[data-se-chat] .ChatSpeaker .speakerAvatar .nibodjvvrm86uCfnnAn4g,
-.multiChatDialog[data-se-chat] .ChatSpeaker .nibodjvvrm86uCfnnAn4g .nibodjvvrm86uCfnnAn4g {
+.multiChatDialog[data-se-chat] .ChatSpeaker .speakerAvatar .smhvevvCFp8-,
+.multiChatDialog[data-se-chat] .ChatSpeaker .smhvevvCFp8- .smhvevvCFp8- {
   position: static !important;
   width: 100% !important;
   height: 100% !important;
@@ -379,7 +379,7 @@
   --se-chat-speaker-ring: var(--se-running);
 }
 
-.multiChatDialog[data-se-chat] .ChatSpeaker :is(img.avatar, ._3h-QRJGxnVOIExtHD1R0f2 /* avatar */) {
+.multiChatDialog[data-se-chat] .ChatSpeaker :is(img.avatar, .SZjygYPGg9E- /* avatar */) {
   width: 100% !important;
   height: 100% !important;
   border: 0 !important;
@@ -387,7 +387,7 @@
   box-shadow: 0 0 0 2px var(--se-sidebar), 0 0 0 4px var(--se-chat-speaker-ring) !important;
 }
 
-.multiChatDialog[data-se-chat] .ChatSpeaker :is(.avatarFrame, .X_mJE4BYV5StDPwZhSiAu /* avatarFrame */) {
+.multiChatDialog[data-se-chat] .ChatSpeaker :is(.avatarFrame, ._2KbeoaNSkCU- /* avatarFrame */) {
   display: none !important;
 }
 

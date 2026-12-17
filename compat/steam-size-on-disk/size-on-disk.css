@@ -27,17 +27,17 @@
  *   Playtime  GameStat + Playtime, without an id (the Player Count plugin's badge borrows the
  *             class; client/game-page/player-count.js places it)
  */
-._1mDAVT4sTzFRwJtlKCw2Ws > :is(
-  ._1kiZKVbDe-9Ikootk57kpA._3pS8kMrtScuY1Qf-W8tmRV:has(> ._1GZdosVXnfrf69yU8DWASl:not(.pdb-stat-icon)),
-  :has(> ._1kiZKVbDe-9Ikootk57kpA._3pS8kMrtScuY1Qf-W8tmRV:has(> ._1GZdosVXnfrf69yU8DWASl:not(.pdb-stat-icon)))
+.DX26wbzR1iU- > :is(
+  .pcJlQbCSw0s-.-VCaHeSjjEY-:has(> ._27C9eHxUmTE-:not(.pdb-stat-icon)),
+  :has(> .pcJlQbCSw0s-.-VCaHeSjjEY-:has(> ._27C9eHxUmTE-:not(.pdb-stat-icon)))
 ) {
   order: 1;
 }
 
-._1mDAVT4sTzFRwJtlKCw2Ws > :is(._1aKegVl9_lSdNAyWYZQlr9:not([id]), :has(> ._1aKegVl9_lSdNAyWYZQlr9:not([id])))
+.DX26wbzR1iU- > :is(.lMK7gi3by4c-:not([id]), :has(> .lMK7gi3by4c-:not([id])))
   ~ :not(
-    ._1kiZKVbDe-9Ikootk57kpA._3pS8kMrtScuY1Qf-W8tmRV:has(> ._1GZdosVXnfrf69yU8DWASl:not(.pdb-stat-icon)),
-    :has(> ._1kiZKVbDe-9Ikootk57kpA._3pS8kMrtScuY1Qf-W8tmRV:has(> ._1GZdosVXnfrf69yU8DWASl:not(.pdb-stat-icon)))
+    .pcJlQbCSw0s-.-VCaHeSjjEY-:has(> ._27C9eHxUmTE-:not(.pdb-stat-icon)),
+    :has(> .pcJlQbCSw0s-.-VCaHeSjjEY-:has(> ._27C9eHxUmTE-:not(.pdb-stat-icon)))
   ) {
   order: 2;
 }

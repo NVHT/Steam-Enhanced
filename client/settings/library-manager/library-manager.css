@@ -782,7 +782,7 @@ html[data-se-lm-window] .TitleBar {
 }
 
 /* A setting row: label and description left, its control right, a hairline between rows */
-.MillenniumDesktopSidebar[data-se-lmx] .MillenniumDesktopSidebar_EditorContent .eKmEXJCm_lgme24Fp_HWt:not(#se-none) {
+.MillenniumDesktopSidebar[data-se-lmx] .MillenniumDesktopSidebar_EditorContent .kwxrGJQL5-4-:not(#se-none) {
   margin: 0 !important;
   padding: var(--se-space-4) var(--se-space-2) !important;
   border-radius: var(--se-radius-sm);
@@ -790,16 +790,16 @@ html[data-se-lm-window] .TitleBar {
   box-shadow: var(--se-rule-bottom) !important;
 }
 
-.MillenniumDesktopSidebar[data-se-lmx] .MillenniumDesktopSidebar_EditorContent .eKmEXJCm_lgme24Fp_HWt:last-child:not(#se-none) {
+.MillenniumDesktopSidebar[data-se-lmx] .MillenniumDesktopSidebar_EditorContent .kwxrGJQL5-4-:last-child:not(#se-none) {
   box-shadow: none !important;
 }
 
-.MillenniumDesktopSidebar[data-se-lmx] .MillenniumDesktopSidebar_EditorContent .eKmEXJCm_lgme24Fp_HWt::after {
+.MillenniumDesktopSidebar[data-se-lmx] .MillenniumDesktopSidebar_EditorContent .kwxrGJQL5-4-::after {
   display: none !important;
 }
 
 /* A found setting: a brief accent wash */
-.MillenniumDesktopSidebar[data-se-lmx] .eKmEXJCm_lgme24Fp_HWt[data-se-lmx-flash] {
+.MillenniumDesktopSidebar[data-se-lmx] .kwxrGJQL5-4-[data-se-lmx-flash] {
   animation: se-lmx-flash var(--se-dur-ambient) var(--se-ease);
 }
 
@@ -810,7 +810,7 @@ html[data-se-lm-window] .TitleBar {
   }
 }
 
-.MillenniumDesktopSidebar[data-se-lmx] .MillenniumDesktopSidebar_EditorContent ._3jMlJm4PQCA8SfNlUR99Fo:not(#se-none) {
+.MillenniumDesktopSidebar[data-se-lmx] .MillenniumDesktopSidebar_EditorContent .ApdBYSq-TZo-:not(#se-none) {
   display: flex !important;
   align-items: center;
   gap: var(--se-space-2);
@@ -822,7 +822,7 @@ html[data-se-lm-window] .TitleBar {
 }
 
 /* Off its default: an accent dot after the name */
-.MillenniumDesktopSidebar[data-se-lmx] ._3jMlJm4PQCA8SfNlUR99Fo[data-se-lmx-changed]::after {
+.MillenniumDesktopSidebar[data-se-lmx] .ApdBYSq-TZo-[data-se-lmx-changed]::after {
   content: "";
   flex: none;
   width: var(--se-dot);
@@ -831,7 +831,7 @@ html[data-se-lm-window] .TitleBar {
   background: var(--se-accent);
 }
 
-.MillenniumDesktopSidebar[data-se-lmx] .MillenniumDesktopSidebar_EditorContent ._1W1to_azoBRG95oNAFpf9Q:not(#se-none) {
+.MillenniumDesktopSidebar[data-se-lmx] .MillenniumDesktopSidebar_EditorContent ._7IQ7dO6JJsQ-:not(#se-none) {
   margin-top: var(--se-space-1) !important;
   font: 500 var(--se-fs-sm) / 1.45 var(--se-font) !important;
   color: var(--se-text-muted) !important;

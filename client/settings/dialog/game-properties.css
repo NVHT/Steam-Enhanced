@@ -121,7 +121,7 @@
 }
 
 /* Only under the hero: without it (none, or Game art Off) the page keeps layout.css's padding */
-[data-se-props] .PagedSettingsDialog:has(> .se-phead-art) .CFTLX2wIKOK3hNV-fS7_V {
+[data-se-props] .PagedSettingsDialog:has(> .se-phead-art) .rLxoT9L8pa8- {
   padding-top: var(--se-props-head) !important; /* beats layout.css's page padding (same reach) */
 }
 
@@ -129,7 +129,7 @@
  * Sidebar: the game's wide cover as a card, "Properties" and the name under it, in a fixed height
  * (the band less the sidebar's top padding and the title's bottom margin, layout.css)
  */
-._2rjVTGz8aLvqOdz5v2gq5C[data-se-ptitle] {
+.HDo1-kQMln0-[data-se-ptitle] {
   position: relative;
   display: flex !important; /* beats Steam's block title (sp.css PagedSettingsDialog_Title) */
   flex-direction: column;
@@ -145,16 +145,16 @@
 }
 
 /* No cover: the label and name sit at the band's foot, over the page list */
-._2rjVTGz8aLvqOdz5v2gq5C[data-se-ptitle]:not([data-se-cover]) {
+.HDo1-kQMln0-[data-se-ptitle]:not([data-se-cover]) {
   justify-content: flex-end;
 }
 
 /* With a cover the label and name sit right under it */
-._2rjVTGz8aLvqOdz5v2gq5C[data-se-cover] {
+.HDo1-kQMln0-[data-se-cover] {
   padding-top: calc(var(--se-props-cover-h) + var(--se-space-3)) !important; /* beats the title padding above */
 }
 
-._2rjVTGz8aLvqOdz5v2gq5C[data-se-cover]::after {
+.HDo1-kQMln0-[data-se-cover]::after {
   content: '';
   position: absolute;
   inset: 0 var(--se-space-2) auto;
@@ -164,7 +164,7 @@
   box-shadow: 0 0 0 1px var(--se-hairline), var(--se-shadow-md);
 }
 
-._2rjVTGz8aLvqOdz5v2gq5C[data-se-ptitle]::before {
+.HDo1-kQMln0-[data-se-ptitle]::before {
   content: var(--se-t-properties, 'Properties');
   font: var(--se-label-font);
   letter-spacing: var(--se-label-spacing);
@@ -173,7 +173,7 @@
 }
 
 /* Sidebar: Steam gives Properties pages no icons, so each item draws ours; the current page gets the accent bar */
-[data-se-props] ._1-vlriAtKYDViAEunue4VO[data-se-icon]:not(:has(._1rD8X96FdnksZLvRRlEiCR))::before {
+[data-se-props] .rB0bL-tvRQQ-[data-se-icon]:not(:has(.JQcvLkhr-Qg-))::before {
   content: '' !important;
   display: block !important;
   position: static !important;
@@ -186,11 +186,11 @@
   mask: var(--se-ic) center / 18px 18px no-repeat;
 }
 
-[data-se-props] ._1-vlriAtKYDViAEunue4VO[data-se-icon]:hover::before {
+[data-se-props] .rB0bL-tvRQQ-[data-se-icon]:hover::before {
   background: var(--se-text-strong);
 }
 
-[data-se-props] ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7[data-se-icon]::before {
+[data-se-props] .rB0bL-tvRQQ-.mSrabfQ3MsQ-[data-se-icon]::before {
   background: var(--se-accent);
 }
 
@@ -198,7 +198,7 @@
    theme-settings.css): the PageList scrolls (overflow: auto, Steam's sp.js CSS), so it shows only
    inside the list's padding (layout.css, --se-space-3); any further out it was clipped to a 1 px
    sliver */
-html:is([data-se-settings], [data-se-props], [data-se-mill]) ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7::after,
+html:is([data-se-settings], [data-se-props], [data-se-mill]) .rB0bL-tvRQQ-.mSrabfQ3MsQ-::after,
 .se-ts-tab[aria-selected="true"]::after {
   content: '';
   position: absolute;
@@ -224,13 +224,13 @@ html:is([data-se-settings], [data-se-props], [data-se-mill]) ._1-vlriAtKYDViAEun
   z-index: var(--se-z-raised);
 }
 
-[data-se-props] .PagedSettingsDialog:has(> .se-phead-art) .OX7USkJ5dDP_icD00Gal6,
-[data-se-props] .PagedSettingsDialog:has(> .se-phead-art) .CFTLX2wIKOK3hNV-fS7_V {
+[data-se-props] .PagedSettingsDialog:has(> .se-phead-art) .DzZHob0k3yg-,
+[data-se-props] .PagedSettingsDialog:has(> .se-phead-art) .rLxoT9L8pa8- {
   background: transparent !important; /* beats layout.css's page fill and Steam's column fill (sp.css): the art shows */
 }
 
 /* The sidebar keeps its colour, thinned over the art so it reads through */
-[data-se-props] .PagedSettingsDialog:has(> .se-phead-art) ._2kwFFHckg8jvnwJfg9-la8 {
+[data-se-props] .PagedSettingsDialog:has(> .se-phead-art) .OrbQbwXDhqM- {
   background: linear-gradient(color-mix(in srgb, var(--se-sidebar) 72%, transparent), var(--se-sidebar) calc(var(--se-props-head) + 40px)) !important; /* beats layout.css's sidebar fill (same reach) */
 }
 
@@ -260,7 +260,7 @@ html:is([data-se-settings], [data-se-props], [data-se-mill]) ._1-vlriAtKYDViAEun
 }
 
 /* The page under the header keeps a readable width when the window is wide */
-[data-se-props] .CFTLX2wIKOK3hNV-fS7_V > .DialogContent_InnerWidth:not(#se-none) {
+[data-se-props] .rLxoT9L8pa8- > .DialogContent_InnerWidth:not(#se-none) {
   max-width: 880px !important; /* beats layout.css's settings-wide 100% (same selector) */
   margin: 0 auto;
 }
@@ -275,19 +275,19 @@ html:is([data-se-settings], [data-se-props], [data-se-mill]) ._1-vlriAtKYDViAEun
  * being cut off ("Use global setting: Let Steam decide when to update"). No percentage cap: the
  * column is sized by its content, so a percentage halves the control (buttons under their text).
  */
-[data-se-props] .DialogBody [data-se-c]:not([data-se-art]) ._1aw7cA3mAZfWt8idAlVJWi {
+[data-se-props] .DialogBody [data-se-c]:not([data-se-art]) .d9idqOcUtlU- {
   max-width: 340px;
   min-width: 0;
 }
 
-[data-se-props] .DialogBody [data-se-c] ._1aw7cA3mAZfWt8idAlVJWi .DialogDropDown:not(#se-none):not(#se-dd),
-[data-se-props] .DialogBody [data-se-c] ._1aw7cA3mAZfWt8idAlVJWi .v8oJcDOQF6xmlVTw4VhOr:not(#se-none):not(#se-dd) {
+[data-se-props] .DialogBody [data-se-c] .d9idqOcUtlU- .DialogDropDown:not(#se-none):not(#se-dd),
+[data-se-props] .DialogBody [data-se-c] .d9idqOcUtlU- .NpNHKlakUCs-:not(#se-none):not(#se-dd) {
   height: auto !important; /* beats controls.css's fixed 34px drop-down (same reach) */
   min-height: var(--se-control-h) !important; /* beats controls.css's 34px floor (same reach) */
   padding-block: var(--se-space-2) !important; /* beats controls.css's 0 block padding (same reach) */
 }
 
-[data-se-props] .DialogBody [data-se-c] ._1aw7cA3mAZfWt8idAlVJWi .DialogDropDown_CurrentDisplay > * {
+[data-se-props] .DialogBody [data-se-c] .d9idqOcUtlU- .DialogDropDown_CurrentDisplay > * {
   white-space: normal;
   line-height: 1.3;
 }
@@ -296,12 +296,12 @@ html:is([data-se-settings], [data-se-props], [data-se-mill]) ._1-vlriAtKYDViAEun
  * A row whose control Steam puts under its label (Updates › Background Downloads): the
  * label and description text on the left, the control on the right, like every other row
  */
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c] ._2tALpM7z8naXJ35Pp5fNAG > ._1aw7cA3mAZfWt8idAlVJWi:has(> ._2o2fXzn99OddeqZMjbDuxQ > :nth-child(2)),
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c] ._2tALpM7z8naXJ35Pp5fNAG > ._1aw7cA3mAZfWt8idAlVJWi:has(> ._2o2fXzn99OddeqZMjbDuxQ > :nth-child(2)) > ._2o2fXzn99OddeqZMjbDuxQ {
+.rLxoT9L8pa8- [data-se-c] .KCUAMncpiAg- > .d9idqOcUtlU-:has(> .BS96L19566Q- > :nth-child(2)),
+.rLxoT9L8pa8- [data-se-c] .KCUAMncpiAg- > .d9idqOcUtlU-:has(> .BS96L19566Q- > :nth-child(2)) > .BS96L19566Q- {
   display: contents !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c] ._2tALpM7z8naXJ35Pp5fNAG > ._1aw7cA3mAZfWt8idAlVJWi > ._2o2fXzn99OddeqZMjbDuxQ > :not(:last-child):not(.se-none):not(.se-p2) {
+.rLxoT9L8pa8- [data-se-c] .KCUAMncpiAg- > .d9idqOcUtlU- > .BS96L19566Q- > :not(:last-child):not(.se-none):not(.se-p2) {
   grid-column: 1 !important;
   grid-row: 2 !important;
   margin: var(--se-space-half) 0 0 !important;
@@ -310,7 +310,7 @@ html:is([data-se-settings], [data-se-props], [data-se-mill]) ._1-vlriAtKYDViAEun
   color: var(--se-text-muted) !important;
 }
 
-.CFTLX2wIKOK3hNV-fS7_V [data-se-c] ._2tALpM7z8naXJ35Pp5fNAG > ._1aw7cA3mAZfWt8idAlVJWi > ._2o2fXzn99OddeqZMjbDuxQ > :last-child:not(:first-child):not(.se-none) {
+.rLxoT9L8pa8- [data-se-c] .KCUAMncpiAg- > .d9idqOcUtlU- > .BS96L19566Q- > :last-child:not(:first-child):not(.se-none) {
   grid-column: 2 !important;
   grid-row: 1 / span 2 !important;
   align-self: center;

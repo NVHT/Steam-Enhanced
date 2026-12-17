@@ -6,7 +6,7 @@
  * with the covers' lines stays in collections.css.
  */
 /* List view (both pages) */
-[data-se-cpage="collection"][data-se-view="list"] .rz1mrOnj9WN6UErES7qsq > :not(.BpxCzVzPf5Y8EFlz5bZrP) {
+[data-se-cpage="collection"][data-se-view="list"] .UYRGqIOA01g- > :not(.dRimiGcGOyM-) {
   display: none !important;
 }
 
@@ -14,7 +14,7 @@
  * A collection's List view sorts by its headings: no sort picker (Steam's sort bar, kept as the
  * source); the bar's ready to play button stays (client/library/ready-filter.js)
  */
-[data-se-cpage="collection"][data-se-view="list"] .BpxCzVzPf5Y8EFlz5bZrP > ._1tBzypb5E2AwNuBuVns9Hl {
+[data-se-cpage="collection"][data-se-view="list"] .dRimiGcGOyM- > .O5lPglDeCIk- {
   display: none;
 }
 

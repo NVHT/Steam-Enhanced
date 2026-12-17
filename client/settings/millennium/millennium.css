@@ -19,7 +19,7 @@
 html[data-se-mill],
 html[data-se-mill] body,
 .MillenniumSettings:not(#se-none),
-.MillenniumSettings .OX7USkJ5dDP_icD00Gal6:not(#se-none) {
+.MillenniumSettings .DzZHob0k3yg-:not(#se-none) {
   background: var(--se-bg) !important;
 }
 
@@ -27,7 +27,7 @@ html[data-se-mill] body,
   border-top: 0 !important;
 }
 
-.MillenniumSettings .CFTLX2wIKOK3hNV-fS7_V:not(#se-none) {
+.MillenniumSettings .rLxoT9L8pa8-:not(#se-none) {
   position: relative;
   min-height: 100% !important;
 }
@@ -168,8 +168,8 @@ html[data-se-mill] body,
   color: var(--se-text-faint);
 }
 
-.MillenniumSettings .MillenniumThemes_ThemeItem ._1W1to_azoBRG95oNAFpf9Q:not(#se-none),
-.MillenniumSettings .MillenniumPlugins_PluginField ._1W1to_azoBRG95oNAFpf9Q:not(#se-none) {
+.MillenniumSettings .MillenniumThemes_ThemeItem ._7IQ7dO6JJsQ-:not(#se-none),
+.MillenniumSettings .MillenniumPlugins_PluginField ._7IQ7dO6JJsQ-:not(#se-none) {
   margin-top: var(--se-space-half) !important;
   font: 500 var(--se-fs-sm)/17px var(--se-font) !important;
   color: var(--se-text-muted) !important;
@@ -243,17 +243,17 @@ html[data-se-mill] body,
 }
 
 /* Millennium's tick beside the name is the "In use" chip now. */
-.MillenniumSettings .MillenniumThemes_ThemeItem[data-se-active] ._2DM37juowId1V_DScp3l4:not(#se-none) {
+.MillenniumSettings .MillenniumThemes_ThemeItem[data-se-active] .-mv7APUvgY0-:not(#se-none) {
   display: none !important;
 }
 
 /* Plugins that are off: name and description text dimmed (their switch stays bright). */
-.MillenniumSettings .MillenniumPlugins_PluginField:has(._9Ql-oVe_j8E-vsDdyVdWo:not(.yLrDAetGoWx0GYqA6ShfS)) .MillenniumPlugins_PluginLabel:not(#se-none),
-.MillenniumSettings .MillenniumPlugins_PluginField:has(._9Ql-oVe_j8E-vsDdyVdWo:not(.yLrDAetGoWx0GYqA6ShfS)) ._1W1to_azoBRG95oNAFpf9Q:not(#se-none) {
+.MillenniumSettings .MillenniumPlugins_PluginField:has(.afIqIzaVohw-:not(.kYWJ-fTvdPQ-)) .MillenniumPlugins_PluginLabel:not(#se-none),
+.MillenniumSettings .MillenniumPlugins_PluginField:has(.afIqIzaVohw-:not(.kYWJ-fTvdPQ-)) ._7IQ7dO6JJsQ-:not(#se-none) {
   color: var(--se-text-faint) !important;
 }
 
-.MillenniumSettings .MillenniumPlugins_PluginField:has(._9Ql-oVe_j8E-vsDdyVdWo:not(.yLrDAetGoWx0GYqA6ShfS)) .MillenniumPlugins_PluginLabel {
+.MillenniumSettings .MillenniumPlugins_PluginField:has(.afIqIzaVohw-:not(.kYWJ-fTvdPQ-)) .MillenniumPlugins_PluginLabel {
   color: var(--se-text-muted) !important;
 }
 

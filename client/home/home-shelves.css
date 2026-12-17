@@ -6,20 +6,20 @@
  * footers on hover. Paired with `client/home/home-shelves.js`.
  */
 /* Basic What's New: a date repeated from the card before is hidden, its line kept */
-._1xu4iu0Qa3cGcIr-rZAsVb {
+.i3-3ffdE-pA- {
   /* EventTime */
   font-size: var(--se-fs-sm) !important;
   font-weight: 600 !important;
   color: var(--se-text-muted) !important;
 }
 
-._1xu4iu0Qa3cGcIr-rZAsVb[data-se-repeat] {
+.i3-3ffdE-pA-[data-se-repeat] {
   visibility: hidden;
 }
 
 /* Shelf covers start on the shelf's edge (the script measures the stray gap); a grid's
    CSSGrid_Measure takes the same shift, so Steam counts the columns the grid draws */
-.V7RuDNUxhxoBRaiGWbk3B [data-se-shifted] {
+.UFY-KpUxpp8- [data-se-shifted] {
   margin-inline-start: calc(-1 * var(--se-cover-shift, 0px)) !important;
 }
 
@@ -27,7 +27,7 @@
  * Cover action buttons, placed from the cover's measured edges (client/home/home-shelves.js).
  * :not(#se-none) only lifts these rules above the general cover-button rules in library.css.
  */
-._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none) {
+.syOmqQrP1-0-[data-se-cover-btn]:not(#se-none) {
   inset-inline-start: calc(var(--se-cl, 0px) + 10px) !important;
   bottom: calc(var(--se-cb, 0px) + 10px) !important;
   opacity: 1 !important;
@@ -35,10 +35,10 @@
 }
 
 /* Hovering the cover: the bar spans the cover, 10 px from each side */
-._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none)[data-se-hot]:not(._1aml4h4CSJbtrNbX4brUYs),
-._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none):hover:not(._1aml4h4CSJbtrNbX4brUYs),
-._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none):is([data-se-hot], :hover),
-.WYgDg9NyCcMIVuMyZ_NBC:hover ._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none) {
+.syOmqQrP1-0-[data-se-cover-btn]:not(#se-none)[data-se-hot]:not(.Ni0MM7BhFMA-),
+.syOmqQrP1-0-[data-se-cover-btn]:not(#se-none):hover:not(.Ni0MM7BhFMA-),
+._503abbsy0fE-[data-se-cover-btn]:not(#se-none):is([data-se-hot], :hover),
+._8yMpZzQWXLQ-:hover ._503abbsy0fE-[data-se-cover-btn]:not(#se-none) {
   width: calc(var(--se-cw, 56px) - 20px) !important;
   height: 38px !important;
   background: var(--se-accent) !important;
@@ -46,13 +46,13 @@
   color: var(--se-bg-ink) !important;
 }
 
-._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none)._1_Bo2Ied5s2Od4YKYTOsau:is([data-se-hot], :hover):not(._1aml4h4CSJbtrNbX4brUYs) {
+.syOmqQrP1-0-[data-se-cover-btn]:not(#se-none).fZsVaGob2qI-:is([data-se-hot], :hover):not(.Ni0MM7BhFMA-) {
   background: var(--se-play-fill) !important;
   box-shadow: none !important;
   color: var(--se-text-strong) !important;
 }
 
-._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none):is([data-se-hot], :hover)::before {
+.syOmqQrP1-0-[data-se-cover-btn]:not(#se-none):is([data-se-hot], :hover)::before {
   order: 2;
   /* A word longer than a small cover's bar ("Εγκατάσταση") is cut short beside its icon */
   max-width: calc(100% - 40px); /* the icon, its gap and 8 px at each end */
@@ -62,15 +62,15 @@
   white-space: nowrap;
 }
 
-._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none)._3yGiLsl__NlNYprnB7rt14:is([data-se-hot], :hover)::before {
+.syOmqQrP1-0-[data-se-cover-btn]:not(#se-none).c80e-8p2BaI-:is([data-se-hot], :hover)::before {
   content: var(--se-t-install, "Install");
 }
 
-._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none)._2PhYbL3_EgtG5edPuoTVtq:is([data-se-hot], :hover)::before {
+.syOmqQrP1-0-[data-se-cover-btn]:not(#se-none)._1r6vBpWTYCE-:is([data-se-hot], :hover)::before {
   content: var(--se-t-update, "Update");
 }
 
-._3AjoLnMNKxYmNTGTJCLfgs[data-se-cover-btn]:not(#se-none)._1_Bo2Ied5s2Od4YKYTOsau:is([data-se-hot], :hover)::before {
+.syOmqQrP1-0-[data-se-cover-btn]:not(#se-none).fZsVaGob2qI-:is([data-se-hot], :hover)::before {
   content: var(--se-t-play, "Play");
 }
 
@@ -87,7 +87,7 @@
  * under the pointer. It now behaves like the cover button on the card: a frosted 36 px
  * icon button in the corner at rest, widening into "Install" (or "Stream") on hover.
  */
-._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none) {
+._503abbsy0fE-[data-se-cover-btn]:not(#se-none) {
   position: absolute !important;
   inset-inline-start: calc(var(--se-cl, 0px) + 10px) !important;
   bottom: calc(var(--se-cb, 0px) + 10px) !important;
@@ -118,7 +118,7 @@
   transition: width var(--se-dur) var(--se-ease), background var(--se-dur) var(--se-ease), box-shadow var(--se-dur) var(--se-ease) !important;
 }
 
-._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none) svg {
+._503abbsy0fE-[data-se-cover-btn]:not(#se-none) svg {
   flex: 0 0 auto;
   width: 16px !important;
   height: 16px !important;
@@ -127,15 +127,15 @@
   color: inherit;
 }
 
-._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none) svg line,
-._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none) svg polyline,
-._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none) svg path {
+._503abbsy0fE-[data-se-cover-btn]:not(#se-none) svg line,
+._503abbsy0fE-[data-se-cover-btn]:not(#se-none) svg polyline,
+._503abbsy0fE-[data-se-cover-btn]:not(#se-none) svg path {
   stroke: currentColor;
 }
 
 /* Hovering the cover: the hover rule with the play bar's, above */
-._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none):is([data-se-hot], :hover)::after,
-.WYgDg9NyCcMIVuMyZ_NBC:hover ._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn]:not(#se-none)::after {
+._503abbsy0fE-[data-se-cover-btn]:not(#se-none):is([data-se-hot], :hover)::after,
+._8yMpZzQWXLQ-:hover ._503abbsy0fE-[data-se-cover-btn]:not(#se-none)::after {
   content: var(--se-t-install, "Install");
   /* A word longer than a small cover's bar ("Εγκατάσταση") is cut short beside its icon */
   max-width: calc(100% - 40px); /* the icon, its gap and 8 px at each end */
@@ -145,8 +145,8 @@
   white-space: nowrap;
 }
 
-._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn][data-se-act="stream"]:not(#se-none):is([data-se-hot], :hover)::after,
-.WYgDg9NyCcMIVuMyZ_NBC:hover ._8YrRmy_c6O0FCxFT8gjqo[data-se-cover-btn][data-se-act="stream"]:not(#se-none)::after {
+._503abbsy0fE-[data-se-cover-btn][data-se-act="stream"]:not(#se-none):is([data-se-hot], :hover)::after,
+._8yMpZzQWXLQ-:hover ._503abbsy0fE-[data-se-cover-btn][data-se-act="stream"]:not(#se-none)::after {
   content: var(--se-t-stream, "Stream");
 }
 
@@ -171,11 +171,11 @@
  * Recent Games and Play Next spaced as the collection shelves' covers (--se-shelf-gap, read by
  * client/home/shelf-spacing.js; Steam's 16 px until it's read). RecentGame, PlayNextSuggestion.
  */
-.V7RuDNUxhxoBRaiGWbk3B ._1esfEVxhqNfh8fzr_kEGKa:not(:last-child) {
+.UFY-KpUxpp8- .Ga0gQQGsqjc-:not(:last-child) {
   margin-right: var(--se-shelf-gap, 16px);
 }
 
-.V7RuDNUxhxoBRaiGWbk3B ._2a9SnCjTTOhX5y6SfbKFkC:not(:last-child) {
+.UFY-KpUxpp8- ._24Rcpny8PZE-:not(:last-child) {
   margin-inline-end: var(--se-shelf-gap, 16px);
 }
 
@@ -194,11 +194,11 @@
   color: var(--se-text-muted);
 }
 
-._1kdinbVqPuXSbJRQa_pAuw[data-se-moved] {
+.nC5xWv6ACu4-[data-se-moved] {
   display: none;
 }
 
 /* Arrange shelves' cards say what each shelf is themselves (client/home/shelf-arrange.css) */
-._2Ho8z58cxQIJljp55uGkdt .se-shelf-sub {
+.iTYn2I9yKrw- .se-shelf-sub {
   display: none;
 }

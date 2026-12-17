@@ -5,7 +5,7 @@
  * millennium-logs.js). Millennium's own viewer stays mounted beneath it, hidden: it holds the logs.
  * The page fills the window and keeps still; the table scrolls inside itself.
  */
-.MillenniumSettings .CFTLX2wIKOK3hNV-fS7_V[data-se-mill-page="logs"]:not(#se-none):not(#se-p2) {
+.MillenniumSettings .rLxoT9L8pa8-[data-se-mill-page="logs"]:not(#se-none):not(#se-p2) {
   overflow-y: hidden !important;
 }
 

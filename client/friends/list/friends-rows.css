@@ -479,35 +479,35 @@
   align-self: center;
 }
 
-.friendlist:not(.GamepadMode) .friend .nOdcT-MoOaXGePXLyPe0H {
+.friendlist:not(.GamepadMode) .friend .DiM-YEuAiRQ- {
   font: 600 var(--se-fs-md)/1.3 var(--se-font), sans-serif !important;
   color: var(--se-text) !important;
 }
 
-.friendlist:not(.GamepadMode) .friend.offline .nOdcT-MoOaXGePXLyPe0H {
+.friendlist:not(.GamepadMode) .friend.offline .DiM-YEuAiRQ- {
   color: var(--se-text-faint) !important;
 }
 
-.friendlist:not(.GamepadMode) .friend ._3sxE7F1LV2IcSX68YsH9dI {
+.friendlist:not(.GamepadMode) .friend ._9lhfreYH7b4- {
   margin: 0 !important;
 }
 
-.friendlist:not(.GamepadMode) .friend ._2Ri005Wg_uXDTa71kdRbcN {
+.friendlist:not(.GamepadMode) .friend .KzNkmPbkAaI- {
   margin: 0 !important;
   padding: 0 !important;
   font: 500 var(--se-fs-sm)/1.3 var(--se-font), sans-serif !important;
   color: var(--se-text-faint) !important;
 }
 
-.friendlist:not(.GamepadMode) .friend.online ._2Ri005Wg_uXDTa71kdRbcN {
+.friendlist:not(.GamepadMode) .friend.online .KzNkmPbkAaI- {
   color: var(--se-online) !important;
 }
 
-.friendlist:not(.GamepadMode) .friend.awayOrSnooze ._2Ri005Wg_uXDTa71kdRbcN {
+.friendlist:not(.GamepadMode) .friend.awayOrSnooze .KzNkmPbkAaI- {
   color: color-mix(in srgb, var(--se-online) 70%, transparent) !important;
 }
 
-.friendlist:not(.GamepadMode) .friend.ingame ._2Ri005Wg_uXDTa71kdRbcN {
+.friendlist:not(.GamepadMode) .friend.ingame .KzNkmPbkAaI- {
   color: var(--se-running) !important;
 }
 
@@ -516,8 +516,8 @@
  * (--se-text-faint is only 4.1 / 3.4 on them): an offline friend's name and status line.
  * !important: their own colours above.
  */
-.friendlist:not(.GamepadMode) .friendGroup .friend.offline:is(:hover, .Friend_ContextMenuActive) .nOdcT-MoOaXGePXLyPe0H,
-.friendlist:not(.GamepadMode) .friendGroup .friend:is(:hover, .Friend_ContextMenuActive):not(.online, .awayOrSnooze, .ingame) ._2Ri005Wg_uXDTa71kdRbcN {
+.friendlist:not(.GamepadMode) .friendGroup .friend.offline:is(:hover, .Friend_ContextMenuActive) .DiM-YEuAiRQ-,
+.friendlist:not(.GamepadMode) .friendGroup .friend:is(:hover, .Friend_ContextMenuActive):not(.online, .awayOrSnooze, .ingame) .KzNkmPbkAaI- {
   color: var(--se-text-muted) !important;
 }
 
@@ -603,11 +603,11 @@
   margin: 0 0 0 var(--se-space-2) !important;
 }
 
-.friendlist:not(.GamepadMode) .CompactFriendsList .friend .nOdcT-MoOaXGePXLyPe0H {
+.friendlist:not(.GamepadMode) .CompactFriendsList .friend .DiM-YEuAiRQ- {
   font: 600 var(--se-fs-base)/16px var(--se-font), sans-serif !important;
 }
 
-.friendlist:not(.GamepadMode) .CompactFriendsList .friend ._2Ri005Wg_uXDTa71kdRbcN {
+.friendlist:not(.GamepadMode) .CompactFriendsList .friend .KzNkmPbkAaI- {
   font: 500 var(--se-fs-sm)/14px var(--se-font), sans-serif !important;
 }
 

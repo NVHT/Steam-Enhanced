@@ -9,7 +9,7 @@
  */
 
 /* !important: the plugin's inline style (position, left, top, transform, z-index) */
-._3SkuN_ykQuWGF94fclHdhJ > .easygrid-button {
+.E7wIk29vQGI- > .easygrid-button {
   /* AddShowcaseRow */
   position: static !important;
   flex: none;
@@ -19,7 +19,7 @@
 /* :not(#se-none) and !important: client/dialogs/dialogs.css's every-dialog-button rule
    (button.DialogButton:not(#se-none), its height, colour and font), Steam's DialogButton rules
    and the plugin's inline width and padding */
-._3SkuN_ykQuWGF94fclHdhJ > .easygrid-button > .DialogButton:not(#se-none) {
+.E7wIk29vQGI- > .easygrid-button > .DialogButton:not(#se-none) {
   display: inline-flex !important;
   align-items: center;
   box-sizing: border-box;
@@ -40,7 +40,7 @@
   transition: background-color var(--se-dur) var(--se-ease), color var(--se-dur) var(--se-ease);
 }
 
-._3SkuN_ykQuWGF94fclHdhJ > .easygrid-button > .DialogButton:not(#se-none):hover {
+.E7wIk29vQGI- > .easygrid-button > .DialogButton:not(#se-none):hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);
@@ -54,13 +54,13 @@
  * picker (.se-pick-btn, picker.css) at the header's chip height. Its own wrapper sits in the
  * row as one of them. :not(#se-none) and !important as above.
  */
-[data-se-cpage="collection"] .BpxCzVzPf5Y8EFlz5bZrP > .easygrid-button {
+[data-se-cpage="collection"] .dRimiGcGOyM- > .easygrid-button {
   /* CollectionOptions */
   display: flex;
   flex: none;
 }
 
-[data-se-cpage="collection"] .BpxCzVzPf5Y8EFlz5bZrP > .easygrid-button > .DialogButton:not(#se-none) {
+[data-se-cpage="collection"] .dRimiGcGOyM- > .easygrid-button > .DialogButton:not(#se-none) {
   display: inline-flex !important;
   align-items: center;
   box-sizing: border-box;
@@ -80,7 +80,7 @@
   text-transform: none !important;
 }
 
-[data-se-cpage="collection"] .BpxCzVzPf5Y8EFlz5bZrP > .easygrid-button > .DialogButton:not(#se-none):hover {
+[data-se-cpage="collection"] .dRimiGcGOyM- > .easygrid-button > .DialogButton:not(#se-none):hover {
   background: var(--se-hover) !important;
   --se-text-faint: var(--se-text-muted);
   --se-label-color: var(--se-text-muted);

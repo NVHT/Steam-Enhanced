@@ -2,7 +2,7 @@
 
 /* The queue: a panel under the transfer, down to the window's foot (its bottom corners square
    on the edge); it scrolls inside */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1l0LmmqDUXH19SjfELddn7 {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .NO8c6DUrNZo- {
   grid-column: 1;
   grid-row: 3;
   align-self: stretch;
@@ -24,7 +24,7 @@
  * on. As Steam's block (overflow hidden, sp.css) the scroller grew to its rows and was cut off,
  * nothing left to scroll.
  */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1l0LmmqDUXH19SjfELddn7 > .Z6wLCsR5it0hjFblgrb6 {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .NO8c6DUrNZo- > .K1FxbT-QEMg- {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
@@ -32,7 +32,7 @@
 }
 
 /* ItemLists: the panel's scroller */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- {
   flex: 1 1 auto;
   height: auto !important;
   min-height: 0;
@@ -42,17 +42,17 @@
   scrollbar-width: none;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._3Mbhnlk1Go2j8yCdjthzc7 {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .qydqUDB15Ng- {
   margin-top: var(--se-space-6) !important; /* a group's title well clear of the rows above */
   padding-bottom: 0 !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._3Mbhnlk1Go2j8yCdjthzc7:first-child {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .qydqUDB15Ng-:first-child {
   margin-top: 0 !important;
 }
 
 /* No rows at all: a quiet note under the section titles */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa:not(:has(._1VNuYHM6BPBOJspC6zPf5r))::after {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU-:not(:has(.JrWOCrOivs0-))::after {
   content: var(--se-t-nothing-queued, 'Nothing queued');
   display: block;
   margin: var(--se-space-1) var(--se-space-1) 0;
@@ -66,7 +66,7 @@
 
 /* Section titles: the name and its count as Home's panel headings ("WHAT'S NEW · 134", stage-tray.css
    .se-hs-nh), then Steam's actions (Clear all, …) as ghost pills */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .qq2xItSXjpCsNrcxyPJtO {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .jJwiIDfMuJE- {
   display: flex;
   align-items: center;
   gap: var(--se-space-2);
@@ -80,18 +80,18 @@
   color: var(--se-text-dim) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .qq2xItSXjpCsNrcxyPJtO .TK9wvF55dyA6RcOclozC8,
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .qq2xItSXjpCsNrcxyPJtO ._1CGnw50aAma6AYKF51Qzsm {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .jJwiIDfMuJE- .E-VA5n4h1iQ-,
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .jJwiIDfMuJE- ._5WsGYqGq2Qk- {
   font: inherit !important;
   letter-spacing: inherit !important;
   color: inherit !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .qq2xItSXjpCsNrcxyPJtO ._1CGnw50aAma6AYKF51Qzsm[data-se-count] {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .jJwiIDfMuJE- ._5WsGYqGq2Qk-[data-se-count] {
   font-size: 0 !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .qq2xItSXjpCsNrcxyPJtO ._1CGnw50aAma6AYKF51Qzsm[data-se-count]::after {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .jJwiIDfMuJE- ._5WsGYqGq2Qk-[data-se-count]::after {
   /* The count after the title, "· 8", in its style, as Home's panel headings show theirs */
   content: "· " attr(data-se-count);
   margin-left: var(--se-space-1);
@@ -102,15 +102,15 @@
 }
 
 /* Steam's rule after the title: gone, so the section's actions follow its count */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .qq2xItSXjpCsNrcxyPJtO ._1CTr1yKRkOXnJ4gSS1-1A3 {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .jJwiIDfMuJE- .pGpKExu33WQ- {
   display: none !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .qq2xItSXjpCsNrcxyPJtO .qrwf3iWWPa-yXVD0zOlHM {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .jJwiIDfMuJE- ._0UYe8MKYqSg- {
   display: none !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .OINnOU8K5HzPe2nzczpZi {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .PIL45o0G4NE- {
   position: relative;
   margin: 0 0 var(--se-space-2) !important;
   padding: 0 !important;
@@ -118,31 +118,31 @@
   border-radius: var(--se-radius-md);
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .OINnOU8K5HzPe2nzczpZi.d9VKGABvFZQGmdqtaicMo {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .PIL45o0G4NE-.MnuiyCnSeUc- {
   box-shadow: 0 0 0 2px var(--se-accent-line);
   background: none !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .OINnOU8K5HzPe2nzczpZi ._3T0JB8ekn9tlXVJd7Wjw2f:empty {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .PIL45o0G4NE- .IVHr-4OZGF0-:empty {
   display: none;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._1zv2D9H37p5yuOJNsCemS3 {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .HN4VK7-osJs- {
   padding: var(--se-space-1) var(--se-space-1) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._1zv2D9H37p5yuOJNsCemS3 ._1nCT-M7nZcoNzedbVzbXha {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .HN4VK7-osJs- .HbWiruX3Cmw- {
   height: auto !important;
   font: 500 var(--se-fs-base)/1.4 var(--se-font), sans-serif;
   color: var(--se-text-faint);
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz):has(._373v1eWNyaPKhgnea9FZSt ._1zv2D9H37p5yuOJNsCemS3) ._1ugNiylO2vKXhirsGocAxa ._1zv2D9H37p5yuOJNsCemS3 {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-):has(.-XITyBpX2sc- .HN4VK7-osJs-) .PROq4LY5wsU- .HN4VK7-osJs- {
   display: none !important;
 }
 
 /* A row: the game's art, its name and sizes, and its state at the end; no card until pointed at */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._1VNuYHM6BPBOJspC6zPf5r {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .JrWOCrOivs0- {
   --dl-row-art-w: 184px;
   --dl-row-pad: 12px;
   /* The progress bar: from under the name to just short of the row's buttons (a percentage's
@@ -161,17 +161,17 @@
   transition: background-color var(--se-dur) var(--se-ease);
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._1VNuYHM6BPBOJspC6zPf5r:is(:hover, ._3-SbBb63lDnu6LzKV-q3Cg),
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .gpfocus > ._1VNuYHM6BPBOJspC6zPf5r {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .JrWOCrOivs0-:is(:hover, .Ino1qLGiKRo-),
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .gpfocus > .JrWOCrOivs0- {
   background: var(--se-divider) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._3ebCJiEl-ybizhZ4avcFw5 {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- ._2uZJoGBh67w- {
   gap: var(--se-space-4) !important;
   align-items: center;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._2pjdgFqp04LlhgtFS0rQn_ {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- ._796lEMgdwyo- {
   flex: none;
   width: var(--dl-row-art-w) !important;
   height: calc(var(--dl-row-art-w) * 215 / 460) !important; /* a header's shape */
@@ -181,10 +181,10 @@
   box-shadow: 0 6px 16px -8px var(--se-black-70);
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._2pjdgFqp04LlhgtFS0rQn_ > *,
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._2pjdgFqp04LlhgtFS0rQn_ .WYgDg9NyCcMIVuMyZ_NBC,
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._2pjdgFqp04LlhgtFS0rQn_ div:has(> img),
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._2pjdgFqp04LlhgtFS0rQn_ img:not(se-none) {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- ._796lEMgdwyo- > *,
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- ._796lEMgdwyo- ._8yMpZzQWXLQ-,
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- ._796lEMgdwyo- div:has(> img),
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- ._796lEMgdwyo- img:not(se-none) {
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
@@ -193,16 +193,16 @@
   box-shadow: none !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._2pjdgFqp04LlhgtFS0rQn_ img {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- ._796lEMgdwyo- img {
   object-fit: cover;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .Zh51LA1WZNKTkf1qlZabn ._2pjdgFqp04LlhgtFS0rQn_ img {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .bvITfmJr63c- ._796lEMgdwyo- img {
   filter: saturate(.85);
   opacity: .9;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._2xy0gY9dA8OoNNR7_Z2y2x {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .t94RF8zZHOA- {
   flex: 1 1 auto;
   -webkit-mask-image: none !important;
   mask-image: none !important;
@@ -214,11 +214,11 @@
   overflow: visible !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._2xy0gY9dA8OoNNR7_Z2y2x > .kGTS55N3oEbxE7HAgE9ZX:not(._2WEwEIAncE7-wa4Ye07a8x) {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .t94RF8zZHOA- > .CKqgdlAirlw-:not(.Sxh-NqzOD80-) {
   display: contents !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._1Er4SotWhGIid50maW3Lfv {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .r5-za5itb0s- {
   grid-column: 1;
   min-width: 0;
   display: flex;
@@ -227,7 +227,7 @@
 }
 
 /* The row's state word ("Next", row-text.js) as a chip after the name, in the accent */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .se-dl-next {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .se-dl-next {
   flex: none;
   padding: var(--se-space-half) var(--se-space-2);
   border-radius: var(--se-radius-sm);
@@ -238,7 +238,7 @@
   color: var(--se-accent);
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._1Er4SotWhGIid50maW3Lfv ._35eOQ6EeVHNV5HGBrJ1-Vu {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .r5-za5itb0s- .uW-1BQoyNPM- {
   display: block !important;
   min-width: 0;
   overflow: hidden;
@@ -248,16 +248,16 @@
   color: var(--se-text-strong) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .Zh51LA1WZNKTkf1qlZabn ._1Er4SotWhGIid50maW3Lfv ._35eOQ6EeVHNV5HGBrJ1-Vu {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .bvITfmJr63c- .r5-za5itb0s- .uW-1BQoyNPM- {
   font-weight: 600 !important;
   color: var(--se-text-dim) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._1Er4SotWhGIid50maW3Lfv ._1IKbaHLvcciS-EMMYx1WVG {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .r5-za5itb0s- ._8CLLToMmnTM- {
   display: none !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .Bku7JSkuQ7NyWi6M4w1sl {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- ._5aVXvcxS0Fk- {
   grid-column: 1;
   min-width: 0;
   height: auto !important;
@@ -270,11 +270,11 @@
  * short by client/downloads/page/row-text.js; the numbers brighter than their units. Steam's
  * own lines stay as its source, out of sight (data-se-dl-said).
  */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa [data-se-dl-said] {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- [data-se-dl-said] {
   display: none !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .Bku7JSkuQ7NyWi6M4w1sl > * {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- ._5aVXvcxS0Fk- > * {
   margin: 0 !important;
   font: 500 var(--se-fs-sm)/1.35 var(--se-font), sans-serif !important;
   letter-spacing: 0 !important;
@@ -282,21 +282,21 @@
   color: var(--se-text-faint) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .se-dl-meta,
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .se-dl-pct,
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .se-dl-when,
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .se-dl-queued {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .se-dl-meta,
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .se-dl-pct,
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .se-dl-when,
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .se-dl-queued {
   font-variant-numeric: tabular-nums;
   color: var(--se-text-faint);
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .se-dl-num {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .se-dl-num {
   font-weight: 600;
   color: var(--se-text);
 }
 
 /* Patch notes: a small link chip in the accent, the theme's duotone news glyph in Steam's icon's place */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .Bku7JSkuQ7NyWi6M4w1sl > ._3kXEpnxa2qb5znYMSbKT0p {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- ._5aVXvcxS0Fk- > .ZisHgE4PLYc- {
   display: inline-flex !important;
   align-items: center;
   gap: var(--se-space-1);
@@ -309,15 +309,15 @@
   transition: background-color var(--se-dur) var(--se-ease);
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .Bku7JSkuQ7NyWi6M4w1sl > ._3kXEpnxa2qb5znYMSbKT0p:hover {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- ._5aVXvcxS0Fk- > .ZisHgE4PLYc-:hover {
   background: color-mix(in srgb, var(--se-accent) 26%, transparent);
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._3kXEpnxa2qb5znYMSbKT0p > svg {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .ZisHgE4PLYc- > svg {
   display: none !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._3kXEpnxa2qb5znYMSbKT0p::before {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .ZisHgE4PLYc-::before {
   content: '';
   width: 14px;
   height: 14px;
@@ -326,30 +326,30 @@
   mask: var(--se-icon-news) center / contain no-repeat;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._3kXEpnxa2qb5znYMSbKT0p ._1nCT-M7nZcoNzedbVzbXha {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .ZisHgE4PLYc- .HbWiruX3Cmw- {
   font: inherit !important;
   color: inherit !important;
 }
 
 /* Nothing downloaded yet (row-text.js): no empty track and "0%" */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa [data-se-dl-zero] ._1_uxK_0wz2NWDqpHB-os-Z {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- [data-se-dl-zero] ._4H6WGx9uh0M- {
   display: none !important;
 }
 
 /* A scheduled update's time under the name, with the row's other facts (its column at the end goes) */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._3Mbhnlk1Go2j8yCdjthzc7:not(.Zh51LA1WZNKTkf1qlZabn) ._2xy0gY9dA8OoNNR7_Z2y2x > ._1SyggnJY6qbRSmbZpkK3-H:has(> .se-dl-when) {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .qydqUDB15Ng-:not(.bvITfmJr63c-) .t94RF8zZHOA- > .x5WmLt5lMmo-:has(> .se-dl-when) {
   grid-column: 1;
   grid-row: 3;
   justify-self: start;
   text-align: left;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .Bku7JSkuQ7NyWi6M4w1sl ._22mb5kcx6UUTgRNUjEp1yv {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- ._5aVXvcxS0Fk- .qbRAfg1J2qI- {
   display: none !important;
 }
 
 /* Its state ("Next · 1% complete", "Auto-updates on", …): both lines at the end */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._2xy0gY9dA8OoNNR7_Z2y2x > ._1SyggnJY6qbRSmbZpkK3-H {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .t94RF8zZHOA- > .x5WmLt5lMmo- {
   grid-column: 2;
   grid-row: 1 / span 2;
   justify-self: end;
@@ -366,7 +366,7 @@
   white-space: nowrap;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._2xy0gY9dA8OoNNR7_Z2y2x > ._1SyggnJY6qbRSmbZpkK3-H * {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .t94RF8zZHOA- > .x5WmLt5lMmo- * {
   font: inherit !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
@@ -376,15 +376,15 @@
   mask-image: none !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1SyggnJY6qbRSmbZpkK3-H ._1ia3Wetvb6Jx1P6qi8vFJh {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .x5WmLt5lMmo- .ubBtGo079V4- {
   color: var(--se-danger-text) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .Zh51LA1WZNKTkf1qlZabn .Bku7JSkuQ7NyWi6M4w1sl {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .bvITfmJr63c- ._5aVXvcxS0Fk- {
   display: none !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .Zh51LA1WZNKTkf1qlZabn ._2xy0gY9dA8OoNNR7_Z2y2x > ._1SyggnJY6qbRSmbZpkK3-H {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .bvITfmJr63c- .t94RF8zZHOA- > .x5WmLt5lMmo- {
   grid-column: 1;
   grid-row: 2;
   justify-self: start;
@@ -394,7 +394,7 @@
   font-weight: 500 !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa .Zh51LA1WZNKTkf1qlZabn ._1SyggnJY6qbRSmbZpkK3-H > .se-dl-when::before {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .bvITfmJr63c- .x5WmLt5lMmo- > .se-dl-when::before {
   content: "";
   display: inline-block;
   width: 8px;
@@ -407,7 +407,7 @@
 
 /* A partly downloaded one: a thin bar across the row's foot */
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._1_uxK_0wz2NWDqpHB-os-Z ._1vMU1vG5ZtLihr3mfXUymR {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- ._4H6WGx9uh0M- .eHzSVcXty6w- {
   position: absolute;
   left: var(--dl-bar-x) !important;
   right: auto !important;
@@ -419,7 +419,7 @@
 }
 
 /* Its percentage (row-text.js's) right after the bar's end, level with it */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._1_uxK_0wz2NWDqpHB-os-Z .se-dl-pct {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- ._4H6WGx9uh0M- .se-dl-pct {
   position: absolute;
   left: calc(var(--dl-bar-x) + var(--dl-bar-w) + 12px);
   bottom: 7px; /* its line's middle on the bar's (12px up, 4px tall) */
@@ -434,7 +434,7 @@
  * client/downloads/page/queue.js) is pinned to the row's end and always shown; the row keeps
  * room for it (--dl-actions-w, in the row's padding), so the state text never runs under it.
  */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-bar] {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-bar] {
   position: absolute !important;
   inset: 50% 16px auto auto !important;
   z-index: var(--se-z-sticky);
@@ -455,7 +455,7 @@
 }
 
 /* Steam's drag handle: the theme's grip (.se-dl-grip) takes its place */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa ._14DhZoqwtCm4l0yDeN6QZe {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- .ofJMBePtCaA- {
   display: none !important;
 }
 
@@ -464,15 +464,15 @@
  * Unscheduled. It lifts and follows the pointer, the others slide aside, a line marks where it
  * lands, and the transfer at the top lights up when it would start now. The grip shows only to the keyboard (↑ ↓ move the row).
  */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa [data-se-dl-sortable] {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- [data-se-dl-sortable] {
   cursor: grab;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._1ugNiylO2vKXhirsGocAxa [data-se-dl-sortable] [data-se-dl-bar] {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .PROq4LY5wsU- [data-se-dl-sortable] [data-se-dl-bar] {
   cursor: default;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .se-dl-grip {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .se-dl-grip {
   position: absolute;
   top: 50%;
   left: 6px;
@@ -494,65 +494,65 @@
 }
 
 /* Over the art's edge, on a face of its own, while a keyboard is on it */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .se-dl-grip:focus-visible {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .se-dl-grip:focus-visible {
   z-index: var(--se-z-raised);
   opacity: 1;
   color: var(--se-accent);
   background: color-mix(in srgb, var(--se-accent) 14%, var(--se-surface));
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .se-dl-grip svg {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .se-dl-grip svg {
   width: 9px;
   height: 15px;
   fill: currentColor;
 }
 
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-sorting] {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-sorting] {
   user-select: none;
   cursor: grabbing;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-sorting] ._3Mbhnlk1Go2j8yCdjthzc7,
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-sorting] .qq2xItSXjpCsNrcxyPJtO,
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-sorting] ._21P7c4MWmsU2QSZeL-uyZo:not([data-se-dl-ghost]) {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-sorting] .qydqUDB15Ng-,
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-sorting] .jJwiIDfMuJE-,
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-sorting] .bUnE1y97uIw-:not([data-se-dl-ghost]) {
   transition: transform var(--se-dur-mid) var(--se-ease);
 }
 
 /* Up Next with no rows: its note gives way to the slot */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-sorting] ._1zv2D9H37p5yuOJNsCemS3 {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-sorting] .HN4VK7-osJs- {
   visibility: hidden;
 }
 
 /* The slot the card will land in: an empty, accent-edged card */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._21P7c4MWmsU2QSZeL-uyZo[data-se-dl-dragging]:not([data-se-dl-ghost]) ._1VNuYHM6BPBOJspC6zPf5r {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .bUnE1y97uIw-[data-se-dl-dragging]:not([data-se-dl-ghost]) .JrWOCrOivs0- {
   background: color-mix(in srgb, var(--se-accent) 7%, transparent) !important;
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--se-accent) 70%, transparent),
     0 0 24px -8px color-mix(in srgb, var(--se-accent) 60%, transparent) !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._21P7c4MWmsU2QSZeL-uyZo[data-se-dl-dragging]:not([data-se-dl-ghost]) ._1VNuYHM6BPBOJspC6zPf5r > *,
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) ._21P7c4MWmsU2QSZeL-uyZo[data-se-dl-dragging]:not([data-se-dl-ghost]) [data-se-dl-bar] {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .bUnE1y97uIw-[data-se-dl-dragging]:not([data-se-dl-ghost]) .JrWOCrOivs0- > *,
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .bUnE1y97uIw-[data-se-dl-dragging]:not([data-se-dl-ghost]) [data-se-dl-bar] {
   visibility: hidden !important;
   opacity: 0 !important;
 }
 
 /* The lifted card, following the pointer */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-ghost] {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-ghost] {
   position: fixed !important;
   z-index: var(--se-z-drag);
   margin: 0 !important;
   pointer-events: none;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-ghost] ._1VNuYHM6BPBOJspC6zPf5r {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-ghost] .JrWOCrOivs0- {
   background: color-mix(in srgb, var(--se-surface-2) 97%, transparent) !important;
   box-shadow: inset 0 0 0 1px var(--se-white-12), 0 24px 48px -12px var(--se-black-90) !important;
   scale: 1.02;
   animation: se-dl-lift var(--se-dur) var(--se-ease);
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-ghost][data-now] ._1VNuYHM6BPBOJspC6zPf5r {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-ghost][data-now] .JrWOCrOivs0- {
   box-shadow: inset 0 0 0 2px var(--se-accent), 0 24px 48px -12px var(--se-black-90) !important;
   scale: .96;
   transition: scale var(--se-dur) var(--se-ease);
@@ -562,11 +562,11 @@
   from { scale: 1; }
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-sorting] .se-dl-grip {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-sorting] .se-dl-grip {
   cursor: inherit;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .se-dlh[data-drop]::before {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .se-dlh[data-drop]::before {
   content: '';
   position: absolute;
   inset: 0 -14px -10px;
@@ -576,7 +576,7 @@
   pointer-events: none;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) .se-dlh[data-drop]::after {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .se-dlh[data-drop]::after {
   content: var(--se-t-drop-to-download-now, 'Drop to download now');
   position: absolute;
   top: 6px;
@@ -589,10 +589,10 @@
 }
 
 /* Steam's wrappers inside the bar dissolve, so its actions line up in one row */
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-bar] :has([data-se-dl-action]):not([data-se-dl-action]) {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-bar] :has([data-se-dl-action]):not([data-se-dl-action]) {
   display: contents !important;
 }
 
-._1bq4x9pa4-9RLY-dXWUZTp:not(.fqntpaymdveMMSFkyHYNz) [data-se-dl-bar] > :not([data-se-dl-action], :has([data-se-dl-action])) {
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) [data-se-dl-bar] > :not([data-se-dl-action], :has([data-se-dl-action])) {
   display: none !important;
 }

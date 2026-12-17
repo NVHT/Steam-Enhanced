@@ -1,6 +1,6 @@
 /*
  * A cover's state chip (client/library/cover-state.js adds it to each cover, LibraryItemBox
- * .WYgDg9NyCcMIVuMyZ_NBC): one 32 px chip in the cover's corner, every state the same size, its
+ * ._8yMpZzQWXLQ-): one 32 px chip in the cover's corner, every state the same size, its
  * colour saying which (data-state):
  *   ready    green play: installed
  *   install  grey download: not installed
@@ -9,7 +9,7 @@
  * Pointing at the cover fills the chip with its action's colour. A ready or install chip is its
  * own button (cover-state.js: Play, or Steam's install dialog); an updating one passes the click
  * to the cover. Steam's own buttons (Play, Install; the install mark, UninstalledIcon
- * ._8YrRmy_c6O0FCxFT8gjqo) sit under it drawn as nothing, so a cover shows one mark and never a
+ * ._503abbsy0fE-) sit under it drawn as nothing, so a cover shows one mark and never a
  * growing bar.
  */
 .se-cover-chip {
@@ -64,7 +64,7 @@
 
 /* The ring is the cover's download progress: Steam's own bar under the cover (UninstalledBar,
    shown while downloading: sp.css .BarDownloading) goes where the chip is drawn */
-.WYgDg9NyCcMIVuMyZ_NBC:has(> .se-cover-chip) .kX-tIJx4a9vKVuUkKJARv {
+._8yMpZzQWXLQ-:has(> .se-cover-chip) ._71oBCSOkIlM- {
   display: none;
 }
 
@@ -88,17 +88,17 @@
 
 /* The pointer on the cover: the chip takes its action's button face, as the game page's Play and
    Install (--se-play-fill, --se-install-fill; Update shares Install's) */
-.WYgDg9NyCcMIVuMyZ_NBC:hover > .se-cover-chip {
+._8yMpZzQWXLQ-:hover > .se-cover-chip {
   background: var(--se-install-fill);
   box-shadow: none;
   color: var(--se-text-strong);
 }
 
-.WYgDg9NyCcMIVuMyZ_NBC:hover > .se-cover-chip[data-state="ready"] {
+._8yMpZzQWXLQ-:hover > .se-cover-chip[data-state="ready"] {
   background: var(--se-play-fill);
 }
 
-.WYgDg9NyCcMIVuMyZ_NBC:hover > .se-cover-chip[data-state="update"]::before {
+._8yMpZzQWXLQ-:hover > .se-cover-chip[data-state="update"]::before {
   opacity: 0;
 }
 
@@ -111,9 +111,9 @@
  * marked, and showed at rest beside a chip shown on hover. !important and the second :not(#…):
  * beat those files' rules (their own !important, :not(#se-none)).
  */
-.WYgDg9NyCcMIVuMyZ_NBC:has(> .se-cover-chip) [data-se-cover-btn]:not(#se-none):not(#se-chip),
-.WYgDg9NyCcMIVuMyZ_NBC:has(> .se-cover-chip) ._3AjoLnMNKxYmNTGTJCLfgs:not(#se-none):not(#se-chip),
-.WYgDg9NyCcMIVuMyZ_NBC:has(> .se-cover-chip) ._8YrRmy_c6O0FCxFT8gjqo:not(#se-none):not(#se-chip) {
+._8yMpZzQWXLQ-:has(> .se-cover-chip) [data-se-cover-btn]:not(#se-none):not(#se-chip),
+._8yMpZzQWXLQ-:has(> .se-cover-chip) .syOmqQrP1-0-:not(#se-none):not(#se-chip),
+._8yMpZzQWXLQ-:has(> .se-cover-chip) ._503abbsy0fE-:not(#se-none):not(#se-chip) {
   inset-inline-start: calc(var(--se-cl, 0px) + 6px) !important;
   bottom: calc(var(--se-cb, 0px) + 6px) !important;
   width: 32px !important;
@@ -175,14 +175,14 @@
 }
 
 /*
- * Steam's Steam Deck badge on a hovered cover (SteamDeckCompatInfo ._3VPnvw_CDKU-PQKK1pSDlN, in
- * the cover's SteamDeckCompatIcon ._3kDT9HSaC2BYFyAndTzQY4): a chip as the state chip, only the
- * verdict in it (its icon ._3hAj0iMJsfhKwnm2mfE098) in the theme's status colours (Verified
- * kEODDe6M5cuHWuPlcQexX, Playable mPD42Bwx3VAs0qw9wubf2; Unsupported and Unknown muted).
- * Steam's Deck mark (._1dzQL1mVR8GTmmSi_kpDgr) goes, the tip names it (cover-state.js), and so
+ * Steam's Steam Deck badge on a hovered cover (SteamDeckCompatInfo .jHu--n-rRVg-, in
+ * the cover's SteamDeckCompatIcon .j4kcKP5ri18-): a chip as the state chip, only the
+ * verdict in it (its icon .a35PT523a6E-) in the theme's status colours (Verified
+ * OEfyf7kPPCY-, Playable Exxr5jAR-ig-; Unsupported and Unknown muted).
+ * Steam's Deck mark (.U1IN4VB-hEM-) goes, the tip names it (cover-state.js), and so
  * does its blur (no stacked backdrop-filter). Steam places it.
  */
-.WYgDg9NyCcMIVuMyZ_NBC ._3VPnvw_CDKU-PQKK1pSDlN {
+._8yMpZzQWXLQ- .jHu--n-rRVg- {
   box-sizing: border-box;
   justify-content: center;
   width: 32px;
@@ -194,20 +194,20 @@
   backdrop-filter: none;
 }
 
-.WYgDg9NyCcMIVuMyZ_NBC ._3VPnvw_CDKU-PQKK1pSDlN ._1dzQL1mVR8GTmmSi_kpDgr {
+._8yMpZzQWXLQ- .jHu--n-rRVg- .U1IN4VB-hEM- {
   display: none;
 }
 
-.WYgDg9NyCcMIVuMyZ_NBC ._3VPnvw_CDKU-PQKK1pSDlN ._3hAj0iMJsfhKwnm2mfE098 {
+._8yMpZzQWXLQ- .jHu--n-rRVg- .a35PT523a6E- {
   width: 18px;
   height: 18px;
   color: var(--se-text-muted);
 }
 
-.WYgDg9NyCcMIVuMyZ_NBC ._3VPnvw_CDKU-PQKK1pSDlN ._3hAj0iMJsfhKwnm2mfE098.kEODDe6M5cuHWuPlcQexX {
+._8yMpZzQWXLQ- .jHu--n-rRVg- .a35PT523a6E-.OEfyf7kPPCY- {
   color: var(--se-success);
 }
 
-.WYgDg9NyCcMIVuMyZ_NBC ._3VPnvw_CDKU-PQKK1pSDlN ._3hAj0iMJsfhKwnm2mfE098.mPD42Bwx3VAs0qw9wubf2 {
+._8yMpZzQWXLQ- .jHu--n-rRVg- .a35PT523a6E-.Exxr5jAR-ig- {
   color: var(--se-warning);
 }
