@@ -35,8 +35,6 @@
     LockIcon: 'lock',
     StatusIcon: 'status',
   };
-  // A class map's pair; a newer Steam writes the readable name after the hash ("_2m_or… URLBarText")
-  const PAIR = /([A-Za-z_$][\w$]*):"([\w-]{5,40})(?: [\w-]+)?"/g;
   // The address: a leaf that is one URL, no space in it (a review or post opening with a link has
   // words after it, and was taken for the bar: every review's text then wore the bar's look)
   const ADDRESS = "//div[not(*)][starts-with(normalize-space(.), 'http') or starts-with(normalize-space(.), 'steam:')][not(contains(normalize-space(.), ' '))]";
@@ -46,13 +44,7 @@
   /* ---------- Finding Steam's parts ---------- */
 
   /** { URLBar: 'hash', ... } from the bundle that defines the address bar's classes. */
-  const fromBundles = () =>
-    SE.findModule('se-urlbar-classes', (src) => {
-      if (!src.includes('URLBarReplacement:"') || !src.includes('URLBarText:"')) return null;
-      const found = {};
-      for (const [, name, hash] of src.matchAll(PAIR)) found[name] = hash;
-      return found.URLBar && found.URL ? found : null;
-    });
+  const fromBundles = () => SE.steam.get('urlBarClasses');
 
   const firstClass = (el) => el?.classList?.[0] || null; // Steam's module class comes first
   const hasIcon = (el) => el.tagName === 'svg' || !!el.querySelector('svg, img');

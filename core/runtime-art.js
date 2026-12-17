@@ -6,7 +6,7 @@
 (() => {
   const SE = window.__se;
   if (!SE || SE.art) return;
-  const { esc, findModule, global, owners, run } = SE;
+  const { esc, global, owners, run } = SE;
 
   const SHORTCUT = 1073741824; // k_EAppType_Shortcut
   // A non-Steam game the user added: nothing for Steam to install, fetch or count for it
@@ -81,15 +81,15 @@
   };
 
   /*
-   * Steam's own source for a game's library art (GetHeaderImages, GetHeroImages, GetLogoImages:
+   * Steam's own source for a game's library art (GetHeaderImages, GetHeroImage, GetLogoImages:
    * the custom art, the cached copy, then the CDN, by the file names Steam keeps for the game),
    * found once by its methods. Newer games keep their art under hashed paths, so the bare names
    * in heroURLs, headerURLs and logoURLs can 404, and for a game that changed its art since
    * (a live-service game's season) they hold the old one; they stay as the last copies.
-   * Finding it scans every module (a long task), so `scan: false` only takes a copy this or
-   * another window already found: heroURLs, headerURLs and logoURLs ask that way.
+   * Steam keeps it on window in its module build; an older one needs a scan of every module (a long
+   * task), so `scan: false` takes only the global or a copy this or another window already found:
+   * heroURLs, headerURLs and logoURLs ask that way.
    */
-  const LIBRARY_ART = 'core:library-art';
   let found = null;
   const libraryArt = ({ scan = true } = {}) => {
     if (found) return found;
@@ -97,14 +97,8 @@
       const found = win !== window && run(() => win.__se?.libraryArt({ scan: false }));
       if (found) return found;
     }
-    if (!scan) return null;
-    found = findModule(LIBRARY_ART, (src, id, req) => {
-      if (!src.includes('GetHeaderImagesForAppId') || !src.includes('BHasRecentlyLaunched')) return null;
-      for (const value of Object.values(run(() => req(id)) || {})) {
-        if (typeof value?.GetHeaderImages === 'function') return value;
-      }
-      return null;
-    });
+    // Steam's store (SE.steam: client/shared/steam/stores.js, defined after the runtime: asked only later)
+    found = SE.steam.get('libraryArt', undefined, { scan });
     return found;
   };
 
@@ -115,6 +109,10 @@
   };
 
   const urlList = (list) => (Array.isArray(list) ? list.filter((url) => typeof url === 'string' && url) : []);
+  // Steam's hero art for an app, custom first: GetHeroImage(app).strHeroURL in the module build,
+  // GetHeroImages(app).rgHeroImages before it
+  const steamHeroes = (app, store = libraryArt({ scan: false })) => urlList(run(() =>
+    (typeof store?.GetHeroImages === 'function' ? store.GetHeroImages(app)?.rgHeroImages : [store?.GetHeroImage?.(app)?.strHeroURL])));
   const STORE_ART = 'https://shared.steamstatic.com/store_item_assets/steam/apps';
 
   /*
@@ -163,7 +161,7 @@
     if (!appid) return [];
     const { appStore, app } = overviewOf(appid, store);
     refreshOnDetails(app);
-    const urls = app ? urlList(run(() => libraryArt({ scan: false })?.GetHeroImages(app)?.rgHeroImages)) : [];
+    const urls = app ? steamHeroes(app) : [];
     // No Steam list in this window: the Store's current file goes before the bare names
     const current = !urls.length && !isShortcut(app) ? storeHero(Number(appid)) : '';
     if (app?.rt_custom_image_mtime) urls.push(...urlList(run(() => appStore.GetCustomHeroImageURLs(app))));
@@ -182,7 +180,7 @@
   const headerURLs = (appid, store, { prefer2x = false } = {}) => {
     if (!appid) return [];
     const { appStore, app } = overviewOf(appid, store);
-    // A plain list (GetHeroImages and GetLogoImages hand back objects)
+    // A plain list (GetHeroImage and GetLogoImages hand back objects)
     const urls = app ? urlList(run(() => libraryArt({ scan: false })?.GetHeaderImages(app, prefer2x))) : [];
     // Steam's own spelling (Landcape)
     if (app?.rt_custom_image_mtime) urls.push(...urlList(run(() => appStore.GetCustomLandcapeImageURLs(app))));
@@ -587,7 +585,7 @@
    * has two) as "Epic · 7.4% of players" in `data-se-rate`. The card draws its icon twice, first in
    * a hidden BlurContainer: the shown one is the last. tip(card, null) undoes it.
    */
-  const tipInfo = '._2qChhX-1VNjV6TirqRTAT6'; // UnlockInfo
+  const tipInfo = '.okfAhWg-xsA-'; // UnlockInfo
   const markTip = (card, a) => {
     const pct = a && Number.isFinite(a.flAchieved) ? a.flAchieved : null;
     const tier = pct === null ? null : tierOf(pct);
@@ -660,6 +658,7 @@
     coverURLs,
     headerURLs,
     heroURLs,
+    steamHeroes,
     iconURLs,
     recentGames,
     logoURLs,

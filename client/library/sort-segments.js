@@ -95,14 +95,6 @@
     [11, '#Library_SortBySteamReview', t('Steam Review')],
   ];
 
-  // Steam's own comparison for an order (the module's one function: sort → compare). Scans Steam's
-  // modules once (a long task), so only when an order but Alphabetical is asked for
-  const comparisons = () =>
-    SE.findModule('library-sort-compare', (src, id, req) => {
-      if (!src.includes('.metacritic_score||0') || !src.includes('.CompareSortAs(')) return null;
-      const found = Object.values(SE.run(() => req(id)) || {}).filter((value) => typeof value === 'function');
-      return found.length === 1 ? found[0] : null;
-    });
 
   /*
    * SE.sortOrder.set(root, sort): the order of the sort bar inside root (Steam's ESortOption)
@@ -112,7 +104,7 @@
   SE.sortOrder = Object.freeze({
     ids: ORDERS.map(([sort]) => String(sort)),
     rows: () => ORDERS.map(([sort, token, name]) => ({ id: String(sort), name: SE.steamWord(token) || name, icon: ICONS[sort] })),
-    compare: (sort) => SE.run(() => comparisons()(Number(sort))) || null,
+    compare: (sort) => SE.run(() => SE.steam.get('sortCompare')(Number(sort))) || null,
     set(root, sort) {
       const host = root?.querySelector(SORT_HOST_SELECTOR);
       if (host) change(host, sort);

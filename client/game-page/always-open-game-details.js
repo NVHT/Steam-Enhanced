@@ -29,21 +29,8 @@
   // loaded yet) is retried after RETRY_MS instead of being remembered for good.
   const findTransition = () => {
     if (transition || performance.now() - transitionMissAt < RETRY_MS) return transition;
-    const fromMillennium = SE.global('SP_REACT', (react) => typeof react.startTransition === 'function');
-    if (fromMillennium) return (transition = fromMillennium.startTransition);
-    // Without Millennium's handle: Steam's React is the copy that its react-dom loaded.
-    for (const req of SE.requires()) {
-      for (const mod of Object.values(req.c || {})) {
-        const exp = mod?.exports;
-        if (
-          typeof exp?.startTransition === 'function' &&
-          typeof exp.createElement === 'function' &&
-          typeof exp.useSyncExternalStore === 'function'
-        ) {
-          return (transition = exp.startTransition);
-        }
-      }
-    }
+    const react = SE.steam.get('react');
+    if (typeof react?.startTransition === 'function') return (transition = react.startTransition);
     transitionMissAt = performance.now();
     return null;
   };

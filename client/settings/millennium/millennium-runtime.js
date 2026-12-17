@@ -6,58 +6,18 @@
 ((SE) => {
   const isComponent = (value) => typeof value === 'function' || Boolean(value?.$$typeof);
 
-  const isReact = (value) =>
-    Boolean(value) &&
-    typeof value.createElement === 'function' &&
-    typeof value.cloneElement === 'function' &&
-    typeof value.useState === 'function';
-
-  // The registry of modal managers that has one for this window able to open legacy popups.
-  const managerRegistry = (value) => {
-    try {
-      const registry = value?.m_mapModalManager;
-      return typeof registry?.get(window)?.ShowLegacyPopupModal === 'function' ? registry : null;
-    } catch {
-      return null;
-    }
-  };
-
-  // A module's export, or the first of its named exports, that passes `test`.
-  const fromExports = (exp, test) => {
-    if (!exp) return null;
-    const hit = SE.run(() => test(exp));
-    if (hit) return hit === true ? exp : hit;
-    for (const value of SE.run(() => Object.values(exp)) || []) {
-      const found = SE.run(() => test(value));
-      if (found) return found === true ? value : found;
-    }
-    return null;
-  };
-
-  // Loaded modules first (cheap), then a one-time source scan cached by core's findModule.
-  const fromModules = (key, needle, test) => {
-    for (const req of SE.requires()) {
-      for (const module of Object.values(req.c || {})) {
-        const hit = fromExports(module?.exports, test);
-        if (hit) return hit;
-      }
-    }
-    return SE.findModule(key, (src, id, req) => needle(src) && fromExports(req(id), test));
-  };
+  // Steam's modal managers by window (SE.steam's modalManagers), when this window's opens legacy popups
+  const managerRegistry = (registry) => typeof SE.run(() => registry.get(window))?.ShowLegacyPopupModal === 'function';
 
   // Found once per window: React and the modal managers never change after the client loads.
   let runtimeParts = null;
 
   function findRuntime(requireManager = true, onMissing = null) {
-    let React = runtimeParts?.React || SE.global('SP_REACT', isReact);
-    React ||= fromModules(
-      'se-mill-react',
-      (src) => src.includes('createElement') && src.includes('useState') && src.includes('Fragment'),
-      isReact
-    );
+    const React = runtimeParts?.React || SE.steam.get('react');
     let modalManagers = runtimeParts?.modalManagers;
     if (React && requireManager && !modalManagers) {
-      modalManagers = fromModules('se-mill-modal', (src) => src.includes('Stomping CModalManager'), managerRegistry);
+      const registry = SE.steam.get('modalManagers');
+      if (managerRegistry(registry)) modalManagers = registry;
     }
     if (React) runtimeParts = { React, modalManagers };
     const manager = modalManagers?.get(window);
@@ -84,24 +44,8 @@
     };
   }
 
-  /*
-   * Steam's ModalPosition: the frame of every in-window dialog (the dim behind it, Esc and a
-   * click outside through onEscKeypress). Millennium exports it, but finds it by a search that
-   * can miss on a newer Steam (its ModalRoot already does), so Steam's modules are the fallback:
-   * the module that draws ModalPosition's Content class, its component reading the frame from
-   * context. The class's name is joined at run time: written whole, dev/classmap.py maps it as
-   * a class this file uses.
-   */
-  const FRAME_CONTENT = ['ModalPosition', 'Content'].join('_');
-  function modalFrame() {
-    const exported = window.MILLENNIUM_API?.ModalPosition;
-    if (isComponent(exported)) return exported;
-    return fromModules(
-      'se-mill-modal-position',
-      (src) => src.includes(FRAME_CONTENT) && src.includes('onEscKeypress'),
-      (value) => typeof value === 'function' && String(value).includes('.ModalPosition')
-    );
-  }
+  // Steam's dialog frame, ModalPosition (client/shared/steam/dialogs.js)
+  const modalFrame = () => SE.steam.get('modalFrame');
 
   // Opens a dialog in this window: Millennium's showModal (Steam's, never popped out), else the
   // window's own modal manager, as Steam's showModal does for an in-window dialog

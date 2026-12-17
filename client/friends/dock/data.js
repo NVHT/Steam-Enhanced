@@ -7,7 +7,7 @@
   if (!ns) return;
   const { groupAvatarURL } = ns;
 
-  const { importOf, run, t } = SE;
+  const { run, t } = SE;
 
   const COPY = {
     playing: t('Playing now'),
@@ -334,6 +334,7 @@
     quick: null,
     fullAt: 0,
     steamMounted: false,
+    embedWait: '',
     steamRoot: null,
     chatContext: null,
     activeChatFriend: null,
@@ -352,7 +353,7 @@
   const closedSections = new Set(['offline']);
 
   Object.assign(ns, {
-    COPY, STATE, ago: SE.ago, app, closedSections, ctx, flyoutOwnedTabs, friendsOf, groupsOf, importOf,
+    COPY, STATE, ago: SE.ago, app, closedSections, ctx, flyoutOwnedTabs, friendsOf, groupsOf,
     managerTimers, openGames, quickSig, read, state, store,
   });
 })(window.__se);

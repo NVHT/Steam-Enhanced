@@ -111,36 +111,7 @@
     }
   }
 
-  let cachedMessageType = null;
-
-  const resolveMessageType = () => {
-    if (cachedMessageType) return cachedMessageType;
-    for (const req of SE.requires()) {
-      for (const [id, factory] of Object.entries(req.m || {})) {
-        let src;
-        try {
-          src = Function.prototype.toString.call(factory);
-        } catch {
-          continue;
-        }
-        if (!src.includes('InitFromPacket') || !src.includes('SerializeBody')) continue;
-        try {
-          for (const candidate of Object.values(req(id) || {})) {
-            if (
-              typeof candidate?.Init === 'function' &&
-              typeof candidate.InitFromPacket === 'function' &&
-              typeof candidate.prototype?.Serialize === 'function' &&
-              typeof candidate.prototype?.Hdr === 'function'
-            ) {
-              cachedMessageType = candidate;
-              return candidate;
-            }
-          }
-        } catch { /* a module or window that throws when read is skipped */ }
-      }
-    }
-    return null;
-  };
+  const resolveMessageType = () => SE.steam.get('protoMessage');
 
   const resolveNativeTransport = () => {
     for (const owner of SE.owners()) {

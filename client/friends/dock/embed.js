@@ -6,49 +6,17 @@
   const ns = window.__seFriendsDockParts;
   if (!ns) return;
   const {
-    app, COPY, disposeGroupFlyouts, flyoutOwnedTabs, importOf, managerTimers, state,
+    app, COPY, disposeGroupFlyouts, flyoutOwnedTabs, managerTimers, state,
   } = ns;
 
   const { run } = SE;
 
-  const findEmbed = () =>
-    SE.findModule('friends-dock:embed', (src, id, req) => {
-      if (!src.includes('PopupFriendsListDimensions') || !src.includes('elTarget')) return null;
-      const exp = run(() => req(id));
-      for (const k of Object.keys(exp || {})) {
-        const fn = run(() => exp[k]);
-        if (typeof fn !== 'function' || fn.prototype?.render || fn.length !== 3) continue;
-        const body = Function.prototype.toString.call(fn);
-        if (!body.includes('elTarget')) continue;
-        const calls = [...body.matchAll(/\(0,\s*([\w$]+)\.createRoot\s*\)/g)];
-        if (calls.length !== 1) continue;
-        const dom = importOf(src, calls[0][1], req);
-        const descriptor = dom && Object.getOwnPropertyDescriptor(dom, 'createRoot');
-        if (typeof descriptor?.value !== 'function' || !descriptor.writable) continue;
-        let jsx;
-        for (const call of src.matchAll(/([\w$]+)\.jsx\b/g)) {
-          const candidate = importOf(src, call[1], req);
-          if (typeof candidate?.jsx === 'function' && typeof candidate?.jsxs === 'function') {
-            jsx = candidate;
-            break;
-          }
-        }
-        return { mount: fn, dom, jsx };
-      }
-      return null;
-    });
+  const findEmbed = () => SE.steam.get('friendsEmbed');
 
   // Guard the Library window's modal manager entry in `m_mapModalManager` so the
   // embedded Friends & Chat tree does not overwrite the Library's modal overlay host.
   function managerRegistries() {
-    const map = SE.findModule('friends-dock:modal-managers', (src, id, req) => {
-      if (!src.includes('Stomping CModalManager')) return null;
-      for (const v of Object.values(run(() => req(id)) || {})) {
-        const candidate = v?.m_mapModalManager;
-        if (typeof candidate?.get === 'function' && typeof candidate.set === 'function') return candidate;
-      }
-      return null;
-    });
+    const map = SE.steam.get('modalManagers');
     return map ? [{ map }] : [];
   }
 
@@ -133,22 +101,7 @@
   // Prevent the embedded FriendsUI container from overwriting the main window's document.title.
   let titlePatch = null;
 
-  // The FriendsUI class whose `title` setter writes `this[windowKey].document.title`.
-  const findTitleSetter = () =>
-    SE.findModule('friends-dock:title', (src, id, req) => {
-      if (!src.includes('FriendsUI Browser context missing from owner window') || !/\.document\.title\s*=/.test(src)) {
-        return null;
-      }
-      const exp = run(() => req(id));
-      for (const name of Object.keys(exp || {})) {
-        const proto = run(() => exp[name])?.prototype;
-        const descriptor = proto && Object.getOwnPropertyDescriptor(proto, 'title');
-        if (!descriptor?.configurable || typeof descriptor.set !== 'function') continue;
-        const match = /this\.([\w$]+)\.document\.title\s*=/.exec(Function.prototype.toString.call(descriptor.set));
-        if (match) return { proto, descriptor, windowKey: match[1] };
-      }
-      return null;
-    });
+  const findTitleSetter = () => SE.steam.get('friendsTitle');
 
   function protectMainTitle() {
     if (titlePatch) return true;
@@ -223,6 +176,18 @@
       try {
         if (!a) throw new Error('no friend data');
         const embed = findEmbed();
+        // Asked at startup, before Steam's chunks are read: once more after they are (renders
+        // meanwhile wait too)
+        if (!embed && state.embedWait !== 'done') {
+          if (!state.embedWait) {
+            state.embedWait = 'waiting';
+            SE.steam.whenRead().then(() => {
+              state.embedWait = 'done';
+              if (!state.destroyed && !state.steamMounted) ns.render();
+            });
+          }
+          return;
+        }
         if (!embed) throw new Error('not found in this Steam version');
         if (!protectMainTitle()) throw new Error('main-window title protection unavailable');
         ns.dock.append(ns.steamHost);

@@ -150,14 +150,7 @@
    * Steam's events store (the What's New list its Home shows): found once by its methods. It
    * loads by itself at startup and when the window comes back, Steam's Home shown or not.
    */
-  const eventsStore = () =>
-    SE.findModule('home:whats-new-store', (src, id, req) => {
-      if (!src.includes('GetWhatsNewEvents') || !src.includes('m_vecHomeBestEventsForUser')) return null;
-      for (const value of Object.values(run(() => req(id)) || {})) {
-        if (typeof value?.GetWhatsNewEvents === 'function') return value;
-      }
-      return null;
-    });
+  const eventsStore = () => SE.steam.get('whatsNewStore');
 
   /*
    * When a post came out: its visibility start (when Steam showed it), else its post time. Never

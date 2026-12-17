@@ -10,31 +10,8 @@
   if (SE.steamConfirm) return;
   const { run } = SE;
 
-  const sourceOf = (fn) => (typeof fn === 'function' ? run(() => Function.prototype.toString.call(fn)) || '' : '');
-  const exportWhere = (exports, test) => {
-    for (const value of Object.values(exports || {})) {
-      if (typeof value === 'function' && test(sourceOf(value))) return value;
-    }
-    return null;
-  };
-
-  // Steam's modal call: show(element, window, options)
-  const showModal = () =>
-    SE.findModule('steam-confirm:show', (src, id, req) =>
-      src.includes('Conflicting popout options')
-        ? exportWhere(run(() => req(id)), (fn) => fn.includes('bHideMainWindowForPopouts:!0'))
-        : null
-    );
-
-  // Its confirm dialog component, and the React that module uses to make elements
-  const confirmDialog = () =>
-    SE.findModule('steam-confirm:dialog', (src, id, req) => {
-      if (!src.includes('bProgressDialog') || !src.includes('#Error_FailureNotice')) return null;
-      const Dialog = exportWhere(run(() => req(id)), (fn) => fn.includes('bProgressDialog'));
-      const [, alias] = src.match(/([\w$]+)\.useId\(\)/) || [];
-      const React = alias ? SE.importOf(src, alias, req) : null;
-      return Dialog && React?.createElement ? { Dialog, React } : null;
-    });
+  const showModal = () => SE.steam.get('showModal');
+  const confirmDialog = () => SE.steam.get('confirmDialog');
 
   SE.steamConfirm = ({ title, description, ok, middle, cancel, onOK, onMiddle, onCancel }) => {
     const show = showModal();

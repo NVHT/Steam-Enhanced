@@ -4,8 +4,7 @@
  *
  * Steam gives the popup and its rows global class names (FriendStatusHover /
  * FriendStatusHoverRow) beside their hashed ones, so those are matched first. The hashed
- * names are a fallback, read once from the game-list CSS module (found by FriendIsPlaying's
- * hash) through SE.findModule and shared across windows on Steam's webpack require.
+ * names are a fallback, read once from the game list's code (SE.steam's friendHoverClasses).
  *
  * Loaded in every window: Steam can draw the popup in a window of its own, where only this
  * file (and core.js) runs.
@@ -14,8 +13,6 @@
   const { C } = SE;
   window.__seFriendHover?.destroy();
 
-  /* Versioned: an older build cached the export with both class names */
-  const CACHE_KEY = '__seFriendHoverClasses2';
   const GLOBAL_HOVER = '.FriendStatusHover';
   const GLOBAL_ROW = '.FriendStatusHoverRow';
   const TOOLTIP_HOST_SELECTOR = `.${C.ToolTipCustom}, .${C.TextToolTip}`;
@@ -32,34 +29,8 @@
     'data-se-fh-deco',
   ];
 
-  /* "_2iiN7AYnLFTRFRiuipiYJz FriendStatusHover" → "_2iiN7AYnLFTRFRiuipiYJz" */
-  const firstClass = (value) => (typeof value === 'string' ? value.trim().split(/\s+/)[0] || null : null);
-
-  const readHash = (src, name) =>
-    new RegExp(`\\\\?["']?\\b${name}\\\\?["']?\\s*:\\s*\\\\?["']([\\w-]+)`).exec(src)?.[1] || null;
-
-  const fromModule = (src, id, req) => {
-    if (!src.includes(C.FriendIsPlaying) && !src.includes('FriendStatusHoverRow')) return null;
-    let hover = null;
-    let row = null;
-    try {
-      const mod = req(id);
-      const exp = [mod, mod?.default].find(e => typeof e?.FriendStatusHover === 'string');
-      hover = firstClass(exp?.FriendStatusHover);
-      row = firstClass(exp?.FriendStatusHoverRow);
-    } catch { /* a module or window that throws when read is skipped */ }
-    hover ||= readHash(src, 'FriendStatusHover');
-    row ||= readHash(src, 'FriendStatusHoverRow');
-    if (!hover || !row) return null;
-    req[CACHE_KEY] = { hover, row };
-    return req[CACHE_KEY];
-  };
-
-  /* Hashed classes: another window's lookup first, then one cached module scan */
-  const hashed = () => {
-    for (const req of SE.requires()) if (req[CACHE_KEY]) return req[CACHE_KEY];
-    return SE.findModule('friend-hover-classes', fromModule);
-  };
+  /* Hashed classes (client/shared/steam/ui.js): one module scan */
+  const hashed = () => SE.steam.get('friendHoverClasses');
 
   /* Elements that hold their own text, in document order */
   const textHolders = (root) => {

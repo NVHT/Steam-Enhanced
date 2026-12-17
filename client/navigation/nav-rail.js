@@ -234,18 +234,12 @@
    * Steam's Restore Game Backup dialog (what the Steam menu's row opened): the backup module's
    * opener taking just the window (its other export, backing up given games, takes two).
    */
-  const backupRestore = () =>
-    SE.findModule('rail:backup-restore', (src, id, req) => {
-      if (!src.includes('#BackupApps_Title') || !src.includes('GetBackupsInFolder')) return null;
-      const exports = SE.run(() => req(id));
-      return Object.values(exports || {}).find((fn) => typeof fn === 'function' && fn.length === 1) || null;
-    });
+  const backupRestore = () => SE.steam.get('backupRestore');
   const openBackupRestore = (win) => backupRestore()?.(win);
 
   /* Steam's Games menu items, read off its (hidden) menu-bar button */
   function gamesMenuItems() {
-    const button = document.querySelector(`.${C.RootMenuBar} .${C.RootMenuButton}[data-se-icon="games"]`);
-    return SE.fromProps(button, 15, (p) => (p.title === 'Games Root Menu' && Array.isArray(p.menuItems) ? p.menuItems : null)) || null;
+    return SE.steam.get('rootMenuItems', 'Games Root Menu');
   }
 
   // What a Steam menu item does: a route (the library's pages), a steamURL (a Store or Community

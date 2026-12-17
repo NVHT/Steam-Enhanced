@@ -171,7 +171,7 @@
     if (ready(art)) return '';
     const banner = bannerOf(header);
     if (!banner) return 'art loading';
-    const listed = run(() => libraryArt().GetHeroImages(overviewOf(appIdOf(header))).rgHeroImages);
+    const listed = SE.steamHeroes(overviewOf(appIdOf(header)), libraryArt());
     return noArt(banner.state.bHasHeaderImage, banner.props.rgHeaderImages, listed) ? '' : 'art loading';
   }
 

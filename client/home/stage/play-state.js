@@ -77,14 +77,7 @@
 
   // Steam's own "Exit game?" (its Stop button's), else a confirm with the same warning: a game is
   // never closed without asking
-  const exitDialog = () =>
-    SE.findModule('home-stage:exit-game', (src, id, req) => {
-      if (!src.includes('#GameAction_ConfirmExitGameTitle')) return null;
-      return Object.values(run(() => req(id)) || {}).find((value) => {
-        const text = typeof value === 'function' ? run(() => Function.prototype.toString.call(value)) || '' : '';
-        return text.includes('#GameAction_ConfirmExitGameTitle') && text.includes('fnAccepted') && !text.includes('strDescription');
-      }) || null;
-    });
+  const exitDialog = () => SE.steam.get('exitGameDialog');
 
   function stop(app) {
     const gameid = String(app.gameid || run(() => app.GetGameID()) || app.appid);
@@ -94,9 +87,10 @@
       ask(gameid, app.appid, undefined, undefined, window);
       return true;
     })) return;
+    // Steam's module build keeps its dialog private: its words in Steam's confirm instead
     const asked = SE.steamConfirm?.({
-      title: t('Exit game?'),
-      description: t('Unsaved progress in {name} will be lost.', { name: app.display_name }),
+      title: SE.steamWord('#GameAction_ConfirmExitGameTitle') || t('Exit game?'),
+      description: SE.steamWord('#AppOverlay_UnsavedDataWarning') || t('Unsaved progress in {name} will be lost.', { name: app.display_name }),
       ok: t('Exit game'),
       cancel: t('Cancel'),
       onOK: () => SE.steamCall('Apps', 'TerminateApp', gameid, false),

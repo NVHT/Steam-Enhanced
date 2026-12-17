@@ -94,15 +94,16 @@
     };
   }
 
-  // The webpack module whose source holds every needle (one cached scan per key, in core).
-  const moduleWith = (key, ...needles) =>
-    SE.findModule(`steam-menu:${key}`, (src, id, req) => needles.every((n) => src.includes(n)) && { id, req });
+  // The webpack module that holds a part of the menu bar: { id, req } (client/shared/steam/menus.js)
+  const moduleWith = (key) => SE.steam.get('menuModule', key);
 
   function resolveFromSource() {
-    const menusMod = moduleWith('menus', '"Menus"', 'disabledItemClass', 'parentalFeature');
-    const submenuMod = moduleWith('submenu', 'OnSubMenuMouseEnter', 'bInGamepadUI');
-    const registryMod = moduleWith('registry', 'm_mapManagers', 'GetContextMenuManagerFromWindow');
+    const menusMod = moduleWith('menus');
+    const submenuMod = moduleWith('submenu');
+    const registryMod = moduleWith('registry');
     if (!menusMod || !submenuMod || !registryMod) return null;
+
+    if (menusMod.req.base) return resolveFromChunks(menusMod, submenuMod, registryMod);
 
     const { req, id: menusId } = menusMod;
     const src = sourceOf(req, menusId);
@@ -156,6 +157,51 @@
       !isReact(React) ||
       typeof MenuItems !== 'function' ||
       typeof SubMenu !== 'function' ||
+      !registry ||
+      typeof resolved.localize !== 'function' ||
+      typeof resolved.usePermission !== 'function' ||
+      resolved.allowed === undefined ||
+      !isStyles(menuStyles)
+    ) {
+      return null;
+    }
+    return resolved;
+  }
+
+  /*
+   * The module build: the same parts by their names in the chunks (SE.steam.local), read off the
+   * menu row component (`parentalFeature:c=0,…m=usePermission(c),h=m!=0`, localize on a `#` name,
+   * its `hr` and item classes) and the submenu wrapper (`e=>{let t=f();return jsx(X,{...e,bInGamepadUI:t})}`)
+   */
+  function resolveFromChunks(menusMod, submenuMod, registryMod) {
+    const local = (mod, name) => name && SE.steam.local(mod.src, name, mod.req, mod.id);
+    const src = menusMod.src;
+    const items = /([\w$]+)=[\w$]+=>\{let\{disabledItemClass:[\w$]+,menuItems:/.exec(src);
+    const perm = /parentalFeature:([\w$]+)=(\d+)[^]{0,400}?([\w$]+)=([\w$]+)\(\1\),[\w$]+=\3!=(\d+)/.exec(src);
+    const loc = /\[0\]==\x60#\x60\?([\w$]+)\(/.exec(src);
+    const sep = /\(\x60hr\x60,\{className:[\w$]+\(([\w$]+),([\w$]+),/.exec(src);
+    const item = sep && [...src.matchAll(new RegExp(`className:[\\w$]+\\(${sep[1].replace(/\$/g, '\\$')},([\\w$]+),\\(`, 'g'))]
+      .find((m) => m[1] !== sep[2]);
+    const sub = /([\w$]+)=[\w$]+=>\{let ([\w$]+)=[\w$]+\(\);return\(0,[\w$]+\.jsx\)\([\w$]+,\{\.\.\.[\w$]+,bInGamepadUI:\2\}\)\}/.exec(submenuMod.src);
+    const registry = SE.steam.exportsOf(registryMod.req, registryMod.id).find((v) => v && typeof v.GetContextMenuManager === 'function');
+    const classOf = (name) => SE.steam.constOf(src, name);
+    const menuStyles = sep && { MenuItem: classOf(sep[1]), Separator: classOf(sep[2]), Item: classOf(item?.[1]) };
+
+    const resolved = {
+      React: SE.steam.get('react'),
+      MenuItems: local(menusMod, items?.[1]),
+      SubMenu: local(submenuMod, sub?.[1]),
+      registry,
+      menuStyles,
+      localize: local(menusMod, loc?.[1]),
+      usePermission: local(menusMod, perm?.[4]),
+      allowed: perm ? Number(perm[5]) : undefined,
+      defaultFeature: perm ? Number(perm[2]) : undefined,
+    };
+    if (
+      !isReact(resolved.React) ||
+      typeof resolved.MenuItems !== 'function' ||
+      typeof resolved.SubMenu !== 'function' ||
       !registry ||
       typeof resolved.localize !== 'function' ||
       typeof resolved.usePermission !== 'function' ||
@@ -224,5 +270,5 @@
     }
     return found;
   }
-  Object.assign(ns, { configurations, contextManager, exportNames, resolveMenuApi, retainedMenu });
+  Object.assign(ns, { configurations, contextManager, resolveMenuApi, retainedMenu });
 })(window.__se);

@@ -23,13 +23,7 @@
   const TIP_ATTR = 'data-se-tip';
   const TIP = t('Showing ready to play only · click to show every game');
 
-  // Scans Steam's modules once (a long task): only on the first click
-  const store = () =>
-    SE.findModule('library-ui-store', (src, id, req) => {
-      if (!src.includes('m_collectionsAppFilter')) return null;
-      const exports = run(() => req(id));
-      return exports && Object.values(exports).find((v) => typeof v?.SelectCollectionsAppFilterOption === 'function');
-    });
+  const store = () => SE.steam.get('uiStore');
 
   const turnOff = () => run(() => store()?.SelectCollectionsAppFilterOption(PLAY_STATE, READY_TO_PLAY, false));
 

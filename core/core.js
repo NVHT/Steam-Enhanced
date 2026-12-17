@@ -496,6 +496,9 @@
     ],
     // Key trace (key-trace.js): which window gets the keys; a later press closes it
     ['KeyK', { ready: inClient, run: () => load('key-trace.js') }],
+    // Steam parts report (steam-report.js): how each part of Steam the theme uses was reached; a
+    // later press closes it
+    ['KeyB', { ready: inClient, run: () => load('steam-report.js') }],
     // Profiler (perf.js): arms it in every client window, or on a web page its site (localStorage
     // "se-perf"; client/loader.js, or the web boot above, then loads it before the theme's
     // scripts) and opens its panel here. Already loaded or armed, it opens in any build: its panel's

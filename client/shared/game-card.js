@@ -83,22 +83,17 @@
     'hungarian', 'czech', 'romanian', 'turkish', 'brazilian', 'bulgarian', 'greek', 'arabic',
     'ukrainian', 'latam', 'vietnamese', 'indonesian',
   ];
-  const sourceOf = (fn) => Function.prototype.toString.call(fn);
   const friendsApp = () => SE.global('g_FriendsUIApp', (a) => a.FriendStore);
   const connection = () => {
     const a = friendsApp();
     return run(() => a.CMInterface) || run(() => a.m_CMInterface);
   };
-  const exportsOf = (id, req) => Object.values(run(() => req(id)) || {});
 
   // Steam's Store tag names (id → name): its own GetTagList call, once a session
   let tagNames = null;
   function tagNamesOf() {
     tagNames ??= (async () => {
-      const fetchTags = SE.findModule('game-card:tag-names', (src, id, req) =>
-        src.includes('LocalizedTagNames')
-          ? exportsOf(id, req).find((v) => typeof v === 'function' && sourceOf(v).includes('fetchQuery')) || null
-          : null);
+      const fetchTags = SE.steam.get('tagNames');
       const cm = connection();
       if (!fetchTags || !cm) return {};
       const language = LANGUAGES[SE.news?.language?.() || 0] || 'english';

@@ -89,31 +89,12 @@
       }
     };
 
-    // Steam's own React and ReactDOM first (Millennium's SP_REACT / SP_REACTDOM): the bundles
-    // also hold plugins' copies, which Steam's menu window may not render
-    inspect(SE.global('SP_REACT', (react) => typeof react?.createElement === 'function'));
-    inspect(SE.global('SP_REACTDOM', (dom) => typeof dom?.createPortal === 'function'));
-    for (const req of SE.requires()) {
-      for (const module of Object.values(req.c || {})) inspect(module?.exports);
-    }
-    runtime =
-      complete() ||
-      SE.findModule('popup-layer:runtime', (source, id, req) => {
-        if (
-          (!found.manager && source.includes('GetContextMenuManagerFromWindow') && source.includes('m_mapManagers')) ||
-          (!found.React && source.includes('createElement') && source.includes('useState') && source.includes('Fragment'))
-        ) {
-          run(() => inspect(req(id)));
-        }
-        if ((!found.createPortal || !found.flushSync) && source.includes('.createPortal')) {
-          for (const call of source.matchAll(/([\w$]+)\.createPortal\b/g)) {
-            inspect(SE.importOf(source, call[1], req));
-            if (found.createPortal && found.flushSync) break;
-          }
-          if (!found.createPortal || !found.flushSync) run(() => inspect(req(id)));
-        }
-        return complete();
-      });
+    // Steam's own React and ReactDOM (plugins' copies may not render in Steam's menu window) and its
+    // context menu managers by window (client/shared/steam/)
+    inspect(SE.steam.get('react'));
+    inspect(SE.steam.get('reactDom'));
+    if (!found.manager) inspect(SE.steam.get('contextMenuRegistry'));
+    runtime = complete();
 
     missing = runtime
       ? ''

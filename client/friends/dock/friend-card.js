@@ -36,17 +36,7 @@
   const ATTR = 'data-se-friend-card';
 
 
-  /*
-   * Steam's MiniProfile: the module that draws the card (it alone reads community_data_override
-   * and blurs sections over a profile background); its class component export (the other
-   * export, the background, is a plain function).
-   */
-  const findMiniProfile = () =>
-    SE.findModule('friend-card:mini-profile', (src, id, req) => {
-      if (!src.includes('community_data_override') || !src.includes('miniProfileBackdropBlur')) return null;
-      const mod = run(() => req(id));
-      return Object.values(mod || {}).find((value) => typeof value === 'function' && value.prototype?.render) || null;
-    });
+  const findMiniProfile = () => SE.steam.get('miniProfile');
 
   // The Steam friend an avatar was drawn for: a row's friend, or you at the top.
   const friendOf = (el) =>

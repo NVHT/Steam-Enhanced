@@ -10,25 +10,10 @@
 ((SE) => {
   const { run } = SE;
   const EOK = 1;
-  const exportsOf = (id, req) => Object.values(run(() => req(id)) || {});
 
-  // The service and its request, then Steam's message wrapper, each found once
-  const partsOf = (method, request) =>
-    SE.findModule(`service:${method}`, (src, id, req) => {
-      if (!src.includes(`"${request}"`)) return null;
-      const ex = exportsOf(id, req);
-      const service = ex.find((v) => typeof v?.[method] === 'function');
-      const Request = ex.find((v) => typeof v === 'function' && run(() => v.prototype.getClassName?.()) === request);
-      return service ? { service, Request } : null; // Request: not every one's exported
-    });
-  // (known by its shape, never by calling Init: Steam's live WebUI connection has an Init too,
-  // and calling that one resets it, after which Steam's own calls fail until the UI reloads)
-  const messageClass = () =>
-    SE.findModule('service:message', (src, id, req) =>
-      src.includes('InitHeaderFromPacket')
-        ? exportsOf(id, req).find((v) =>
-          typeof v?.Init === 'function' && typeof v.InitFromPacket === 'function' && typeof v.prototype?.Body === 'function') || null
-        : null);
+  // The service and its request, then Steam's message wrapper (client/shared/steam/services.js)
+  const partsOf = (method, request) => SE.steam.get('service', `${method} ${request}`);
+  const messageClass = () => SE.steam.get('protoMessage');
 
   SE.steamService = async (method, request, fill, { local = false } = {}) => {
     const parts = partsOf(method, request);

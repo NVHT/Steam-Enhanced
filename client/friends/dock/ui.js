@@ -167,26 +167,10 @@
     live.menu = SE.layer?.menu(items, spot, { sheets: DOCK_SHEETS }) || null;
   }
 
-  const sourceOf = (fn) => Function.prototype.toString.call(fn);
-  // Steam's own friend menu (sp.js: show(browserContext, context, friend, event), a forced popup),
-  // A function a Steam module exports, found once (SE.findModule's key): the module's source holds
-  // every one of marks, the function's own source passes test
-  const exportBySource = (key, marks, test) =>
-    SE.findModule(key, (src, id, req) => {
-      if (!marks.every((mark) => src.includes(mark))) return null;
-      return Object.values(run(() => req(id)) || {}).find((v) => typeof v === 'function' && test(sourceOf(v))) || null;
-    });
-
-  // found once by its source: the friend menu's props and bForcePopup
-  const steamFriendMenuFn = () =>
-    exportBySource('friends-dock:friend-menu', ['bForcePopup', 'browserContext:'], (s) =>
-      s.includes('bForcePopup') && /browserContext:[\w$]+,context:[\w$]+,friend:[\w$]+,ownerWindow:/.test(s));
-  // The friends UI's browser context for a window (what Steam's rows hand the friend menu): the
-  // getter, not the setter beside it in the same module (`win.__FriendsUIBrowserContext = …`,
-  // which threw here, so the rail fell back to the theme's short menu)
-  const browserContextFn = () =>
-    exportBySource('friends-dock:browser-context-get', ['__FriendsUIBrowserContext'], (s) =>
-      s.includes('__FriendsUIBrowserContext') && !/__FriendsUIBrowserContext\s*=/.test(s));
+  // Steam's own friend menu (show(browserContext, context, friend, event), a forced popup) and the
+  // friends UI's browser context getter (client/shared/steam/friends.js)
+  const steamFriendMenuFn = () => SE.steam.get('friendMenu');
+  const browserContextFn = () => SE.steam.get('friendsBrowserContext');
 
   /*
    * A friend's menu: Steam's own (Voice, Favorite, Manage, Trading...; drawn in the theme's look by

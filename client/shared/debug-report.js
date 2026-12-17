@@ -81,16 +81,7 @@
    * switch sets both, as Steam's steam://devmode handler sets DEV_MODE and SetDevMode.
    * The config's getter is told by its source text, never by calling exports to see.
    */
-  const steamConfig = () =>
-    SE.findModule('debug:steam-config', (src, id, req) => {
-      if (!src.includes('DEV_MODE:!1') || !src.includes('SteamUIConfig expected')) return null;
-      const exports = req(id);
-      for (const key of Object.keys(exports || {})) {
-        const fn = run(() => exports[key]);
-        if (typeof fn === 'function' && Function.prototype.toString.call(fn).includes('SteamUIConfig expected')) return run(() => fn(true));
-      }
-      return null;
-    });
+  const steamConfig = () => SE.steam.get('steamUIConfig');
   const setDevMode = (on) => {
     const config = steamConfig();
     const store = SE.global('SteamUIStore');
@@ -193,7 +184,7 @@
   // The theme's stylesheets: the files se-sheets imports, their rules (nested ones too) and size
   // where Chromium's resource list still has them
   const sheetStats = () => {
-    const stats = { files: 0, rules: 0, bytes: 0, sized: 0 };
+    const stats = { files: 0, rules: 0, hidden: 0, bytes: 0, sized: 0 };
     const count = (rules) => {
       for (const rule of rules || []) {
         stats.rules++;
@@ -203,7 +194,11 @@
     for (const rule of document.getElementById('se-sheets')?.sheet?.cssRules || []) {
       if (!rule.styleSheet) continue;
       stats.files++;
-      run(() => count(rule.styleSheet.cssRules));
+      try {
+        count(rule.styleSheet.cssRules);
+      } catch {
+        stats.hidden++; /* served from millennium.host, another origin: its rules can't be read */
+      }
       const size = performance.getEntriesByName(rule.href)[0]?.decodedBodySize;
       if (size) {
         stats.bytes += size;
@@ -240,7 +235,7 @@
       );
     }
     const sheets = run(sheetStats);
-    if (sheets) lines.push(`  Stylesheets: ${sheets.files} files, ${sheets.rules} rules${sheets.sized ? `, ${Math.round(sheets.bytes / 1024)} KB in the ${sheets.sized} Chromium still lists` : ''}`);
+    if (sheets) lines.push(`  Stylesheets: ${sheets.files} files, ${sheets.hidden === sheets.files ? 'rules unreadable (another origin)' : `${sheets.rules} rules${sheets.hidden ? ` (${sheets.hidden} unreadable)` : ''}`}${sheets.sized ? `, ${Math.round(sheets.bytes / 1024)} KB in the ${sheets.sized} Chromium still lists` : ''}`);
     lines.push(
       !frames
         ? '  Slow frames: not watched (Debug mode is off)'

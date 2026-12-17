@@ -583,11 +583,7 @@
   }
 
   // Steam's library menu class (the menu's element is a wrapper around it), when its module exports it
-  const menuClass = () =>
-    SE.findModule('game-menu:library-menu', (src, id, req) => {
-      if (!src.includes('BuildManageSubmenu')) return null;
-      return Object.values(run(() => req(id)) || {}).find((v) => typeof v?.prototype?.BuildManageSubmenu === 'function') || null;
-    });
+  const menuClass = () => SE.steam.get('gameMenuClass');
 
   /*
    * Not exported: the class from the open menu (the component above its rows that has the
@@ -627,11 +623,7 @@
   }
 
   // Steam's menu manager class, found by its fields (module "m_rgActiveSubmenus")
-  const managerClass = () =>
-    SE.findModule('game-menu:manager', (src, id, req) => {
-      if (!src.includes('m_rgActiveSubmenus') || !src.includes('m_setHiddenMenus')) return null;
-      return Object.values(run(() => req(id)) || {}).find((v) => typeof v?.prototype?.CreateContextMenuInstance === 'function') || null;
-    });
+  const managerClass = () => SE.steam.get('contextMenuManagerClass');
 
   let hooked = null;
   function hookManagers() {

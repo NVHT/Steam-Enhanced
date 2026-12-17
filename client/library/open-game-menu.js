@@ -11,24 +11,10 @@
   const { run } = SE;
   window.__seOpenGameMenu?.destroy();
 
-  const CALL =
-    /\(0,([\w$]+)\.([\w$]+)\)\(\(0,[\w$]+\.jsx\)\(([\w$]+)\.([\w$]+),\{overview:[\w$]+,client:"mostavailable",launchSource:([\w$]+)\.([\w$]+)[^}]*\}\),[\w$]+,\(0,([\w$]+)\.([\w$]+)\)\(\)\)/;
+  // Steam's right-click menu and its show call (client/shared/steam/menus.js): looked for only on the first right click
+  const parts = () => SE.steam.get('openGameMenu');
 
-  // Scans Steam's modules once (a long task), so only on the first right click
-  const parts = () =>
-    SE.findModule('open-game-menu', (src, id, req) => {
-      if (!src.includes('"mostavailable"')) return null;
-      const m = CALL.exec(src);
-      if (!m) return null;
-      const from = (alias, name) => SE.importOf(src, alias, req)?.[name];
-      const show = from(m[1], m[2]);
-      const menu = from(m[3], m[4]);
-      const options = from(m[7], m[8]);
-      if (typeof show !== 'function' || !menu || typeof options !== 'function') return null;
-      return { show, menu, options, launchSource: from(m[5], m[6]) };
-    });
-
-  const react = () => SE.global('SP_REACT', (r) => typeof r?.createElement === 'function');
+  const react = () => SE.steam.get('react');
 
   SE.openGameMenu = (app, event, { collectionId } = {}) => {
     const p = app && parts();
