@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.8.8**](#v1-8-8) | Dec 17, 2026 | Steam's latest client followed, the theme's look back everywhere |
 | [**1.8.7**](#v1-8-7) | Dec 16, 2026 | New colour presets and a Play colour, the hub on Workshop pages, a drawing for every Steam toast |
 | [**1.8.6**](#v1-8-6) | Dec 15, 2026 | Profiles at the page width with their art lined up, Vivid presets, Store demos |
 | [**1.8.5**](#v1-8-5) | Dec 15, 2026 | Toasts that build in like the mark, the Achievements page in the theme's look, overlay cards on pages |
@@ -73,11 +74,26 @@
 
 <br>
 
+<a name="v1-8-8"></a>
+
+## 1.8.8 · Dec 17, 2026
+
+> Steam's latest client renamed the classes behind most of its screens; the theme follows them, so its look is back on every page, dialog and window.
+
+**Fixes and polish**
+- **Steam's update**: the Library, game pages, Home, dialogs, settings, Friends, Downloads, the overlay and sign-in all take the theme's look again on Steam's new client.
+- **Sign-in**: the Sparks and Splash backgrounds sit under the form again.
+
+**Under the hood**
+- **Steam's parts**: the theme reaches Steam's stores, dialogs, menus and services through one named list, so the next Steam update is fixed in one place.
+
+<br>
+
 <a name="v1-8-7"></a>
 
-## 1.8.7 · Dec 16, 2026
-
-> Colours redrawn, five presets to a mood plus a Systems group, and a Play colour that turns every Play button to your accent. A game's Workshop gets the hub's header card, Steam's own toasts each get a drawing of their own, and the review dialog takes the theme's look.
+<details>
+<summary><b>1.8.7</b> · Dec 16, 2026 · Colours redrawn, five presets to a mood plus a Systems group, and a Play colour that turns every Play button to your accent. A game's Workshop gets the hub's header card, Steam's own toasts each get a drawing of their own, and the review dialog takes the theme's look.</summary>
+<br>
 
 **Client**
 - **Colours**: the presets are redrawn, five to a mood, each with an accent of its own, plus a Systems group; Custom sits beside Enhanced and can set Play's colour too.
@@ -101,6 +117,8 @@
 
 **Under the hood**
 - **Achievements**: one way to read your achievements and their sets, everywhere the theme shows them.
+
+</details>
 
 <br>
 
