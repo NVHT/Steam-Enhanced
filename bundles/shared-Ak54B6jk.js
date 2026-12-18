@@ -1,0 +1,1 @@
+var e=76561197960265728n,t=t=>t?String(e+BigInt(t)):``,n=t=>Number(BigInt(t)-e);export{t as n,n as t};

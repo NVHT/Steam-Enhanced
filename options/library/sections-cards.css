@@ -1,14 +1,3 @@
-/*
- * Theme setting (client/shared/settings/settings.js): Section style, Cards. The facts and description,
- * How Long To Beat, Friends who play, the achievements, News, Activity and the side cards each in a card, heading inside, in place of the hairlines
- * between them (client/game-page/layout.css). The grid's piece is the card, so its span
- * (layout.js) counts the padding; the achievements fit their content inside it
- * (util.js cardPad: keep in step with the padding here). Community stays open on the page.
- *
- * Container .e7kJUePEtDg-; RightColumn .LcjeGTqjtIs-, AppDetailsSection
- * .pPDrGEY0Zu4-, SectionHeader .dAbleiHmMlo-. Two :not(#se-none): over the
- * narrow page's rules (layout-narrow.css), which carry one.
- */
 .e7kJUePEtDg- > .se-news:not(#se-none):not(#se-none),
 .e7kJUePEtDg- [data-se-sec="activity"]:not(#se-none):not(#se-none),
 .e7kJUePEtDg- [data-se-sec="activityrollup"]:not(#se-none):not(#se-none),
@@ -23,15 +12,7 @@
 .e7kJUePEtDg- [data-se-sec="additionalcontent"]:not(#se-none):not(#se-none),
 .e7kJUePEtDg- [data-se-sec="cards"]:not(#se-none):not(#se-none),
 .e7kJUePEtDg- [data-se-sec="screenshots"]:not(#se-none):not(#se-none),
-.e7kJUePEtDg- [data-se-sec="workshop"]:not(#se-none):not(#se-none) {
-  padding: var(--se-space-4);
-  border-radius: var(--se-radius-lg);
-  background: var(--se-surface);
-  box-shadow: var(--se-edge);
-}
-
-/* The card's padding is the section's: none of the room the open look keeps over a heading */
-.e7kJUePEtDg- [data-se-sec="friends"]:not(#se-none):not(#se-none) > .pPDrGEY0Zu4-,
+.e7kJUePEtDg- [data-se-sec="workshop"]:not(#se-none):not(#se-none){padding:var(--se-space-4);border-radius:var(--se-radius-lg);background:var(--se-surface);box-shadow:var(--se-edge)}.e7kJUePEtDg- [data-se-sec="friends"]:not(#se-none):not(#se-none) > .pPDrGEY0Zu4-,
 .e7kJUePEtDg- [data-se-sec="review"]:not(#se-none):not(#se-none) > .pPDrGEY0Zu4-,
 .e7kJUePEtDg- [data-se-sec="notes"]:not(#se-none):not(#se-none) > .pPDrGEY0Zu4-,
 .e7kJUePEtDg- [data-se-sec="mastersubincluded"]:not(#se-none):not(#se-none) > .pPDrGEY0Zu4-,
@@ -39,12 +20,7 @@
 .e7kJUePEtDg- [data-se-sec="additionalcontent"]:not(#se-none):not(#se-none) > .pPDrGEY0Zu4-,
 .e7kJUePEtDg- [data-se-sec="cards"]:not(#se-none):not(#se-none) > .pPDrGEY0Zu4-,
 .e7kJUePEtDg- [data-se-sec="screenshots"]:not(#se-none):not(#se-none) > .pPDrGEY0Zu4-,
-.e7kJUePEtDg- [data-se-sec="workshop"]:not(#se-none):not(#se-none) > .pPDrGEY0Zu4- {
-  padding-top: 0;
-}
-
-/* No divider between the feed and the cards */
-.e7kJUePEtDg- [data-se-sec="friends"]:not(#se-none):not(#se-none)::after,
+.e7kJUePEtDg- [data-se-sec="workshop"]:not(#se-none):not(#se-none) > .pPDrGEY0Zu4-{padding-top:0}.e7kJUePEtDg- [data-se-sec="friends"]:not(#se-none):not(#se-none)::after,
 .e7kJUePEtDg- [data-se-sec="review"]:not(#se-none):not(#se-none)::after,
 .e7kJUePEtDg- [data-se-sec="controller"]:not(#se-none):not(#se-none)::after,
 .e7kJUePEtDg- [data-se-sec="notes"]:not(#se-none):not(#se-none)::after,
@@ -53,152 +29,21 @@
 .e7kJUePEtDg- [data-se-sec="additionalcontent"]:not(#se-none):not(#se-none)::after,
 .e7kJUePEtDg- [data-se-sec="cards"]:not(#se-none):not(#se-none)::after,
 .e7kJUePEtDg- [data-se-sec="screenshots"]:not(#se-none):not(#se-none)::after,
-.e7kJUePEtDg- [data-se-sec="workshop"]:not(#se-none):not(#se-none)::after {
-  content: none;
-}
-
-/*
- * Two that share a row: a card each, both as tall as the taller one
- * (--se-pair-h, layout.js). Drawn behind the content, so the height sizes nothing.
- */
-.e7kJUePEtDg- [data-se-sec="controller"]:not([data-se-solo]):not(#se-none):not(#se-none),
+.e7kJUePEtDg- [data-se-sec="workshop"]:not(#se-none):not(#se-none)::after{content:none}.e7kJUePEtDg- [data-se-sec="controller"]:not([data-se-solo]):not(#se-none):not(#se-none),
 .e7kJUePEtDg- [data-se-sec="notes"]:not([data-se-solo]):not(#se-none):not(#se-none),
 .e7kJUePEtDg- [data-se-sec="additionalcontent"]:not([data-se-solo]):not(#se-none):not(#se-none),
-.e7kJUePEtDg- [data-se-sec="workshop"]:not([data-se-solo]):not(#se-none):not(#se-none) {
-  isolation: isolate;
-  margin-inline: 0 !important; /* over layout.css's own */
-  overflow: visible; /* cards.css clips the add-ons and Workshop, and the shorter one's card with them */
-  background: none;
-  box-shadow: none;
-}
-
-.e7kJUePEtDg- [data-se-sec="controller"]:not([data-se-solo]):not(#se-none):not(#se-none)::before,
+.e7kJUePEtDg- [data-se-sec="workshop"]:not([data-se-solo]):not(#se-none):not(#se-none){isolation:isolate;margin-inline:0!important;overflow:visible;background:none;box-shadow:none}.e7kJUePEtDg- [data-se-sec="controller"]:not([data-se-solo]):not(#se-none):not(#se-none)::before,
 .e7kJUePEtDg- [data-se-sec="notes"]:not([data-se-solo]):not(#se-none):not(#se-none)::before,
 .e7kJUePEtDg- [data-se-sec="additionalcontent"]:not([data-se-solo]):not(#se-none):not(#se-none)::before,
-.e7kJUePEtDg- [data-se-sec="workshop"]:not([data-se-solo]):not(#se-none):not(#se-none)::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  width: auto;
-  height: var(--se-pair-h, 100%);
-  border-radius: var(--se-radius-lg);
-  background: var(--se-surface);
-  box-shadow: var(--se-edge);
-  pointer-events: none;
-}
-
-/*
- * One gap between every card, 16 px: the columns' (layout.css: 24), and under the first screen (32
- * there; layout.js leaves that much less room for it). The halves of a pair end at the gap, not in its
- * middle. !important: over layout.css's own.
- */
-.e7kJUePEtDg- {
-  column-gap: var(--se-space-4);
-}
-
-.e7kJUePEtDg- .l7lg4qCRHE8-:not(#se-none):not(#se-none),
+.e7kJUePEtDg- [data-se-sec="workshop"]:not([data-se-solo]):not(#se-none):not(#se-none)::before{content:"";position:absolute;inset:0 0 auto;z-index:-1;width:auto;height:var(--se-pair-h,100%);border-radius:var(--se-radius-lg);background:var(--se-surface);box-shadow:var(--se-edge);pointer-events:none}.e7kJUePEtDg-{column-gap:var(--se-space-4)}.e7kJUePEtDg- .l7lg4qCRHE8-:not(#se-none):not(#se-none),
 .e7kJUePEtDg- [data-se-sec="hltb"]:not(#se-none):not(#se-none),
-.e7kJUePEtDg- [data-se-sec="achievements"]:not(#se-none):not(#se-none) {
-  /* Portrait: the cover, and the cards beside it */
-  margin-bottom: var(--se-space-4) !important;
-}
-
-/* The review prompt, over the feed's card under Activity's heading: a card of its own.
-   !important: Spotlights' padding: 0 !important (layout.css) */
-.e7kJUePEtDg- [data-se-sec="reviewask"]:not(#se-none):not(#se-none) {
-  padding: var(--se-space-4) !important;
-  border-radius: var(--se-radius-lg);
-  background: var(--se-surface);
-  box-shadow: var(--se-edge);
-}
-
-/* The feed's pinned date lines, on the card's ground (activity.css) */
-.e7kJUePEtDg- [data-se-sec="activity"] .l03g-bF3byg-:not(#se-none),
-.e7kJUePEtDg- [data-se-sec="activity"] .AppActivityDate:not(#se-none) {
-  background: var(--se-surface);
-}
-
-/*
- * The facts, description, features and more facts: four pieces of the grid (rows 3-6), one card drawn
- * behind them by the grid itself. It takes the spare room over How Long To Beat too (--se-gp-gap, at
- * least 32 px here: layout.js), less the 16 between the two cards.
- */
-.e7kJUePEtDg-::before {
-  content: "";
-  grid-column: 2 / 4;
-  grid-row: 3 / 7;
-  order: -1;
-  align-self: stretch;
-  margin-bottom: var(--se-space-4);
-  border-radius: var(--se-radius-lg);
-  background: var(--se-surface);
-  box-shadow: var(--se-edge);
-  pointer-events: none;
-  transition: opacity var(--se-dur-mid) var(--se-ease-standard) var(--se-gp-step, var(--se-dur-long));
-}
-
-/* Held and let go with the band (layout.css) */
-.e7kJUePEtDg-[data-se-gp-wait]::before {
-  opacity: 0;
-  transition: none;
-}
-
-/* The columns those pieces take (layout-missing.css, layout-narrow.css) */
-.e7kJUePEtDg-[data-se-no-ach]::before,
-.e7kJUePEtDg-[data-se-gp-narrow][data-se-gp-narrow][data-se-gp-narrow]::before {
-  grid-column: 2 / -1;
-}
-
-/* The cover alone: no text to hold. No info card at all: nothing either, and its 16 px foot
-   margin would hold the band's rows open, pushing what follows below the side cards */
-.e7kJUePEtDg-[data-se-bare]::before,
-.e7kJUePEtDg-[data-se-no-cover]::before {
-  content: none;
-}
-
-/* A narrow page has no measured gap (layout.js) */
-.e7kJUePEtDg-[data-se-gp-narrow] {
-  --se-gp-gap: var(--se-space-6);
-}
-
-/* The pieces inside it. Stats' room on top is padding: layout.js counts heights. !important:
-   layout.css's and overview.css's own */
-.e7kJUePEtDg- .jzBHd10XbDk-:not(#se-none):not(#se-none) {
-  padding-top: var(--se-space-4) !important;
-}
-
-.e7kJUePEtDg- .jzBHd10XbDk-:not(#se-none):not(#se-none),
+.e7kJUePEtDg- [data-se-sec="achievements"]:not(#se-none):not(#se-none){margin-bottom:var(--se-space-4)!important}.e7kJUePEtDg- > .se-art-browser.se-art-browser{margin-bottom:var(--se-space-4)!important}.e7kJUePEtDg- [data-se-sec="reviewask"]:not(#se-none):not(#se-none){padding:var(--se-space-4)!important;border-radius:var(--se-radius-lg);background:var(--se-surface);box-shadow:var(--se-edge)}.e7kJUePEtDg- [data-se-sec="activity"] .l03g-bF3byg-:not(#se-none),
+.e7kJUePEtDg- [data-se-sec="activity"] .AppActivityDate:not(#se-none){background:var(--se-surface)}.e7kJUePEtDg-::before{content:"";grid-column:2/4;grid-row:3/7;order:-1;align-self:stretch;margin-bottom:var(--se-space-4);border-radius:var(--se-radius-lg);background:var(--se-surface);box-shadow:var(--se-edge);pointer-events:none;transition:opacity var(--se-dur-mid) var(--se-ease-standard) var(--se-gp-step)}.e7kJUePEtDg-[data-se-quick]::before{transition-delay:0s}.e7kJUePEtDg-[data-se-gp-wait]::before{opacity:0;transition:none}.e7kJUePEtDg-[data-se-no-ach]::before,
+.e7kJUePEtDg-[data-se-gp-narrow][data-se-gp-narrow][data-se-gp-narrow]::before{grid-column:2/-1}.e7kJUePEtDg-[data-se-bare]::before,
+.e7kJUePEtDg-[data-se-no-cover]::before{content:none}.e7kJUePEtDg-[data-se-gp-narrow] .rwAR5Wjn4Ho-,
+.e7kJUePEtDg-[data-se-gp-narrow] .se-gp-facts{--se-gp-gap:var(--se-space-6)}.e7kJUePEtDg- .jzBHd10XbDk-:not(#se-none):not(#se-none){padding-top:var(--se-space-4)!important}.e7kJUePEtDg- .jzBHd10XbDk-:not(#se-none):not(#se-none),
 .e7kJUePEtDg- .bmnzKJIt-5g-:not(#se-none):not(#se-none),
-.e7kJUePEtDg- .se-gp-facts:not(#se-none):not(#se-none) {
-  /* Stats, Description, more facts */
-  margin-inline: var(--se-space-4) !important;
-}
-
-.e7kJUePEtDg- .rwAR5Wjn4Ho-:not(#se-none):not(#se-none) {
-  /* FeaturesList: it starts one separator further left (overview.css) */
-  margin-inline: calc(var(--se-space-4) - var(--se-tag-sep)) var(--se-space-4) !important;
-}
-
-/* The frame holds a section up: its heading back to the label colour. !important: overview.css's and
-   cards.css's */
-.e7kJUePEtDg- > .se-news .se-news-label,
+.e7kJUePEtDg- .se-gp-facts:not(#se-none):not(#se-none){margin-inline:var(--se-space-4)!important}.e7kJUePEtDg- .rwAR5Wjn4Ho-:not(#se-none):not(#se-none){margin-inline:calc(var(--se-space-4) - var(--se-tag-sep)) var(--se-space-4)!important}.e7kJUePEtDg- > .se-news .se-news-label,
 .e7kJUePEtDg- [data-se-sec="activity"] .dAbleiHmMlo-:not(#se-none),
-.e7kJUePEtDg- .LcjeGTqjtIs- .dAbleiHmMlo-:not(#se-none) {
-  color: var(--se-label-color) !important;
-}
-
-/* Game page sections without the cover or the info card (layout-missing.css): the card behind the
-   info card's pieces follows them, or goes with them */
-.e7kJUePEtDg-[data-se-gp-off~="cover"]:not(#se-none)::before {
-  grid-column: 1 / 4;
-}
-
-.e7kJUePEtDg-[data-se-gp-off~="cover"][data-se-no-ach]:not(#se-none)::before,
-.e7kJUePEtDg-[data-se-gp-off~="cover"][data-se-gp-narrow]:not(#se-none)::before {
-  grid-column: 1 / -1;
-}
-
-.e7kJUePEtDg-[data-se-gp-off~="info"]::before {
-  content: none;
-}
+.e7kJUePEtDg- .LcjeGTqjtIs- .dAbleiHmMlo-:not(#se-none){color:var(--se-label-color)!important}.e7kJUePEtDg-[data-se-gp-off~="cover"]:not(#se-none)::before{grid-column:1/4}.e7kJUePEtDg-[data-se-gp-off~="cover"][data-se-no-ach]:not(#se-none)::before,
+.e7kJUePEtDg-[data-se-gp-off~="cover"][data-se-gp-narrow]:not(#se-none)::before{grid-column:1/-1}.e7kJUePEtDg-[data-se-gp-off~="info"]::before{content:none}

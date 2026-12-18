@@ -1,6 +1,1 @@
-/* Theme setting (client/shared/settings/settings.js): What's New, Summary on hover, Off. A news card's summary
-   stays hidden on hover (client/home/whats-new.css raises it over the art). */
-.u7u0gP63s2w- .xIprSwMzyC0- {
-  /* PartnerEventRowCapsule's EventSummaryText */
-  display: none !important;
-}
+.u7u0gP63s2w- .xIprSwMzyC0-{display:none!important}

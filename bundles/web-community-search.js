@@ -1,0 +1,1 @@
+var e={"web/community/search/page.js":function(e){return async e=>{await e.ready();let t=e.scope();for(let e of document.querySelectorAll(`input.community_search_text_box, #asearch_text_box`))t.search(e);return()=>t.destroy()}}};export{e as features};

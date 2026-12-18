@@ -1,10 +1,1 @@
-/* Theme setting (client/shared/settings/settings.js): Corners, Sharp. About half the radius scale; controls and
-   cards follow (--se-radius-control, --se-radius-card). Doubled :root outranks core/tokens.css. */
-:root:root {
-  --se-radius-xs: 2px;
-  --se-radius-sm: 4px;
-  --se-radius-md: 5px;
-  --se-radius-ml: 6px;
-  --se-radius-lg: 7px;
-  --se-radius-xl: 9px;
-}
+:root:root{--se-radius-xs:2px;--se-radius-sm:4px;--se-radius-md:5px;--se-radius-ml:6px;--se-radius-lg:7px;--se-radius-xl:9px}

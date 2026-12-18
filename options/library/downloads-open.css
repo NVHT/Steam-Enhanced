@@ -1,17 +1,4 @@
-/*
- * Theme setting (client/shared/settings/settings.js): Downloads › Panel style, Open. The queue, an
- * empty transfer, and the hero's stats and graph open on the page with a hairline over each, as the
- * game page's sections and Home's panels are when open, in place of their cards
- * (client/downloads/downloads.css --dl-glass, --dl-card).
- *
- * Page .kBw3oxuz7a0- (BasicUI ._56uyDt9g8cs- out), queue column
- * .NO8c6DUrNZo-, TopSection .-XITyBpX2sc-, EmptyItem .HN4VK7-osJs-.
- */
 .kBw3oxuz7a0-:not(._56uyDt9g8cs-) .NO8c6DUrNZo-,
 .kBw3oxuz7a0-:not(._56uyDt9g8cs-) .-XITyBpX2sc- .HN4VK7-osJs-,
 .kBw3oxuz7a0-:not(._56uyDt9g8cs-) .se-dlh-stat,
-.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .se-dlh-graph {
-  border-radius: 0;
-  background: none;
-  box-shadow: var(--se-rule-top);
-}
+.kBw3oxuz7a0-:not(._56uyDt9g8cs-) .se-dlh-graph{border-radius:0;background:none;box-shadow:var(--se-rule-top)}

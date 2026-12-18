@@ -1,16 +1,3 @@
-/*
- * Continues site.css (in order, see web/help/loader.js): Every other Support page; Column; Text;
- * Panels.
- */
-
-/* ==========================================================================
- * Every other Support page: help.css's components by role, so each wizard step, FAQ, form,
- * refund, account-data, ticket and recovery page takes the theme's look. Groups are help.css's
- * own selectors (SteamTracking), listed by what they draw.
- * ========================================================================== */
-
-/* ---------- Column: help.css caps most blocks at the old 712px wizard width ---------- */
-
 :where(html.se-help) .help_page_text:not(#se-none):not(se-none),
 :where(html.se-help) .help_page_section_header:not(#se-none):not(se-none),
 :where(html.se-help) .help_page_important_warning:not(#se-none):not(se-none),
@@ -49,130 +36,22 @@ html.se-help #refund_tell_why_text,
 :where(html.se-help) .help_provide_pop_header:not(#se-none):not(se-none),
 :where(html.se-help) .help_provide_pop_subheader:not(#se-none):not(se-none),
 html.se-help #report_abuse_container,
-:where(html.se-help) .dropdown_help_btn_container:not(#se-none):not(se-none) {
-  max-width: none !important;
-}
-
-/* ---------- Text ----------
- * Role groups use :where(), so a group adds no weight of its own: !important beats help.css,
- * and any more specific rule here (the game header, the official box) still wins.
- */
-
-html.se-help body.v6 {
-  font-weight: 400;
-}
-
-html.se-help #page_content {
-  color: var(--se-text-dim);
-  font: var(--se-type-body-lg);
-}
-
-html.se-help #page_content a {
-  color: var(--se-text);
-  transition: color var(--se-dur);
-}
-
-html.se-help #page_content a:hover {
-  color: var(--se-accent);
-}
-
-/* Links inside running text: accent, so they read as links */
-html.se-help :where(.help_faq_text, .help_page_text, .help_issue_details, .help_section_content, .help_step_section, .help_top_details, .help_request_message, .refund_note, .help_official_box) a:not([class*="btn"]):not(.help_wizard_button) {
-  color: var(--se-accent) !important;
-  text-decoration: none !important;
-}
-
-html.se-help :where(.help_faq_text, .help_page_text, .help_issue_details, .help_section_content, .help_step_section, .help_top_details, .help_request_message, .refund_note, .help_official_box) a:not([class*="btn"]):not(.help_wizard_button):hover {
-  color: var(--se-accent-hover) !important;
-}
-
-/* Headings: the theme's text colour and weight, in place of help.css's blues */
-html.se-help body.v6 h2.pageheader {
-  color: var(--se-text) !important;
-  font: 800 var(--se-fs-display)/1.15 var(--se-font) !important;
-  letter-spacing: -.02em;
-  text-transform: none !important;
-}
-
-html.se-help body.v6 h2,
-html.se-help body.v6 .help_refund_request_area h1 {
-  color: var(--se-text) !important;
-  font: var(--se-type-title-lg) !important;
-  letter-spacing: -.01em;
-  text-transform: none !important;
-}
-
-html.se-help body.v6 h3 {
-  color: var(--se-text) !important;
-  font: var(--se-type-heading) !important;
-}
-
-html.se-help body.v6 h4 {
-  color: var(--se-text) !important;
-  font: var(--se-type-title) !important;
-}
-
-html.se-help :where(
+:where(html.se-help) .dropdown_help_btn_container:not(#se-none):not(se-none){max-width:none!important}html.se-help body.v6{font-weight:400}html.se-help #page_content{color:var(--se-text-dim);font:var(--se-type-body-lg)}html.se-help #page_content a{color:var(--se-text);transition:color var(--se-dur)}html.se-help #page_content a:hover{color:var(--se-accent)}html.se-help :where(.help_faq_text, .help_page_text, .help_issue_details, .help_section_content, .help_step_section, .help_top_details, .help_request_message, .refund_note, .help_official_box) a:not([class*="btn"]):not(.help_wizard_button){color:var(--se-accent)!important;text-decoration:none!important}html.se-help :where(.help_faq_text, .help_page_text, .help_issue_details, .help_section_content, .help_step_section, .help_top_details, .help_request_message, .refund_note, .help_official_box) a:not([class*="btn"]):not(.help_wizard_button):hover{color:var(--se-accent-hover)!important}html.se-help body.v6 h2.pageheader{color:var(--se-text)!important;font:800 var(--se-fs-display)/1.15 var(--se-font)!important;letter-spacing:-.02em;text-transform:none!important}html.se-help body.v6 h2,
+html.se-help body.v6 .help_refund_request_area h1{color:var(--se-text)!important;font:var(--se-type-title-lg)!important;letter-spacing:-.01em;text-transform:none!important}html.se-help body.v6 h3{color:var(--se-text)!important;font:var(--se-type-heading)!important}html.se-help body.v6 h4{color:var(--se-text)!important;font:var(--se-type-title)!important}html.se-help :where(
   .help_page_title, .help_page_inside_title, .help_section_medium_header, .help_section_medium_header_no_padding,
   .help_section_mediumsteps_header, .help_section_mediumwhite_header, .help_section_alert .title, .help_game_header,
   .help_request_track_shipping_title, .help_request_legal_dmca_instructions .instructions_title,
   .help_pendingform_title, .help_vacorgameban_accountheader, .vac_title,
   .help_page_section_header_large, .help_delete_how, .feature_title, .login_help_links_box .title,
   .help_recoveraccount_header, .help_provide_pop_header, .help_page_section_header
-) {
-  color: var(--se-text) !important;
-  font-weight: 700 !important;
-  letter-spacing: -.01em;
-}
-
-html.se-help :where(.help_page_title, .help_page_inside_title, .help_game_header, .help_section_alert .title) {
-  font-size: var(--se-fs-xl) !important;
-}
-
-/* Small caps headers: the theme's section label */
-html.se-help :where(.help_section_small_header, .help_section_small_header_lowercase, .help_request_headers .col, .help_subsection_header) {
-  color: var(--se-text-faint) !important;
-  font: var(--se-type-caption) !important;
-  letter-spacing: .1em;
-  text-transform: uppercase !important;
-}
-
-html.se-help :where(.help_recoveraccount_header_subheader, .help_provide_pop_subheader, body.v6 .help_refund_request_area h2, body.v6 h2 .header_inline) {
-  color: var(--se-text-muted) !important;
-  font-weight: 500 !important;
-}
-
-/* Values and highlights: accent */
-html.se-help :where(
+){color:var(--se-text)!important;font-weight:700!important;letter-spacing:-.01em}html.se-help :where(.help_page_title, .help_page_inside_title, .help_game_header, .help_section_alert .title){font-size:var(--se-fs-xl)!important}html.se-help :where(.help_section_small_header, .help_section_small_header_lowercase, .help_request_headers .col, .help_subsection_header){color:var(--se-text-faint)!important;font:var(--se-type-caption)!important;letter-spacing:.1em;text-transform:uppercase!important}html.se-help :where(.help_recoveraccount_header_subheader, .help_provide_pop_subheader, body.v6 .help_refund_request_area h2, body.v6 h2 .header_inline){color:var(--se-text-muted)!important;font-weight:500!important}html.se-help :where(
   .help_highlight_text, .refund_value, .refund_value_details, .purchase_detail_field, .refund_token_balance_name,
   .refund_request_warnings, .purchase_rma_details_help_issue, .help_purchase_failure_note,
   .help_restrictedaccount_step, .help_itembug_currency, .help_damagedwalletcode_details .highlight,
   .create_help_request_secondary, .help_request_email_validation_hightlight, .orderdetails_orderdate,
   .search_error_tip_prefix, .help_issue_details .bold, .help_request_title,
   .create_request_form_row .hint_text.right_hint
-) {
-  color: var(--se-accent) !important;
-}
-
-/* Kept out of the :is() lists: an id in one would give the whole list id weight */
-html.se-help #what_is_this a {
-  color: var(--se-accent) !important;
-}
-
-html.se-help #help_request_email_verification p {
-  color: var(--se-text-muted) !important;
-}
-
-html.se-help #gift_refundable_notes h2 {
-  color: var(--se-text) !important;
-}
-
-html.se-help :where(.help_whitelight_text, .help_issue_details .HighlightedText, .help_missingrefund_details b, .help_request_name, .help_pendingform_notadded, .code_text, .code_explanation) {
-  color: var(--se-text) !important;
-}
-
-/* Secondary text: muted */
-html.se-help :where(
+){color:var(--se-accent)!important}html.se-help #what_is_this a{color:var(--se-accent)!important}html.se-help #help_request_email_verification p{color:var(--se-text-muted)!important}html.se-help #gift_refundable_notes h2{color:var(--se-text)!important}html.se-help :where(.help_whitelight_text, .help_issue_details .HighlightedText, .help_missingrefund_details b, .help_request_name, .help_pendingform_notadded, .code_text, .code_explanation){color:var(--se-text)!important}html.se-help :where(
   .help_lowlight_text, .help_faq_text, .help_text_block, .help_your_issue_start, .refund_note,
   .help_purchase_detail_text, .purchase_totals, .help_chargeback_note, .help_request_state_msg,
   .small_timestamp, .help_game_playtime, .help_wizard_button_dark, .help_header_nolink, .help_purchase_qty,
@@ -180,42 +59,11 @@ html.se-help :where(
   .refund_game_detail, .refund_token_balance_amount, .help_delete_step_text, .help_request_header_row,
   .help_request_area, .attached_file_size, .scam_report_date, .help_page_trade_date, .help_page_trade_with,
   .hardware_support_serial_section, .help_event_limiteduser_spend span
-) {
-  color: var(--se-text-muted) !important;
-}
-
-/* FAQ and article text reads at body size */
-html.se-help :where(.help_faq_text, .help_page_text, .help_issue_details, .help_section_content) {
-  color: var(--se-text-dim) !important;
-  font-size: var(--se-fs-md) !important;
-  line-height: 1.65 !important;
-}
-
-/* Struck-out prices */
-html.se-help :where(.lineitem_price_strikeout, .help_purchase_price.price_strikeout) {
-  color: var(--se-text-faint) !important;
-}
-
-/* Danger, warning, success */
-html.se-help :where(
+){color:var(--se-text-muted)!important}html.se-help :where(.help_faq_text, .help_page_text, .help_issue_details, .help_section_content){color:var(--se-text-dim)!important;font-size:var(--se-fs-md)!important;line-height:1.65!important}html.se-help :where(.lineitem_price_strikeout, .help_purchase_price.price_strikeout){color:var(--se-text-faint)!important}html.se-help :where(
   .warning, #error_description, .help_highlight_bans_text, .help_page_important_warning, #change_password_error,
   .vac_ban_header, .help_refund_request_area h1.failed, #updateShippingError, #shipping_error_display,
   #validate_email_error_contents, .help_microtxn_info .warning
-) {
-  color: var(--se-danger) !important;
-}
-
-html.se-help :where(.help_delete_important, .help_game_cooldown_expirationtime, .agent_actions .help_section_text, .help_page_section_contrast, .promotion_details) {
-  color: var(--se-gold) !important;
-}
-
-html.se-help :where(.no_vac_bans_header, .help_request_state_msg b) {
-  color: var(--se-cart) !important;
-}
-
-/* ---------- Panels: help.css's dark translucent boxes as the theme's cards ---------- */
-
-html.se-help .help_page_section_ctn:not(.se-none):not(se-none),
+){color:var(--se-danger)!important}html.se-help :where(.help_delete_important, .help_game_cooldown_expirationtime, .agent_actions .help_section_text, .help_page_section_contrast, .promotion_details){color:var(--se-gold)!important}html.se-help :where(.no_vac_bans_header, .help_request_state_msg b){color:var(--se-cart)!important}html.se-help .help_page_section_ctn:not(.se-none):not(se-none),
 html.se-help .help_page_purchasetoprove:not(.se-none):not(se-none),
 html.se-help .help_wizard_button_notes:not(.se-none):not(se-none),
 html.se-help .loginbox_background:not(.se-none):not(se-none),
@@ -254,117 +102,29 @@ html.se-help .attachment_upload_targetarea:not(.se-none):not(se-none),
 html.se-help .help_official_box:not(.se-none):not(se-none),
 html.se-help .help_purchase_failure_box:not(.se-none):not(se-none),
 html.se-help .login_signin_msg:not(.se-none):not(se-none),
-html.se-help .system_report_details_inner:not(.se-none):not(se-none) {
-  border: 0 !important;
-  border-radius: var(--se-radius-card) !important;
-  background: var(--se-surface) !important;
-  box-shadow: var(--se-edge) !important;
-}
-
-/* A card inside a card steps down a shade (the pads: the card rule above's weight) */
-html.se-help :is(.help_app_header, .help_issue_details, .help_section_content, .help_refund_request_area, .help_page_section_ctn) .info_box:not(se-none),
+html.se-help .system_report_details_inner:not(.se-none):not(se-none){border:0!important;border-radius:var(--se-radius-card)!important;background:var(--se-surface)!important;box-shadow:var(--se-edge)!important}html.se-help :is(.help_app_header, .help_issue_details, .help_section_content, .help_refund_request_area, .help_page_section_ctn) .info_box:not(se-none),
 html.se-help :is(.help_app_header, .help_issue_details, .help_section_content, .help_refund_request_area, .help_page_section_ctn) .refund_info_box:not(se-none),
 html.se-help :is(.help_app_header, .help_issue_details, .help_section_content, .help_refund_request_area, .help_page_section_ctn) .help_game_highlight_details:not(se-none),
 html.se-help :is(.help_app_header, .help_issue_details, .help_section_content, .help_refund_request_area, .help_page_section_ctn) .purchase_rma_details_box:not(se-none),
 html.se-help :is(.help_app_header, .help_issue_details, .help_section_content, .help_refund_request_area, .help_page_section_ctn) .purchase_gift_message_box:not(se-none),
 html.se-help :is(.help_app_header, .help_issue_details, .help_section_content, .help_refund_request_area, .help_page_section_ctn) .refund_game_block:not(se-none),
-html.se-help :is(.help_app_header, .help_issue_details, .help_section_content, .help_refund_request_area, .help_page_section_ctn) .remove_games_block:not(se-none) {
-  background: var(--se-surface-2) !important;
-}
-
-/* Official and featured boxes: a soft accent wash */
-html.se-help .help_official_box:not(.se-none):not(se-none),
-html.se-help .help_purchase_failure_box:not(.se-none):not(se-none) {
-  background: linear-gradient(135deg, var(--se-accent-surface), var(--se-surface) 60%) !important;
-}
-
-html.se-help .help_official_box .help_highlight_text.help_highlight_text {
-  color: var(--se-text) !important;
-  font-weight: 700;
-}
-
-/* Notices with a coloured edge: warnings and alerts keep their meaning */
-html.se-help .help_issue_warning,
+html.se-help :is(.help_app_header, .help_issue_details, .help_section_content, .help_refund_request_area, .help_page_section_ctn) .remove_games_block:not(se-none){background:var(--se-surface-2)!important}html.se-help .help_official_box:not(.se-none):not(se-none),
+html.se-help .help_purchase_failure_box:not(.se-none):not(se-none){background:linear-gradient(135deg,var(--se-accent-surface),var(--se-surface) 60%)!important}html.se-help .help_official_box .help_highlight_text.help_highlight_text{color:var(--se-text)!important;font-weight:700}html.se-help .help_issue_warning,
 html.se-help .help_section_alert,
 html.se-help .help_important_info_box,
 html.se-help .help_event_limiteduser,
-html.se-help .help_page_trade_box {
-  border: 0 !important;
-  border-radius: var(--se-radius-card) !important;
-  background: var(--se-surface) !important;
-}
-
-html.se-help .help_section_alert,
-html.se-help .help_important_info_box {
-  box-shadow: inset 3px 0 0 var(--se-danger), inset 0 0 0 1px var(--se-hairline) !important;
-}
-
-html.se-help .help_issue_warning,
+html.se-help .help_page_trade_box{border:0!important;border-radius:var(--se-radius-card)!important;background:var(--se-surface)!important}html.se-help .help_section_alert,
+html.se-help .help_important_info_box{box-shadow:inset 3px 0 0 var(--se-danger),inset 0 0 0 1px var(--se-hairline)!important}html.se-help .help_issue_warning,
 html.se-help .help_event_limiteduser,
-html.se-help .help_page_trade_box {
-  box-shadow: inset 3px 0 0 var(--se-gold), inset 0 0 0 1px var(--se-hairline) !important;
-}
-
-html.se-help .help_page_trade_header {
-  border-radius: var(--se-radius-lg) var(--se-radius-lg) 0 0;
-  background: color-mix(in srgb, var(--se-gold) 14%, transparent) !important;
-  color: var(--se-gold) !important;
-}
-
-/* Messages: errors red, notes accent, both as tinted rounded strips */
-html.se-help #verify_code_error_msg,
+html.se-help .help_page_trade_box{box-shadow:inset 3px 0 0 var(--se-gold),inset 0 0 0 1px var(--se-hairline)!important}html.se-help .help_page_trade_header{border-radius:var(--se-radius-lg) var(--se-radius-lg) 0 0;background:color-mix(in srgb,var(--se-gold) 14%,transparent)!important;color:var(--se-gold)!important}html.se-help #verify_code_error_msg,
 html.se-help #changepw_error_msg,
 html.se-help #search_error_msg,
-html.se-help #form_submit_error {
-  border: 0 !important;
-  border-radius: var(--se-radius-md) !important;
-  background: color-mix(in srgb, var(--se-danger) 12%, transparent) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-danger) 35%, transparent);
-  color: var(--se-text) !important;
-}
-
-html.se-help #form_submit_search_error,
+html.se-help #form_submit_error{border:0!important;border-radius:var(--se-radius-md)!important;background:color-mix(in srgb,var(--se-danger) 12%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--se-danger) 35%,transparent);color:var(--se-text)!important}html.se-help #form_submit_search_error,
 html.se-help #recovery_code_resent,
-:where(html.se-help) .help_request_recent_submit:not(#se-none):not(se-none) {
-  border: 0 !important;
-  border-radius: var(--se-radius-md) !important;
-  background: var(--se-accent-surface) !important;
-  box-shadow: var(--se-edge-accent);
-  color: var(--se-text) !important;
-}
-
-html.se-help .reset_complete_emailprefsdiffer {
-  border-radius: var(--se-radius-md);
-  background: color-mix(in srgb, var(--se-gold) 14%, transparent) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-gold) 35%, transparent);
-  color: var(--se-text) !important;
-}
-
-/* Password strength tags: pills */
-html.se-help .password_tag {
-  border-radius: var(--se-radius-control) !important;
-}
-
-html.se-help .password_tag::before {
-  display: none !important;
-}
-
-/* Dividers */
-html.se-help .help_app_header_divider,
-html.se-help .hardware_serial_divider {
-  background: var(--se-divider) !important;
-}
-
-html.se-help .help_page_section_hr:not(.se-none),
+:where(html.se-help) .help_request_recent_submit:not(#se-none):not(se-none){border:0!important;border-radius:var(--se-radius-md)!important;background:var(--se-accent-surface)!important;box-shadow:var(--se-edge-accent);color:var(--se-text)!important}html.se-help .reset_complete_emailprefsdiffer{border-radius:var(--se-radius-md);background:color-mix(in srgb,var(--se-gold) 14%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--se-gold) 35%,transparent);color:var(--se-text)!important}html.se-help .password_tag{border-radius:var(--se-radius-control)!important}html.se-help .password_tag::before{display:none!important}html.se-help .help_app_header_divider,
+html.se-help .hardware_serial_divider{background:var(--se-divider)!important}html.se-help .help_page_section_hr:not(.se-none),
 html.se-help .refund_token_balance_hr:not(.se-none),
 html.se-help .purchase_totals .line_break,
 html.se-help .search_error_hr:not(.se-none),
-html.se-help .help_page_trade_footer:not(.se-none) {
-  border-color: var(--se-divider) !important;
-}
-
-html.se-help :is(.help_section_divider, .help_section_divider_dim) hr,
-html.se-help .help_issue_details .issue_hr {
-  border: 0 !important;
-  border-top: 1px solid var(--se-divider) !important;
-}
+html.se-help .help_page_trade_footer:not(.se-none){border-color:var(--se-divider)!important}html.se-help :is(.help_section_divider, .help_section_divider_dim) hr,
+html.se-help .help_issue_details .issue_hr{border:0!important;border-top:1px solid var(--se-divider)!important}

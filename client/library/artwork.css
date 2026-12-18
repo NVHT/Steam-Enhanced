@@ -1,17 +1,2 @@
-/*
- * Library Home surface background and cover image border radii.
- */
-._4jbG0oe2QO4-,
-/* Library container */ .td8i5i5b0Hw-,
-/* Library inner container */ .-Jz-lDb1AVM-,
-/* Library Home */ .LibraryHome {
-  background-color: var(--se-bg) !important;
-  background-image: none !important;
-}
-
-/* Cover containers are clipped by library.css: the image corners match. Collection tiles draw
-   their covers with a separate Steam component. */
-._8yMpZzQWXLQ- img,
-.eI0lRW-S0TA- img {
-  border-radius: var(--se-radius-md);
-}
+._4jbG0oe2QO4-, .td8i5i5b0Hw-, .-Jz-lDb1AVM-, .LibraryHome{background-color:var(--se-bg)!important;background-image:none!important}._8yMpZzQWXLQ- img,
+.eI0lRW-S0TA- img{border-radius:var(--se-radius-md)}

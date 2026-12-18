@@ -1,9 +1,1 @@
-/*
- * Theme setting (client/shared/settings/settings.js): Friends playing, Off. A cover carries no friends:
- * Steam's FriendsBar .Tw8K34-7yGg- on it goes, faces (IconsView) or count
- * (SummaryView), as client/library/library.css draws them; not in Steam's hover card
- * (PortraitHover .e8H-uv2bGH0-), hidden behind the theme's (client/home/shelf-hover.css).
- */
-.Tw8K34-7yGg-:not(.e8H-uv2bGH0-) {
-  display: none !important; /* library.css sets its display at :not(#se-none) weight */
-}
+.Tw8K34-7yGg-:not(.e8H-uv2bGH0-){display:none!important}

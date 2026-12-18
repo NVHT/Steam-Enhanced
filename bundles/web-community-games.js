@@ -1,0 +1,1 @@
+var e={"web/community/games/page.js":function(e){return async e=>{let t=e.scope(),n=()=>{for(let e of document.querySelectorAll(`.BuguuDRxadQ-`))t.search(e.querySelector(`input`),e)};return n(),t.observe(n),()=>t.destroy()}}};export{e as features};

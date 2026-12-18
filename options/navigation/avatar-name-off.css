@@ -1,12 +1,1 @@
-/*
- * Theme setting (client/shared/settings/settings.js): Under avatar, Off. The name (or wallet) goes, and the
- * rail's foot (client/navigation/nav-rail.css) closes the room it took. Its selector is
- * nav-rail.css's name rule's, later in the cascade.
- */
-html body.se-header-actions-ready {
-  --se-rail-name-room: 0px;
-}
-
-html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M-[data-se-name]:not(#se-none)::after {
-  content: none;
-}
+html body.se-header-actions-ready{--se-rail-name-room:0px}html body.se-header-actions-ready .vhl-71y9Fbg- .VqBHOVNze5M-[data-se-name]:not(#se-none)::after{content:none}

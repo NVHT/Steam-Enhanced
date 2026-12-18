@@ -1,0 +1,3 @@
+html[data-se-ambient-paused] .se-gl-status[data-se-state="running"]::after,
+html[data-se-ambient-paused] .se-ach-spark,
+html[data-se-ambient-paused] .se-ach-shine{animation-play-state:paused}

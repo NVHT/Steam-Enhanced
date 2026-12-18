@@ -1,0 +1,1 @@
+var e={"web/community/inventory/page.js":function(e){return async e=>{await e.ready();let t=e.scope(),n=document.getElementById(`filter_control`);return n&&t.search(n,n.closest(`.filter_control_ctn`)),()=>t.destroy()}}};export{e as features};

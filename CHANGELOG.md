@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.0**](#v1-9-0) | Dec 18, 2026 | Rename games, choose their artwork and open the Library under a constellation |
 | [**1.8.8**](#v1-8-8) | Dec 17, 2026 | Steam's latest client followed, the theme's look back everywhere |
 | [**1.8.7**](#v1-8-7) | Dec 16, 2026 | New colour presets and a Play colour, the hub on Workshop pages, a drawing for every Steam toast |
 | [**1.8.6**](#v1-8-6) | Dec 15, 2026 | Profiles at the page width with their art lined up, Vivid presets, Store demos |
@@ -74,11 +75,33 @@
 
 <br>
 
+<a name="v1-9-0"></a>
+
+## 1.9.0 · Dec 18, 2026
+
+> Give a game your own title, decide where it belongs in A–Z and try new artwork on its page. From sign-in to the Library, stars trace the Steam Enhanced mark.
+
+**Library**
+- **Rename** opens from a game's right-click menu. Set a display name and a separate Sort as name, and see which games will sit either side of it. Your edits stay on this PC.
+- **A–Z by title** puts games under the names you see in the Library. A Sort as name you chose in Steam still counts unless you set one in Rename.
+- **Trademark signs** lets you hide ™, ® and © in game titles and leave them out of the sort order too.
+- **Artwork Browser** brings SteamGridDB to the game page through Steam Enhanced Companion. Browse portrait and wide covers, backgrounds, logos and icons. Try a pick, then choose Apply or Put back. Animated WebP artwork and icons stay available offline.
+
+**Client**
+- **Constellation** replaces Sparks and Splash. The same stars follow you from sign-in to the Library, then scatter as it opens. Quiet and Steam's own startup are still available.
+- **Reduced motion** keeps the constellation still. Decorative animations pause when Steam loses focus, while loading indicators keep moving.
+
+**Under the hood**
+- **Startup** begins loading the Library's styles while the scripts arrive. If Home is already on screen, the theme checks it again once the styles are in place.
+- **Vite** bundles the scripts and styles each window uses together, so Steam can load them in fewer requests.
+
+<br>
+
 <a name="v1-8-8"></a>
 
-## 1.8.8 · Dec 17, 2026
-
-> Steam's latest client renamed the classes behind most of its screens; the theme follows them, so its look is back on every page, dialog and window.
+<details>
+<summary><b>1.8.8</b> · Dec 17, 2026 · Steam's latest client renamed the classes behind most of its screens. The theme follows them, so its look is back on every page, dialog and window.</summary>
+<br>
 
 **Fixes and polish**
 - **Steam's update**: the Library, game pages, Home, dialogs, settings, Friends, Downloads, the overlay and sign-in all take the theme's look again on Steam's new client.
@@ -86,6 +109,8 @@
 
 **Under the hood**
 - **Steam's parts**: the theme reaches Steam's stores, dialogs, menus and services through one named list, so the next Steam update is fixed in one place.
+
+</details>
 
 <br>
 

@@ -1,0 +1,1 @@
+html{--se-start-sky:radial-gradient(circle at 50% 41%, #1f52788c, transparent 52vmin), #101724}html:not([data-se-entrance]):not([data-se-styled])::before{content:"";position:fixed;inset:0;z-index:2147483646;background:var(--se-start-sky);animation:se-first-paint 5s step-end forwards}@keyframes se-first-paint{to{visibility:hidden}}

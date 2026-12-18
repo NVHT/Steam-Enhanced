@@ -1,0 +1,1 @@
+var e=e=>{let t=1.5,n=46.5,r=Math.min(22.5,Math.max(0,(parseFloat(e)||0)-t)),i=`A${r} ${r} 0 0 1`;return`<svg class="se-top-trace" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 ${t}H${n-r}${i} ${n} ${t+r}V${n-r}${i} ${n-r} ${n}H${t+r}${i} ${t} ${n-r}V${t+r}${i} ${t+r} ${t}Z" pathLength="100"/></svg>`};export{e as t};

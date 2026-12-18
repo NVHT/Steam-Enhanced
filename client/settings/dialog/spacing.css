@@ -1,89 +1,8 @@
-/*
- * Settings › rules that apply across pages: the spacing scale and late overrides (loads last).
- * Settings styles load in order: layout, controls, pages, storage, search, game-properties (and its parts), spacing.
- */
-
-/*
- * One spacing scale on every page: 16px between the title and the
- * first block and between blocks, a section label 22px under the block above it and
- * 10px over its own; a paragraph right under the title reads as its sub-line (4px)
- */
-[data-se-props] .rLxoT9L8pa8- .DialogHeader:not(#se-none):not(#se-p2) {
-  margin-bottom: var(--se-space-4) !important;
-}
-
-[data-se-props] .rLxoT9L8pa8- [data-se-pfirst]:is([data-se-pfirst], #se-none):is([data-se-pfirst], #se-none):not(#se-none):not(#se-p2) {
-  margin-top: 0 !important;
-}
-
-[data-se-props] .rLxoT9L8pa8-:has([data-se-pfirst="sub"]) .DialogHeader:not(#se-none):not(#se-p2) {
-  margin-bottom: var(--se-space-1) !important;
-}
-
-[data-se-props] .rLxoT9L8pa8- [data-se-c~="f"]:not([data-se-c~="s"]):not([data-se-pre]):not([data-se-pfirst]):not([data-se-notice] + *):not(#se-none):not(#se-p2) {
-  margin-top: var(--se-space-4) !important;
-}
-
-[data-se-props] .rLxoT9L8pa8- [data-se-sec] + .GtIfhcGyDJI- {
-  margin: calc(-1 * var(--se-space-1)) 0 var(--se-space-2) !important;
-  padding: 0 var(--se-space-1) !important;
-  font: 500 var(--se-fs-base)/1.4 var(--se-font) !important;
-  color: var(--se-text-muted) !important;
-}
-
-[data-se-props] .rLxoT9L8pa8- .GtIfhcGyDJI- + input {
-  margin: 0 !important;
-}
-
-/* Workshop's empty state: clear of the buttons, or the advanced options, above it */
-[data-se-props] .DialogBody .se-ws-empty {
-  margin: var(--se-space-4) 0 0;
-}
-
-[data-se-props] .rLxoT9L8pa8- [data-se-psub]:is([data-se-psub], #se-none):not(#se-none):not(#se-p2) {
-  margin: 0 !important;
-  padding: 0 !important;
-  font: 500 var(--se-fs-md)/1.45 var(--se-font) !important;
-  color: var(--se-text-muted) !important;
-}
-
-[data-se-props] .rLxoT9L8pa8- [data-se-psub] + [data-se-psub]:is([data-se-psub], #se-none):not(#se-none):not(#se-p2) {
-  margin-top: var(--se-space-1) !important;
-}
-
-[data-se-props] .rLxoT9L8pa8- [data-se-psub] a:not(#se-none),
-[data-se-props] .rLxoT9L8pa8- [data-se-psub] span:not(#se-none) {
-  color: var(--se-accent) !important;
-  text-decoration: none !important;
-  cursor: pointer;
-}
-
-[data-se-props] .rLxoT9L8pa8- [data-se-psub] a:hover,
-[data-se-props] .rLxoT9L8pa8- [data-se-psub] span:hover {
-  text-decoration: underline !important;
-}
-
-[data-se-props] .rLxoT9L8pa8- [data-se-psub]:not([data-se-pfirst]) + [data-se-c~="f"]:not(#se-none):not(#se-p2) {
-  margin-top: var(--se-space-4) !important;
-}
-
-/*
- * Friends & Chat: the nickname example uses the same online ring as friend rows.
- * Include both Steam avatar modules; keep this scoped to the example setting.
- */
-[data-se-nickname-preview] .avatarHolder,
+[data-se-props] .rLxoT9L8pa8- .DialogHeader:not(#se-none):not(#se-p2){margin-bottom:var(--se-space-4)!important}[data-se-props] .rLxoT9L8pa8- [data-se-pfirst]:is([data-se-pfirst], #se-none):is([data-se-pfirst], #se-none):not(#se-none):not(#se-p2){margin-top:0!important}[data-se-props] .rLxoT9L8pa8-:has([data-se-pfirst="sub"]) .DialogHeader:not(#se-none):not(#se-p2){margin-bottom:var(--se-space-1)!important}[data-se-props] .rLxoT9L8pa8- [data-se-c~="f"]:not([data-se-c~="s"]):not([data-se-pre]):not([data-se-pfirst]):not([data-se-notice] + *):not(#se-none):not(#se-p2){margin-top:var(--se-space-4)!important}[data-se-props] .rLxoT9L8pa8- [data-se-sec] + .GtIfhcGyDJI-{margin:calc(-1 * var(--se-space-1)) 0 var(--se-space-2)!important;padding:0 var(--se-space-1)!important;font:500 var(--se-fs-base)/1.4 var(--se-font)!important;color:var(--se-text-muted)!important}[data-se-props] .rLxoT9L8pa8- .GtIfhcGyDJI- + input{margin:0!important}[data-se-props] .DialogBody .se-ws-empty{margin:var(--se-space-4) 0 0}[data-se-props] .rLxoT9L8pa8- [data-se-psub]:is([data-se-psub], #se-none):not(#se-none):not(#se-p2){margin:0!important;padding:0!important;font:500 var(--se-fs-md)/1.45 var(--se-font)!important;color:var(--se-text-muted)!important}[data-se-props] .rLxoT9L8pa8- [data-se-psub] + [data-se-psub]:is([data-se-psub], #se-none):not(#se-none):not(#se-p2){margin-top:var(--se-space-1)!important}[data-se-props] .rLxoT9L8pa8- [data-se-psub] a:not(#se-none),
+[data-se-props] .rLxoT9L8pa8- [data-se-psub] span:not(#se-none){color:var(--se-accent)!important;text-decoration:none!important;cursor:pointer}[data-se-props] .rLxoT9L8pa8- [data-se-psub] a:hover,
+[data-se-props] .rLxoT9L8pa8- [data-se-psub] span:hover{text-decoration:underline!important}[data-se-props] .rLxoT9L8pa8- [data-se-psub]:not([data-se-pfirst]) + [data-se-c~="f"]:not(#se-none):not(#se-p2){margin-top:var(--se-space-4)!important}[data-se-nickname-preview] .avatarHolder,
 [data-se-nickname-preview] .smhvevvCFp8-,
-[data-se-nickname-preview] .HnrHdXpIj-8- {
-  position: relative;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: var(--se-avatar-radius) !important;
-  overflow: visible !important;
-  background: none !important;
-  box-shadow: none !important;
-}
-
-[data-se-nickname-preview] .avatarHolder img.avatar,
+[data-se-nickname-preview] .HnrHdXpIj-8-{position:relative;padding:0!important;border:0!important;border-radius:var(--se-avatar-radius)!important;overflow:visible!important;background:none!important;box-shadow:none!important}[data-se-nickname-preview] .avatarHolder img.avatar,
 [data-se-nickname-preview] .avatarHolder .SZjygYPGg9E-:not(se-none),
 [data-se-nickname-preview] .avatarHolder .zOONzPWYOt8-:not(se-none),
 [data-se-nickname-preview] .smhvevvCFp8- img.avatar,
@@ -91,30 +10,8 @@
 [data-se-nickname-preview] .smhvevvCFp8- .zOONzPWYOt8-:not(se-none),
 [data-se-nickname-preview] .HnrHdXpIj-8- img.avatar,
 [data-se-nickname-preview] .HnrHdXpIj-8- .SZjygYPGg9E-:not(se-none),
-[data-se-nickname-preview] .HnrHdXpIj-8- .zOONzPWYOt8-:not(se-none) {
-  width: 100% !important;
-  height: 100% !important;
-  border: 0 !important;
-  border-radius: var(--se-avatar-radius) !important;
-  object-fit: cover;
-  box-shadow: 0 0 0 2px var(--se-sidebar), 0 0 0 4px var(--se-online) !important;
-}
-
-[data-se-nickname-preview] .avatarStatus,
+[data-se-nickname-preview] .HnrHdXpIj-8- .zOONzPWYOt8-:not(se-none){width:100%!important;height:100%!important;border:0!important;border-radius:var(--se-avatar-radius)!important;object-fit:cover;box-shadow:0 0 0 2px var(--se-sidebar),0 0 0 4px var(--se-online)!important}[data-se-nickname-preview] .avatarStatus,
 [data-se-nickname-preview] .avatarFrame,
 [data-se-nickname-preview] .tB4PMZSfdbY-,
 [data-se-nickname-preview] .EeWmhKXgAF8-,
-[data-se-nickname-preview] ._2KbeoaNSkCU- {
-  display: none !important;
-}
-
-/*
- * Diagnostic-confirmed native strip: Steam's online/right selector overrides
- * the generic hide rule above, so target the actual preview hierarchy.
- */
-[data-se-nickname-preview] :is(.FakeFriend, .EXYSYINzmg0-).online :is(.avatarHolder, .smhvevvCFp8-).online > :is(.avatarStatus, .EeWmhKXgAF8-).right {
-  display: none !important;
-  visibility: hidden !important;
-  width: 0 !important;
-  background: none !important;
-}
+[data-se-nickname-preview] ._2KbeoaNSkCU-{display:none!important}[data-se-nickname-preview] :is(.FakeFriend, .EXYSYINzmg0-).online :is(.avatarHolder, .smhvevvCFp8-).online > :is(.avatarStatus, .EeWmhKXgAF8-).right{display:none!important;visibility:hidden!important;width:0!important;background:none!important}
