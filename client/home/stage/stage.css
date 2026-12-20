@@ -1,3 +1,3 @@
 [data-se-hs]:not(#se-none){--se-hs-on-art:var(--se-on-art);display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start;position:relative;isolation:isolate;padding:0!important;overflow:clip}[data-se-hs]:not([data-se-hs-event]) > :not(.se-hs-stage):not(.se-hs-board):not(#se-none){display:none!important}[data-se-hs][data-se-hs-event] > .se-hs-stage,
 [data-se-hs][data-se-hs-event] > .se-hs-board{display:none}[data-se-hs] > .se-hs-stage{grid-row:1}[data-se-hs] > .se-hs-board{grid-row:2}[data-se-hs-scroll-lock]:not(#se-none){overflow-y:hidden!important}html[data-se-hs-scroll-lock],
-html[data-se-hs-scroll-lock] > body[data-se-hs-scroll-lock]{overflow:hidden!important}html[data-se-hs-on] :not([data-se-hs]) > .LibraryHome{visibility:hidden!important}
+html[data-se-hs-scroll-lock] > body[data-se-hs-scroll-lock]{overflow:hidden!important}html[data-se-hs-on] :not([data-se-hs]) > .-Jz-lDb1AVM-{visibility:hidden!important}

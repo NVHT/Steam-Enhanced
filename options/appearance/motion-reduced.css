@@ -1,6 +1,7 @@
 *,
 *::before,
-*::after{transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}.se-col-resize > .se-col-grip > i{animation:none!important}html:is(.Steam_Root_Menu, .Account_Menu) .n2n5yuvfD-s-,
+*::after{transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}:root:where(:not(.se-store-specials, .se-store-category)),
+:where(.se-store-specials, .se-store-category) > body{--se-spin-duration:var(--se-dur-reduced)}.se-col-resize > .se-col-grip > i{animation:none!important}html:is(.Steam_Root_Menu, .Account_Menu) .n2n5yuvfD-s-,
 [data-se-lib-menu],
 [data-se-ts-appear],
 [data-se-ts-leave],

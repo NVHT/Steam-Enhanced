@@ -1,1 +1,2 @@
-:root:root{--se-avatar-radius:0%;--se-avatar-shape:0%}
+:root:root:where(:not(.se-store-specials, .se-store-category)),
+:root:root:where(.se-store-specials, .se-store-category) > body{--se-avatar-radius:0%;--se-avatar-shape:0%}

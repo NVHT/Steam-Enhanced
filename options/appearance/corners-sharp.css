@@ -1,1 +1,2 @@
-:root:root{--se-radius-xs:2px;--se-radius-sm:4px;--se-radius-md:5px;--se-radius-ml:6px;--se-radius-lg:7px;--se-radius-xl:9px}
+:root:root:where(:not(.se-store-specials, .se-store-category)),
+:root:root:where(.se-store-specials, .se-store-category) > body{--se-radius-xs:2px;--se-radius-sm:4px;--se-radius-md:5px;--se-radius-ml:6px;--se-radius-lg:7px;--se-radius-xl:9px}
