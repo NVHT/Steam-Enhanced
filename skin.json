@@ -3,8 +3,8 @@
   "description": "The Steam you always wanted.",
   "author": "NVHT",
   "version": "1.9.1",
-  "header_image": "https://raw.githubusercontent.com/NVHT/Steam-Enhanced/main/assets/header-loop.gif",
-  "splash_image": "https://raw.githubusercontent.com/NVHT/Steam-Enhanced/main/assets/splash.gif",
+  "header_image": "https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/header-loop.gif",
+  "splash_image": "https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/splash.gif",
   "github": {
     "owner": "NVHT",
     "repo_name": "Steam-Enhanced"

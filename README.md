@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header-loop.gif" alt="Steam Enhanced" width="100%">
+  <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/header-loop.gif" alt="Steam Enhanced" width="100%">
 </p>
 
 <h1 align="center">Steam Enhanced</h1>
@@ -42,7 +42,7 @@
 <table>
   <tr>
     <td colspan="3">
-      <img src="assets/overview.gif" width="100%" alt="Library Home switches from The Witcher 3 to Cyberpunk 2077, opens the Cyberpunk game page and theme colours, then returns through The Witcher 3’s achievements.">
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/overview.gif" width="100%" alt="Library Home switches from The Witcher 3 to Cyberpunk 2077, opens the Cyberpunk game page and theme colours, then returns through The Witcher 3’s achievements.">
     </td>
   </tr>
   <tr>
@@ -66,8 +66,8 @@
 <a name="install"></a>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-install-light.svg">
-  <img alt="Install" src="assets/readme/h-install.svg" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-install-light.svg">
+  <img alt="Install" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-install.svg" width="100%">
 </picture>
 
 > [!IMPORTANT]
@@ -86,8 +86,8 @@ Millennium handles updates. Steam Enhanced shows what changed after each update.
 <a name="your-games"></a>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-games-light.svg">
-  <img alt="Your games" src="assets/readme/h-games.svg" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-games-light.svg">
+  <img alt="Your games" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-games.svg" width="100%">
 </picture>
 
 See what’s ready to play, what’s still downloading and how close you are to your last achievement.
@@ -95,24 +95,24 @@ See what’s ready to play, what’s still downloading and how close you are to 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/features/home.gif" width="100%" alt="The Witcher 3 on the Home stage above customisable panels"><br>
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/home.gif" width="100%" alt="The Witcher 3 on the Home stage above customisable panels"><br>
       <h3>Library Home</h3>
       Feature recent games, favourites, a collection or new additions against artwork, trailers or screenshots. Arrange panels for news, friends’ activity and favourites below. On Steam’s original Home, use <b>Arrange</b> to customise each shelf.
     </td>
     <td width="50%" valign="top">
-      <img src="assets/features/game.gif" width="100%" alt="Achievement progress and the gold Mastered banner in The Witcher 3"><br>
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/game.gif" width="100%" alt="Achievement progress and the gold Mastered banner in The Witcher 3"><br>
       <h3>Game pages</h3>
       Check HowLongToBeat estimates, collections and achievement rarity just below the artwork. See who plays and catch up on friends’ activity alongside game news. Unlock every achievement to earn the gold <b>Mastered</b> banner. Hide individual sections as you like.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <img src="assets/features/library.gif" width="100%" alt="Assassin’s Creed collection in Grid, Wide and List views"><br>
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/library.gif" width="100%" alt="Assassin’s Creed collection in Grid, Wide and List views"><br>
       <h3>Library and collections</h3>
       Browse collections in <b>Grid</b>, <b>Wide</b> or <b>List</b> view. Hover over a cover to preview the game in the header. Each cover shows whether the game is ready, updating or waiting to install. Play or install it directly from there.
     </td>
     <td valign="top">
-      <img src="assets/features/downloads.gif" width="100%" alt="Ghost of Tsushima download progress, speed graph and queue"><br>
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/downloads.gif" width="100%" alt="Ghost of Tsushima download progress, speed graph and queue"><br>
       <h3>Downloads</h3>
       Follow the active download against the game’s artwork. Check live network and disk speeds, then see what’s queued under <b>Up Next</b>. Open the download card from the navigation rail on any page.
     </td>
@@ -124,8 +124,8 @@ See what’s ready to play, what’s still downloading and how close you are to 
 <a name="while-you-play"></a>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-play-light.svg">
-  <img alt="While you play" src="assets/readme/h-play.svg" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-play-light.svg">
+  <img alt="While you play" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-play.svg" width="100%">
 </picture>
 
 Pin a guide, reply to a friend or check an achievement without leaving your game.
@@ -133,17 +133,17 @@ Pin a guide, reply to a friend or check an achievement without leaving your game
 <table>
   <tr>
     <td width="33%" valign="top">
-      <img src="assets/features/overlay.gif" width="100%" alt="Steam overlay cards open over The Witcher 3"><br>
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/overlay.gif" width="100%" alt="Steam overlay cards open over The Witcher 3"><br>
       <h3>In-game overlay</h3>
       Track achievements, take notes or start a timer alongside the clock and your session time. Open guides, discussions, Workshop, DLC, captures, friends or controller layouts from the bar. Pin a card to keep it visible.
     </td>
     <td width="33%" valign="top">
-      <img src="assets/features/friends.gif" width="100%" alt="The Friends dock beside Forza Horizon 5 opens a chat and folds into a rail"><br>
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/friends.gif" width="100%" alt="The Friends dock beside Forza Horizon 5 opens a chat and folds into a rail"><br>
       <h3>Friends</h3>
       Find favourites first, then browse friends by game. Hover for a profile card, open a chat or manage a call from the dock. Collapse it to a narrow rail when you need more room.
     </td>
     <td width="33%" valign="top">
-      <img src="assets/features/toasts.gif" width="100%" alt="Queued Subnautica capture and achievement notifications"><br>
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/toasts.gif" width="100%" alt="Queued Subnautica capture and achievement notifications"><br>
       <h3>Toasts</h3>
       Notifications queue up on the desktop and in game. Each achievement card shows its rarity, so you can spot a rare unlock even when several notifications arrive together.
     </td>
@@ -155,8 +155,8 @@ Pin a guide, reply to a friend or check an achievement without leaving your game
 <a name="all-of-steam"></a>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-everywhere-light.svg">
-  <img alt="All of Steam" src="assets/readme/h-everywhere.svg" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-everywhere-light.svg">
+  <img alt="All of Steam" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-everywhere.svg" width="100%">
 </picture>
 
 The same controls and colours follow you from sign-in to checkout.
@@ -164,19 +164,19 @@ The same controls and colours follow you from sign-in to checkout.
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/features/command-center.gif" width="100%" alt="Command Center shows game settings, then finds two Forza games and their collection. Enter opens Forza Horizon 5."><br>
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/command-center.gif" width="100%" alt="Command Center shows game settings, then finds two Forza games and their collection. Enter opens Forza Horizon 5."><br>
       <h3>Command Center</h3>
       Press <kbd>Ctrl</kbd>+<kbd>K</kbd> to find games, friends, collections and settings.<br><br><kbd>Enter</kbd> opens the selected result.<br><kbd>Ctrl</kbd>+<kbd>Enter</kbd> plays or installs a game.
     </td>
     <td width="50%" valign="top">
-      <img src="assets/features/settings.gif" width="100%" alt="The performance monitor moves across the Ghost of Tsushima preview as the FPS graph is enabled"><br>
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/settings.gif" width="100%" alt="The performance monitor moves across the Ghost of Tsushima preview as the FPS graph is enabled"><br>
       <h3>Steam Settings</h3>
       Preview the overlay as you adjust it, see Steam Guard on a phone or check which controllers are connected. Game Properties and related dialogs use the game’s artwork.
     </td>
   </tr>
   <tr>
     <td colspan="2" valign="top">
-      <img src="assets/web-loop.gif" width="100%" alt="The Witcher 3 in the Store, its Community Hub and Steam Support"><br>
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/web-loop.gif" width="100%" alt="The Witcher 3 in the Store, its Community Hub and Steam Support"><br>
       <h3>Steam on the web</h3>
       The Store, Community, Support and checkout use the full window, with the same search, menus and typography as the desktop client.
     </td>
@@ -235,8 +235,8 @@ The same controls and colours follow you from sign-in to checkout.
 <a name="make-it-yours"></a>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-make-it-yours-light.svg">
-  <img alt="Make it yours" src="assets/readme/h-make-it-yours.svg" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-make-it-yours-light.svg">
+  <img alt="Make it yours" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-make-it-yours.svg" width="100%">
 </picture>
 
 Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> to open **Theme settings**, or use the Steam menu or the Settings menu on the navigation rail.
@@ -244,7 +244,7 @@ Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> to open **Theme settings**, 
 Changes apply immediately across windows and web pages. Each tab has its own search and reset controls.
 
 <p align="center">
-  <img src="assets/settings-loop.gif" alt="Colour, corner and Play bar changes appear immediately on The Witcher 3 game page" width="100%">
+  <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/settings-loop.gif" alt="Colour, corner and Play bar changes appear immediately on The Witcher 3 game page" width="100%">
 </p>
 
 <details>
@@ -286,8 +286,8 @@ You can edit colours, corner radii, shadows and timings under `:root` in `core/t
 <a name="companion"></a>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-companion-light.svg">
-  <img alt="Companion plugin" src="assets/readme/h-companion.svg" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-companion-light.svg">
+  <img alt="Companion plugin" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-companion.svg" width="100%">
 </picture>
 
 **[Steam Enhanced Companion](https://github.com/NVHT/Steam-Enhanced-Companion)** is an optional Millennium plugin for **Windows**. Its features appear directly in Steam Enhanced.
@@ -295,24 +295,24 @@ You can edit colours, corner radii, shadows and timings under `:root` in `core/t
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/features/artwork.gif" width="100%" alt="The Artwork Browser previews two Witcher 3 backgrounds and applies the campfire scene.">
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/artwork.gif" width="100%" alt="The Artwork Browser previews two Witcher 3 backgrounds and applies the campfire scene.">
       <h3>Artwork Browser</h3>
       Select the picture button beside a game’s controls to preview artwork on its Library page. Choose <b>Apply</b> to keep it or <b>Put back</b> to restore the original. This feature requires the companion.
     </td>
     <td width="50%" valign="top">
-      <img src="assets/features/blur.gif" width="100%" alt="A solid settings window switches to Acrylic blur, then to a wallpaper tint with Mica.">
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/blur.gif" width="100%" alt="A solid settings window switches to Acrylic blur, then to a wallpaper tint with Mica.">
       <h3>Blurred windows</h3>
       Open <b>Theme settings → Appearance → Window backdrop → Desktop</b>. Acrylic blurs what’s behind Steam. Mica uses your wallpaper on Windows 11. Without the companion, windows stay solid.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/features/guides.gif" width="100%" alt="A player opens a Skellige guide, jumps to Kaer Trolde and switches to Discussions in the overlay.">
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/guides.gif" width="100%" alt="A player opens a Skellige guide, jumps to Kaer Trolde and switches to Discussions in the overlay.">
       <h3>Guides and Discussions</h3>
       Select <b>Guides</b> or <b>Discussions</b> on the overlay bar to read a walkthrough or browse topics over your game. Without the companion, Steam opens them in separate windows.
     </td>
     <td width="50%" valign="top">
-      <img src="assets/features/groups.gif" width="100%" alt="The Witcher 3 achievements split into the base game, Hearts of Stone and Blood and Wine, each with its own progress bar.">
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/groups.gif" width="100%" alt="The Witcher 3 achievements split into the base game, Hearts of Stone and Blood and Wine, each with its own progress bar.">
       <h3>Achievement groups</h3>
       Choose <b>Theme settings → Library → Group achievements → Game and DLC</b> to track the base game and each expansion separately. Without the companion, groups follow Steam’s own sets.
     </td>
@@ -340,8 +340,8 @@ Icons and animated WebP artwork remain available offline in `Steam/userdata/<acc
 <a name="works-with"></a>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-works-with-light.svg">
-  <img alt="Works with" src="assets/readme/h-works-with.svg" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-works-with-light.svg">
+  <img alt="Works with" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-works-with.svg" width="100%">
 </picture>
 
 Steam Enhanced also styles these compatible Millennium plugins.
@@ -364,8 +364,8 @@ Steam Enhanced also styles these compatible Millennium plugins.
 <a name="questions"></a>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-questions-light.svg">
-  <img alt="Questions" src="assets/readme/h-questions.svg" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-questions-light.svg">
+  <img alt="Questions" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-questions.svg" width="100%">
 </picture>
 
 <details>
@@ -427,8 +427,8 @@ Set **Appearance → Menu windows → Solid**. This removes the shadow and avoid
 <a name="licenses"></a>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-licenses-light.svg">
-  <img alt="Credits and licenses" src="assets/readme/h-licenses.svg" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-licenses-light.svg">
+  <img alt="Credits and licenses" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/h-licenses.svg" width="100%">
 </picture>
 
 Artwork in the Artwork Browser comes from [SteamGridDB](https://www.steamgriddb.com/) and the people who share it there. The base game and DLC groups on Achievements pages come from [Steam Hunters](https://steamhunters.com/).
@@ -447,8 +447,8 @@ Steam Enhanced uses the [MIT License](LICENSE). Each bundled component has its o
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.png">
-    <img src="assets/logo.png" alt="" width="40">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/logo-light.png">
+    <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/logo.png" alt="" width="40">
   </picture><br>
   Made by <b>NVHT</b><br>
   <sub>Steam and the Steam logo are trademarks of Valve Corporation. Steam Enhanced is an independent project with no affiliation with or endorsement from Valve.</sub>

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="" width="56"><br>
+  <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/logo.png" alt="" width="56"><br>
   <b>Steam Enhanced</b> · Changelog
 </p>
 
