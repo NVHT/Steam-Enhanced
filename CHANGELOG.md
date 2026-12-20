@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.1**](#v1-9-1) | Dec 20, 2026 | A Banner profile, the new Market, game art with a blurred desktop, a lighter Library |
 | [**1.9.0**](#v1-9-0) | Dec 18, 2026 | Rename games, choose their artwork and open the Library under a constellation |
 | [**1.8.8**](#v1-8-8) | Dec 17, 2026 | Steam's latest client followed, the theme's look back everywhere |
 | [**1.8.7**](#v1-8-7) | Dec 16, 2026 | New colour presets and a Play colour, the hub on Workshop pages, a drawing for every Steam toast |
@@ -75,11 +76,44 @@
 
 <br>
 
+<a name="v1-9-1"></a>
+
+## 1.9.1 · Dec 20, 2026
+
+> Profiles open under their background as a full cover, and Steam's new Market, the inventory, trades and Workshop share one look. Game art can fill the main window while other windows blur your desktop.
+
+**Community**
+- **Profile page**: the new Banner layout puts the background over wider showcases, with each game's achievement rarity beside its progress. It is the default; Classic keeps Steam's own layout (Theme settings › Web pages).
+- **Market**: Steam's new Market takes the theme's look, from its home page and search to its listings and dialogs.
+- **Inventory, trades and groups**: redesigned with the same cards and fields, and larger item tiles get sharper pictures.
+- **Workshop, media and broadcasts**: the Workshop's home, the screenshot and video lists and the broadcast pages are redesigned too.
+
+**Store**
+- **Hardware**: Valve's hardware pages, Remote Play and Friend Activity are in the theme's look.
+- **Sales**: a trailer on a sale page opens in the theme's player.
+
+**Client**
+- **Window backdrop**: Game art + Desktop shows game art in the main window and the blurred desktop in the others. Backdrop colours matches the accent and panels to the art, and web pages can have a Solid background.
+- **Overlay bar**: it starts with the logo, the time and your session. If you never changed the setting, Play time and Last two weeks are now off: turn them on under In the bar.
+
+**Plugins**
+- **Augmented Steam 6** and all five **Achievement Manager** designs are supported.
+
+**Fixes and polish**
+- **Non-Steam games**: the note on their page is a compact card, without an empty strip below it.
+- **Translations**: the new words are in every language, and Ukrainian counts keep their number.
+
+**Under the hood**
+- **Library**: Home, collections, Downloads, friends and the game page only redraw the rows and cards that changed.
+- **Pictures**: one stuck on a slow Steam server is tried from another.
+
+<br>
+
 <a name="v1-9-0"></a>
 
-## 1.9.0 · Dec 18, 2026
-
-> Give a game your own title, decide where it belongs in A–Z and try new artwork on its page. From sign-in to the Library, stars trace the Steam Enhanced mark.
+<details>
+<summary><b>1.9.0</b> · Dec 18, 2026 · Give a game your own title, decide where it belongs in A–Z and try new artwork on its page. From sign-in to the Library, stars trace the Steam Enhanced mark.</summary>
+<br>
 
 **Library**
 - **Rename** opens from a game's right-click menu. Set a display name and a separate Sort as name, and see which games will sit either side of it. Your edits stay on this PC.
@@ -94,6 +128,8 @@
 **Under the hood**
 - **Startup** begins loading the Library's styles while the scripts arrive. If Home is already on screen, the theme checks it again once the styles are in place.
 - **Vite** bundles the scripts and styles each window uses together, so Steam can load them in fewer requests.
+
+</details>
 
 <br>
 
