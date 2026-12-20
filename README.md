@@ -5,8 +5,8 @@
 <h1 align="center">Steam Enhanced</h1>
 
 <p align="center">
-  <b>The Steam you always wanted.</b><br>
-  <sub>A redesign of the whole Steam desktop client and Steam's web pages, built for Millennium.</sub>
+  <b>Open Steam to your games.</b><br>
+  A Millennium theme for the Steam desktop client, the in-game overlay and Steam’s web pages.
 </p>
 
 <p align="center">
@@ -18,9 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="#new">New</a>
-  ·
-  <a href="#install">Install</a>
+  <a href="#install"><b>Install</b></a>
   ·
   <a href="#your-games">Your games</a>
   ·
@@ -39,56 +37,29 @@
 
 <br>
 
-Steam grew one feature at a time, and it shows. Steam Enhanced redraws it as one application, built around the reason you open it: your games.
+<p align="center">Pick up where you left off, see what your friends are playing or find the next game in your collection.</p>
 
 <table>
+  <tr>
+    <td colspan="3">
+      <img src="assets/overview.gif" width="100%" alt="Library Home switches from The Witcher 3 to Cyberpunk 2077, opens the Cyberpunk game page and theme colours, then returns through The Witcher 3’s achievements.">
+    </td>
+  </tr>
   <tr>
     <td width="33%" valign="top">
       <b>Your games first</b><br>
-      <sub>Steam opens on a Home of your own games, not a storefront. Every cover, page and download says what's ready to play.</sub>
+      <sub>Choose what appears on Home. Launch a game from its cover or check how long an update has left.</sub>
     </td>
     <td width="33%" valign="top">
       <b>One design, every window</b><br>
-      <sub>The client, the in-game overlay, toasts, Steam's Settings, the Store and Community share the same cards, menus, type and colours.</sub>
+      <sub>The Library, overlay, notifications and Store share the same colours, typography and controls.</sub>
     </td>
     <td width="33%" valign="top">
-      <b>Steam underneath</b><br>
-      <sub>Your library, data and settings stay as they are. Any part can go back to Steam's own look, and Steam is one theme switch away.</sub>
+      <b>Keep what you like</b><br>
+      <sub>Keep Steam’s original layout for selected features or switch themes at any time. Your games and settings stay in place.</sub>
     </td>
   </tr>
 </table>
-
-<br>
-
-<a name="new"></a>
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-new-light.svg">
-  <img alt="New in 1.9.0" src="assets/readme/h-new.svg" width="100%">
-</picture>
-
-Your games under the names you'd give them, with the artwork you'd pick, and one sky from sign-in to the Library.
-
-<p align="center">
-  <img src="assets/splash.gif" alt="Constellation: stars trace the theme's mark over a greeting, then scatter as the Library opens" width="100%">
-</p>
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="assets/features/rename.gif" width="100%" alt="The game names window: a shorter name typed, then a Sort as name that moves the game down the A–Z"><br>
-      <h3>Rename</h3>
-      <sub>Right-click a game to give it your own title and its own place in A–Z, and see the games it will sit between. Your names stay on this PC. A setting drops ™, ® and © from every title.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="assets/features/artwork.gif" width="100%" alt="Artwork Browser: two heroes tried on a game's page, the second one applied"><br>
-      <h3>Artwork Browser</h3>
-      <sub>Covers, backgrounds, logos and icons from <a href="https://www.steamgriddb.com/">SteamGridDB</a>, tried on the game's own page before you apply one. It needs the <a href="#companion">companion plugin</a> and your own SteamGridDB key.</sub>
-    </td>
-  </tr>
-</table>
-
-**Constellation** replaces the Sparks and Splash startups. Everything else that changed is in the [changelog](CHANGELOG.md#v1-9-0).
 
 <br>
 
@@ -100,13 +71,15 @@ Your games under the names you'd give them, with the artwork you'd pick, and one
 </picture>
 
 > [!IMPORTANT]
-> **You need** the [Steam](https://store.steampowered.com/about/) desktop client on Windows or Linux and [Millennium](https://steambrew.app), with theme JavaScript on.
+> Install the [Steam desktop client](https://store.steampowered.com/about/) and [Millennium](https://steambrew.app) on **Windows or Linux**. Enable **theme JavaScript** in Millennium.
 
 1. In Steam, open **Steam → Millennium → Themes**.
-2. Click **Install a theme** and enter `YS6sUrY4QsH0IS5Hexgj` (the ID on its [Steam Homebrew page](https://steambrew.app/theme/YS6sUrY4QsH0IS5Hexgj)).
-3. Pick **Steam Enhanced** in the list.
+2. Select **Install a theme** and paste the [Steam Homebrew](https://steambrew.app/theme/YS6sUrY4QsH0IS5Hexgj) ID `YS6sUrY4QsH0IS5Hexgj`.
+3. Select **Steam Enhanced** from the list.
 
-Updates arrive through Millennium, and after one the theme shows what changed. Every version is in the [changelog](CHANGELOG.md). For blurred windows, the Artwork Browser and more, add the [companion plugin](#companion) on Windows.
+Millennium handles updates. Steam Enhanced shows what changed after each update. See the [changelog](CHANGELOG.md) for earlier versions.
+
+**Optional on Windows** · Add the [companion plugin](#companion) for the Artwork Browser, blurred windows and more.
 
 <br>
 
@@ -117,31 +90,31 @@ Updates arrive through Millennium, and after one the theme shows what changed. E
   <img alt="Your games" src="assets/readme/h-games.svg" width="100%">
 </picture>
 
-Steam starts on your games and keeps them in front: what you played last, what's ready, what's left to finish.
+See what’s ready to play, what’s still downloading and how close you are to your last achievement.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/features/home.gif" width="100%" alt="Library Home: the stage cycles through recent games over the board's panels"><br>
+      <img src="assets/features/home.gif" width="100%" alt="The Witcher 3 on the Home stage above customisable panels"><br>
       <h3>Library Home</h3>
-      <sub>A stage for your recent games, favourites, a collection or your newest additions, over their art, trailer or screenshots, and a board of panels you arrange below it: favourites, friends' activity and news. Prefer Steam's Home? It gets an Arrange mode and a picker per shelf.</sub>
+      Feature recent games, favourites, a collection or new additions against artwork, trailers or screenshots. Arrange panels for news, friends’ activity and favourites below. On Steam’s original Home, use <b>Arrange</b> to customise each shelf.
     </td>
     <td width="50%" valign="top">
-      <img src="assets/features/game.gif" width="100%" alt="A game page: the last achievements fill the bar and the gold Mastered banner arrives"><br>
+      <img src="assets/features/game.gif" width="100%" alt="Achievement progress and the gold Mastered banner in The Witcher 3"><br>
       <h3>Game pages</h3>
-      <sub>One band under the art: facts, HowLongToBeat, achievements in rarity tiers and the game's collections. Friends who play lead the side cards, a feed groups what they did with the game's news, and a finished game earns a gold <b>Mastered</b> banner. Each section can be turned off.</sub>
+      Check HowLongToBeat estimates, collections and achievement rarity just below the artwork. See who plays and catch up on friends’ activity alongside game news. Unlock every achievement to earn the gold <b>Mastered</b> banner. Hide individual sections as you like.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <img src="assets/features/library.gif" width="100%" alt="A collection: pointing at a cover lifts it, shows Play or Install and previews it in the header"><br>
+      <img src="assets/features/library.gif" width="100%" alt="Assassin’s Creed collection in Grid, Wide and List views"><br>
       <h3>Library and collections</h3>
-      <sub>Every cover says if its game is ready, not installed or updating, with a chip that plays or installs it. Collections in Grid, Wide and List views, under a header that previews the game you point at.</sub>
+      Browse collections in <b>Grid</b>, <b>Wide</b> or <b>List</b> view. Hover over a cover to preview the game in the header. Each cover shows whether the game is ready, updating or waiting to install. Play or install it directly from there.
     </td>
     <td valign="top">
-      <img src="assets/features/downloads.gif" width="100%" alt="Downloads: the active download over its art, live speeds and graph, and the queue"><br>
+      <img src="assets/features/downloads.gif" width="100%" alt="Ghost of Tsushima download progress, speed graph and queue"><br>
       <h3>Downloads</h3>
-      <sub>The active download up front over its game's art, with live network and disk speed, then the Up Next queue. A card from the rail shows it from any page.</sub>
+      Follow the active download against the game’s artwork. Check live network and disk speeds, then see what’s queued under <b>Up Next</b>. Open the download card from the navigation rail on any page.
     </td>
   </tr>
 </table>
@@ -155,24 +128,24 @@ Steam starts on your games and keeps them in front: what you played last, what's
   <img alt="While you play" src="assets/readme/h-play.svg" width="100%">
 </picture>
 
-In game, Steam stays out of the way until you call it, then gives you what you came for without leaving the game.
+Pin a guide, reply to a friend or check an achievement without leaving your game.
 
 <table>
   <tr>
     <td width="33%" valign="top">
-      <img src="assets/features/overlay.gif" width="100%" alt="The overlay: the bar at the foot of the game, Achievements and the Clock rising over it as cards"><br>
+      <img src="assets/features/overlay.gif" width="100%" alt="Steam overlay cards open over The Witcher 3"><br>
       <h3>In-game overlay</h3>
-      <sub>A bar with the game's logo, your session and play time, and Steam's tools as cards over the game: achievements to track, notes, guides, discussions, Workshop, DLC, screenshots and clips, friends, the controller layout and a clock with a timer. Pin one to keep it over your game.</sub>
+      Track achievements, take notes or start a timer alongside your session and total play time. Open guides, discussions, Workshop, DLC, captures, friends or controller layouts from the bar. Pin a card to keep it visible.
     </td>
     <td width="33%" valign="top">
-      <img src="assets/features/friends.gif" width="100%" alt="The Friends dock: a friend starts playing and moves into the game's group, then a chat opens"><br>
+      <img src="assets/features/friends.gif" width="100%" alt="The Friends dock beside Forza Horizon 5 opens a chat and folds into a rail"><br>
       <h3>Friends</h3>
-      <sub>Who's playing what, without opening a window: a dock of friends grouped by game, favourites first, that folds to a rail. Chats as bubbles, group chats beside it, a bar for calls, and a card for any friend you point at.</sub>
+      Find favourites first, then browse friends by game. Hover for a profile card, open a chat or manage a call from the dock. Collapse it to a narrow rail when you need more room.
     </td>
     <td width="33%" valign="top">
-      <img src="assets/features/toasts.gif" width="100%" alt="Toasts: an achievement in its rarity tier, the next toast queued behind it"><br>
+      <img src="assets/features/toasts.gif" width="100%" alt="Queued Subnautica capture and achievement notifications"><br>
       <h3>Toasts</h3>
-      <sub>Notifications that inform without interrupting, on the desktop and in game: one card for every kind, achievements in their rarity tier, a queue behind.</sub>
+      Notifications queue up on the desktop and in game. Each achievement card shows its rarity, so you can spot a rare unlock even when several notifications arrive together.
     </td>
   </tr>
 </table>
@@ -186,55 +159,74 @@ In game, Steam stays out of the way until you call it, then gives you what you c
   <img alt="All of Steam" src="assets/readme/h-everywhere.svg" width="100%">
 </picture>
 
-Not just the Library: every window Steam opens, from the sign-in screen to the checkout, in the same design.
+The same controls and colours follow you from sign-in to checkout.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/features/startup.gif" width="100%" alt="Startup: the network and sign-in steps under the constellation, then your greeting"><br>
-      <h3>Startup</h3>
-      <sub>One start, from signing in to the Library: Constellation greets you under the stars, Quiet fades in, or keep Steam's own.</sub>
+      <img src="assets/features/command-center.gif" width="100%" alt="Command Center shows game settings, then finds two Forza games and their collection. Enter opens Forza Horizon 5."><br>
+      <h3>Command Center</h3>
+      Press <kbd>Ctrl</kbd>+<kbd>K</kbd> to find games, friends, collections and settings.<br><br><kbd>Enter</kbd> opens the selected result.<br><kbd>Ctrl</kbd>+<kbd>Enter</kbd> plays or installs a game.
     </td>
     <td width="50%" valign="top">
-      <img src="assets/features/settings.gif" width="100%" alt="Steam Settings: picking an FPS counter corner lights it up in the page's preview"><br>
+      <img src="assets/features/settings.gif" width="100%" alt="The performance monitor moves across the Ghost of Tsushima preview as the FPS graph is enabled"><br>
       <h3>Steam Settings</h3>
-      <sub>Every page opens with a card that shows what its settings do: the overlay as it will look, Steam Guard as a phone, your controllers as connected. Game Properties and the dialogs carry the game's art.</sub>
+      Preview the overlay as you adjust it, see Steam Guard on a phone or check which controllers are connected. Game Properties and related dialogs use the game’s artwork.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <img src="assets/web-loop.gif" width="100%" alt="The Witcher 3 in the Store, its Community Hub and Steam Support"><br>
+      <h3>Steam on the web</h3>
+      The Store, Community, Support and checkout use the full window, with the same search, menus and typography as the desktop client.
     </td>
   </tr>
 </table>
 
-<p align="center">
-  <img src="assets/web-loop.gif" alt="The Store, Community and Support pages in the theme" width="100%">
-</p>
-
-The redesign carries on past the client. Store, Community, Support and Checkout pages use the whole window and the client's cards, dropdowns, type and search, so browsing, buying and chatting feel like one product.
-
 <details>
-<summary><b>Store, Community &amp; Support</b> &nbsp;<sub>page by page</sub></summary>
+<summary><b>Explore the web pages</b></summary>
 <br>
 
-- **Store:** a full-width hero with game tabs, ranked lists beside a spotlight, and game pages with a title card over the art, the trailer as a card and About This Game as a reading view; package and bundle pages read the same way.
-- **Browse and search:** New &amp; Upcoming, Charts, Labs, DLC, Next Fest and sale pages; search results as cards with dates, reviews and prices in aligned columns.
-- **Wishlist, cart and checkout:** a filter column from your top tags, then one cart and checkout flow, the payment step included, with the total always in view.
-- **Account:** one settings page with a sidebar, from purchase history to Family View; agreements as documents with a table of contents.
-- **Community:** profiles as cards over their own background, the Activity feed, Hubs with a news reader and Guides, Discussions, the inventory and the Market.
-- **Support:** every help.steampowered.com page, from the help wizard to refunds.
+| Page | Highlights |
+| --- | --- |
+| **Store** | Featured games, ranked lists and trailers, plus a reading view for About This Game on game pages |
+| **Browse and search** | Aligned dates, reviews and prices across search results, plus layouts for Charts, Labs, DLC, Next Fest, sales and New & Upcoming |
+| **Wishlist and checkout** | Wishlist filters based on your top tags and a visible order total through payment |
+| **Account** | Sidebar navigation from purchase history to Family View, plus a table of contents for agreements |
+| **Community** | Profile backgrounds, Activity, Hub news, guides, discussions, inventory and the Market |
+| **Support** | The full help flow, from the first question to a refund request |
 
 </details>
 
 <details>
-<summary><b>The rest of the client</b> &nbsp;<sub>navigation, menus, dialogs, shortcuts</sub></summary>
+<summary><b>Navigation, menus and windows</b></summary>
 <br>
 
-- **Navigation rail:** Store, Library, Community and Profile, each a page or, with a right-click, a menu of its pages; your recent games in the middle if you like; notifications, announcements, downloads and settings at the foot, above your avatar and Steam Wallet.
-- **Title bar:** a search that finds games, friends, pages, settings and actions, the Library's filters, the Home switch, Friends &amp; Chat, and an account menu that says what each row does.
-- **Menus:** one design for all of them. A game's right-click menu has no submenus: Play, Favorite, Files, Hide and Uninstall in a bar, Rename, and a searchable Collections list.
-- **Windows:** the game's art behind the page, or your desktop through Acrylic or Mica glass on Windows.
-- **Tray:** your status, the active download, recent games and Steam's pages as tiles.
-- **Dialogs:** install, uninstall, backup, activation, collections, group settings and a friend's nickname, rebuilt around the game's art or the friend's picture.
-- **About Steam and System Information:** build details that copy on click, specification tiles with a filter, and addresses and hardware IDs blurred until selected.
-- **Millennium:** its settings, plugins and Library Manager in the same design.
-- **Keyboard shortcuts:** <kbd>Ctrl</kbd>+<kbd>`</kbd> Steam Settings, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> Theme settings, <kbd>Ctrl</kbd>+<kbd>1</kbd> Millennium, <kbd>Ctrl</kbd>+<kbd>R</kbd> Reload UI, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> Restart Steam (it asks first).
+| Area | Highlights |
+| --- | --- |
+| **Navigation rail** | Right-click Store, Library, Community or Profile for quick links. Add recent games and reach notifications, announcements, downloads and settings above your avatar. |
+| **Title bar** | Search games, friends, pages, settings and actions. Access Library filters, Home, Friends & Chat and your account. |
+| **Game menus** | Right-click to play, favourite, browse files, hide, uninstall or rename a game. Search collections from the same menu. |
+| **Windows** | Use game artwork as a backdrop or show your desktop through Acrylic or Mica on Windows. |
+| **System tray** | Check your status and active download, then open recent games or Steam pages. |
+| **Dialogs** | Game artwork and profile pictures identify installs, backups, activations, collections, group settings and nicknames. |
+| **About Steam and System Information** | Copy build details and filter specifications. Addresses and hardware IDs stay blurred until selected. |
+| **Millennium** | Browse settings, plugins and Library Manager in the same design. |
+
+</details>
+
+<details>
+<summary><b>Keyboard shortcuts</b></summary>
+<br>
+
+| Shortcut | Action |
+| --- | --- |
+| <kbd>Ctrl</kbd>+<kbd>K</kbd> | Open Command Center |
+| <kbd>Ctrl</kbd>+<kbd>`</kbd> | Open Steam Settings |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> | Open Theme settings |
+| <kbd>Ctrl</kbd>+<kbd>1</kbd> | Open Millennium |
+| <kbd>Ctrl</kbd>+<kbd>R</kbd> | Reload the interface |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> | Restart Steam after confirmation |
 
 </details>
 
@@ -247,30 +239,32 @@ The redesign carries on past the client. Store, Community, Support and Checkout 
   <img alt="Make it yours" src="assets/readme/h-make-it-yours.svg" width="100%">
 </picture>
 
-Open **Theme settings** from the rail's Settings menu, the Steam menu or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd>. Changes apply at once, in every window and web page; each tab has a search and a reset.
+Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> to open **Theme settings**, or use the Steam menu or the Settings menu on the navigation rail.
+
+Changes apply immediately across windows and web pages. Each tab has its own search and reset controls.
 
 <p align="center">
-  <img src="assets/settings-loop.gif" alt="Theme settings: a colour preset, the corners and the Play bar picked, the game page beside it changing at once" width="100%">
+  <img src="assets/settings-loop.gif" alt="Colour, corner and Play bar changes appear immediately on The Witcher 3 game page" width="100%">
 </p>
 
 <details>
-<summary><b>Every tab</b> &nbsp;<sub>what you can change</sub></summary>
+<summary><b>Settings by tab</b></summary>
 <br>
 
 | Tab | What you can change |
 | --- | --- |
-| **Appearance** | 26 colour presets or your own, the Play button's colour, the game's colours on its page, any installed font, corners, glass, contrast, motion, the game's art or your desktop behind the window (Acrylic or Mica on Windows), menus, games in the tray |
-| **Navigation** | The rail's buttons, labels and recent games, what the search looks through, what a click opens, menus on hover, your name or wallet under the avatar, shortcuts |
-| **Startup** | The startup style, whether it waits for the Library, one loading spinner for everything |
-| **Home** | The stage or Steam's Home; which games it features, how they cycle, what's behind them; the board's panels |
-| **Library** | Cover chips and badges, the play bar and Play button, game page sections and side cards, rarity tiers and achievement groups, A–Z by title, trademark signs, the logo's place, the Downloads page |
-| **Collections** | A collection's header, how it scrolls and the art in it |
-| **Friends** | The dock at startup, where chats open, offline friends, friend cards, profile backgrounds |
-| **Toasts** | The theme's toasts or Steam's, where they sit and how long they stay |
-| **Overlay** | The theme's overlay or Steam's, and how dark its backdrop is |
-| **Web pages** | Which sites the theme restyles, and how wide their pages run |
-| **Millennium** | Where Millennium's settings and Library Manager open: a window, over the client or as a page |
-| **Developer** | Steam's developer mode, and a debug mode that logs what the theme would skip quietly, for a bug report |
+| **Appearance** | 26 colour presets, custom palettes, Play button and game colours, fonts, corners, glass, contrast, motion, backdrops, menus and tray games |
+| **Navigation** | Rail buttons, labels, recent games, search scope, click and hover actions, avatar labels, wallet and shortcuts |
+| **Startup** | Startup style, Library loading and the shared spinner |
+| **Home** | Home layout, featured games, rotation, backgrounds and panels |
+| **Library** | Cover badges, Play bar and button, game page sections, side cards, achievement rarity and groups, sorting, trademark symbols, logo position and Downloads |
+| **Collections** | Header layout, scrolling and artwork |
+| **Friends** | Dock visibility at startup, chat placement, offline friends, profile cards and backgrounds |
+| **Toasts** | Notification style, position and duration |
+| **Overlay** | Overlay layout and backdrop darkness |
+| **Web pages** | Sites to style and page width |
+| **Millennium** | Settings and Library Manager placement in a window, over the client or on a separate page |
+| **Developer** | Steam developer mode and debug logging for bug reports |
 
 </details>
 
@@ -278,11 +272,11 @@ Open **Theme settings** from the rail's Settings menu, the Steam menu or <kbd>Ct
 <summary><b>Advanced</b> &nbsp;<sub><code>core/tokens.css</code></sub></summary>
 <br>
 
-Every colour, radius, shadow and timing is a token on `:root` in **`core/tokens.css`**. Edits apply after a Steam restart, and a theme update writes over them. Two go further than their settings:
+You can edit colours, corner radii, shadows and timings under `:root` in `core/tokens.css`. Restart Steam to apply your edits. **Theme updates overwrite custom edits**, so keep a separate copy of your changes.
 
 | Token | Default | Range |
 | --- | --- | --- |
-| `--se-overlay-dim` | `1.2` | `0.4`–`1.4`. Edges are black from 1; the game is fully hidden at 1.4. |
+| `--se-overlay-dim` | `1.2` | `0.4`–`1.4`. The edges turn black at `1`. At `1.4`, the backdrop hides the game completely. |
 | `--se-col-w` | `clamp(280px, 210px + 5.46875vw, 420px)` | The width of the game list and Friends dock. Any CSS length. |
 
 </details>
@@ -296,26 +290,48 @@ Every colour, radius, shadow and timing is a token on `:root` in **`core/tokens.
   <img alt="Companion plugin" src="assets/readme/h-companion.svg" width="100%">
 </picture>
 
-**[Steam Enhanced Companion](https://github.com/NVHT/Steam-Enhanced-Companion)** is a Millennium plugin for what a theme can't do alone. It's optional, for Windows, and everything it adds shows up inside the theme.
+**[Steam Enhanced Companion](https://github.com/NVHT/Steam-Enhanced-Companion)** is an optional Millennium plugin for **Windows**. Its features appear directly in Steam Enhanced.
 
-| What it adds | Where to find it | Without it |
-| --- | --- | --- |
-| **Artwork Browser** | The picture button beside a game's controls | Not available |
-| **Blurred windows** | **Theme settings → Appearance → Window backdrop → Desktop** | Windows stay solid |
-| **Guides and Discussions** | Their buttons in the overlay's bar | They open in Steam's own windows |
-| **Achievement groups** | **Theme settings → Library → Group achievements → Game and DLC** | Groups follow Steam's own sets |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/features/artwork.gif" width="100%" alt="The Artwork Browser previews two Witcher 3 backgrounds and applies the campfire scene.">
+      <h3>Artwork Browser</h3>
+      Select the picture button beside a game’s controls to preview artwork on its Library page. Choose <b>Apply</b> to keep it or <b>Put back</b> to restore the original. This feature requires the companion.
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/features/blur.gif" width="100%" alt="A solid settings window switches to Acrylic blur, then to a wallpaper tint with Mica.">
+      <h3>Blurred windows</h3>
+      Open <b>Theme settings → Appearance → Window backdrop → Desktop</b>. Acrylic blurs what’s behind Steam. Mica uses your wallpaper on Windows 11. Without the companion, windows stay solid.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/features/guides.gif" width="100%" alt="A player opens a Skellige guide, jumps to Kaer Trolde and switches to Discussions in the overlay.">
+      <h3>Guides and Discussions</h3>
+      Select <b>Guides</b> or <b>Discussions</b> on the overlay bar to read a walkthrough or browse topics over your game. Without the companion, Steam opens them in separate windows.
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/features/groups.gif" width="100%" alt="The Witcher 3 achievements split into the base game, Hearts of Stone and Blood and Wine, each with its own progress bar.">
+      <h3>Achievement groups</h3>
+      Choose <b>Theme settings → Library → Group achievements → Game and DLC</b> to track the base game and each expansion separately. Without the companion, groups follow Steam’s own sets.
+    </td>
+  </tr>
+</table>
 
-Get it from its [latest release](https://github.com/NVHT/Steam-Enhanced-Companion/releases/latest); its [README](https://github.com/NVHT/Steam-Enhanced-Companion#install) has the steps. The Artwork Browser needs companion 1.2.0.
+[Download the latest release](https://github.com/NVHT/Steam-Enhanced-Companion/releases/latest) · [Installation guide](https://github.com/NVHT/Steam-Enhanced-Companion#install)
+
+The **Artwork Browser** requires Companion **1.2.0** or later.
 
 <details>
-<summary><b>Setting up the Artwork Browser</b> &nbsp;<sub>your key, and where artwork is saved</sub></summary>
+<summary><b>Set up the Artwork Browser</b></summary>
 <br>
 
 1. Open a game in your Library and select **Artwork Browser** beside its controls.
-2. The first time, get your [SteamGridDB API key](https://www.steamgriddb.com/profile/preferences/api), paste it and select **Save**. It stays on this PC, separately for each Steam account.
-3. Pick a picture to try it on the page, then **Apply** to keep it or **Put back** to drop it.
+2. Paste your [SteamGridDB API key](https://www.steamgriddb.com/profile/preferences/api) and select **Save**. The plugin stores the key locally for each Steam account.
+3. Choose an image to preview it on the page. Select **Apply** to keep it or **Put back** to restore the previous artwork.
 
-Icons and animated WebP artwork are saved on your PC, in `Steam/userdata/<account ID>/config/grid/`, so they show offline too.
+Icons and animated WebP artwork remain available offline in `Steam/userdata/<account ID>/config/grid/`.
 
 </details>
 
@@ -328,7 +344,7 @@ Icons and animated WebP artwork are saved on your PC, in `Steam/userdata/<accoun
   <img alt="Works with" src="assets/readme/h-works-with.svg" width="100%">
 </picture>
 
-These Millennium plugins work with Steam Enhanced and take on its look.
+Steam Enhanced also styles these compatible Millennium plugins.
 
 | Plugin | What it adds | Where |
 | --- | --- | --- |
@@ -356,15 +372,22 @@ These Millennium plugins work with Steam Enhanced and take on its look.
 <summary><b>Can I keep part of Steam as it is?</b></summary>
 <br>
 
-Yes. In Theme settings: **Home** → Steam's, **Restyle toasts** → Off, **Restyle the overlay** → Off, and under **Web pages** the pages to leave alone switched off. To go back to Steam entirely, pick another theme in **Steam → Millennium → Themes**; nothing of yours is changed.
+Yes. Open **Theme settings** and choose which parts to keep.
+
+- **Home** — Select Steam’s original Home.
+- **Toasts** — Turn off **Restyle toasts**.
+- **Overlay** — Turn off **Restyle the overlay**.
+- **Web pages** — Disable styling for individual sites.
+
+To switch themes entirely, open **Steam → Millennium → Themes**.
 
 </details>
 
 <details>
-<summary><b>The overlay still looks like Steam's</b></summary>
+<summary><b>Why do I still see Steam’s original overlay?</b></summary>
 <br>
 
-The bar needs room: on a game window under 1240 px wide, the overlay keeps Steam's own layout, with only its backdrop themed.
+When the game window is narrower than **1,240 px**, the overlay bar won’t fit. Steam keeps its original layout and the theme styles only the backdrop.
 
 </details>
 
@@ -372,23 +395,30 @@ The bar needs room: on a game window under 1240 px wide, the overlay keeps Steam
 <summary><b>Why did the game list or Friends dock fold away?</b></summary>
 <br>
 
-Both follow the window, not the screen: under 1400 px wide the dock folds to its rail, under 1000 px the game list hides. Either can still be opened by hand, and stays open.
+Both respond to the width of the Steam window.
+
+- Below **1,400 px**, the Friends dock collapses to a rail.
+- Below **1,000 px**, the game list hides.
+
+You can reopen either panel manually. It will stay open.
 
 </details>
 
 <details>
-<summary><b>Menus have a black border</b></summary>
+<summary><b>How do I remove black borders around menus?</b></summary>
 <br>
 
-Menus that open in a window of their own need a see-through window behind them, which some setups, Linux most of all, don't draw. **Appearance → Menu windows → Solid** gives them a solid window, without the shadow; it is the default everywhere but Windows.
+Set **Appearance → Menu windows → Solid**. This removes the shadow and avoids black borders on systems that have trouble displaying transparent windows. Solid is the default outside Windows.
 
 </details>
 
 <details>
-<summary><b>Something looks wrong</b></summary>
+<summary><b>How do I report a display issue?</b></summary>
 <br>
 
-Steam updates its client often, and a part of it can slip out of the theme until the next update. Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to reload the UI; if it stays, turn on **Developer → Debug mode**, reproduce it and [open an issue](https://github.com/NVHT/Steam-Enhanced/issues) with a screenshot, the debug report and your Steam and Millennium versions.
+1. Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to reload the interface.
+2. If the issue persists, enable **Developer → Debug mode** and reproduce it.
+3. [Open an issue](https://github.com/NVHT/Steam-Enhanced/issues) with a screenshot, the debug report and your Steam and Millennium versions.
 
 </details>
 
@@ -403,7 +433,7 @@ Steam updates its client often, and a part of it can slip out of the theme until
 
 Artwork in the Artwork Browser comes from [SteamGridDB](https://www.steamgriddb.com/) and the people who share it there. The base game and DLC groups on Achievements pages come from [Steam Hunters](https://steamhunters.com/).
 
-Steam Enhanced is released under the [MIT License](LICENSE). It bundles these third-party parts, each under its own license, kept beside the files it covers:
+Steam Enhanced uses the [MIT License](LICENSE). Each bundled component has its own license alongside its files.
 
 | Component | Used for | License |
 | --- | --- | --- |
@@ -421,5 +451,5 @@ Steam Enhanced is released under the [MIT License](LICENSE). It bundles these th
     <img src="assets/logo.png" alt="" width="40">
   </picture><br>
   Made by <b>NVHT</b><br>
-  <sub>Steam and the Steam logo are trademarks of Valve Corporation; Steam Enhanced is an independent project, not affiliated with or endorsed by Valve.</sub>
+  <sub>Steam and the Steam logo are trademarks of Valve Corporation. Steam Enhanced is an independent project with no affiliation with or endorsement from Valve.</sub>
 </p>
