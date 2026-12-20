@@ -1,0 +1,7 @@
+html.se-community-hub .apphub_OtherSiteInfo > a.itad_ico,
+html.se-community-hub .apphub_OtherSiteInfo > a.steamdb_ico,
+html.se-community-hub .apphub_OtherSiteInfo > button[class*="svelte-"]{display:inline-flex;align-items:center;justify-content:center;gap:var(--se-btn-gap);box-sizing:border-box;height:var(--se-btn-h);padding:var(--se-btn-pad);border-radius:var(--se-radius-control);background:var(--se-btn-bg);box-shadow:var(--se-btn-edge);color:var(--se-btn-color);font:var(--se-btn-font);text-decoration:none;white-space:nowrap;transition:background-color var(--se-dur),color var(--se-dur)}html.se-community-hub .apphub_OtherSiteInfo > a.itad_ico:hover,
+html.se-community-hub .apphub_OtherSiteInfo > a.steamdb_ico:hover,
+html.se-community-hub .apphub_OtherSiteInfo > button[class*="svelte-"]:hover{background:var(--se-btn-bg-hover);color:var(--se-btn-color-hover)}html.se-community-hub .apphub_OtherSiteInfo > a.itad_ico > span,
+html.se-community-hub .apphub_OtherSiteInfo > button[class*="svelte-"] > span{display:contents}html.se-community-hub .apphub_OtherSiteInfo > button[class*="svelte-"] img{margin:0}html.se-community-hub .apphub_OtherSiteInfo > a.itad_ico .ico16,
+html.se-community-hub .apphub_OtherSiteInfo > a.steamdb_ico .ico16{flex:none;margin:0;filter:brightness(0) invert(1)}
