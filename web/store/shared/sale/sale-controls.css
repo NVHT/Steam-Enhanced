@@ -1,58 +1,18 @@
 html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs-,
-html.se-store-news:not(#se-none) .EventTileCarouselCtn .Udbg33O1Kjs-{height:28px;margin:var(--se-space-3) var(--se-space-2) 0}
-
-/* !important: inset can come inline from Steam's markup or scripts */html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs- .IxjyotVSZiA-,
-html.se-store-news:not(#se-none) .EventTileCarouselCtn .Udbg33O1Kjs- .IxjyotVSZiA-{inset:12px 0!important;height:4px;border-radius:var(--se-radius-control);background:var(--se-white-07)}
-
-/* !important: another rule in this file sets background with !important; bottom, top can come
-   inline from Steam's markup or scripts */html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs- .cD9zjaueru0-,
-html.se-store-news:not(#se-none) .EventTileCarouselCtn .Udbg33O1Kjs- .cD9zjaueru0-{top:12px!important;bottom:auto!important;height:4px;border-radius:var(--se-radius-control);background:var(--se-white-32)!important;transition:background-color var(--se-dur)}
-
-/* !important: another rule in this file sets background with !important */html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs-:hover .cD9zjaueru0-,
+html.se-store-news:not(#se-none) .EventTileCarouselCtn .Udbg33O1Kjs-{height:28px;margin:var(--se-space-3) var(--se-space-2) 0}html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs- .IxjyotVSZiA-,
+html.se-store-news:not(#se-none) .EventTileCarouselCtn .Udbg33O1Kjs- .IxjyotVSZiA-{inset:12px 0!important;height:4px;border-radius:var(--se-radius-control);background:var(--se-white-07)}html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs- .cD9zjaueru0-,
+html.se-store-news:not(#se-none) .EventTileCarouselCtn .Udbg33O1Kjs- .cD9zjaueru0-{top:12px!important;bottom:auto!important;height:4px;border-radius:var(--se-radius-control);background:var(--se-white-32)!important;transition:background-color var(--se-dur)}html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs-:hover .cD9zjaueru0-,
 html.se-store-news:not(#se-none) .EventTileCarouselCtn .Udbg33O1Kjs-:hover .cD9zjaueru0-{background:var(--se-white-55)!important}html.se-store:not(#se-none) .SaleOuterContainer .Udbg33O1Kjs- .-LFP33ltPBY-,
-html.se-store-news:not(#se-none) .EventTileCarouselCtn .Udbg33O1Kjs- .-LFP33ltPBY-{background:none;border:0;cursor:pointer}html.se-store:not(#se-none) .SaleOuterContainer .social_share ._5uN-ZG0AdmQ-{display:flex;flex-wrap:wrap;align-items:center;gap:var(--se-space-3) var(--se-space-4)}html.se-store:not(#se-none) .SaleOuterContainer .social_share .mlr-XtYml6w-{margin:0}
-
-/* !important: the theme's shared rules (web/store/shared/ui.css) set color, padding with !important */html.se-store:not(#se-none) .SaleOuterContainer .SocialShareButton{gap:var(--se-space-2);height:var(--se-ctl);padding:0 var(--se-space-4) 0 var(--se-space-4)!important;color:var(--se-text)!important;transition:background-color var(--se-dur)}
-
-/* !important: height, margin, width can come inline from Steam's markup or scripts */html.se-store:not(#se-none) .SaleOuterContainer .SocialShareButton .SocialShareIcon{width:14px!important;height:14px!important;margin:0!important;fill:currentColor}
-/* !important: the theme's shared rules (web/store/awards/archive.css, web/store/nextfest/page.css) set
-   box-shadow, padding with !important; display, inset, margin, max-width, position, transform,
-   width can come inline from Steam's markup or scripts */html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionCtn.footer_default_social_share{display:flex!important;flex-flow:row wrap;direction:ltr;align-items:center;justify-content:center;gap:var(--se-space-3) var(--se-space-4);position:static!important;inset:auto!important;box-sizing:border-box;width:100%!important;max-width:100%!important;margin:var(--se-space-6) auto 4rem!important;padding:0!important;float:none;transform:none!important;background:none;box-shadow:none!important;text-align:center}
-
-/* !important: margin, min-width, position, transform, width can come inline from Steam's markup or
-   scripts */html.se-store:not(#se-none) .SaleOuterContainer .footer_default_social_share > *{position:static!important;flex:none;order:0;width:auto!important;min-width:0!important;margin:0!important;float:none;transform:none!important}
-
-/* !important: display can come inline from Steam's markup or scripts */html.se-store:not(#se-none) .SaleOuterContainer .footer_default_social_share > :empty{display:none!important}
-/* !important: padding can come inline from Steam's markup or scripts */html.se-store:not(#se-none) .SaleOuterContainer .footer_default_social_share > :first-child{padding:0!important;color:var(--se-text-muted);font-size:var(--se-fs-md);font-weight:600;letter-spacing:0;line-height:1.2;text-align:center;text-transform:none;text-shadow:none}
-/* !important: left, margin, max-width, padding, position, right, top, transform, translate, width,
-   z-index can come inline from Steam's markup or scripts */html.se-store:not(#se-none) .i8Nz35tfmTA-,
-html.se-store:not(#se-none) .AcHzmR1IR4s-{position:sticky!important;top:calc(max(var(--store-menu-floating-height,0px),var(--se-nav-h,46px) + var(--se-nav-gap,0px) + 12px) + 12px)!important;left:auto!important;right:auto!important;z-index:150!important;box-sizing:border-box;width:var(--se-page-width)!important;max-width:100%!important;margin:0 auto var(--se-space-5)!important;padding:0!important;transform:none!important;translate:none!important;border-radius:0;background:none;backdrop-filter:none}
-
-/* !important: display, margin, padding, width can come inline from Steam's markup or scripts */html.se-store:not(#se-none) .i8Nz35tfmTA- .nVdaSJgIKUI-,
-html.se-store:not(#se-none) .AcHzmR1IR4s- .o8J4U4-0GSY-{display:flex!important;justify-content:safe center;width:100%!important;margin:0!important;padding:0!important;scrollbar-width:none}
-
-/* !important: display, margin, max-width, padding, width can come inline from Steam's markup or
-   scripts */html.se-store:not(#se-none) .i8Nz35tfmTA- .N0K1kaLyXQ0-,
-html.se-store:not(#se-none) .AcHzmR1IR4s- .HuTGLn5ZtYo-{flex:none;width:max-content!important;max-width:100%!important;display:flex!important;align-items:center;gap:var(--se-space-1);margin:0 auto!important;padding:var(--se-space-1)!important;border-radius:var(--se-radius-control);background:var(--se-panel-bg);backdrop-filter:var(--se-blur-panel);box-shadow:var(--se-elevation-2)}
-/* !important: margin can come inline from Steam's markup or scripts */html.se-store:not(#se-none) .i8Nz35tfmTA- .N0K1kaLyXQ0- > *,
-html.se-store:not(#se-none) .AcHzmR1IR4s- .HuTGLn5ZtYo- > *{flex:none;margin:0!important}
-
-/* !important: padding can come inline from Steam's markup or scripts */html.se-store:not(#se-none) .i8Nz35tfmTA- .N0K1kaLyXQ0- > :not(.lCddIzY8s9c-),
-html.se-store:not(#se-none) .AcHzmR1IR4s- .HuTGLn5ZtYo- > :not(.mjvoyO5dJhY-){padding:0!important}
-
-/* !important: another rule in this file sets color, display, font-weight with !important; height,
-   margin, min-width, padding, width can come inline from Steam's markup or scripts */html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-,
-html.se-store:not(#se-none) .AcHzmR1IR4s- .mjvoyO5dJhY-{box-sizing:border-box;display:inline-flex!important;align-items:center;flex:none;width:auto!important;min-width:0!important;height:var(--se-ctl)!important;margin:0!important;padding:0 var(--se-space-4)!important;border-radius:var(--se-radius-control);color:var(--se-text-dim)!important;font-size:var(--se-fs-base);font-weight:600!important;letter-spacing:0;text-transform:none;white-space:nowrap;cursor:pointer;transition:background-color var(--se-dur),color var(--se-dur)}
-/* !important: another rule in this file sets display with !important */html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-::after,
-html.se-store:not(#se-none) .AcHzmR1IR4s- .mjvoyO5dJhY-::after{display:none!important}
-
-/* !important: another rule in this file sets color with !important */html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-:not(.f1tg24vfjWA-):hover,
-html.se-store:not(#se-none) .AcHzmR1IR4s- .mjvoyO5dJhY-:not(.NlLylsVWbrQ-):hover{background:var(--se-hover);--se-text-faint:var(--se-text-muted);--se-label-color:var(--se-text-muted);--se-offline:var(--se-text-muted);color:var(--se-text)!important}
-/* !important: another rule in this file sets color, font-weight with !important */html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-.f1tg24vfjWA-,
-html.se-store:not(#se-none) .AcHzmR1IR4s- .mjvoyO5dJhY-.NlLylsVWbrQ-{background:var(--se-accent);box-shadow:none;color:var(--se-on-accent)!important;font-weight:700!important}
-/* !important: Steam's own rules (game_mob.css, shared_gamepad.css, styles_parental.css) set
-   display at equal or higher weight; the theme's shared rules (web/store/account/funds/page.css,
-   web/store/account/page.css, web/store/account/parental/page.css) set display with !important */html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- > a,
+html.se-store-news:not(#se-none) .EventTileCarouselCtn .Udbg33O1Kjs- .-LFP33ltPBY-{background:none;border:0;cursor:pointer}html.se-store:not(#se-none) .SaleOuterContainer .social_share ._5uN-ZG0AdmQ-{display:flex;flex-wrap:wrap;align-items:center;gap:var(--se-space-3) var(--se-space-4)}html.se-store:not(#se-none) .SaleOuterContainer .social_share .mlr-XtYml6w-{margin:0}html.se-store:not(#se-none) .SaleOuterContainer .SocialShareButton{gap:var(--se-space-2);height:var(--se-ctl);padding:0 var(--se-space-4) 0 var(--se-space-4)!important;color:var(--se-text)!important;transition:background-color var(--se-dur)}html.se-store:not(#se-none) .SaleOuterContainer .SocialShareButton .SocialShareIcon{width:14px!important;height:14px!important;margin:0!important;fill:currentColor}html.se-store:not(#se-none) .SaleOuterContainer .SaleSectionCtn.footer_default_social_share{display:flex!important;flex-flow:row wrap;direction:ltr;align-items:center;justify-content:center;gap:var(--se-space-3) var(--se-space-4);position:static!important;inset:auto!important;box-sizing:border-box;width:100%!important;max-width:100%!important;margin:var(--se-space-6) auto 4rem!important;padding:0!important;float:none;transform:none!important;background:none;box-shadow:none!important;text-align:center}html.se-store:not(#se-none) .SaleOuterContainer .footer_default_social_share > *{position:static!important;flex:none;order:0;width:auto!important;min-width:0!important;margin:0!important;float:none;transform:none!important}html.se-store:not(#se-none) .SaleOuterContainer .footer_default_social_share > :empty{display:none!important}html.se-store:not(#se-none) .SaleOuterContainer .footer_default_social_share > :first-child{padding:0!important;color:var(--se-text-muted);font-size:var(--se-fs-md);font-weight:600;letter-spacing:0;line-height:1.2;text-align:center;text-transform:none;text-shadow:none}html.se-store:not(#se-none) .i8Nz35tfmTA-,
+html.se-store:not(#se-none) .AcHzmR1IR4s-{position:sticky!important;top:calc(max(var(--store-menu-floating-height,0px),var(--se-nav-h,46px) + var(--se-nav-gap,0px) + 12px) + 12px)!important;left:auto!important;right:auto!important;z-index:150!important;box-sizing:border-box;width:var(--se-page-width)!important;max-width:100%!important;margin:0 auto var(--se-space-5)!important;padding:0!important;transform:none!important;translate:none!important;border-radius:0;background:none;backdrop-filter:none}html.se-store:not(#se-none) .i8Nz35tfmTA- .nVdaSJgIKUI-,
+html.se-store:not(#se-none) .AcHzmR1IR4s- .o8J4U4-0GSY-{display:flex!important;justify-content:safe center;width:100%!important;margin:0!important;padding:0!important;scrollbar-width:none}html.se-store:not(#se-none) .i8Nz35tfmTA- .N0K1kaLyXQ0-,
+html.se-store:not(#se-none) .AcHzmR1IR4s- .HuTGLn5ZtYo-{flex:none;width:max-content!important;max-width:100%!important;display:flex!important;align-items:center;gap:var(--se-space-1);margin:0 auto!important;padding:var(--se-space-1)!important;border-radius:var(--se-radius-control);background:var(--se-panel-bg);backdrop-filter:var(--se-blur-panel);box-shadow:var(--se-elevation-2)}html.se-store:not(#se-none) .i8Nz35tfmTA- .N0K1kaLyXQ0- > *,
+html.se-store:not(#se-none) .AcHzmR1IR4s- .HuTGLn5ZtYo- > *{flex:none;margin:0!important}html.se-store:not(#se-none) .i8Nz35tfmTA- .N0K1kaLyXQ0- > :not(.lCddIzY8s9c-),
+html.se-store:not(#se-none) .AcHzmR1IR4s- .HuTGLn5ZtYo- > :not(.mjvoyO5dJhY-){padding:0!important}html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-,
+html.se-store:not(#se-none) .AcHzmR1IR4s- .mjvoyO5dJhY-{box-sizing:border-box;display:inline-flex!important;align-items:center;flex:none;width:auto!important;min-width:0!important;height:var(--se-ctl)!important;margin:0!important;padding:0 var(--se-space-4)!important;border-radius:var(--se-radius-control);color:var(--se-text-dim)!important;font-size:var(--se-fs-base);font-weight:600!important;letter-spacing:0;text-transform:none;white-space:nowrap;cursor:pointer;transition:background-color var(--se-dur),color var(--se-dur)}html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-::after,
+html.se-store:not(#se-none) .AcHzmR1IR4s- .mjvoyO5dJhY-::after{display:none!important}html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-:not(.f1tg24vfjWA-):hover,
+html.se-store:not(#se-none) .AcHzmR1IR4s- .mjvoyO5dJhY-:not(.NlLylsVWbrQ-):hover{background:var(--se-hover);--se-text-faint:var(--se-text-muted);--se-label-color:var(--se-text-muted);--se-offline:var(--se-text-muted);color:var(--se-text)!important}html.se-store:not(#se-none) .i8Nz35tfmTA- .lCddIzY8s9c-.f1tg24vfjWA-,
+html.se-store:not(#se-none) .AcHzmR1IR4s- .mjvoyO5dJhY-.NlLylsVWbrQ-{background:var(--se-accent);box-shadow:none;color:var(--se-on-accent)!important;font-weight:700!important}html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- > a,
 html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- > a > div:not(.CapsuleBottomBar),
 html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- > a > div:not(.CapsuleBottomBar) > .Panel,
 html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- > a,
@@ -61,28 +21,10 @@ html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- > a > div:not(.Cap
 html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- > a > div:not(.CapsuleBottomBar) > .Panel{position:relative}html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- .HeroCapsuleImageContainer,
 html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- .CapsuleImageCtn,
 html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- .HeroCapsuleImageContainer,
-html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- .CapsuleImageCtn{flex:1 1 auto}
-
-/* !important: Steam's own rules (contenthub.css, home.css, news.css) set height at equal or higher
-   weight; the theme's shared rules (web/store/account/redeem/page.css, web/store/agecheck/page.css,
-   web/store/awards/archive.css) set height with !important */html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- :is(.HeroCapsuleImageContainer, .CapsuleImageCtn) > img:not([src*="/capsule_dlc"]),
+html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- .CapsuleImageCtn{flex:1 1 auto}html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- :is(.HeroCapsuleImageContainer, .CapsuleImageCtn) > img:not([src*="/capsule_dlc"]),
 html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- :is(.HeroCapsuleImageContainer, .CapsuleImageCtn) > img:not([src*="/capsule_dlc"]){height:100%!important;object-fit:cover}html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- .CapsuleBottomBar,
-html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- .CapsuleBottomBar{flex:none}html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- > a{position:relative}
-
-/* !important: sale-sections.css's bar sets background, padding with it */html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- .CapsuleBottomBar{position:absolute;inset:auto 0 0;z-index:var(--se-z-raised);padding:var(--se-space-3)!important;background:none!important}
-/* !important: the theme's shared rules (web/store/account/page.css, web/store/awards/results.css,
-   web/store/charts/page.css) set background with !important */html.se-store:not(#se-none) body:has(.ContentHubSalePage){background:var(--se-bg)!important}html.se-store:not(#se-none) .react_landing_background:has(.ContentHubSalePage),
+html.se-store:not(#se-none) .SaleOuterContainer .hAT7-qU1HuU- .CapsuleBottomBar{flex:none}html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- > a{position:relative}html.se-store:not(#se-none) .SaleOuterContainer .iwrzh-mg8hE- .CapsuleBottomBar{position:absolute;inset:auto 0 0;z-index:var(--se-z-raised);padding:var(--se-space-3)!important;background:none!important}html.se-store:not(#se-none) body:has(.ContentHubSalePage){background:var(--se-bg)!important}html.se-store:not(#se-none) .react_landing_background:has(.ContentHubSalePage),
 html.se-store:not(#se-none) .react_landing_background > div:has(> .ContentHubSalePage),
 html.se-store:not(#se-none) .ContentHubSalePage,
-html.se-store:not(#se-none) .ContentHubSalePage .SaleBackground{background-color:transparent!important;background-image:none!important}
-/* !important: display can come inline from Steam's markup or scripts */html.se-store:not(#se-none) .ContentHubSalePage .SaleBackground > :not(.SaleOuterContainer){display:none!important}
-
-/* !important: height, margin, max-width, padding, width can come inline from Steam's markup or
-   scripts */html.se-store:not(#se-none) .ContentHubSalePage .ContentHubTitleCtn{box-sizing:border-box;width:var(--se-page-width)!important;max-width:none!important;height:auto!important;margin:var(--se-space-6) auto var(--se-space-5)!important;padding:0!important;background:none}
-
-/* !important: height, margin, padding can come inline from Steam's markup or scripts */html.se-store:not(#se-none) .ContentHubSalePage .ContentHubTitle{height:auto!important;margin:0!important;padding:0!important;color:var(--se-text);font-size:var(--se-fs-display);font-weight:800;letter-spacing:-.02em;line-height:1.15;text-align:left;text-transform:none;text-shadow:none}
-/* !important: display, inset, margin, padding, position, transform, width can come inline from
-   Steam's markup or scripts */html.se-store:not(#se-none) .contenthubmaincarousel .tYEw8zCMszM-{display:flex!important;justify-content:center;flex-wrap:wrap;gap:var(--se-space-2);position:static!important;inset:auto!important;width:100%!important;margin:var(--se-space-4) 0 0!important;padding:0!important;transform:none!important}
-/* !important: the theme's shared rules (web/store/awards/archive.css, web/store/nextfest/page.css) set
-   background-color, background-image with !important */html.se-store:not(#se-none) .ContentHubSalePage .SaleSectionCtn,
+html.se-store:not(#se-none) .ContentHubSalePage .SaleBackground{background-color:transparent!important;background-image:none!important}html.se-store:not(#se-none) .ContentHubSalePage .SaleBackground > :not(.SaleOuterContainer){display:none!important}html.se-store:not(#se-none) .ContentHubSalePage .ContentHubTitleCtn{box-sizing:border-box;width:var(--se-page-width)!important;max-width:none!important;height:auto!important;margin:var(--se-space-6) auto var(--se-space-5)!important;padding:0!important;background:none}html.se-store:not(#se-none) .ContentHubSalePage .ContentHubTitle{height:auto!important;margin:0!important;padding:0!important;color:var(--se-text);font-size:var(--se-fs-display);font-weight:800;letter-spacing:-.02em;line-height:1.15;text-align:left;text-transform:none;text-shadow:none}html.se-store:not(#se-none) .contenthubmaincarousel .tYEw8zCMszM-{display:flex!important;justify-content:center;flex-wrap:wrap;gap:var(--se-space-2);position:static!important;inset:auto!important;width:100%!important;margin:var(--se-space-4) 0 0!important;padding:0!important;transform:none!important}html.se-store:not(#se-none) .ContentHubSalePage .SaleSectionCtn,
 html.se-store:not(#se-none) .ContentHubSalePage .SaleSectionForCustomCSS{background-color:transparent!important;background-image:none!important}

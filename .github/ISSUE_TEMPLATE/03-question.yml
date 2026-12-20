@@ -1,0 +1,29 @@
+name: 💬 Ask a question
+description: Need help getting something working?
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Search existing issues](https://github.com/NVHT/Steam-Enhanced/issues?q=is%3Aissue) or check the [README](https://github.com/NVHT/Steam-Enhanced#readme) for an answer.
+
+        **Example title** — Can I keep the theme in Library but turn it off in the Store?
+  - type: dropdown
+    attributes:
+      label: What do you need help with?
+      options: [Installation, Customization, Compatibility, Troubleshooting, Other]
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What’s your question?
+      placeholder: Can I use Steam’s original Store layout while keeping the themed Library?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What have you already tried?
+  - type: textarea
+    attributes:
+      label: Additional context or screenshots
+      description: Hide personal details before sharing.

@@ -1,6 +1,4 @@
-/* !important: Steam's own rules (game_mob.css, salesectionfactory.css) set background at equal or
-   higher weight; the theme's shared rules (web/store/awards/results.css, web/store/charts/page.css,
-   web/store/creator/page.css) set background, border-radius, box-shadow with !important */html.se-store-charts:not(#se-none) .eyc4VnVmsCc-,
+html.se-store-charts:not(#se-none) .eyc4VnVmsCc-,
 html.se-store-charts:not(#se-none) .NBN-f1mBrso-,
 html.se-store-charts:not(#se-none) .RSXs4rVtOK8-,
 html.se-store-explore:not(#se-none) [data-se-explore-queue] .discovery_queue_static,
@@ -36,9 +34,7 @@ html.se-store-search:not(#se-none) .search_results_filtered_warning:not(#se-none
 html.se-store-search:not(#se-none) #search_resultsRows > .search_result_row,
 html.se-store-search:not(#se-none) #additional_search_options > .block,
 html.se-store-communityrecs:not(#se-none) #ReviewControls,
-html.se-store-communityrecs:not(#se-none) .reviewed_app{border-radius:var(--se-radius-card)!important;background:var(--se-card-bg)!important;box-shadow:var(--se-card-edge)!important}
-/* !important: the theme's shared rules (web/store/account/page.css, web/store/agecheck/page.css,
-   web/store/charts/page.css) set background, border-radius, box-shadow with !important */html.se-store [data-se-nav="panel"] > div,
+html.se-store-communityrecs:not(#se-none) .reviewed_app{border-radius:var(--se-radius-card)!important;background:var(--se-card-bg)!important;box-shadow:var(--se-card-edge)!important}html.se-store [data-se-nav="panel"] > div,
 html.se-store .O2jUvAs3OiU-,
 html.se-store .SdFPqnbn0yI-,
 html.se-store [data-se-nav="sug-box"],
@@ -63,9 +59,7 @@ html.se-store:not(#se-none) [data-se-hcard],
 html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel) [role="menu"],
 html.se-store-charts:not(#se-none) [role="listbox"],
 html.se-store-charts:not(#se-none) body > :has(> div > .contextMenuItem .rdtPicker){border-radius:var(--se-menu-radius)!important;background:var(--se-panel-bg)!important;backdrop-filter:var(--se-blur-panel);box-shadow:var(--se-panel-shadow)!important}html.se-store:not(#se-none):not(#se-none) .l39SV-qhMqE-:focus-visible,
-html.se-store:not(#se-none):not(#se-none) .JFSzUCtMXFw-:focus-visible{outline:none!important}
-/* !important: another rule in this file sets border, color, font-family, font-size, font-weight,
-   line-height, padding, text-shadow, text-transform with !important */html.se-store:not(#se-none) .store_tooltip,
+html.se-store:not(#se-none):not(#se-none) .JFSzUCtMXFw-:focus-visible{outline:none!important}html.se-store:not(#se-none) .store_tooltip,
 html.se-store:not(#se-none) .community_tooltip,
 html.se-store:not(#se-none) .oQJ4ZJN3E6g-,
 html.se-store:not(#se-none) .b1ZLfKTPdqk-,
@@ -92,17 +86,10 @@ html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0-{display:flex;align-ite
 html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0-::before{content:"";flex:none;width:var(--se-icon-glyph);height:var(--se-icon-glyph);background:currentColor;-webkit-mask:var(--se-row-icon) center/contain no-repeat;mask:var(--se-row-icon) center/contain no-repeat}html.se-store:not(#se-none) .ds_options_tooltip > .option:nth-last-child(3),
 html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0-:nth-last-child(3){--se-row-icon:var(--se-icon-heart)}html.se-store:not(#se-none) .ds_options_tooltip > .option:nth-last-child(2),
 html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0-:nth-last-child(2){--se-row-icon:var(--se-icon-eye-off)}html.se-store:not(#se-none) .ds_options_tooltip > .option:last-child,
-html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0-:last-child{--se-row-icon:var(--se-icon-settings)}html.se-store:not(#se-none) .JFSzUCtMXFw- ._76JQCA2LSJ0-.disabled{color:var(--se-text-faint)}
-/* !important: the theme's shared rules (web/store/account/page.css, web/store/cart/page.css,
-   web/store/charts/page.css) set background, border, border-radius, box-shadow, padding with
-   !important */html.se-store-charts:not(#se-none) .SteamChartsShell [role="combobox"],
+html.se-store:not(#se-none) ._653656tCiGM- ._76JQCA2LSJ0-:last-child{--se-row-icon:var(--se-icon-settings)}html.se-store:not(#se-none) .JFSzUCtMXFw- ._76JQCA2LSJ0-.disabled{color:var(--se-text-faint)}html.se-store-charts:not(#se-none) .SteamChartsShell [role="combobox"],
 html.se-store:not(#se-none) .-hv44tztogk- .DialogInput,
 html.se-store-search:not(#se-none) #additional_search_options .search_filter_suggest,
-html.se-store-search:not(#se-none) #additional_search_options input[type="number"]{box-sizing:border-box;height:var(--se-ctl);padding:0 var(--se-space-3)!important;border:0!important;border-radius:var(--se-radius-control)!important;background:var(--se-field-bg)!important;box-shadow:var(--se-field-edge)!important;outline:0;transition:background-color var(--se-dur),box-shadow var(--se-dur)}
-/* !important: Steam's own rules (game_gamepad.css, game_mob.css) set color, font-size at equal or
-   higher weight; the theme's shared rules (web/store/account/funds/page.css, web/store/awards/results.css,
-   web/store/charts/page.css) set background, border, color, font-family, font-size, font-weight,
-   letter-spacing, line-height, padding, text-shadow, text-transform with !important */html.se-store-explore:not(#se-none) :is(.home_ctn, .page_content, .home_page_content, .discovery_queue_apps, .rightcol, .leftcol) > h2:not(.se-none):not([data-se-explore-title]),
+html.se-store-search:not(#se-none) #additional_search_options input[type="number"]{box-sizing:border-box;height:var(--se-ctl);padding:0 var(--se-space-3)!important;border:0!important;border-radius:var(--se-radius-control)!important;background:var(--se-field-bg)!important;box-shadow:var(--se-field-edge)!important;outline:0;transition:background-color var(--se-dur),box-shadow var(--se-dur)}html.se-store-explore:not(#se-none) :is(.home_ctn, .page_content, .home_page_content, .discovery_queue_apps, .rightcol, .leftcol) > h2:not(.se-none):not([data-se-explore-title]),
 html.se-store-explore:not(#se-none) :is(.home_ctn, .page_content, .home_page_content) > .home_page_content_title:not([data-se-explore-title]),
 html.se-store-front #module_discounts_and_events .txCSzBxQT1Q-,
 html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- .IdjQXo6E9yc-,
@@ -114,12 +101,7 @@ html.se-store:not(#se-none) .SaleOuterContainer .social_share .mlr-XtYml6w-,
 html.se-store-charts:not(#se-none) .GpbRWedhZd4-,
 html.se-store-charts:not(#se-none) .Kdj9Bbw3CHY-,
 html.se-store-labs:not(#se-none) .labs-content h1,
-html.se-store-package:not(#se-none) .leftcol > h2{padding:0!important;border:0!important;background:none!important;color:var(--se-text)!important;font-family:inherit!important;font-size:var(--se-fs-2xl)!important;font-weight:700!important;letter-spacing:-.01em!important;line-height:1.25!important;text-transform:none!important;text-shadow:none!important}
-/* !important: Steam's own rules (apppageroutes.css, game_gamepad.css, game_mob.css) set color,
-   display, font-size, margin, padding at equal or higher weight; the theme's shared rules
-   (web/store/account/funds/page.css, web/store/account/licenses/page.css, web/store/account/page.css) set
-   background, border-radius, color, display, font-size, margin, padding, text-decoration with
-   !important */html.se-store-explore:not(#se-none) #tab_preview_container .tags a,
+html.se-store-package:not(#se-none) .leftcol > h2{padding:0!important;border:0!important;background:none!important;color:var(--se-text)!important;font-family:inherit!important;font-size:var(--se-fs-2xl)!important;font-weight:700!important;letter-spacing:-.01em!important;line-height:1.25!important;text-transform:none!important;text-shadow:none!important}html.se-store-explore:not(#se-none) #tab_preview_container .tags a,
 html.se-store-front:not(#se-none) #tab_preview_container .tab_preview .tags > a,
 html.se-store:not(#se-none) .WidgetTag:not(.se-none),
 html.se-store:not(#se-none) .IX0d42JL3W4- ._5F2vJItlDB0-,
@@ -134,11 +116,7 @@ html.se-store-rows:not(#se-none) [data-se-tile] .deep_dive_tag,
 html.se-store-wishlist:not(#se-none) [data-se-wl="tag"],
 html.se-store-wishlist:not(#se-none) .achievement-guide .stat-box[data-se-guide-flag],
 html.se-store-app:not(#se-none) .rightcol.game_meta_data .achievement-guide .stat-box[data-se-guide-flag],
-html.se-store-search:not(#se-none) .search_result_row .includes_games_results{display:inline-flex!important;align-items:center;height:var(--se-chip-h);margin:0!important;padding:var(--se-chip-pad)!important;border-radius:var(--se-radius-control)!important;background:var(--se-chip-bg)!important;color:var(--se-text-dim)!important;font:var(--se-chip-font)!important;text-decoration:none!important;white-space:nowrap;transition:background-color var(--se-dur),color var(--se-dur)}
-
-/* !important: Steam's own rules (game_gamepad.css, game_mob.css) set color at equal or higher
-   weight; the theme's shared rules (web/store/account/funds/page.css, web/store/account/licenses/page.css,
-   web/store/account/page.css) set background, color with !important */html.se-store-explore:not(#se-none) #tab_preview_container .tags a:hover,
+html.se-store-search:not(#se-none) .search_result_row .includes_games_results{display:inline-flex!important;align-items:center;height:var(--se-chip-h);margin:0!important;padding:var(--se-chip-pad)!important;border-radius:var(--se-radius-control)!important;background:var(--se-chip-bg)!important;color:var(--se-text-dim)!important;font:var(--se-chip-font)!important;text-decoration:none!important;white-space:nowrap;transition:background-color var(--se-dur),color var(--se-dur)}html.se-store-explore:not(#se-none) #tab_preview_container .tags a:hover,
 html.se-store-front:not(#se-none) #tab_preview_container .tab_preview .tags > a:hover,
 html.se-store:not(#se-none) a:is(.WidgetTag, .IX0d42JL3W4- ._5F2vJItlDB0-):hover,
 html.se-store:not(#se-none) .cd1NGh6oIOo- .G2kxyJoDZqw-:hover,

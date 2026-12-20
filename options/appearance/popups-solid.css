@@ -1,5 +1,2 @@
-:root:root{--se-pop-room-top:0px;--se-pop-room-side:0px;--se-pop-room-bottom:0px}
-
-/* !important: beats client/dialogs/dialogs.css's transparent context-menu canvas (its own
-   !important, "Keep the detached context-menu canvas clear") */html:root[data-se-menu-window],
+:root:root{--se-pop-room-top:0px;--se-pop-room-side:0px;--se-pop-room-bottom:0px}html:root[data-se-menu-window],
 html:root[data-se-menu-window] body{background:var(--se-surface)!important}

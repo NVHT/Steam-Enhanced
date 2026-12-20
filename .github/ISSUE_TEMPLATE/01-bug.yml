@@ -1,0 +1,94 @@
+name: 🐛 Report a bug
+description: Something broken, missing or looking out of place?
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Search existing issues](https://github.com/NVHT/Steam-Enhanced/issues?q=is%3Aissue) before filing. Report one problem at a time.
+
+        **Example title** — Home update button does nothing when a patch is available
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: If this started after an update, include the last working version if you know it.
+      placeholder: Clicking Update on Home does nothing. The same game updates successfully from Downloads.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What did you expect?
+      placeholder: The game should start updating.
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Affected area
+      options:
+        - Entire theme
+        - Installation
+        - Startup
+        - Library & Home
+        - Game pages
+        - Downloads
+        - Achievements
+        - Store & Community
+        - Workshop
+        - Friends & Chat
+        - In-game overlay
+        - Settings
+        - Notifications
+        - Plugin compatibility
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Library Home.
+        2. Select a game with an update waiting.
+        3. Click Update.
+  - type: dropdown
+    attributes:
+      label: When did this start?
+      options:
+        - After a Steam Enhanced update
+        - After a Steam update
+        - After a Millennium update
+        - Since installation
+        - Other
+        - Unsure
+  - type: dropdown
+    attributes:
+      label: How often does it happen?
+      options: [Always, Sometimes, Once, Unsure]
+  - type: dropdown
+    attributes:
+      label: Does it happen with Steam Enhanced disabled?
+      options: ["Yes", "No", Untested]
+  - type: textarea
+    attributes:
+      label: Screenshots or video
+      description: For layout issues, include the entire affected window at its original resolution. Hide personal details before sharing.
+  - type: textarea
+    attributes:
+      label: Theme debug report
+      description: |
+        1. Open **Theme settings → Developer** and turn on **Debug mode**.
+        2. Reproduce the issue. For stuttering, flashing or freezes, press **Record** first and reproduce it while recording.
+        3. Return to **Developer → Bug report**, select **Copy report** and paste it below.
+
+        Review the report before posting publicly. It includes versions, plugins, changed settings and captured errors. If you include a report, you can skip the manual details.
+      render: text
+  - type: textarea
+    attributes:
+      label: Manual system details
+      description: If you can’t copy a debug report, fill in what you know.
+      placeholder: |
+        Steam Enhanced version
+        Steam version or build and Stable or Beta channel
+        Millennium version
+        Operating system
+        Resolution and display scaling
+        Other plugins or CSS modifications

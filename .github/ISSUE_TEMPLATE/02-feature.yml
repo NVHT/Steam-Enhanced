@@ -1,0 +1,51 @@
+name: 💡 Suggest a feature
+description: Have an idea to make Steam Enhanced better?
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Search existing issues](https://github.com/NVHT/Steam-Enhanced/issues?q=is%3Aissue) first. Open a separate issue for each feature so each idea can be discussed on its own.
+
+        **Example title** — Let me pin games to the top of Recent Games
+  - type: textarea
+    attributes:
+      label: What problem are you trying to solve?
+      placeholder: I play a co-op game once a week. It drops off the list whenever I try a few demos.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Proposed solution
+      placeholder: Let me right-click a game in the sidebar and choose Pin. Keep pinned games above the recent ones.
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Affected area
+      options:
+        - Entire theme
+        - Installation
+        - Startup
+        - Library & Home
+        - Game pages
+        - Downloads
+        - Achievements
+        - Store & Community
+        - Workshop
+        - Friends & Chat
+        - In-game overlay
+        - Settings
+        - Notifications
+        - Plugin compatibility
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Alternatives considered
+      description: Describe any workarounds you’ve tried or other ways this could work.
+  - type: textarea
+    attributes:
+      label: Visual references
+      description: Share screenshots, sketches, mockups or examples from other apps. Hide personal details before sharing.

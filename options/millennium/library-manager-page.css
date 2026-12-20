@@ -1,5 +1,1 @@
-/* !important: library-manager.css sets these with !important */.MillenniumDesktopSidebar[data-se-lmx]:not(#se-none):not(#se-p2){inset:var(--se-lm-page-inset,var(--se-rail-bar,48px) 0 0 var(--se-rail-width,60px))!important;width:auto!important;height:auto!important;border-radius:var(--se-radius-lg) var(--se-radius-lg) 0 0!important;box-shadow:none!important;transform:none!important}
-
-/* !important: library-manager.css sets the open window's transform with !important */.MillenniumDesktopSidebar[data-se-lmx][data-se-open]:not(#se-none):not(#se-p2){transform:none!important}
-
-/* !important: library-manager.css dims it with !important */.MillenniumDesktopSidebar_Overlay:not(#se-none):not(#se-p2){background:none!important}
+.MillenniumDesktopSidebar[data-se-lmx]:not(#se-none):not(#se-p2){inset:var(--se-lm-page-inset,var(--se-rail-bar,48px) 0 0 var(--se-rail-width,60px))!important;width:auto!important;height:auto!important;border-radius:var(--se-radius-lg) var(--se-radius-lg) 0 0!important;box-shadow:none!important;transform:none!important}.MillenniumDesktopSidebar[data-se-lmx][data-se-open]:not(#se-none):not(#se-p2){transform:none!important}.MillenniumDesktopSidebar_Overlay:not(#se-none):not(#se-p2){background:none!important}

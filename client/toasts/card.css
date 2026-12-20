@@ -28,9 +28,7 @@
 html[data-se-tst-hold] .se-tst-layer[data-on] .se-tst-arc,
 html[data-se-tst-hold] .se-tst-layer[data-on] .se-tst-lead,
 html[data-se-tst-hold] .se-tst-layer[data-on] .se-tst-hero,
-html[data-se-tst-hold] .se-tst-thumb[data-on]::after{animation-play-state:paused}
-
-/* !important: the moving parts' own rules, some more specific (a tier's sweep, the push-in) */.se-tst-sample[data-still] .se-tst-tray,
+html[data-se-tst-hold] .se-tst-thumb[data-on]::after{animation-play-state:paused}.se-tst-sample[data-still] .se-tst-tray,
 .se-tst-sample[data-still] .se-tst-stage,
 .se-tst-sample[data-still] .se-tst-layer,
 .se-tst-sample[data-still] .se-tst-hero,

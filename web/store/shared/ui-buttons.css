@@ -1,9 +1,4 @@
-/* !important: Steam's own rules (apppageroutes.css, game_gamepad.css, game_mob.css) set
-   background, color, display, font-size, line-height, margin, padding at equal or higher weight;
-   the theme's shared rules (web/store/account/funds/page.css, web/store/account/licenses/page.css,
-   web/store/account/page.css) set background, background-image, border, border-radius, box-shadow,
-   color, display, font-family, font-size, font-weight, letter-spacing, line-height, margin,
-   padding, text-decoration, text-transform with !important */html.se-store-rows:not(#se-none) [data-se-shelf-more]:not(.se-none):not(se-none),
+html.se-store-rows:not(#se-none) [data-se-shelf-more]:not(.se-none):not(se-none),
 html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE- a,
 html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE- button,
 html.se-store-rows:not(#se-none) .title_grid .see_more_link > a,
@@ -43,12 +38,7 @@ html.se-store-wishlist:not(#se-none) [data-se-wl="page"] > :not([data-se-wl]) > 
 html.se-store-points:not(#se-none) button._7JSvJmQTuhw-,
 html.se-store-points:not(#se-none) button.AqGaS--D2n0-,
 html.se-store-wishlist:not(#se-none) button[class*="stg-filter"]:not(.stg-filter-close, .stg-filter-clear, .stg-filter-done),
-html.se-store:not(#se-none) :is(.Ud5K2f6NQFA-, .V-tCdhirF0E-) .BxLuFJsRaUQ-:is(:not(.VE8INnFzaCw-), .VE8INnFzaCw- ~ .VE8INnFzaCw-){display:inline-flex!important;align-items:center;justify-content:center;gap:var(--se-btn-gap);height:var(--se-pill-h,var(--se-btn-h));margin:0!important;padding:var(--se-btn-pad)!important;border:0!important;border-radius:var(--se-radius-control)!important;background:var(--se-btn-bg)!important;box-shadow:var(--se-btn-edge)!important;color:var(--se-btn-color)!important;font:var(--se-btn-font)!important;letter-spacing:0!important;text-decoration:none!important;text-transform:none!important;white-space:nowrap;cursor:pointer;transition:background-color var(--se-dur),color var(--se-dur)}
-
-/* !important: Steam's own rules (game_gamepad.css, game_mob.css, salesectionfactory.css) set
-   background, color at equal or higher weight; the theme's shared rules
-   (web/store/account/funds/page.css, web/store/account/licenses/page.css, web/store/account/page.css) set
-   background, color with !important */html.se-store-rows:not(#se-none) [data-se-shelf-more]:not(.se-none):not(se-none):hover,
+html.se-store:not(#se-none) :is(.Ud5K2f6NQFA-, .V-tCdhirF0E-) .BxLuFJsRaUQ-:is(:not(.VE8INnFzaCw-), .VE8INnFzaCw- ~ .VE8INnFzaCw-){display:inline-flex!important;align-items:center;justify-content:center;gap:var(--se-btn-gap);height:var(--se-pill-h,var(--se-btn-h));margin:0!important;padding:var(--se-btn-pad)!important;border:0!important;border-radius:var(--se-radius-control)!important;background:var(--se-btn-bg)!important;box-shadow:var(--se-btn-edge)!important;color:var(--se-btn-color)!important;font:var(--se-btn-font)!important;letter-spacing:0!important;text-decoration:none!important;text-transform:none!important;white-space:nowrap;cursor:pointer;transition:background-color var(--se-dur),color var(--se-dur)}html.se-store-rows:not(#se-none) [data-se-shelf-more]:not(.se-none):not(se-none):hover,
 html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE- a:hover,
 html.se-store-rows:not(#se-none) .nHdn-Ea4zSg- ._37RLKwjtCwE- button:hover,
 html.se-store-rows:not(#se-none) .title_grid .see_more_link > a:hover,
@@ -148,19 +138,14 @@ html.se-store-app:not(#se-none) .btn_addtocart > a:active,
 html.se-store-package:not(#se-none) .btn_addtocart > a:active,
 html.se-store-app:not(#se-none) .btn_addtocart > span[onclick]:active,
 html.se-store-package:not(#se-none) .btn_addtocart > span[onclick]:active,
-html.se-store:not(#se-none) :is(.Ud5K2f6NQFA-, .V-tCdhirF0E-) .BxLuFJsRaUQ-.VE8INnFzaCw-:not(.VE8INnFzaCw- ~ .VE8INnFzaCw-):active{transform:scale(var(--se-press-scale))}html.se-store-reviews:not(#se-none) .bottom_block .btn_green_white_innerfade{--se-accent-pill-h:var(--se-ctl)}
-
-/* !important: Steam's own rules (buttons.css) set color with !important (Search's blue
-   button too) */html.se-store-reviews:not(#se-none) .bottom_block .btn_green_white_innerfade,
+html.se-store:not(#se-none) :is(.Ud5K2f6NQFA-, .V-tCdhirF0E-) .BxLuFJsRaUQ-.VE8INnFzaCw-:not(.VE8INnFzaCw- ~ .VE8INnFzaCw-):active{transform:scale(var(--se-press-scale))}html.se-store-reviews:not(#se-none) .bottom_block .btn_green_white_innerfade{--se-accent-pill-h:var(--se-ctl)}html.se-store-reviews:not(#se-none) .bottom_block .btn_green_white_innerfade,
 html.se-store-reviews:not(#se-none) .bottom_block .btn_green_white_innerfade > *,
 html.se-store-search:not(#se-none) .searchbar_left > button,
 html.se-store-search:not(#se-none) .searchbar_left > button > *{color:var(--se-btn-primary-color)!important}html.se-store-wishlist:not(#se-none) [data-se-wl="cart"]:is(:disabled, [aria-disabled="true"]),
 html.se-store-search:not(#se-none) .searchbar_left > button:is(:disabled, [aria-disabled="true"]){opacity:var(--se-btn-disabled-opacity);cursor:default;transform:none}html.se-store:not(#se-none) [class*="btnv6_"].btn_disabled{opacity:var(--se-btn-disabled-opacity);cursor:default;pointer-events:none}html.se-store-wishlist:not(#se-none) [data-se-wl="filter"],
 html.se-store-wishlist:not(#se-none) [data-se-wl="demo"],
 html.se-store-app:not(#se-none) #app_reviews_hash .rmyhMJV7U78-,
-html.se-store-search:not(#se-none) .termcontainer .searchtag.tag_dynamic{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--se-space-2);height:var(--se-accent-chip-h,var(--se-chip-h));margin:0;padding:0 var(--se-space-3);border:0;border-radius:var(--se-radius-control);background:var(--se-accent-tint);box-shadow:var(--se-edge-accent);color:var(--se-accent);font:var(--se-chip-font);text-decoration:none;text-transform:none;white-space:nowrap;cursor:pointer}
-
-/* !important: display comes inline from Steam's script (searchpage.js shows each chip inline-block) */html.se-store-search:not(#se-none) .termcontainer .searchtag.tag_dynamic{display:inline-flex!important}html.se-store-wishlist:not(#se-none) [data-se-wl="filter"]:hover,
+html.se-store-search:not(#se-none) .termcontainer .searchtag.tag_dynamic{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--se-space-2);height:var(--se-accent-chip-h,var(--se-chip-h));margin:0;padding:0 var(--se-space-3);border:0;border-radius:var(--se-radius-control);background:var(--se-accent-tint);box-shadow:var(--se-edge-accent);color:var(--se-accent);font:var(--se-chip-font);text-decoration:none;text-transform:none;white-space:nowrap;cursor:pointer}html.se-store-search:not(#se-none) .termcontainer .searchtag.tag_dynamic{display:inline-flex!important}html.se-store-wishlist:not(#se-none) [data-se-wl="filter"]:hover,
 html.se-store-wishlist:not(#se-none) [data-se-wl="demo"]:hover,
 html.se-store-app:not(#se-none) #app_reviews_hash .rmyhMJV7U78-:hover,
 html.se-store-search:not(#se-none) .termcontainer .searchtag:hover{box-shadow:inset 0 0 0 1px var(--se-accent-strong);color:var(--se-accent-hover)}html.se-store-wishlist:not(#se-none) [data-se-wl="filter"]:active,

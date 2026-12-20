@@ -1,8 +1,6 @@
 [data-se-lib-menu^='friend'] > .contextMenuContents{box-sizing:border-box;width:300px}.contextMenu[data-se-lib-menu^='friend']:not([data-se-fm-inpage]):not(#se-none),
 .contextMenu[data-se-gm-popup]:not(.se-none):not(#se-none){box-sizing:content-box;width:max-content;max-height:none;padding:var(--se-pop-room-top) var(--se-pop-room-side) var(--se-pop-room-bottom);overflow:visible!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}.contextMenu[data-se-lib-menu^='friend']:not([data-se-closing], [data-se-fm-inpage]):not(#se-none),
-.contextMenu[data-se-gm-popup]:not([data-se-closing]):not(#se-none){animation:none}
-
-/* !important: dialogs.css's see-through rows' box (contextMenuContents) */[data-se-lib-menu^='friend']:not([data-se-fm-inpage]) > .contextMenuContents:not(#se-none),
+.contextMenu[data-se-gm-popup]:not([data-se-closing]):not(#se-none){animation:none}[data-se-lib-menu^='friend']:not([data-se-fm-inpage]) > .contextMenuContents:not(#se-none),
 [data-se-gm-popup]:not(.se-none) > .contextMenuContents:not(#se-none){border-radius:var(--se-radius-menu);background:var(--se-surface)!important;box-shadow:var(--se-shadow-pop)}[data-se-lib-menu^='friend'][data-se-fm-shown] > .contextMenuContents,
 [data-se-gm-popup][data-se-fm-shown] > .contextMenuContents{animation:se-menu-in var(--se-dur) var(--se-ease)}:root [data-se-lib-menu^='friend'] [data-se-fm-hide]:not(#se-none){display:none!important}[data-se-lib-menu^='friend'] .contextMenuSectionContent{display:contents}[data-se-lib-menu^='friend'] [data-se-gm-list] .contextMenuSectionContent > *{grid-column:1/-1;min-width:0}[data-se-lib-menu^='friend'] .contextMenuPlayButton > *{display:none}[data-se-lib-menu='friend'] [data-se-gm-place='bar']{order:2}[data-se-lib-menu='friend'] [data-se-gm='closetab']{order:12}[data-se-lib-menu='friend'] [data-se-gm='accept'],
 [data-se-lib-menu='friend'] [data-se-gm='ignore'],
