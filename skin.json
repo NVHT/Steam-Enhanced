@@ -25,6 +25,10 @@
     {
       "MatchRegexString": "https://checkout\\.steampowered\\.com/.*",
       "TargetCss": "web/checkout/page.css"
+    },
+    {
+      "MatchRegexString": "https://(store\\.steampowered|help\\.steampowered|steamcommunity)\\.com/.*",
+      "TargetCss": "core/web-guard.css"
     }
   ],
   "Steam-WebKit": "core/font.css"
