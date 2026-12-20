@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.2**](#v1-9-2) | Dec 20, 2026 | Soundtrack pages, Workshop and media pages laid out like guides, fixes from the review |
 | [**1.9.1**](#v1-9-1) | Dec 20, 2026 | A Banner profile, the new Market, game art with a blurred desktop, a lighter Library |
 | [**1.9.0**](#v1-9-0) | Dec 18, 2026 | Rename games, choose their artwork and open the Library under a constellation |
 | [**1.8.8**](#v1-8-8) | Dec 17, 2026 | Steam's latest client followed, the theme's look back everywhere |
@@ -76,11 +77,45 @@
 
 <br>
 
+<a name="v1-9-2"></a>
+
+## 1.9.2 · Dec 20, 2026
+
+> A soundtrack's page takes the theme's look, and Workshop items, collections, screenshots and videos read like guides. Store and Community pages no longer flash Steam's look as they open.
+
+**Library**
+- **Soundtracks**: an album's page sits under its game's art, and the title bar's player control has its own icon.
+- **Collections**: counts everywhere leave out tools and soundtracks, as the collection's page does.
+- **Downloads**: the download at the top has a Remove button.
+
+**Community**
+- **Workshop and media**: an item's, a collection's, a screenshot's or a video's page is laid out like a guide, its details in one column. Workshop Browse pictures lose their black bars on every page.
+- **Featured Showcases**: Edit Profile previews them in your profile's layout.
+- **Profile page**: Classic is now **Steam**, the profile as Steam draws it.
+- **Market**: item cards, your history pages, and no flash of the old page as Steam swaps to the next.
+
+**Client**
+- **What's New** can fit 4 cards across, and small updates get a short label.
+- **Toasts** on the desktop open on the main window's screen on Windows too.
+
+**Fixes and polish**
+- **Store and Community** pages wait for the theme's look before they show.
+- **Alt+Tab** no longer jumps back to Steam after a menu window opens (#109).
+- **Address bar**: Steam's own icons never show before the theme's.
+- **Game page**: an unreleased game keeps its release date, and Steam Families' copy row stays when the Info card is off.
+- **Avatars** no longer blink when an animated one goes still.
+- **Overlay**: in-game purchase windows take the theme's look.
+
+**Under the hood**
+- **Artwork** comes from the separate assets branch, so updates download less.
+
+<br>
+
 <a name="v1-9-1"></a>
 
-## 1.9.1 · Dec 20, 2026
-
-> Profiles open under their background as a full cover, and Steam's new Market, the inventory, trades and Workshop share one look. Game art can fill the main window while other windows blur your desktop.
+<details>
+<summary><b>1.9.1</b> · Dec 20, 2026 · Profiles open under their background as a full cover, and Steam's new Market, the inventory, trades and Workshop share one look. Game art can fill the main window while other windows blur your desktop.</summary>
+<br>
 
 **Community**
 - **Profile page**: the new Banner layout puts the background over wider showcases, with each game's achievement rarity beside its progress. It is the default; Classic keeps Steam's own layout (Theme settings › Web pages).
@@ -106,6 +141,8 @@
 **Under the hood**
 - **Library**: Home, collections, Downloads, friends and the game page only redraw the rows and cards that changed.
 - **Pictures**: one stuck on a slow Steam server is tried from another.
+
+</details>
 
 <br>
 
