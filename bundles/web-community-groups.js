@@ -1,0 +1,1 @@
+var e={"web/community/groups/page.js":function(e){return e=>{let t=e.scope(),n=()=>t.search(document.querySelector(`.search_controls #searchKey`));return n(),t.observe(n),()=>t.destroy()}}};export{e as features};

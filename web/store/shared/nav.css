@@ -1,4 +1,5 @@
-html.se-store{--se-nav-h:46px;--se-nav-ctl:36px;--se-nav-gap:var(--se-space-3)}html.se-store [data-se-nav="band"]{margin-top:var(--se-nav-gap)}html.se-store .responsive_page_template_content{margin-top:var(--se-nav-gap)}html.se-store [data-se-nav="shell"],
+html.se-store:where(:not(.se-store-specials, .se-store-category)),
+.se-store:where(.se-store-specials, .se-store-category) > body{--se-nav-h:46px;--se-nav-ctl:36px;--se-nav-gap:var(--se-space-3)}html.se-store [data-se-nav="band"]{margin-top:var(--se-nav-gap)}html.se-store .responsive_page_template_content{margin-top:var(--se-nav-gap)}html.se-store [data-se-nav="shell"],
 html.se-store [data-se-nav="band"]{overflow:visible!important;background:transparent!important;border:0!important;backdrop-filter:none!important;box-shadow:none!important}html.se-store [data-se-nav="shell"]::before,
 html.se-store [data-se-nav="shell"]::after,
 html.se-store [data-se-nav="band"]::before,

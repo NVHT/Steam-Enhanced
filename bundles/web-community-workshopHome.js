@@ -1,0 +1,1 @@
+var e={"web/community/workshop/home.js":function(){return async e=>{await e.ready();let t=e.scope(),n=document.getElementById(`workshopSearchText`);return t.search(n,n?.form,document.querySelector(`.searchApps .searchAppImage`)),()=>t.destroy()}}};export{e as features};
