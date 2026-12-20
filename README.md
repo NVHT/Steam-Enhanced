@@ -135,7 +135,7 @@ Pin a guide, reply to a friend or check an achievement without leaving your game
     <td width="33%" valign="top">
       <img src="assets/features/overlay.gif" width="100%" alt="Steam overlay cards open over The Witcher 3"><br>
       <h3>In-game overlay</h3>
-      Track achievements, take notes or start a timer alongside your session and total play time. Open guides, discussions, Workshop, DLC, captures, friends or controller layouts from the bar. Pin a card to keep it visible.
+      Track achievements, take notes or start a timer alongside the clock and your session time. Open guides, discussions, Workshop, DLC, captures, friends or controller layouts from the bar. Pin a card to keep it visible.
     </td>
     <td width="33%" valign="top">
       <img src="assets/features/friends.gif" width="100%" alt="The Friends dock beside Forza Horizon 5 opens a chat and folds into a rail"><br>
