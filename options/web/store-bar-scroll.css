@@ -1,0 +1,1 @@
+html.se-store:not(.GamepadMode) [data-se-nav="band"]{transition:translate var(--se-dur-slow) var(--se-ease),opacity var(--se-dur-slow) var(--se-ease)}html.se-store:not(.GamepadMode) [data-se-nav-away] [data-se-nav="band"]{translate:0 calc(-1 * var(--se-nav-gap));opacity:0}html.se-store:not(.GamepadMode) [data-se-nav-away]{pointer-events:none}
