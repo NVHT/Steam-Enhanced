@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.5**](#v1-9-5) | Dec 21, 2026 | A tour of the theme as its preview, smaller updates |
 | [**1.9.4**](#v1-9-4) | Dec 21, 2026 | Big Picture in the theme's look, a tidier DLC list, smoother pages |
 | [**1.9.3**](#v1-9-3) | Dec 20, 2026 | A game's news in a list beside the open post, Alt+Tab fixed over web pages |
 | [**1.9.2**](#v1-9-2) | Dec 20, 2026 | Soundtrack pages, Workshop and media pages laid out like guides, fixes from the review |
@@ -79,11 +80,25 @@
 
 <br>
 
+<a name="v1-9-5"></a>
+
+## 1.9.5 · Dec 21, 2026
+
+> The theme's preview in Millennium is now a tour of it.
+
+**Client**
+- **Preview**: a tour of Home, game pages, downloads, the Store and settings replaces the startup animation.
+
+**Under the hood**
+- **Smaller updates**: the preview images no longer download with the theme.
+
+<br>
+
 <a name="v1-9-4"></a>
 
-## 1.9.4 · Dec 21, 2026
-
-> Big Picture takes the theme's look, made to be read from a sofa and used with a controller, and long pages scroll with less work behind them.
+<details>
+<summary><b>1.9.4</b> · Dec 21, 2026 · Big Picture takes the theme's look, made to be read from a sofa and used with a controller, and long pages scroll with less work behind them.</summary>
+<br>
 
 **Client**
 - **Big Picture**: the menus, Home, Library, game pages, chats, downloads, settings and overlay use the theme's colours, with a wide accent ring on what has the focus.
@@ -100,6 +115,8 @@
 
 **Under the hood**
 - **Store, Community and Help pages** read only what changed as more posts, items or comments load.
+
+</details>
 
 <br>
 
