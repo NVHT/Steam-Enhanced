@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.6**](#v1-9-6) | Dec 21, 2026 | A start that opens on a spark or your game, blurred menus and cards, Scroll to top goes back too |
 | [**1.9.5**](#v1-9-5) | Dec 21, 2026 | A tour of the theme as its preview, smaller updates |
 | [**1.9.4**](#v1-9-4) | Dec 21, 2026 | Big Picture in the theme's look, a tidier DLC list, smoother pages |
 | [**1.9.3**](#v1-9-3) | Dec 20, 2026 | A game's news in a list beside the open post, Alt+Tab fixed over web pages |
@@ -80,17 +81,46 @@
 
 <br>
 
+<a name="v1-9-6"></a>
+
+## 1.9.6 · Dec 21, 2026
+
+> Steam starts on a spark that turns into the logo, or on your game's own art. Blurred windows reach menus, cards and chats, and Scroll to top can take you back.
+
+**Client**
+- **Startup style**: Spark switch replaces Constellation, and Splash opens on the art of the game Home shows first. Quiet shows the logo with your greeting, still. A click or a key skips the opening.
+- **Greeting, Show and Special days**: write your own words for the start screen and choose what stands with them.
+- **Loading spinner**: one new design, a ring that folds into the logo's spark. The Loading spinner and Wait for Library settings are gone. The Steam style now opens at once.
+- **Blurred windows**: menus blur the desktop behind them. Cards, tips, the dock's chat and dialogs inside a window are glass over the page.
+- **Big Picture**: Store, Community and Support pages take the theme's colours, corners and font, with Steam's controller layouts kept.
+
+**Library**
+- **Scroll to top** is a switch: click it again to go back to where you were. Store and Community pages have it too.
+- **Game pages** in a narrow window no longer run past its edge or leave an empty stretch under Side cards: Left.
+
+**Fixes and polish**
+- **Backdrop, game colours and Home's random games** follow the page you're on after a slow start.
+- **Profiles** with few badges keep them at their usual size.
+
+**Under the hood**
+- **Home and the Library** do less work while you scroll or Steam redraws them.
+- **README and preview images** are about a quarter smaller.
+
+<br>
+
 <a name="v1-9-5"></a>
 
-## 1.9.5 · Dec 21, 2026
-
-> The theme's preview in Millennium is now a tour of it.
+<details>
+<summary><b>1.9.5</b> · Dec 21, 2026 · The theme's preview in Millennium is now a tour of it.</summary>
+<br>
 
 **Client**
 - **Preview**: a tour of Home, game pages, downloads, the Store and settings replaces the startup animation.
 
 **Under the hood**
 - **Smaller updates**: the preview images no longer download with the theme.
+
+</details>
 
 <br>
 
