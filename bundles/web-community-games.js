@@ -1,1 +1,1 @@
-var e={"web/community/games/page.js":function(e){return async e=>{let t=e.scope(),n=()=>{for(let e of document.querySelectorAll(`.BuguuDRxadQ-`))t.search(e.querySelector(`input`),e)};return n(),t.observe(n),()=>t.destroy()}}};export{e as features};
+var e={"web/community/games/page.js":function(e){let t=`.BuguuDRxadQ-`;return async e=>{let n=e.scope(),r=r=>{for(let i of e.changedElements(r,`${t} input`))n.search(i,i.closest(t))};return r(),n.observe(r,{filter:e.addsElement}),()=>n.destroy()}}};export{e as features};

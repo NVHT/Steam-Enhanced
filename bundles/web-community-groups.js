@@ -1,1 +1,1 @@
-var e={"web/community/groups/page.js":function(e){return e=>{let t=e.scope(),n=()=>t.search(document.querySelector(`.search_controls #searchKey`));return n(),t.observe(n),()=>t.destroy()}}};export{e as features};
+var e={"web/community/groups/page.js":function(e){return e=>{let t=e.scope(),n=null,r=null,i=()=>{let e=document.getElementById(`searchKey`);n=e?.closest(`.search_controls`)?e:null,r=n?.parentElement,n&&t.search(n,r)};return i(),t.observe(i,{filter:t=>e.addsElement(t)&&(!n?.isConnected||n.parentElement!==r)}),()=>t.destroy()}}};export{e as features};
