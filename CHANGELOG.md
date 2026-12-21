@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.4**](#v1-9-4) | Dec 21, 2026 | Big Picture in the theme's look, a tidier DLC list, smoother pages |
 | [**1.9.3**](#v1-9-3) | Dec 20, 2026 | A game's news in a list beside the open post, Alt+Tab fixed over web pages |
 | [**1.9.2**](#v1-9-2) | Dec 20, 2026 | Soundtrack pages, Workshop and media pages laid out like guides, fixes from the review |
 | [**1.9.1**](#v1-9-1) | Dec 20, 2026 | A Banner profile, the new Market, game art with a blurred desktop, a lighter Library |
@@ -78,11 +79,35 @@
 
 <br>
 
+<a name="v1-9-4"></a>
+
+## 1.9.4 · Dec 21, 2026
+
+> Big Picture takes the theme's look, made to be read from a sofa and used with a controller, and long pages scroll with less work behind them.
+
+**Client**
+- **Big Picture**: the menus, Home, Library, game pages, chats, downloads, settings and overlay use the theme's colours, with a wide accent ring on what has the focus.
+- **Big Picture Home** shows the focused game's logo, playtime and achievements over its art. **X** plays or installs it.
+
+**Library**
+- **Game pages**: the play bar is ready as soon as it's placed, and coming back to a page no longer repeats its fades.
+- **Collections, Home and the game list** do less work while you scroll or Steam redraws them.
+
+**Store**
+- **DLC**: See All's rows join the list, and a bundle of the DLC looks like a row of the Buy card.
+- **Playtests** you've asked to join keep their note under the title.
+- **View Your Queue** matches the buttons beside it.
+
+**Under the hood**
+- **Store, Community and Help pages** read only what changed as more posts, items or comments load.
+
+<br>
+
 <a name="v1-9-3"></a>
 
-## 1.9.3 · Dec 20, 2026
-
-> News opened from Home or a game's page shows the game's posts in a list, with the one you picked beside it.
+<details>
+<summary><b>1.9.3</b> · Dec 20, 2026 · News opened from Home or a game's page shows the game's posts in a list, with the one you picked beside it.</summary>
+<br>
 
 **Library**
 - **News**: a game's posts are listed beside the open one, with rate, discuss and share on top. In a narrow window the list folds into arrows. Home's trailer and game switching wait while a post is open.
@@ -92,6 +117,8 @@
 - **Alt+Tab** no longer goes back to Steam while a Store or Community page is open on Windows (#109).
 - **What's new in the theme**: the dialog after an update can no longer be skipped by a slow start.
 - **Reload UI and Restart Steam** ask in Steam's own dialog right after a reload too.
+
+</details>
 
 <br>
 
