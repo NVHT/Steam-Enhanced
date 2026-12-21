@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.3**](#v1-9-3) | Dec 20, 2026 | A game's news in a list beside the open post, Alt+Tab fixed over web pages |
 | [**1.9.2**](#v1-9-2) | Dec 20, 2026 | Soundtrack pages, Workshop and media pages laid out like guides, fixes from the review |
 | [**1.9.1**](#v1-9-1) | Dec 20, 2026 | A Banner profile, the new Market, game art with a blurred desktop, a lighter Library |
 | [**1.9.0**](#v1-9-0) | Dec 18, 2026 | Rename games, choose their artwork and open the Library under a constellation |
@@ -77,11 +78,28 @@
 
 <br>
 
+<a name="v1-9-3"></a>
+
+## 1.9.3 · Dec 20, 2026
+
+> News opened from Home or a game's page shows the game's posts in a list, with the one you picked beside it.
+
+**Library**
+- **News**: a game's posts are listed beside the open one, with rate, discuss and share on top. In a narrow window the list folds into arrows. Home's trailer and game switching wait while a post is open.
+- **What's New** without pictures: the card sits under the title and the game, and the day stays above it.
+
+**Fixes and polish**
+- **Alt+Tab** no longer goes back to Steam while a Store or Community page is open on Windows (#109).
+- **What's new in the theme**: the dialog after an update can no longer be skipped by a slow start.
+- **Reload UI and Restart Steam** ask in Steam's own dialog right after a reload too.
+
+<br>
+
 <a name="v1-9-2"></a>
 
-## 1.9.2 · Dec 20, 2026
-
-> A soundtrack's page takes the theme's look, and Workshop items, collections, screenshots and videos read like guides. Store and Community pages no longer flash Steam's look as they open.
+<details>
+<summary><b>1.9.2</b> · Dec 20, 2026 · A soundtrack's page takes the theme's look, and Workshop items, collections, screenshots and videos read like guides. Store and Community pages no longer flash Steam's look as they open.</summary>
+<br>
 
 **Library**
 - **Soundtracks**: an album's page sits under its game's art, and the title bar's player control has its own icon.
@@ -108,6 +126,8 @@
 
 **Under the hood**
 - **Artwork** comes from the separate assets branch, so updates download less.
+
+</details>
 
 <br>
 
