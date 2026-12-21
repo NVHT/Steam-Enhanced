@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.7**](#v1-9-7) | Dec 21, 2026 | Trailers that pick up where you left them, a search shortcut you choose, bars that hide |
 | [**1.9.6**](#v1-9-6) | Dec 21, 2026 | A start that opens on a spark or your game, blurred menus and cards, Scroll to top goes back too |
 | [**1.9.5**](#v1-9-5) | Dec 21, 2026 | A tour of the theme as its preview, smaller updates |
 | [**1.9.4**](#v1-9-4) | Dec 21, 2026 | Big Picture in the theme's look, a tidier DLC list, smoother pages |
@@ -81,11 +82,41 @@
 
 <br>
 
+<a name="v1-9-7"></a>
+
+## 1.9.7 · Dec 21, 2026
+
+> Trailers and broadcasts play in Steam's own video engine and pick up where you left them. The search shortcut is yours to choose, and the bars over web pages can step out of the way.
+
+**Client**
+- **Search shortcut**: press the keys you want for the title bar's search, under Navigation. It starts as Ctrl+Space in place of Ctrl+K.
+- **Keyboard shortcuts** work while a Store or Community page has the focus.
+- **Address bar** can hide, or open when you point at it.
+- **Toast size**: small, medium or large.
+- **When Steam isn't in focus**: Home's art and trailers can keep playing while you use another window.
+- **Title bar**: more room to drag the window by, the search field's magnifier and key hint included.
+- **Overlay**: a right click on a bar button opens Steam's window instead of the theme's card. **Left click** swaps the two.
+
+**Store**
+- **Trailers** go on from where you left them, move to the next at their end and stay fullscreen as they do.
+- **Store bar** can hide as you scroll, and fits narrow windows.
+- **Packs** mark the games you own or have on your wishlist.
+- **Game pages** show the game's logo as their title by default.
+
+**Fixes and polish**
+- **Alt+Tab** no longer brings Steam back in front, or stops at it twice, while a menu or the chat is over a web page.
+- **Game logos** lose their empty edges on HDR screens too.
+
+**Under the hood**
+- **hls.js** is gone: Home's full trailers, Store trailers and broadcasts use Steam's player.
+
+<br>
+
 <a name="v1-9-6"></a>
 
-## 1.9.6 · Dec 21, 2026
-
-> Steam starts on a spark that turns into the logo, or on your game's own art. Blurred windows reach menus, cards and chats, and Scroll to top can take you back.
+<details>
+<summary><b>1.9.6</b> · Dec 21, 2026 · Steam starts on a spark that turns into the logo, or on your game's own art. Blurred windows reach menus, cards and chats, and Scroll to top can take you back.</summary>
+<br>
 
 **Client**
 - **Startup style**: Spark switch replaces Constellation, and Splash opens on the art of the game Home shows first. Quiet shows the logo with your greeting, still. A click or a key skips the opening.
@@ -105,6 +136,8 @@
 **Under the hood**
 - **Home and the Library** do less work while you scroll or Steam redraws them.
 - **README and preview images** are about a quarter smaller.
+
+</details>
 
 <br>
 
