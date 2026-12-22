@@ -1,3 +1,3 @@
 :root.se-store.se-store:where(:not(.se-store-specials, .se-store-category)),
 :root.se-store.se-store:where(.se-store-specials, .se-store-category) > body,
-:root.se-community-ui.se-community-ui{--se-page-max:1200px}
+:root.se-community-ui.se-community-ui{--se-page-max:1200px}:root{--se-checkout-max:1200px}
