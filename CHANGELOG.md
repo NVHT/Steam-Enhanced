@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.8**](#v1-9-8) | Dec 22, 2026 | Checkout in your theme settings, with the companion plugin |
 | [**1.9.7**](#v1-9-7) | Dec 21, 2026 | Trailers that pick up where you left them, a search shortcut you choose, bars that hide |
 | [**1.9.6**](#v1-9-6) | Dec 21, 2026 | A start that opens on a spark or your game, blurred menus and cards, Scroll to top goes back too |
 | [**1.9.5**](#v1-9-5) | Dec 21, 2026 | A tour of the theme as its preview, smaller updates |
@@ -82,11 +83,22 @@
 
 <br>
 
+<a name="v1-9-8"></a>
+
+## 1.9.8 · Dec 22, 2026
+
+> Steam's checkout follows your theme settings, with the companion plugin.
+
+**Store**
+- **Checkout** takes your colours, font, corners and page width from Theme settings. It needs [Steam Enhanced Companion](https://github.com/NVHT/Steam-Enhanced-Companion) 1.3.0 or later; without it, checkout keeps the default look. An open checkout page changes when you reload it.
+
+<br>
+
 <a name="v1-9-7"></a>
 
-## 1.9.7 · Dec 21, 2026
-
-> Trailers and broadcasts play in Steam's own video engine and pick up where you left them. The search shortcut is yours to choose, and the bars over web pages can step out of the way.
+<details>
+<summary><b>1.9.7</b> · Dec 21, 2026 · Trailers and broadcasts play in Steam's own video engine and pick up where you left them. The search shortcut is yours to choose, and the bars over web pages can step out of the way.</summary>
+<br>
 
 **Client**
 - **Search shortcut**: press the keys you want for the title bar's search, under Navigation. It starts as Ctrl+Space in place of Ctrl+K.
@@ -109,6 +121,8 @@
 
 **Under the hood**
 - **hls.js** is gone: Home's full trailers, Store trailers and broadcasts use Steam's player.
+
+</details>
 
 <br>
 
