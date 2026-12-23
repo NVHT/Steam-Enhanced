@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.10**](#v1-9-10) | Dec 23, 2026 | Fixes from your reports: Notes that wrap, covers that stay, one click for Size on Disk |
 | [**1.9.9**](#v1-9-9) | Dec 22, 2026 | Steam's Notes window as the overlay's card, quicker toasts, Tint on every Play button |
 | [**1.9.8**](#v1-9-8) | Dec 22, 2026 | Checkout in your theme settings, with the companion plugin |
 | [**1.9.7**](#v1-9-7) | Dec 21, 2026 | Trailers that pick up where you left them, a search shortcut you choose, bars that hide |
@@ -84,11 +85,34 @@
 
 <br>
 
+<a name="v1-9-10"></a>
+
+## 1.9.10 · Dec 23, 2026
+
+> Fixes from your reports, and a lighter client while you scroll, switch games and get toasts.
+
+**Library**
+- **Recent Games** and Play Next keep their first game as a cover when you come back to Home from a game's page.
+- **Size on Disk**: a click on a game's size opens its folder or Installed Files, as the plugin's setting says, not both.
+- **Game colours** and backdrop colours change in one step as you move between games, on the rail too.
+- **Collections, the game list and Downloads** redraw only what changed as you scroll or drag.
+
+**Client**
+- **Notes**: long lines wrap and pictures scale to the note's width, in the Notes window and the overlay.
+- **Overlay**: a card that gets new data redraws alone, and long achievement and DLC lists open sooner.
+- **Toasts** in a burst keep the card on screen steady while more arrive.
+
+**Under the hood**
+- Toast windows and Big Picture's overlay load only the parts they show.
+- The Friends dock and list read your friends once per update.
+
+<br>
+
 <a name="v1-9-9"></a>
 
-## 1.9.9 · Dec 22, 2026
-
-> Steam's Notes window opens the overlay's Notes card, toasts land sooner in game, and Tint reaches every Play button.
+<details>
+<summary><b>1.9.9</b> · Dec 22, 2026 · Steam's Notes window opens the overlay's Notes card, toasts land sooner in game, and Tint reaches every Play button.</summary>
+<br>
 
 **Library**
 - **Play button › Tint** now tints every Play and Install button: covers, collections, Downloads, dialogs, toasts, the overlay and Big Picture.
@@ -112,6 +136,8 @@
 
 **Under the hood**
 - Each feature watches only its own part of a window, and the client asks for fewer files at startup.
+
+</details>
 
 <br>
 
