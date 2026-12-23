@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.9**](#v1-9-9) | Dec 22, 2026 | Steam's Notes window as the overlay's card, quicker toasts, Tint on every Play button |
 | [**1.9.8**](#v1-9-8) | Dec 22, 2026 | Checkout in your theme settings, with the companion plugin |
 | [**1.9.7**](#v1-9-7) | Dec 21, 2026 | Trailers that pick up where you left them, a search shortcut you choose, bars that hide |
 | [**1.9.6**](#v1-9-6) | Dec 21, 2026 | A start that opens on a spark or your game, blurred menus and cards, Scroll to top goes back too |
@@ -83,14 +84,47 @@
 
 <br>
 
+<a name="v1-9-9"></a>
+
+## 1.9.9 · Dec 22, 2026
+
+> Steam's Notes window opens the overlay's Notes card, toasts land sooner in game, and Tint reaches every Play button.
+
+**Library**
+- **Play button › Tint** now tints every Play and Install button: covers, collections, Downloads, dialogs, toasts, the overlay and Big Picture.
+- **Home's full trailer** starts on its first seconds rather than after eight, and fills wide screens.
+- **Game pages** come back steadier on a quick return: Activity and achievements no longer jump or replay their sparkles.
+
+**Client**
+- **Notes**: Steam's own Notes window shows the overlay's Notes card, and a note typed just before closing it is saved.
+- **Toasts** in game reach their place without the second-long wait.
+- **Overlay cards** keep focus, avatars and buttons in place as they update.
+
+**Store**
+- **Bundle and package pages** take the game page's columns and cards, with a sharper header and item art.
+- **Added to your cart** and the cart's gift picker in the theme's look.
+
+**Fixes and polish**
+- Debug reports hide text settings and more of your folder paths.
+- Themed web pages follow your page group choices on every navigation, not only on load.
+- Dates in collections and on Home follow Steam's language.
+- Augmented Steam's links join the Other sites card on bundles, and Enter in a broadcast chat's emoji search no longer sends your message.
+
+**Under the hood**
+- Each feature watches only its own part of a window, and the client asks for fewer files at startup.
+
+<br>
+
 <a name="v1-9-8"></a>
 
-## 1.9.8 · Dec 22, 2026
-
-> Steam's checkout follows your theme settings, with the companion plugin.
+<details>
+<summary><b>1.9.8</b> · Dec 22, 2026 · Steam's checkout follows your theme settings, with the companion plugin.</summary>
+<br>
 
 **Store**
 - **Checkout** takes your colours, font, corners and page width from Theme settings. It needs [Steam Enhanced Companion](https://github.com/NVHT/Steam-Enhanced-Companion) 1.3.0 or later; without it, checkout keeps the default look. An open checkout page changes when you reload it.
+
+</details>
 
 <br>
 
