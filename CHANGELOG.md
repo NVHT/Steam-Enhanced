@@ -12,6 +12,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.11**](#v1-9-11) | Dec 24, 2026 | Fixes from your reports: captures in toasts, narrow Store pages, images in Community popups |
 | [**1.9.10**](#v1-9-10) | Dec 23, 2026 | Fixes from your reports: Notes that wrap, covers that stay, one click for Size on Disk |
 | [**1.9.9**](#v1-9-9) | Dec 22, 2026 | Steam's Notes window as the overlay's card, quicker toasts, Tint on every Play button |
 | [**1.9.8**](#v1-9-8) | Dec 22, 2026 | Checkout in your theme settings, with the companion plugin |
@@ -88,11 +89,43 @@
 
 <br>
 
+<a name="v1-9-11"></a>
+
+## 1.9.11 · Dec 24, 2026
+
+> Fixes from your reports, two more Community pages in the theme's look, and safer notes.
+
+**Library**
+- **Downloads**: a change in the queue updates only its own rows, and coming back to the page is quicker.
+- **Collections** in List view build in shorter steps, and keep your place when a new sort changes nothing.
+- **Game colours** and backdrops no longer keep the wrong art when Steam swaps it while it loads.
+
+**Client**
+- **Screenshot toasts** show your capture instead of the game's art.
+- **Notes**: a note typed or deleted just before you close the window or the game is saved, and a notes file Steam can't read offers Try again.
+- **Overlay cards** ignore late answers for another game or period, and a layout's name and Workshop titles appear once Steam sends them.
+- **Friends**: Steam's loading screen stays inside the dock, with one spinner.
+
+**Store**
+- **Game pages** in windows up to 1100px wide stack into one column, so Buy rows are no longer squeezed.
+
+**Community**
+- **Notifications** and **Friends who play** take the theme's look.
+- **Images and Workshop previews** opened in a popup are full size again, no longer tiny.
+
+**Plugins**
+- **How Long To Beat**: its box no longer squeezes a Store page's title row or moves Community Hub.
+
+**Under the hood**
+- Settings search and the debug recorder load only when they're used, and Home, the Wishlist and hubs repeat less work.
+
+<br>
+
 <a name="v1-9-10"></a>
 
-## 1.9.10 · Dec 23, 2026
-
-> Fixes from your reports, and a lighter client while you scroll, switch games and get toasts.
+<details>
+<summary><b>1.9.10</b> · Dec 23, 2026 · Fixes from your reports, and a lighter client while you scroll, switch games and get toasts.</summary>
+<br>
 
 **Library**
 - **Recent Games** and Play Next keep their first game as a cover when you come back to Home from a game's page.
@@ -108,6 +141,8 @@
 **Under the hood**
 - Toast windows and Big Picture's overlay load only the parts they show.
 - The Friends dock and list read your friends once per update.
+
+</details>
 
 <br>
 
