@@ -1,0 +1,6 @@
+html.se-community-friends .profile_groups .as-sortbox,
+html.se-community-friends-play .as-sortbox{display:flex;align-items:center;gap:var(--se-space-2);max-width:100%;color:var(--se-text-muted)}html.se-community-friends .profile_groups .as-label,
+html.se-community-friends-play .as-label{margin:0;font:var(--se-type-small)}html.se-community-friends .profile_groups .as-container,
+html.se-community-friends-play .as-container{width:156px;min-width:0}html.se-community-friends .profile_groups .as-reverse,
+html.se-community-friends-play .as-reverse{display:grid;place-items:center;flex:none;width:var(--se-btn-h);height:var(--se-btn-h);padding:0;border:0;border-radius:var(--se-radius-control);background:var(--se-btn-bg);box-shadow:var(--se-btn-edge);color:var(--se-btn-color)}html.se-community-friends .profile_groups .as-reverse:hover,
+html.se-community-friends-play .as-reverse:hover{background:var(--se-btn-bg-hover);color:var(--se-btn-color-hover)}html:is(.se-community-friends, .se-community-friends-play) .as-reverse > i{display:grid}html:is(.se-community-friends, .se-community-friends-play) .as-reverse path[d^="M300.3 199"]{transform:translateY(32px)}html:is(.se-community-friends, .se-community-friends-play) .as-reverse path[d^="M300.3 440"]{transform:translateY(-32px)}
