@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Open Steam to your games.</b><br>
-  A Millennium theme for the Steam desktop client, the in-game overlay and Steam’s web pages.
+  A Millennium theme for the Steam desktop client, Big Picture, the in-game overlay and Steam’s web pages.
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@
 <table>
   <tr>
     <td colspan="3">
-      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/overview.gif" width="100%" alt="Library Home switches from The Witcher 3 to Cyberpunk 2077, opens the Cyberpunk game page and theme colours, then returns through The Witcher 3’s achievements.">
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/overview.gif" width="100%" alt="A tour from sign-in to Library Home, the Cyberpunk 2077 and The Witcher 3 game pages, Downloads and the Store, ending on colour presets in Theme settings.">
     </td>
   </tr>
   <tr>
@@ -102,14 +102,14 @@ See what’s ready to play, what’s still downloading and how close you are to 
     <td width="50%" valign="top">
       <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/game.gif" width="100%" alt="Achievement progress and the gold Mastered banner in The Witcher 3"><br>
       <h3>Game pages</h3>
-      Check HowLongToBeat estimates, collections and achievement rarity just below the artwork. See who plays and catch up on friends’ activity alongside game news. Unlock every achievement to earn the gold <b>Mastered</b> banner. Hide individual sections as you like.
+      Check HowLongToBeat estimates, collections and achievement rarity just below the artwork. See who plays and catch up on friends’ activity alongside game news. Unlock every achievement to earn the gold <b>Mastered</b> banner. Open a news post to read it beside the game’s other posts. Hide individual sections as you like.
     </td>
   </tr>
   <tr>
     <td valign="top">
       <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/library.gif" width="100%" alt="Assassin’s Creed collection in Grid, Wide and List views"><br>
       <h3>Library and collections</h3>
-      Browse collections in <b>Grid</b>, <b>Wide</b> or <b>List</b> view. Hover over a cover to preview the game in the header. Each cover shows whether the game is ready, updating or waiting to install. Play or install it directly from there.
+      Browse collections in <b>Grid</b>, <b>Wide</b> or <b>List</b> view. Hover over a cover to preview the game in the header. Each cover shows whether the game is ready, updating or waiting to install. Play or install it directly from there. Right-click a game and choose <b>Rename</b> to change its title and its place in A–Z.
     </td>
     <td valign="top">
       <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/downloads.gif" width="100%" alt="Ghost of Tsushima download progress, speed graph and queue"><br>
@@ -135,7 +135,7 @@ Pin a guide, reply to a friend or check an achievement without leaving your game
     <td width="33%" valign="top">
       <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/overlay.gif" width="100%" alt="Steam overlay cards open over The Witcher 3"><br>
       <h3>In-game overlay</h3>
-      Track achievements, take notes or start a timer alongside the clock and your session time. Open guides, discussions, Workshop, DLC, captures, friends or controller layouts from the bar. Pin a card to keep it visible.
+      Track achievements, take notes or start a timer alongside the clock and your session time. Open guides, discussions, Workshop, DLC, captures, friends or controller layouts from the bar. Pin a card to keep it visible. Your notes also open in Steam’s own Notes window.
     </td>
     <td width="33%" valign="top">
       <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/friends.gif" width="100%" alt="The Friends dock beside Forza Horizon 5 opens a chat and folds into a rail"><br>
@@ -166,7 +166,7 @@ The same controls and colours follow you from sign-in to checkout.
     <td width="50%" valign="top">
       <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/command-center.gif" width="100%" alt="Command Center shows game settings, then finds two Forza games and their collection. Enter opens Forza Horizon 5."><br>
       <h3>Command Center</h3>
-      Press <kbd>Ctrl</kbd>+<kbd>K</kbd> to find games, friends, collections and settings.<br><br><kbd>Enter</kbd> opens the selected result.<br><kbd>Ctrl</kbd>+<kbd>Enter</kbd> plays or installs a game.
+      Press <kbd>Ctrl</kbd>+<kbd>Space</kbd>, or a shortcut you choose, to find games, friends, collections and settings.<br><br><kbd>Enter</kbd> opens the selected result.<br><kbd>Ctrl</kbd>+<kbd>Enter</kbd> plays or installs a game.
     </td>
     <td width="50%" valign="top">
       <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/features/settings.gif" width="100%" alt="The performance monitor moves across the Ghost of Tsushima preview as the FPS graph is enabled"><br>
@@ -189,11 +189,11 @@ The same controls and colours follow you from sign-in to checkout.
 
 | Page | Highlights |
 | --- | --- |
-| **Store** | Featured games, ranked lists and trailers, plus a reading view for About This Game on game pages |
+| **Store** | Featured games, ranked lists and trailers that resume where you left them, plus a reading view for About This Game on game pages |
 | **Browse and search** | Aligned dates, reviews and prices across search results, plus layouts for Charts, Labs, DLC, Next Fest, sales and New & Upcoming |
-| **Wishlist and checkout** | Wishlist filters based on your top tags and a visible order total through payment |
+| **Wishlist and checkout** | Wishlist filters based on your top tags and a visible order total through payment. With the [companion](#companion), checkout follows your theme settings. |
 | **Account** | Sidebar navigation from purchase history to Family View, plus a table of contents for agreements |
-| **Community** | Profile backgrounds, Activity, Hub news, guides, discussions, inventory and the Market |
+| **Community** | Profiles under a full-width background, Activity, Hub news, guides, Workshop, discussions, inventory, trades and Steam’s new Market |
 | **Support** | The full help flow, from the first question to a refund request |
 
 </details>
@@ -208,6 +208,7 @@ The same controls and colours follow you from sign-in to checkout.
 | **Title bar** | Search games, friends, pages, settings and actions. Access Library filters, Home, Friends & Chat and your account. |
 | **Game menus** | Right-click to play, favourite, browse files, hide, uninstall or rename a game. Search collections from the same menu. |
 | **Windows** | Use game artwork as a backdrop or show your desktop through Acrylic or Mica on Windows. |
+| **Big Picture** | Read the menus, Home, Library, game pages and overlay from the sofa, with a wide ring on what has the focus. On Home, press <kbd>X</kbd> to play or install the focused game. |
 | **System tray** | Check your status and active download, then open recent games or Steam pages. |
 | **Dialogs** | Game artwork and profile pictures identify installs, backups, activations, collections, group settings and nicknames. |
 | **About Steam and System Information** | Copy build details and filter specifications. Addresses and hardware IDs stay blurred until selected. |
@@ -221,7 +222,7 @@ The same controls and colours follow you from sign-in to checkout.
 
 | Shortcut | Action |
 | --- | --- |
-| <kbd>Ctrl</kbd>+<kbd>K</kbd> | Open Command Center |
+| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Open Command Center. Change it under **Navigation → Search shortcut**. |
 | <kbd>Ctrl</kbd>+<kbd>`</kbd> | Open Steam Settings |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> | Open Theme settings |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd> | Open Millennium |
@@ -254,16 +255,16 @@ Changes apply immediately across windows and web pages. Each tab has its own sea
 | Tab | What you can change |
 | --- | --- |
 | **Appearance** | 26 colour presets, custom palettes, Play button and game colours, fonts, corners, glass, contrast, motion, backdrops, menus and tray games |
-| **Navigation** | Rail buttons, labels, recent games, search scope, click and hover actions, avatar labels, wallet and shortcuts |
-| **Startup** | Startup style, Library loading and the shared spinner |
+| **Navigation** | Rail buttons, labels, recent games, search scope and shortcut, click and hover actions, avatar labels, wallet and keyboard shortcuts |
+| **Startup** | Startup style (Spark switch, Splash, Quiet or Steam), your own greeting, what appears with it and special days |
 | **Home** | Home layout, featured games, rotation, backgrounds and panels |
 | **Library** | Cover badges, Play bar and button, game page sections, side cards, achievement rarity and groups, sorting, trademark symbols, logo position and Downloads |
 | **Collections** | Header layout, scrolling and artwork |
 | **Friends** | Dock visibility at startup, chat placement, offline friends, profile cards and backgrounds |
-| **Toasts** | Notification style, position and duration |
-| **Overlay** | Overlay layout and backdrop darkness |
-| **Web pages** | Sites to style and page width |
-| **Millennium** | Settings and Library Manager placement in a window, over the client or on a separate page |
+| **Toasts** | Notification style, size, position, duration and queue |
+| **Overlay** | Cards, what the bar shows, what a left click opens and backdrop darkness |
+| **Web pages** | Pages to style, page width, Store and address bars, game titles and profile layout |
+| **Millennium** | Theme settings, Millennium Settings and Library Manager placement in a window, over the client or on a separate page |
 | **Developer** | Steam developer mode and debug logging for bug reports |
 
 </details>
@@ -321,7 +322,7 @@ You can edit colours, corner radii, shadows and timings under `:root` in `core/t
 
 [Download the latest release](https://github.com/NVHT/Steam-Enhanced-Companion/releases/latest) · [Installation guide](https://github.com/NVHT/Steam-Enhanced-Companion#install)
 
-The **Artwork Browser** requires Companion **1.2.0** or later.
+The **Artwork Browser** requires Companion **1.2.0** or later. Checkout in your colours, font, corners and page width requires **1.3.0** or later.
 
 <details>
 <summary><b>Set up the Artwork Browser</b></summary>
@@ -377,7 +378,7 @@ Yes. Open **Theme settings** and choose which parts to keep.
 - **Home** — Select Steam’s original Home.
 - **Toasts** — Turn off **Restyle toasts**.
 - **Overlay** — Turn off **Restyle the overlay**.
-- **Web pages** — Disable styling for individual sites.
+- **Web pages** — Choose which groups of Store and Community pages to style, or turn off Support.
 
 To switch themes entirely, open **Steam → Millennium → Themes**.
 
@@ -439,7 +440,6 @@ Steam Enhanced uses the [MIT License](LICENSE). Each bundled component has its o
 | --- | --- | --- |
 | [SN Pro](https://github.com/supernotes/sn-pro) · © 2024 The SN Pro Project Authors | Default typeface | SIL Open Font License 1.1 · [`core/fonts/SNPro-OFL.txt`](core/fonts/SNPro-OFL.txt) |
 | [Xmind](https://github.com/lamzhonghang/xmind) · © 2025 The Xmind Project Authors | Optional typeface | SIL Open Font License 1.1 · [`core/fonts/Xmind-OFL.txt`](core/fonts/Xmind-OFL.txt) |
-| [hls.js](https://github.com/video-dev/hls.js) 1.6.15 · © 2017 Dailymotion | Store trailers and the Home stage's trailer background | Apache License 2.0 · [`web/store/vendor/hls.js-LICENSE`](web/store/vendor/hls.js-LICENSE) |
 
 <br>
 
