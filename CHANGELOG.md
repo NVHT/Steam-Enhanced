@@ -12,6 +12,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.18**](#v1-9-18) | Dec 25, 2026 | Interface sounds play again |
 | [**1.9.17**](#v1-9-17) | Dec 25, 2026 | Interface sounds that turn on Steam's own switch, the Artwork Browser's button optional |
 | [**1.9.16**](#v1-9-16) | Dec 25, 2026 | An Artwork Browser in whole rows with more filters, plugins' settings themed in the Library Manager |
 | [**1.9.15**](#v1-9-15) | Dec 25, 2026 | Chats over web pages open again, your own avatar at every start, lighter searches |
@@ -95,17 +96,30 @@
 
 <br>
 
+<a name="v1-9-18"></a>
+
+## 1.9.18 · Dec 25, 2026
+
+> A fix for Interface sounds, which played nothing in the desktop client.
+
+**Client**
+- **Interface sounds** play on clicks, switches and sliders, and on hover if you choose it. Their script failed as it started, so they stayed silent even with Steam's own sounds on.
+
+<br>
+
 <a name="v1-9-17"></a>
 
-## 1.9.17 · Dec 25, 2026
-
-> Interface sounds that turn on Steam's own switch when it's off, and a game page without the Artwork Browser's button if you like.
+<details>
+<summary><b>1.9.17</b> · Dec 25, 2026 · Interface sounds that turn on Steam's own switch when it's off, and a game page without the Artwork Browser's button if you like.</summary>
+<br>
 
 **Library**
 - **Artwork Browser** (Theme settings, Library): turn it off to take its button off game pages. Artwork you've applied stays.
 
 **Client**
 - **Interface sounds** stayed silent while Steam's own were off, on Big Picture's Audio page. Choosing Clicks or Clicks and hover now turns those on, for Big Picture too. If they are off since, the setting says so and has a button for it.
+
+</details>
 
 <br>
 
