@@ -12,6 +12,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.13**](#v1-9-13) | Dec 25, 2026 | Friend Activity by day, event posts in the theme's look, more of the desktop through Acrylic |
 | [**1.9.12**](#v1-9-12) | Dec 25, 2026 | Badges at the page's full width, In Cart on the wishlist, more plugins' settings themed |
 | [**1.9.11**](#v1-9-11) | Dec 24, 2026 | Fixes from your reports: captures in toasts, narrow Store pages, images in Community popups |
 | [**1.9.10**](#v1-9-10) | Dec 23, 2026 | Fixes from your reports: Notes that wrap, covers that stay, one click for Size on Disk |
@@ -90,11 +91,39 @@
 
 <br>
 
+<a name="v1-9-13"></a>
+
+## 1.9.13 · Dec 25, 2026
+
+> Friend Activity laid out by day, event posts in the theme's look everywhere, and more of the desktop through Acrylic.
+
+**Client**
+- **Acrylic** lets the desktop through Downloads, collection pages, Recordings & Screenshots, a group chat's settings and Steam's prompts.
+- **Chat over a web page** is blurred too, with companion plugin 1.4.0.
+- **Splash** draws its line in the right place again, and its art lands on Home.
+
+**Store**
+- **News**: an event's page, and the posts opened over a game's page, take the theme's look.
+- **Trailers** on sale cards open in the theme's viewer on Steam's newer pages too.
+- **Narrow windows**: purchase history scrolls sideways and keeps every column, the wishlist keeps your categories, and the front page's tabs wrap.
+- **Account**: Steam's notices show as a card above your details.
+
+**Community**
+- **Friend Activity**: each day shows Today or Yesterday and counts its friends, new games and achievements. Purchases and reviews show game covers, and favourites in a row become tiles.
+- **Your shortcuts** and Add Friends move into Friend Activity's header.
+- **Screenshots, artwork and videos** opened in a popup fill it, with votes and comments in a column beside them.
+- **Announcements** and recent events of games and groups take the theme's look, buy boxes in them included.
+
+**Under the hood**
+- The cart no longer measures hover cards to style them.
+
+<br>
+
 <a name="v1-9-12"></a>
 
-## 1.9.12 · Dec 25, 2026
-
-> Badges at the page's full width, what's in your cart shown on the wishlist, and more plugins' settings in the theme's look.
+<details>
+<summary><b>1.9.12</b> · Dec 25, 2026 · Badges at the page's full width, what's in your cart shown on the wishlist, and more plugins' settings in the theme's look.</summary>
+<br>
 
 **Friends**
 - **Pictures, videos and players** in a chat fit their bubble, spoilers and collapsed ones too.
@@ -118,6 +147,8 @@
 **Under the hood**
 - Searches, long lists, dropdowns and download progress repeat less work.
 - Store and Community pages share the client's messages with Steam's own scripts, so neither misses them.
+
+</details>
 
 <br>
 
