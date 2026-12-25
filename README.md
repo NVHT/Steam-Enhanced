@@ -355,9 +355,10 @@ Steam Enhanced also styles these compatible Millennium plugins.
 | **[Player Count](https://github.com/swindlesmccoop/playercount-badge)** | Live player counts, in place of the theme's own | Game page |
 | **[ProtonDB Library Badges](https://github.com/Yohlo/protondb-library-badges)** | ProtonDB ratings for Linux and Steam Deck | Game page · Library |
 | **[Achievement Manager](https://github.com/madmaxgrey/AchievementManager)** | Unlocking and locking achievements | Game page · Own window |
+| **[Achievement Styles](https://github.com/lokalizator-repo/Achievement-Styles)** | PlayStation and Xbox achievement notifications | Millennium Settings |
 | **[SteamGridDB](https://github.com/DevsNate/SteamGridDB-Millennium)** | Custom grids, heroes, logos and icons | Own window |
 | **[Brew Hub](https://github.com/madmaxgrey/BrewHub)** | Community themes and plugins, and plugins straight from GitHub | Millennium Settings |
-| **[Steam Cartridges](https://github.com/gunCannoli/steam-cartridges)** | A non-Steam game's details and achievements | Game page |
+| **[Steam Cartridges](https://github.com/gunCannoli/steam-cartridges)** | A non-Steam game's details and achievements | Game page · Millennium Settings · Own window |
 | **[Game Theme Song](https://github.com/BambooFury/Game-Theme-Song)** | Each game's theme music | Game page · Own window |
 
 <br>
