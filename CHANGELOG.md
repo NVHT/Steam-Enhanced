@@ -12,6 +12,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.12**](#v1-9-12) | Dec 25, 2026 | Badges at the page's full width, In Cart on the wishlist, more plugins' settings themed |
 | [**1.9.11**](#v1-9-11) | Dec 24, 2026 | Fixes from your reports: captures in toasts, narrow Store pages, images in Community popups |
 | [**1.9.10**](#v1-9-10) | Dec 23, 2026 | Fixes from your reports: Notes that wrap, covers that stay, one click for Size on Disk |
 | [**1.9.9**](#v1-9-9) | Dec 22, 2026 | Steam's Notes window as the overlay's card, quicker toasts, Tint on every Play button |
@@ -89,11 +90,42 @@
 
 <br>
 
+<a name="v1-9-12"></a>
+
+## 1.9.12 · Dec 25, 2026
+
+> Badges at the page's full width, what's in your cart shown on the wishlist, and more plugins' settings in the theme's look.
+
+**Friends**
+- **Pictures, videos and players** in a chat fit their bubble, spoilers and collapsed ones too.
+- **Sending a picture or clip**: its preview, progress and errors take the theme's look.
+
+**Store**
+- **In Cart**: a game already in your cart has a green button with a ticked cart on the wishlist, its grid, and game and package pages.
+- **Added to your cart** on the wishlist takes the theme's look, as on the rest of the Store.
+- **Cart**: a sale's trading cards, and how close the next one is, in a card.
+
+**Community**
+- **Badges**: two a row where they fit, and a game's cards fill the page.
+- **Booster Pack Creator** shows its boosters as tiles, and the games a booster can drop for in columns under letters.
+- **Avatars** have an even ring.
+
+**Plugins**
+- **Settings pages** of Achievement Styles, Achievement Manager, HowLongToBeat, SteamGridDB, Steam Cartridges and Game Theme Song take the theme's look.
+- **Game Theme Song** 2.5's window is themed again.
+- **Achievement Styles** keeps its own notifications as it draws them.
+
+**Under the hood**
+- Searches, long lists, dropdowns and download progress repeat less work.
+- Store and Community pages share the client's messages with Steam's own scripts, so neither misses them.
+
+<br>
+
 <a name="v1-9-11"></a>
 
-## 1.9.11 · Dec 24, 2026
-
-> Fixes from your reports, two more Community pages in the theme's look, and safer notes.
+<details>
+<summary><b>1.9.11</b> · Dec 24, 2026 · Fixes from your reports, two more Community pages in the theme's look, and safer notes.</summary>
+<br>
 
 **Library**
 - **Downloads**: a change in the queue updates only its own rows, and coming back to the page is quicker.
@@ -118,6 +150,8 @@
 
 **Under the hood**
 - Settings search and the debug recorder load only when they're used, and Home, the Wishlist and hubs repeat less work.
+
+</details>
 
 <br>
 
