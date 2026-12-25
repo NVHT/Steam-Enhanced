@@ -12,6 +12,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.15**](#v1-9-15) | Dec 25, 2026 | Chats over web pages open again, your own avatar at every start, lighter searches |
 | [**1.9.14**](#v1-9-14) | Dec 25, 2026 | Interface sounds, the play bar's stats as you choose, everyone in the folded Friends dock |
 | [**1.9.13**](#v1-9-13) | Dec 25, 2026 | Friend Activity by day, event posts in the theme's look, more of the desktop through Acrylic |
 | [**1.9.12**](#v1-9-12) | Dec 25, 2026 | Badges at the page's full width, In Cart on the wishlist, more plugins' settings themed |
@@ -92,11 +93,34 @@
 
 <br>
 
+<a name="v1-9-15"></a>
+
+## 1.9.15 · Dec 25, 2026
+
+> A fix for chats that no longer opened over a web page, your own avatar at every start, and lighter searches.
+
+**Client**
+- **The startup greeting** shows your own avatar at full size, never Steam's question mark or another account's.
+- **Search**, the friend picker and Theme settings do less work as you type or change something.
+
+**Library**
+- **Home in a small window**: a game's text and stats stay inside the stage while it installs.
+- **Achievements and collections** are read and counted with less work on game pages, Home and menus.
+
+**Friends**
+- **Chat over a web page** opens again. 1.9.14 broke it.
+
+**Store and Community**
+- **The Market's game filter** answers quicker and follows the list as Steam changes it.
+- **The emoticon picker** in a broadcast's chat keeps its pictures as you search.
+
+<br>
+
 <a name="v1-9-14"></a>
 
-## 1.9.14 · Dec 25, 2026
-
-> Big Picture's sounds in the desktop client, the play bar's stats as you choose them, and everyone in the folded Friends dock.
+<details>
+<summary><b>1.9.14</b> · Dec 25, 2026 · Big Picture's sounds in the desktop client, the play bar's stats as you choose them, and everyone in the folded Friends dock.</summary>
+<br>
 
 **Library**
 - **Play bar stats** (Theme settings, Library): turn off any stat beside Play, from last played and playtime to players and size on disk.
@@ -110,6 +134,8 @@
 - **Steam groups' chats** show the group's picture in the dock and the overlay's Friends card, and initials when the group has none.
 - **Chat over a web page** lets the blur through, with your tint and palette, and follows a settings change while it's open.
 - **Pictures that failed to load** are tried again after five minutes.
+
+</details>
 
 <br>
 
