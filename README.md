@@ -42,7 +42,7 @@
 <table>
   <tr>
     <td colspan="3">
-      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/overview.gif" width="100%" alt="A tour from sign-in to Library Home, the Cyberpunk 2077 and The Witcher 3 game pages, Downloads and the Store, ending on colour presets in Theme settings.">
+      <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/one-card.gif" width="100%" alt="The Witcher 3 carried through the theme: the Splash startup, Home, the collection, its game page, an achievement toast, the in-game overlay and the Store, ending on Theme settings changing the colours, avatars and window backdrop.">
     </td>
   </tr>
   <tr>
