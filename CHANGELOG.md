@@ -12,6 +12,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.17**](#v1-9-17) | Dec 25, 2026 | Interface sounds that turn on Steam's own switch, the Artwork Browser's button optional |
 | [**1.9.16**](#v1-9-16) | Dec 25, 2026 | An Artwork Browser in whole rows with more filters, plugins' settings themed in the Library Manager |
 | [**1.9.15**](#v1-9-15) | Dec 25, 2026 | Chats over web pages open again, your own avatar at every start, lighter searches |
 | [**1.9.14**](#v1-9-14) | Dec 25, 2026 | Interface sounds, the play bar's stats as you choose, everyone in the folded Friends dock |
@@ -94,11 +95,25 @@
 
 <br>
 
+<a name="v1-9-17"></a>
+
+## 1.9.17 · Dec 25, 2026
+
+> Interface sounds that turn on Steam's own switch when it's off, and a game page without the Artwork Browser's button if you like.
+
+**Library**
+- **Artwork Browser** (Theme settings, Library): turn it off to take its button off game pages. Artwork you've applied stays.
+
+**Client**
+- **Interface sounds** stayed silent while Steam's own were off, on Big Picture's Audio page. Choosing Clicks or Clicks and hover now turns those on, for Big Picture too. If they are off since, the setting says so and has a button for it.
+
+<br>
+
 <a name="v1-9-16"></a>
 
-## 1.9.16 · Dec 25, 2026
-
-> An Artwork Browser that fills its pane and filters further, plugins' settings in the theme's look again, and lighter covers and chats.
+<details>
+<summary><b>1.9.16</b> · Dec 25, 2026 · An Artwork Browser that fills its pane and filters further, plugins' settings in the theme's look again, and lighter covers and chats.</summary>
+<br>
 
 **Library**
 - **The Artwork Browser** shows whole rows and scrolls a page at a time. Each picture names its file type, and animated ones stay still until you point at them.
@@ -112,6 +127,8 @@
 **Plugins**
 - **Plugins' settings** take the theme's look in the Library Manager, where Millennium now opens them: Brew Hub, Achievement Manager, HowLongToBeat, SteamGridDB, Steam Cartridges, Game Theme Song and Achievement Styles.
 - **Brew Hub 1.3**: its settings page has its cards back.
+
+</details>
 
 <br>
 
