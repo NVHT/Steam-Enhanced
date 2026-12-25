@@ -12,6 +12,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.14**](#v1-9-14) | Dec 25, 2026 | Interface sounds, the play bar's stats as you choose, everyone in the folded Friends dock |
 | [**1.9.13**](#v1-9-13) | Dec 25, 2026 | Friend Activity by day, event posts in the theme's look, more of the desktop through Acrylic |
 | [**1.9.12**](#v1-9-12) | Dec 25, 2026 | Badges at the page's full width, In Cart on the wishlist, more plugins' settings themed |
 | [**1.9.11**](#v1-9-11) | Dec 24, 2026 | Fixes from your reports: captures in toasts, narrow Store pages, images in Community popups |
@@ -91,11 +92,32 @@
 
 <br>
 
+<a name="v1-9-14"></a>
+
+## 1.9.14 · Dec 25, 2026
+
+> Big Picture's sounds in the desktop client, the play bar's stats as you choose them, and everyone in the folded Friends dock.
+
+**Library**
+- **Play bar stats** (Theme settings, Library): turn off any stat beside Play, from last played and playtime to players and size on disk.
+
+**Client**
+- **Interface sounds** (Theme settings, Appearance): Big Picture's sounds on clicks, switches and sliders, and on hover if you like. Off until you choose them.
+- **Blurred windows**: a panel over the page blurs what's under it, which no longer shows sharp through it.
+
+**Friends**
+- **Friends when folded** (Theme settings, Friends): the folded dock can list everyone and scroll, in place of the first few and a +N tile.
+- **Steam groups' chats** show the group's picture in the dock and the overlay's Friends card, and initials when the group has none.
+- **Chat over a web page** lets the blur through, with your tint and palette, and follows a settings change while it's open.
+- **Pictures that failed to load** are tried again after five minutes.
+
+<br>
+
 <a name="v1-9-13"></a>
 
-## 1.9.13 · Dec 25, 2026
-
-> Friend Activity laid out by day, event posts in the theme's look everywhere, and more of the desktop through Acrylic.
+<details>
+<summary><b>1.9.13</b> · Dec 25, 2026 · Friend Activity laid out by day, event posts in the theme's look everywhere, and more of the desktop through Acrylic.</summary>
+<br>
 
 **Client**
 - **Acrylic** lets the desktop through Downloads, collection pages, Recordings & Screenshots, a group chat's settings and Steam's prompts.
@@ -116,6 +138,8 @@
 
 **Under the hood**
 - The cart no longer measures hover cards to style them.
+
+</details>
 
 <br>
 
