@@ -14,8 +14,6 @@ html.se-store:not(#se-none) :is(.trailercarousel, .contenthubmaincarousel, .cHqc
 html.se-store:not(#se-none) :is(.PFP2RDjCi0w-, .K2PjXmYWvSg-, .UYfcYZDtfbs-) .KoUJweWUwjY-,
 .se-store .sale_item_browser .Bqc713MLolI- .vlV-ugrnJq4-,
 .se-store-charts :is(.trailercarousel, .ePX9MYfM-Go-, .sOfplIxZTL4-) .vlV-ugrnJq4-,
-html.se-store:not(#se-none) [data-se-hcard] .WishlistButton,
-html.se-store:not(#se-none) [data-se-hcard] [data-se-hcard-wish],
 html.se-store-labs:not(#se-none) .labs-content .shipped,
 html.se-store-labs:not(#se-none) .labs-content .shelved{border-radius:var(--se-radius-control)!important;background:var(--se-glass-chip)!important;backdrop-filter:var(--se-blur-chip);box-shadow:var(--se-edge-glass)!important}html.se-store-rows:not(#se-none) [data-se-tile] .broadcast_live_stream_icon,
 html.se-store-curators:not(#se-none) .store_capsule > .broadcast_live_stream_icon{display:inline-flex!important;align-items:center;gap:var(--se-space-2);box-sizing:border-box;height:var(--se-corner-h);margin:0!important;padding:0 var(--se-space-3)!important;background-image:none;color:var(--se-white);font-size:var(--se-fs-xs);font-weight:700;letter-spacing:.06em;line-height:1;text-transform:uppercase}html.se-store-rows:not(#se-none) [data-se-tile] .broadcast_live_stream_icon::before,
