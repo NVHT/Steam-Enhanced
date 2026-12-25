@@ -1,0 +1,1 @@
+var e={"web/store/widget/page.js":function(e){return async e=>{await e.ready();let t=[...document.querySelectorAll(`#widget :is(.discount_block, .game_purchase_price)`)];for(let n of t)e.tagPrice(n);return()=>{for(let n of t)e.untagPrice(n)}}}};export{e as features};
