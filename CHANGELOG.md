@@ -12,6 +12,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.9.16**](#v1-9-16) | Dec 25, 2026 | An Artwork Browser in whole rows with more filters, plugins' settings themed in the Library Manager |
 | [**1.9.15**](#v1-9-15) | Dec 25, 2026 | Chats over web pages open again, your own avatar at every start, lighter searches |
 | [**1.9.14**](#v1-9-14) | Dec 25, 2026 | Interface sounds, the play bar's stats as you choose, everyone in the folded Friends dock |
 | [**1.9.13**](#v1-9-13) | Dec 25, 2026 | Friend Activity by day, event posts in the theme's look, more of the desktop through Acrylic |
@@ -93,11 +94,32 @@
 
 <br>
 
+<a name="v1-9-16"></a>
+
+## 1.9.16 · Dec 25, 2026
+
+> An Artwork Browser that fills its pane and filters further, plugins' settings in the theme's look again, and lighter covers and chats.
+
+**Library**
+- **The Artwork Browser** shows whole rows and scrolls a page at a time. Each picture names its file type, and animated ones stay still until you point at them.
+- **Its filters** now cover animated or static pictures and SteamGridDB's tags. Humor, adult content and flashing lights stay out until you ask for them.
+- **Its tabs** keep what they loaded when you come back to them.
+- **Covers and achievements** take less work to draw as you scroll and as they change.
+
+**Friends**
+- **Long chats** do less work for each new message.
+
+**Plugins**
+- **Plugins' settings** take the theme's look in the Library Manager, where Millennium now opens them: Brew Hub, Achievement Manager, HowLongToBeat, SteamGridDB, Steam Cartridges, Game Theme Song and Achievement Styles.
+- **Brew Hub 1.3**: its settings page has its cards back.
+
+<br>
+
 <a name="v1-9-15"></a>
 
-## 1.9.15 · Dec 25, 2026
-
-> A fix for chats that no longer opened over a web page, your own avatar at every start, and lighter searches.
+<details>
+<summary><b>1.9.15</b> · Dec 25, 2026 · A fix for chats that no longer opened over a web page, your own avatar at every start, and lighter searches.</summary>
+<br>
 
 **Client**
 - **The startup greeting** shows your own avatar at full size, never Steam's question mark or another account's.
@@ -113,6 +135,8 @@
 **Store and Community**
 - **The Market's game filter** answers quicker and follows the list as Steam changes it.
 - **The emoticon picker** in a broadcast's chat keeps its pictures as you search.
+
+</details>
 
 <br>
 
