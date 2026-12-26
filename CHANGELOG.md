@@ -1,12 +1,45 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10-light.png"><img alt="Steam Enhanced 1.10" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10.png" width="100%"></picture>
 
-<a name="v1-10-1"></a>
+<a name="v1-10-2"></a>
 
-## 1.10.1 · Dec 26, 2026
+## 1.10.2 · Dec 26, 2026
 
-> A fix for 1.10.0 on Windows, where the main window went back to Steam's own look.
+> Game Names in a window of its own, website buttons on the play bar, support for Sortium, and blurred windows on Linux.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library.svg" width="24" align="top"></picture>
+**Library**
+- **Game Names**: every game you renamed is in one list, saved together, in a window of its own (Theme Settings, Library) or from **All Names** in Rename. **Rename** holds one game and shows its place in A–Z as you type.
+- **Website Buttons** (Theme Settings, Game Page): Nexus Mods, PCGamingWiki and SteamDB beside the play bar's own buttons, opened in your browser or in Steam. They are off until you pick them.
+- **Reverse Order** in the menu of Home's games panels turns their order round.
+- **Long note names** on a game's page end in "…" instead of running past the card ([#128](https://github.com/NVHT/Steam-Enhanced/issues/128)).
 
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
+**Client**
+- **Library Manager Opens In** has a fourth choice, **Millennium Settings**: a page of that window. **Settings Open In** is now **Millennium Settings Open In**.
+- **Blurred windows on Linux**: Window Backdrop shows your desktop on KDE Plasma and Hyprland. It needs [companion 1.6.0](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.6.0) or later.
+- **Interface sounds** play on more of the client: the rail, News, the bell, your avatar, the game list's menu and each window's own buttons. A right click, opening a game, and going Home, back or forward sound too.
+- **The sign-in window** stays dark while it starts.
+- **The countdown ring on toasts** no longer shows a line at the bottom on some sizes ([#129](https://github.com/NVHT/Steam-Enhanced/issues/129)).
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/toasts-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/toasts.svg" width="24" align="top"></picture>
+**Plugins**
+- **Sortium**: its orders are in the theme's sort menu, grouped by source, and in Home's games panels. Its settings match the theme.
+- **Brew Hub** counts both of its lists as the page opens, and its search has a row of its own.
+
+## Earlier Releases
+
+<details>
+<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 26, 2026 · 2 versions</summary>
+<br>
+
+> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+
+<a name="v1-10-1"></a>
+
+<details>
+<summary><b>1.10.1</b> · Dec 26, 2026 · A fix for 1.10.0 on Windows, where the main window went back to Steam's own look.</summary>
+<br>
+
 **Client**
 - **The main window** has the theme again on Windows. A stray character in 1.10.0's main script made Millennium stop reading it partway, so the header, Library and game pages looked like stock Steam.
 - **The address bar's Copy button** copies the address again.
@@ -14,18 +47,11 @@
 - **Scrollbars** stay steady under your drag while a page loads more.
 - **A game page's activity feed** scrolls with less work.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web.svg" width="24" align="top"></picture>
 **Store and Community**
 - **The Wishlist** scrolls with less work.
 - **The Store's hover card** shows its screenshots with reduced motion on.
 
-## Earlier Releases
-
-<details>
-<summary><b>1.10 · Artwork of Your Own</b> · Dec 25, 2026 · 1 version</summary>
-<br>
-
-> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+</details>
 
 <a name="v1-10-0"></a>
 

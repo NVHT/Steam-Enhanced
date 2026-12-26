@@ -26,7 +26,7 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/game-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/game.svg" width="44"></picture></td>
-    <td><b>Game Pages</b><br>HowLongToBeat times, achievement rarity, friends and news below the artwork. Unlock every achievement for the gold <b>Mastered</b> banner.</td>
+    <td><b>Game Pages</b><br>HowLongToBeat times, achievement rarity, friends and news below the artwork. Unlock every achievement for the gold <b>Mastered</b> banner. Add buttons for Nexus Mods, PCGamingWiki or SteamDB.</td>
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library.svg" width="44"></picture></td>
@@ -132,7 +132,7 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
 | **Navigation Rail** | Right-click Store, Library, Community or Profile for quick links. Add recent games and reach notifications, announcements, downloads and settings above your avatar. |
 | **Title Bar** | Search games, friends, pages, settings and actions. Access Library filters, Home, Friends & Chat and your account. |
 | **Game Menus** | Right-click to play, favourite, browse files, hide, uninstall or rename a game. Search collections from the same menu. |
-| **Windows** | Use game artwork as a backdrop or show your desktop through Acrylic or Mica on Windows. |
+| **Windows** | Use game artwork as a backdrop or show your desktop: through Acrylic or Mica on Windows, blurred by KDE Plasma or Hyprland on Linux. |
 | **Big Picture** | Read the menus, Home, Library, game pages and overlay from the sofa, with a wide ring on what has the focus. On Home, press <kbd>X</kbd> to play or install the focused game. |
 | **System Tray** | Check your status and active download, then open recent games or Steam pages. |
 | **Dialogs** | Game artwork and profile pictures identify installs, backups, activations, collections, group settings and nicknames. |
@@ -148,7 +148,7 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
 | **OS** | Windows or Linux |
 | **Client** | [Steam desktop client](https://store.steampowered.com/about/) |
 | **Loader** | [Millennium](https://steambrew.app), with **theme JavaScript** enabled |
-| **Optional** | [Companion plugin](#companion), on Windows |
+| **Optional** | [Companion plugin](#companion), on Windows or Linux |
 
 ## Install
 
@@ -182,13 +182,13 @@ Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> for **Theme Settings**. Chan
 | **Navigation** | Rail buttons, labels and recent games, search, clicks and menus, keyboard shortcuts |
 | **Startup** | Startup style, your greeting, what shows with it and special days |
 | **Home** | The theme’s Home or Steam’s, featured games, how they rotate and panels |
-| **Game Page** | Sections and their layout, logo place, Play bar, achievements and the Artwork Browser’s button |
-| **Library** | Game list, cover chips and badges, collection headers and Downloads |
+| **Game Page** | Sections and their layout, logo place, Play bar, website buttons, achievements and the Artwork Browser’s button |
+| **Library** | Game list, game names, cover chips and badges, collection headers and Downloads |
 | **Friends** | Dock, chats, friend cards and profile backgrounds |
 | **Toasts** | Style, position, size, time on screen and queue |
 | **Overlay** | Darkness, what the bar shows, what a left click opens and which cards start open |
 | **Web Pages** | Pages to style, page width, address and Store bars, game titles and profile layout |
-| **Advanced** | Where settings windows open, Steam’s developer mode and Debug Mode |
+| **Advanced** | Where settings windows and Library Manager open, Steam’s developer mode and Debug Mode |
 
 </details>
 
@@ -224,11 +224,11 @@ You can edit colours, corner radii, shadows and timings under `:root` in `core/t
 
 ## Add-On: Companion
 
-**[Steam Enhanced Companion](https://github.com/NVHT/Steam-Enhanced-Companion)** is an optional Millennium plugin for **Windows**. It adds the Artwork Browser, blurred Acrylic and Mica windows, guides and discussions over your game, and separate achievement groups for DLC.
+**[Steam Enhanced Companion](https://github.com/NVHT/Steam-Enhanced-Companion)** is an optional Millennium plugin for **Windows** and **Linux**. It adds the Artwork Browser, blurred windows, guides and discussions over your game, separate achievement groups for DLC and a themed startup.
 
 [Download the latest release](https://github.com/NVHT/Steam-Enhanced-Companion/releases/latest) · [Installation guide](https://github.com/NVHT/Steam-Enhanced-Companion#install)
 
-The Artwork Browser requires Companion **1.2.0** or later. Checkout in your colours, font, corners and page width requires **1.3.0** or later.
+The Artwork Browser requires Companion **1.2.0** or later. Checkout in your colours, font, corners and page width requires **1.3.0** or later. Blurred windows on Linux and the themed startup require **1.6.0** or later.
 
 <details>
 <summary><b>What It Adds</b></summary>
@@ -242,7 +242,7 @@ Select the picture button beside a game’s controls to preview artwork on its p
 
 **Blurred Windows**
 
-Open **Theme Settings → Glass & Art → Window Backdrop** and pick **Desktop** or **Game Art + Desktop**. Acrylic blurs what’s behind Steam. Mica uses your wallpaper on Windows 11. Without the companion, windows stay solid.
+Open **Theme Settings → Glass & Art → Window Backdrop** and pick **Desktop** or **Game Art + Desktop**. Acrylic blurs what’s behind Steam. Mica uses your wallpaper on Windows 11. On Linux, KDE Plasma and Hyprland draw the blur, and the main window takes a change at the next Steam start. Without the companion, windows stay solid.
 
 <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/blur.gif" width="100%" alt="A solid settings window switches to Acrylic blur, then to a wallpaper tint with Mica.">
 
@@ -257,6 +257,10 @@ Select **Guides** or **Discussions** on the overlay bar to read over your game. 
 Choose **Theme Settings → Game Page → Group Achievements → Game and DLC** to track each expansion separately. Without the companion, groups follow Steam’s own sets.
 
 <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/groups.gif" width="100%" alt="The Witcher 3 achievements split into the base game, Hearts of Stone and Blood and Wine, each with its own progress bar.">
+
+**Themed Startup**
+
+Steam’s splash takes the theme’s look from the next Steam start, and the sign-in and main windows are dark from their first frame. Without the companion, Steam’s own look shows until the theme loads.
 
 </details>
 
@@ -276,7 +280,7 @@ Icons and animated WebP artwork remain available offline in `Steam/userdata/<acc
 
 Steam Enhanced also styles these Millennium plugins:
 
-[HLTB for Millennium](https://github.com/jcdoll/hltb-millennium-plugin) · [Extendium](https://github.com/BossSloth/Extendium) · [Size on Disk](https://github.com/k0d13/steam-size-on-disk) · [Player Count](https://github.com/swindlesmccoop/playercount-badge) · [ProtonDB Library Badges](https://github.com/Yohlo/protondb-library-badges) · [Achievement Manager](https://github.com/madmaxgrey/AchievementManager) · [Achievement Styles](https://github.com/lokalizator-repo/Achievement-Styles) · [SteamGridDB](https://github.com/DevsNate/SteamGridDB-Millennium) · [Brew Hub](https://github.com/madmaxgrey/BrewHub) · [Steam Cartridges](https://github.com/gunCannoli/steam-cartridges) · [Game Theme Song](https://github.com/BambooFury/Game-Theme-Song)
+[HLTB for Millennium](https://github.com/jcdoll/hltb-millennium-plugin) · [Extendium](https://github.com/BossSloth/Extendium) · [Size on Disk](https://github.com/k0d13/steam-size-on-disk) · [Player Count](https://github.com/swindlesmccoop/playercount-badge) · [ProtonDB Library Badges](https://github.com/Yohlo/protondb-library-badges) · [Achievement Manager](https://github.com/madmaxgrey/AchievementManager) · [Achievement Styles](https://github.com/lokalizator-repo/Achievement-Styles) · [SteamGridDB](https://github.com/DevsNate/SteamGridDB-Millennium) · [Brew Hub](https://github.com/madmaxgrey/BrewHub) · [Steam Cartridges](https://github.com/gunCannoli/steam-cartridges) · [Game Theme Song](https://github.com/BambooFury/Game-Theme-Song) · [Sortium](https://github.com/SalvadorCorreia/Sortium)
 
 <details>
 <summary><b>What Each One Adds</b></summary>
@@ -295,6 +299,7 @@ Steam Enhanced also styles these Millennium plugins:
 | **Brew Hub** | Community themes and plugins, and plugins straight from GitHub | Millennium Settings |
 | **Steam Cartridges** | A non-Steam game's details and achievements | Game page · Millennium Settings · Own window |
 | **Game Theme Song** | Each game's theme music | Game page · Own window |
+| **Sortium** | More ways to sort your games, such as by completion time | Library · Home |
 
 </details>
 
