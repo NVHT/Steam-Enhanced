@@ -280,7 +280,7 @@ Icons and animated WebP artwork remain available offline in `Steam/userdata/<acc
 
 Steam Enhanced also styles these Millennium plugins:
 
-[HLTB for Millennium](https://github.com/jcdoll/hltb-millennium-plugin) · [Extendium](https://github.com/BossSloth/Extendium) · [Size on Disk](https://github.com/k0d13/steam-size-on-disk) · [Player Count](https://github.com/swindlesmccoop/playercount-badge) · [ProtonDB Library Badges](https://github.com/Yohlo/protondb-library-badges) · [Achievement Manager](https://github.com/madmaxgrey/AchievementManager) · [Achievement Styles](https://github.com/lokalizator-repo/Achievement-Styles) · [SteamGridDB](https://github.com/DevsNate/SteamGridDB-Millennium) · [Brew Hub](https://github.com/madmaxgrey/BrewHub) · [Steam Cartridges](https://github.com/gunCannoli/steam-cartridges) · [Game Theme Song](https://github.com/BambooFury/Game-Theme-Song) · [Sortium](https://github.com/SalvadorCorreia/Sortium)
+[Achievement Manager](https://github.com/madmaxgrey/AchievementManager) · [Achievement Styles](https://github.com/lokalizator-repo/Achievement-Styles) · [Brew Hub](https://github.com/madmaxgrey/BrewHub) · [Extendium](https://github.com/BossSloth/Extendium) · [Game Theme Song](https://github.com/BambooFury/Game-Theme-Song) · [HLTB for Millennium](https://github.com/jcdoll/hltb-millennium-plugin) · [Player Count](https://github.com/swindlesmccoop/playercount-badge) · [ProtonDB Library Badges](https://github.com/Yohlo/protondb-library-badges) · [Size on Disk](https://github.com/k0d13/steam-size-on-disk) · [Sortium](https://github.com/SalvadorCorreia/Sortium) · [Steam Cartridges](https://github.com/gunCannoli/steam-cartridges) · [SteamGridDB](https://github.com/DevsNate/SteamGridDB-Millennium)
 
 <details>
 <summary><b>What Each One Adds</b></summary>
@@ -288,18 +288,18 @@ Steam Enhanced also styles these Millennium plugins:
 
 | Plugin | What It Adds | Where |
 | --- | --- | --- |
-| **HLTB for Millennium** | HowLongToBeat completion times | Game page |
-| **Extendium** | Chrome extensions in Steam's browser | Steam's browser |
-| **Size on Disk** | Disk space for each installed game | Game page · Settings |
-| **Player Count** | Live player counts, in place of the theme's own | Game page |
-| **ProtonDB Library Badges** | ProtonDB ratings for Linux and Steam Deck | Game page · Library |
 | **Achievement Manager** | Unlocking and locking achievements | Game page · Own window |
 | **Achievement Styles** | PlayStation and Xbox achievement notifications | Millennium Settings |
-| **SteamGridDB** | Custom grids, heroes, logos and icons | Own window |
 | **Brew Hub** | Community themes and plugins, and plugins straight from GitHub | Millennium Settings |
-| **Steam Cartridges** | A non-Steam game's details and achievements | Game page · Millennium Settings · Own window |
+| **Extendium** | Chrome extensions in Steam's browser | Steam's browser |
 | **Game Theme Song** | Each game's theme music | Game page · Own window |
+| **HLTB for Millennium** | HowLongToBeat completion times | Game page |
+| **Player Count** | Live player counts, in place of the theme's own | Game page |
+| **ProtonDB Library Badges** | ProtonDB ratings for Linux and Steam Deck | Game page · Library |
+| **Size on Disk** | Disk space for each installed game | Game page · Settings |
 | **Sortium** | More ways to sort your games, such as by completion time | Library · Home |
+| **Steam Cartridges** | A non-Steam game's details and achievements | Game page · Millennium Settings · Own window |
+| **SteamGridDB** | Custom grids, heroes, logos and icons | Own window |
 
 </details>
 
