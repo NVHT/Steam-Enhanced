@@ -1,111 +1,59 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/logo-light.png">
-    <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/logo.png" alt="" width="56">
-  </picture><br>
-  <b>Steam Enhanced</b> · Changelog
-</p>
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10-light.png"><img alt="Steam Enhanced 1.10" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10.png" width="100%"></picture>
 
-<p align="center">
-  <sub>What each version added. Steam Enhanced installs and updates through Millennium: see the <a href="README.md#install">README</a>.</sub>
-</p>
+<a name="v1-10-0"></a>
 
-| Version | Date | In short |
-| --- | --- | --- |
-| [**1.9.18**](#v1-9-18) | Dec 25, 2026 | Interface sounds play again |
-| [**1.9.17**](#v1-9-17) | Dec 25, 2026 | Interface sounds that turn on Steam's own switch, the Artwork Browser's button optional |
-| [**1.9.16**](#v1-9-16) | Dec 25, 2026 | An Artwork Browser in whole rows with more filters, plugins' settings themed in the Library Manager |
-| [**1.9.15**](#v1-9-15) | Dec 25, 2026 | Chats over web pages open again, your own avatar at every start, lighter searches |
-| [**1.9.14**](#v1-9-14) | Dec 25, 2026 | Interface sounds, the play bar's stats as you choose, everyone in the folded Friends dock |
-| [**1.9.13**](#v1-9-13) | Dec 25, 2026 | Friend Activity by day, event posts in the theme's look, more of the desktop through Acrylic |
-| [**1.9.12**](#v1-9-12) | Dec 25, 2026 | Badges at the page's full width, In Cart on the wishlist, more plugins' settings themed |
-| [**1.9.11**](#v1-9-11) | Dec 24, 2026 | Fixes from your reports: captures in toasts, narrow Store pages, images in Community popups |
-| [**1.9.10**](#v1-9-10) | Dec 23, 2026 | Fixes from your reports: Notes that wrap, covers that stay, one click for Size on Disk |
-| [**1.9.9**](#v1-9-9) | Dec 22, 2026 | Steam's Notes window as the overlay's card, quicker toasts, Tint on every Play button |
-| [**1.9.8**](#v1-9-8) | Dec 22, 2026 | Checkout in your theme settings, with the companion plugin |
-| [**1.9.7**](#v1-9-7) | Dec 21, 2026 | Trailers that pick up where you left them, a search shortcut you choose, bars that hide |
-| [**1.9.6**](#v1-9-6) | Dec 21, 2026 | A start that opens on a spark or your game, blurred menus and cards, Scroll to top goes back too |
-| [**1.9.5**](#v1-9-5) | Dec 21, 2026 | A tour of the theme as its preview, smaller updates |
-| [**1.9.4**](#v1-9-4) | Dec 21, 2026 | Big Picture in the theme's look, a tidier DLC list, smoother pages |
-| [**1.9.3**](#v1-9-3) | Dec 20, 2026 | A game's news in a list beside the open post, Alt+Tab fixed over web pages |
-| [**1.9.2**](#v1-9-2) | Dec 20, 2026 | Soundtrack pages, Workshop and media pages laid out like guides, fixes from the review |
-| [**1.9.1**](#v1-9-1) | Dec 20, 2026 | A Banner profile, the new Market, game art with a blurred desktop, a lighter Library |
-| [**1.9.0**](#v1-9-0) | Dec 18, 2026 | Rename games, choose their artwork and open the Library under a constellation |
-| [**1.8.8**](#v1-8-8) | Dec 17, 2026 | Steam's latest client followed, the theme's look back everywhere |
-| [**1.8.7**](#v1-8-7) | Dec 16, 2026 | New colour presets and a Play colour, the hub on Workshop pages, a drawing for every Steam toast |
-| [**1.8.6**](#v1-8-6) | Dec 15, 2026 | Profiles at the page width with their art lined up, Vivid presets, Store demos |
-| [**1.8.5**](#v1-8-5) | Dec 15, 2026 | Toasts that build in like the mark, the Achievements page in the theme's look, overlay cards on pages |
-| [**1.8.4**](#v1-8-4) | Dec 14, 2026 | The in-game overlay redesigned, a Developer tab that shows its errors |
-| [**1.8.3**](#v1-8-3) | Dec 14, 2026 | Mica backdrops and blurred menus, a movable chat over web pages, smoother Wishlist and Home |
-| [**1.8.2**](#v1-8-2) | Dec 14, 2026 | Recent games on the rail, a Developer tab with a debug report, non-Steam game page fixes |
-| [**1.8.1**](#v1-8-1) | Dec 13, 2026 | Hide any game page section, recent games in the tray, a Splash start, fixes from your reports |
-| [**1.8.0**](#v1-8-0) | Dec 12, 2026 | A new mark and startup, search as a command center, Checkout themed, Steam's own overlay back |
-| [**1.7.23**](#v1-7-23) | Dec 11, 2026 | Home's auto-switch keeps running with Reduced animations |
-| [**1.7.22**](#v1-7-22) | Dec 11, 2026 | Store & Community polish, uncropped art and hover cards, Focus ring and Achievement Guide colours |
-| [**1.7.21**](#v1-7-21) | Dec 9, 2026 | Customer reviews redesigned, more game page parts in cards, a backdrop Off choice |
-| [**1.7.20**](#v1-7-20) | Dec 8, 2026 | Store game pages in cards, games' own logos, Community fixes, your choice of themed pages |
-| [**1.7.19**](#v1-7-19) | Dec 8, 2026 | Live broadcasts on game pages, an Avatars setting, new Store pages, a lighter client |
-| [**1.7.18**](#v1-7-18) | Dec 8, 2026 | The scroll-to-top ring follows a Corners change at once |
-| [**1.7.17**](#v1-7-17) | Dec 8, 2026 | The scroll-to-top ring follows the Corners setting |
-| [**1.7.16**](#v1-7-16) | Dec 7, 2026 | Community fixes: Add a Friend centred, achievement rows that fit |
-| [**1.7.15**](#v1-7-15) | Dec 7, 2026 | Fixes from your reports: Home's switching, settings windows, the emoji picker |
-| [**1.7.14**](#v1-7-14) | Dec 7, 2026 | The play bar's Copy stat drawn like the others, Steam's row gone |
-| [**1.7.13**](#v1-7-13) | Dec 6, 2026 | Window backdrop off Store pages, Steam Families' copy row in the play bar, more achievement rows |
-| [**1.7.12**](#v1-7-12) | Dec 6, 2026 | Play bar and Play button styles, a lighter client and Store, a calmer Downloads page |
-| [**1.7.11**](#v1-7-11) | Dec 6, 2026 | A splash that opens sooner, its art and logo at once |
-| [**1.7.10**](#v1-7-10) | Dec 6, 2026 | Every Store and Community page in the theme's look, a Full trailer on Home |
-| [**1.7.9**](#v1-7-9) | Dec 6, 2026 | Achievements counted as Steam counts them, menus over the Store, fixes |
-| [**1.7.8**](#v1-7-8) | Dec 6, 2026 | The theme in Steam's language, square progress traces, one chip on the Store |
-| [**1.7.7**](#v1-7-7) | Dec 5, 2026 | One game card everywhere, a new Downloads page, Library Manager where you want it |
-| [**1.7.6**](#v1-7-6) | Dec 4, 2026 | A smoother client on game pages, collection tags back, a settings reset offered |
-| [**1.7.5**](#v1-7-5) | Dec 3, 2026 | A tinted main button, faster game pages, Window backdrop on the Store |
-| [**1.7.4**](#v1-7-4) | Dec 3, 2026 | Home as a board of panels, a floating play bar, Window backdrop, settings reset |
-| [**1.7.3**](#v1-7-3) | Dec 2, 2026 | Non-Steam game pages, Store notices back, fixes from your reports |
-| [**1.7.2**](#v1-7-2) | Dec 2, 2026 | Game pages on ultrawide screens show more than the art |
-| [**1.7.1**](#v1-7-1) | Dec 2, 2026 | Game pages that fit 1080p, ultrawide and narrow windows |
-| [**1.7.0**](#v1-7-0) | Dec 1, 2026 | The game page redesigned, Game colours, an emoticon picker by game, a quality pass |
-| [**1.6.7**](#v1-6-7) | Nov 29, 2026 | What's new after each update, friends' game icons, flicker fixes |
-| [**1.6.6**](#v1-6-6) | Nov 29, 2026 | Game pages build without overlapping cards or a flash of Steam's look |
-| [**1.6.5**](#v1-6-5) | Nov 29, 2026 | Non-Steam games get stats and launch, the logo over the fade, a logo you place |
-| [**1.6.4**](#v1-6-4) | Nov 28, 2026 | Fixes from your reports, Join game, your wallet on the rail, What's New on Home |
-| [**1.6.3**](#v1-6-3) | Nov 28, 2026 | Collection pages with Wide and List views, a lighter Home and Store |
-| [**1.6.2**](#v1-6-2) | Nov 27, 2026 | Fixes from your reports, a tidier Library Home, an overlay that clicks |
-| [**1.6.1**](#v1-6-1) | Nov 27, 2026 | Taskbar Preferences, readable hover rows, the dock's full friend menu |
-| [**1.6.0**](#v1-6-0) | Nov 26, 2026 | A faster client and Store, the stage's collection in Theme settings |
-| [**1.5.7**](#v1-5-7) | Nov 26, 2026 | Cover chips, Home shelves and What's New redone, Brew Hub 1.2, a tidier Store game page |
-| [**1.5.6**](#v1-5-6) | Nov 26, 2026 | Offline friends in the dock, tip and header fixes |
-| [**1.5.5**](#v1-5-5) | Nov 26, 2026 | Fixes from your reports, logo and offline friends settings |
-| [**1.5.4**](#v1-5-4) | Nov 26, 2026 | Millennium's settings work with Millennium 3.7 |
-| [**1.5.3**](#v1-5-3) | Nov 26, 2026 | The store's hero: no blank tiles, cleaner promotions |
-| [**1.5.2**](#v1-5-2) | Nov 26, 2026 | Toasts in game show every time, fullscreen too |
-| [**1.5.1**](#v1-5-1) | Nov 25, 2026 | Linux menus without black edges, Square corners |
-| [**1.5.0**](#v1-5-0) | Nov 25, 2026 | Every Steam Settings page redesigned, a start on any page, a cleaner theme |
-| [**1.4.5**](#v1-4-5) | Nov 24, 2026 | The Friends window opens on the screen you left it |
-| [**1.4.4**](#v1-4-4) | Nov 24, 2026 | The Friends window reopens where you left it |
-| [**1.4.3**](#v1-4-3) | Nov 24, 2026 | Fixes: the overlay's Exit game?, review colours, centred labels |
-| [**1.4.2**](#v1-4-2) | Nov 24, 2026 | A Home tab and switch, Linux menu fix, splash and startup fixes |
-| [**1.4.1**](#v1-4-1) | Nov 24, 2026 | Stage toasts in the corner, Click opens Page first, core icons on the web |
-| [**1.4.0**](#v1-4-0) | Nov 24, 2026 | Theme settings in a window of their own, colour presets, a quality pass |
-| [**1.3.6**](#v1-3-6) | Nov 23, 2026 | Friend chats as bubbles, group chat and dialog redesigns, a new startup |
-| [**1.3.5**](#v1-3-5) | Nov 22, 2026 | Friends and tray menus, Game Properties, shortcuts, a faster client |
-| [**1.3.0**](#v1-3-0) | Nov 21, 2026 | Library Home drawn by the theme, library menus, a contrast and focus pass |
-| [**1.2.1**](#v1-2-1) | Nov 20, 2026 | Two fixes |
-| [**1.2.0**](#v1-2-0) | Nov 18, 2026 | Appearance settings, the Store and Community redesigned, one look for icons and menus |
-| [**1.1.0**](#v1-1-0) | Nov 15, 2026 | Settings in Millennium, six plugins themed, one loading spinner |
-| [**1.0.0**](#v1-0-0) | Nov 13, 2026 | The first public release |
+## 1.10.0 · Dec 25, 2026
 
+> An Artwork Browser with a window of its own and your own pictures, theme settings that show what each choice looks like, and the last Community pages in the theme's look.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library.svg" width="24" align="top"></picture>
+**Library**
+- **The Artwork Browser opens in its own window** if you like (Theme Settings, Game Page), beside the page that shows what you try. Try a cover, a hero and a logo together, then apply them all at once. Hold **Compare** to see the current art.
+- **Your own pictures**: choose, drop or paste one, and place it as you would any other. The last ones you used stay under **Recent**.
+- **Its filters** are in one menu: dimensions, style, language, file type, types, artist and tags. If SteamGridDB matched the wrong game, pick the right one.
+- **Games without art** offer **Add Artwork** in the empty place. The browser also has a row in a game's right-click menu and in its art's.
+- **With the companion**: square covers, `.ico` files, and your own icons or WebP pictures need a version later than 1.4.0. The rest works with the one you have.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
+**Client**
+- **Theme Settings** has new tabs: **Glass & Art**, **Game Page** and **Advanced**. Your choices stay as they were.
+- **See it before you pick it**: palettes, Store and Community pages, overlay cards and startup styles each have a picture. Rail buttons, play bar stats and page sections are buttons on a small drawing of the real thing.
+- **Labels** use the same capitals everywhere: buttons, headings, tabs and names.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay.svg" width="24" align="top"></picture>
+**Overlay**
+- **The bar** shows your play time and last two weeks too, unless you've chosen what it holds (Theme Settings, Overlay).
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web.svg" width="24" align="top"></picture>
+**Store and Community**
+- **Interface sounds** play on Store and Community pages too.
+- **New to the theme**: a player's reviews, awards, Workshop items, guides and collections, Trade History and Inventory History, gifts, and buying or selling several Market items at once.
+- **A game's achievements** and a profile's Games show each achievement in its rarity colour.
+- **Trade windows** open in the theme's look.
+- **Your Friends page** shows your status round your picture.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/toasts-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/toasts.svg" width="24" align="top"></picture>
+**Plugins and extensions**
+- **SteamDB**, **Augmented Steam** and **Achievement Guide** match the theme on achievement, Games, reviews and friends pages.
+
+## Earlier Releases
+
+<details>
+<summary><b>1.9 · Name Your Games</b> · Dec 18 – 25, 2026 · 19 versions</summary>
 <br>
+
+> Rename games, choose their artwork and open the Library under a constellation
 
 <a name="v1-9-18"></a>
 
-## 1.9.18 · Dec 25, 2026
-
-> A fix for Interface sounds, which played nothing in the desktop client.
+<details>
+<summary><b>1.9.18</b> · Dec 25, 2026 · A fix for Interface sounds, which played nothing in the desktop client.</summary>
+<br>
 
 **Client**
 - **Interface sounds** play on clicks, switches and sliders, and on hover if you choose it. Their script failed as it started, so they stayed silent even with Steam's own sounds on.
 
-<br>
+</details>
 
 <a name="v1-9-17"></a>
 
@@ -120,8 +68,6 @@
 - **Interface sounds** stayed silent while Steam's own were off, on Big Picture's Audio page. Choosing Clicks or Clicks and hover now turns those on, for Big Picture too. If they are off since, the setting says so and has a button for it.
 
 </details>
-
-<br>
 
 <a name="v1-9-16"></a>
 
@@ -143,8 +89,6 @@
 - **Brew Hub 1.3**: its settings page has its cards back.
 
 </details>
-
-<br>
 
 <a name="v1-9-15"></a>
 
@@ -169,8 +113,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-9-14"></a>
 
 <details>
@@ -191,8 +133,6 @@
 - **Pictures that failed to load** are tried again after five minutes.
 
 </details>
-
-<br>
 
 <a name="v1-9-13"></a>
 
@@ -221,8 +161,6 @@
 - The cart no longer measures hover cards to style them.
 
 </details>
-
-<br>
 
 <a name="v1-9-12"></a>
 
@@ -254,8 +192,6 @@
 - Store and Community pages share the client's messages with Steam's own scripts, so neither misses them.
 
 </details>
-
-<br>
 
 <a name="v1-9-11"></a>
 
@@ -289,8 +225,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-9-10"></a>
 
 <details>
@@ -313,8 +247,6 @@
 - The Friends dock and list read your friends once per update.
 
 </details>
-
-<br>
 
 <a name="v1-9-9"></a>
 
@@ -347,8 +279,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-9-8"></a>
 
 <details>
@@ -359,8 +289,6 @@
 - **Checkout** takes your colours, font, corners and page width from Theme settings. It needs [Steam Enhanced Companion](https://github.com/NVHT/Steam-Enhanced-Companion) 1.3.0 or later; without it, checkout keeps the default look. An open checkout page changes when you reload it.
 
 </details>
-
-<br>
 
 <a name="v1-9-7"></a>
 
@@ -392,8 +320,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-9-6"></a>
 
 <details>
@@ -421,8 +347,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-9-5"></a>
 
 <details>
@@ -436,8 +360,6 @@
 - **Smaller updates**: the preview images no longer download with the theme.
 
 </details>
-
-<br>
 
 <a name="v1-9-4"></a>
 
@@ -463,8 +385,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-9-3"></a>
 
 <details>
@@ -481,8 +401,6 @@
 - **Reload UI and Restart Steam** ask in Steam's own dialog right after a reload too.
 
 </details>
-
-<br>
 
 <a name="v1-9-2"></a>
 
@@ -518,8 +436,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-9-1"></a>
 
 <details>
@@ -553,8 +469,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-9-0"></a>
 
 <details>
@@ -577,7 +491,13 @@
 
 </details>
 
+</details>
+
+<details>
+<summary><b>1.8 · The Spark</b> · Dec 12 – 17, 2026 · 9 versions</summary>
 <br>
+
+> A new mark and startup, search as a command center, Checkout themed, Steam's own overlay back
 
 <a name="v1-8-8"></a>
 
@@ -593,8 +513,6 @@
 - **Steam's parts**: the theme reaches Steam's stores, dialogs, menus and services through one named list, so the next Steam update is fixed in one place.
 
 </details>
-
-<br>
 
 <a name="v1-8-7"></a>
 
@@ -627,8 +545,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-8-6"></a>
 
 <details>
@@ -653,8 +569,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-8-5"></a>
 
 <details>
@@ -676,8 +590,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-8-4"></a>
 
 <details>
@@ -696,8 +608,6 @@
 - **Friends dock**: chats no longer stay out of the dock after switching back from a game.
 
 </details>
-
-<br>
 
 <a name="v1-8-3"></a>
 
@@ -740,8 +650,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-8-1"></a>
 
 <details>
@@ -772,8 +680,6 @@
 - **Blurred windows**: a chat window loses its blur when it closes, whichever tab it was on.
 
 </details>
-
-<br>
 
 <a name="v1-8-0"></a>
 
@@ -821,7 +727,13 @@
 
 </details>
 
+</details>
+
+<details>
+<summary><b>1.7 · The Game Page</b> · Dec 1 – 11, 2026 · 24 versions</summary>
 <br>
+
+> The game page redesigned, Game colours, an emoticon picker by game, a quality pass
 
 <a name="v1-7-23"></a>
 
@@ -833,8 +745,6 @@
 - **Auto-switch**: continues switching games and showing the progress bar under **Animations: Reduced** without running the hero's push-in zoom.
 
 </details>
-
-<br>
 
 <a name="v1-7-22"></a>
 
@@ -858,8 +768,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-7-21"></a>
 
 <details>
@@ -878,8 +786,6 @@
 - **Augmented Steam, SteamDB, Achievement Guide**: their blocks in a game page's right column are cards like the theme's; HowLongToBeat's times read as a grid.
 
 </details>
-
-<br>
 
 <a name="v1-7-20"></a>
 
@@ -1293,8 +1199,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-7-1"></a>
 
 <details>
@@ -1310,8 +1214,6 @@
 - **Resizing**: a window resized while the page is scrolled lays the page out again at once.
 
 </details>
-
-<br>
 
 <a name="v1-7-0"></a>
 
@@ -1355,7 +1257,13 @@
 
 </details>
 
+</details>
+
+<details>
+<summary><b>1.6 · Faster</b> · Nov 26 – 29, 2026 · 8 versions</summary>
 <br>
+
+> A faster client and Store, the stage's collection in Theme settings
 
 <a name="v1-6-7"></a>
 
@@ -1566,7 +1474,13 @@
 
 </details>
 
+</details>
+
+<details>
+<summary><b>1.5 · Every Setting</b> · Nov 25 – 26, 2026 · 8 versions</summary>
 <br>
+
+> Every Steam Settings page redesigned, a start on any page, a cleaner theme
 
 <a name="v1-5-7"></a>
 
@@ -1604,8 +1518,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-5-6"></a>
 
 <details>
@@ -1619,8 +1531,6 @@
 - **Theme settings**: Logo place and the offline settings have their own icons.
 
 </details>
-
-<br>
 
 <a name="v1-5-5"></a>
 
@@ -1645,8 +1555,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-5-4"></a>
 
 <details>
@@ -1658,8 +1566,6 @@
 - **Millennium settings**: every page keeps the theme's design on Millennium 3.7; the Themes page no longer shows Millennium's plain card.
 
 </details>
-
-<br>
 
 <a name="v1-5-3"></a>
 
@@ -1676,8 +1582,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-5-2"></a>
 
 <details>
@@ -1689,8 +1593,6 @@
 - **Toasts in game**: a toast that still can't take the stage shows as a compact card for Steam's full time, instead of closing unseen.
 
 </details>
-
-<br>
 
 <a name="v1-5-1"></a>
 
@@ -1706,8 +1608,6 @@
 - **Appearance**: Fine-tune grouped: font, corners, contrast and animations, then glass and game art, then menus.
 
 </details>
-
-<br>
 
 <a name="v1-5-0"></a>
 
@@ -1747,7 +1647,13 @@
 
 </details>
 
+</details>
+
+<details>
+<summary><b>1.4 · Your Colours</b> · Nov 24, 2026 · 6 versions</summary>
 <br>
+
+> Theme settings in a window of their own, colour presets, a quality pass
 
 <a name="v1-4-5"></a>
 
@@ -1760,8 +1666,6 @@
 
 </details>
 
-<br>
-
 <a name="v1-4-4"></a>
 
 <details>
@@ -1772,8 +1676,6 @@
 - **Friends window**: left open when Steam closes, it reopens at startup in its last place, a second screen included, as in plain Steam (#4).
 
 </details>
-
-<br>
 
 <a name="v1-4-3"></a>
 
@@ -1791,8 +1693,6 @@
 - The element picker (a theming aid) captures again.
 
 </details>
-
-<br>
 
 <a name="v1-4-2"></a>
 
@@ -1815,8 +1715,6 @@
 - Files past 40 KB are split into parts beside them.
 
 </details>
-
-<br>
 
 <a name="v1-4-1"></a>
 
@@ -1866,6 +1764,14 @@
 - Colours, corners, timing and stacking follow the theme's tokens throughout; dead rules and stale notes removed.
 
 </details>
+
+</details>
+
+<details>
+<summary><b>1.3 · A New Home</b> · Nov 21 – 23, 2026 · 3 versions</summary>
+<br>
+
+> Library Home drawn by the theme, library menus, a contrast and focus pass
 
 <a name="v1-3-6"></a>
 
@@ -1982,6 +1888,14 @@
 
 </details>
 
+</details>
+
+<details>
+<summary><b>1.2 · Store and Community</b> · Nov 18 – 20, 2026 · 2 versions</summary>
+<br>
+
+> Appearance settings, the Store and Community redesigned, one look for icons and menus
+
 <a name="v1-2-1"></a>
 
 <details>
@@ -2029,6 +1943,14 @@
 
 </details>
 
+</details>
+
+<details>
+<summary><b>1.1 · Plugins</b> · Nov 15, 2026 · 1 version</summary>
+<br>
+
+> Settings in Millennium, six plugins themed, one loading spinner
+
 <a name="v1-1-0"></a>
 
 <details>
@@ -2061,6 +1983,14 @@
 
 </details>
 
+</details>
+
+<details>
+<summary><b>1.0 · The First Release</b> · Nov 13, 2026 · 1 version</summary>
+<br>
+
+> The first public release
+
 <a name="v1-0-0"></a>
 
 <details>
@@ -2080,5 +2010,7 @@
 - A cinema store front, redesigned game pages, browse pages, account pages and legal documents.
 - Profiles, Activity, Hubs, Discussions and Inventory on the Community.
 - Every Steam Support page.
+
+</details>
 
 </details>

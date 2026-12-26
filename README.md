@@ -118,7 +118,7 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
 | **Browse and Search** | Aligned dates, reviews and prices across search results, plus layouts for Charts, Labs, DLC, Next Fest, sales and New & Upcoming |
 | **Wishlist and Checkout** | Wishlist filters based on your top tags and a visible order total through payment. With the [companion](#companion), checkout follows your theme settings. |
 | **Account** | Sidebar navigation from purchase history to Family View, plus a table of contents for agreements |
-| **Community** | Profiles under a full-width background, Activity, Hub news, guides, Workshop, discussions, inventory, trades and Steam’s new Market |
+| **Community** | Profiles under a full-width background, Activity, Hub news, guides, Workshop, discussions, reviews, awards, achievements by rarity, inventory, trades and Steam’s new Market |
 | **Support** | The full help flow, from the first question to a refund request |
 
 </details>
@@ -236,7 +236,7 @@ The Artwork Browser requires Companion **1.2.0** or later. Checkout in your colo
 
 **Artwork Browser**
 
-Select the picture button beside a game’s controls to preview artwork on its page. Choose **Apply** to keep it or **Put Back** to restore the original.
+Select the picture button beside a game’s controls to preview artwork on its page. Choose **Apply** to keep it or **Put Back** to restore the original. Use a picture of your own, or open the browser in its own window under **Theme Settings → Game Page**.
 
 <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/artwork.gif" width="100%" alt="The Artwork Browser previews two Witcher 3 backgrounds and applies the campfire scene.">
 
