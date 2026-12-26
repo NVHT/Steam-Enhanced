@@ -1,0 +1,1 @@
+var e={"web/community/shared/trade-window.js":function(){let e=/^\/tradeoffer\/(?:new|\d+)(?:\/|$)/i;return()=>{let t=window.open,n=function(...n){let r=t.apply(window,n);try{let t=new URL(n[0],location.href);r&&t.origin===location.origin&&e.test(t.pathname)&&(r.opener=null)}catch{}return r};return window.open=n,()=>{window.open===n&&(window.open=t)}}}};export{e as features};
