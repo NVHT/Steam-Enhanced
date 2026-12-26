@@ -1,12 +1,38 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10-light.png"><img alt="Steam Enhanced 1.10" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10.png" width="100%"></picture>
 
+<a name="v1-10-1"></a>
+
+## 1.10.1 · Dec 26, 2026
+
+> A fix for 1.10.0 on Windows, where the main window went back to Steam's own look.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
+**Client**
+- **The main window** has the theme again on Windows. A stray character in 1.10.0's main script made Millennium stop reading it partway, so the header, Library and game pages looked like stock Steam.
+- **The address bar's Copy button** copies the address again.
+- **Millennium's Updates page** has the theme's refresh icon, and a green check when you're up to date.
+- **Scrollbars** stay steady under your drag while a page loads more.
+- **A game page's activity feed** scrolls with less work.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web.svg" width="24" align="top"></picture>
+**Store and Community**
+- **The Wishlist** scrolls with less work.
+- **The Store's hover card** shows its screenshots with reduced motion on.
+
+## Earlier Releases
+
+<details>
+<summary><b>1.10 · Artwork of Your Own</b> · Dec 25, 2026 · 1 version</summary>
+<br>
+
+> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+
 <a name="v1-10-0"></a>
 
-## 1.10.0 · Dec 25, 2026
+<details>
+<summary><b>1.10.0</b> · Dec 25, 2026 · An Artwork Browser with a window of its own and your own pictures, theme settings that show what each choice looks like, and the last Community pages in the theme's look.</summary>
+<br>
 
-> An Artwork Browser with a window of its own and your own pictures, theme settings that show what each choice looks like, and the last Community pages in the theme's look.
-
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library.svg" width="24" align="top"></picture>
 **Library**
 - **The Artwork Browser opens in its own window** if you like (Theme Settings, Game Page), beside the page that shows what you try. Try a cover, a hero and a logo together, then apply them all at once. Hold **Compare** to see the current art.
 - **Your own pictures**: choose, drop or paste one, and place it as you would any other. The last ones you used stay under **Recent**.
@@ -14,17 +40,14 @@
 - **Games without art** offer **Add Artwork** in the empty place. The browser also has a row in a game's right-click menu and in its art's.
 - **With the companion**: square covers, `.ico` files, and your own icons or WebP pictures need a version later than 1.4.0. The rest works with the one you have.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
 **Client**
 - **Theme Settings** has new tabs: **Glass & Art**, **Game Page** and **Advanced**. Your choices stay as they were.
 - **See it before you pick it**: palettes, Store and Community pages, overlay cards and startup styles each have a picture. Rail buttons, play bar stats and page sections are buttons on a small drawing of the real thing.
 - **Labels** use the same capitals everywhere: buttons, headings, tabs and names.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay.svg" width="24" align="top"></picture>
 **Overlay**
 - **The bar** shows your play time and last two weeks too, unless you've chosen what it holds (Theme Settings, Overlay).
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web.svg" width="24" align="top"></picture>
 **Store and Community**
 - **Interface sounds** play on Store and Community pages too.
 - **New to the theme**: a player's reviews, awards, Workshop items, guides and collections, Trade History and Inventory History, gifts, and buying or selling several Market items at once.
@@ -32,11 +55,12 @@
 - **Trade windows** open in the theme's look.
 - **Your Friends page** shows your status round your picture.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/toasts-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/toasts.svg" width="24" align="top"></picture>
 **Plugins and extensions**
 - **SteamDB**, **Augmented Steam** and **Achievement Guide** match the theme on achievement, Games, reviews and friends pages.
 
-## Earlier Releases
+</details>
+
+</details>
 
 <details>
 <summary><b>1.9 · Name Your Games</b> · Dec 18 – 25, 2026 · 19 versions</summary>
