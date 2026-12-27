@@ -14,6 +14,7 @@
   html[data-se-ov-cards~="tall"] .se-ov-card[data-card="FriendsList"],
   html[data-se-ov-cards~="tall"] .se-ov-card[data-card="Controller"],
   html[data-se-ov-cards~="tall"] .se-ov-card[data-card="Timeline"],
+  html[data-se-ov-cards~="tall"] .se-ov-card[data-card="SoundtrackPlayer"],
   html[data-se-ov-cards~="tall"] .se-ov-card[data-card="Settings"]{flex-basis:920px;height:100%}html[data-se-ov-cards~="tall"] .se-ov-card[data-card="Settings"]{flex-basis:100%}}.se-ov-card[data-placed]{background:none;box-shadow:var(--se-shadow-md);pointer-events:none}.se-ov-card[data-placed] > *{visibility:hidden}.se-ov-look{display:flex;flex:0 1 auto;align-items:center;gap:var(--se-space-2);min-width:0}.se-ov-look[hidden]{display:none}.se-ov-look-name{color:var(--se-text-muted);font:var(--se-type-control);white-space:nowrap}.se-ov-look .se-ov-card-count{min-width:5ch;text-align:end}@container se-ov-clock (max-width: 560px){.se-ov-look-name{display:none}}@container se-ov-clock (max-width: 440px){.se-ov-look:not([hidden]) + .se-ov-pin span:last-child{display:none}}.se-ov-pin{display:flex;align-items:center;gap:var(--se-space-2)}.se-ov-pick[aria-pressed="true"],
 .se-ov-square[aria-pressed="true"]{background:var(--se-accent-surface);color:var(--se-accent)}.se-ov-clock-top,
 .se-ov-clock-foot{display:flex;flex:none;align-items:center}.se-ov-clock-top{flex:1 0 auto;justify-content:space-between;min-height:56px}.se-ov-clock-time,
