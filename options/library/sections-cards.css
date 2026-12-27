@@ -1,6 +1,7 @@
 .e7kJUePEtDg- > .se-news:not(#se-none):not(#se-none),
 .e7kJUePEtDg- [data-se-sec="activity"]:not(#se-none):not(#se-none),
 .e7kJUePEtDg- [data-se-sec="activityrollup"]:not(#se-none):not(#se-none),
+.e7kJUePEtDg- [data-se-sec="community"]:not(#se-none):not(#se-none),
 .e7kJUePEtDg- [data-se-sec="hltb"]:not(#se-none):not(#se-none),
 .e7kJUePEtDg- [data-se-sec="friends"]:not(#se-none):not(#se-none),
 .e7kJUePEtDg- [data-se-sec="achievements"]:not(#se-none):not(#se-none),
@@ -44,5 +45,6 @@
 .e7kJUePEtDg- .bmnzKJIt-5g-:not(#se-none):not(#se-none),
 .e7kJUePEtDg- .se-gp-facts:not(#se-none):not(#se-none){margin-inline:var(--se-space-4)!important}.e7kJUePEtDg- .rwAR5Wjn4Ho-:not(#se-none):not(#se-none){margin-inline:calc(var(--se-space-4) - var(--se-tag-sep)) var(--se-space-4)!important}.e7kJUePEtDg- > .se-news .se-news-label,
 .e7kJUePEtDg- [data-se-sec="activity"] .dAbleiHmMlo-:not(#se-none),
+.e7kJUePEtDg- [data-se-sec="community"] .dAbleiHmMlo-:not(#se-none),
 .e7kJUePEtDg- .LcjeGTqjtIs- .dAbleiHmMlo-:not(#se-none){color:var(--se-label-color)!important}.e7kJUePEtDg-[data-se-gp-off~="cover"]:not(#se-none)::before{grid-column:1/4}.e7kJUePEtDg-[data-se-gp-off~="cover"][data-se-no-ach]:not(#se-none)::before,
 .e7kJUePEtDg-[data-se-gp-off~="cover"][data-se-gp-narrow]:not(#se-none)::before{grid-column:1/-1}.e7kJUePEtDg-[data-se-gp-off~="info"]::before{content:none}
