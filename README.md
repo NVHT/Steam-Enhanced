@@ -10,6 +10,7 @@
   <img alt="Platforms: Windows and Linux" src="https://img.shields.io/badge/platforms-Windows%20%C2%B7%20Linux-98a2ad?style=flat-square&labelColor=171a20">
   <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNVHT%2FSteam-Enhanced%2Fmain%2Fskin.json&query=%24.version&label=version&style=flat-square&labelColor=171a20&color=f0c060"></a>
   <a href="https://steambrew.app/theme/YS6sUrY4QsH0IS5Hexgj"><img alt="Downloads" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fsteambrew.app%2Fapi%2Fv2%2Fdetails%2FYS6sUrY4QsH0IS5Hexgj&query=%24.data.download&label=downloads&style=flat-square&labelColor=171a20&color=6fcf97"></a>
+  <a href="https://discord.gg/37UqrMWyAT"><img alt="Discord: Join the server" src="https://img.shields.io/badge/discord-Join%20the%20server-7cc4ff?style=flat-square&labelColor=171a20"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-98a2ad?style=flat-square&labelColor=171a20"></a>
 </p>
 
