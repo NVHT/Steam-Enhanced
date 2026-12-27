@@ -39,7 +39,7 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay.svg" width="44"></picture></td>
-    <td><b>In-Game Overlay</b><br>Achievements, notes, a timer, guides and friends. Pin a card to keep it over your game.</td>
+    <td><b>In-Game Overlay</b><br>Achievements, notes, a timer, friends, and Steam guides and discussions to read as you play. Pin a card to keep it over your game.</td>
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends.svg" width="44"></picture></td>
@@ -86,6 +86,10 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
 **In-Game Overlay**
 
 <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/overlay.gif" width="100%" alt="Steam overlay cards open over The Witcher 3">
+
+**Guides and Discussions**
+
+<img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/guides.gif" width="100%" alt="A player opens a Skellige guide, jumps to Kaer Trolde and switches to Discussions in the overlay">
 
 **Friends**
 
@@ -226,11 +230,9 @@ You can edit colours, corner radii, shadows and timings under `:root` in `core/t
 
 ## Add-On: Companion
 
-**[Steam Enhanced Companion](https://github.com/NVHT/Steam-Enhanced-Companion)** is an optional Millennium plugin for **Windows** and **Linux**. It adds the Artwork Browser, blurred windows, guides and discussions over your game, separate achievement groups for DLC and a themed startup.
+**[Steam Enhanced Companion](https://github.com/NVHT/Steam-Enhanced-Companion)** is an optional Millennium plugin for **Windows** and **Linux**. It adds the Artwork Browser, blurred windows, separate achievement groups for DLC and a themed startup.
 
 [Download the latest release](https://github.com/NVHT/Steam-Enhanced-Companion/releases/latest) · [Installation guide](https://github.com/NVHT/Steam-Enhanced-Companion#install)
-
-The Artwork Browser requires Companion **1.2.0** or later. Checkout in your colours, font, corners and page width requires **1.3.0** or later. Blurred windows on Linux and the themed startup require **1.6.0** or later. Artwork of any size requires **1.6.2** or later.
 
 <details>
 <summary><b>What It Adds</b></summary>
@@ -247,12 +249,6 @@ Select the picture button beside a game’s controls to preview artwork on its p
 Open **Theme Settings → Glass & Art → Window Backdrop** and pick **Desktop** or **Game Art + Desktop**. Acrylic blurs what’s behind Steam. Mica uses your wallpaper on Windows 11. On Linux, KDE Plasma and Hyprland draw the blur, and the main window takes a change at the next Steam start. Without the companion, windows stay solid.
 
 <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/blur.gif" width="100%" alt="A solid settings window switches to Acrylic blur, then to a wallpaper tint with Mica.">
-
-**Guides and Discussions**
-
-Select **Guides** or **Discussions** on the overlay bar to read over your game. Without the companion, Steam opens them in separate windows.
-
-<img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/guides.gif" width="100%" alt="A player opens a Skellige guide, jumps to Kaer Trolde and switches to Discussions in the overlay.">
 
 **Achievement Groups**
 
