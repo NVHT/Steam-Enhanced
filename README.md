@@ -23,7 +23,7 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
 <table>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="44"></picture></td>
-    <td><b>Home</b><br>Recent games, favourites or a collection on their own artwork, with panels for news, favourites and friends’ activity below.</td>
+    <td><b>Home</b><br>Recent or installed games, favourites or a collection on their own artwork, with panels for news, favourites and friends’ activity below.</td>
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/game-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/game.svg" width="44"></picture></td>
@@ -51,7 +51,7 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/search-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/search.svg" width="44"></picture></td>
-    <td><b>Command Center</b><br>Press <kbd>Ctrl</kbd>+<kbd>Space</kbd> to find a game, friend, collection or setting.</td>
+    <td><b>Command Center</b><br>Press <kbd>Ctrl</kbd>+<kbd>Space</kbd> to find a game, friend, collection or setting, or paste a Steam link to open it.</td>
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web.svg" width="44"></picture></td>
@@ -115,7 +115,7 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
 
 | Page | Highlights |
 | --- | --- |
-| **Store** | Featured games, ranked lists and trailers that resume where you left them, plus a reading view for About This Game on game pages |
+| **Store** | Featured games and ranked lists. On a game page, screenshots and trailers open over it or at its top, trailers resume where you left them, and About This Game has a reading view. |
 | **Browse and Search** | Aligned dates, reviews and prices across search results, plus layouts for Charts, Labs, DLC, Next Fest, sales and New & Upcoming |
 | **Wishlist and Checkout** | Wishlist filters based on your top tags and a visible order total through payment. With the [companion](#companion), checkout follows your theme settings. |
 | **Account** | Sidebar navigation from purchase history to Family View, plus a table of contents for agreements |
@@ -130,8 +130,9 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
 
 | Area | Highlights |
 | --- | --- |
-| **Navigation Rail** | Right-click Store, Library, Community or Profile for quick links. Add recent games and reach notifications, announcements, downloads and settings above your avatar. |
+| **Navigation Rail** | Right-click Store, Library, Community or Profile for quick links. Add recent games, favourites or games you pick, and reach notifications, announcements, downloads and settings above your avatar. |
 | **Title Bar** | Search games, friends, pages, settings and actions. Access Library filters, Home, Friends & Chat and your account. |
+| **Address Bar** | Click the address over a web page to type or paste another. Steam’s own sites open in Steam, any other in your browser. |
 | **Game Menus** | Right-click to play, favourite, browse files, hide, uninstall or rename a game. Search collections from the same menu. |
 | **Windows** | Use game artwork as a backdrop or show your desktop: through Acrylic or Mica on Windows, blurred by KDE Plasma or Hyprland on Linux. |
 | **Big Picture** | Read the menus, Home, Library, game pages and overlay from the sofa, with a wide ring on what has the focus. On Home, press <kbd>X</kbd> to play or install the focused game. |
@@ -180,7 +181,7 @@ Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> for **Theme Settings**. Chan
 | --- | --- |
 | **Appearance** | 26 colour presets or your own palette, game colours, Play colour, font, corners, avatars, menus, tray games, animations, interface sounds, contrast and focus ring |
 | **Glass & Art** | Glass effects, game art, window backdrop and blurred windows |
-| **Navigation** | Rail buttons, labels and recent games, search, clicks and menus, keyboard shortcuts |
+| **Navigation** | Rail buttons, labels and games, search, clicks and menus, keyboard shortcuts |
 | **Startup** | Startup style, your greeting, what shows with it and special days |
 | **Home** | The theme’s Home or Steam’s, featured games, how they rotate and panels |
 | **Game Page** | Sections and their layout, logo place, Play bar, website buttons, achievements and the Artwork Browser’s button |
@@ -188,7 +189,7 @@ Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> for **Theme Settings**. Chan
 | **Friends** | Dock, chats, friend cards and profile backgrounds |
 | **Toasts** | Style, position, size, time on screen and queue |
 | **Overlay** | Darkness, what the bar shows, what a left click opens and which cards start open |
-| **Web Pages** | Pages to style, page width, address and Store bars, game titles and profile layout |
+| **Web Pages** | Pages to style, page width, address and Store bars, where screenshots and trailers open, game titles and profile layout |
 | **Advanced** | Where settings windows and Library Manager open, Steam’s developer mode and Debug Mode |
 
 </details>
@@ -229,7 +230,7 @@ You can edit colours, corner radii, shadows and timings under `:root` in `core/t
 
 [Download the latest release](https://github.com/NVHT/Steam-Enhanced-Companion/releases/latest) · [Installation guide](https://github.com/NVHT/Steam-Enhanced-Companion#install)
 
-The Artwork Browser requires Companion **1.2.0** or later. Checkout in your colours, font, corners and page width requires **1.3.0** or later. Blurred windows on Linux and the themed startup require **1.6.0** or later.
+The Artwork Browser requires Companion **1.2.0** or later. Checkout in your colours, font, corners and page width requires **1.3.0** or later. Blurred windows on Linux and the themed startup require **1.6.0** or later. Artwork of any size requires **1.6.2** or later.
 
 <details>
 <summary><b>What It Adds</b></summary>

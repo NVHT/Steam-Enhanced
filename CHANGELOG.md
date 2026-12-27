@@ -1,12 +1,47 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10-light.png"><img alt="Steam Enhanced 1.10" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10.png" width="100%"></picture>
 
-<a name="v1-10-3"></a>
+<a name="v1-10-4"></a>
 
-## 1.10.3 · Dec 27, 2026
+## 1.10.4 · Dec 27, 2026
 
-> Community Content on a game's page, SteamVR and Go Offline in the Steam menu, large artwork, and a round of fixes.
+> Steam links opened from the search, an address bar you can type in, your own games in the rail, and sharper covers.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
+**Client**
+- **Command Center** opens links: paste a Steam address, with or without `https://`, and press Enter. Any other site opens in your browser ([#137](https://github.com/NVHT/Steam-Enhanced/issues/137)).
+- **The address bar** can be edited: click it, type or paste an address, and press Enter. **Copy** still copies the one you're on.
+- **Rail Games** (Theme Settings, Navigation) was Recent Games. It can show your favorites or games you pick too, with a choice of how many and installed ones only.
+- **Featured Games** on Home can be your installed games ([#131](https://github.com/NVHT/Steam-Enhanced/issues/131)).
+- **Links** in news, guides, discussions and notes open over https.
+- **Greeting** and **Custom Font** keep the space you type in Theme Settings.
 
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library.svg" width="24" align="top"></picture>
+**Library**
+- **A game page's cover** is sharp: Steam's default one is now loaded at its full 600 × 900.
+- **Artwork of any size** saves from the Artwork Browser, on a slow connection too. It needs [companion 1.6.2](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.6.2) or later.
+- **Right-click menus** keep the theme's rows, such as Rename and Collections, on slow PCs and other setups where they could be missing.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web.svg" width="24" align="top"></picture>
+**Store and Community**
+- **Screenshots and Trailers Open In** (Theme Settings, Web Pages) has **Hero**: they show at the top of a game's page in place of its art.
+- **Autoplay** for trailers and **Auto-switch** for screenshots are new switches in the viewer. Both start on.
+- **Store Bar** can stay hidden until you point at the top of the page.
+- **Workshop lists** keep the game art behind them, and profiles in the Banner layout show it too ([#136](https://github.com/NVHT/Steam-Enhanced/issues/136)).
+
+## Earlier Releases
+
+<details>
+<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 27, 2026 · 4 versions</summary>
+<br>
+
+> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+
+<a name="v1-10-3"></a>
+
+<details>
+<summary><b>1.10.3</b> · Dec 27, 2026 · Community Content on a game's page, SteamVR and Go Offline in the Steam menu, large artwork, and a round of fixes.</summary>
+<br>
+
 **Library**
 - **Community Content** can show on a game's page: players' screenshots, artwork, videos and guides. Pictures and videos open in the theme's viewer, with their votes and comments. It is off until you pick it (Theme Settings, Game Page).
 - **Large artwork** saves from the Artwork Browser: covers, heroes and logos up to 16 MiB, where many 3840 × 1240 heroes failed. It needs [companion 1.6.1](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.6.1) or later.
@@ -15,7 +50,6 @@
 - **A game page's header** no longer jumps as the page loads with reduced motion on ([#132](https://github.com/NVHT/Steam-Enhanced/issues/132)).
 - **Rename** opens on the first click after Steam starts, and **All Names** in it is a button.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
 **Client**
 - **The Steam menu** has Go Offline and, while a headset is connected, Start SteamVR. The title bar's SteamVR button has the theme's icon.
 - **Screenshots and Servers** are in the rail's Library menu.
@@ -25,13 +59,7 @@
 - **Steam started in the background** stays there when it is set to open on a Store or Community page.
 - **Reload UI** no longer hangs Steam after Big Picture has been open.
 
-## Earlier Releases
-
-<details>
-<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 26, 2026 · 3 versions</summary>
-<br>
-
-> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+</details>
 
 <a name="v1-10-2"></a>
 
