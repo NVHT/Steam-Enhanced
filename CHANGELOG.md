@@ -1,19 +1,50 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10-light.png"><img alt="Steam Enhanced 1.10" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10.png" width="100%"></picture>
 
-<a name="v1-10-2"></a>
+<a name="v1-10-3"></a>
 
-## 1.10.2 · Dec 26, 2026
+## 1.10.3 · Dec 27, 2026
 
-> Game Names in a window of its own, website buttons on the play bar, support for Sortium, and blurred windows on Linux.
+> Community Content on a game's page, SteamVR and Go Offline in the Steam menu, large artwork, and a round of fixes.
 
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library.svg" width="24" align="top"></picture>
+**Library**
+- **Community Content** can show on a game's page: players' screenshots, artwork, videos and guides. Pictures and videos open in the theme's viewer, with their votes and comments. It is off until you pick it (Theme Settings, Game Page).
+- **Large artwork** saves from the Artwork Browser: covers, heroes and logos up to 16 MiB, where many 3840 × 1240 heroes failed. It needs [companion 1.6.1](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.6.1) or later.
+- **Animated thumbnails** in the Artwork Browser no longer stay blank.
+- **Achievements** wait for Steam's rates, in place of showing every one as Legendary ([#134](https://github.com/NVHT/Steam-Enhanced/issues/134)).
+- **A game page's header** no longer jumps as the page loads with reduced motion on ([#132](https://github.com/NVHT/Steam-Enhanced/issues/132)).
+- **Rename** opens on the first click after Steam starts, and **All Names** in it is a button.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
+**Client**
+- **The Steam menu** has Go Offline and, while a headset is connected, Start SteamVR. The title bar's SteamVR button has the theme's icon.
+- **Screenshots and Servers** are in the rail's Library menu.
+- **Background Shade** (Theme Settings, Home) turns off the dark over the featured game's art.
+- **Home's panels** end level with each other.
+- **The focus ring** is now off by default. Turn it on under Accessibility in Theme Settings.
+- **Steam started in the background** stays there when it is set to open on a Store or Community page.
+- **Reload UI** no longer hangs Steam after Big Picture has been open.
+
+## Earlier Releases
+
+<details>
+<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 26, 2026 · 3 versions</summary>
+<br>
+
+> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+
+<a name="v1-10-2"></a>
+
+<details>
+<summary><b>1.10.2</b> · Dec 26, 2026 · Game Names in a window of its own, website buttons on the play bar, support for Sortium, and blurred windows on Linux.</summary>
+<br>
+
 **Library**
 - **Game Names**: every game you renamed is in one list, saved together, in a window of its own (Theme Settings, Library) or from **All Names** in Rename. **Rename** holds one game and shows its place in A–Z as you type.
 - **Website Buttons** (Theme Settings, Game Page): Nexus Mods, PCGamingWiki and SteamDB beside the play bar's own buttons, opened in your browser or in Steam. They are off until you pick them.
 - **Reverse Order** in the menu of Home's games panels turns their order round.
 - **Long note names** on a game's page end in "…" instead of running past the card ([#128](https://github.com/NVHT/Steam-Enhanced/issues/128)).
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
 **Client**
 - **Library Manager Opens In** has a fourth choice, **Millennium Settings**: a page of that window. **Settings Open In** is now **Millennium Settings Open In**.
 - **Blurred windows on Linux**: Window Backdrop shows your desktop on KDE Plasma and Hyprland. It needs [companion 1.6.0](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.6.0) or later.
@@ -21,18 +52,11 @@
 - **The sign-in window** stays dark while it starts.
 - **The countdown ring on toasts** no longer shows a line at the bottom on some sizes ([#129](https://github.com/NVHT/Steam-Enhanced/issues/129)).
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/toasts-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/toasts.svg" width="24" align="top"></picture>
 **Plugins**
 - **Sortium**: its orders are in the theme's sort menu, grouped by source, and in Home's games panels. Its settings match the theme.
 - **Brew Hub** counts both of its lists as the page opens, and its search has a row of its own.
 
-## Earlier Releases
-
-<details>
-<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 26, 2026 · 2 versions</summary>
-<br>
-
-> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+</details>
 
 <a name="v1-10-1"></a>
 
