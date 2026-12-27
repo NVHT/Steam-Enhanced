@@ -1,0 +1,2 @@
+.se-hs-side::before{content:none}.se-hs-stage .se-hs-grade{background:radial-gradient(ellipse 50% 45% at 88% 6%,rgba(255,196,150,.16),transparent 70%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 14%)}.se-hs-stage .se-hs-grade::before{background:linear-gradient(180deg,transparent calc(var(--se-hs-h,60%) - 60px),color-mix(in srgb,var(--se-bg) 95%,transparent) calc(var(--se-hs-h,60%) + 50px),var(--se-bg) 100%)}.se-hs-stage .se-hs-art::after,
+:root[data-se-backdrop] .se-hs-stage .se-hs-grade{background:none}
