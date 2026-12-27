@@ -1,0 +1,1 @@
+var e=e=>typeof e==`string`?e.replace(/^http:/i,`https:`):e;export{e as t};
