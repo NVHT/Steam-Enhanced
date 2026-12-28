@@ -1,12 +1,42 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10-light.png"><img alt="Steam Enhanced 1.10" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10.png" width="100%"></picture>
 
-<a name="v1-10-5"></a>
+<a name="v1-10-6"></a>
 
-## 1.10.5 · Dec 27, 2026
+## 1.10.6 · Dec 28, 2026
 
-> A Top Bar in place of the rail, Steam's settings and your soundtracks in the overlay, and guides and discussions without the companion.
+> Big Picture game pages with the art, Play and your stats on one screen, tabs you reach with L2 and R2, a drawing for every toast, and a fuller debug report.
 
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
+**Client**
+- **Big Picture's Home** shows the focused game over its art, with its logo, reviews, players and your stats. **A** plays, installs or pauses it and **Y** opens its page.
+- **Home, Library, Store and Friends** are tabs in Big Picture's header. **L2** and **R2** switch between them, or Shift+F6 and Shift+F7 on a keyboard.
+- **Big Picture's game pages** put the logo, Play and the facts on the art: when you last played, HowLongToBeat's times with its plugin, achievements, players and cloud status.
+- **The rest of Big Picture** has the theme's look too: the Steam menu, Quick Access, achievements, news, recordings, chats, properties and sign-in.
+- **Toasts** without game art draw what they're about. Achievement progress, failed recordings, turn-based games, Steam sales, reversed trades, announcements, Steam Support and more have their own.
+- **Toasts in game** no longer show the running game's art when they're about something else.
+- **Theme Settings** opens with **Ctrl+Shift+1**. **Ctrl+Shift+`** now copies the debug report, for when Theme Settings won't open.
+- **The debug report** adds your system and graphics card, plugin versions and what failed to load, and keeps a repeated error in one row.
+
+**Fixes and polish**
+- **Hidden Game List** and **Hidden Dock** on Hover are solid over the page with Window Backdrop on, where they were see-through ([#139](https://github.com/NVHT/Steam-Enhanced/issues/139)).
+- **Rail Games** on Auto stop above Settings when the other buttons are off ([#138](https://github.com/NVHT/Steam-Enhanced/issues/138)).
+- **The friend menu** keeps its rows open, and a group's list keeps its offline members hidden, as Steam redraws them.
+- **Long lists and chats** do less work as they load, in the Store and Community too.
+
+## Earlier Releases
+
+<details>
+<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 27, 2026 · 6 versions</summary>
+<br>
+
+> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+
+<a name="v1-10-5"></a>
+
+<details>
+<summary><b>1.10.5</b> · Dec 27, 2026 · A Top Bar in place of the rail, Steam's settings and your soundtracks in the overlay, and guides and discussions without the companion.</summary>
+<br>
+
 **Client**
 - **Navigation Bar** (Theme Settings, Navigation) has **Top Bar**: the page buttons, Settings and your avatar go in the title bar, which leaves the page more room.
 - **Hidden Game List** (Library) and **Hidden Dock** (Friends) have **Hover**: point at the button, or at the page's edge, to show the hidden game list or Friends dock over the page.
@@ -16,7 +46,6 @@
 - **The startup screen** is no longer covered when Steam starts on a Store or Community page.
 - **Millennium's Plugins page** shows each plugin's version beside its name, with a longer description.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay.svg" width="24" align="top"></picture>
 **Overlay**
 - **Settings** is a card with all of Steam's in-game pages, from Notifications to Voice and Game Recording, and the theme's own overlay settings. Drag the toolbar's buttons into the order you want.
 - **Soundtrack Player** is a card with your albums, their tracks and the controls. Turn its button on under Toolbar Preferences in Settings.
@@ -25,17 +54,10 @@
 - **Notes**: New Note opens a blank note, each note has its own delete button, and the tools fit on two lines.
 - **Steam's Clock and Game Recording timeline** have the theme's look.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web.svg" width="24" align="top"></picture>
 **Store and Community**
 - **Long lists** do less work as they load, in the client too.
 
-## Earlier Releases
-
-<details>
-<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 27, 2026 · 5 versions</summary>
-<br>
-
-> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+</details>
 
 <a name="v1-10-4"></a>
 

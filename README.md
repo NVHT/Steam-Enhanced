@@ -139,7 +139,7 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
 | **Address Bar** | Click the address over a web page to type or paste another. Steam’s own sites open in Steam, any other in your browser. |
 | **Game Menus** | Right-click to play, favourite, browse files, hide, uninstall or rename a game. Search collections from the same menu. |
 | **Windows** | Use game artwork as a backdrop or show your desktop: through Acrylic or Mica on Windows, blurred by KDE Plasma or Hyprland on Linux. |
-| **Big Picture** | Read the menus, Home, Library, game pages and overlay from the sofa, with a wide ring on what has the focus. On Home, press <kbd>X</kbd> to play or install the focused game. |
+| **Big Picture** | Read the menus, Home, Library, game pages and overlay from the sofa, with a wide ring on what has the focus. On Home, press <kbd>A</kbd> to play or install the focused game and <kbd>Y</kbd> to open its page. <kbd>L2</kbd> and <kbd>R2</kbd> switch between Home, Library, Store and Friends. |
 | **System Tray** | Check your status and active download, then open recent games or Steam pages. |
 | **Dialogs** | Game artwork and profile pictures identify installs, backups, activations, collections, group settings and nicknames. |
 | **About Steam and System Information** | Copy build details and filter specifications. Addresses and hardware IDs stay blurred until selected. |
@@ -175,7 +175,7 @@ Millennium keeps the theme up to date, and Steam Enhanced shows what changed aft
 
 <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/theme-settings.gif" width="100%" alt="Colour, corner, Play bar, achievement and toast settings change The Witcher 3 game page as they are picked">
 
-Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> for **Theme Settings**. Changes apply at once, in every window and web page.
+Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> for **Theme Settings**. Changes apply at once, in every window and web page.
 
 <details>
 <summary><b>Settings by Tab</b></summary>
@@ -206,7 +206,8 @@ Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> for **Theme Settings**. Chan
 | --- | --- |
 | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Open Command Center. Change it under **Navigation → Search Shortcut**. |
 | <kbd>Ctrl</kbd>+<kbd>`</kbd> | Open Steam Settings |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> | Open Theme Settings |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> | Open Theme Settings |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> | Copy the debug report |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd> | Open Millennium |
 | <kbd>Ctrl</kbd>+<kbd>R</kbd> | Reload the interface |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> | Restart Steam after confirmation |
@@ -351,7 +352,7 @@ Set **Appearance → Menu Windows → Solid**. This removes the shadow and avoid
 
 1. Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to reload the interface.
 2. If the issue persists, turn on **Advanced → Debug Mode** and reproduce it.
-3. [Open an issue](https://github.com/NVHT/Steam-Enhanced/issues) with a screenshot, the debug report and your Steam and Millennium versions.
+3. [Open an issue](https://github.com/NVHT/Steam-Enhanced/issues) with a screenshot and the debug report: **Advanced → Copy Report**, or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd>.
 
 </details>
 
