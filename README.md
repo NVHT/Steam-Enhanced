@@ -39,7 +39,7 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay.svg" width="44"></picture></td>
-    <td><b>In-Game Overlay</b><br>Achievements, notes, a timer, friends, and Steam guides and discussions to read as you play. Pin a card to keep it over your game.</td>
+    <td><b>In-Game Overlay</b><br>Achievements, notes, a timer, friends, your soundtracks, Steam’s settings, and guides and discussions to read as you play. Pin a card to keep it over your game.</td>
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends.svg" width="44"></picture></td>
@@ -134,8 +134,8 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
 
 | Area | Highlights |
 | --- | --- |
-| **Navigation Rail** | Right-click Store, Library, Community or Profile for quick links. Add recent games, favourites or games you pick, and reach notifications, announcements, downloads and settings above your avatar. |
-| **Title Bar** | Search games, friends, pages, settings and actions. Access Library filters, Home, Friends & Chat and your account. |
+| **Navigation Rail** | Right-click Store, Library, Community or Profile for quick links. Add recent games, favourites or games you pick, and reach notifications, announcements, downloads and settings above your avatar. Or pick **Top Bar** to put its buttons in the title bar. |
+| **Title Bar** | Search games, friends, pages, settings and actions. Access Library filters, Home, Friends & Chat and your account. The game list and Friends dock can hide until you point at the page’s edge. |
 | **Address Bar** | Click the address over a web page to type or paste another. Steam’s own sites open in Steam, any other in your browser. |
 | **Game Menus** | Right-click to play, favourite, browse files, hide, uninstall or rename a game. Search collections from the same menu. |
 | **Windows** | Use game artwork as a backdrop or show your desktop: through Acrylic or Mica on Windows, blurred by KDE Plasma or Hyprland on Linux. |

@@ -1,12 +1,48 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10-light.png"><img alt="Steam Enhanced 1.10" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10.png" width="100%"></picture>
 
-<a name="v1-10-4"></a>
+<a name="v1-10-5"></a>
 
-## 1.10.4 · Dec 27, 2026
+## 1.10.5 · Dec 27, 2026
 
-> Steam links opened from the search, an address bar you can type in, your own games in the rail, and sharper covers.
+> A Top Bar in place of the rail, Steam's settings and your soundtracks in the overlay, and guides and discussions without the companion.
 
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
+**Client**
+- **Navigation Bar** (Theme Settings, Navigation) has **Top Bar**: the page buttons, Settings and your avatar go in the title bar, which leaves the page more room.
+- **Hidden Game List** (Library) and **Hidden Dock** (Friends) have **Hover**: point at the button, or at the page's edge, to show the hidden game list or Friends dock over the page.
+- **Hiding the game list** no longer moves the search, and the game count stays under the theme's name.
+- **Your Steam Wallet balance** beside your avatar is no longer blurred.
+- **Home** stays on the game you press Play on.
+- **The startup screen** is no longer covered when Steam starts on a Store or Community page.
+- **Millennium's Plugins page** shows each plugin's version beside its name, with a longer description.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay.svg" width="24" align="top"></picture>
+**Overlay**
+- **Settings** is a card with all of Steam's in-game pages, from Notifications to Voice and Game Recording, and the theme's own overlay settings. Drag the toolbar's buttons into the order you want.
+- **Soundtrack Player** is a card with your albums, their tracks and the controls. Turn its button on under Toolbar Preferences in Settings.
+- **Guides and Discussions** no longer need the companion.
+- **Workshop and guides** can be rated, favorited and applied as collections again, and change notes are back.
+- **Notes**: New Note opens a blank note, each note has its own delete button, and the tools fit on two lines.
+- **Steam's Clock and Game Recording timeline** have the theme's look.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web.svg" width="24" align="top"></picture>
+**Store and Community**
+- **Long lists** do less work as they load, in the client too.
+
+## Earlier Releases
+
+<details>
+<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 27, 2026 · 5 versions</summary>
+<br>
+
+> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+
+<a name="v1-10-4"></a>
+
+<details>
+<summary><b>1.10.4</b> · Dec 27, 2026 · Steam links opened from the search, an address bar you can type in, your own games in the rail, and sharper covers.</summary>
+<br>
+
 **Client**
 - **Command Center** opens links: paste a Steam address, with or without `https://`, and press Enter. Any other site opens in your browser ([#137](https://github.com/NVHT/Steam-Enhanced/issues/137)).
 - **The address bar** can be edited: click it, type or paste an address, and press Enter. **Copy** still copies the one you're on.
@@ -15,26 +51,18 @@
 - **Links** in news, guides, discussions and notes open over https.
 - **Greeting** and **Custom Font** keep the space you type in Theme Settings.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library.svg" width="24" align="top"></picture>
 **Library**
 - **A game page's cover** is sharp: Steam's default one is now loaded at its full 600 × 900.
 - **Artwork of any size** saves from the Artwork Browser, on a slow connection too. It needs [companion 1.6.2](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.6.2) or later.
 - **Right-click menus** keep the theme's rows, such as Rename and Collections, on slow PCs and other setups where they could be missing.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web.svg" width="24" align="top"></picture>
 **Store and Community**
 - **Screenshots and Trailers Open In** (Theme Settings, Web Pages) has **Hero**: they show at the top of a game's page in place of its art.
 - **Autoplay** for trailers and **Auto-switch** for screenshots are new switches in the viewer. Both start on.
 - **Store Bar** can stay hidden until you point at the top of the page.
 - **Workshop lists** keep the game art behind them, and profiles in the Banner layout show it too ([#136](https://github.com/NVHT/Steam-Enhanced/issues/136)).
 
-## Earlier Releases
-
-<details>
-<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 27, 2026 · 4 versions</summary>
-<br>
-
-> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+</details>
 
 <a name="v1-10-3"></a>
 
