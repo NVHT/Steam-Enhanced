@@ -1,1 +1,1 @@
-html body.se-header-actions-ready[data-se-list]:not(.se-list-hidden) .se-list-brand-stat:not(:empty){display:none}
+html body.se-header-actions-ready .se-list-brand-stat:not(:empty){display:none}
