@@ -1,0 +1,1 @@
+function e(e,t){let n=()=>{let e=[...document.querySelectorAll(`style#se-options`)].pop(),n=t.getElementById(`se-options`);e&&n?.textContent!==e.textContent&&(n?n.replaceWith(e.cloneNode(!0)):t.head.append(e.cloneNode(!0)))};return n(),e.settings?.on(n)}export{e as t};
