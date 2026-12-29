@@ -11,7 +11,7 @@ body:
   - type: dropdown
     attributes:
       label: What do you need help with?
-      options: [Installation, Customization, Compatibility, Troubleshooting, Other]
+      options: [Installation, Customization, Companion plugin, Compatibility, Troubleshooting, Other]
     validations:
       required: true
   - type: textarea

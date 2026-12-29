@@ -37,6 +37,7 @@ body:
         - In-game overlay
         - Settings
         - Notifications
+        - Companion plugin
         - Plugin compatibility
         - Other
     validations:

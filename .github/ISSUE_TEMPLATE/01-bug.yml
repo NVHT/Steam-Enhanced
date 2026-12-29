@@ -38,6 +38,7 @@ body:
         - In-game overlay
         - Settings
         - Notifications
+        - Companion plugin
         - Plugin compatibility
         - Other
     validations:
@@ -93,6 +94,7 @@ body:
         Steam Enhanced version
         Steam version or build and Stable or Beta channel
         Millennium version
+        Steam Enhanced Companion version, if installed
         Operating system
         Resolution and display scaling
         Other plugins or CSS modifications
