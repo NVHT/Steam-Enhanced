@@ -1,21 +1,57 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10-light.png"><img alt="Steam Enhanced 1.10" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10.png" width="100%"></picture>
 
-<a name="v1-10-7"></a>
+<a name="v1-10-8"></a>
 
-## 1.10.7 · Dec 28, 2026
+## 1.10.8 · Dec 29, 2026
 
-> Steam's updates in a card of their own, your picture as the title bar logo, a Friends dock you can turn off, and endless scrolling in the Store.
+> Big Picture's settings, menus and dialogs in the theme's look, see-through windows with no blur, larger navigation, and your games in the Top Bar.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library.svg" width="24" align="top"></picture>
+**Library**
+- **Friend Activity** opens every game of a friend's post. "N More" and a stack of pictures show a list that stays while you point at it, each game with its own card and page.
 
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
+**Client**
+- **Big Picture's settings**, Storage, Downloads, account page, library filters and dialogs have the theme's cards, icons and type, and grow with the screen. A game's Properties shows its art, and its menu has the desktop's icons.
+- **UI Scale** in Big Picture's settings, which did nothing on Windows, sizes the theme's Big Picture.
+- **Translucent** (Theme Settings, Glass & Art, Material) shows the desktop behind Steam's windows with no blur, with a tint of its own. It works on Windows and any Linux desktop, and needs Steam Enhanced Companion 1.6.4.
+- **Navigation Size** (Theme Settings, Navigation) has **Large**: bigger buttons, icons, logo and avatar.
+- **Navigation Games**, once Rail Games, also show in the Top Bar. Your choices are kept.
+- **Navigation Buttons** can hide Settings. Its menu is then in the Steam menu.
+- **The title bar** groups the game list's button, the Steam menu, Game Type and Scroll to Top at its start, and the game list sits closer to the rail.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends.svg" width="24" align="top"></picture>
+**Friends**
+- **Status rings** show the right status everywhere: away in a game is a faded green, offline is gray, and Invisible no longer looks online. Their colours are the same in every window.
+
+**Fixes and polish**
+- **The Artwork Browser** is offered only with Steam Enhanced Companion, which it needs. Artwork you've applied stays without it.
+- **The library filters button** shows only in the library, and Escape closes the filters without clearing them.
+- **The Downloads icon** is as large as the others, and gets smaller only while its progress ring shows.
+- **Achievement rows** have rounded corners on hover.
+- **Settings that need the companion plugin** say so.
+
+## Earlier Releases
+
+<details>
+<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 29, 2026 · 8 versions</summary>
+<br>
+
+> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+
+<a name="v1-10-7"></a>
+
+<details>
+<summary><b>1.10.7</b> · Dec 28, 2026 · Steam's updates in a card of their own, your picture as the title bar logo, a Friends dock you can turn off, and endless scrolling in the Store.</summary>
+<br>
+
 **Client**
 - **Check for Updates** shows a card at the foot of the window: checking, downloading, ready to restart or what went wrong, with Steam's own buttons.
 - **Title Bar Logo** (Theme Settings, Navigation) can be the theme's, Steam's or a picture you choose.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends.svg" width="24" align="top"></picture>
 **Friends**
 - **Friends Dock** (Theme Settings, Friends) can be turned off. Friends and chats then open in Steam's own window.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web.svg" width="24" align="top"></picture>
 **Store and Community**
 - **Endless Scrolling** (Theme Settings, Web Pages) keeps loading games at the bottom of the Store's front page, as Steam does. It's off by default.
 
@@ -28,13 +64,7 @@
 - **HowLongToBeat's own box** no longer covers Big Picture's game pages, which already show its times.
 - **The Library, achievements, chats, overlay, settings, Store and Community** do less work as they change and as you search.
 
-## Earlier Releases
-
-<details>
-<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 28, 2026 · 7 versions</summary>
-<br>
-
-> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+</details>
 
 <a name="v1-10-6"></a>
 
