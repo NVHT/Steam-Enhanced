@@ -1,4 +1,4 @@
-name: 🐛 Report a bug
+name: 🐛 Report a Bug
 description: Something broken, missing or looking out of place?
 labels: [bug]
 body:
@@ -10,49 +10,49 @@ body:
         **Example title** — Home update button does nothing when a patch is available
   - type: textarea
     attributes:
-      label: What happened?
+      label: What Happened?
       description: If this started after an update, include the last working version if you know it.
       placeholder: Clicking Update on Home does nothing. The same game updates successfully from Downloads.
     validations:
       required: true
   - type: textarea
     attributes:
-      label: What did you expect?
+      label: What Did You Expect?
       placeholder: The game should start updating.
     validations:
       required: true
   - type: dropdown
     attributes:
-      label: Affected area
+      label: Affected Area
       options:
-        - Entire theme
+        - Entire Theme
         - Installation
         - Startup
         - Library & Home
-        - Game pages
+        - Game Pages
         - Downloads
         - Achievements
         - Store & Community
         - Workshop
         - Friends & Chat
-        - In-game overlay
+        - In-game Overlay
         - Settings
         - Notifications
-        - Companion plugin
-        - Plugin compatibility
+        - Companion Plugin
+        - Plugin Compatibility
         - Other
     validations:
       required: true
   - type: textarea
     attributes:
-      label: Steps to reproduce
+      label: Steps to Reproduce
       placeholder: |
         1. Open Library Home.
         2. Select a game with an update waiting.
         3. Click Update.
   - type: textarea
     attributes:
-      label: Theme debug report
+      label: Theme Debug Report
       description: |
         1. Open **Theme settings → Advanced** and turn on **Debug Mode**.
         2. Reproduce the issue. For stuttering, flashing or freezes, press **Record** first and reproduce it while recording.
@@ -66,29 +66,29 @@ body:
       required: true
   - type: dropdown
     attributes:
-      label: When did this start?
+      label: When Did This Start?
       options:
-        - After a Steam Enhanced update
-        - After a Steam update
-        - After a Millennium update
-        - Since installation
+        - After a Steam Enhanced Update
+        - After a Steam Update
+        - After a Millennium Update
+        - Since Installation
         - Other
         - Unsure
   - type: dropdown
     attributes:
-      label: How often does it happen?
+      label: How Often Does It Happen?
       options: [Always, Sometimes, Once, Unsure]
   - type: dropdown
     attributes:
-      label: Does it happen with Steam Enhanced disabled?
+      label: Does It Happen with Steam Enhanced Disabled?
       options: ["Yes", "No", Untested]
   - type: textarea
     attributes:
-      label: Screenshots or video
+      label: Screenshots or Video
       description: For layout issues, include the entire affected window at its original resolution. Hide personal details before sharing.
   - type: textarea
     attributes:
-      label: Manual system details
+      label: Manual System Details
       description: If you couldn’t copy a debug report, fill in what you know.
       placeholder: |
         Steam Enhanced version

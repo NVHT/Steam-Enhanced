@@ -1,4 +1,4 @@
-name: 💬 Ask a question
+name: 💬 Ask a Question
 description: Need help getting something working?
 labels: [question]
 body:
@@ -10,20 +10,20 @@ body:
         **Example title** — Can I keep the theme in Library but turn it off in the Store?
   - type: dropdown
     attributes:
-      label: What do you need help with?
-      options: [Installation, Customization, Companion plugin, Compatibility, Troubleshooting, Other]
+      label: What Do You Need Help With?
+      options: [Installation, Customization, Companion Plugin, Compatibility, Troubleshooting, Other]
     validations:
       required: true
   - type: textarea
     attributes:
-      label: What’s your question?
+      label: What’s Your Question?
       placeholder: Can I use Steam’s original Store layout while keeping the themed Library?
     validations:
       required: true
   - type: textarea
     attributes:
-      label: What have you already tried?
+      label: What Have You Already Tried?
   - type: textarea
     attributes:
-      label: Additional context or screenshots
+      label: Additional Context or Screenshots
       description: Hide personal details before sharing.
