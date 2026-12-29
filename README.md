@@ -185,15 +185,15 @@ Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> for **Theme Settings**. Chan
 | --- | --- |
 | **Appearance** | 26 colour presets or your own palette, game colours, Play colour, font, corners, avatars, menus, tray games, animations, interface sounds, contrast and focus ring |
 | **Glass & Art** | Glass effects, game art, window backdrop and blurred windows |
-| **Navigation** | Rail buttons, labels and games, search, clicks and menus, keyboard shortcuts |
+| **Navigation** | Title bar logo, rail buttons, labels and games, search, clicks and menus, keyboard shortcuts |
 | **Startup** | Startup style, your greeting, what shows with it and special days |
 | **Home** | The theme’s Home or Steam’s, featured games, how they rotate and panels |
 | **Game Page** | Sections and their layout, logo place, Play bar, website buttons, achievements and the Artwork Browser’s button |
 | **Library** | Game list, game names, cover chips and badges, collection headers and Downloads |
-| **Friends** | Dock, chats, friend cards and profile backgrounds |
+| **Friends** | The dock or Steam’s own window, chats, friend cards and profile backgrounds |
 | **Toasts** | Style, position, size, time on screen and queue |
 | **Overlay** | Darkness, what the bar shows, what a left click opens and which cards start open |
-| **Web Pages** | Pages to style, page width, address and Store bars, where screenshots and trailers open, game titles and profile layout |
+| **Web Pages** | Pages to style, page width, address and Store bars, endless scrolling, where screenshots and trailers open, game titles and profile layout |
 | **Advanced** | Where settings windows and Library Manager open, Steam’s developer mode and Debug Mode |
 
 </details>
@@ -311,6 +311,7 @@ Steam Enhanced also styles these Millennium plugins:
 Yes. Open **Theme Settings** and choose which parts to keep.
 
 - **Home**, **Toasts** or **Overlay**: open its tab and set it to **Steam's**.
+- **Friends**: turn **Friends Dock** off to use Steam’s own window.
 - **Web Pages**: choose which Store, Community and other pages to style.
 
 To switch themes entirely, open **Steam → Millennium → Themes**.

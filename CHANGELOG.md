@@ -1,12 +1,47 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10-light.png"><img alt="Steam Enhanced 1.10" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10.png" width="100%"></picture>
 
-<a name="v1-10-6"></a>
+<a name="v1-10-7"></a>
 
-## 1.10.6 · Dec 28, 2026
+## 1.10.7 · Dec 28, 2026
 
-> Big Picture game pages with the art, Play and your stats on one screen, tabs you reach with L2 and R2, a drawing for every toast, and a fuller debug report.
+> Steam's updates in a card of their own, your picture as the title bar logo, a Friends dock you can turn off, and endless scrolling in the Store.
 
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
+**Client**
+- **Check for Updates** shows a card at the foot of the window: checking, downloading, ready to restart or what went wrong, with Steam's own buttons.
+- **Title Bar Logo** (Theme Settings, Navigation) can be the theme's, Steam's or a picture you choose.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends.svg" width="24" align="top"></picture>
+**Friends**
+- **Friends Dock** (Theme Settings, Friends) can be turned off. Friends and chats then open in Steam's own window.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web.svg" width="24" align="top"></picture>
+**Store and Community**
+- **Endless Scrolling** (Theme Settings, Web Pages) keeps loading games at the bottom of the Store's front page, as Steam does. It's off by default.
+
+**Fixes and polish**
+- **Theme Settings, Millennium, Library Manager, Artwork Browser and Change Profile Name** open on the first click after Steam starts.
+- **Millennium's window** opens again after you leave Big Picture.
+- **The dock's** first right-click and first friend card work right after Steam starts.
+- **A collection's artwork** reaches the page's rounded corners, as Home's does.
+- **The Artwork Browser** also shows the pictures SteamGridDB keeps under a game's second entry.
+- **HowLongToBeat's own box** no longer covers Big Picture's game pages, which already show its times.
+- **The Library, achievements, chats, overlay, settings, Store and Community** do less work as they change and as you search.
+
+## Earlier Releases
+
+<details>
+<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 28, 2026 · 7 versions</summary>
+<br>
+
+> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+
+<a name="v1-10-6"></a>
+
+<details>
+<summary><b>1.10.6</b> · Dec 28, 2026 · Big Picture game pages with the art, Play and your stats on one screen, tabs you reach with L2 and R2, a drawing for every toast, and a fuller debug report.</summary>
+<br>
+
 **Client**
 - **Big Picture's Home** shows the focused game over its art, with its logo, reviews, players and your stats. **A** plays, installs or pauses it and **Y** opens its page.
 - **Home, Library, Store and Friends** are tabs in Big Picture's header. **L2** and **R2** switch between them, or Shift+F6 and Shift+F7 on a keyboard.
@@ -23,13 +58,7 @@
 - **The friend menu** keeps its rows open, and a group's list keeps its offline members hidden, as Steam redraws them.
 - **Long lists and chats** do less work as they load, in the Store and Community too.
 
-## Earlier Releases
-
-<details>
-<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 27, 2026 · 6 versions</summary>
-<br>
-
-> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+</details>
 
 <a name="v1-10-5"></a>
 
