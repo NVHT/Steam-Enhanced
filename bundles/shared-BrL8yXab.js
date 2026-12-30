@@ -1,0 +1,1 @@
+function e(e,t,n){for(let r of[...n.childNodes]){if(r.nodeType!==Node.TEXT_NODE)continue;let n=e.squash(r.data);if(!n)continue;let i=e.el(`span`,{class:`se-page-gap`,text:n});r.replaceWith(i),t.add(()=>i.replaceWith(r))}}export{e as t};
