@@ -1,12 +1,31 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10-light.png"><img alt="Steam Enhanced 1.10" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10.png" width="100%"></picture>
 
+<a name="v1-10-10"></a>
+
+## 1.10.10 · Dec 29, 2026
+
+> The Artwork Browser's button is back on Windows, and Steam Enhanced Companion updates from Millennium's settings.
+
+**Plugins**
+- **Steam Enhanced Companion** is listed under Updates in Millennium's settings: check for a new version, download it and reload there. This needs Steam Enhanced Companion 1.7.0, installed by hand once. An older one gets a link to its download page.
+
+**Fixes and polish**
+- **The Artwork Browser's button**, Add Artwork and their rows in menus show again on Windows with the companion on. They were missing since 1.10.8.
+
+## Earlier Releases
+
+<details>
+<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 29, 2026 · 10 versions</summary>
+<br>
+
+> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+
 <a name="v1-10-9"></a>
 
-## 1.10.9 · Dec 29, 2026
+<details>
+<summary><b>1.10.9</b> · Dec 29, 2026 · Menus, search, cards and panels in real glass over your blurred desktop, menus that open on time, and your notes in the overlay's Notes window.</summary>
+<br>
 
-> Menus, search, cards and panels in real glass over your blurred desktop, menus that open on time, and your notes in the overlay's Notes window.
-
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
 **Client**
 - **Search results, hover cards, tips, the settings menus and Library Filters** show the page blurred under them with your desktop, as Steam's own menus do. This needs Window Backdrop on Desktop with Acrylic or Mica, on Windows 11.
 - **Fields, switches, buttons and Theme Settings' cards** follow the blurred desktop too.
@@ -14,11 +33,9 @@
 - **The Downloads card** is as see-through as a menu.
 - **Menus with Translucent** are nearly solid, so their text stays readable over anything.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends.svg" width="24" align="top"></picture>
 **Friends**
 - **The blurred Friends window** has no solid parts left: group chats, the footer and an open game's header lie on the glass.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay.svg" width="24" align="top"></picture>
 **Overlay**
 - **Steam's Notes window** in a game holds the theme's Notes card. Pinned with the overlay closed, it shows the note alone.
 - **The hearts on the DLC card** read and change your wishlist again.
@@ -28,13 +45,7 @@
 - **Opening a menu** no longer flashes the blurred window behind it. This needs Steam Enhanced Companion 1.6.5.
 - **Trading cards** no longer change colour as you scroll on an HDR screen.
 
-## Earlier Releases
-
-<details>
-<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 29, 2026 · 9 versions</summary>
-<br>
-
-> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+</details>
 
 <a name="v1-10-8"></a>
 
