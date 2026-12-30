@@ -23,7 +23,7 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
 <table>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="44"></picture></td>
-    <td><b>Home</b><br>Recent or installed games, favourites or a collection on their own artwork, with panels for news, favourites and friends’ activity below.</td>
+    <td><b>Home</b><br>Recent or installed games, favourites or a collection on their own artwork, with panels for news, favourites and friends’ activity below. Open any game a friend’s post mentions.</td>
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/game-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/game.svg" width="44"></picture></td>
@@ -59,7 +59,7 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/big-picture-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/big-picture.svg" width="44"></picture></td>
-    <td><b>Big Picture</b><br>Menus, Home, Library, game pages and overlay made to read from the sofa.</td>
+    <td><b>Big Picture</b><br>Menus, Home, Library, game pages, settings and overlay made to read from the sofa.</td>
   </tr>
 </table>
 
@@ -134,12 +134,12 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
 
 | Area | Highlights |
 | --- | --- |
-| **Navigation Rail** | Right-click Store, Library, Community or Profile for quick links. Add recent games, favourites or games you pick, and reach notifications, announcements, downloads and settings above your avatar. Or pick **Top Bar** to put its buttons in the title bar. |
+| **Navigation Rail** | Right-click Store, Library, Community or Profile for quick links. Add recent games, favourites or games you pick, and reach notifications, announcements, downloads and settings above your avatar. Pick **Top Bar** to put its buttons and games in the title bar, and set **Navigation Size** to **Large** for bigger ones. |
 | **Title Bar** | Search games, friends, pages, settings and actions. Access Library filters, Home, Friends & Chat and your account. The game list and Friends dock can hide until you point at the page’s edge. |
 | **Address Bar** | Click the address over a web page to type or paste another. Steam’s own sites open in Steam, any other in your browser. |
 | **Game Menus** | Right-click to play, favourite, browse files, hide, uninstall or rename a game. Search collections from the same menu. |
-| **Windows** | Use game artwork as a backdrop or show your desktop: through Acrylic or Mica on Windows, blurred by KDE Plasma or Hyprland on Linux. |
-| **Big Picture** | Read the menus, Home, Library, game pages and overlay from the sofa, with a wide ring on what has the focus. On Home, press <kbd>A</kbd> to play or install the focused game and <kbd>Y</kbd> to open its page. <kbd>L2</kbd> and <kbd>R2</kbd> switch between Home, Library, Store and Friends. |
+| **Windows** | Use game artwork as a backdrop or show your desktop: through Acrylic or Mica on Windows, blurred by KDE Plasma or Hyprland on Linux, or see-through with no blur on any desktop. Showing the desktop needs the [companion](#companion). |
+| **Big Picture** | Read the menus, Home, Library, game pages, Downloads, settings and overlay from the sofa, with a wide ring on what has the focus. On Home, press <kbd>A</kbd> to play or install the focused game and <kbd>Y</kbd> to open its page. <kbd>L2</kbd> and <kbd>R2</kbd> switch between Home, Library, Store and Friends. |
 | **System Tray** | Check your status and active download, then open recent games or Steam pages. |
 | **Dialogs** | Game artwork and profile pictures identify installs, backups, activations, collections, group settings and nicknames. |
 | **About Steam and System Information** | Copy build details and filter specifications. Addresses and hardware IDs stay blurred until selected. |
@@ -184,8 +184,8 @@ Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> for **Theme Settings**. Chan
 | Tab | What You Can Change |
 | --- | --- |
 | **Appearance** | 26 colour presets or your own palette, game colours, Play colour, font, corners, avatars, menus, tray games, animations, interface sounds, contrast and focus ring |
-| **Glass & Art** | Glass effects, game art, window backdrop and blurred windows |
-| **Navigation** | Title bar logo, rail buttons, labels and games, search, clicks and menus, keyboard shortcuts |
+| **Glass & Art** | Glass effects, game art, window backdrop, and blurred or see-through windows |
+| **Navigation** | Rail or Top Bar, size, buttons, labels and games, title bar logo, search, clicks and menus, keyboard shortcuts |
 | **Startup** | Startup style, your greeting, what shows with it and special days |
 | **Home** | The theme’s Home or Steam’s, featured games, how they rotate and panels |
 | **Game Page** | Sections and their layout, logo place, Play bar, website buttons, achievements and the Artwork Browser’s button |
@@ -231,7 +231,7 @@ You can edit colours, corner radii, shadows and timings under `:root` in `core/t
 
 ## Add-On: Companion
 
-**[Steam Enhanced Companion](https://github.com/NVHT/Steam-Enhanced-Companion)** is an optional Millennium plugin for **Windows** and **Linux**. It adds the Artwork Browser, blurred windows, separate achievement groups for DLC and a themed startup.
+**[Steam Enhanced Companion](https://github.com/NVHT/Steam-Enhanced-Companion)** is an optional Millennium plugin for **Windows** and **Linux**. It adds the Artwork Browser, blurred and see-through windows, separate achievement groups for DLC and a themed startup.
 
 [Download the latest release](https://github.com/NVHT/Steam-Enhanced-Companion/releases/latest) · [Installation guide](https://github.com/NVHT/Steam-Enhanced-Companion#install)
 
@@ -247,7 +247,7 @@ Select the picture button beside a game’s controls to preview artwork on its p
 
 **Blurred Windows**
 
-Open **Theme Settings → Glass & Art → Window Backdrop** and pick **Desktop** or **Game Art + Desktop**. Acrylic blurs what’s behind Steam. Mica uses your wallpaper on Windows 11. On Linux, KDE Plasma and Hyprland draw the blur, and the main window takes a change at the next Steam start. Without the companion, windows stay solid.
+Open **Theme Settings → Glass & Art → Window Backdrop** and pick **Desktop** or **Game Art + Desktop**. Acrylic blurs what’s behind Steam. Mica uses your wallpaper on Windows 11. On Linux, KDE Plasma and Hyprland draw the blur, and the main window takes a change at the next Steam start. **Translucent**, under **Material**, shows your desktop with no blur, on Windows and any Linux desktop. Without the companion, windows stay solid.
 
 <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/blur.gif" width="100%" alt="A solid settings window switches to Acrylic blur, then to a wallpaper tint with Mica.">
 
@@ -259,7 +259,7 @@ Choose **Theme Settings → Game Page → Group Achievements → Game and DLC** 
 
 **Themed Startup**
 
-Steam’s splash takes the theme’s look from the next Steam start, and the sign-in and main windows are dark from their first frame. Without the companion, Steam’s own look shows until the theme loads.
+Steam’s splash takes the theme’s look from the next Steam start, and the sign-in, main and Friends windows are dark from their first frame. Without the companion, Steam’s own look shows until the theme loads.
 
 </details>
 
