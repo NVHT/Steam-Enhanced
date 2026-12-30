@@ -1,10 +1,53 @@
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10-light.png"><img alt="Steam Enhanced 1.10" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10.png" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.11-light.png"><img alt="Steam Enhanced 1.11" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.11.png" width="100%"></picture>
+
+<a name="v1-11-0"></a>
+
+## 1.11.0 · Dec 30, 2026
+
+> Home's art whole at 4K, large animated artwork you can try sooner, and the theme's code tidied from end to end.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library.svg" width="24" align="top"></picture>
+**Library**
+- **Home's featured art** stays whole on a 4K screen. Parts of it could go missing as one game faded to the next. (#150)
+- **The Artwork Browser** shows a large animated picture's first frame or thumbnail on the page while the rest loads. **Apply** waits for the picture itself.
+- **Animated WebP pictures** are saved as Steam's own artwork, with every frame. (#151)
+- **With Steam Enhanced Companion 1.7.1**, large pictures download in fewer, bigger parts.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
+**Client**
+- **Copy buttons** in About Steam, System Information and System Report show their check only once the text is copied.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay.svg" width="24" align="top"></picture>
+**Overlay**
+- **Quick presses** on a guide's heart, a Workshop item's vote, or your email and wishlist choices are sent one at a time, so your last choice is the one that stays.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web.svg" width="24" align="top"></picture>
+**Store and Community**
+- **Trailers** are looked up again if the first try fails.
+- **Closing a broadcast** or leaving a page ends what it was still loading.
+- **Formatting tools** come back when Steam redraws a comment box.
+
+**Plugins**
+- **Augmented Steam**'s deals follow its prices and links when they change.
+- **SteamGridDB**: a pasted key goes only into the field you chose.
+
+**Under the hood**
+- **One version of each shared part**: tabs, paging, sort boxes, dialogs, icons and Store lookups had several copies.
+- **Turning a feature off or reloading it** removes only what it added, and stops its timers and requests.
+
+## Earlier Releases
+
+<details>
+<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 29, 2026 · 11 versions</summary>
+<br>
+
+> An Artwork Browser with a window of its own, and settings that show what each choice looks like
 
 <a name="v1-10-10"></a>
 
-## 1.10.10 · Dec 29, 2026
-
-> The Artwork Browser's button is back on Windows, and Steam Enhanced Companion updates from Millennium's settings.
+<details>
+<summary><b>1.10.10</b> · Dec 29, 2026 · The Artwork Browser's button is back on Windows, and Steam Enhanced Companion updates from Millennium's settings.</summary>
+<br>
 
 **Plugins**
 - **Steam Enhanced Companion** is listed under Updates in Millennium's settings: check for a new version, download it and reload there. This needs Steam Enhanced Companion 1.7.0, installed by hand once. An older one gets a link to its download page.
@@ -12,13 +55,7 @@
 **Fixes and polish**
 - **The Artwork Browser's button**, Add Artwork and their rows in menus show again on Windows with the companion on. They were missing since 1.10.8.
 
-## Earlier Releases
-
-<details>
-<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 29, 2026 · 10 versions</summary>
-<br>
-
-> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+</details>
 
 <a name="v1-10-9"></a>
 
