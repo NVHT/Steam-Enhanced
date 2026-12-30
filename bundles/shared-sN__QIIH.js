@@ -1,0 +1,1 @@
+async function e(e,t,n){let r;try{let i=new Promise(e=>{r=setTimeout(()=>e(n),t)});return await Promise.race([e,i])}finally{clearTimeout(r)}}export{e as t};
