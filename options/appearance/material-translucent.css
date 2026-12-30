@@ -1,1 +1,1 @@
-:root:root:root{--se-see-through:var(--se-translucent-tint, transparent)}
+:root:root:root{--se-see-through:var(--se-translucent-tint, transparent)}:root:root:root[data-se-blur="menus"]{--se-see-through:color-mix(in srgb, var(--se-bg-ink) 94%, transparent)}
