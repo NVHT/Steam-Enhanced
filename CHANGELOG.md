@@ -1,16 +1,50 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10-light.png"><img alt="Steam Enhanced 1.10" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.10.png" width="100%"></picture>
 
+<a name="v1-10-9"></a>
+
+## 1.10.9 · Dec 29, 2026
+
+> Menus, search, cards and panels in real glass over your blurred desktop, menus that open on time, and your notes in the overlay's Notes window.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
+**Client**
+- **Search results, hover cards, tips, the settings menus and Library Filters** show the page blurred under them with your desktop, as Steam's own menus do. This needs Window Backdrop on Desktop with Acrylic or Mica, on Windows 11.
+- **Fields, switches, buttons and Theme Settings' cards** follow the blurred desktop too.
+- **Collections, Downloads and soundtracks** fade their art into the desktop, as a game's page does.
+- **The Downloads card** is as see-through as a menu.
+- **Menus with Translucent** are nearly solid, so their text stays readable over anything.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends.svg" width="24" align="top"></picture>
+**Friends**
+- **The blurred Friends window** has no solid parts left: group chats, the footer and an open game's header lie on the glass.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay.svg" width="24" align="top"></picture>
+**Overlay**
+- **Steam's Notes window** in a game holds the theme's Notes card. Pinned with the overlay closed, it shows the note alone.
+- **The hearts on the DLC card** read and change your wishlist again.
+
+**Fixes and polish**
+- **Blurred menus** open on time, with their styles in place, and no longer start as a small ring in the window's corner.
+- **Opening a menu** no longer flashes the blurred window behind it. This needs Steam Enhanced Companion 1.6.5.
+- **Trading cards** no longer change colour as you scroll on an HDR screen.
+
+## Earlier Releases
+
+<details>
+<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 29, 2026 · 9 versions</summary>
+<br>
+
+> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+
 <a name="v1-10-8"></a>
 
-## 1.10.8 · Dec 29, 2026
+<details>
+<summary><b>1.10.8</b> · Dec 29, 2026 · Big Picture's settings, menus and dialogs in the theme's look, see-through windows with no blur, larger navigation, and your games in the Top Bar.</summary>
+<br>
 
-> Big Picture's settings, menus and dialogs in the theme's look, see-through windows with no blur, larger navigation, and your games in the Top Bar.
-
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library.svg" width="24" align="top"></picture>
 **Library**
 - **Friend Activity** opens every game of a friend's post. "N More" and a stack of pictures show a list that stays while you point at it, each game with its own card and page.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
 **Client**
 - **Big Picture's settings**, Storage, Downloads, account page, library filters and dialogs have the theme's cards, icons and type, and grow with the screen. A game's Properties shows its art, and its menu has the desktop's icons.
 - **UI Scale** in Big Picture's settings, which did nothing on Windows, sizes the theme's Big Picture.
@@ -20,7 +54,6 @@
 - **Navigation Buttons** can hide Settings. Its menu is then in the Steam menu.
 - **The title bar** groups the game list's button, the Steam menu, Game Type and Scroll to Top at its start, and the game list sits closer to the rail.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/friends.svg" width="24" align="top"></picture>
 **Friends**
 - **Status rings** show the right status everywhere: away in a game is a faded green, offline is gray, and Invisible no longer looks online. Their colours are the same in every window.
 
@@ -31,13 +64,7 @@
 - **Achievement rows** have rounded corners on hover.
 - **Settings that need the companion plugin** say so.
 
-## Earlier Releases
-
-<details>
-<summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 29, 2026 · 8 versions</summary>
-<br>
-
-> An Artwork Browser with a window of its own, and settings that show what each choice looks like
+</details>
 
 <a name="v1-10-7"></a>
 
