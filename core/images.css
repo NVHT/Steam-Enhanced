@@ -1,1 +1,1 @@
-img:is([data-se-img-broken], [data-se-art-wait], [data-se-hdr-wait]){visibility:hidden!important}
+img:is([data-se-img-broken], [data-se-art-wait], [data-se-hdr-wait]){visibility:hidden!important}.se-hdr-card{position:absolute;inset:0;width:100%;height:100%}

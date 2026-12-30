@@ -23,7 +23,7 @@ summary:not(.se-none):is([class^="se-"], [class*=" se-"], [data-se-own]):focus-v
 [role="menuitem"]:is([class^="se-"], [class*=" se-"], [data-se-own]):focus-visible,
 [role="option"]:is([class^="se-"], [class*=" se-"], [data-se-own]):focus-visible,
 [tabindex]:is([class^="se-"], [class*=" se-"], [data-se-own]):focus-visible{outline:var(--se-focus-outline);outline-offset:var(--se-ring-offset,var(--se-focus-offset))}
-img:is([data-se-img-broken], [data-se-art-wait], [data-se-hdr-wait]){visibility:hidden!important}
+img:is([data-se-img-broken], [data-se-art-wait], [data-se-hdr-wait]){visibility:hidden!important}.se-hdr-card{position:absolute;inset:0;width:100%;height:100%}
 .friendPlayerLevel.lvl_100:not(#se-none),
 .friendPlayerLevel.lvl_200:not(#se-none),
 .friendPlayerLevel.lvl_300:not(#se-none),
