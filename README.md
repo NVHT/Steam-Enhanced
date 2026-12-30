@@ -249,6 +249,8 @@ Select the picture button beside a game’s controls to preview artwork on its p
 
 Open **Theme Settings → Glass & Art → Window Backdrop** and pick **Desktop** or **Game Art + Desktop**. Acrylic blurs what’s behind Steam. Mica uses your wallpaper on Windows 11. On Linux, KDE Plasma and Hyprland draw the blur, and the main window takes a change at the next Steam start. **Translucent**, under **Material**, shows your desktop with no blur, on Windows and any Linux desktop. Without the companion, windows stay solid.
 
+With Acrylic or Mica on Windows 11, the main window’s menus, search results, hover cards and Library Filters are glass too: the page under them shows through, blurred with your desktop.
+
 <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/blur.gif" width="100%" alt="A solid settings window switches to Acrylic blur, then to a wallpaper tint with Mica.">
 
 **Achievement Groups**
