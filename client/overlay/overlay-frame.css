@@ -1,0 +1,3 @@
+html[data-se-ov-frame]:not(#se-none),
+html[data-se-ov-frame] body:not(#se-none){background:none}html[data-se-ov-frame] #popup_target{position:relative;overflow:hidden;border-radius:var(--se-radius-lg);background:var(--se-bg)}html[data-se-ov-frame] .qDzIu8nyxQg-,
+html[data-se-ov-frame] .singleWindowFocusBar{display:none}
