@@ -4,13 +4,13 @@
   <a href="#install"><img alt="Install" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/buttons/install.svg" height="48"></a>
   <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/buttons/changelog-light.svg"><img alt="Changelog" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/buttons/changelog.svg" height="48"></picture></a>
   <a href="https://github.com/NVHT/Steam-Enhanced/issues"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/buttons/issue-light.svg"><img alt="Report an issue" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/buttons/issue.svg" height="48"></picture></a>
+  <a href="https://discord.gg/37UqrMWyAT"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/buttons/discord-light.svg"><img alt="Discord" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/buttons/discord.svg" height="48"></picture></a>
 </p>
 
 <p>
   <img alt="Platforms: Windows and Linux" src="https://img.shields.io/badge/platforms-Windows%20%C2%B7%20Linux-98a2ad?style=flat-square&labelColor=171a20">
   <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNVHT%2FSteam-Enhanced%2Fmain%2Fskin.json&query=%24.version&label=version&style=flat-square&labelColor=171a20&color=f0c060"></a>
   <a href="https://steambrew.app/theme/YS6sUrY4QsH0IS5Hexgj"><img alt="Downloads" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fsteambrew.app%2Fapi%2Fv2%2Fdetails%2FYS6sUrY4QsH0IS5Hexgj&query=%24.data.download&label=downloads&style=flat-square&labelColor=171a20&color=6fcf97"></a>
-  <a href="https://discord.gg/37UqrMWyAT"><img alt="Discord: Join the server" src="https://img.shields.io/badge/discord-Join%20the%20server-7cc4ff?style=flat-square&labelColor=171a20"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-98a2ad?style=flat-square&labelColor=171a20"></a>
 </p>
 
@@ -27,11 +27,11 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/game-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/game.svg" width="44"></picture></td>
-    <td><b>Game Pages</b><br>HowLongToBeat times, achievement rarity, friends and news below the artwork. Unlock every achievement for the gold <b>Mastered</b> banner. Add buttons for Nexus Mods, PCGamingWiki or SteamDB.</td>
+    <td><b>Game Pages</b><br>HowLongToBeat times, achievement rarity, friends and news below the artwork. Unlock every achievement for the gold <b>Mastered</b> banner. Add buttons or links for Nexus Mods, PCGamingWiki or SteamDB.</td>
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library.svg" width="44"></picture></td>
-    <td><b>Library</b><br>Collections in <b>Grid</b>, <b>Wide</b> or <b>List</b> view. Play, update or install straight from a cover, and rename any game.</td>
+    <td><b>Library</b><br>Collections in <b>Grid</b>, <b>Wide</b> or <b>List</b> view. Play, update or install straight from a cover, and rename any game. One panel filters, sorts and groups the game list.</td>
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/downloads-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/downloads.svg" width="44"></picture></td>
@@ -59,7 +59,7 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/big-picture-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/big-picture.svg" width="44"></picture></td>
-    <td><b>Big Picture</b><br>Menus, Home, Library, game pages, settings and overlay made to read from the sofa.</td>
+    <td><b>Big Picture</b><br>Menus, Home, Library, search, game pages, the Store, settings and overlay made to read from the sofa.</td>
   </tr>
 </table>
 
@@ -121,10 +121,10 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
 | --- | --- |
 | **Store** | Featured games and ranked lists. On a game page, screenshots and trailers open over it or at its top, trailers resume where you left them, and About This Game has a reading view. |
 | **Browse and Search** | Aligned dates, reviews and prices across search results, plus layouts for Charts, Labs, DLC, Next Fest, sales and New & Upcoming |
-| **Wishlist and Checkout** | Wishlist filters based on your top tags and a visible order total through payment. With the [companion](#companion), checkout follows your theme settings. |
-| **Account** | Sidebar navigation from purchase history to Family View, plus a table of contents for agreements |
+| **Wishlist and Checkout** | Wishlist filters based on your top tags, a visible order total through payment and a receipt to match. With the [companion](#companion), checkout follows your theme settings. |
+| **Account** | Sidebar navigation from purchase history to Family Management, with its library, requests and playtime, plus a table of contents for agreements |
 | **Community** | Profiles under a full-width background, Activity, Hub news, guides, Workshop, discussions, reviews, awards, achievements by rarity, inventory, trades and Steam’s new Market |
-| **Support** | The full help flow, from the first question to a refund request |
+| **Support** | The full help flow, from the first question to a refund request and the messages on your tickets |
 
 </details>
 
@@ -135,15 +135,16 @@ A [Millennium](https://steambrew.app) theme that redesigns the Steam desktop cli
 | Area | Highlights |
 | --- | --- |
 | **Navigation Rail** | Right-click Store, Library, Community or Profile for quick links. Add recent games, favourites or games you pick, and reach notifications, announcements, downloads and settings above your avatar. Pick **Top Bar** to put its buttons and games in the title bar, and set **Navigation Size** to **Large** for bigger ones. |
-| **Title Bar** | Search games, friends, pages, settings and actions. Access Library filters, Home, Friends & Chat and your account. The game list and Friends dock can hide until you point at the page’s edge. |
+| **Title Bar** | Search games, friends, pages, settings and actions. Turn on **Back and Forward** to step through the pages you opened. **Library Filters** sets which games the list shows, their order and grouping. In the menu under the logo, switch Home between the theme’s and Steam’s, and open, fold or hide the Friends dock. The game list and the dock can hide until you point at the page’s edge. |
 | **Address Bar** | Click the address over a web page to type or paste another. Steam’s own sites open in Steam, any other in your browser. |
 | **Game Menus** | Right-click to play, favourite, browse files, hide, uninstall or rename a game. Search collections from the same menu. |
 | **Windows** | Use game artwork as a backdrop or show your desktop: through Acrylic or Mica on Windows, blurred by KDE Plasma or Hyprland on Linux, or see-through with no blur on any desktop. Showing the desktop needs the [companion](#companion). |
-| **Big Picture** | Read the menus, Home, Library, game pages, Downloads, settings and overlay from the sofa, with a wide ring on what has the focus. On Home, press <kbd>A</kbd> to play or install the focused game and <kbd>Y</kbd> to open its page. <kbd>L2</kbd> and <kbd>R2</kbd> switch between Home, Library, Store and Friends. |
+| **Big Picture** | Read the menus, Home, Library, search, game pages, the Store, Downloads, settings and overlay from the sofa, with a wide ring on what has the focus. On Home, press <kbd>A</kbd> to play or install the focused game and <kbd>Y</kbd> to open its page. <kbd>L2</kbd> and <kbd>R2</kbd> switch between Home, Library, Store and Friends. |
+| **Sign-In and Exit** | The sign-in window and the exit dialog follow your **Startup Style**. **Spark Switch** flips off as Steam shuts down. **Splash** signs in on the art of your next featured game and exits on the game Steam is waiting for. |
 | **System Tray** | Check your status and active download, then open recent games or Steam pages. |
 | **Dialogs** | Game artwork and profile pictures identify installs, backups, activations, collections, group settings and nicknames. |
 | **About Steam and System Information** | Copy build details and filter specifications. Addresses and hardware IDs stay blurred until selected. |
-| **Millennium** | Browse settings, plugins and Library Manager in the same design. |
+| **Millennium** | Browse settings and plugins in the same design. **Library Manager**, with the settings of each theme and plugin, opens in a window of its own. |
 
 </details>
 
@@ -175,7 +176,7 @@ Millennium keeps the theme up to date, and Steam Enhanced shows what changed aft
 
 <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/theme-settings.gif" width="100%" alt="Colour, corner, Play bar, achievement and toast settings change The Witcher 3 game page as they are picked">
 
-Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> for **Theme Settings**. Changes apply at once, in every window and web page.
+Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> for **Theme Settings**. Changes apply at once, in every window and web page. A setting you’ve changed gets a button that puts it back, and **Reset All Settings** lists every change before you confirm.
 
 <details>
 <summary><b>Settings by Tab</b></summary>
@@ -185,12 +186,12 @@ Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> for **Theme Settings**. Chan
 | --- | --- |
 | **Appearance** | 26 colour presets or your own palette, game colours, Play colour, font, corners, avatars, menus, tray games, animations, interface sounds, contrast and focus ring |
 | **Glass & Art** | Glass effects, game art, window backdrop, and blurred or see-through windows |
-| **Navigation** | Rail or Top Bar, size, buttons, labels and games, title bar logo, search, clicks and menus, keyboard shortcuts |
-| **Startup** | Startup style, your greeting, what shows with it and special days |
+| **Navigation** | Rail or Top Bar, size, buttons, labels and games, title bar logo, search, Back and Forward, clicks and menus, and the keys of every shortcut |
+| **Startup** | How signing in, opening and exiting Steam look, your greeting, what shows with it and special days |
 | **Home** | The theme’s Home or Steam’s, featured games, how they rotate and panels |
-| **Game Page** | Sections and their layout, logo place, Play bar, website buttons, achievements and the Artwork Browser’s button |
-| **Library** | Game list, game names, cover chips and badges, collection headers and Downloads |
-| **Friends** | The dock or Steam’s own window, chats, friend cards and profile backgrounds |
+| **Game Page** | Sections and their layout, logo place with export and import, Play bar, website buttons or links, achievements and the Artwork Browser |
+| **Library** | Game list and its width, game names, cover chips and badges, collection headers and Downloads |
+| **Friends** | The dock and its width, or Steam’s own window, chats, friend cards and profile backgrounds |
 | **Toasts** | Style, position, size, time on screen and queue |
 | **Overlay** | Darkness, what the bar shows, what a left click opens and which cards start open |
 | **Web Pages** | Pages to style, page width, address and Store bars, endless scrolling, where screenshots and trailers open, game titles and profile layout |
@@ -204,13 +205,15 @@ Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> for **Theme Settings**. Chan
 
 | Shortcut | Action |
 | --- | --- |
-| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Open Command Center. Change it under **Navigation → Search Shortcut**. |
+| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Open Command Center |
 | <kbd>Ctrl</kbd>+<kbd>`</kbd> | Open Steam Settings |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> | Open Theme Settings |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> | Copy the debug report |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd> | Open Millennium |
 | <kbd>Ctrl</kbd>+<kbd>R</kbd> | Reload the interface |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> | Restart Steam after confirmation |
+
+To change one, open **Theme Settings → Navigation**, select its keys and press the new ones.
 
 </details>
 
@@ -220,20 +223,17 @@ Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> for **Theme Settings**. Chan
 
 You can edit colours, corner radii, shadows and timings under `:root` in `core/tokens.css`. Restart Steam to apply your edits. **Theme updates overwrite custom edits**, so keep a separate copy of your changes.
 
-| Token | Default | Range |
-| --- | --- | --- |
-| `--se-overlay-dim` | `1.2` | `0.4`–`1.4`. The edges turn black at `1`. At `1.4`, the backdrop hides the game completely. |
-| `--se-col-w` | `clamp(280px, 210px + 5.46875vw, 420px)` | The width of the game list and Friends dock. Any CSS length. |
-
 </details>
 
 <a name="companion"></a>
 
 ## Add-On: Companion
 
-**[Steam Enhanced Companion](https://github.com/NVHT/Steam-Enhanced-Companion)** is an optional Millennium plugin for **Windows** and **Linux**. It adds the Artwork Browser, blurred and see-through windows, separate achievement groups for DLC and a themed startup.
+**[Steam Enhanced Companion](https://github.com/NVHT/Steam-Enhanced-Companion)** is an optional Millennium plugin for **Windows** and **Linux**. It adds the Artwork Browser, blurred and see-through windows, separate achievement groups for DLC, a checkout in your theme and a themed startup.
 
 [Download the latest release](https://github.com/NVHT/Steam-Enhanced-Companion/releases/latest) · [Installation guide](https://github.com/NVHT/Steam-Enhanced-Companion#install)
+
+Once it’s installed, later versions download from **Updates** in Millennium’s settings.
 
 <details>
 <summary><b>What It Adds</b></summary>
@@ -259,6 +259,10 @@ Choose **Theme Settings → Game Page → Group Achievements → Game and DLC** 
 
 <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/groups.gif" width="100%" alt="The Witcher 3 achievements split into the base game, Hearts of Stone and Blood and Wine, each with its own progress bar.">
 
+**Checkout in Your Theme**
+
+Steam’s checkout takes your colours, font, corners and page width. Without the companion, it keeps the theme’s default look.
+
 **Themed Startup**
 
 Steam’s splash takes the theme’s look from the next Steam start, and the sign-in, main and Friends windows are dark from their first frame. Without the companion, Steam’s own look shows until the theme loads.
@@ -281,7 +285,7 @@ Icons and animated WebP artwork remain available offline in `Steam/userdata/<acc
 
 Steam Enhanced also styles these Millennium plugins:
 
-[Achievement Manager](https://github.com/madmaxgrey/AchievementManager) · [Achievement Styles](https://github.com/lokalizator-repo/Achievement-Styles) · [Brew Hub](https://github.com/madmaxgrey/BrewHub) · [Extendium](https://github.com/BossSloth/Extendium) · [Game Theme Song](https://github.com/BambooFury/Game-Theme-Song) · [HLTB for Millennium](https://github.com/jcdoll/hltb-millennium-plugin) · [Player Count](https://github.com/swindlesmccoop/playercount-badge) · [ProtonDB Library Badges](https://github.com/Yohlo/protondb-library-badges) · [Size on Disk](https://github.com/k0d13/steam-size-on-disk) · [Sortium](https://github.com/SalvadorCorreia/Sortium) · [Steam Cartridges](https://github.com/gunCannoli/steam-cartridges) · [SteamGridDB](https://github.com/DevsNate/SteamGridDB-Millennium)
+[Achievement Manager](https://github.com/madmaxgrey/AchievementManager) · [Achievement Styles](https://github.com/lokalizator-repo/Achievement-Styles) · [Brew Hub](https://github.com/madmaxgrey/BrewHub) · [Easy SteamGrid](https://github.com/luthor112/steam-easygrid) · [Extendium](https://github.com/BossSloth/Extendium) · [Game Theme Song](https://github.com/BambooFury/Game-Theme-Song) · [HLTB for Millennium](https://github.com/jcdoll/hltb-millennium-plugin) · [Player Count](https://github.com/swindlesmccoop/playercount-badge) · [ProtonDB Library Badges](https://github.com/Yohlo/protondb-library-badges) · [Size on Disk](https://github.com/k0d13/steam-size-on-disk) · [Sortium](https://github.com/SalvadorCorreia/Sortium) · [Steam Cartridges](https://github.com/gunCannoli/steam-cartridges) · [SteamGridDB](https://github.com/DevsNate/SteamGridDB-Millennium)
 
 <details>
 <summary><b>What Each One Adds</b></summary>
@@ -292,7 +296,8 @@ Steam Enhanced also styles these Millennium plugins:
 | **Achievement Manager** | Unlocking and locking achievements | Game page · Own window |
 | **Achievement Styles** | PlayStation and Xbox achievement notifications | Millennium Settings |
 | **Brew Hub** | Community themes and plugins, and plugins straight from GitHub | Millennium Settings |
-| **Extendium** | Chrome extensions in Steam's browser | Steam's browser |
+| **Easy SteamGrid** | SteamGridDB artwork for a whole collection at once | Library · Home |
+| **Extendium** | Chrome extensions in Steam's browser. Augmented Steam, SteamDB and Steam Achievement Guide are styled too. | Steam's browser |
 | **Game Theme Song** | Each game's theme music | Game page · Own window |
 | **HLTB for Millennium** | HowLongToBeat completion times | Game page |
 | **Player Count** | Live player counts, in place of the theme's own | Game page |
@@ -307,7 +312,7 @@ Steam Enhanced also styles these Millennium plugins:
 ## Questions
 
 <details>
-<summary><b>Can I keep part of Steam as it is?</b></summary>
+<summary><b>Can I Keep Part of Steam as It Is?</b></summary>
 <br>
 
 Yes. Open **Theme Settings** and choose which parts to keep.
@@ -321,7 +326,7 @@ To switch themes entirely, open **Steam → Millennium → Themes**.
 </details>
 
 <details>
-<summary><b>Why do I still see Steam’s original overlay?</b></summary>
+<summary><b>Why Do I Still See Steam’s Original Overlay?</b></summary>
 <br>
 
 When the game window is narrower than **1,240 px**, the overlay bar won’t fit. Steam keeps its original layout and the theme styles only the backdrop.
@@ -329,7 +334,7 @@ When the game window is narrower than **1,240 px**, the overlay bar won’t fit.
 </details>
 
 <details>
-<summary><b>Why did the game list or Friends dock fold away?</b></summary>
+<summary><b>Why Did the Game List or Friends Dock Fold Away?</b></summary>
 <br>
 
 Both respond to the width of the Steam window.
@@ -342,7 +347,7 @@ You can reopen either panel manually. It will stay open.
 </details>
 
 <details>
-<summary><b>How do I remove black borders around menus?</b></summary>
+<summary><b>How Do I Remove Black Borders Around Menus?</b></summary>
 <br>
 
 Set **Appearance → Menu Windows → Solid**. This removes the shadow and avoids black borders on systems that have trouble displaying transparent windows. Solid is the default outside Windows.
@@ -350,7 +355,7 @@ Set **Appearance → Menu Windows → Solid**. This removes the shadow and avoid
 </details>
 
 <details>
-<summary><b>How do I report a display issue?</b></summary>
+<summary><b>How Do I Report a Display Issue?</b></summary>
 <br>
 
 1. Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to reload the interface.
