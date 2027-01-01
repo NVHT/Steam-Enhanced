@@ -1,1 +1,0 @@
-var e={pending_invites:`friend`,comments:`comment`,offline_messages:`chat`,pending_gifts:`gift`,trade_offers:`trade`},t={2:`gift`,3:`comment`,5:`friend`,6:`sale`,8:`sale`,9:`trade`,13:`chat`};export{e as n,t};
