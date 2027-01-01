@@ -1,0 +1,1 @@
+var e={"client/browser/browser-window.js":function(){window.__seBrowserWindow?.destroy();let e=document.documentElement;e.setAttribute(`data-se-web`,`desktop`),window.__seBrowserWindow={destroy:()=>e.removeAttribute(`data-se-web`)}}};export{e as features};
