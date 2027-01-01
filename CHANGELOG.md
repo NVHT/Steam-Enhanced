@@ -1,27 +1,74 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.11-light.png"><img alt="Steam Enhanced 1.11" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/releases/1.11.png" width="100%"></picture>
 
-<a name="v1-11-0"></a>
+<a name="v1-11-1"></a>
 
-## 1.11.0 · Dec 30, 2026
+## 1.11.1 · Jan 1, 2027
 
-> Home's art whole at 4K, large animated artwork you can try sooner, and the theme's code tidied from end to end.
+> Library Filters for the whole game list, sign-in and exit screens to match your Startup Style, shortcut keys you can change, and a Big Picture search and Store made for a TV.
 
 <picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/library.svg" width="24" align="top"></picture>
+**Library**
+- **Library Filters** also sets which types the game list shows, its order and its groups, in place of the title bar's buttons. It opens with the game list hidden too.
+- **Scroll to Top** is now on the logo: once the list is scrolled, point at it and click the arrow.
+- **A game's news** goes back to its first post as you page through it, and **Load More** in the activity feed no longer makes the page jump. (#153)
+- **Custom artwork** from SteamGridDB gives the page its colours. This needs Steam Enhanced Companion.
+- **Logo Positions** (Theme Settings, Game Page, with Logo Place on Free) exports the logos you've placed to a file and imports them on another PC.
+- **Show Websites As** (Theme Settings, Game Page) can put Nexus Mods, PCGamingWiki and SteamDB in the Links menu.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
+**Client**
+- **Startup Style** covers signing in and exiting too. Splash signs in on the art of your next featured game, and Spark Switch flips off as Steam shuts down.
+- **Theme Settings** lets you change the keyboard shortcuts (Navigation) and put a single setting back. **Reset All Settings** first lists what you've changed.
+- **Back and Forward** (Theme Settings, Navigation) adds buttons to the title bar's search for the pages you opened. It's off by default.
+- **The Steam menu** holds the switches for Home and the Friends dock, which were buttons in the title bar.
+- **Library Manager** opens in a window of its own.
+- **Big Picture** has a new search page, and the Store's front and game pages are sized for a TV.
+- **More notifications** have the theme's own icons: help requests, moderator messages and family requests among them.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay.svg" width="24" align="top"></picture>
+**Overlay**
+- **Steam's windows**, such as Achievements, Notes and the Web Browser, have rounded corners and no longer show before they're styled.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web.svg" width="24" align="top"></picture>
+**Store and Community**
+- **New to the theme**: Family Management, the purchase receipt, playtest invites and a game page's Follow panel.
+- **Checkout** lines up its two columns and fills its cards.
+- **Game pages** show full prices as large as sale prices, and notices and a soundtrack's track list match the other cards.
+- **Steam Support** is as wide as the Store and follows **Page Width**. Its dialogs and ticket messages have the theme's look.
+
+**Fixes and polish**
+- **Typing Chinese, Japanese or Korean** in the title bar's search no longer loses letters. (#154)
+- **Dragging a game** onto the cards that remove it from a collection or open All Collections works again.
+- **The sign-in window** fits all your saved accounts, and Steam Guard and failed sign-ins are back in the theme's look.
+- **Toasts** no longer get stuck in the wrong place and hold up the next ones.
+- **Steam Enhanced Companion** is checked for updates as Millennium's Updates page opens, even with automatic checks off.
+
+## Earlier Releases
+
+<details>
+<summary><b>1.11 · Tidied End to End</b> · Dec 30, 2026 · 1 version</summary>
+<br>
+
+> Home's art whole at 4K, large animated artwork you can try sooner, and the theme's code tidied from end to end
+
+<a name="v1-11-0"></a>
+
+<details>
+<summary><b>1.11.0</b> · Dec 30, 2026 · Home's art whole at 4K, large animated artwork you can try sooner, and the theme's code tidied from end to end.</summary>
+<br>
+
 **Library**
 - **Home's featured art** stays whole on a 4K screen. Parts of it could go missing as one game faded to the next. (#150)
 - **The Artwork Browser** shows a large animated picture's first frame or thumbnail on the page while the rest loads. **Apply** waits for the picture itself.
 - **Animated WebP pictures** are saved as Steam's own artwork, with every frame. (#151)
 - **With Steam Enhanced Companion 1.7.1**, large pictures download in fewer, bigger parts.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/home.svg" width="24" align="top"></picture>
 **Client**
 - **Copy buttons** in About Steam, System Information and System Report show their check only once the text is copied.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/overlay.svg" width="24" align="top"></picture>
 **Overlay**
 - **Quick presses** on a guide's heart, a Workshop item's vote, or your email and wishlist choices are sent one at a time, so your last choice is the one that stays.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web-light.svg"><img alt="" src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/icons/web.svg" width="24" align="top"></picture>
 **Store and Community**
 - **Trailers** are looked up again if the first try fails.
 - **Closing a broadcast** or leaving a page ends what it was still loading.
@@ -35,7 +82,9 @@
 - **One version of each shared part**: tabs, paging, sort boxes, dialogs, icons and Store lookups had several copies.
 - **Turning a feature off or reloading it** removes only what it added, and stops its timers and requests.
 
-## Earlier Releases
+</details>
+
+</details>
 
 <details>
 <summary><b>1.10 · Artwork of Your Own</b> · Dec 25 – 29, 2026 · 11 versions</summary>
