@@ -127,4 +127,6 @@ html.se-help .refund_token_balance_hr:not(.se-none),
 html.se-help .purchase_totals .line_break,
 html.se-help .search_error_hr:not(.se-none),
 html.se-help .help_page_trade_footer:not(.se-none){border-color:var(--se-divider)!important}html.se-help :is(.help_section_divider, .help_section_divider_dim) hr,
-html.se-help .help_issue_details .issue_hr{border:0!important;border-top:1px solid var(--se-divider)!important}
+html.se-help .help_issue_details .issue_hr{border:0!important;border-top:1px solid var(--se-divider)!important}html.se-help:not(#se-none) .newmodal .newmodal_content .help_page_title{margin:0 0 var(--se-space-2)!important;padding:0!important;color:var(--se-text)!important;font:600 var(--se-fs-md)/1.5 var(--se-font)!important}html.se-help .newmodal_content p{font:var(--se-type-body-lg)}html.se-help .newmodal_content .help_page_title + br,
+html.se-help .newmodal_content p + br,
+html.se-help .newmodal_content p + br + br{display:none}
