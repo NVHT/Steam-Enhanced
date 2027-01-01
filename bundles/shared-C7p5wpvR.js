@@ -1,0 +1,1 @@
+var e=e=>e.addEventListener(`wheel`,t=>{if(t.ctrlKey||Math.abs(t.deltaY)<=Math.abs(t.deltaX)||e.scrollWidth<=e.clientWidth)return;t.preventDefault();let n=t.deltaMode===0?1:40;e.scrollLeft+=t.deltaY*n*(e.matches(`:dir(rtl)`)?-1:1)},{passive:!1});export{e as t};
